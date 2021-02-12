@@ -20,7 +20,6 @@
         <client-project-name>${project.artifactId}</client-project-name>
         <client-generated-actors>*</client-generated-actors>
     </properties>
-
     <build>
         <plugins>
             <plugin>
@@ -45,6 +44,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -91,7 +91,7 @@
                         </goals>
                         <configuration>
                             <modelName>${modelName}</modelName>
-                            <destination>${basedir}/target/classes/model</destination>                            
+                            <destination>${basedir}/target/classes/model</destination>
                             <psmModelFile>${basedir}/target/classes/model/${modelName}-psm.model</psmModelFile>
                             <dialectList>hsqldb,postgresql,oracle</dialectList>
                         </configuration>
@@ -137,7 +137,7 @@
                                     <file>${basedir}/target/classes/model/${modelName}-asm2sdk-internal.jar</file>
                                     <type>jar</type>
                                     <classifier>sdk-internal</classifier>
-                                </artifact>                                
+                                </artifact>
                             </artifacts>
                         </configuration>
                     </execution>
@@ -165,7 +165,7 @@
             </activation>
             <properties>
                 <script.executor>powershell.exe</script.executor>
-                <flutter.create.execute>-c .\flutterw.ps1 create -t app --project-name ${client-project-name.fixed} --platforms web --org ${project.groupId} .\\</flutter.create.execute>
+                <flutter.create.execute>-c ${client-target-dir}\flutterw.ps1 create -t app --project-name ${client-project-name.fixed} --platforms web --org ${project.groupId} .\\</flutter.create.execute>
             </properties>
         </profile>
         <profile>
@@ -177,7 +177,7 @@
             </activation>
             <properties>
                 <script.executor>bash</script.executor>
-                <flutter.create.execute>-c "chmod +x ./flutterw;./flutterw create -t app --project-name ${client-project-name.fixed} --platforms web --org ${project.groupId} ./"</flutter.create.execute>
+                <flutter.create.execute>-c "chmod +x ${client-target-dir}/flutterw;${client-target-dir}/flutterw create -t app --project-name ${client-project-name.fixed} --platforms web --org ${project.groupId} ./"</flutter.create.execute>
             </properties>
         </profile>
 
@@ -227,7 +227,7 @@
                                 <configuration>
                                     <url>https://raw.githubusercontent.com</url>
                                     <fromFile>BlackbeltTechnology/flutter-wrapper/master/dist/flutterw</fromFile>
-                                    <toDir>${client-target-dir}/.skeleton</toDir>
+                                    <toDir>${client-target-dir}</toDir>
                                 </configuration>
                             </execution>
                             <execution>
@@ -239,18 +239,25 @@
                                 <configuration>
                                     <url>https://raw.githubusercontent.com</url>
                                     <fromFile>BlackbeltTechnology/flutter-wrapper/master/dist/flutterw.ps1</fromFile>
-                                    <toDir>${client-target-dir}/.skeleton</toDir>
+                                    <toDir>${client-target-dir}</toDir>
                                 </configuration>
                             </execution>
                         </executions>
                     </plugin>
 
-                    <!-- Execute flutter installer and generate default flutter project skeleton -->
+                    <!-- Generate UI model and client code -->
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>exec-maven-plugin</artifactId>
-                        <version>1.6.0</version>
+                        <version>3.0.0</version>
+                        <configuration>
+                            <environmentVariables>
+                                <FLUTTER_HOME>${basedir}/../.flutter</FLUTTER_HOME>
+                            </environmentVariables>
+                        </configuration>
                         <executions>
+
+                            <!-- Execute flutter installer and generate default flutter project skeleton -->
                             <execution>
                                 <id>install-flutter-and-create-skeleton</id>
                                 <goals>
@@ -263,15 +270,7 @@
                                     <commandlineArgs>${flutter.create.execute}</commandlineArgs>
                                 </configuration>
                             </execution>
-                        </executions>
-                    </plugin>
 
-                    <!-- Generate UI model and client code -->
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <version>3.0.0</version>
-                        <executions>
                             <execution>
                                 <id>generate-ui</id>
                                 <phase>generate-resources</phase>
