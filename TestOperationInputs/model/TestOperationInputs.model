@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_8biNkGuiEeuWk7Pf0WIG6Q" name="TestOperationInputs" metaVersion="1.1.0.20210211_165038_3bce12f_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_8biNkGuiEeuWk7Pf0WIG6Q" name="TestOperationInputs" metaVersion="1.1.0.20210222_143031_8fbe169_develop">
   <elements xsi:type="namespace:Package" xmi:id="_8biNkWuiEeuWk7Pf0WIG6Q" name="types">
     <elements xsi:type="type:StringType" xmi:id="_8biNkmuiEeuWk7Pf0WIG6Q" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_8biNk2uiEeuWk7Pf0WIG6Q" name="Long" precision="18"/>
@@ -189,14 +189,16 @@
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_9L6hoGuiEeuWk7Pf0WIG6Q" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
     <accesses xmi:id="__2KhYGuiEeuWk7Pf0WIG6Q" lower="0" upper="-1" name="entities" target="_-cdjgGuiEeuWk7Pf0WIG6Q" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_lwkEEHZvEeuLtKcT3M1Jtg" lower="0" upper="-1" name="testOutputs" target="_rL3sEHX0EeuaoqmsiqQH9w" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="__2MWkGuiEeuWk7Pf0WIG6Q" name="Menu" hidden="false" access="__2KhYGuiEeuWk7Pf0WIG6Q"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_lwr_4HZvEeuLtKcT3M1Jtg" name="Menu_2" hidden="false" access="_lwkEEHZvEeuLtKcT3M1Jtg"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_9v6mkGuiEeuWk7Pf0WIG6Q" name="Entity" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" xmi:id="_DprPQGujEeuWk7Pf0WIG6Q" name="attribute_name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_DprPQGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_DprPQGujEeuWk7Pf0WIG6Q" name="name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_DprPQGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_Dpr2UGujEeuWk7Pf0WIG6Q"/>
     </attributes>
     <mapping xmi:id="_9v7NoGuiEeuWk7Pf0WIG6Q" target="_9v6mkGuiEeuWk7Pf0WIG6Q"/>
-    <operations xmi:id="_FGBRcGujEeuWk7Pf0WIG6Q" name="actionEntityInput" customImplementation="false" body="return" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+    <operations xmi:id="_FGBRcGujEeuWk7Pf0WIG6Q" name="actionEntityInput" customImplementation="false" body="var TestOperationInputs::EntityParameter test = new TestOperationInputs::EntityParameter()&#xA;test.attribute_string = input.attribute_string&#xA;test.attribute_integer = input.attribute_integer&#xA;test.attribute_flag = input.attribute_flag&#xA;test.attribute_date = input.attribute_date&#xA;test.attribute_double = input.attribute_double&#xA;test.attribute_email = input.attribute_email&#xA;test.attribute_float = input.attribute_float&#xA;test.attribute_long = input.attribute_long&#xA;test.attribute_phone = input.attribute_phone&#xA;test.attribute_text = input.attribute_text&#xA;test.attribute_timestamp = input.attribute_timestamp&#xA;test.attribute_url = input.attribute_url&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
       <input xmi:id="_PUURcGujEeuWk7Pf0WIG6Q" lower="0" upper="1" name="input" target="_GvUxkGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <inherited xmi:id="_FGEUwGujEeuWk7Pf0WIG6Q"/>
     </operations>
@@ -208,21 +210,33 @@
       <input xmi:id="_YyIPsGujEeuWk7Pf0WIG6Q" lower="0" upper="1" name="input" target="_J3s3wGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <inherited xmi:id="_WP1SEWujEeuWk7Pf0WIG6Q"/>
     </operations>
+    <operations xmi:id="_z7MMoHX0EeuaoqmsiqQH9w" name="actionUnmappedOutput" customImplementation="false" body="var TestOperationInputs::UnmappedParameter out = new TestOperationInputs::UnmappedParameter(attribute_string = &quot;hello world&quot;)&#xA;var TestOperationInputs::Target t1 = new TestOperationInputs::Target(name = &quot;one&quot;)&#xA;var TestOperationInputs::Target t2 = new TestOperationInputs::Target(name = &quot;two&quot;)&#xA;var TestOperationInputs::Target t3 = new TestOperationInputs::Target(name = &quot;three&quot;)&#xA;var TestOperationInputs::Target t4 = new TestOperationInputs::Target(name = &quot;four&quot;)&#xA;var TestOperationInputs::Target t5 = new TestOperationInputs::Target(name = &quot;five&quot;)&#xA;var TestOperationInputs::Target t6 = new TestOperationInputs::Target(name = &quot;six&quot;)&#xA;var TestOperationInputs::Target t7 = new TestOperationInputs::Target(name = &quot;seven&quot;)&#xA;&#xA;out.targetInfo += t1&#xA;out.targetInfo += t2&#xA;out.targetInfo += t3&#xA;out.targetInfo += t4&#xA;out.targetInfo += t5&#xA;out.targetInfo += t6&#xA;&#xA;out.targetInfoSingle = t7&#xA;&#xA;return out" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <output xmi:id="_AKcXwHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_J3s3wGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_z7MMonX0EeuaoqmsiqQH9w"/>
+    </operations>
+    <operations xmi:id="_z7NawHX0EeuaoqmsiqQH9w" name="actionEntityOutput" customImplementation="false" body="var TestOperationInputs::EntityParameter out = new TestOperationInputs::EntityParameter(attribute_string = &quot;yellow world&quot;)&#xA;var TestOperationInputs::Target t1 = new TestOperationInputs::Target(name = &quot;eight&quot;)&#xA;var TestOperationInputs::Target t2 = new TestOperationInputs::Target(name = &quot;nine&quot;)&#xA;var TestOperationInputs::Target t3 = new TestOperationInputs::Target(name = &quot;ten&quot;)&#xA;var TestOperationInputs::Target t4 = new TestOperationInputs::Target(name = &quot;eleven&quot;)&#xA;var TestOperationInputs::Target t5 = new TestOperationInputs::Target(name = &quot;twelve&quot;)&#xA;var TestOperationInputs::Target t6 = new TestOperationInputs::Target(name = &quot;thirteen&quot;)&#xA;var TestOperationInputs::Target t7 = new TestOperationInputs::Target(name = &quot;fourteen&quot;)&#xA;&#xA;out.target += t1&#xA;out.target += t2&#xA;out.target += t3&#xA;out.targetComposition += t4&#xA;out.targetComposition += t5&#xA;out.targetComposition += t6&#xA;&#xA;out.targetCompositionSingle = t7&#xA;&#xA;return out" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <output xmi:id="_D8a0kHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_GvUxkGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_z7NawnX0EeuaoqmsiqQH9w"/>
+    </operations>
+    <operations xmi:id="_z7OB0HX0EeuaoqmsiqQH9w" name="actionMappedOutput" customImplementation="false" body="var TestOperationInputs::Parameter out = new TestOperationInputs::Parameter(attribute_string = &quot;mellow world&quot;)&#xA;var TestOperationInputs::Target t1 = new TestOperationInputs::Target(name = &quot;eight&quot;)&#xA;var TestOperationInputs::Target t2 = new TestOperationInputs::Target(name = &quot;nine&quot;)&#xA;var TestOperationInputs::Target t3 = new TestOperationInputs::Target(name = &quot;ten&quot;)&#xA;var TestOperationInputs::Target t4 = new TestOperationInputs::Target(name = &quot;eleven&quot;)&#xA;var TestOperationInputs::Target t5 = new TestOperationInputs::Target(name = &quot;twelve&quot;)&#xA;var TestOperationInputs::Target t6 = new TestOperationInputs::Target(name = &quot;thirteen&quot;)&#xA;var TestOperationInputs::Target t7 = new TestOperationInputs::Target(name = &quot;fourteen&quot;)&#xA;&#xA;out.targetReference += t1&#xA;out.targetReferenceAggregation += t2&#xA;out.targetReferenceAggregation += t3&#xA;out.targetComposition += t4&#xA;out.targetComposition += t5&#xA;out.targetComposition += t6&#xA;&#xA;out.targetCompositionSingle = t7&#xA;&#xA;return out" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <output xmi:id="_Hmy0kHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_Lr71gGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_z7OB0nX0EeuaoqmsiqQH9w"/>
+    </operations>
     <form xmi:id="_9wIB8GuiEeuWk7Pf0WIG6Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_-0_tYWukEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_-0_tYWukEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_9wNhgGuiEeuWk7Pf0WIG6Q" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_-1AUcGukEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_-1AUcGukEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q"/>
     </table>
     <view xmi:id="_9wB7UGuiEeuWk7Pf0WIG6Q" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_WM4Z0GulEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_WM4Z0GulEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DprPQGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:OperationForm" xmi:id="_-1GbEGukEeuWk7Pf0WIG6Q" name="actionEntityInput" label="Input is Entity Type" iconName="fingerprint" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionEntityInput"/>
       <components xsi:type="ui:OperationForm" xmi:id="_-1HCIGukEeuWk7Pf0WIG6Q" name="actionMappedInput" label="Input is Mapped Transfer Object" iconName="map" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionMappedInput"/>
       <components xsi:type="ui:OperationForm" xmi:id="_-1HCIWukEeuWk7Pf0WIG6Q" name="actionUnmappedInput" label="Input is Unmapped Transfer Object" iconName="memory" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionUnmappedInput"/>
     </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_-cdjgGuiEeuWk7Pf0WIG6Q" name="EntityInfo" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" xmi:id="_EbLksGujEeuWk7Pf0WIG6Q" name="attribute_name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_DprPQGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_-cdjgGuiEeuWk7Pf0WIG6Q" name="TestInputs" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_EbLksGujEeuWk7Pf0WIG6Q" name="name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_DprPQGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_EbLksWujEeuWk7Pf0WIG6Q"/>
     </attributes>
     <mapping xmi:id="_-dRb0GuiEeuWk7Pf0WIG6Q" target="_9v6mkGuiEeuWk7Pf0WIG6Q"/>
@@ -239,19 +253,19 @@
       <inherited xmi:id="_Zn8dYWujEeuWk7Pf0WIG6Q"/>
     </operations>
     <form xmi:id="_-dHq0GuiEeuWk7Pf0WIG6Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="__l8pMWukEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="__l8pMWukEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_-dL8QGuiEeuWk7Pf0WIG6Q" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="__l8pMmukEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="__l8pMmukEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q"/>
     </table>
     <view xmi:id="_-dCyUGuiEeuWk7Pf0WIG6Q" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="__l8pMGukEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="__l8pMGukEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_EbLksGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:OperationForm" xmi:id="__l8pM2ukEeuWk7Pf0WIG6Q" name="actionEntityInput" label="Input is Entity Type" iconName="fingerprint" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionEntityInput"/>
       <components xsi:type="ui:OperationForm" xmi:id="__l8pNGukEeuWk7Pf0WIG6Q" name="actionMappedInput" label="Input is Mapped Transfer Object" iconName="map" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionMappedInput"/>
       <components xsi:type="ui:OperationForm" xmi:id="__l8pNWukEeuWk7Pf0WIG6Q" name="actionUnmappedInput" label="Input is Unmapped Transfer Object" iconName="memory" col="6" stretch="NONE" row="1" fit="LOOSE" operation="actionUnmappedInput"/>
     </view>
   </elements>
-  <elements xsi:type="structure:EntityType" xmi:id="_GvUxkGujEeuWk7Pf0WIG6Q" name="EntityInput" createable="false" updateable="false" deleteable="false">
+  <elements xsi:type="structure:EntityType" xmi:id="_GvUxkGujEeuWk7Pf0WIG6Q" name="EntityParameter" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Pqh8kGukEeuWk7Pf0WIG6Q" lower="0" upper="-1" name="targetComposition" target="_K-9lUGukEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_Pqh8kGukEeuWk7Pf0WIG6Q" getterExpression="">
       <inherited xmi:id="_PqjKsGukEeuWk7Pf0WIG6Q"/>
     </relations>
@@ -309,16 +323,16 @@
       <components xsi:type="ui:TabBar" xmi:id="_mW6UsHT2EeuSpJ1EvsVdpw" name="tabBar" label="TabBar" col="4" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_nT6IcHT2EeuSpJ1EvsVdpw" name="group_2" label="RELATIONS" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CUyOBmulEeuWk7Pf0WIG6Q" name="targetComposition" label="MANY COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Pqh8kGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CUy1EGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CUy1EGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CUy1E2ulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" label="SINGLE COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_SF7A8GukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CUy1FGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CUy1FGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3GQHLPEeuY5rLP9v1Zgg" name="targetReference" label="STORED ASSOCIATION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_3dV3IG0UEeuhz9D-hMOdTA" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_mp3GQXLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_mp3GQXLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3GRHLPEeuY5rLP9v1Zgg" name="target" label="DERIVED ASSOCIATION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_nKxrsHBCEeur2uOY08YbYQ" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_mp3GRXLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_mp3GRXLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
           </components>
         </tabs>
         <tabs xmi:id="_m4k3UHT2EeuSpJ1EvsVdpw" name="group" label="ATTRIBUTES" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
@@ -353,16 +367,16 @@
     </table>
     <view xmi:id="_GvfJoGujEeuWk7Pf0WIG6Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3GQnLPEeuY5rLP9v1Zgg" name="target" label="DERIVED ASSOCIATION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_nKxrsHBCEeur2uOY08YbYQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp3GQ3LPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp3GQ3LPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mpujYHLPEeuY5rLP9v1Zgg" name="targetReference" label="STORED ASSOCIATION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_3dV3IG0UEeuhz9D-hMOdTA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp0qAHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp0qAHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CUy1EWulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" label="SINGLE COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_SF7A8GukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CUy1EmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CUy1EmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CUyOBGulEeuWk7Pf0WIG6Q" name="targetComposition" label="MANY COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Pqh8kGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CUyOBWulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CUyOBWulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:DataField" xmi:id="_CUwY0GulEeuWk7Pf0WIG6Q" name="attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_cSkQkGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_CUwY02ulEeuWk7Pf0WIG6Q" name="attribute_integer" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_hnEQEGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -378,7 +392,7 @@
       <components xsi:type="ui:DataField" xmi:id="_CUyOAWulEeuWk7Pf0WIG6Q" name="attribute_url" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_ww3gwGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
-  <elements xsi:type="structure:EntityType" xmi:id="_IgLrMGujEeuWk7Pf0WIG6Q" name="Input" createable="false" updateable="false" deleteable="false">
+  <elements xsi:type="structure:EntityType" xmi:id="_IgLrMGujEeuWk7Pf0WIG6Q" name="Parameter" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_dUrYYGukEeuWk7Pf0WIG6Q" lower="0" upper="-1" name="targetReference" target="_K-9lUGukEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_dUrYYGukEeuWk7Pf0WIG6Q" getterExpression="">
       <inherited xmi:id="_dUrYYWukEeuWk7Pf0WIG6Q"/>
     </relations>
@@ -454,16 +468,16 @@
       <components xsi:type="ui:DataField" xmi:id="_BwRLtWulEeuWk7Pf0WIG6Q" name="attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_6zQLsGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_BwRywmulEeuWk7Pf0WIG6Q" name="attribute_long" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_6zQywGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwSZ0GulEeuWk7Pf0WIG6Q" name="targetReference" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUrYYGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ0WulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ0WulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwSZ1GulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUtNkGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ1WulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ1WulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwTA4mulEeuWk7Pf0WIG6Q" name="targetComposition" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUt0oGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwTA42ulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwTA42ulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3tUXLPEeuY5rLP9v1Zgg" name="targetReferenceAggregation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_VWhPAGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tUnLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tUnLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
     </form>
     <table xmi:id="_IgnwEGujEeuWk7Pf0WIG6Q" name="Table">
@@ -494,20 +508,20 @@
       <components xsi:type="ui:DataField" xmi:id="_BwRLtGulEeuWk7Pf0WIG6Q" name="attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_6zQLsGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_BwRywWulEeuWk7Pf0WIG6Q" name="attribute_long" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_6zQywGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwRyxGulEeuWk7Pf0WIG6Q" name="targetReference" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUrYYGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwRyxWulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwRyxWulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwSZ0mulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUtNkGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ02ulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwSZ02ulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BwTA4GulEeuWk7Pf0WIG6Q" name="targetComposition" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_dUt0oGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BwTA4WulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BwTA4WulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3GRnLPEeuY5rLP9v1Zgg" name="targetReferenceAggregation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_VWhPAGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tUHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tUHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
       </components>
     </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_J3s3wGujEeuWk7Pf0WIG6Q" name="UnmappedInput" createable="false" updateable="false" deleteable="false">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_J3s3wGujEeuWk7Pf0WIG6Q" name="UnmappedParameter" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_04uRgGukEeuWk7Pf0WIG6Q" lower="0" upper="1" name="targetInfoSingle" target="_MdYrIGukEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
       <inherited xmi:id="_04vfoGukEeuWk7Pf0WIG6Q"/>
     </relations>
@@ -564,16 +578,16 @@
       <components xsi:type="ui:TabBar" xmi:id="_iA0W0HT5EeuSpJ1EvsVdpw" name="tabBar" label="TabBar" col="4" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_ilXOUHT5EeuSpJ1EvsVdpw" name="group" label="RELATIONS" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3tVXLPEeuY5rLP9v1Zgg" name="targetInfoDerived" label="DERIVED MANY" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_rn88cHLFEeuY5rLP9v1Zgg" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_mp3tVnLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_mp3tVnLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3tWXLPEeuY5rLP9v1Zgg" name="targetInfoDerivedSingle" label="DERIVED SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_xAdSMHLFEeuY5rLP9v1Zgg" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_mp4UYHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_mp4UYHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_ALY4lWulEeuWk7Pf0WIG6Q" name="targetInfo" label="TRANSIENT MANY" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_2eMagGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_ALY4lmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_ALY4lmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_ALY4kWulEeuWk7Pf0WIG6Q" name="targetInfoSingle" label="TRANSIENT SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_04uRgGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_ALY4kmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_ALY4kmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
         </tabs>
         <tabs xmi:id="_i-7k4HT5EeuSpJ1EvsVdpw" name="group_2" label="ATTRIBUTES" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -620,20 +634,20 @@
       <components xsi:type="ui:DataField" xmi:id="_ALYRmmulEeuWk7Pf0WIG6Q" name="attribute_timestamp" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DHG4QGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_ALYRnWulEeuWk7Pf0WIG6Q" name="attribute_url" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_DHJUgGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_ALYRoGulEeuWk7Pf0WIG6Q" name="targetInfoSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_04uRgGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_ALY4kGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ALY4kGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_ALY4k2ulEeuWk7Pf0WIG6Q" name="targetInfo" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_2eMagGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_ALY4lGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ALY4lGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3tU3LPEeuY5rLP9v1Zgg" name="targetInfoDerived" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_rn88cHLFEeuY5rLP9v1Zgg" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tVHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tVHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp3tV3LPEeuY5rLP9v1Zgg" name="targetInfoDerivedSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_xAdSMHLFEeuY5rLP9v1Zgg" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tWHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp3tWHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
     </view>
   </elements>
-  <elements xsi:type="structure:TransferObjectType" xmi:id="_Lr71gGujEeuWk7Pf0WIG6Q" name="MappedInput" createable="false" updateable="false" deleteable="false">
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_Lr71gGujEeuWk7Pf0WIG6Q" name="MappedParameter" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ilCewGukEeuWk7Pf0WIG6Q" lower="0" upper="-1" name="targetReference" target="_MdYrIGukEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_dUrYYGukEeuWk7Pf0WIG6Q" getterExpression="">
       <inherited xmi:id="_ilDs4GukEeuWk7Pf0WIG6Q"/>
     </relations>
@@ -715,40 +729,40 @@
       <components xsi:type="ui:TabBar" xmi:id="_zZuqwHT2EeuSpJ1EvsVdpw" name="tabBar" label="TabBar" col="12" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_08-mMHT2EeuSpJ1EvsVdpw" name="group" label="RELATIONS" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:TabularReferenceField" xmi:id="_mp4UY3LPEeuY5rLP9v1Zgg" name="derivedMany" label="DERIVED AGGREGATION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_TpmjcG-EEeur2uOY08YbYQ" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_mp4UZHLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_mp4UZHLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CnarAHT5EeuSpJ1EvsVdpw" name="derivedSingle" label="DERIVED AGGREGATION SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_RrEs4HT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CnarAXT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CnarAXT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CnbSEnT5EeuSpJ1EvsVdpw" name="mappedDerivedMany" label="MAPPED DERIVED MANY" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vzFCQHT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CnbSE3T5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CnbSE3T5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CnarBHT5EeuSpJ1EvsVdpw" name="mappedDerivedSingle" label="MAPPED DERIVED SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_rmz2IHT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CnarBXT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CnarBXT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_J3IrMG0QEeuhz9D-hMOdTA" name="transientSingle" label="SINGLE TRANSIENT" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Sc5ckG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_J3IrMW0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_J3IrMW0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_J3JSQW0QEeuhz9D-hMOdTA" name="transientCollection" label="MANY TRANSIENT" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Xxs-EG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_J3JSQm0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_J3JSQm0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_BUU2l2ulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" label="SINGLE COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilH-UWukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2mGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2mGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_BUU2k2ulEeuWk7Pf0WIG6Q" name="targetComposition" label="MANY COMPOSITION" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilFiEGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2lGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2lGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CnZc4HT5EeuSpJ1EvsVdpw" name="targetReferenceAggregationSingle" label="STORED ASSOCIATION AGGREGATION SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vnujUHT3EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CnZc4XT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CnZc4XT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_J3JSRW0QEeuhz9D-hMOdTA" name="targetReferenceAggregation" label="STORED ASSOCIATION AGGREGATION MANY" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_7JH-oG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_J3J5UG0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_J3J5UG0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_CnaD8nT5EeuSpJ1EvsVdpw" name="targetReferenceSingle" label="STORED ASSOCIATION SINGLE" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vnxmoXT3EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_CnaD83T5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_CnaD83T5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_BUUPiGulEeuWk7Pf0WIG6Q" name="targetReference" label="STORED ASSOCIATION MANY" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilCewGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2kGulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_BUU2kGulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
           </components>
         </tabs>
         <tabs xmi:id="_1TC80HT2EeuSpJ1EvsVdpw" name="group_2" label="ATTRIBUTES" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
@@ -783,25 +797,25 @@
     </table>
     <view xmi:id="_LsLGEGujEeuWk7Pf0WIG6Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:TabularReferenceField" xmi:id="_mp4UYXLPEeuY5rLP9v1Zgg" name="derivedMany" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_TpmjcG-EEeur2uOY08YbYQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_mp4UYnLPEeuY5rLP9v1Zgg" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_mp4UYnLPEeuY5rLP9v1Zgg" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_J3JSQ20QEeuhz9D-hMOdTA" name="targetReferenceAggregation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_7JH-oG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_J3JSRG0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_J3JSRG0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_J3IrMm0QEeuhz9D-hMOdTA" name="transientCollection" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Xxs-EG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_J3JSQG0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_J3JSQG0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_J3HdEG0QEeuhz9D-hMOdTA" name="transientSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_Sc5ckG0PEeuhz9D-hMOdTA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_J3IEIG0QEeuhz9D-hMOdTA" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_J3IEIG0QEeuhz9D-hMOdTA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BUU2lWulEeuWk7Pf0WIG6Q" name="targetCompositionSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilH-UWukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BUU2lmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BUU2lmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BUU2kWulEeuWk7Pf0WIG6Q" name="targetComposition" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilFiEGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BUU2kmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BUU2kmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_BUUPhmulEeuWk7Pf0WIG6Q" name="targetReference" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_ilCewGukEeuWk7Pf0WIG6Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BUUPh2ulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_BUUPh2ulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:DataField" xmi:id="_BURzQGulEeuWk7Pf0WIG6Q" name="attribute_float" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-WrPIGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_BUSaUmulEeuWk7Pf0WIG6Q" name="attribute_text" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-WsdQGujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -816,50 +830,80 @@
       <components xsi:type="ui:DataField" xmi:id="_BUUPgGulEeuWk7Pf0WIG6Q" name="attribute_double" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-Wyj4GujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_BUUPg2ulEeuWk7Pf0WIG6Q" name="attribute_date" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-WzK8GujEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CnY10HT5EeuSpJ1EvsVdpw" name="targetReferenceAggregationSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vnujUHT3EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CnY10XT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CnY10XT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CnaD8HT5EeuSpJ1EvsVdpw" name="targetReferenceSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vnxmoXT3EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CnaD8XT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CnaD8XT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CnaD9HT5EeuSpJ1EvsVdpw" name="derivedSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_RrEs4HT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CnaD9XT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CnaD9XT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CnarAnT5EeuSpJ1EvsVdpw" name="mappedDerivedSingle" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_rmz2IHT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CnarA3T5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CnarA3T5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_CnbSEHT5EeuSpJ1EvsVdpw" name="mappedDerivedMany" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_vzFCQHT4EeuSpJ1EvsVdpw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_CnbSEXT5EeuSpJ1EvsVdpw" name="attribute_name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_CnbSEXT5EeuSpJ1EvsVdpw" name="name" label="attribute_name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
       </components>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_K-9lUGukEeuWk7Pf0WIG6Q" name="Target" createable="true" updateable="true" deleteable="true">
-    <attributes xsi:type="structure:DataMember" xmi:id="_XCm9YGukEeuWk7Pf0WIG6Q" name="attribute_name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_XCm9YGukEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_XCm9YGukEeuWk7Pf0WIG6Q" name="name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_XCm9YGukEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_XCm9YWukEeuWk7Pf0WIG6Q"/>
     </attributes>
     <mapping xmi:id="_K--MYGukEeuWk7Pf0WIG6Q" target="_K-9lUGukEeuWk7Pf0WIG6Q"/>
     <form xmi:id="_K_VYwGukEeuWk7Pf0WIG6Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_eGpNUGxTEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_eGpNUGxTEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_K_dUkGukEeuWk7Pf0WIG6Q" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_eGpNUWxTEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_eGpNUWxTEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q"/>
     </table>
     <view xmi:id="_K_M14GukEeuWk7Pf0WIG6Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_eGjtwGxTEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_eGjtwGxTEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_XCm9YGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_MdYrIGukEeuWk7Pf0WIG6Q" name="TargetInfo" createable="true" updateable="true" deleteable="true">
-    <attributes xsi:type="structure:DataMember" xmi:id="_X9ppUGukEeuWk7Pf0WIG6Q" name="attribute_name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_XCm9YGukEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_X9ppUGukEeuWk7Pf0WIG6Q" name="name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_XCm9YGukEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_X9qQYGukEeuWk7Pf0WIG6Q"/>
     </attributes>
     <mapping xmi:id="_Md5ogGukEeuWk7Pf0WIG6Q" target="_K-9lUGukEeuWk7Pf0WIG6Q"/>
     <form xmi:id="_MdsNIGukEeuWk7Pf0WIG6Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_Ax--gWulEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_Ax--gWulEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_Mdy60GukEeuWk7Pf0WIG6Q" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_Ax--gmulEeuWk7Pf0WIG6Q" name="attribute_name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_Ax--gmulEeuWk7Pf0WIG6Q" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q"/>
     </table>
     <view xmi:id="_MdjqQGukEeuWk7Pf0WIG6Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_Ax--gGulEeuWk7Pf0WIG6Q" name="attribute_name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_Ax--gGulEeuWk7Pf0WIG6Q" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_X9ppUGukEeuWk7Pf0WIG6Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_rL3sEHX0EeuaoqmsiqQH9w" name="TestOutputs" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_rMUYAHX0EeuaoqmsiqQH9w" name="name" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_DprPQGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_rMYCYHX0EeuaoqmsiqQH9w"/>
+    </attributes>
+    <mapping xmi:id="_rMSi0HX0EeuaoqmsiqQH9w" target="_9v6mkGuiEeuWk7Pf0WIG6Q"/>
+    <operations xmi:id="_So-IkHX1EeuaoqmsiqQH9w" name="actionUnmappedOutput" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="actionUnmappedOutput" initializer="false">
+      <output xmi:id="_So_9wHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_J3s3wGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_So_WsHX1EeuaoqmsiqQH9w"/>
+    </operations>
+    <operations xmi:id="_SpBy8HX1EeuaoqmsiqQH9w" name="actionEntityOutput" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="actionEntityOutput" initializer="false">
+      <output xmi:id="_SpEPMHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_GvUxkGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_SpDBEHX1EeuaoqmsiqQH9w"/>
+    </operations>
+    <operations xmi:id="_SpGEYHX1EeuaoqmsiqQH9w" name="actionMappedOutput" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="actionMappedOutput" initializer="false">
+      <output xmi:id="_SpIgoHX1EeuaoqmsiqQH9w" lower="0" upper="1" name="output" target="_Lr71gGujEeuWk7Pf0WIG6Q" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_SpHSgHX1EeuaoqmsiqQH9w"/>
+    </operations>
+    <form xmi:id="_rMIKwHX0EeuaoqmsiqQH9w" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_mdBhcHZvEeuLtKcT3M1Jtg" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_rMUYAHX0EeuaoqmsiqQH9w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_rMNqUHX0EeuaoqmsiqQH9w" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_mdD9sHZvEeuLtKcT3M1Jtg" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_rMUYAHX0EeuaoqmsiqQH9w"/>
+    </table>
+    <view xmi:id="_rMCrMHX0EeuaoqmsiqQH9w" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_mc8B4HZvEeuLtKcT3M1Jtg" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_rMUYAHX0EeuaoqmsiqQH9w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_mdHoEHZvEeuLtKcT3M1Jtg" name="actionUnmappedOutput" label="Output is Unmapped Transfer Object" iconName="memory" col="4" stretch="NONE" row="1" fit="LOOSE" operation="actionUnmappedOutput"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_mdJdQHZvEeuLtKcT3M1Jtg" name="actionEntityOutput" label="Output is Entity Type" iconName="fingerprint" col="4" stretch="NONE" row="1" fit="LOOSE" operation="actionEntityOutput"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_mdKrYHZvEeuLtKcT3M1Jtg" name="actionMappedOutput" label="Output is Mapped Transfer Object" iconName="map" col="4" stretch="NONE" row="1" fit="LOOSE" operation="actionMappedOutput"/>
     </view>
   </elements>
   <annotations xmi:id="_8biOLmuiEeuWk7Pf0WIG6Q" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
