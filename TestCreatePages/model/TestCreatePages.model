@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_Y11LoHtUEeusor6jyLynzw" name="TestCreatePages" metaVersion="1.1.0.20210222_143031_8fbe169_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_Y11LoHtUEeusor6jyLynzw" name="TestCreatePages" metaVersion="1.1.0.20210211_165038_3bce12f_develop">
   <elements xsi:type="namespace:Package" xmi:id="_Y11LoXtUEeusor6jyLynzw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_Y11LontUEeusor6jyLynzw" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_Y11Lo3tUEeusor6jyLynzw" name="Long" precision="18"/>
@@ -221,6 +221,9 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_f89UcHtWEeusor6jyLynzw" lower="1" upper="1" name="competence" target="_OIRx4HtWEeusor6jyLynzw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_-Wde8HtVEeusor6jyLynzw" getterExpression="">
       <inherited xmi:id="_f8_JoHtWEeusor6jyLynzw"/>
     </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_VaexIHw7EeuigZAP-Q9mJA" lower="0" upper="-1" name="projects" target="_QdboUHw7EeuigZAP-Q9mJA" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_I704EHw7EeuigZAP-Q9mJA" getterExpression="">
+      <inherited xmi:id="_VaexIXw7EeuigZAP-Q9mJA"/>
+    </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_LX3N0HtYEeusor6jyLynzw" name="level" dataType="_-hexQHtXEeusor6jyLynzw" defaultExpression="" binding="_JvmPgHtYEeusor6jyLynzw" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_LX5qEHtYEeusor6jyLynzw"/>
     </attributes>
@@ -234,6 +237,9 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_oA1ZYHtYEeusor6jyLynzw" name="competence" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_f89UcHtWEeusor6jyLynzw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_oA2ngHtYEeusor6jyLynzw" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_172NoHtWEeusor6jyLynzw"/>
       </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_4jDn8nw8EeuigZAP-Q9mJA" name="projects" iconName="table_rows" col="12" stretch="NONE" row="5" fit="LOOSE" relationFeature="_VaexIHw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_4jDn83w8EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_bkHo4Hw7EeuigZAP-Q9mJA"/>
+      </components>
     </form>
     <table xmi:id="_15HfMHtVEeusor6jyLynzw" name="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_oAroYHtYEeusor6jyLynzw" name="level" label="level" iconName="list" visible="true" dataFeature="_LX3N0HtYEeusor6jyLynzw"/>
@@ -245,12 +251,18 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_oAxvAHtYEeusor6jyLynzw" name="competence" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_f89UcHtWEeusor6jyLynzw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_oAzkMHtYEeusor6jyLynzw" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_172NoHtWEeusor6jyLynzw"/>
       </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_4jDn8Hw8EeuigZAP-Q9mJA" name="projects" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_VaexIHw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_4jDn8Xw8EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_bkHo4Hw7EeuigZAP-Q9mJA"/>
+      </components>
     </view>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_4DTe0HtVEeusor6jyLynzw" name="entities">
     <elements xsi:type="structure:EntityType" xmi:id="_aQ3mQHtUEeusor6jyLynzw" name="Skill" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_-Wde8HtVEeusor6jyLynzw" lower="1" upper="1" name="competence" target="_7wneEHtVEeusor6jyLynzw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_-WkMoHtVEeusor6jyLynzw" primary="true">
         <inherited xmi:id="_-WhwYHtVEeusor6jyLynzw"/>
+      </relations>
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_I704EHw7EeuigZAP-Q9mJA" lower="0" upper="-1" name="projects" target="_C0CacHw7EeuigZAP-Q9mJA" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_I704Enw7EeuigZAP-Q9mJA" primary="true">
+        <inherited xmi:id="_I704EXw7EeuigZAP-Q9mJA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JvmPgHtYEeusor6jyLynzw" name="level" dataType="_-hexQHtXEeusor6jyLynzw" defaultExpression="" binding="_JvmPgHtYEeusor6jyLynzw" getterExpression="" identifier="false" memberType="STORED">
         <inherited xmi:id="_JvorwHtYEeusor6jyLynzw"/>
@@ -261,6 +273,9 @@
         <components xsi:type="ui:TabularReferenceField" xmi:id="_oBA_kHtYEeusor6jyLynzw" name="competence" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_-Wde8HtVEeusor6jyLynzw" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_oBC0wHtYEeusor6jyLynzw" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_vWlJ0HtWEeusor6jyLynzw"/>
         </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_2MPhknw8EeuigZAP-Q9mJA" name="projects" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_I704EHw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_2MPhk3w8EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_FBE5wHw7EeuigZAP-Q9mJA"/>
+        </components>
       </form>
       <table xmi:id="_aRQn0HtUEeusor6jyLynzw" name="Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_oA8HEHtYEeusor6jyLynzw" name="level" label="level" iconName="list" visible="true" dataFeature="_JvmPgHtYEeusor6jyLynzw"/>
@@ -269,6 +284,9 @@
         <components xsi:type="ui:DataField" xmi:id="_oA4csHtYEeusor6jyLynzw" name="level" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_JvmPgHtYEeusor6jyLynzw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_oA9VMHtYEeusor6jyLynzw" name="competence" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_-Wde8HtVEeusor6jyLynzw" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_oA_KYHtYEeusor6jyLynzw" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_vWlJ0HtWEeusor6jyLynzw"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_2MPhkHw8EeuigZAP-Q9mJA" name="projects" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_I704EHw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_2MPhkXw8EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_FBE5wHw7EeuigZAP-Q9mJA"/>
         </components>
       </view>
     </elements>
@@ -280,7 +298,7 @@
         <inherited xmi:id="_q70OsHtWEeusor6jyLynzw"/>
       </attributes>
       <mapping xmi:id="_oZGFMHtUEeusor6jyLynzw" target="_oZDo8HtUEeusor6jyLynzw"/>
-      <operations xmi:id="_sFjogHtXEeusor6jyLynzw" name="init" customImplementation="false" body="var TestCreatePages::entities::Competence competence1 = new TestCreatePages::entities::Competence(name = &quot;Java 8&quot;)&#xA;var TestCreatePages::entities::Competence competence2 = new TestCreatePages::entities::Competence(name = &quot;Java 9&quot;)&#xA;var TestCreatePages::entities::Competence competence3 = new TestCreatePages::entities::Competence(name = &quot;Java 11&quot;)&#xA;&#xA;var TestCreatePages::entities::Professional p1 = new TestCreatePages::entities::Professional(name = &quot;John&quot;)&#xA;var TestCreatePages::entities::Professional p2 = new TestCreatePages::entities::Professional(name = &quot;Jane&quot;)&#xA;var TestCreatePages::entities::Professional p3 = new TestCreatePages::entities::Professional(name = &quot;Jessica&quot;)" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <operations xmi:id="_sFjogHtXEeusor6jyLynzw" name="init" customImplementation="false" body="var TestCreatePages::entities::Competence competence1 = new TestCreatePages::entities::Competence(name = &quot;Java 8&quot;)&#xA;var TestCreatePages::entities::Competence competence2 = new TestCreatePages::entities::Competence(name = &quot;Java 9&quot;)&#xA;var TestCreatePages::entities::Competence competence3 = new TestCreatePages::entities::Competence(name = &quot;Java 11&quot;)&#xA;&#xA;var TestCreatePages::entities::Project project1 = new TestCreatePages::entities::Project(name = &quot;Judo&quot;)&#xA;var TestCreatePages::entities::Project project2 = new TestCreatePages::entities::Project(name = &quot;Avon&quot;)&#xA;var TestCreatePages::entities::Project project3 = new TestCreatePages::entities::Project(name = &quot;Bathco&quot;)&#xA;&#xA;var TestCreatePages::entities::Professional p1 = new TestCreatePages::entities::Professional(name = &quot;John&quot;)&#xA;var TestCreatePages::entities::Professional p2 = new TestCreatePages::entities::Professional(name = &quot;Jane&quot;)&#xA;var TestCreatePages::entities::Professional p3 = new TestCreatePages::entities::Professional(name = &quot;Jessica&quot;)" stateful="true" operationType="STATIC" binding="" initializer="true">
         <inherited xmi:id="_sFmEwHtXEeusor6jyLynzw"/>
       </operations>
       <form xmi:id="_oZUHoHtUEeusor6jyLynzw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -324,6 +342,30 @@
         </components>
       </view>
     </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_C0CacHw7EeuigZAP-Q9mJA" name="Project" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_I704Enw7EeuigZAP-Q9mJA" lower="0" upper="-1" name="skills" target="_aQ3mQHtUEeusor6jyLynzw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_I704EHw7EeuigZAP-Q9mJA" primary="false">
+        <inherited xmi:id="_I704E3w7EeuigZAP-Q9mJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_FBE5wHw7EeuigZAP-Q9mJA" name="name" dataType="_Y11LontUEeusor6jyLynzw" defaultExpression="" binding="_FBE5wHw7EeuigZAP-Q9mJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_FBE5wXw7EeuigZAP-Q9mJA"/>
+      </attributes>
+      <mapping xmi:id="_C0DBgHw7EeuigZAP-Q9mJA" target="_C0CacHw7EeuigZAP-Q9mJA"/>
+      <form xmi:id="_C0KWQHw7EeuigZAP-Q9mJA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_z-1O0Xw8EeuigZAP-Q9mJA" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_FBE5wHw7EeuigZAP-Q9mJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_z-1O1Xw8EeuigZAP-Q9mJA" name="skills" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_I704Enw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_z-1O1nw8EeuigZAP-Q9mJA" name="level" label="level" iconName="list" visible="true" dataFeature="_JvmPgHtYEeusor6jyLynzw"/>
+        </components>
+      </form>
+      <table xmi:id="_C0NZkHw7EeuigZAP-Q9mJA" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_z-1O0nw8EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_FBE5wHw7EeuigZAP-Q9mJA"/>
+      </table>
+      <view xmi:id="_C0Gr4Hw7EeuigZAP-Q9mJA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_z-1O0Hw8EeuigZAP-Q9mJA" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_FBE5wHw7EeuigZAP-Q9mJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_z-1O03w8EeuigZAP-Q9mJA" name="skills" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_I704Enw7EeuigZAP-Q9mJA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_z-1O1Hw8EeuigZAP-Q9mJA" name="level" label="level" iconName="list" visible="true" dataFeature="_JvmPgHtYEeusor6jyLynzw"/>
+        </components>
+      </view>
+    </elements>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_OIRx4HtWEeusor6jyLynzw" name="Competence" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_172NoHtWEeusor6jyLynzw" name="name" dataType="_Y11LontUEeusor6jyLynzw" defaultExpression="" binding="_vWlJ0HtWEeusor6jyLynzw" getterExpression="" identifier="false" memberType="MAPPED">
@@ -346,6 +388,21 @@
     <members xmi:id="_Fi93AHtYEeusor6jyLynzw" name="SENIOR" ordinal="3"/>
     <members xmi:id="_GQIfAHtYEeusor6jyLynzw" name="MEDIOR" ordinal="4"/>
     <members xmi:id="_G7FggHtYEeusor6jyLynzw" name="EXPERT" ordinal="5"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_QdboUHw7EeuigZAP-Q9mJA" name="Project" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_bkHo4Hw7EeuigZAP-Q9mJA" name="name" dataType="_Y11LontUEeusor6jyLynzw" defaultExpression="" binding="_FBE5wHw7EeuigZAP-Q9mJA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_bkHo4Xw7EeuigZAP-Q9mJA"/>
+    </attributes>
+    <mapping xmi:id="_RyIKYHw7EeuigZAP-Q9mJA" target="_C0CacHw7EeuigZAP-Q9mJA"/>
+    <form xmi:id="_QdjkIHw7EeuigZAP-Q9mJA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_iVB8AHw7EeuigZAP-Q9mJA" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_bkHo4Hw7EeuigZAP-Q9mJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_QdmncHw7EeuigZAP-Q9mJA" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_j5c8IHw7EeuigZAP-Q9mJA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_bkHo4Hw7EeuigZAP-Q9mJA"/>
+    </table>
+    <view xmi:id="_Qdgg0Hw7EeuigZAP-Q9mJA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_fhYvsHw7EeuigZAP-Q9mJA" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_bkHo4Hw7EeuigZAP-Q9mJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
   </elements>
   <annotations xmi:id="_Y11MPntUEeusor6jyLynzw" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_Y11MP3tUEeusor6jyLynzw" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
