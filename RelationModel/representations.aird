@@ -20,7 +20,7 @@
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/RelationModel.model#_na3NMGE7EeuZyJfKYvJdKA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_niZYkWE7EeuZyJfKYvJdKA" name="RelationModel" repPath="#_niWVQGE7EeuZyJfKYvJdKA" changeId="3c8577af-fea5-4d68-aae7-f98de2bb1288">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_niZYkWE7EeuZyJfKYvJdKA" name="RelationModel" repPath="#_niWVQGE7EeuZyJfKYvJdKA" changeId="93e8975c-fc42-403a-8dd9-08db0a635cb4">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/RelationModel.model#_na3NMGE7EeuZyJfKYvJdKA"/>
       </ownedRepresentationDescriptors>
@@ -1591,7 +1591,7 @@
             <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@style"/>
           </ownedStyle>
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']"/>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_5jVU8mIsEeu5GemMBSQUsw" name="stored : Target [0..*]" visible="false" tooltipText=" &#xA; Name: stored &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_5jVU8mIsEeu5GemMBSQUsw" name="stored : Target [0..*]" visible="false" tooltipText=" &#xA; Name: stored &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4M34UGIsEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4M34UGIsEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_5jXKIGIsEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1599,13 +1599,13 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_7bg-kWIsEeu5GemMBSQUsw" name="storedComposition : Target [0..*]" visible="false" tooltipText=" &#xA; Name: storedComposition &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_7bg-kWIsEeu5GemMBSQUsw" name="storedComposition : Target [0..*]" visible="false" tooltipText=" &#xA; Name: storedComposition &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_6GeeQGIsEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_6GeeQGIsEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_7yZ0k2IsEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png" labelAlignment="LEFT" description="_7yZ0kWIsEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="__utSEWIsEeu5GemMBSQUsw" name="/derived : Target [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="__utSEWIsEeu5GemMBSQUsw" name="/derived : Target [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_-qElQGIsEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_-qElQGIsEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="__ut5IGIsEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1613,7 +1613,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_DfeN8mItEeu5GemMBSQUsw" name="target : Target [0..*]" visible="false" tooltipText=" &#xA; Name: target &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_DfeN8mItEeu5GemMBSQUsw" name="target : Target [0..*]" visible="false" tooltipText=" &#xA; Name: target &#xA; Target: RelationModel::entity::Target &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:TwoWayRelationMember" href="model/RelationModel.model#_CGV30GItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/RelationModel.model#_CGV30GItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_Dfe1AWItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png" labelAlignment="LEFT" description="_Dfe1AGItEeu5GemMBSQUsw" labelPosition="node"/>
@@ -1631,9 +1631,18 @@
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']"/>
         </ownedDiagramElements>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_yes0kGIsEeu5GemMBSQUsw" name="Target" tooltipText=" &#xA; Name: Target &#xA; Package: RelationModel::entity &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_bOrYxmIuEeu5GemMBSQUsw" incomingEdges="_5jaNcGIsEeu5GemMBSQUsw _7bkB5mIsEeu5GemMBSQUsw __uxjg2IsEeu5GemMBSQUsw _DfifZmItEeu5GemMBSQUsw _ebdTRGItEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
+      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_yes0kGIsEeu5GemMBSQUsw" name="Target" tooltipText=" &#xA; Name: Target &#xA; Package: RelationModel::entity &#xA; Abstract: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;" outgoingEdges="_bOrYxmIuEeu5GemMBSQUsw" incomingEdges="_5jaNcGIsEeu5GemMBSQUsw _7bkB5mIsEeu5GemMBSQUsw __uxjg2IsEeu5GemMBSQUsw _DfifZmItEeu5GemMBSQUsw _ebdTRGItEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
         <target xmi:type="structure:EntityType" href="model/RelationModel.model#_xQWLEGIsEeu5GemMBSQUsw"/>
         <semanticElements xmi:type="structure:EntityType" href="model/RelationModel.model#_xQWLEGIsEeu5GemMBSQUsw"/>
+        <decorations xmi:type="viewpoint:Decoration" uid="__-zIgZ6xEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='C_ClassCreateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="_AFipsZ6yEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='B_ClassUpdateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="_AKolEp6yEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='A_ClassDeleteable']"/>
+        </decorations>
         <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
         <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
         <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
@@ -1676,7 +1685,7 @@
             <ownedStyle xmi:type="diagram:Square" uid="_DfgDIGItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png" labelAlignment="LEFT" description="_Dfe1AGItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='RelationCompartment']/@subNodeMappings[name='Relation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_bOmgQWIuEeu5GemMBSQUsw" name="stored : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: stored &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_bOmgQWIuEeu5GemMBSQUsw" name="stored : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: stored &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_aXTr4GIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_aXTr4GIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_bOmgQmIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1696,9 +1705,18 @@
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@containerMappings[name='EntityType']/@subContainerMappings[name='OperationCompartment']"/>
         </ownedDiagramElements>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_RuJdsGIuEeu5GemMBSQUsw" name="EntityTarget" tooltipText=" &#xA; Name: EntityTarget &#xA; Package: RelationModel::entity &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" incomingEdges="_Tw5YoGIuEeu5GemMBSQUsw _UinwdGIuEeu5GemMBSQUsw _Xe9lzGIuEeu5GemMBSQUsw _bOrYxmIuEeu5GemMBSQUsw _cln9kGIuEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
+      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_RuJdsGIuEeu5GemMBSQUsw" name="EntityTarget" tooltipText=" &#xA; Name: EntityTarget &#xA; Package: RelationModel::entity &#xA; Abstract: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;" incomingEdges="_Tw5YoGIuEeu5GemMBSQUsw _UinwdGIuEeu5GemMBSQUsw _Xe9lzGIuEeu5GemMBSQUsw _bOrYxmIuEeu5GemMBSQUsw _cln9kGIuEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
         <target xmi:type="structure:EntityType" href="model/RelationModel.model#_Q7HeQGIuEeu5GemMBSQUsw"/>
         <semanticElements xmi:type="structure:EntityType" href="model/RelationModel.model#_Q7HeQGIuEeu5GemMBSQUsw"/>
+        <decorations xmi:type="viewpoint:Decoration" uid="_AnantZ6yEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='C_ClassCreateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="_AtTNQJ6yEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='B_ClassUpdateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="_A5ufsZ6yEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='A_ClassDeleteable']"/>
+        </decorations>
         <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
         <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
         <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
@@ -1748,7 +1766,7 @@
         </ownedDiagramElements>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_5jaNcGIsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;stored&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_5jaNcGIsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;stored&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4M34UGIsEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4M34UGIsEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_5jcCoGIsEeu5GemMBSQUsw" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1758,7 +1776,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_7bkB5mIsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;storedComposition&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_7bkB5mIsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;storedComposition&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_6GeeQGIsEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_6GeeQGIsEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_7ycQ02IsEeu5GemMBSQUsw" description="_7ycQ0GIsEeu5GemMBSQUsw" sourceArrow="FillDiamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1767,7 +1785,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__uxjg2IsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__uxjg2IsEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_-qElQGIsEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_-qElQGIsEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="__uxjh2IsEeu5GemMBSQUsw" description="__uxjhGIsEeu5GemMBSQUsw" lineStyle="dash" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1776,7 +1794,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_DfifZmItEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" beginLabel="[0..1]&#xA;container&#xA;" endLabel="[0..*]&#xA;target&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_DfifZmItEeu5GemMBSQUsw" sourceNode="_wwipoGIsEeu5GemMBSQUsw" targetNode="_yes0kGIsEeu5GemMBSQUsw" beginLabel="[0..1]&#xA;container&#xA;" endLabel="[0..*]&#xA;target&#xA;{C,U,D}">
       <target xmi:type="structure:TwoWayRelationMember" href="model/RelationModel.model#_CGV30GItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/RelationModel.model#_CGV30GItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/RelationModel.model#_CGWe4WItEeu5GemMBSQUsw"/>
@@ -1949,19 +1967,19 @@
             <ownedStyle xmi:type="diagram:Square" uid="_bu9QwWItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_hYHRoWItEeu5GemMBSQUsw" name="transientAggregationToMapped : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: transientAggregationToMapped &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_hYHRoWItEeu5GemMBSQUsw" name="transientAggregationToMapped : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: transientAggregationToMapped &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_fbnvwGItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_fbnvwGItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_hYHRomItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_q2eCcWItEeu5GemMBSQUsw" name="/derivedAggregation : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derivedAggregation &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_q2eCcWItEeu5GemMBSQUsw" name="/derivedAggregation : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derivedAggregation &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_pDPxUGItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_pDPxUGItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_q2eCcmItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_s9pxYWItEeu5GemMBSQUsw" name="/derived : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_s9pxYWItEeu5GemMBSQUsw" name="/derived : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_r0ei0GItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_r0ei0GItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_s9pxYmItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1969,7 +1987,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_vAd9s2ItEeu5GemMBSQUsw" name="mapped : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_vAd9s2ItEeu5GemMBSQUsw" name="mapped : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_t-zFUGItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_t-zFUGItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_xXxzUmItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1977,7 +1995,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_5xB9RWItEeu5GemMBSQUsw" name="mapped2 : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped2 &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_5xB9RWItEeu5GemMBSQUsw" name="mapped2 : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped2 &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4MV3YGItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4MV3YGItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_5xB9RmItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -1985,13 +2003,13 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_8UTyVmItEeu5GemMBSQUsw" name="mapped3 : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped3 &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_8UTyVmItEeu5GemMBSQUsw" name="mapped3 : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped3 &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_7ZYbIGItEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_7ZYbIGItEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="__oRddWItEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_BPcPlGIuEeu5GemMBSQUsw" name="mappedTarget : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mappedTarget &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_BPcPlGIuEeu5GemMBSQUsw" name="mappedTarget : MappedTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mappedTarget &#xA; Target: RelationModel::transferObject::MappedTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ArAs0GIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ArAs0GIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_BPcPlWIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
@@ -2009,9 +2027,18 @@
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']"/>
         </ownedDiagramElements>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_ea1BIGItEeu5GemMBSQUsw" name="MappedTarget" tooltipText=" &#xA; Name: MappedTarget &#xA; Package: RelationModel::transferObject &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_ebdTRGItEeu5GemMBSQUsw _Tw5YoGIuEeu5GemMBSQUsw _UinwdGIuEeu5GemMBSQUsw _Xe9lzGIuEeu5GemMBSQUsw _cln9kGIuEeu5GemMBSQUsw" incomingEdges="_hYNYRGItEeu5GemMBSQUsw _q2kJFGItEeu5GemMBSQUsw _s9vQ-GItEeu5GemMBSQUsw _vAkrYGItEeu5GemMBSQUsw _5xJSBGItEeu5GemMBSQUsw _8UagCmItEeu5GemMBSQUsw _BPjkWGIuEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
+      <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_ea1BIGItEeu5GemMBSQUsw" name="MappedTarget" tooltipText=" &#xA; Name: MappedTarget &#xA; Package: RelationModel::transferObject &#xA; Abstract: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;" outgoingEdges="_ebdTRGItEeu5GemMBSQUsw _Tw5YoGIuEeu5GemMBSQUsw _UinwdGIuEeu5GemMBSQUsw _Xe9lzGIuEeu5GemMBSQUsw _cln9kGIuEeu5GemMBSQUsw" incomingEdges="_hYNYRGItEeu5GemMBSQUsw _q2kJFGItEeu5GemMBSQUsw _s9vQ-GItEeu5GemMBSQUsw _vAkrYGItEeu5GemMBSQUsw _5xJSBGItEeu5GemMBSQUsw _8UagCmItEeu5GemMBSQUsw _BPjkWGIuEeu5GemMBSQUsw" width="15" childrenPresentation="VerticalStack">
         <target xmi:type="structure:TransferObjectType" href="model/RelationModel.model#_chYMMGItEeu5GemMBSQUsw"/>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/RelationModel.model#_chYMMGItEeu5GemMBSQUsw"/>
+        <decorations xmi:type="viewpoint:Decoration" uid="_-9h4wZ6xEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='C_ClassCreateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="__EhRkZ6xEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='B_ClassUpdateable']"/>
+        </decorations>
+        <decorations xmi:type="viewpoint:Decoration" uid="__Zv6sJ6xEeukLq10_emylw">
+          <description xmi:type="description_3:MappingBasedDecoration" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@decorationDescriptionsSet/@decorationDescriptions[name='A_ClassDeleteable']"/>
+        </decorations>
         <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
         <arrangeConstraints>KEEP_SIZE</arrangeConstraints>
         <arrangeConstraints>KEEP_RATIO</arrangeConstraints>
@@ -2047,19 +2074,19 @@
             <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@style"/>
           </ownedStyle>
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']"/>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_Twxcx2IuEeu5GemMBSQUsw" name="transient : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: transient &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_Twxcx2IuEeu5GemMBSQUsw" name="transient : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: transient &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_TZEHYGIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_TZEHYGIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_TwyD0GIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_UifNmWIuEeu5GemMBSQUsw" name="/derivedAggregation : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derivedAggregation &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_UifNmWIuEeu5GemMBSQUsw" name="/derivedAggregation : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derivedAggregation &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ULxWsGIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ULxWsGIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_Uif0oGIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_Xe0b0WIuEeu5GemMBSQUsw" name="/derived : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_Xe0b0WIuEeu5GemMBSQUsw" name="/derived : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: derived &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: true &#xA; Create is allowed: false &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_WulRsGIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_WulRsGIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_Xe0b0mIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
@@ -2067,7 +2094,7 @@
             </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_clfat2IuEeu5GemMBSQUsw" name="mapped : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_clfat2IuEeu5GemMBSQUsw" name="mapped : EntityTarget [0..*]" visible="false" tooltipText=" &#xA; Name: mapped &#xA; Target: RelationModel::entity::EntityTarget &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_b1dE4GIuEeu5GemMBSQUsw"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_b1dE4GIuEeu5GemMBSQUsw"/>
             <ownedStyle xmi:type="diagram:Square" uid="_clfauGIuEeu5GemMBSQUsw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_KggAsmItEeu5GemMBSQUsw" labelPosition="node"/>
@@ -2128,7 +2155,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_q2kJFGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derivedAggregation&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_q2kJFGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derivedAggregation&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_pDPxUGItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_pDPxUGItEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_q2kJF2ItEeu5GemMBSQUsw" description="_q2kJFWItEeu5GemMBSQUsw" lineStyle="dash" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
@@ -2136,7 +2163,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s9vQ-GItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s9vQ-GItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_r0ei0GItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_r0ei0GItEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s9v4AmItEeu5GemMBSQUsw" description="_s9v4AGItEeu5GemMBSQUsw" lineStyle="dash" size="2" routingStyle="manhattan" strokeColor="238,201,142">
@@ -2144,7 +2171,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_vAkrYGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_vAkrYGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_t-zFUGItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_t-zFUGItEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_2fmBsmItEeu5GemMBSQUsw" description="_2fmBsGItEeu5GemMBSQUsw" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -2152,7 +2179,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_5xJSBGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped2&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_5xJSBGItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped2&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4MV3YGItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_4MV3YGItEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_6WuEQGItEeu5GemMBSQUsw" description="_6WtdPGItEeu5GemMBSQUsw" sourceArrow="OutputFillClosedArrow" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -2160,7 +2187,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_8UagCmItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped3&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_8UagCmItEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped3&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_7ZYbIGItEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_7ZYbIGItEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="__oYLKmItEeu5GemMBSQUsw" description="__oYLKGItEeu5GemMBSQUsw" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -2168,7 +2195,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_BPjkWGIuEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mappedTarget&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_BPjkWGIuEeu5GemMBSQUsw" sourceNode="_O6Mk0GItEeu5GemMBSQUsw" targetNode="_ea1BIGItEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mappedTarget&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ArAs0GIuEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ArAs0GIuEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Bu82EGIuEeu5GemMBSQUsw" description="_Bu8PDGIuEeu5GemMBSQUsw" lineStyle="dash" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -2184,7 +2211,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_UinwdGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derivedAggregation&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_UinwdGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derivedAggregation&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ULxWsGIuEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_ULxWsGIuEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_UinwdWIuEeu5GemMBSQUsw" description="_q2kJFWItEeu5GemMBSQUsw" lineStyle="dash" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
@@ -2192,7 +2219,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Xe9lzGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Xe9lzGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;/derived&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_WulRsGIuEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_WulRsGIuEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Xe9lzWIuEeu5GemMBSQUsw" description="_s9v4AGItEeu5GemMBSQUsw" lineStyle="dash" size="2" routingStyle="manhattan" strokeColor="238,201,142">
@@ -2200,7 +2227,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_bOrYxmIuEeu5GemMBSQUsw" sourceNode="_yes0kGIsEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;stored&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_bOrYxmIuEeu5GemMBSQUsw" sourceNode="_yes0kGIsEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;stored&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_aXTr4GIuEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_aXTr4GIuEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_bOrYx2IuEeu5GemMBSQUsw" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -2210,7 +2237,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_cln9kGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_cln9kGIuEeu5GemMBSQUsw" sourceNode="_ea1BIGItEeu5GemMBSQUsw" targetNode="_RuJdsGIuEeu5GemMBSQUsw" endLabel="[0..*]&#xA;mapped&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_b1dE4GIuEeu5GemMBSQUsw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/RelationModel.model#_b1dE4GIuEeu5GemMBSQUsw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_dGB7_GIuEeu5GemMBSQUsw" description="__oYLKGItEeu5GemMBSQUsw" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
