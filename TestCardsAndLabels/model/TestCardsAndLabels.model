@@ -552,14 +552,14 @@
       <components xsi:type="ui:Placeholder" xmi:id="_Ct8w8JzyEeuVZLsVaXYbzA" name="placeholder" label="Placeholder" iconName="fingerprint" col="4" stretch="NONE" row="1" fit="LOOSE"/>
       <components xsi:type="ui:TabBar" xmi:id="_m26jMJzyEeuVZLsVaXYbzA" name="tabBar" label="TabBar" col="4" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_nZIfcJzyEeuVZLsVaXYbzA" name="group" label="Skills" iconName="star_rate" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_8Cd68JzyEeuVZLsVaXYbzA" name="skills" label="Skills" iconName="star_rate" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_NcO48JhaEeu7B-sCuQCMSQ" targetDefinedTabular="true" showIcon="false" showLabel="false" >
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_8Cd68JzyEeuVZLsVaXYbzA" name="skills" label="Skills" iconName="star_rate" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_NcO48JhaEeu7B-sCuQCMSQ" targetDefinedTabular="true">
             <columns xsi:type="ui:DataColumn" xmi:id="_8CfJEJzyEeuVZLsVaXYbzA" name="level" label="level" iconName="text_fields" visible="true" dataFeature="_99pEAJhZEeu7B-sCuQCMSQ"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_8CgXMJzyEeuVZLsVaXYbzA" name="approved" label="approved" iconName="check_box" visible="true" dataFeature="_99xm4ZhZEeu7B-sCuQCMSQ"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_8Cg-QJzyEeuVZLsVaXYbzA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_993tgphZEeu7B-sCuQCMSQ"/>
           </components>
         </tabs>
         <tabs xmi:id="_nxXZQJzyEeuVZLsVaXYbzA" name="group_2" label="Partners" iconName="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_-YePYJz6EeuVZLsVaXYbzA" name="cases" label="Cases" iconName="lightbulb" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_6rve8Jz6EeuVZLsVaXYbzA" targetDefinedTabular="true" showIcon="false" showLabel="false" >
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_-YePYJz6EeuVZLsVaXYbzA" name="cases" label="Cases" iconName="lightbulb" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_6rve8Jz6EeuVZLsVaXYbzA" targetDefinedTabular="true">
             <columns xsi:type="ui:DataColumn" xmi:id="_-Ye2cJz6EeuVZLsVaXYbzA" name="name" label="name" iconName="text_fields" visible="true" dataFeature="_1JO4oJz6EeuVZLsVaXYbzA"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_-Ye2cZz6EeuVZLsVaXYbzA" name="number" label="number" iconName="dialpad" visible="true" dataFeature="_363SwJz6EeuVZLsVaXYbzA"/>
           </components>
@@ -640,7 +640,7 @@
       <inherited xmi:id="_-YWqEJhZEeu7B-sCuQCMSQ"/>
     </attributes>
     <mapping xmi:id="_2C7QMJhZEeu7B-sCuQCMSQ" target="_K6_8AJg-Eeu7B-sCuQCMSQ"/>
-    <form xmi:id="_yZo1UJhZEeu7B-sCuQCMSQ" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_yZo1UJhZEeu7B-sCuQCMSQ" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true">
       <components xsi:type="ui:DataField" xmi:id="_yZ6ssJhaEeu7B-sCuQCMSQ" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-YTmwJhZEeu7B-sCuQCMSQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_yZuU4JhZEeu7B-sCuQCMSQ" name="Table">
