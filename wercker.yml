@@ -73,7 +73,7 @@ build:
     - script:
         name: Remove artifacts to avoid store maximum size error
         code: |-
-          find ${WERCKER_ROOT} -type d -name flutter-client -exec rm -rf {} \;
+          find ${WERCKER_ROOT} -type d -name flutter-client -prune -exec rm -rf {} \;
 
     - script:
       name: get github release attributes
