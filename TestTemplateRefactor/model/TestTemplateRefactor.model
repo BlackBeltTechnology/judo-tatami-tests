@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_776qkLM5EeuAo_tFE0RKHw" name="TestTemplateRefactor" metaVersion="1.1.0.20210427_130610_d959fc9_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_776qkLM5EeuAo_tFE0RKHw" name="TestTemplateRefactor" metaVersion="1.1.0.20210518_092550_db30c6a_develop">
   <elements xsi:type="namespace:Package" xmi:id="_776qkbM5EeuAo_tFE0RKHw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_776qkrM5EeuAo_tFE0RKHw" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_776qk7M5EeuAo_tFE0RKHw" name="Long" precision="18"/>
@@ -197,8 +197,8 @@
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_-nJaYLM8EeuAo_tFE0RKHw" name="Menu_3" showLabel="true" showIcon="true" hidden="false" access="_-nG-ILM8EeuAo_tFE0RKHw"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="__vRgELM8EeuAo_tFE0RKHw" name="Menu_4" showLabel="true" showIcon="true" hidden="false" access="__vPq4LM8EeuAo_tFE0RKHw"/>
   </elements>
-  <elements xsi:type="namespace:Package" xmi:id="_prET8LM6EeuAo_tFE0RKHw" name="shops">
-    <elements xsi:type="namespace:Package" xmi:id="_rVCicLM6EeuAo_tFE0RKHw" name="markets">
+  <elements xsi:type="namespace:Package" xmi:id="_prET8LM6EeuAo_tFE0RKHw" name="strange_packageName_shops">
+    <elements xsi:type="namespace:Package" xmi:id="_rVCicLM6EeuAo_tFE0RKHw" name="marketsOtherStrange_name_for_APackage">
       <elements xsi:type="structure:TransferObjectType" xmi:id="_infuELM7EeuAo_tFE0RKHw" name="OrganicMarket" createable="false" updateable="false" deleteable="false">
         <attributes xsi:type="structure:DataMember" xmi:id="_6-1FULM7EeuAo_tFE0RKHw" name="name" dataType="_776qkrM5EeuAo_tFE0RKHw" defaultExpression="" binding="_QzTTsLM7EeuAo_tFE0RKHw" getterExpression="" identifier="false" memberType="MAPPED">
           <inherited xmi:id="_6-4IoLM7EeuAo_tFE0RKHw"/>
@@ -230,6 +230,21 @@
           </table>
           <view xmi:id="_t2NpQLM7EeuAo_tFE0RKHw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
             <components xsi:type="ui:DataField" xmi:id="_AsLNMLM9EeuAo_tFE0RKHw" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_7VQBQLM7EeuAo_tFE0RKHw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          </view>
+        </elements>
+        <elements xsi:type="structure:TransferObjectType" xmi:id="_6_bE0MOaEeuIA62krtpcoQ" name="OrganicMarket" createable="false" updateable="false" deleteable="false">
+          <attributes xsi:type="structure:DataMember" xmi:id="_Ktv-4MObEeuIA62krtpcoQ" name="name" dataType="_776qkrM5EeuAo_tFE0RKHw" defaultExpression="" binding="_QzTTsLM7EeuAo_tFE0RKHw" getterExpression="" identifier="false" memberType="MAPPED">
+            <inherited xmi:id="_Kt1ecMObEeuIA62krtpcoQ"/>
+          </attributes>
+          <mapping xmi:id="_99Pg0MOaEeuIA62krtpcoQ" target="_PrXbQLM7EeuAo_tFE0RKHw"/>
+          <form xmi:id="_7AkUUMOaEeuIA62krtpcoQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+            <components xsi:type="ui:DataField" xmi:id="_TwntkMObEeuIA62krtpcoQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ktv-4MObEeuIA62krtpcoQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          </form>
+          <table xmi:id="_7Ay90MOaEeuIA62krtpcoQ" name="Table" showLabel="true" showIcon="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_TwsmEMObEeuIA62krtpcoQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ktv-4MObEeuIA62krtpcoQ"/>
+          </table>
+          <view xmi:id="_7APkMMOaEeuIA62krtpcoQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+            <components xsi:type="ui:DataField" xmi:id="_Twg_4MObEeuIA62krtpcoQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ktv-4MObEeuIA62krtpcoQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
           </view>
         </elements>
       </elements>
@@ -284,6 +299,9 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_T-nZILM7EeuAo_tFE0RKHw" lower="0" upper="-1" name="shops" target="_PrXbQLM7EeuAo_tFE0RKHw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_T-nZILM7EeuAo_tFE0RKHw" getterExpression="">
       <inherited xmi:id="_T-s4sLM7EeuAo_tFE0RKHw"/>
     </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GqlrcMObEeuIA62krtpcoQ" lower="0" upper="-1" name="shopName" target="_PrXbQLM7EeuAo_tFE0RKHw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_GqlrcMObEeuIA62krtpcoQ" getterExpression="">
+      <inherited xmi:id="_GqpV0MObEeuIA62krtpcoQ"/>
+    </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_S7knwLM7EeuAo_tFE0RKHw" name="name" dataType="_776qkrM5EeuAo_tFE0RKHw" defaultExpression="" binding="_S7knwLM7EeuAo_tFE0RKHw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_S7tKoLM7EeuAo_tFE0RKHw"/>
     </attributes>
@@ -293,6 +311,9 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_AspHQLM9EeuAo_tFE0RKHw" name="shops" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_T-nZILM7EeuAo_tFE0RKHw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_AsqVYLM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_QzTTsLM7EeuAo_tFE0RKHw"/>
       </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_TxM8YMObEeuIA62krtpcoQ" name="shopName" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_GqlrcMObEeuIA62krtpcoQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_TxSb8MObEeuIA62krtpcoQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_QzTTsLM7EeuAo_tFE0RKHw"/>
+      </components>
     </form>
     <table xmi:id="_R__JQLM7EeuAo_tFE0RKHw" name="Table" showLabel="true" showIcon="true">
       <columns xsi:type="ui:DataColumn" xmi:id="_AskOwLM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_S7knwLM7EeuAo_tFE0RKHw"/>
@@ -301,6 +322,9 @@
       <components xsi:type="ui:DataField" xmi:id="_AshLcLM9EeuAo_tFE0RKHw" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_S7knwLM7EeuAo_tFE0RKHw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_AsmD8LM9EeuAo_tFE0RKHw" name="shops" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_T-nZILM7EeuAo_tFE0RKHw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_AsnSELM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_QzTTsLM7EeuAo_tFE0RKHw"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_TxB9QMObEeuIA62krtpcoQ" name="shopName" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_GqlrcMObEeuIA62krtpcoQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_TxHc0MObEeuIA62krtpcoQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_QzTTsLM7EeuAo_tFE0RKHw"/>
       </components>
     </view>
   </elements>
@@ -356,6 +380,9 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_tbuQMLM8EeuAo_tFE0RKHw" lower="0" upper="-1" name="shops" target="_t2FtcLM7EeuAo_tFE0RKHw" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_T-nZILM7EeuAo_tFE0RKHw" getterExpression="">
       <inherited xmi:id="_tbu3QLM8EeuAo_tFE0RKHw"/>
     </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_-wVxsMOaEeuIA62krtpcoQ" lower="0" upper="-1" name="shops_strange_NameRelation" target="_6_bE0MOaEeuIA62krtpcoQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_GqlrcMObEeuIA62krtpcoQ" getterExpression="">
+      <inherited xmi:id="_-waDIMOaEeuIA62krtpcoQ"/>
+    </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_s6KbQLM8EeuAo_tFE0RKHw" name="name" dataType="_776qkrM5EeuAo_tFE0RKHw" defaultExpression="" binding="_S7knwLM7EeuAo_tFE0RKHw" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_s6KbQbM8EeuAo_tFE0RKHw"/>
     </attributes>
@@ -365,6 +392,9 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_AtHBULM9EeuAo_tFE0RKHw" name="shops" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_tbuQMLM8EeuAo_tFE0RKHw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_AtIPcLM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_7VQBQLM7EeuAo_tFE0RKHw"/>
       </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_TxhFcMObEeuIA62krtpcoQ" name="shops_strange_NameRelation" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_-wVxsMOaEeuIA62krtpcoQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_TxlW4MObEeuIA62krtpcoQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ktv-4MObEeuIA62krtpcoQ"/>
+      </components>
     </form>
     <table xmi:id="_YELD0LM8EeuAo_tFE0RKHw" name="Table" showLabel="true" showIcon="true">
       <columns xsi:type="ui:DataColumn" xmi:id="_AtCv4LM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_s6KbQLM8EeuAo_tFE0RKHw"/>
@@ -373,6 +403,9 @@
       <components xsi:type="ui:DataField" xmi:id="_As_skLM9EeuAo_tFE0RKHw" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_s6KbQLM8EeuAo_tFE0RKHw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_AtD-ALM9EeuAo_tFE0RKHw" name="shops" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_tbuQMLM8EeuAo_tFE0RKHw" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_AtFMILM9EeuAo_tFE0RKHw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_7VQBQLM7EeuAo_tFE0RKHw"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_TxXUcMObEeuIA62krtpcoQ" name="shops_strange_NameRelation" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_-wVxsMOaEeuIA62krtpcoQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Txc0AMObEeuIA62krtpcoQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ktv-4MObEeuIA62krtpcoQ"/>
       </components>
     </view>
   </elements>
