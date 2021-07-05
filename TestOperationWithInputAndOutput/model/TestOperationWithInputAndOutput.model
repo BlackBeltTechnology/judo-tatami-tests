@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_AC7MMMOhEeuX9bamZ9ySqw" name="TestOperationWithInputAndOutput" metaVersion="1.1.0.20210518_092550_db30c6a_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_AC7MMMOhEeuX9bamZ9ySqw" name="TestOperationWithInputAndOutput" metaVersion="1.1.0-SNAPSHOT">
   <elements xsi:type="namespace:Package" xmi:id="_AC7MMcOhEeuX9bamZ9ySqw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_AC7MMsOhEeuX9bamZ9ySqw" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_AC7MM8OhEeuX9bamZ9ySqw" name="Long" precision="18"/>
@@ -209,7 +209,7 @@
     </table>
     <view xmi:id="_BCLCsMOhEeuX9bamZ9ySqw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_HvBfwMOiEeuX9bamZ9ySqw" name="attribute" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_TnwdwMOhEeuX9bamZ9ySqw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:OperationForm" xmi:id="_HvKpsMOiEeuX9bamZ9ySqw" name="action" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="action"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_HvKpsMOiEeuX9bamZ9ySqw" name="action" label="action" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="action"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_BzZEQMOhEeuX9bamZ9ySqw" name="TransferObject" createable="false" updateable="false" deleteable="false">
@@ -230,7 +230,7 @@
     </table>
     <view xmi:id="_BzvCgMOhEeuX9bamZ9ySqw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_HvLQwMOiEeuX9bamZ9ySqw" name="attribute" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_UJnNoMOhEeuX9bamZ9ySqw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:OperationForm" xmi:id="_HvQJQMOiEeuX9bamZ9ySqw" name="action" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="action"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_HvQJQMOiEeuX9bamZ9ySqw" name="action" label="action" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="action"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_DUo0kMOhEeuX9bamZ9ySqw" name="Input" createable="false" updateable="false" deleteable="false">

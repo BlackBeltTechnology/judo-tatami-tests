@@ -14,8 +14,8 @@
     <properties>
         <modelFile>${project.basedir}/model/TestOperationInputs.model</modelFile>
         <modelName>TestOperationInputs</modelName>
-        <!--        <judo-tatami-version>1.1.0.20210222_034220_cf4fec65_develop</judo-tatami-version> -->
-
+        <!--<judo-tatami-version>1.1.0.20210702_223247_35d6a2b2_develop</judo-tatami-version>
+        <judo-tatami-client-version>1.1.0.20210701_231400_f361af1_develop</judo-tatami-client-version>-->
         <client-target-dir>${project.basedir}/flutter-client</client-target-dir>
         <client-project-name>${project.artifactId}</client-project-name>
         <client-generated-actors>*</client-generated-actors>
@@ -319,13 +319,13 @@
                             <dependency>
                                 <groupId>hu.blackbelt.judo.tatami</groupId>
                                 <artifactId>judo-tatami-esm2ui</artifactId>
-                                <version>${judo-tatami-version}</version>
+                                <version>${judo-tatami-client-version}</version>
                             </dependency>
 
                             <dependency>
                                 <groupId>hu.blackbelt.judo.tatami</groupId>
                                 <artifactId>judo-tatami-ui2client</artifactId>
-                                <version>${judo-tatami-version}</version>
+                                <version>${judo-tatami-client-version}</version>
                             </dependency>
 
                         </dependencies>
