@@ -331,7 +331,7 @@
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_p7aOkO-qEeueSOkXWf0RBQ" name="BankAccount" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_5ghiQO-qEeueSOkXWf0RBQ" lower="1" upper="1" name="bank" target="_tgDaAO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_5gaNgO-qEeueSOkXWf0RBQ" primary="false">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_5ghiQO-qEeueSOkXWf0RBQ" lower="0" upper="1" name="bank" target="_tgDaAO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_5gaNgO-qEeueSOkXWf0RBQ" primary="false">
       <inherited xmi:id="_5gj-gO-qEeueSOkXWf0RBQ"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_Ac-XAO-rEeueSOkXWf0RBQ" name="number" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;9999&quot;" binding="_Ac-XAO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
@@ -381,7 +381,7 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_rmEZkO-qEeueSOkXWf0RBQ" name="BankAccountInfo" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0U7xsO-rEeueSOkXWf0RBQ" lower="1" upper="1" name="bank" target="_vP_GkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_5ghiQO-qEeueSOkXWf0RBQ" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0U7xsO-rEeueSOkXWf0RBQ" lower="0" upper="1" name="bank" target="_vP_GkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_5ghiQO-qEeueSOkXWf0RBQ" getterExpression="">
       <inherited xmi:id="_0U_cEO-rEeueSOkXWf0RBQ"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_x_XBcO-rEeueSOkXWf0RBQ" name="credit" dataType="_Ti3fR--qEeueSOkXWf0RBQ" defaultExpression="true" binding="_PRMZQO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
