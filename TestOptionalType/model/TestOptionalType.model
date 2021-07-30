@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_Ti3fQO-qEeueSOkXWf0RBQ" name="TestOptionalType" metaVersion="1.1.0.20210623_162057_67f22ca_develop">
+  <elements xsi:type="namespace:Package" xmi:id="_Ti3fQe-qEeueSOkXWf0RBQ" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_Ti3fQu-qEeueSOkXWf0RBQ" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Ti3fQ--qEeueSOkXWf0RBQ" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Ti3fRO-qEeueSOkXWf0RBQ" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Ti3fRe-qEeueSOkXWf0RBQ" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Ti3fRu-qEeueSOkXWf0RBQ" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_Ti3fR--qEeueSOkXWf0RBQ" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_Ti3fSO-qEeueSOkXWf0RBQ" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_Ti3fSe-qEeueSOkXWf0RBQ" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:StringType" xmi:id="_Ti3fSu-qEeueSOkXWf0RBQ" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_Ti3fS--qEeueSOkXWf0RBQ" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_Ti3fTO-qEeueSOkXWf0RBQ" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_Ti3fTe-qEeueSOkXWf0RBQ" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$"/>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_Ti3fTu-qEeueSOkXWf0RBQ" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fT--qEeueSOkXWf0RBQ" name="Mass">
+      <units xmi:id="_Ti3fUO-qEeueSOkXWf0RBQ" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
+      <units xmi:id="_Ti3fUe-qEeueSOkXWf0RBQ" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
+      <units xmi:id="_Ti3fUu-qEeueSOkXWf0RBQ" name="dekagram" rateDividend="0.01" rateDivisor="1.0" symbol="dkg"/>
+      <units xmi:id="_Ti3fU--qEeueSOkXWf0RBQ" name="kilogram" rateDividend="1.0" rateDivisor="1.0" symbol="kg"/>
+      <units xmi:id="_Ti3fVO-qEeueSOkXWf0RBQ" name="quintal" rateDividend="100.0" rateDivisor="1.0" symbol="q"/>
+      <units xmi:id="_Ti3fVe-qEeueSOkXWf0RBQ" name="tonne" rateDividend="1000.0" rateDivisor="1.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fVu-qEeueSOkXWf0RBQ" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fV--qEeueSOkXWf0RBQ" name="millisecond" rateDividend="0.001" rateDivisor="1.0" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fWO-qEeueSOkXWf0RBQ" name="second" rateDividend="1.0" rateDivisor="1.0" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fWe-qEeueSOkXWf0RBQ" name="minute" rateDividend="60.0" rateDivisor="1.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fWu-qEeueSOkXWf0RBQ" name="hour" rateDividend="3600.0" rateDivisor="1.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fW--qEeueSOkXWf0RBQ" name="day" rateDividend="86400.0" rateDivisor="1.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_Ti3fXO-qEeueSOkXWf0RBQ" name="week" rateDividend="604800.0" rateDivisor="1.0" symbol=""/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fXe-qEeueSOkXWf0RBQ" name="Length">
+      <units xmi:id="_Ti3fXu-qEeueSOkXWf0RBQ" name="nanometre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nm"/>
+      <units xmi:id="_Ti3fX--qEeueSOkXWf0RBQ" name="micrometre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μm"/>
+      <units xmi:id="_Ti3fYO-qEeueSOkXWf0RBQ" name="millimetre" rateDividend="0.001" rateDivisor="1.0" symbol="mm"/>
+      <units xmi:id="_Ti3fYe-qEeueSOkXWf0RBQ" name="centimetre" rateDividend="0.01" rateDivisor="1.0" symbol="cm"/>
+      <units xmi:id="_Ti3fYu-qEeueSOkXWf0RBQ" name="decimetre" rateDividend="0.1" rateDivisor="1.0" symbol="dm"/>
+      <units xmi:id="_Ti3fY--qEeueSOkXWf0RBQ" name="metre" rateDividend="1.0" rateDivisor="1.0" symbol="m"/>
+      <units xmi:id="_Ti3fZO-qEeueSOkXWf0RBQ" name="kilometre" rateDividend="1000.0" rateDivisor="1.0" symbol="km"/>
+      <units xmi:id="_Ti3fZe-qEeueSOkXWf0RBQ" name="inch" rateDividend="0.0254" rateDivisor="1.0" symbol="&quot;"/>
+      <units xmi:id="_Ti3fZu-qEeueSOkXWf0RBQ" name="foot" rateDividend="0.3048" rateDivisor="1.0" symbol="ft"/>
+      <units xmi:id="_Ti3fZ--qEeueSOkXWf0RBQ" name="mile" rateDividend="1609.344" rateDivisor="1.0" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3faO-qEeueSOkXWf0RBQ" name="Temperature">
+      <units xmi:id="_Ti3fae-qEeueSOkXWf0RBQ" name="celsius" rateDividend="1.0" rateDivisor="1.0" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fau-qEeueSOkXWf0RBQ" name="Area">
+      <units xmi:id="_Ti3fa--qEeueSOkXWf0RBQ" name="squareMillimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mm²"/>
+      <units xmi:id="_Ti3fbO-qEeueSOkXWf0RBQ" name="squareCentimetre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="cm²"/>
+      <units xmi:id="_Ti3fbe-qEeueSOkXWf0RBQ" name="squareDecimetre" rateDividend="0.01" rateDivisor="1.0" symbol="dm²"/>
+      <units xmi:id="_Ti3fbu-qEeueSOkXWf0RBQ" name="squareMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m²"/>
+      <units xmi:id="_Ti3fb--qEeueSOkXWf0RBQ" name="hectare" rateDividend="10000.0" rateDivisor="1.0" symbol="ha"/>
+      <units xmi:id="_Ti3fcO-qEeueSOkXWf0RBQ" name="squareKilometre" rateDividend="1000000.0" rateDivisor="1.0" symbol="km²"/>
+      <terms xmi:id="_Ti3fce-qEeueSOkXWf0RBQ" exponent="2" unit="_Ti3fY--qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fcu-qEeueSOkXWf0RBQ" name="Volume">
+      <units xmi:id="_Ti3fc--qEeueSOkXWf0RBQ" name="cubicMillimetre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="mm³"/>
+      <units xmi:id="_Ti3fdO-qEeueSOkXWf0RBQ" name="cubicCentimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="cm³"/>
+      <units xmi:id="_Ti3fde-qEeueSOkXWf0RBQ" name="cubicDecimetre" rateDividend="0.001" rateDivisor="1.0" symbol="dm³"/>
+      <units xmi:id="_Ti3fdu-qEeueSOkXWf0RBQ" name="cubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m³"/>
+      <units xmi:id="_Ti3fd--qEeueSOkXWf0RBQ" name="millilitre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="ml"/>
+      <units xmi:id="_Ti3feO-qEeueSOkXWf0RBQ" name="centilitre" rateDividend="1.0E-5" rateDivisor="1.0" symbol="cl"/>
+      <units xmi:id="_Ti3fee-qEeueSOkXWf0RBQ" name="decilitre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="dl"/>
+      <units xmi:id="_Ti3feu-qEeueSOkXWf0RBQ" name="litre" rateDividend="0.001" rateDivisor="1.0" symbol="l"/>
+      <units xmi:id="_Ti3fe--qEeueSOkXWf0RBQ" name="hectolitre" rateDividend="0.1" rateDivisor="1.0" symbol="hl"/>
+      <terms xmi:id="_Ti3ffO-qEeueSOkXWf0RBQ" exponent="3" unit="_Ti3fY--qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3ffe-qEeueSOkXWf0RBQ" name="Velocity">
+      <units xmi:id="_Ti3ffu-qEeueSOkXWf0RBQ" name="kilometrePerHour" rateDividend="1.0" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_Ti3ff--qEeueSOkXWf0RBQ" name="metrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="m/s"/>
+      <terms xmi:id="_Ti3fgO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fY--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fge-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fgu-qEeueSOkXWf0RBQ" name="Acceleration">
+      <units xmi:id="_Ti3fg--qEeueSOkXWf0RBQ" name="metrePerSecondSquared" rateDividend="1.0" rateDivisor="1.0" symbol="m/s²"/>
+      <terms xmi:id="_Ti3fhO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3ff--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fhe-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fhu-qEeueSOkXWf0RBQ" name="Momentum">
+      <units xmi:id="_Ti3fh--qEeueSOkXWf0RBQ" name="kilogramMetrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="kg*m/s"/>
+      <terms xmi:id="_Ti3fiO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fU--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fie-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3ff--qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fiu-qEeueSOkXWf0RBQ" name="Force">
+      <units xmi:id="_Ti3fi--qEeueSOkXWf0RBQ" name="newton" rateDividend="1.0" rateDivisor="1.0" symbol="N"/>
+      <terms xmi:id="_Ti3fjO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fU--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fje-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fg--qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fju-qEeueSOkXWf0RBQ" name="Work">
+      <units xmi:id="_Ti3fj--qEeueSOkXWf0RBQ" name="joule" rateDividend="1.0" rateDivisor="1.0" symbol="J"/>
+      <units xmi:id="_Ti3fkO-qEeueSOkXWf0RBQ" name="kilojoule" rateDividend="1000.0" rateDivisor="1.0" symbol="kJ"/>
+      <units xmi:id="_Ti3fke-qEeueSOkXWf0RBQ" name="megajoule" rateDividend="1000000.0" rateDivisor="1.0" symbol="MJ"/>
+      <units xmi:id="_Ti3fku-qEeueSOkXWf0RBQ" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+      <units xmi:id="_Ti3fk--qEeueSOkXWf0RBQ" name="kilowatthour" rateDividend="3600000.0" rateDivisor="1.0" symbol="kWh"/>
+      <terms xmi:id="_Ti3flO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fi--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fle-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fY--qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3flu-qEeueSOkXWf0RBQ" name="Power">
+      <units xmi:id="_Ti3fl--qEeueSOkXWf0RBQ" name="watt" rateDividend="1.0" rateDivisor="1.0" symbol="W"/>
+      <units xmi:id="_Ti3fmO-qEeueSOkXWf0RBQ" name="kilowatt" rateDividend="1000.0" rateDivisor="1.0" symbol="kW"/>
+      <units xmi:id="_Ti3fme-qEeueSOkXWf0RBQ" name="megawatt" rateDividend="1000000.0" rateDivisor="1.0" symbol="MW"/>
+      <terms xmi:id="_Ti3fmu-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fj--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fm--qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fnO-qEeueSOkXWf0RBQ" name="Frequency">
+      <units xmi:id="_Ti3fne-qEeueSOkXWf0RBQ" name="hertz" rateDividend="1.0" rateDivisor="1.0" symbol="Hz"/>
+      <units xmi:id="_Ti3fnu-qEeueSOkXWf0RBQ" name="kilohertz" rateDividend="1000.0" rateDivisor="1.0" symbol="kHz"/>
+      <units xmi:id="_Ti3fn--qEeueSOkXWf0RBQ" name="megahertz" rateDividend="1000000.0" rateDivisor="1.0" symbol="Mhz"/>
+      <units xmi:id="_Ti3foO-qEeueSOkXWf0RBQ" name="gigahertz" rateDividend="1.0E9" rateDivisor="1.0" symbol="Ghz"/>
+      <terms xmi:id="_Ti3foe-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fou-qEeueSOkXWf0RBQ" name="Pressure">
+      <units xmi:id="_Ti3fo--qEeueSOkXWf0RBQ" name="pascal" rateDividend="1.0" rateDivisor="1.0" symbol="Pa"/>
+      <units xmi:id="_Ti3fpO-qEeueSOkXWf0RBQ" name="hectopascal" rateDividend="100.0" rateDivisor="1.0" symbol="hPa"/>
+      <terms xmi:id="_Ti3fpe-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fi--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fpu-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fbu-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fp--qEeueSOkXWf0RBQ" name="Density">
+      <units xmi:id="_Ti3fqO-qEeueSOkXWf0RBQ" name="kilogramPerCubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="kg/m³"/>
+      <units xmi:id="_Ti3fqe-qEeueSOkXWf0RBQ" name="gramPerCubicCentimetre" rateDividend="1000.0" rateDivisor="1.0" symbol="g/cm³"/>
+      <terms xmi:id="_Ti3fqu-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fU--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fq--qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fdu-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3frO-qEeueSOkXWf0RBQ" name="ElectricCurrent">
+      <units xmi:id="_Ti3fre-qEeueSOkXWf0RBQ" name="milliampere" rateDividend="0.001" rateDivisor="1.0" symbol="mA"/>
+      <units xmi:id="_Ti3fru-qEeueSOkXWf0RBQ" name="ampere" rateDividend="1.0" rateDivisor="1.0" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fr--qEeueSOkXWf0RBQ" name="ThermodynamicTemperature">
+      <units xmi:id="_Ti3fsO-qEeueSOkXWf0RBQ" name="kelvin" rateDividend="1.0" rateDivisor="1.0" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fse-qEeueSOkXWf0RBQ" name="AmountOfSubstance">
+      <units xmi:id="_Ti3fsu-qEeueSOkXWf0RBQ" name="mol" rateDividend="1.0" rateDivisor="1.0" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fs--qEeueSOkXWf0RBQ" name="LuminousIntensity">
+      <units xmi:id="_Ti3ftO-qEeueSOkXWf0RBQ" name="candela" rateDividend="1.0" rateDivisor="1.0" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fte-qEeueSOkXWf0RBQ" name="ElectricCharge">
+      <units xmi:id="_Ti3ftu-qEeueSOkXWf0RBQ" name="coulomb" rateDividend="1.0" rateDivisor="1.0" symbol="C"/>
+      <terms xmi:id="_Ti3ft--qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fru-qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fuO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fue-qEeueSOkXWf0RBQ" name="ElectricPotential">
+      <units xmi:id="_Ti3fuu-qEeueSOkXWf0RBQ" name="volt" rateDividend="1.0" rateDivisor="1.0" symbol="V"/>
+      <units xmi:id="_Ti3fu--qEeueSOkXWf0RBQ" name="kilovolt" rateDividend="1000.0" rateDivisor="1.0" symbol="kV"/>
+      <terms xmi:id="_Ti3fvO-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fj--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fve-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3ftu-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fvu-qEeueSOkXWf0RBQ" name="Capacitance">
+      <units xmi:id="_Ti3fv--qEeueSOkXWf0RBQ" name="pikofarad" rateDividend="1.0E-12" rateDivisor="1.0" symbol="pF"/>
+      <units xmi:id="_Ti3fwO-qEeueSOkXWf0RBQ" name="nanofarad" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nF"/>
+      <units xmi:id="_Ti3fwe-qEeueSOkXWf0RBQ" name="microfarad" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μF"/>
+      <units xmi:id="_Ti3fwu-qEeueSOkXWf0RBQ" name="farad" rateDividend="1.0" rateDivisor="1.0" symbol="F"/>
+      <terms xmi:id="_Ti3fw--qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3ftu-qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fxO-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fuu-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fxe-qEeueSOkXWf0RBQ" name="ElectricalResistance">
+      <units xmi:id="_Ti3fxu-qEeueSOkXWf0RBQ" name="microohm" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μΩ"/>
+      <units xmi:id="_Ti3fx--qEeueSOkXWf0RBQ" name="milliohm" rateDividend="0.001" rateDivisor="1.0" symbol="mΩ"/>
+      <units xmi:id="_Ti3fyO-qEeueSOkXWf0RBQ" name="ohm" rateDividend="1.0" rateDivisor="1.0" symbol="Ω"/>
+      <terms xmi:id="_Ti3fye-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fuu-qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3fyu-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fru-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fy--qEeueSOkXWf0RBQ" name="ElectricalConductance">
+      <units xmi:id="_Ti3fzO-qEeueSOkXWf0RBQ" name="siemens" rateDividend="1.0" rateDivisor="1.0" symbol="S"/>
+      <terms xmi:id="_Ti3fze-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fyO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3fzu-qEeueSOkXWf0RBQ" name="MagneticFlux">
+      <units xmi:id="_Ti3fz--qEeueSOkXWf0RBQ" name="weber" rateDividend="1.0" rateDivisor="1.0" symbol="Wb"/>
+      <terms xmi:id="_Ti3f0O-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fuu-qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3f0e-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fWO-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3f0u-qEeueSOkXWf0RBQ" name="MagneticFluxDensity">
+      <units xmi:id="_Ti3f0--qEeueSOkXWf0RBQ" name="tesla" rateDividend="1.0" rateDivisor="1.0" symbol="T"/>
+      <terms xmi:id="_Ti3f1O-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fz--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3f1e-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fbu-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3f1u-qEeueSOkXWf0RBQ" name="Inductance">
+      <units xmi:id="_Ti3f1--qEeueSOkXWf0RBQ" name="henry" rateDividend="1.0" rateDivisor="1.0" symbol="H"/>
+      <terms xmi:id="_Ti3f2O-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3fz--qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3f2e-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fru-qEeueSOkXWf0RBQ"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Ti3f2u-qEeueSOkXWf0RBQ" name="Illuminance">
+      <units xmi:id="_Ti3f2--qEeueSOkXWf0RBQ" name="lux" rateDividend="1.0" rateDivisor="1.0" symbol="lx"/>
+      <terms xmi:id="_Ti3f3O-qEeueSOkXWf0RBQ" exponent="1" unit="_Ti3ftO-qEeueSOkXWf0RBQ"/>
+      <terms xmi:id="_Ti3f3e-qEeueSOkXWf0RBQ" exponent="-1" unit="_Ti3fbu-qEeueSOkXWf0RBQ"/>
+    </elements>
+  </elements>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_li5WMO-qEeueSOkXWf0RBQ" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
+    <accesses xmi:id="_fjx28O-rEeueSOkXWf0RBQ" lower="0" upper="-1" name="companies" target="_oFP-MO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_hV_bcO-rEeueSOkXWf0RBQ" lower="0" upper="-1" name="bankAccounts" target="_rmEZkO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_ivLb8O-rEeueSOkXWf0RBQ" lower="0" upper="-1" name="banks" target="_vP_GkO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_N_MCAO-vEeueSOkXWf0RBQ" lower="0" upper="-1" name="eCompanies" target="_m1mUMO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_RA6toO-vEeueSOkXWf0RBQ" lower="0" upper="-1" name="eAccounts" target="_p7aOkO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_SbjfoO-vEeueSOkXWf0RBQ" lower="0" upper="-1" name="eBanks" target="_tgDaAO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_fj2vcO-rEeueSOkXWf0RBQ" name="Menu" showLabel="true" showIcon="true" hidden="false" access="_fjx28O-rEeueSOkXWf0RBQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_hWFiEO-rEeueSOkXWf0RBQ" name="Menu_2" showLabel="true" showIcon="true" hidden="false" access="_hV_bcO-rEeueSOkXWf0RBQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ivUl4O-rEeueSOkXWf0RBQ" name="Menu_3" showLabel="true" showIcon="true" hidden="false" access="_ivLb8O-rEeueSOkXWf0RBQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_N_NQIO-vEeueSOkXWf0RBQ" name="Menu_4" showLabel="true" showIcon="true" hidden="false" access="_N_MCAO-vEeueSOkXWf0RBQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_RBA0QO-vEeueSOkXWf0RBQ" name="Menu_5" showLabel="true" showIcon="true" hidden="false" access="_RA6toO-vEeueSOkXWf0RBQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_SbnxEO-vEeueSOkXWf0RBQ" name="Menu_6" showLabel="true" showIcon="true" hidden="false" access="_SbjfoO-vEeueSOkXWf0RBQ"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_m1mUMO-qEeueSOkXWf0RBQ" name="Company" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_xB_2wO-qEeueSOkXWf0RBQ" lower="0" upper="1" name="mainBankAccount" target="_p7aOkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_xB_2wO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_xCN5MO-qEeueSOkXWf0RBQ"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_zfJ1sO-qEeueSOkXWf0RBQ" lower="0" upper="-1" name="bankAccounts" target="_p7aOkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_zfJ1sO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_zfWqAO-qEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_-UjR8O-qEeueSOkXWf0RBQ" name="name" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;Good Company Corp.&quot;" binding="_-UjR8O-qEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_-UpYkO-qEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_B5v3AO-rEeueSOkXWf0RBQ" name="address" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="&quot;21 High Street, Profit City&quot;" binding="_B5v3AO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_B51WkO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_I4tXwO-sEeueSOkXWf0RBQ" name="nameAndAddress" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="" binding="_I4tXwO-sEeueSOkXWf0RBQ" getterExpression="self.name + &quot; &quot; + self.address" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_I4wbEO-sEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_Q8Y6UO-sEeueSOkXWf0RBQ" name="regNumber" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="001" binding="_Q8Y6UO-sEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_Q8aIcO-sEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_m1u3EO-qEeueSOkXWf0RBQ" target="_m1mUMO-qEeueSOkXWf0RBQ"/>
+    <form xmi:id="_m2LjAO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HUoV4O-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-UjR8O-qEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HUvDkO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_B5v3AO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HU40kO-sEeueSOkXWf0RBQ" name="mainBankAccount" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_xB_2wO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU6CsO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU734O-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU8e8O-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU9tEO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVDzsO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_zfJ1sO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVFB0O-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVGP8O-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVG3AO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVHeEO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyGeoO-tEeueSOkXWf0RBQ" name="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_I4tXwO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyJh8O-tEeueSOkXWf0RBQ" name="regNumber" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Q8Y6UO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_m2Te0O-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HUpkAO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_-UjR8O-qEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HUvqoO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_B5v3AO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyHFsO-tEeueSOkXWf0RBQ" name="nameAndAddress" label="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_I4tXwO-sEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyKwEO-tEeueSOkXWf0RBQ" name="regNumber" label="regNumber" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_Q8Y6UO-sEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_m2ByAO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HUhBIO-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_-UjR8O-qEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HUtOYO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_B5v3AO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HUw4wO-sEeueSOkXWf0RBQ" name="mainBankAccount" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_xB_2wO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU0jIO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU1xQO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU2_YO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HU3mcO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HU-7MO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_zfJ1sO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVAJUO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVAwYO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVB-gO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVDMoO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyEpcO-tEeueSOkXWf0RBQ" name="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_I4tXwO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyIT0O-tEeueSOkXWf0RBQ" name="regNumber" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Q8Y6UO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_oFP-MO-qEeueSOkXWf0RBQ" name="CompanyInfo" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_6xK1UO-rEeueSOkXWf0RBQ" lower="0" upper="-1" name="bankAccounts" target="_rmEZkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_zfJ1sO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_6xOfsO-rEeueSOkXWf0RBQ"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_9N4IUO-rEeueSOkXWf0RBQ" lower="0" upper="1" name="mainAccount" target="_rmEZkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="self.bankAccounts" relationKind="AGGREGATION" memberType="MAPPED" rangeType="DERIVED" binding="_xB_2wO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_9N7LoO-rEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_yh5t0O-rEeueSOkXWf0RBQ" name="address" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="&quot;12 Corporation Road, Moneyville&quot;" binding="_B5v3AO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_yh7jAO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_yh9_Qe-rEeueSOkXWf0RBQ" name="name" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;Big Company Ltd.&quot;" binding="_-UjR8O-qEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_yh_NYO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_Ns_mIO-sEeueSOkXWf0RBQ" name="nameAndAddress" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="" binding="_I4tXwO-sEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_NtCCYO-sEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_T0DD8O-sEeueSOkXWf0RBQ" name="nameAndRegNumber" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="" getterExpression="self.name + &quot; (&quot; + self.regNumber!asString() + &quot;)&quot;" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_T0DrAO-sEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_pe6f0O-qEeueSOkXWf0RBQ" target="_m1mUMO-qEeueSOkXWf0RBQ"/>
+    <operations xmi:id="_WtcrQO-yEeueSOkXWf0RBQ" name="init" customImplementation="false" body="var TestOptionalType::Bank b1 = new TestOptionalType::Bank(name = &quot;b1&quot;);&#xA;var TestOptionalType::Bank b2 = new TestOptionalType::Bank(name = &quot;b2&quot;);&#xA;var TestOptionalType::Bank b3 = new TestOptionalType::Bank(name = &quot;b3&quot;);&#xA;&#xA;var TestOptionalType::BankAccount ba1 = new TestOptionalType::BankAccount(number = &quot;111&quot;, bank = b1, deposit = 10, withdrawal = 30)&#xA;var TestOptionalType::BankAccount ba2 = new TestOptionalType::BankAccount(number = &quot;222&quot;, bank = b1, deposit = 1000, withdrawal = 5530)&#xA;var TestOptionalType::BankAccount ba3 = new TestOptionalType::BankAccount(number = &quot;333&quot;, bank = b2, deposit = 3210, withdrawal = 310)&#xA;var TestOptionalType::BankAccount ba4 = new TestOptionalType::BankAccount(number = &quot;444&quot;, bank = b2, deposit = 150, withdrawal = 130)&#xA;var TestOptionalType::BankAccount ba5 = new TestOptionalType::BankAccount(number = &quot;555&quot;, bank = b3, deposit = 4610, withdrawal = 7730)&#xA;var TestOptionalType::BankAccount ba6 = new TestOptionalType::BankAccount(number = &quot;666&quot;, bank = b3, deposit = 1033, withdrawal = 380)&#xA;var TestOptionalType::BankAccount ba7 = new TestOptionalType::BankAccount(number = &quot;777&quot;, bank = b1, deposit = 810, withdrawal = 9630)&#xA;var TestOptionalType::BankAccount ba8 = new TestOptionalType::BankAccount(number = &quot;888&quot;, bank = b2, deposit = 1110, withdrawal = 303)&#xA;var TestOptionalType::BankAccount ba9 = new TestOptionalType::BankAccount(number = &quot;999&quot;, bank = b3, deposit = 910, withdrawal = 304)&#xA;var TestOptionalType::BankAccount ba10 = new TestOptionalType::BankAccount(number = &quot;000&quot;, bank = b3, deposit = 810, withdrawal = 430)&#xA;&#xA;b1.bankAccounts += ba1&#xA;b1.bankAccounts += ba2&#xA;b1.bankAccounts += ba7&#xA;&#xA;b2.bankAccounts += ba3&#xA;b2.bankAccounts += ba4&#xA;b2.bankAccounts += ba8&#xA;&#xA;b3.bankAccounts += ba5&#xA;b3.bankAccounts += ba6&#xA;b3.bankAccounts += ba9&#xA;b3.bankAccounts += ba10&#xA;&#xA;var TestOptionalType::Company c1 = new TestOptionalType::Company(name = &quot;c1&quot;)&#xA;var TestOptionalType::Company c2 = new TestOptionalType::Company(name = &quot;c2&quot;)&#xA;var TestOptionalType::Company c3 = new TestOptionalType::Company(name = &quot;c3&quot;)&#xA;&#xA;c1.bankAccounts += ba1&#xA;c1.bankAccounts += ba2&#xA;c1.bankAccounts += ba9&#xA;c1.bankAccounts += ba10&#xA;c2.bankAccounts += ba3&#xA;c2.bankAccounts += ba4&#xA;c2.bankAccounts += ba7&#xA;c2.bankAccounts += ba8&#xA;c3.bankAccounts += ba5&#xA;c3.bankAccounts += ba6&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <inherited xmi:id="_WtfukO-yEeueSOkXWf0RBQ"/>
+    </operations>
+    <form xmi:id="_oFxioO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVJTQO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_yh5t0O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVMWkO-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_yh9_Qe-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVSdMO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_6xK1UO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVTEQO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVUSYO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVVggO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVWuoO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVbnIO-sEeueSOkXWf0RBQ" name="mainAccount" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_9N4IUO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVcOMO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVdcUO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVeDYO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVeqcO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyNMUO-tEeueSOkXWf0RBQ" name="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ns_mIO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyQPoO-tEeueSOkXWf0RBQ" name="nameAndRegNumber" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_T0DD8O-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_oF6FgO-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVKhYO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_yh5t0O-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVNksO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_yh9_Qe-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyNzYO-tEeueSOkXWf0RBQ" name="nameAndAddress" label="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ns_mIO-sEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyQ2sO-tEeueSOkXWf0RBQ" name="nameAndRegNumber" label="nameAndRegNumber" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_T0DD8O-sEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_oFo_wO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVIsMO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_yh5t0O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVLIcO-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_yh9_Qe-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVOLwO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_6xK1UO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVPZ4O-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVQA8O-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVQoAO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVR2IO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVXVsO-sEeueSOkXWf0RBQ" name="mainAccount" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_9N4IUO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVYj0O-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVZK4O-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVZx8O-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVbAEO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyL-MO-tEeueSOkXWf0RBQ" name="nameAndAddress" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ns_mIO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyPBgO-tEeueSOkXWf0RBQ" name="nameAndRegNumber" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_T0DD8O-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_p7aOkO-qEeueSOkXWf0RBQ" name="BankAccount" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_5ghiQO-qEeueSOkXWf0RBQ" lower="0" upper="1" name="bank" target="_tgDaAO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_5gaNgO-qEeueSOkXWf0RBQ" primary="false">
+      <inherited xmi:id="_5gj-gO-qEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_Ac-XAO-rEeueSOkXWf0RBQ" name="number" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;9999&quot;" binding="_Ac-XAO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_AdFrwO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_D86ooO-rEeueSOkXWf0RBQ" name="deposit" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="250" binding="_D86ooO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_D9AvQO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_L5FN8O-rEeueSOkXWf0RBQ" name="withdrawal" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="30" binding="_L5FN8O-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_L5Q0IO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_PRMZQO-rEeueSOkXWf0RBQ" name="credit" dataType="_Ti3fR--qEeueSOkXWf0RBQ" defaultExpression="false" binding="_PRMZQO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_PRQDoO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_Y1lOsO-tEeueSOkXWf0RBQ" name="bankName" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="" binding="_Y1lOsO-tEeueSOkXWf0RBQ" getterExpression="self.bank.name" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_Y1l1wO-tEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_p7hjUO-qEeueSOkXWf0RBQ" target="_p7aOkO-qEeueSOkXWf0RBQ"/>
+    <form xmi:id="_p71FUO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVhGsO-sEeueSOkXWf0RBQ" name="number" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVji8O-sEeueSOkXWf0RBQ" name="deposit" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_D86ooO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVl_MO-sEeueSOkXWf0RBQ" name="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVobcO-sEeueSOkXWf0RBQ" name="credit" iconName="check_box" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVtT8O-sEeueSOkXWf0RBQ" name="bank" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_5ghiQO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVt7AO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="__gUhgO-qEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVuiEO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_eO7j4O-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyTS8O-tEeueSOkXWf0RBQ" name="bankName" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Y1lOsO-tEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_p77zAO-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVhtwO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVkKAO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVmmQO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVppkO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyUhEO-tEeueSOkXWf0RBQ" name="bankName" label="bankName" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Y1lOsO-tEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_p7twkO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVf4kO-sEeueSOkXWf0RBQ" name="number" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HViU0O-sEeueSOkXWf0RBQ" name="deposit" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_D86ooO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVlYIO-sEeueSOkXWf0RBQ" name="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVn0YO-sEeueSOkXWf0RBQ" name="credit" iconName="check_box" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HVqQoO-sEeueSOkXWf0RBQ" name="bank" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_5ghiQO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVrewO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="__gUhgO-qEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HVsF0O-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_eO7j4O-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qySE0O-tEeueSOkXWf0RBQ" name="bankName" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_Y1lOsO-tEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_rmEZkO-qEeueSOkXWf0RBQ" name="BankAccountInfo" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0U7xsO-rEeueSOkXWf0RBQ" lower="0" upper="1" name="bank" target="_vP_GkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_5ghiQO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_0U_cEO-rEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_x_XBcO-rEeueSOkXWf0RBQ" name="credit" dataType="_Ti3fR--qEeueSOkXWf0RBQ" defaultExpression="true" binding="_PRMZQO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_x_gLYO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_x_ouQO-rEeueSOkXWf0RBQ" name="number" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;6666&quot;" binding="_Ac-XAO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_x_rxkO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_x_wDAO-rEeueSOkXWf0RBQ" name="withdrawal" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="0" binding="_L5FN8O-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_x_yfQO-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_x_2JoO-rEeueSOkXWf0RBQ" name="deposit" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="100" binding="_D86ooO-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_x_3-0O-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_j43ycO-sEeueSOkXWf0RBQ" name="balance" dataType="_Ti3fRO-qEeueSOkXWf0RBQ" defaultExpression="" getterExpression="self.deposit - self.withdrawal" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_j45noO-sEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_cib68O-tEeueSOkXWf0RBQ" name="bankName" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="" binding="_Y1lOsO-tEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_cidJEO-tEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_s4ylsO-qEeueSOkXWf0RBQ" target="_p7aOkO-qEeueSOkXWf0RBQ"/>
+    <form xmi:id="_rmXUgO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVwXQO-sEeueSOkXWf0RBQ" name="credit" iconName="check_box" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVyMcO-sEeueSOkXWf0RBQ" name="number" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HV0osO-sEeueSOkXWf0RBQ" name="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HV3sAO-sEeueSOkXWf0RBQ" name="deposit" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HV79cO-sEeueSOkXWf0RBQ" name="bank" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_0U7xsO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HV8kgO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o7yvMO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HV9LkO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o8BYsO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyWWQO-tEeueSOkXWf0RBQ" name="balance" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_j43ycO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyZZkO-tEeueSOkXWf0RBQ" name="bankName" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_cib68O-tEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_rmcNAO-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVw-UO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HVyzgO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HV120O-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HV46IO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyXkYO-tEeueSOkXWf0RBQ" name="balance" label="balance" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_j43ycO-sEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_qyaAoO-tEeueSOkXWf0RBQ" name="bankName" label="bankName" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_cib68O-tEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_rmScAO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HVvJIO-sEeueSOkXWf0RBQ" name="credit" iconName="check_box" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HVxlYO-sEeueSOkXWf0RBQ" name="number" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HV0BoO-sEeueSOkXWf0RBQ" name="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HV3E8O-sEeueSOkXWf0RBQ" name="deposit" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HV5hMO-sEeueSOkXWf0RBQ" name="bank" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_0U7xsO-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HV6vUO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o7yvMO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HV7WYO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o8BYsO-rEeueSOkXWf0RBQ"/>
+      </components>
+      <components xsi:type="ui:DataField" xmi:id="_qyVvMO-tEeueSOkXWf0RBQ" name="balance" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_j43ycO-sEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_qyYLcO-tEeueSOkXWf0RBQ" name="bankName" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_cib68O-tEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_tgDaAO-qEeueSOkXWf0RBQ" name="Bank" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_5gaNgO-qEeueSOkXWf0RBQ" lower="0" upper="-1" name="bankAccounts" target="_p7aOkO-qEeueSOkXWf0RBQ" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_5ghiQO-qEeueSOkXWf0RBQ" primary="true">
+      <inherited xmi:id="_5gfGAO-qEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="__gUhgO-qEeueSOkXWf0RBQ" name="name" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;Luxury Bank&quot;" binding="__gUhgO-qEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="__gb2QO-qEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_eO7j4O-rEeueSOkXWf0RBQ" name="address" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="&quot;132 Bank Way, Profit City&quot;" binding="_eO7j4O-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_eO7j4e-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_tgI5kO-qEeueSOkXWf0RBQ" target="_tgDaAO-qEeueSOkXWf0RBQ"/>
+    <form xmi:id="_tgW8AO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HV_AwO-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="__gUhgO-qEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HWA18O-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_eO7j4O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HWGVgO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_5gaNgO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWG8kO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWHjoO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWIxwO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWJY0O-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+    </form>
+    <table xmi:id="_tgdCoO-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HV_n0O-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="__gUhgO-qEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HWCEEO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_eO7j4O-rEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_tgQ1YO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HV-ZsO-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="__gUhgO-qEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HWAO4O-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_eO7j4O-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HWCrIO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_5gaNgO-qEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWDSMO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Ac-XAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWD5QO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_D86ooO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWEgUO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_L5FN8O-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWFucO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_PRMZQO-rEeueSOkXWf0RBQ"/>
+      </components>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_vP_GkO-qEeueSOkXWf0RBQ" name="BankInfo" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_keuG8O-rEeueSOkXWf0RBQ" lower="0" upper="-1" name="bankAccounts" target="_rmEZkO-qEeueSOkXWf0RBQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_5gaNgO-qEeueSOkXWf0RBQ" getterExpression="">
+      <inherited xmi:id="_keyYYO-rEeueSOkXWf0RBQ"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_o7yvMO-rEeueSOkXWf0RBQ" name="name" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" required="true" defaultExpression="&quot;Rich Bank&quot;" binding="__gUhgO-qEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_o76D8O-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_o8BYsO-rEeueSOkXWf0RBQ" name="address" dataType="_Ti3fQu-qEeueSOkXWf0RBQ" defaultExpression="&quot;132 Bank Avenue, Moneyville&quot;" binding="_eO7j4O-rEeueSOkXWf0RBQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_o8DN4O-rEeueSOkXWf0RBQ"/>
+    </attributes>
+    <mapping xmi:id="_wikIwO-qEeueSOkXWf0RBQ" target="_tgDaAO-qEeueSOkXWf0RBQ"/>
+    <form xmi:id="_vQbLcO-qEeueSOkXWf0RBQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HWKm8O-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_o7yvMO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HWNDMO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_o8BYsO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HWSiwO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_keuG8O-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWTJ0O-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWTw4O-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWU_AO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWVmEO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+    </form>
+    <table xmi:id="_vQgD8O-qEeueSOkXWf0RBQ" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HWL1EO-sEeueSOkXWf0RBQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o7yvMO-rEeueSOkXWf0RBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_HWNqQO-sEeueSOkXWf0RBQ" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_o8BYsO-rEeueSOkXWf0RBQ"/>
+    </table>
+    <view xmi:id="_vQT2sO-qEeueSOkXWf0RBQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HWJ_4O-sEeueSOkXWf0RBQ" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_o7yvMO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_HWMcIO-sEeueSOkXWf0RBQ" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_o8BYsO-rEeueSOkXWf0RBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_HWO4YO-sEeueSOkXWf0RBQ" name="bankAccounts" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" relationFeature="_keuG8O-rEeueSOkXWf0RBQ" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWPfcO-sEeueSOkXWf0RBQ" name="credit" label="credit" iconName="check_box" showLabel="true" showIcon="true" visible="true" dataFeature="_x_XBcO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWQGgO-sEeueSOkXWf0RBQ" name="number" label="number" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_x_ouQO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWQtkO-sEeueSOkXWf0RBQ" name="withdrawal" label="withdrawal" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_wDAO-rEeueSOkXWf0RBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HWR7sO-sEeueSOkXWf0RBQ" name="deposit" label="deposit" iconName="dialpad" showLabel="true" showIcon="true" visible="true" dataFeature="_x_2JoO-rEeueSOkXWf0RBQ"/>
+      </components>
+    </view>
+  </elements>
+  <annotations xmi:id="_Ti3f3u-qEeueSOkXWf0RBQ" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_Ti3f3--qEeueSOkXWf0RBQ" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+</namespace:Model>
