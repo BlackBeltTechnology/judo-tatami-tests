@@ -1,0 +1,127 @@
+{
+	"info": {
+		"_postman_id": "966a9669-77fb-487b-acbd-e9b4c4652755",
+		"name": "TestTransientFields",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Campaign",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"campaignID\",jsonData[\"__signedIdentifier\"]);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"__referenceId\": null,\n    \"__signedIdentifier\": null,\n    \"finishDate\": \"2021-09-09\",\n    \"startDate\": \"2021-09-01\",\n    \"title\": \"New Campaign\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/TestTransientFields/Actor/Actor/campaigns/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"TestTransientFields",
+						"Actor",
+						"Actor",
+						"campaigns",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Funding Key\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"funding\");",
+							"});",
+							"",
+							"var funding = jsonData[\"funding\"];",
+							"",
+							"pm.test(\"Funding\", function () {",
+							"    pm.expect(jsonData[\"funding\"]).to.include.all.keys(\"amount\", \"source\");",
+							"    pm.expect(jsonData[\"funding\"][\"amount\"]).to.eql(1200);",
+							"    pm.expect(jsonData[\"funding\"][\"source\"]).to.eql(\"unknown\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{campaignID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"costs\": 1200,\n    \"effectiveDate\": \"2021-09-17\",\n    \"message\": \"give us money\",\n    \"numberOfUsers\": null,\n    \"assistants\": []\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/TestTransientFields/Actor/Campaign/submitRequest",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"TestTransientFields",
+						"Actor",
+						"Campaign",
+						"submitRequest"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

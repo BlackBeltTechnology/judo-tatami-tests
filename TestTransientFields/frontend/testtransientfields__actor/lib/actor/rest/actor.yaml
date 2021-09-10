@@ -1,0 +1,1334 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "Actor"
+host: "localhost:8181"
+basePath: "/api/TestTransientFields/Actor"
+schemes:
+- "http"
+- "https"
+produces:
+- "application/json"
+paths:
+  /Actor/campaigns/~create:
+    post:
+      operationId: "TestTransientFields.Actor#_createInstanceCampaigns"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Actor__createInstanceCampaigns__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Campaign"
+  /Actor/campaigns/~list:
+    post:
+      operationId: "TestTransientFields.Actor#_listCampaigns"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Actor__listCampaigns__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_Campaign"
+  /Actor/campaigns/~validate:
+    post:
+      operationId: "TestTransientFields.Actor#_validateCreateInstanceCampaigns"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Actor__validateCreateInstanceCampaigns__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Campaign"
+  /Actor/~meta:
+    get:
+      operationId: "TestTransientFields.Actor#_metadata"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields__MetadataForActor"
+  /Campaign/calculateMessage:
+    post:
+      operationId: "TestTransientFields.Campaign#calculateMessage"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign_calculateMessage__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Message"
+  /Campaign/confirmationRequests/~range:
+    post:
+      operationId: "TestTransientFields.Campaign#_getRangeReferenceConfirmationRequests"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign__getRangeReferenceConfirmationRequests__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
+  /Campaign/submitRequest:
+    post:
+      operationId: "TestTransientFields.Campaign#submitRequest"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign_submitRequest__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  /Campaign/~delete:
+    post:
+      operationId: "TestTransientFields.Campaign#_deleteInstanceTestTransientFields_Campaign"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Campaign/~get:
+    post:
+      operationId: "TestTransientFields.Campaign#_refreshInstanceTestTransientFields_Campaign"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign__refreshInstanceTestTransientFields_Campaign__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Campaign"
+  /Campaign/~template:
+    get:
+      operationId: "TestTransientFields.Campaign#_getTemplateCampaign"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Campaign"
+  /Campaign/~update:
+    post:
+      operationId: "TestTransientFields.Campaign#_updateInstanceTestTransientFields_Campaign"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign__updateInstanceTestTransientFields_Campaign__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Campaign"
+  /Campaign/~validate:
+    post:
+      operationId: "TestTransientFields.Campaign#_validateUpdateInstanceTestTransientFields_Campaign"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign__validateUpdateInstanceTestTransientFields_Campaign__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Campaign"
+  /ConfirmationRequest/manager/~get:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_listManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__listManager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /ConfirmationRequest/manager/~range:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_getRangeReferenceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__getRangeReferenceManager__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
+  /ConfirmationRequest/~delete:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_deleteInstanceTestTransientFields_ConfirmationRequest"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /ConfirmationRequest/~get:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_refreshInstanceTestTransientFields_ConfirmationRequest"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__refreshInstanceTestTransientFields_ConfirmationRequest__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  /ConfirmationRequest/~template:
+    get:
+      operationId: "TestTransientFields.ConfirmationRequest#_getTemplateConfirmationRequest"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_ConfirmationRequest"
+  /ConfirmationRequest/~update:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_updateInstanceTestTransientFields_ConfirmationRequest"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__updateInstanceTestTransientFields_ConfirmationRequest__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  /ConfirmationRequest/~update/manager/~create:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_createInstanceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__createInstanceManager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /ConfirmationRequest/~update/manager/~set:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_setReferenceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__setReferenceManager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /ConfirmationRequest/~update/manager/~unset:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_unsetReferenceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /ConfirmationRequest/~update/manager/~validate:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_validateCreateInstanceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__validateCreateInstanceManager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /ConfirmationRequest/~validate:
+    post:
+      operationId: "TestTransientFields.ConfirmationRequest#_validateUpdateInstanceTestTransientFields_ConfirmationRequest"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_ConfirmationRequest__validateUpdateInstanceTestTransientFields_ConfirmationRequest__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_ConfirmationRequest"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  /Manager/~delete:
+    post:
+      operationId: "TestTransientFields.Manager#_deleteInstanceTestTransientFields_Manager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Manager"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Manager/~get:
+    post:
+      operationId: "TestTransientFields.Manager#_refreshInstanceTestTransientFields_Manager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Manager__refreshInstanceTestTransientFields_Manager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Manager"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /Manager/~template:
+    get:
+      operationId: "TestTransientFields.Manager#_getTemplateManager"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+  /Manager/~update:
+    post:
+      operationId: "TestTransientFields.Manager#_updateInstanceTestTransientFields_Manager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Manager__updateInstanceTestTransientFields_Manager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Manager"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /Manager/~validate:
+    post:
+      operationId: "TestTransientFields.Manager#_validateUpdateInstanceTestTransientFields_Manager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Manager__validateUpdateInstanceTestTransientFields_Manager__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Manager"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields_Manager"
+  /Message/assistants/~range:
+    post:
+      operationId: "TestTransientFields.Message#_getRangeReferenceAssistants"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Message__getRangeReferenceAssistants__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
+  /Message/manager/~range:
+    post:
+      operationId: "TestTransientFields.Message#_getRangeReferenceManager"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Message__getRangeReferenceManager__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
+  /Message/~template:
+    get:
+      operationId: "TestTransientFields.Message#_getTemplateMessage"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Message"
+definitions:
+  TestTransientFields_Actor:
+    type: "object"
+    uniqueItems: false
+    description: "Schema of Actor instance"
+  TestTransientFields_Campaign:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Campaign instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Campaign instance"
+      description:
+        type: "string"
+      messages:
+        $ref: "#/definitions/arrayOf__TestTransientFields_Message"
+      __identifier:
+        type: "string"
+        description: "ID of Campaign instance"
+        readOnly: true
+      finishDate:
+        type: "string"
+        format: "date"
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      title:
+        type: "string"
+      message:
+        $ref: "#/definitions/TestTransientFields_Message"
+      startDate:
+        type: "string"
+        format: "date"
+      confirmationRequests:
+        $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Campaign instance"
+  TestTransientFields_Campaign__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Campaign instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Campaign instance"
+      finishDate:
+        type: "string"
+        format: "date"
+      title:
+        type: "string"
+      startDate:
+        type: "string"
+        format: "date"
+    uniqueItems: false
+    description: "Schema of Campaign instance (for creation and updating)"
+  TestTransientFields_ConfirmationRequest:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of ConfirmationRequest instance"
+      funding:
+        $ref: "#/definitions/TestTransientFields_Funding"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of ConfirmationRequest instance"
+      manager:
+        $ref: "#/definitions/TestTransientFields_Manager"
+      __identifier:
+        type: "string"
+        description: "ID of ConfirmationRequest instance"
+        readOnly: true
+      comment:
+        type: "string"
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      effectiveDate:
+        type: "string"
+        format: "date"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of ConfirmationRequest instance"
+  TestTransientFields_ConfirmationRequest__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of ConfirmationRequest instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of ConfirmationRequest instance"
+      manager:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+      effectiveDate:
+        type: "string"
+        format: "date"
+    uniqueItems: false
+    description: "Schema of ConfirmationRequest instance (for creation and updating)"
+  TestTransientFields_Funding:
+    type: "object"
+    properties:
+      amount:
+        type: "number"
+        format: "double"
+      source:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of Funding instance"
+  TestTransientFields_Funding__forCreateAndUpdate:
+    type: "object"
+    uniqueItems: false
+    description: "Schema of Funding instance (for creation and updating)"
+  TestTransientFields_Manager:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Manager instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Manager instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Manager instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      email:
+        type: "string"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Manager instance"
+  TestTransientFields_Manager__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Manager instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Manager instance"
+      name:
+        type: "string"
+      email:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of Manager instance (for creation and updating)"
+  TestTransientFields_Message:
+    type: "object"
+    properties:
+      costs:
+        type: "number"
+        format: "double"
+      assistants:
+        $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
+      allManagers:
+        readOnly: true
+        $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
+      manager:
+        $ref: "#/definitions/TestTransientFields_Manager"
+      numberOfUsers:
+        type: "integer"
+        format: "int32"
+        readOnly: true
+      message:
+        type: "string"
+      effectiveDate:
+        type: "string"
+        format: "date"
+    uniqueItems: false
+    description: "Schema of Message instance"
+  TestTransientFields_Message__forCreateAndUpdate:
+    type: "object"
+    uniqueItems: false
+    description: "Schema of Message instance (for creation and updating)"
+  TestTransientFields__MetadataForActor:
+    type: "object"
+    properties:
+      security:
+        $ref: "#/definitions/arrayOf__TestTransientFields__MetadataSecurityForActor"
+    uniqueItems: false
+    description: "Schema of _MetadataForActor instance"
+  TestTransientFields__MetadataSecurityForActor:
+    type: "object"
+    required:
+    - "clientId"
+    - "defaultScopes"
+    - "name"
+    properties:
+      tokenEndpoint:
+        type: "string"
+      clientId:
+        type: "string"
+      openIdConfigurationUrl:
+        type: "string"
+      authEndpoint:
+        type: "string"
+      logoutEndpoint:
+        type: "string"
+      name:
+        type: "string"
+      defaultScopes:
+        type: "string"
+      clientBaseUrl:
+        type: "string"
+      issuer:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _MetadataSecurityForActor instance"
+  TestTransientFields__extension__FilterByDate:
+    type: "object"
+    required:
+    - "operator"
+    - "value"
+    properties:
+      value:
+        type: "string"
+        format: "date"
+      operator:
+        type: "string"
+        enum:
+        - "lessThan"
+        - "greaterThan"
+        - "lessOrEqual"
+        - "greaterOrEqual"
+        - "equal"
+        - "notEqual"
+    uniqueItems: false
+    description: "Schema of _FilterByDate instance"
+  TestTransientFields__extension__FilterByString:
+    type: "object"
+    required:
+    - "operator"
+    - "value"
+    properties:
+      value:
+        type: "string"
+      operator:
+        type: "string"
+        enum:
+        - "lessThan"
+        - "greaterThan"
+        - "lessOrEqual"
+        - "greaterOrEqual"
+        - "equal"
+        - "notEqual"
+        - "matches"
+        - "like"
+    uniqueItems: false
+    description: "Schema of _FilterByString instance"
+  TestTransientFields__extension__GetRangeInputCampaignConfirmationRequests:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Campaign"
+      queryCustomizer:
+        $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerConfirmationRequest"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputCampaignConfirmationRequests instance"
+  TestTransientFields__extension__GetRangeInputConfirmationRequestManager:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_ConfirmationRequest"
+      queryCustomizer:
+        $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputConfirmationRequestManager instance"
+  TestTransientFields__extension__GetRangeInputMessageAssistants:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Message"
+      queryCustomizer:
+        $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputMessageAssistants instance"
+  TestTransientFields__extension__GetRangeInputMessageManager:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Message"
+      queryCustomizer:
+        $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputMessageManager instance"
+  TestTransientFields__extension__OrderingTypeCampaign:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "startDate"
+        - "finishDate"
+        - "title"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeCampaign instance"
+  TestTransientFields__extension__OrderingTypeConfirmationRequest:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "effectiveDate"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeConfirmationRequest instance"
+  TestTransientFields__extension__OrderingTypeManager:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+        - "email"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeManager instance"
+  TestTransientFields__extension__QueryCustomizerCampaign:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTransientFields__extension__SeekCampaign"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__OrderingTypeCampaign"
+      finishDate:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByDate"
+      title:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByString"
+      startDate:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByDate"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerCampaign instance"
+  TestTransientFields__extension__QueryCustomizerConfirmationRequest:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTransientFields__extension__SeekConfirmationRequest"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__OrderingTypeConfirmationRequest"
+      effectiveDate:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByDate"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerConfirmationRequest instance"
+  TestTransientFields__extension__QueryCustomizerManager:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTransientFields__extension__SeekManager"
+      name:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__OrderingTypeManager"
+      email:
+        $ref: "#/definitions/arrayOf__TestTransientFields__extension__FilterByString"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerManager instance"
+  TestTransientFields__extension__SeekCampaign:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Campaign"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekCampaign instance"
+  TestTransientFields__extension__SeekConfirmationRequest:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_ConfirmationRequest"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekConfirmationRequest instance"
+  TestTransientFields__extension__SeekManager:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekManager instance"
+  TestTransientFields__identifier:
+    type: "object"
+    properties:
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of instance"
+    uniqueItems: false
+    description: "Schema of instance reference"
+  TestTransientFields__optional_transferobjecttypes_Campaign:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Campaign instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Campaign instance"
+      description:
+        type: "string"
+      messages:
+        $ref: "#/definitions/arrayOf__TestTransientFields__optional_transferobjecttypes_Message"
+      __identifier:
+        type: "string"
+        description: "ID of Campaign instance"
+        readOnly: true
+      finishDate:
+        type: "string"
+        format: "date"
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      title:
+        type: "string"
+      message:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Message"
+      startDate:
+        type: "string"
+        format: "date"
+      confirmationRequests:
+        $ref: "#/definitions/arrayOf__TestTransientFields__optional_transferobjecttypes_ConfirmationRequest"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Campaign instance"
+  TestTransientFields__optional_transferobjecttypes_ConfirmationRequest:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of ConfirmationRequest instance"
+      funding:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Funding"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of ConfirmationRequest instance"
+      manager:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+      __identifier:
+        type: "string"
+        description: "ID of ConfirmationRequest instance"
+        readOnly: true
+      comment:
+        type: "string"
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      effectiveDate:
+        type: "string"
+        format: "date"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of ConfirmationRequest instance"
+  TestTransientFields__optional_transferobjecttypes_Funding:
+    type: "object"
+    properties:
+      amount:
+        type: "number"
+        format: "double"
+      source:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of Funding instance"
+  TestTransientFields__optional_transferobjecttypes_Manager:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Manager instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Manager instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Manager instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      email:
+        type: "string"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Manager instance"
+  TestTransientFields__optional_transferobjecttypes_Message:
+    type: "object"
+    properties:
+      costs:
+        type: "number"
+        format: "double"
+      assistants:
+        $ref: "#/definitions/arrayOf__TestTransientFields__optional_transferobjecttypes_Manager"
+      manager:
+        $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+      numberOfUsers:
+        type: "integer"
+        format: "int32"
+      message:
+        type: "string"
+      effectiveDate:
+        type: "string"
+        format: "date"
+    uniqueItems: false
+    description: "Schema of Message instance"
+  _FeedbackItem:
+    type: "object"
+    properties:
+      code:
+        type: "string"
+      level:
+        type: "string"
+        enum:
+        - "ERROR"
+        - "WARNING"
+      location:
+        type: "string"
+    uniqueItems: false
+  _FeedbackItemArray:
+    type: "array"
+    items:
+      $ref: "#/definitions/_FeedbackItem"
+    uniqueItems: false
+  __SingleReference:
+    type: "object"
+    properties:
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of referenced instance"
+    uniqueItems: false
+    description: "Schema used to set single reference"
+  arrayOf__TestTransientFields_Actor:
+    type: "array"
+    description: "Array of Actor instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_Actor"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Campaign:
+    type: "array"
+    description: "Array of Campaign instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_Campaign"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Campaign__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Campaign instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTransientFields_Campaign__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTransientFields_ConfirmationRequest:
+    type: "array"
+    description: "Array of ConfirmationRequest instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+    uniqueItems: false
+  arrayOf__TestTransientFields_ConfirmationRequest__forCreateAndUpdate:
+    type: "array"
+    description: "Array of ConfirmationRequest instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTransientFields_ConfirmationRequest__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Funding:
+    type: "array"
+    description: "Array of Funding instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_Funding"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Funding__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Funding instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTransientFields_Funding__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Manager:
+    type: "array"
+    description: "Array of Manager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_Manager"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Manager__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Manager instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTransientFields_Manager__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Message:
+    type: "array"
+    description: "Array of Message instances"
+    items:
+      $ref: "#/definitions/TestTransientFields_Message"
+    uniqueItems: false
+  arrayOf__TestTransientFields_Message__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Message instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTransientFields_Message__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTransientFields__MetadataForActor:
+    type: "array"
+    description: "Array of _MetadataForActor instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__MetadataForActor"
+    uniqueItems: false
+  arrayOf__TestTransientFields__MetadataSecurityForActor:
+    type: "array"
+    description: "Array of _MetadataSecurityForActor instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__MetadataSecurityForActor"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__FilterByDate:
+    type: "array"
+    description: "Array of _FilterByDate instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__FilterByDate"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__FilterByString:
+    type: "array"
+    description: "Array of _FilterByString instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__FilterByString"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__GetRangeInputCampaignConfirmationRequests:
+    type: "array"
+    description: "Array of _GetRangeInputCampaignConfirmationRequests instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputCampaignConfirmationRequests"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__GetRangeInputConfirmationRequestManager:
+    type: "array"
+    description: "Array of _GetRangeInputConfirmationRequestManager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputConfirmationRequestManager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__GetRangeInputMessageAssistants:
+    type: "array"
+    description: "Array of _GetRangeInputMessageAssistants instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputMessageAssistants"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__GetRangeInputMessageManager:
+    type: "array"
+    description: "Array of _GetRangeInputMessageManager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputMessageManager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__OrderingTypeCampaign:
+    type: "array"
+    description: "Array of _OrderingTypeCampaign instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__OrderingTypeCampaign"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__OrderingTypeConfirmationRequest:
+    type: "array"
+    description: "Array of _OrderingTypeConfirmationRequest instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__OrderingTypeConfirmationRequest"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__OrderingTypeManager:
+    type: "array"
+    description: "Array of _OrderingTypeManager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__OrderingTypeManager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__QueryCustomizerCampaign:
+    type: "array"
+    description: "Array of _QueryCustomizerCampaign instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerCampaign"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__QueryCustomizerConfirmationRequest:
+    type: "array"
+    description: "Array of _QueryCustomizerConfirmationRequest instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerConfirmationRequest"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__QueryCustomizerManager:
+    type: "array"
+    description: "Array of _QueryCustomizerManager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__SeekCampaign:
+    type: "array"
+    description: "Array of _SeekCampaign instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__SeekCampaign"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__SeekConfirmationRequest:
+    type: "array"
+    description: "Array of _SeekConfirmationRequest instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__SeekConfirmationRequest"
+    uniqueItems: false
+  arrayOf__TestTransientFields__extension__SeekManager:
+    type: "array"
+    description: "Array of _SeekManager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__extension__SeekManager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__optional_transferobjecttypes_Campaign:
+    type: "array"
+    description: "Array of Campaign instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Campaign"
+    uniqueItems: false
+  arrayOf__TestTransientFields__optional_transferobjecttypes_ConfirmationRequest:
+    type: "array"
+    description: "Array of ConfirmationRequest instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_ConfirmationRequest"
+    uniqueItems: false
+  arrayOf__TestTransientFields__optional_transferobjecttypes_Funding:
+    type: "array"
+    description: "Array of Funding instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Funding"
+    uniqueItems: false
+  arrayOf__TestTransientFields__optional_transferobjecttypes_Manager:
+    type: "array"
+    description: "Array of Manager instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Manager"
+    uniqueItems: false
+  arrayOf__TestTransientFields__optional_transferobjecttypes_Message:
+    type: "array"
+    description: "Array of Message instances"
+    items:
+      $ref: "#/definitions/TestTransientFields__optional_transferobjecttypes_Message"
+    uniqueItems: false
+parameters:
+  __identifier__TestTransientFields_entities_ConfirmationRequest:
+    name: "X-Judo-SignedIdentifier"
+    in: "header"
+    description: "Signed ID of ConfirmationRequest instance"
+    required: true
+    type: "string"
+  __identifier__TestTransientFields_entities_Campaign:
+    name: "X-Judo-SignedIdentifier"
+    in: "header"
+    description: "Signed ID of Campaign instance"
+    required: true
+    type: "string"
+  __identifier__TestTransientFields_entities_Manager:
+    name: "X-Judo-SignedIdentifier"
+    in: "header"
+    description: "Signed ID of Manager instance"
+    required: true
+    type: "string"
+  TestTransientFields_Actor__listCampaigns__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerCampaign"
+  TestTransientFields_Actor__createInstanceCampaigns__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Campaign__forCreateAndUpdate"
+  TestTransientFields_Actor__validateCreateInstanceCampaigns__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Campaign__forCreateAndUpdate"
+  TestTransientFields_Message__getRangeReferenceAssistants__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputMessageAssistants"
+  TestTransientFields_Message__getRangeReferenceManager__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputMessageManager"
+  TestTransientFields_ConfirmationRequest__listManager__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+  TestTransientFields_ConfirmationRequest__createInstanceManager__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Manager__forCreateAndUpdate"
+  TestTransientFields_ConfirmationRequest__validateCreateInstanceManager__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Manager__forCreateAndUpdate"
+  TestTransientFields_ConfirmationRequest__refreshInstanceTestTransientFields_ConfirmationRequest__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerConfirmationRequest"
+  TestTransientFields_ConfirmationRequest__updateInstanceTestTransientFields_ConfirmationRequest__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_ConfirmationRequest__forCreateAndUpdate"
+  TestTransientFields_ConfirmationRequest__validateUpdateInstanceTestTransientFields_ConfirmationRequest__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_ConfirmationRequest__forCreateAndUpdate"
+  TestTransientFields_ConfirmationRequest__setReferenceManager__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__SingleReference"
+  TestTransientFields_ConfirmationRequest__getRangeReferenceManager__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputConfirmationRequestManager"
+  TestTransientFields_Campaign_submitRequest__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Message"
+  TestTransientFields_Campaign_calculateMessage__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  TestTransientFields_Campaign__refreshInstanceTestTransientFields_Campaign__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerCampaign"
+  TestTransientFields_Campaign__updateInstanceTestTransientFields_Campaign__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Campaign__forCreateAndUpdate"
+  TestTransientFields_Campaign__validateUpdateInstanceTestTransientFields_Campaign__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Campaign__forCreateAndUpdate"
+  TestTransientFields_Campaign__getRangeReferenceConfirmationRequests__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__GetRangeInputCampaignConfirmationRequests"
+  TestTransientFields_Manager__refreshInstanceTestTransientFields_Manager__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
+  TestTransientFields_Manager__updateInstanceTestTransientFields_Manager__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Manager__forCreateAndUpdate"
+  TestTransientFields_Manager__validateUpdateInstanceTestTransientFields_Manager__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTransientFields_Manager__forCreateAndUpdate"
+responses:
+  400:
+    description: "Bad request (validation failed)"
+    schema:
+      $ref: "#/definitions/_FeedbackItemArray"
+  401:
+    description: "Authentication required"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  403:
+    description: "Forbidden"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  404:
+    description: "Not found"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  500:
+    description: "Internal server error"
