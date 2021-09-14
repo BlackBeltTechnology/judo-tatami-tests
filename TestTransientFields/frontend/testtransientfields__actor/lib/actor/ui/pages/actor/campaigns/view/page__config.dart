@@ -5,6 +5,10 @@ class ActorCampaignsViewConfig {
     sortColumnIndex: 0,
     sortColumnName: 'effectiveDate',
   );
+  TableConfig futureRequestsTableConfig = TableConfig(
+    sortColumnIndex: 0,
+    sortColumnName: 'effectiveDate',
+  );
   TableConfig messagesTableConfig = TableConfig(
     sortColumnIndex: 0,
     sortColumnName: 'message',

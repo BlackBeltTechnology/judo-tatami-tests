@@ -23,6 +23,8 @@ class Routes {
   static const String campaignCalculateMessageOperationInputPage = '/testtransientfields-campaign-calculatemessage-input';
   static const String campaignCalculateMessageOperationOutputPage = '/testtransientfields-campaign-calculatemessage-output';
   static const String campaignConfirmationRequestsViewPage = '/testtransientfields-campaign-confirmationrequests-view';
+  static const String campaignFutureRequestsUpdatePage = '/testtransientfields-campaign-futurerequests-edit';
+  static const String campaignFutureRequestsViewPage = '/testtransientfields-campaign-futurerequests-view';
   static const String campaignMessageViewPage = '/testtransientfields-campaign-message-view';
   static const String campaignMessagesViewPage = '/testtransientfields-campaign-messages-view';
   static const String campaignSubmitRequestOperationInputPage = '/testtransientfields-campaign-submitrequest-input';
@@ -47,6 +49,8 @@ class Routes {
     campaignCalculateMessageOperationInputPage,
     campaignCalculateMessageOperationOutputPage,
     campaignConfirmationRequestsViewPage,
+    campaignFutureRequestsUpdatePage,
+    campaignFutureRequestsViewPage,
     campaignMessageViewPage,
     campaignMessagesViewPage,
     campaignSubmitRequestOperationInputPage,
@@ -77,6 +81,8 @@ class Router extends RouterBase {
     RouteDef(Routes.campaignCalculateMessageOperationInputPage, page: CampaignCalculateMessageOperationInputPage, guards: [AuthGuard]),
     RouteDef(Routes.campaignCalculateMessageOperationOutputPage, page: CampaignCalculateMessageOperationOutputPage, guards: [AuthGuard]),
     RouteDef(Routes.campaignConfirmationRequestsViewPage, page: CampaignConfirmationRequestsViewPage, guards: [AuthGuard]),
+    RouteDef(Routes.campaignFutureRequestsUpdatePage, page: CampaignFutureRequestsUpdatePage, guards: [AuthGuard]),
+    RouteDef(Routes.campaignFutureRequestsViewPage, page: CampaignFutureRequestsViewPage, guards: [AuthGuard]),
     RouteDef(Routes.campaignMessageViewPage, page: CampaignMessageViewPage, guards: [AuthGuard]),
     RouteDef(Routes.campaignMessagesViewPage, page: CampaignMessagesViewPage, guards: [AuthGuard]),
     RouteDef(Routes.campaignSubmitRequestOperationInputPage, page: CampaignSubmitRequestOperationInputPage, guards: [AuthGuard]),
@@ -167,6 +173,29 @@ class Router extends RouterBase {
       final args = data.getArgs<CampaignConfirmationRequestsViewPageArguments>(nullOk: false);
       return PageRouteBuilder<dynamic>(
         pageBuilder: (context, animation, secondaryAnimation) => CampaignConfirmationRequestsViewPage(
+          key: args.key,
+          targetStore: args.targetStore,
+          ownerStore: args.ownerStore,
+        ),
+        settings: data,
+        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+      );
+    },
+    CampaignFutureRequestsUpdatePage: (data) {
+      final args = data.getArgs<CampaignFutureRequestsUpdatePageArguments>(nullOk: false);
+      return PageRouteBuilder<dynamic>(
+        pageBuilder: (context, animation, secondaryAnimation) => CampaignFutureRequestsUpdatePage(
+          key: args.key,
+          targetStore: args.targetStore,
+        ),
+        settings: data,
+        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+      );
+    },
+    CampaignFutureRequestsViewPage: (data) {
+      final args = data.getArgs<CampaignFutureRequestsViewPageArguments>(nullOk: false);
+      return PageRouteBuilder<dynamic>(
+        pageBuilder: (context, animation, secondaryAnimation) => CampaignFutureRequestsViewPage(
           key: args.key,
           targetStore: args.targetStore,
           ownerStore: args.ownerStore,
@@ -383,6 +412,21 @@ class CampaignConfirmationRequestsViewPageArguments {
   final ConfirmationRequestStore targetStore;
   final CampaignStore ownerStore;
   CampaignConfirmationRequestsViewPageArguments({this.key, @required this.targetStore, @required this.ownerStore});
+}
+
+/// CampaignFutureRequestsUpdatePage arguments holder class
+class CampaignFutureRequestsUpdatePageArguments {
+  final Key key;
+  final ConfirmationRequestStore targetStore;
+  CampaignFutureRequestsUpdatePageArguments({this.key, @required this.targetStore});
+}
+
+/// CampaignFutureRequestsViewPage arguments holder class
+class CampaignFutureRequestsViewPageArguments {
+  final Key key;
+  final ConfirmationRequestStore targetStore;
+  final CampaignStore ownerStore;
+  CampaignFutureRequestsViewPageArguments({this.key, @required this.targetStore, @required this.ownerStore});
 }
 
 /// CampaignMessageViewPage arguments holder class

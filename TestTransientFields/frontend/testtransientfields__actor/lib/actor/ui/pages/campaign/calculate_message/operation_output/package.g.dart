@@ -607,20 +607,6 @@ mixin _$CampaignCalculateMessageOperationOutputPageStore on _CampaignCalculateMe
         .run(() => super.getRangeForManager(ownerStore, filterStoreList: filterStoreList, queryLimit: queryLimit, mask: mask, isNext: isNext));
   }
 
-  final _$deleteAllManagersManagerAsyncAction = AsyncAction('_CampaignCalculateMessageOperationOutputPageStore.deleteAllManagersManager');
-
-  @override
-  Future<void> deleteAllManagersManager(ManagerStore targetStore, MessageStore ownerStore) {
-    return _$deleteAllManagersManagerAsyncAction.run(() => super.deleteAllManagersManager(targetStore, ownerStore));
-  }
-
-  final _$updateAllManagersManagerAsyncAction = AsyncAction('_CampaignCalculateMessageOperationOutputPageStore.updateAllManagersManager');
-
-  @override
-  Future<ManagerStore> updateAllManagersManager(ManagerStore targetStore, MessageStore ownerStore) {
-    return _$updateAllManagersManagerAsyncAction.run(() => super.updateAllManagersManager(targetStore, ownerStore));
-  }
-
   final _$_CampaignCalculateMessageOperationOutputPageStoreActionController = ActionController(name: '_CampaignCalculateMessageOperationOutputPageStore');
 
   @override

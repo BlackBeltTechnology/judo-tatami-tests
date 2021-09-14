@@ -22,6 +22,14 @@ class CampaignMessagesViewPageActions extends PageActions {
   List<Widget> getActions(BuildContext context) {
     List<Widget> list = [];
 
+    list.add(JudoAppBarButton(
+      loadingState: pageStore.refreshActionLoadingState,
+      label: AppLocalizations.of(context).lookUpValue(context, 'Refresh'),
+      icon: Icon(getIconByString('refresh')),
+      disabled: pageStore.pageState.disabledByLoading || false,
+      padding: EdgeInsets.symmetric(horizontal: 8.0),
+      onPressed: null,
+    ));
     return list;
   }
 

@@ -25,6 +25,7 @@ part 'repository_filters.dart';
 part 'actor/repository.dart';
 part 'actor/campaigns__repository.dart';
 part 'campaign/confirmation_requests__repository.dart';
+part 'campaign/future_requests__repository.dart';
 part 'campaign/message__repository.dart';
 part 'campaign/messages__repository.dart';
 part 'confirmation_request/funding__repository.dart';

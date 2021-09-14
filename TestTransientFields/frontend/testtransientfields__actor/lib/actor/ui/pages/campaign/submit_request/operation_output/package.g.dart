@@ -241,20 +241,6 @@ mixin _$CampaignSubmitRequestOperationOutputPageStore on _CampaignSubmitRequestO
         .run(() => super.getRangeForManager(ownerStore, filterStoreList: filterStoreList, queryLimit: queryLimit, mask: mask, isNext: isNext));
   }
 
-  final _$deleteManagerManagerAsyncAction = AsyncAction('_CampaignSubmitRequestOperationOutputPageStore.deleteManagerManager');
-
-  @override
-  Future<void> deleteManagerManager(ManagerStore targetStore, ConfirmationRequestStore ownerStore) {
-    return _$deleteManagerManagerAsyncAction.run(() => super.deleteManagerManager(targetStore, ownerStore));
-  }
-
-  final _$updateManagerManagerAsyncAction = AsyncAction('_CampaignSubmitRequestOperationOutputPageStore.updateManagerManager');
-
-  @override
-  Future<ManagerStore> updateManagerManager(ManagerStore targetStore, ConfirmationRequestStore ownerStore) {
-    return _$updateManagerManagerAsyncAction.run(() => super.updateManagerManager(targetStore, ownerStore));
-  }
-
   final _$_CampaignSubmitRequestOperationOutputPageStoreActionController = ActionController(name: '_CampaignSubmitRequestOperationOutputPageStore');
 
   @override

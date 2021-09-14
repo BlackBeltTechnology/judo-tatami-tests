@@ -147,11 +147,11 @@ Widget getActorCampaignsCreateDesktopPage(
                       children: [
                         JudoColumn(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          col: 6.0,
+                          col: 4.0,
                           row: 11.0,
                           children: [
                             JudoLabel(
-                              col: 6.0,
+                              col: 4.0,
                               label: AppLocalizations.of(context).lookUpValue(context, 'Confirmation Requests'),
                               icon: Icon(getIconByString('table_rows')),
                               iconMargin: 4.0,
@@ -164,7 +164,7 @@ Widget getActorCampaignsCreateDesktopPage(
                               return JudoTable(
                                 key: UniqueKey(),
                                 disabled: true,
-                                col: 6.0,
+                                col: 4.0,
                                 row: 10.0 - 1,
                                 dataInfo: dataInfo,
                                 rowList: pageStore.confirmationRequestsTablePagingList,
@@ -225,11 +225,11 @@ Widget getActorCampaignsCreateDesktopPage(
                         ),
                         JudoColumn(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          col: 6.0,
+                          col: 4.0,
                           row: 11.0,
                           children: [
                             JudoLabel(
-                              col: 6.0,
+                              col: 4.0,
                               label: AppLocalizations.of(context).lookUpValue(context, 'Messages'),
                               icon: Icon(getIconByString('table_rows')),
                               iconMargin: 4.0,
@@ -242,7 +242,7 @@ Widget getActorCampaignsCreateDesktopPage(
                               return JudoTable(
                                 key: UniqueKey(),
                                 disabled: true,
-                                col: 6.0,
+                                col: 4.0,
                                 row: 10.0 - 1,
                                 dataInfo: dataInfo,
                                 rowList: pageStore.messagesTablePagingList,
@@ -290,6 +290,84 @@ Widget getActorCampaignsCreateDesktopPage(
                                         onPressed: pageStore.messagesTableNextEnable
                                             ? () async {
                                                 pageStore.messagesTableNextPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        JudoColumn(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          col: 4.0,
+                          row: 11.0,
+                          children: [
+                            JudoLabel(
+                              col: 4.0,
+                              label: AppLocalizations.of(context).lookUpValue(context, 'Future Requests'),
+                              icon: Icon(getIconByString('table_rows')),
+                              iconMargin: 4.0,
+                            ),
+
+                            // AGGREGATION TABLE
+
+                            Observer(builder: (_) {
+                              var dataInfo = TestTransientFieldsActorCampaignsCreateFutureRequestsDesktopTable(context, disabled: true);
+                              return JudoTable(
+                                key: UniqueKey(),
+                                disabled: true,
+                                col: 4.0,
+                                row: 10.0 - 1,
+                                dataInfo: dataInfo,
+                                rowList: pageStore.futureRequestsTablePagingList,
+                                sortAscending: pageStore.futureRequestsSortAsc,
+                                sortColumnIndex: pageStore.futureRequestsSortColumnIndex,
+                                sortInitially: true,
+                                onSort: (int columnIndex, bool asc) {
+                                  pageStore.futureRequestsSetSort(context, dataInfo.getColumnFieldByIndex(columnIndex, asc), columnIndex, asc,
+                                      ActorCampaignsCreatePageStoreSortComparator.getFutureRequestsSortComparator(columnIndex, asc), targetStore);
+                                },
+                              );
+                            }),
+                            Padding(
+                              padding: JudoComponentCustomizer.get().getNavigationButtonBarPadding(),
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                    child: Observer(
+                                      builder: (_) => Text(
+                                        pageStore.futureRequestsTableItemsRangeEnd != 0
+                                            ? '${pageStore.futureRequestsTableItemsRangeStart} - ${pageStore.futureRequestsTableItemsRangeEnd}'
+                                            : AppLocalizations.of(context).lookUpValue(context, 'No results'),
+                                        style: JudoComponentCustomizer.get().getRowCounterTextStyle(Theme.of(context)),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTablePreviousEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTablePreviousPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Previous')),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTableNextEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTableNextPage();
                                               }
                                             : null,
                                         child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),

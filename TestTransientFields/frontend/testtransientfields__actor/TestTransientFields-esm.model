@@ -201,6 +201,9 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e-U5UBIBEeyQIZTPLpy-yQ" name="messages" target="_H54tUBIBEeyQIZTPLpy-yQ" targetDefinedCRUD="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" getterExpression="">
       <inherited xmi:id="_e-eqUBIBEeyQIZTPLpy-yQ"/>
     </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_h5iz8BWIEey_kNTgaXTYMQ" name="futureRequests" target="_Zl4qcBIAEeyQIZTPLpy-yQ" targetDefinedCRUD="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" getterExpression="TestTransientFields::entities::ConfirmationRequest!filter(r | r.effectiveDate > TestTransientFields::types::Date!now())">
+      <inherited xmi:id="_h5yrkBWIEey_kNTgaXTYMQ"/>
+    </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_EXtxoBICEeyQIZTPLpy-yQ" name="startDate" dataType="_xjZeaBH-EeyQIZTPLpy-yQ" defaultExpression="" binding="_AWGWUBICEeyQIZTPLpy-yQ" getterExpression="" memberType="MAPPED">
       <inherited xmi:id="_EXw08BICEeyQIZTPLpy-yQ"/>
     </attributes>
@@ -233,13 +236,17 @@
       <components xsi:type="ui:DataField" xmi:id="_LS5loBIDEeyQIZTPLpy-yQ" name="finishDate" iconName="calendar_today" col="3" dataFeature="_EX2UgRICEeyQIZTPLpy-yQ"/>
       <components xsi:type="ui:DataField" xmi:id="_LTA6YBIDEeyQIZTPLpy-yQ" name="title" iconName="text_fields" col="3" dataFeature="_JZOjsBICEeyQIZTPLpy-yQ"/>
       <components xsi:type="ui:DataField" xmi:id="_LTHoEBIDEeyQIZTPLpy-yQ" name="description" iconName="text_fields" col="3" dataFeature="_7ST24BICEeyQIZTPLpy-yQ"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTUcYBIDEeyQIZTPLpy-yQ" name="confirmationRequests" iconName="table_rows" col="6" row="8" relationFeature="_h69fABIAEeyQIZTPLpy-yQ">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTUcYBIDEeyQIZTPLpy-yQ" name="confirmationRequests" iconName="table_rows" row="8" relationFeature="_h69fABIAEeyQIZTPLpy-yQ">
         <columns xsi:type="ui:DataColumn" xmi:id="_LTW4oBIDEeyQIZTPLpy-yQ" name="effectiveDate" label="effectiveDate" iconName="calendar_today" dataFeature="_PGiEwBICEeyQIZTPLpy-yQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_LTZU4BIDEeyQIZTPLpy-yQ" name="comment" label="comment" iconName="text_fields" dataFeature="_2RuR4BICEeyQIZTPLpy-yQ"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTusEBIDEeyQIZTPLpy-yQ" name="messages" iconName="table_rows" col="6" row="8" relationFeature="_e-U5UBIBEeyQIZTPLpy-yQ">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTusEBIDEeyQIZTPLpy-yQ" name="messages" iconName="table_rows" row="8" relationFeature="_e-U5UBIBEeyQIZTPLpy-yQ">
         <columns xsi:type="ui:DataColumn" xmi:id="_LTwhQBIDEeyQIZTPLpy-yQ" name="message" label="message" iconName="text_fields" dataFeature="_rSBqIBICEeyQIZTPLpy-yQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_LTy9gBIDEeyQIZTPLpy-yQ" name="numberOfUsers" label="numberOfUsers" iconName="dialpad" dataFeature="_ssrqQBICEeyQIZTPLpy-yQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_rByK0BWIEey_kNTgaXTYMQ" name="futureRequests" iconName="table_rows" row="8" relationFeature="_h5iz8BWIEey_kNTgaXTYMQ">
+        <columns xsi:type="ui:DataColumn" xmi:id="_rB1OIBWIEey_kNTgaXTYMQ" name="effectiveDate" label="effectiveDate" iconName="calendar_today" dataFeature="_PGiEwBICEeyQIZTPLpy-yQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_rB4RcBWIEey_kNTgaXTYMQ" name="comment" label="comment" iconName="text_fields" dataFeature="_2RuR4BICEeyQIZTPLpy-yQ"/>
       </components>
     </form>
     <table xmi:id="_T7moMBIAEeyQIZTPLpy-yQ" name="Table">
@@ -261,13 +268,17 @@
       <components xsi:type="ui:DataField" xmi:id="_LS2iUBIDEeyQIZTPLpy-yQ" name="finishDate" iconName="calendar_today" col="3" dataFeature="_EX2UgRICEeyQIZTPLpy-yQ"/>
       <components xsi:type="ui:DataField" xmi:id="_LS_FMBIDEeyQIZTPLpy-yQ" name="title" iconName="text_fields" col="3" dataFeature="_JZOjsBICEeyQIZTPLpy-yQ"/>
       <components xsi:type="ui:DataField" xmi:id="_LTFL0BIDEeyQIZTPLpy-yQ" name="description" iconName="text_fields" col="3" dataFeature="_7ST24BICEeyQIZTPLpy-yQ"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTNHoBIDEeyQIZTPLpy-yQ" name="confirmationRequests" iconName="table_rows" col="6" row="8" relationFeature="_h69fABIAEeyQIZTPLpy-yQ">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTNHoBIDEeyQIZTPLpy-yQ" name="confirmationRequests" iconName="table_rows" row="8" relationFeature="_h69fABIAEeyQIZTPLpy-yQ">
         <columns xsi:type="ui:DataColumn" xmi:id="_LTPj4BIDEeyQIZTPLpy-yQ" name="effectiveDate" label="effectiveDate" iconName="calendar_today" dataFeature="_PGiEwBICEeyQIZTPLpy-yQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_LTSAIBIDEeyQIZTPLpy-yQ" name="comment" label="comment" iconName="text_fields" dataFeature="_2RuR4BICEeyQIZTPLpy-yQ"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTn-YBIDEeyQIZTPLpy-yQ" name="messages" iconName="table_rows" col="6" row="8" relationFeature="_e-U5UBIBEeyQIZTPLpy-yQ">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_LTn-YBIDEeyQIZTPLpy-yQ" name="messages" iconName="table_rows" row="8" relationFeature="_e-U5UBIBEeyQIZTPLpy-yQ">
         <columns xsi:type="ui:DataColumn" xmi:id="_LTqaoBIDEeyQIZTPLpy-yQ" name="message" label="message" iconName="text_fields" dataFeature="_rSBqIBICEeyQIZTPLpy-yQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_LTsP0BIDEeyQIZTPLpy-yQ" name="numberOfUsers" label="numberOfUsers" iconName="dialpad" dataFeature="_ssrqQBICEeyQIZTPLpy-yQ"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_rBhsIBWIEey_kNTgaXTYMQ" name="futureRequests" iconName="table_rows" row="8" relationFeature="_h5iz8BWIEey_kNTgaXTYMQ">
+        <columns xsi:type="ui:DataColumn" xmi:id="_rBpA4BWIEey_kNTgaXTYMQ" name="effectiveDate" label="effectiveDate" iconName="calendar_today" dataFeature="_PGiEwBICEeyQIZTPLpy-yQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_rBtSUBWIEey_kNTgaXTYMQ" name="comment" label="comment" iconName="text_fields" dataFeature="_2RuR4BICEeyQIZTPLpy-yQ"/>
       </components>
     </view>
   </elements>

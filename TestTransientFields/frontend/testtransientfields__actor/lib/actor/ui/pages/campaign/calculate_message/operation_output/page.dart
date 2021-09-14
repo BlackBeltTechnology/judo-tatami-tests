@@ -362,28 +362,6 @@ abstract class _CampaignCalculateMessageOperationOutputPageStore with Store {
   @observable
   ObservableFuture messageAllManagersStoreFuture;
 
-  @action
-  Future<void> deleteAllManagersManager(ManagerStore targetStore, MessageStore ownerStore) async {
-    try {
-      await _actorRepository.testTransientFieldsManagerDelete(targetStore);
-    } on ApiException catch (error) {
-      errorMessage = "Could not delete manager";
-      throw error;
-    }
-  }
-
-  @action
-  Future<ManagerStore> updateAllManagersManager(ManagerStore targetStore, MessageStore ownerStore) async {
-    try {
-      errorMessage = null;
-      var result = await _actorRepository.testTransientFieldsManagerUpdate(targetStore);
-      return result;
-    } on ApiException catch (error) {
-      errorMessage = "Could not update manager";
-      throw error;
-    }
-  }
-
   // Assistants embedded table order
 
   @observable

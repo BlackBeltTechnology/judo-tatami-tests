@@ -148,28 +148,6 @@ abstract class _CampaignSubmitRequestOperationOutputPageStore with Store {
   @observable
   ObservableFuture confirmationRequestManagerStoreFuture;
 
-  @action
-  Future<void> deleteManagerManager(ManagerStore targetStore, ConfirmationRequestStore ownerStore) async {
-    try {
-      await _actorRepository.testTransientFieldsManagerDelete(targetStore);
-    } on ApiException catch (error) {
-      errorMessage = "Could not delete manager";
-      throw error;
-    }
-  }
-
-  @action
-  Future<ManagerStore> updateManagerManager(ManagerStore targetStore, ConfirmationRequestStore ownerStore) async {
-    try {
-      errorMessage = null;
-      var result = await _actorRepository.testTransientFieldsManagerUpdate(targetStore);
-      return result;
-    } on ApiException catch (error) {
-      errorMessage = "Could not update manager";
-      throw error;
-    }
-  }
-
   //OPERATIONS
 }
 

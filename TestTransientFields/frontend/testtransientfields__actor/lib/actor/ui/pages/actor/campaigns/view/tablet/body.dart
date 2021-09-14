@@ -229,17 +229,13 @@ Widget getActorCampaignsViewTabletPage(
                       col: 8.0,
                       row: 11.0,
                       children: [
-                        JudoSpacer(
-                          col: 1.0,
-                          row: 11.0,
-                        ),
                         JudoColumn(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          col: 6.0,
+                          col: 4.0,
                           row: 11.0,
                           children: [
                             JudoLabel(
-                              col: 6.0,
+                              col: 4.0,
                               label: AppLocalizations.of(context).lookUpValue(context, 'Confirmation Requests'),
                               icon: Icon(getIconByString('table_rows')),
                               iconMargin: 4.0,
@@ -252,7 +248,7 @@ Widget getActorCampaignsViewTabletPage(
                               return JudoTable(
                                 key: UniqueKey(),
                                 disabled: pageStore.pageState.disabledByLoading,
-                                col: 6.0,
+                                col: 4.0,
                                 row: 10.0 - 1,
                                 dataInfo: dataInfo,
                                 rowList: pageStore.confirmationRequestsTablePagingList,
@@ -268,7 +264,6 @@ Widget getActorCampaignsViewTabletPage(
                                         if (element != null) {
                                           await navigation.open(Routes.campaignConfirmationRequestsViewPage,
                                               arguments: CampaignConfirmationRequestsViewPageArguments(ownerStore: targetStore, targetStore: element));
-                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
                                         }
                                       }
                                     : null,
@@ -320,27 +315,13 @@ Widget getActorCampaignsViewTabletPage(
                             ),
                           ],
                         ),
-                        JudoSpacer(
-                          col: 1.0,
-                          row: 11.0,
-                        ),
-                      ],
-                    ),
-                    JudoRow(
-                      col: 8.0,
-                      row: 11.0,
-                      children: [
-                        JudoSpacer(
-                          col: 1.0,
-                          row: 11.0,
-                        ),
                         JudoColumn(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          col: 6.0,
+                          col: 4.0,
                           row: 11.0,
                           children: [
                             JudoLabel(
-                              col: 6.0,
+                              col: 4.0,
                               label: AppLocalizations.of(context).lookUpValue(context, 'Messages'),
                               icon: Icon(getIconByString('table_rows')),
                               iconMargin: 4.0,
@@ -353,7 +334,7 @@ Widget getActorCampaignsViewTabletPage(
                               return JudoTable(
                                 key: UniqueKey(),
                                 disabled: pageStore.pageState.disabledByLoading,
-                                col: 6.0,
+                                col: 4.0,
                                 row: 10.0 - 1,
                                 dataInfo: dataInfo,
                                 rowList: pageStore.messagesTablePagingList,
@@ -369,7 +350,6 @@ Widget getActorCampaignsViewTabletPage(
                                         if (element != null) {
                                           await navigation.open(Routes.campaignMessagesViewPage,
                                               arguments: CampaignMessagesViewPageArguments(ownerStore: targetStore, targetStore: element));
-                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
                                         }
                                       }
                                     : null,
@@ -421,8 +401,120 @@ Widget getActorCampaignsViewTabletPage(
                             ),
                           ],
                         ),
+                      ],
+                    ),
+                    JudoRow(
+                      col: 8.0,
+                      row: 11.0,
+                      children: [
                         JudoSpacer(
-                          col: 1.0,
+                          col: 2.0,
+                          row: 11.0,
+                        ),
+                        JudoColumn(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          col: 4.0,
+                          row: 11.0,
+                          children: [
+                            JudoLabel(
+                              col: 4.0,
+                              label: AppLocalizations.of(context).lookUpValue(context, 'Future Requests'),
+                              icon: Icon(getIconByString('table_rows')),
+                              iconMargin: 4.0,
+                            ),
+
+                            // AGGREGATION TABLE
+
+                            Observer(builder: (_) {
+                              var dataInfo = TestTransientFieldsActorCampaignsViewFutureRequestsTabletTable(context, disabled: false);
+                              return JudoTable(
+                                key: UniqueKey(),
+                                disabled: pageStore.pageState.disabledByLoading,
+                                col: 4.0,
+                                row: 10.0 - 1,
+                                dataInfo: dataInfo,
+                                rowList: pageStore.futureRequestsTablePagingList,
+                                sortAscending: pageStore.futureRequestsSortAsc,
+                                sortColumnIndex: pageStore.futureRequestsSortColumnIndex,
+                                sortInitially: true,
+                                onSort: (int columnIndex, bool asc) {
+                                  pageStore.futureRequestsSetSort(context, dataInfo.getColumnFieldByIndex(columnIndex, asc), columnIndex, asc,
+                                      ActorCampaignsViewPageStoreSortComparator.getFutureRequestsSortComparator(columnIndex, asc), targetStore);
+                                },
+                                navigateToViewPageAction: pageConfig.futureRequestsTableConfig.rowClickNavigate
+                                    ? (element) async {
+                                        if (element != null) {
+                                          await navigation.open(Routes.campaignFutureRequestsViewPage,
+                                              arguments: CampaignFutureRequestsViewPageArguments(ownerStore: targetStore, targetStore: element));
+                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                        }
+                                      }
+                                    : null,
+                                navigateToEditPageAction: (element) async {
+                                  ConfirmationRequestStore cloned = ConfirmationRequestStore.clone(element);
+                                  var res = await navigation.open(Routes.campaignFutureRequestsUpdatePage,
+                                      arguments: CampaignFutureRequestsUpdatePageArguments(targetStore: cloned));
+                                  if (res != null) {
+                                    await pageStore
+                                        .updateFutureRequestsConfirmationRequest(cloned, targetStore)
+                                        .catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                  }
+                                },
+                                deleteAction: (element) async {
+                                  pageStore
+                                      .deleteFutureRequestsConfirmationRequest(element, targetStore)
+                                      .catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                },
+                              );
+                            }),
+                            Padding(
+                              padding: JudoComponentCustomizer.get().getNavigationButtonBarPadding(),
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                    child: Observer(
+                                      builder: (_) => Text(
+                                        pageStore.futureRequestsTableItemsRangeEnd != 0
+                                            ? '${pageStore.futureRequestsTableItemsRangeStart} - ${pageStore.futureRequestsTableItemsRangeEnd}'
+                                            : AppLocalizations.of(context).lookUpValue(context, 'No results'),
+                                        style: JudoComponentCustomizer.get().getRowCounterTextStyle(Theme.of(context)),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTablePreviousEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTablePreviousPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Previous')),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTableNextEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTableNextPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        JudoSpacer(
+                          col: 2.0,
                           row: 11.0,
                         ),
                       ],

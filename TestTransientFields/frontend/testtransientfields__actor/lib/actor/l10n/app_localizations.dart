@@ -110,6 +110,8 @@ class AppLocalizations {
         return AppLocalizations.of(context)._Form324532Submit32Request();
       case 'Funding':
         return AppLocalizations.of(context)._Funding();
+      case 'Future Requests':
+        return AppLocalizations.of(context)._Future32Requests();
       case 'Group':
         return AppLocalizations.of(context)._Group();
       case 'INTERNAL_SERVER_ERROR':
@@ -562,6 +564,16 @@ class AppLocalizations {
     return Intl.message(
       'Funding',
       name: '_Funding',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Future32Requests() {
+    return Intl.message(
+      'Future Requests',
+      name: '_Future32Requests',
       args: [],
       desc: '',
       locale: localeName,

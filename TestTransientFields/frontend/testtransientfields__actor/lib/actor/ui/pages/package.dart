@@ -27,6 +27,8 @@ export 'actor/campaigns/view/package.dart';
 export 'campaign/calculate_message/operation_input/package.dart';
 export 'campaign/calculate_message/operation_output/package.dart';
 export 'campaign/confirmation_requests/view/package.dart';
+export 'campaign/future_requests/update/package.dart';
+export 'campaign/future_requests/view/package.dart';
 export 'campaign/message/view/package.dart';
 export 'campaign/messages/view/package.dart';
 export 'campaign/submit_request/operation_input/package.dart';

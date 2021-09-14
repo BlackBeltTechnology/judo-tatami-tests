@@ -18,6 +18,7 @@ class ActorRepository
     with
         ActorRepositoryForCampaigns,
         CampaignRepositoryForConfirmationRequests,
+        CampaignRepositoryForFutureRequests,
         CampaignRepositoryForMessage,
         CampaignRepositoryForMessages,
         ConfirmationRequestRepositoryForFunding,

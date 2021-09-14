@@ -41,6 +41,36 @@ class ActorCampaignsUpdatePageStoreSortComparator {
     }
   }
 
+  static Comparator getFutureRequestsSortComparator(int columnIndex, bool asc) {
+    if (columnIndex == 0) {
+      if (asc) {
+        return (a, b) {
+          if (a.effectiveDate == null && b.effectiveDate == null) {
+            return 0;
+          } else if (a.effectiveDate == null) {
+            return 1;
+          } else if (b.effectiveDate == null) {
+            return -1;
+          } else {
+            return a.effectiveDate.compareTo(b.effectiveDate);
+          }
+        };
+      } else {
+        return (a, b) {
+          if (a.effectiveDate == null && b.effectiveDate == null) {
+            return 0;
+          } else if (a.effectiveDate == null) {
+            return -1;
+          } else if (b.effectiveDate == null) {
+            return 1;
+          } else {
+            return b.effectiveDate.compareTo(a.effectiveDate);
+          }
+        };
+      }
+    }
+  }
+
   static Comparator getMessagesSortComparator(int columnIndex, bool asc) {}
   static Comparator getMessageSortComparator(int columnIndex, bool asc) {}
 }

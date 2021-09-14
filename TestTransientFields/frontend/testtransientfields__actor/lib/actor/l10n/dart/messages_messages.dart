@@ -92,6 +92,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "_Form324532Manager": MessageLookupByLibrary.simpleMessage("Form - Manager"),
         "_Form324532Submit32Request": MessageLookupByLibrary.simpleMessage("Form - Submit Request"),
         "_Funding": MessageLookupByLibrary.simpleMessage("Funding"),
+        "_Future32Requests": MessageLookupByLibrary.simpleMessage("Future Requests"),
         "_Group": MessageLookupByLibrary.simpleMessage("Group"),
         "_INTERNAL95SERVER95ERROR": m2,
         "_INVALID95CONTENT": m3,

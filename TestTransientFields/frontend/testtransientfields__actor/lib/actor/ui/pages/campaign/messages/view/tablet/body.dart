@@ -272,6 +272,7 @@ Widget getCampaignMessagesViewTabletPage(
                                         if (element != null) {
                                           await navigation.open(Routes.messageAllManagersViewPage,
                                               arguments: MessageAllManagersViewPageArguments(ownerStore: targetStore, targetStore: element));
+                                          pageStore.refreshMessage(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
                                         }
                                       }
                                     : null,

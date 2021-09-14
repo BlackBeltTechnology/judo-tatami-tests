@@ -40,6 +40,37 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
       (_$confirmationRequestsTablePagingListComputed ??= Computed<List<ConfirmationRequestStore>>(() => super.confirmationRequestsTablePagingList,
               name: '_ActorCampaignsViewPageStore.confirmationRequestsTablePagingList'))
           .value;
+  Computed<int> _$futureRequestsTableItemsRangeStartComputed;
+
+  @override
+  int get futureRequestsTableItemsRangeStart => (_$futureRequestsTableItemsRangeStartComputed ??=
+          Computed<int>(() => super.futureRequestsTableItemsRangeStart, name: '_ActorCampaignsViewPageStore.futureRequestsTableItemsRangeStart'))
+      .value;
+  Computed<int> _$futureRequestsTableItemsRangeEndComputed;
+
+  @override
+  int get futureRequestsTableItemsRangeEnd => (_$futureRequestsTableItemsRangeEndComputed ??=
+          Computed<int>(() => super.futureRequestsTableItemsRangeEnd, name: '_ActorCampaignsViewPageStore.futureRequestsTableItemsRangeEnd'))
+      .value;
+  Computed<bool> _$futureRequestsTablePreviousEnableComputed;
+
+  @override
+  bool get futureRequestsTablePreviousEnable => (_$futureRequestsTablePreviousEnableComputed ??=
+          Computed<bool>(() => super.futureRequestsTablePreviousEnable, name: '_ActorCampaignsViewPageStore.futureRequestsTablePreviousEnable'))
+      .value;
+  Computed<bool> _$futureRequestsTableNextEnableComputed;
+
+  @override
+  bool get futureRequestsTableNextEnable => (_$futureRequestsTableNextEnableComputed ??=
+          Computed<bool>(() => super.futureRequestsTableNextEnable, name: '_ActorCampaignsViewPageStore.futureRequestsTableNextEnable'))
+      .value;
+  Computed<List<ConfirmationRequestStore>> _$futureRequestsTablePagingListComputed;
+
+  @override
+  List<ConfirmationRequestStore> get futureRequestsTablePagingList =>
+      (_$futureRequestsTablePagingListComputed ??= Computed<List<ConfirmationRequestStore>>(() => super.futureRequestsTablePagingList,
+              name: '_ActorCampaignsViewPageStore.futureRequestsTablePagingList'))
+          .value;
   Computed<int> _$messagesTableItemsRangeStartComputed;
 
   @override
@@ -128,6 +159,36 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
   set confirmationRequestsTablePageNumber(int value) {
     _$confirmationRequestsTablePageNumberAtom.reportWrite(value, super.confirmationRequestsTablePageNumber, () {
       super.confirmationRequestsTablePageNumber = value;
+    });
+  }
+
+  final _$futureRequestsQueryLimitAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsQueryLimit');
+
+  @override
+  int get futureRequestsQueryLimit {
+    _$futureRequestsQueryLimitAtom.reportRead();
+    return super.futureRequestsQueryLimit;
+  }
+
+  @override
+  set futureRequestsQueryLimit(int value) {
+    _$futureRequestsQueryLimitAtom.reportWrite(value, super.futureRequestsQueryLimit, () {
+      super.futureRequestsQueryLimit = value;
+    });
+  }
+
+  final _$futureRequestsTablePageNumberAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsTablePageNumber');
+
+  @override
+  int get futureRequestsTablePageNumber {
+    _$futureRequestsTablePageNumberAtom.reportRead();
+    return super.futureRequestsTablePageNumber;
+  }
+
+  @override
+  set futureRequestsTablePageNumber(int value) {
+    _$futureRequestsTablePageNumberAtom.reportWrite(value, super.futureRequestsTablePageNumber, () {
+      super.futureRequestsTablePageNumber = value;
     });
   }
 
@@ -221,6 +282,81 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
     });
   }
 
+  final _$futureRequestsSortColumnIndexAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsSortColumnIndex');
+
+  @override
+  int get futureRequestsSortColumnIndex {
+    _$futureRequestsSortColumnIndexAtom.reportRead();
+    return super.futureRequestsSortColumnIndex;
+  }
+
+  @override
+  set futureRequestsSortColumnIndex(int value) {
+    _$futureRequestsSortColumnIndexAtom.reportWrite(value, super.futureRequestsSortColumnIndex, () {
+      super.futureRequestsSortColumnIndex = value;
+    });
+  }
+
+  final _$futureRequestsSortColumnNameAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsSortColumnName');
+
+  @override
+  String get futureRequestsSortColumnName {
+    _$futureRequestsSortColumnNameAtom.reportRead();
+    return super.futureRequestsSortColumnName;
+  }
+
+  @override
+  set futureRequestsSortColumnName(String value) {
+    _$futureRequestsSortColumnNameAtom.reportWrite(value, super.futureRequestsSortColumnName, () {
+      super.futureRequestsSortColumnName = value;
+    });
+  }
+
+  final _$futureRequestsSortAscAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsSortAsc');
+
+  @override
+  bool get futureRequestsSortAsc {
+    _$futureRequestsSortAscAtom.reportRead();
+    return super.futureRequestsSortAsc;
+  }
+
+  @override
+  set futureRequestsSortAsc(bool value) {
+    _$futureRequestsSortAscAtom.reportWrite(value, super.futureRequestsSortAsc, () {
+      super.futureRequestsSortAsc = value;
+    });
+  }
+
+  final _$futureRequestsSortCompareAtom = Atom(name: '_ActorCampaignsViewPageStore.futureRequestsSortCompare');
+
+  @override
+  Comparator<dynamic> get futureRequestsSortCompare {
+    _$futureRequestsSortCompareAtom.reportRead();
+    return super.futureRequestsSortCompare;
+  }
+
+  @override
+  set futureRequestsSortCompare(Comparator<dynamic> value) {
+    _$futureRequestsSortCompareAtom.reportWrite(value, super.futureRequestsSortCompare, () {
+      super.futureRequestsSortCompare = value;
+    });
+  }
+
+  final _$campaignFutureRequestsStoreFutureAtom = Atom(name: '_ActorCampaignsViewPageStore.campaignFutureRequestsStoreFuture');
+
+  @override
+  ObservableFuture<dynamic> get campaignFutureRequestsStoreFuture {
+    _$campaignFutureRequestsStoreFutureAtom.reportRead();
+    return super.campaignFutureRequestsStoreFuture;
+  }
+
+  @override
+  set campaignFutureRequestsStoreFuture(ObservableFuture<dynamic> value) {
+    _$campaignFutureRequestsStoreFutureAtom.reportWrite(value, super.campaignFutureRequestsStoreFuture, () {
+      super.campaignFutureRequestsStoreFuture = value;
+    });
+  }
+
   final _$messagesSortColumnIndexAtom = Atom(name: '_ActorCampaignsViewPageStore.messagesSortColumnIndex');
 
   @override
@@ -302,6 +438,20 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
     return _$deleteCampaignAsyncAction.run(() => super.deleteCampaign(targetStore));
   }
 
+  final _$deleteFutureRequestsConfirmationRequestAsyncAction = AsyncAction('_ActorCampaignsViewPageStore.deleteFutureRequestsConfirmationRequest');
+
+  @override
+  Future<void> deleteFutureRequestsConfirmationRequest(ConfirmationRequestStore targetStore, CampaignStore ownerStore) {
+    return _$deleteFutureRequestsConfirmationRequestAsyncAction.run(() => super.deleteFutureRequestsConfirmationRequest(targetStore, ownerStore));
+  }
+
+  final _$updateFutureRequestsConfirmationRequestAsyncAction = AsyncAction('_ActorCampaignsViewPageStore.updateFutureRequestsConfirmationRequest');
+
+  @override
+  Future<ConfirmationRequestStore> updateFutureRequestsConfirmationRequest(ConfirmationRequestStore targetStore, CampaignStore ownerStore) {
+    return _$updateFutureRequestsConfirmationRequestAsyncAction.run(() => super.updateFutureRequestsConfirmationRequest(targetStore, ownerStore));
+  }
+
   final _$testTransientFieldsCampaignCalculateMessageAsyncAction = AsyncAction('_ActorCampaignsViewPageStore.testTransientFieldsCampaignCalculateMessage');
 
   @override
@@ -349,6 +499,26 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
   }
 
   @override
+  void futureRequestsTableNextPage() {
+    final _$actionInfo = _$_ActorCampaignsViewPageStoreActionController.startAction(name: '_ActorCampaignsViewPageStore.futureRequestsTableNextPage');
+    try {
+      return super.futureRequestsTableNextPage();
+    } finally {
+      _$_ActorCampaignsViewPageStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void futureRequestsTablePreviousPage() {
+    final _$actionInfo = _$_ActorCampaignsViewPageStoreActionController.startAction(name: '_ActorCampaignsViewPageStore.futureRequestsTablePreviousPage');
+    try {
+      return super.futureRequestsTablePreviousPage();
+    } finally {
+      _$_ActorCampaignsViewPageStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void messagesTableNextPage() {
     final _$actionInfo = _$_ActorCampaignsViewPageStoreActionController.startAction(name: '_ActorCampaignsViewPageStore.messagesTableNextPage');
     try {
@@ -380,6 +550,16 @@ mixin _$ActorCampaignsViewPageStore on _ActorCampaignsViewPageStore, Store {
   }
 
   @override
+  void futureRequestsSetSort(BuildContext context, String sortColumnName, int sortColumnIndex, bool asc, Comparator<dynamic> sortCompare, CampaignStore store) {
+    final _$actionInfo = _$_ActorCampaignsViewPageStoreActionController.startAction(name: '_ActorCampaignsViewPageStore.futureRequestsSetSort');
+    try {
+      return super.futureRequestsSetSort(context, sortColumnName, sortColumnIndex, asc, sortCompare, store);
+    } finally {
+      _$_ActorCampaignsViewPageStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void messagesSetSort(BuildContext context, String sortColumnName, int sortColumnIndex, bool asc, Comparator<dynamic> sortCompare, CampaignStore store) {
     final _$actionInfo = _$_ActorCampaignsViewPageStoreActionController.startAction(name: '_ActorCampaignsViewPageStore.messagesSetSort');
     try {
@@ -396,12 +576,19 @@ errorMessage: ${errorMessage},
 targetStore: ${targetStore},
 confirmationRequestsQueryLimit: ${confirmationRequestsQueryLimit},
 confirmationRequestsTablePageNumber: ${confirmationRequestsTablePageNumber},
+futureRequestsQueryLimit: ${futureRequestsQueryLimit},
+futureRequestsTablePageNumber: ${futureRequestsTablePageNumber},
 messagesQueryLimit: ${messagesQueryLimit},
 messagesTablePageNumber: ${messagesTablePageNumber},
 confirmationRequestsSortColumnIndex: ${confirmationRequestsSortColumnIndex},
 confirmationRequestsSortColumnName: ${confirmationRequestsSortColumnName},
 confirmationRequestsSortAsc: ${confirmationRequestsSortAsc},
 confirmationRequestsSortCompare: ${confirmationRequestsSortCompare},
+futureRequestsSortColumnIndex: ${futureRequestsSortColumnIndex},
+futureRequestsSortColumnName: ${futureRequestsSortColumnName},
+futureRequestsSortAsc: ${futureRequestsSortAsc},
+futureRequestsSortCompare: ${futureRequestsSortCompare},
+campaignFutureRequestsStoreFuture: ${campaignFutureRequestsStoreFuture},
 messagesSortColumnIndex: ${messagesSortColumnIndex},
 messagesSortColumnName: ${messagesSortColumnName},
 messagesSortAsc: ${messagesSortAsc},
@@ -411,6 +598,11 @@ confirmationRequestsTableItemsRangeEnd: ${confirmationRequestsTableItemsRangeEnd
 confirmationRequestsTablePreviousEnable: ${confirmationRequestsTablePreviousEnable},
 confirmationRequestsTableNextEnable: ${confirmationRequestsTableNextEnable},
 confirmationRequestsTablePagingList: ${confirmationRequestsTablePagingList},
+futureRequestsTableItemsRangeStart: ${futureRequestsTableItemsRangeStart},
+futureRequestsTableItemsRangeEnd: ${futureRequestsTableItemsRangeEnd},
+futureRequestsTablePreviousEnable: ${futureRequestsTablePreviousEnable},
+futureRequestsTableNextEnable: ${futureRequestsTableNextEnable},
+futureRequestsTablePagingList: ${futureRequestsTablePagingList},
 messagesTableItemsRangeStart: ${messagesTableItemsRangeStart},
 messagesTableItemsRangeEnd: ${messagesTableItemsRangeEnd},
 messagesTablePreviousEnable: ${messagesTablePreviousEnable},

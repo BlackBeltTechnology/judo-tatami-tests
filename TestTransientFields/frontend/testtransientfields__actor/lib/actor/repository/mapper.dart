@@ -41,6 +41,13 @@ class ActorRepositoryStoreMapper {
         return store;
       }).toList());
     }
+    if (campaign['futureRequests'] != null) {
+      store.futureRequests.addAll(campaign['futureRequests'].map<ConfirmationRequestStore>((confirmationRequest) {
+        var store = ConfirmationRequestStore();
+        mapTestTransientFieldsConfirmationRequestToConfirmationRequestStore(confirmationRequest, store);
+        return store;
+      }).toList());
+    }
     if (campaign['message'] != null) {
       var message = MessageStore();
       mapTestTransientFieldsMessageToMessageStore(campaign['message'], message);

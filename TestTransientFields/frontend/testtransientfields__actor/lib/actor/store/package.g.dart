@@ -114,6 +114,21 @@ mixin _$CampaignStore on _CampaignStore, Store {
     });
   }
 
+  final _$futureRequestsAtom = Atom(name: '_CampaignStore.futureRequests');
+
+  @override
+  ObservableList<ConfirmationRequestStore> get futureRequests {
+    _$futureRequestsAtom.reportRead();
+    return super.futureRequests;
+  }
+
+  @override
+  set futureRequests(ObservableList<ConfirmationRequestStore> value) {
+    _$futureRequestsAtom.reportWrite(value, super.futureRequests, () {
+      super.futureRequests = value;
+    });
+  }
+
   final _$messageAtom = Atom(name: '_CampaignStore.message');
 
   @override
@@ -197,6 +212,16 @@ mixin _$CampaignStore on _CampaignStore, Store {
   }
 
   @override
+  void setFutureRequests(List<ConfirmationRequestStore> futureRequests) {
+    final _$actionInfo = _$_CampaignStoreActionController.startAction(name: '_CampaignStore.setFutureRequests');
+    try {
+      return super.setFutureRequests(futureRequests);
+    } finally {
+      _$_CampaignStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void setMessage(MessageStore message) {
     final _$actionInfo = _$_CampaignStoreActionController.startAction(name: '_CampaignStore.setMessage');
     try {
@@ -236,6 +261,7 @@ finishDate: ${finishDate},
 startDate: ${startDate},
 title: ${title},
 confirmationRequests: ${confirmationRequests},
+futureRequests: ${futureRequests},
 message: ${message},
 messages: ${messages}
     ''';

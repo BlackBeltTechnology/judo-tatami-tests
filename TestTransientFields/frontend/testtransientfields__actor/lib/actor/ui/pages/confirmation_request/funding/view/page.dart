@@ -18,9 +18,11 @@ abstract class _ConfirmationRequestFundingViewPageStore with Store {
   PageState pageState = PageState();
 
   LoadingState backActionLoadingState;
+  LoadingState refreshActionLoadingState;
 
   _ConfirmationRequestFundingViewPageStore() {
     backActionLoadingState = LoadingState(pageState.setDisabledByLoading);
+    refreshActionLoadingState = LoadingState(pageState.setDisabledByLoading);
   }
 
   @action

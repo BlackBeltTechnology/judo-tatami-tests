@@ -37,6 +37,11 @@ abstract class _CampaignStore with Store {
     } else {
       confirmationRequests = ObservableList.of([]);
     }
+    if (storeToClone.futureRequests != null) {
+      futureRequests = ObservableList.of(storeToClone.futureRequests);
+    } else {
+      futureRequests = ObservableList.of([]);
+    }
     if (storeToClone.message != null) {
       message = MessageStore.clone(storeToClone.message);
     } else {
@@ -86,6 +91,9 @@ abstract class _CampaignStore with Store {
   var confirmationRequests = ObservableList<ConfirmationRequestStore>();
 
   @observable
+  var futureRequests = ObservableList<ConfirmationRequestStore>();
+
+  @observable
   MessageStore message;
 
   @observable
@@ -117,6 +125,12 @@ abstract class _CampaignStore with Store {
   void setConfirmationRequests(List<ConfirmationRequestStore> confirmationRequests) {
     this.confirmationRequests.clear();
     this.confirmationRequests.addAll(confirmationRequests);
+  }
+
+  @action
+  void setFutureRequests(List<ConfirmationRequestStore> futureRequests) {
+    this.futureRequests.clear();
+    this.futureRequests.addAll(futureRequests);
   }
 
   @action
@@ -162,6 +176,11 @@ abstract class _CampaignStore with Store {
       confirmationRequests = ObservableList.of(storeToClone.confirmationRequests);
     } else {
       confirmationRequests = ObservableList.of([]);
+    }
+    if (storeToClone.futureRequests != null) {
+      futureRequests = ObservableList.of(storeToClone.futureRequests);
+    } else {
+      futureRequests = ObservableList.of([]);
     }
     if (storeToClone.message != null) {
       message = MessageStore.clone(storeToClone.message);

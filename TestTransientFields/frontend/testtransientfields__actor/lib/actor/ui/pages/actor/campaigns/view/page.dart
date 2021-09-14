@@ -39,6 +39,9 @@ abstract class _ActorCampaignsViewPageStore with Store {
     if (targetStore.confirmationRequests != null)
       targetStore.confirmationRequests.sort(
           ActorCampaignsViewPageStoreSortComparator.getConfirmationRequestsSortComparator(confirmationRequestsSortColumnIndex, confirmationRequestsSortAsc));
+    if (targetStore.futureRequests != null)
+      targetStore.futureRequests
+          .sort(ActorCampaignsViewPageStoreSortComparator.getFutureRequestsSortComparator(futureRequestsSortColumnIndex, futureRequestsSortAsc));
     if (targetStore.messages != null)
       targetStore.messages.sort(ActorCampaignsViewPageStoreSortComparator.getMessagesSortComparator(messagesSortColumnIndex, messagesSortAsc));
   }
@@ -55,7 +58,7 @@ abstract class _ActorCampaignsViewPageStore with Store {
       errorMessage = null;
       targetStore.updateWith(await _actorRepository.testTransientFieldsCampaignGetByIdentifier(
         targetStore,
-        // mask: '{startDate,finishDate,title,description,confirmationRequests{effectiveDate,comment},messages{message,numberOfUsers,effectiveDate,costs},message{message,numberOfUsers,effectiveDate,costs}}',
+        // mask: '{startDate,finishDate,title,description,confirmationRequests{effectiveDate,comment},futureRequests{effectiveDate,comment},messages{message,numberOfUsers,effectiveDate,costs},message{message,numberOfUsers,effectiveDate,costs}}',
       ));
     } on ApiException catch (error) {
       errorMessage = "Could not refresh TestTransientFields::Campaign";
@@ -133,6 +136,53 @@ abstract class _ActorCampaignsViewPageStore with Store {
   }
 
   @observable
+  int futureRequestsQueryLimit = (10.0 - 2).round();
+
+  // FutureRequests embedded table paging
+
+  @computed
+  int get futureRequestsTableItemsRangeStart => futureRequestsTablePageNumber * futureRequestsQueryLimit + 1;
+
+  @computed
+  int get futureRequestsTableItemsRangeEnd => futureRequestsTableItemsRangeStart - 1 + futureRequestsTablePagingList.length;
+
+  @observable
+  int futureRequestsTablePageNumber = 0;
+
+  @computed
+  bool get futureRequestsTablePreviousEnable => futureRequestsTablePageNumber > 0;
+
+  @computed
+  bool get futureRequestsTableNextEnable =>
+      (futureRequestsTablePageNumber * futureRequestsQueryLimit + futureRequestsQueryLimit) < targetStore.futureRequests.length;
+
+  @action
+  void futureRequestsTableNextPage() {
+    if (futureRequestsTableNextEnable) {
+      futureRequestsTablePageNumber++;
+    }
+  }
+
+  @action
+  void futureRequestsTablePreviousPage() {
+    if (futureRequestsTablePreviousEnable) {
+      futureRequestsTablePageNumber--;
+    }
+  }
+
+  @computed
+  List<ConfirmationRequestStore> get futureRequestsTablePagingList {
+    int subListStart = futureRequestsTablePageNumber * futureRequestsQueryLimit;
+    int subListEnd;
+    if (futureRequestsTableNextEnable) {
+      subListEnd = subListStart + futureRequestsQueryLimit;
+    } else {
+      subListEnd = targetStore.futureRequests.length;
+    }
+    return targetStore.futureRequests.sublist(subListStart, subListEnd);
+  }
+
+  @observable
   int messagesQueryLimit = (10.0 - 2).round();
 
   // Messages embedded table paging
@@ -204,6 +254,63 @@ abstract class _ActorCampaignsViewPageStore with Store {
     confirmationRequestsSortCompare = sortCompare;
 
     store.confirmationRequests.sort(sortCompare);
+  }
+
+  // FutureRequests embedded table order
+
+  @observable
+  int futureRequestsSortColumnIndex;
+
+  @observable
+  String futureRequestsSortColumnName;
+
+  @observable
+  bool futureRequestsSortAsc;
+
+  @observable
+  Comparator futureRequestsSortCompare;
+
+  @action
+  void futureRequestsSetSort(BuildContext context, String sortColumnName, int sortColumnIndex, bool asc, Comparator sortCompare, CampaignStore store) {
+    if (futureRequestsSortColumnIndex != sortColumnIndex) {
+      futureRequestsSortAsc = true;
+    } else {
+      futureRequestsSortAsc = !futureRequestsSortAsc;
+    }
+    futureRequestsSortColumnIndex = sortColumnIndex;
+    futureRequestsSortColumnName = sortColumnName;
+    futureRequestsSortCompare = sortCompare;
+
+    store.futureRequests.sort(sortCompare);
+  }
+
+  // FutureRequests aggregation actions
+
+  @observable
+  ObservableFuture campaignFutureRequestsStoreFuture;
+
+  @action
+  Future<void> deleteFutureRequestsConfirmationRequest(ConfirmationRequestStore targetStore, CampaignStore ownerStore) async {
+    try {
+      await _actorRepository.testTransientFieldsConfirmationRequestDelete(targetStore);
+      refreshCampaign(ownerStore);
+    } on ApiException catch (error) {
+      errorMessage = "Could not delete confirmationRequest";
+      throw error;
+    }
+  }
+
+  @action
+  Future<ConfirmationRequestStore> updateFutureRequestsConfirmationRequest(ConfirmationRequestStore targetStore, CampaignStore ownerStore) async {
+    try {
+      errorMessage = null;
+      var result = await _actorRepository.testTransientFieldsConfirmationRequestUpdate(targetStore);
+      refreshCampaign(ownerStore);
+      return result;
+    } on ApiException catch (error) {
+      errorMessage = "Could not update confirmationRequest";
+      throw error;
+    }
   }
 
   // Message embedded table order
@@ -286,6 +393,10 @@ class _ActorCampaignsViewPageState extends State<ActorCampaignsViewPage> {
     pageStore.confirmationRequestsSortColumnIndex = pageConfig.confirmationRequestsTableConfig.sortColumnIndex; // TODO: JNG-2716
     pageStore.confirmationRequestsSortColumnName = pageConfig.confirmationRequestsTableConfig.sortColumnName; // TODO: JNG-2716
     pageStore.confirmationRequestsSortAsc = pageConfig.confirmationRequestsTableConfig.sortAsc; // TODO: JNG-2716
+    /// Aggregate table sorting variables init with default values
+    pageStore.futureRequestsSortColumnIndex = pageConfig.futureRequestsTableConfig.sortColumnIndex; // TODO: JNG-2716
+    pageStore.futureRequestsSortColumnName = pageConfig.futureRequestsTableConfig.sortColumnName; // TODO: JNG-2716
+    pageStore.futureRequestsSortAsc = pageConfig.futureRequestsTableConfig.sortAsc; // TODO: JNG-2716
     /// Aggregate table sorting variables init with default values
     pageStore.messagesSortColumnIndex = pageConfig.messagesTableConfig.sortColumnIndex; // TODO: JNG-2716
     pageStore.messagesSortColumnName = pageConfig.messagesTableConfig.sortColumnName; // TODO: JNG-2716

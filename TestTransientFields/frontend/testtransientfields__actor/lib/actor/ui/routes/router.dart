@@ -66,6 +66,18 @@ const List<AutoRoute> otherRoutes = [
     guards: [AuthGuard],
   ),
   CustomRoute(
+    path: '/testtransientfields-campaign-futurerequests-edit',
+    page: CampaignFutureRequestsUpdatePage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientfields-campaign-futurerequests-view',
+    page: CampaignFutureRequestsViewPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
     path: '/testtransientfields-campaign-message-view',
     page: CampaignMessageViewPage,
     transitionsBuilder: TransitionsBuilders.slideLeftWithFade,

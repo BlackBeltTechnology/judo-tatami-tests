@@ -21,16 +21,16 @@ Widget getActorCampaignsViewMobilePage(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         JudoColumn(
           col: 4.0,
-          row: 29.0,
+          row: 40.0,
           children: [
             JudoRow(
               col: 4.0,
-              row: 29.0,
+              row: 40.0,
               children: [
                 JudoColumn(
                   mainAxisAlignment: MainAxisAlignment.center,
                   col: 4.0,
-                  row: 29.0,
+                  row: 40.0,
                   children: [
                     JudoRow(
                       col: 4.0,
@@ -307,7 +307,6 @@ Widget getActorCampaignsViewMobilePage(
                                         if (element != null) {
                                           await navigation.open(Routes.campaignConfirmationRequestsViewPage,
                                               arguments: CampaignConfirmationRequestsViewPageArguments(ownerStore: targetStore, targetStore: element));
-                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
                                         }
                                       }
                                     : null,
@@ -400,7 +399,6 @@ Widget getActorCampaignsViewMobilePage(
                                         if (element != null) {
                                           await navigation.open(Routes.campaignMessagesViewPage,
                                               arguments: CampaignMessagesViewPageArguments(ownerStore: targetStore, targetStore: element));
-                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
                                         }
                                       }
                                     : null,
@@ -441,6 +439,114 @@ Widget getActorCampaignsViewMobilePage(
                                         onPressed: pageStore.messagesTableNextEnable
                                             ? () async {
                                                 pageStore.messagesTableNextPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    JudoRow(
+                      col: 4.0,
+                      row: 11.0,
+                      children: [
+                        JudoColumn(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          col: 4.0,
+                          row: 11.0,
+                          children: [
+                            JudoLabel(
+                              col: 4.0,
+                              label: AppLocalizations.of(context).lookUpValue(context, 'Future Requests'),
+                              icon: Icon(getIconByString('table_rows')),
+                              iconMargin: 4.0,
+                            ),
+
+                            // AGGREGATION TABLE
+
+                            Observer(builder: (_) {
+                              var dataInfo = TestTransientFieldsActorCampaignsViewFutureRequestsMobileTable(context, disabled: false);
+                              return JudoTable(
+                                key: UniqueKey(),
+                                disabled: pageStore.pageState.disabledByLoading,
+                                col: 4.0,
+                                row: 10.0 - 1,
+                                dataInfo: dataInfo,
+                                rowList: pageStore.futureRequestsTablePagingList,
+                                sortAscending: pageStore.futureRequestsSortAsc,
+                                sortColumnIndex: pageStore.futureRequestsSortColumnIndex,
+                                sortInitially: true,
+                                onSort: (int columnIndex, bool asc) {
+                                  pageStore.futureRequestsSetSort(context, dataInfo.getColumnFieldByIndex(columnIndex, asc), columnIndex, asc,
+                                      ActorCampaignsViewPageStoreSortComparator.getFutureRequestsSortComparator(columnIndex, asc), targetStore);
+                                },
+                                navigateToViewPageAction: pageConfig.futureRequestsTableConfig.rowClickNavigate
+                                    ? (element) async {
+                                        if (element != null) {
+                                          await navigation.open(Routes.campaignFutureRequestsViewPage,
+                                              arguments: CampaignFutureRequestsViewPageArguments(ownerStore: targetStore, targetStore: element));
+                                          pageStore.refreshCampaign(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                        }
+                                      }
+                                    : null,
+                                navigateToEditPageAction: (element) async {
+                                  ConfirmationRequestStore cloned = ConfirmationRequestStore.clone(element);
+                                  var res = await navigation.open(Routes.campaignFutureRequestsUpdatePage,
+                                      arguments: CampaignFutureRequestsUpdatePageArguments(targetStore: cloned));
+                                  if (res != null) {
+                                    await pageStore
+                                        .updateFutureRequestsConfirmationRequest(cloned, targetStore)
+                                        .catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                  }
+                                },
+                                deleteAction: (element) async {
+                                  pageStore
+                                      .deleteFutureRequestsConfirmationRequest(element, targetStore)
+                                      .catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                },
+                              );
+                            }),
+                            Padding(
+                              padding: JudoComponentCustomizer.get().getNavigationButtonBarPadding(),
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                    child: Observer(
+                                      builder: (_) => Text(
+                                        pageStore.futureRequestsTableItemsRangeEnd != 0
+                                            ? '${pageStore.futureRequestsTableItemsRangeStart} - ${pageStore.futureRequestsTableItemsRangeEnd}'
+                                            : AppLocalizations.of(context).lookUpValue(context, 'No results'),
+                                        style: JudoComponentCustomizer.get().getRowCounterTextStyle(Theme.of(context)),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTablePreviousEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTablePreviousPage();
+                                              }
+                                            : null,
+                                        child: Text(AppLocalizations.of(context).lookUpValue(context, 'Previous')),
+                                      ),
+                                    ),
+                                  ),
+                                  Observer(
+                                    builder: (_) => Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: ElevatedButton(
+                                        onPressed: pageStore.futureRequestsTableNextEnable
+                                            ? () async {
+                                                pageStore.futureRequestsTableNextPage();
                                               }
                                             : null,
                                         child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),

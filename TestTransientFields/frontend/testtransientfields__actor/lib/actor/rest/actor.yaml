@@ -81,6 +81,19 @@ paths:
           description: "Operation completed successfully"
           schema:
             $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
+  /Campaign/futureRequests/~list:
+    post:
+      operationId: "TestTransientFields.Campaign#_listFutureRequests"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Campaign__listFutureRequests__input"
+      - $ref: "#/parameters/__identifier__TestTransientFields_entities_Campaign"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
   /Campaign/submitRequest:
     post:
       operationId: "TestTransientFields.Campaign#submitRequest"
@@ -381,14 +394,24 @@ definitions:
   TestTransientFields_Campaign:
     type: "object"
     properties:
-      __referenceId:
-        type: "string"
-        description: "Reference ID of Campaign instance"
       __signedIdentifier:
         type: "string"
         description: "Signed ID of Campaign instance"
+      futureRequests:
+        readOnly: true
+        $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
       description:
         type: "string"
+      title:
+        type: "string"
+      message:
+        $ref: "#/definitions/TestTransientFields_Message"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Campaign instance"
       messages:
         $ref: "#/definitions/arrayOf__TestTransientFields_Message"
       __identifier:
@@ -401,18 +424,11 @@ definitions:
       __deleteable:
         type: "boolean"
         readOnly: true
-      title:
-        type: "string"
-      message:
-        $ref: "#/definitions/TestTransientFields_Message"
       startDate:
         type: "string"
         format: "date"
       confirmationRequests:
         $ref: "#/definitions/arrayOf__TestTransientFields_ConfirmationRequest"
-      __updateable:
-        type: "boolean"
-        readOnly: true
     uniqueItems: false
     description: "Schema of Campaign instance"
   TestTransientFields_Campaign__forCreateAndUpdate:
@@ -1271,6 +1287,12 @@ parameters:
     required: true
     schema:
       $ref: "#/definitions/TestTransientFields_ConfirmationRequest"
+  TestTransientFields_Campaign__listFutureRequests__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerConfirmationRequest"
   TestTransientFields_Campaign__refreshInstanceTestTransientFields_Campaign__input:
     in: "body"
     name: "input"

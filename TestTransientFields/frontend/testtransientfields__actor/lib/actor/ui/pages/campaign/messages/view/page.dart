@@ -18,9 +18,11 @@ abstract class _CampaignMessagesViewPageStore with Store {
   PageState pageState = PageState();
 
   LoadingState backActionLoadingState;
+  LoadingState refreshActionLoadingState;
 
   _CampaignMessagesViewPageStore() {
     backActionLoadingState = LoadingState(pageState.setDisabledByLoading);
+    refreshActionLoadingState = LoadingState(pageState.setDisabledByLoading);
   }
 
   @action
@@ -166,6 +168,7 @@ abstract class _CampaignMessagesViewPageStore with Store {
   Future<void> deleteAllManagersManager(ManagerStore targetStore, MessageStore ownerStore) async {
     try {
       await _actorRepository.testTransientFieldsManagerDelete(targetStore);
+      refreshMessage(ownerStore);
     } on ApiException catch (error) {
       errorMessage = "Could not delete manager";
       throw error;
@@ -177,6 +180,7 @@ abstract class _CampaignMessagesViewPageStore with Store {
     try {
       errorMessage = null;
       var result = await _actorRepository.testTransientFieldsManagerUpdate(targetStore);
+      refreshMessage(ownerStore);
       return result;
     } on ApiException catch (error) {
       errorMessage = "Could not update manager";

@@ -38,6 +38,7 @@ abstract class _ActorCampaignsCreatePageStore with Store {
     'startDate': ErrorMessage(),
     'title': ErrorMessage(),
     'confirmationRequests': ErrorMessage(),
+    'futureRequests': ErrorMessage(),
     'message': ErrorMessage(),
     'messages': ErrorMessage(),
   }.asObservable();
@@ -208,6 +209,55 @@ abstract class _ActorCampaignsCreatePageStore with Store {
   }
 
   @observable
+  int futureRequestsQueryLimit = (10.0 - 2).round();
+
+  // FutureRequests embedded table paging
+
+  @computed
+  int get futureRequestsTableItemsRangeStart => futureRequestsTablePageNumber * futureRequestsQueryLimit + 1;
+
+  @computed
+  int get futureRequestsTableItemsRangeEnd => futureRequestsTableItemsRangeStart - 1 + futureRequestsTablePagingList.length;
+
+  @observable
+  int futureRequestsTablePageNumber = 0;
+
+  @computed
+  bool get futureRequestsTablePreviousEnable => futureRequestsTablePageNumber > 0;
+
+  @computed
+  bool get futureRequestsTableNextEnable =>
+      (futureRequestsTablePageNumber * futureRequestsQueryLimit + futureRequestsQueryLimit) < targetStore.futureRequests.length;
+
+  @action
+  void futureRequestsTableNextPage() {
+    if (futureRequestsTableNextEnable) {
+      futureRequestsTablePageNumber++;
+    }
+  }
+
+  @action
+  void futureRequestsTablePreviousPage() {
+    if (futureRequestsTablePreviousEnable) {
+      futureRequestsTablePageNumber--;
+    }
+  }
+
+  @computed
+  List<ConfirmationRequestStore> get futureRequestsTablePagingList {
+    int subListStart = futureRequestsTablePageNumber * futureRequestsQueryLimit;
+    int subListEnd;
+    if (futureRequestsTableNextEnable) {
+      subListEnd = subListStart + futureRequestsQueryLimit;
+    } else {
+      subListEnd = targetStore.futureRequests.length;
+    }
+    return targetStore.futureRequests.sublist(subListStart, subListEnd);
+  }
+
+  // FutureRequests range actions
+
+  @observable
   int messagesQueryLimit = (10.0 - 2).round();
 
   // Messages embedded table paging
@@ -287,6 +337,39 @@ abstract class _ActorCampaignsCreatePageStore with Store {
 
     store.confirmationRequests.sort(sortCompare);
   }
+
+  // FutureRequests embedded table order
+
+  @observable
+  int futureRequestsSortColumnIndex;
+
+  @observable
+  String futureRequestsSortColumnName;
+
+  @observable
+  bool futureRequestsSortAsc;
+
+  @observable
+  Comparator futureRequestsSortCompare;
+
+  @action
+  void futureRequestsSetSort(BuildContext context, String sortColumnName, int sortColumnIndex, bool asc, Comparator sortCompare, CampaignStore store) {
+    if (futureRequestsSortColumnIndex != sortColumnIndex) {
+      futureRequestsSortAsc = true;
+    } else {
+      futureRequestsSortAsc = !futureRequestsSortAsc;
+    }
+    futureRequestsSortColumnIndex = sortColumnIndex;
+    futureRequestsSortColumnName = sortColumnName;
+    futureRequestsSortCompare = sortCompare;
+
+    store.futureRequests.sort(sortCompare);
+  }
+
+  // FutureRequests aggregation actions
+
+  @observable
+  ObservableFuture campaignFutureRequestsStoreFuture;
 
   // Message embedded table order
 
