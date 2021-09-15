@@ -1,0 +1,29 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #application.pageContainers.?[!layoutType.original]
+// Path expression: #pageBodyPath(#self.owner,#self.layoutType.name)
+// Overwrite: true
+// Template name: flutter/lib/ui/pages/page/page_body.dart.hbs
+// Application: FormsTest::test::TestActor
+// Container: tablet
+
+part of test_actor.ui.pages.test.test_actor.dashboard;
+
+Widget getTestTestActorDashboardTabletPage(BuildContext context, TestTestActorDashboardPageStore pageStore, TestTestActorDashboardConfig pageConfig) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
+
+  return CustomScrollView(slivers: [
+    SliverFillRemaining(
+      hasScrollBody: false,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        JudoColumn(
+          col: 8.0,
+          row: 1.0,
+          children: [],
+        ),
+      ]),
+    )
+  ]);
+}

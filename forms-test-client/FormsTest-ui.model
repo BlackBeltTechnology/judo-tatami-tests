@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:data="http://blackbelt.hu/judo/meta/ui/data" xmlns:ui="http://blackbelt.hu/judo/meta/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/ui/data http://blackbelt.hu/judo/meta/ui#//data" xmi:id="Application@FormsTest/test/TestActor" name="FormsTest::test::TestActor" dashboard="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard" actor="ClassType@FormsTest/test/TestActor/FormsTest/test/TestActor">
+  <navigationController xmi:id="NavigationController@FormsTest/test/TestActor/FormsTest/test/TestActor/NavigationController" name="FormsTest::test::TestActor#NavigationController">
+    <items xmi:id="NavigationItem@FormsTest/test/TestActor/FormsTest/test/TestActor/NavigationController/FormsTest/test/TestActor.tests/NavigationItem" name="FormsTest::test::TestActor.tests#NavigationItem" label="Tests" showLabel="true" showIcon="true" target="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table"/>
+  </navigationController>
+  <pages xmi:id="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard" name="FormsTest::test::TestActor#Dashboard" pageType="DASHBOARD">
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/default"/>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/mobile"/>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/tablet"/>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor/Dashboard/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/desktop"/>
+  </pages>
+  <pages xmi:id="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create" name="FormsTest::test::TestActor.tests#Create" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" label="Form - Test Form TO" showLabel="true" showIcon="true" pageType="CREATE">
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form" name="Form" sourceId="_ALb8kBVyEey5x6A0RXB3Lw" label="Form" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/booleanAttribute" name="booleanAttribute" sourceId="_n_qfoBVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/booleanAttribute/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/dateAttribute" name="dateAttribute" sourceId="_n_rGsBVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+          <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/dateAttribute/Icon" name="calendar_today"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/timeStampEnabler" name="timeStampEnabler" sourceId="_n_rtwBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/timeStampEnabler/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/integerAttribute" name="integerAttribute" sourceId="_n_rtwRVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+          <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/integerAttribute/Icon" name="dialpad"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/stringAttribute" name="stringAttribute" sourceId="_n_sU0BVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/stringAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/testAttribute" name="testAttribute" sourceId="_n_sU0RVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/testAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/textAttribute" name="textAttribute" sourceId="_n_s74BVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/textAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/timestampAttribute" name="timestampAttribute" sourceId="_n_ti8BVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" enabledBy="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+          <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/timestampAttribute/Icon" name="schedule"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/integerEnabler" name="integerEnabler" sourceId="_CgsHQBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/default/Form/integerEnabler/Icon" name="check_box"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile" name="mobile" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form" name="Form" sourceId="_ALb8kBVyEey5x6A0RXB3Lw" label="Form" showLabel="true" showIcon="true" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner" name="Form#Inner" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/1" name="Form#Group/1" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_n_qfoBVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/2" name="Form#Group/2" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/2/dateAttribute" name="dateAttribute" sourceId="_n_rGsBVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/2/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/3" name="Form#Group/3" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/3/timeStampEnabler" name="timeStampEnabler" sourceId="_n_rtwBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/3/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/4" name="Form#Group/4" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/4/integerAttribute" name="integerAttribute" sourceId="_n_rtwRVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/4/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/5" name="Form#Group/5" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/5/stringAttribute" name="stringAttribute" sourceId="_n_sU0BVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/5/stringAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/6" name="Form#Group/6" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/6/testAttribute" name="testAttribute" sourceId="_n_sU0RVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/6/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/7" name="Form#Group/7" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/7/textAttribute" name="textAttribute" sourceId="_n_s74BVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/7/textAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/8" name="Form#Group/8" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/8/timestampAttribute" name="timestampAttribute" sourceId="_n_ti8BVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" enabledBy="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/8/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/9" name="Form#Group/9" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/9/integerEnabler" name="integerEnabler" sourceId="_CgsHQBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/mobile/Form/Form/Inner/Form/Group/9/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet" name="tablet" col="8.0" row="5.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form" name="Form" sourceId="_ALb8kBVyEey5x6A0RXB3Lw" label="Form" showLabel="true" showIcon="true" col="8.0" row="5.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner" name="Form#Inner" col="8.0" row="5.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/1" name="Form#Group/1" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_n_qfoBVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/1/dateAttribute" name="dateAttribute" sourceId="_n_rGsBVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/2" name="Form#Group/2" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/2/timeStampEnabler" name="timeStampEnabler" sourceId="_n_rtwBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/2/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/2/integerAttribute" name="integerAttribute" sourceId="_n_rtwRVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/3" name="Form#Group/3" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/3/stringAttribute" name="stringAttribute" sourceId="_n_sU0BVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/3/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/3/testAttribute" name="testAttribute" sourceId="_n_sU0RVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/3/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/4" name="Form#Group/4" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/4/textAttribute" name="textAttribute" sourceId="_n_s74BVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/4/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/4/timestampAttribute" name="timestampAttribute" sourceId="_n_ti8BVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" enabledBy="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/4/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/5" name="Form#Group/5" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/5/integerEnabler" name="integerEnabler" sourceId="_CgsHQBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/5/integerEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/tablet/Form/Form/Inner/Form/Group/5/Form/Group/5/Spacer/1" name="Form#Group/5#Spacer/1"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop" name="desktop" col="12.0" row="3.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form" name="Form" sourceId="_ALb8kBVyEey5x6A0RXB3Lw" label="Form" showLabel="true" showIcon="true" col="12.0" row="3.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner" name="Form#Inner" col="12.0" row="3.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1" name="Form#Group/1" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_n_qfoBVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/dateAttribute" name="dateAttribute" sourceId="_n_rGsBVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/timeStampEnabler" name="timeStampEnabler" sourceId="_n_rtwBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/1/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2" name="Form#Group/2" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/integerAttribute" name="integerAttribute" sourceId="_n_rtwRVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/stringAttribute" name="stringAttribute" sourceId="_n_sU0BVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/testAttribute" name="testAttribute" sourceId="_n_sU0RVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/2/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3" name="Form#Group/3" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/textAttribute" name="textAttribute" sourceId="_n_s74BVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/timestampAttribute" name="timestampAttribute" sourceId="_n_ti8BVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" enabledBy="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/timestampAttribute/Icon" name="schedule"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/integerEnabler" name="integerEnabler" sourceId="_CgsHQBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/desktop/Form/Form/Inner/Form/Group/3/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back" label="Back" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Back" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveCreateAction" xmi:id="SaveCreateAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/SaveCreate" label="Save" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#SaveCreate" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="SaveCreateAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/SaveCreate/Icon" name="save"/>
+    </actions>
+  </pages>
+  <pages xmi:id="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit" name="FormsTest::test::TestActor.tests#Edit" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" label="View" showLabel="true" showIcon="true" pageType="UPDATE">
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/booleanAttribute/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+          <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/dateAttribute/Icon" name="calendar_today"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/timeStampEnabler/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+          <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/integerAttribute/Icon" name="dialpad"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/stringAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/testAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/textAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+          <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/timestampAttribute/Icon" name="schedule"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/default/View/integerEnabler/Icon" name="check_box"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile" name="mobile" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner" name="View#Inner" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/1" name="View#Group/1" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/2" name="View#Group/2" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/2/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/2/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/3" name="View#Group/3" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/3/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/3/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/4" name="View#Group/4" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/4/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/4/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/5" name="View#Group/5" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/5/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/5/stringAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/6" name="View#Group/6" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/6/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/6/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/7" name="View#Group/7" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/7/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/7/textAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/8" name="View#Group/8" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/8/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/8/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/9" name="View#Group/9" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/9/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/mobile/View/View/Inner/View/Group/9/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet" name="tablet" col="8.0" row="5.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="8.0" row="5.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner" name="View#Inner" col="8.0" row="5.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/1" name="View#Group/1" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/1/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/2" name="View#Group/2" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/2/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/2/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/2/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/3" name="View#Group/3" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/3/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/3/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/3/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/3/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/4" name="View#Group/4" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/4/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/4/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/4/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/4/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/5" name="View#Group/5" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/5/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/5/integerEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/tablet/View/View/Inner/View/Group/5/View/Group/5/Spacer/1" name="View#Group/5#Spacer/1"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop" name="desktop" col="12.0" row="3.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="12.0" row="3.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner" name="View#Inner" col="12.0" row="3.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1" name="View#Group/1" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/1/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2" name="View#Group/2" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/2/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3" name="View#Group/3" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/timestampAttribute/Icon" name="schedule"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/desktop/View/View/Inner/View/Group/3/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back" label="Back" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Back" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveEditAction" xmi:id="SaveEditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/SaveEdit" label="Save" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#SaveEdit" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="SaveEditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/SaveEdit/Icon" name="save"/>
+    </actions>
+  </pages>
+  <pages xmi:id="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table" name="FormsTest::test::TestActor.tests#Table" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" label="Table - Tests" showLabel="true" showIcon="true" pageType="TABLE">
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests" name="tests" col="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table" name="Table" sourceId="_ALgOABVyEey5x6A0RXB3Lw" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" rowActions="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/booleanAttribute" name="booleanAttribute" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/booleanAttribute/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/dateAttribute" name="dateAttribute" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/dateAttribute/Icon" name="calendar_today"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timeStampEnabler" name="timeStampEnabler" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timeStampEnabler/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerAttribute" name="integerAttribute" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerAttribute/Icon" name="dialpad"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/stringAttribute" name="stringAttribute" label="String Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/stringAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/testAttribute" name="testAttribute" label="Test Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/testAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/textAttribute" name="textAttribute" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/textAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timestampAttribute" name="timestampAttribute" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timestampAttribute/Icon" name="schedule"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerEnabler" name="integerEnabler" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerEnabler/Icon" name="check_box"/>
+          </columns>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/booleanAttribute/Filter" name="booleanAttribute#Filter" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/booleanAttribute/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/dateAttribute/Filter" name="dateAttribute#Filter" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/dateAttribute/Filter/Icon" name="calendar_today"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timeStampEnabler/Filter" name="timeStampEnabler#Filter" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timeStampEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerAttribute/Filter" name="integerAttribute#Filter" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerAttribute/Filter/Icon" name="dialpad"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/stringAttribute/Filter" name="stringAttribute#Filter" label="String Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/stringAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/textAttribute/Filter" name="textAttribute#Filter" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/textAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timestampAttribute/Filter" name="timestampAttribute#Filter" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/timestampAttribute/Filter/Icon" name="schedule"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerEnabler/Filter" name="integerEnabler#Filter" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/default/tests/Table/integerEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile" name="mobile" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests" name="tests" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table" name="Table" sourceId="_ALgOABVyEey5x6A0RXB3Lw" label="Table" showLabel="true" showIcon="true" row="12.0" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" rowActions="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/booleanAttribute" name="booleanAttribute" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/booleanAttribute/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/dateAttribute" name="dateAttribute" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/dateAttribute/Icon" name="calendar_today"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timeStampEnabler" name="timeStampEnabler" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timeStampEnabler/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerAttribute" name="integerAttribute" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerAttribute/Icon" name="dialpad"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/stringAttribute" name="stringAttribute" label="String Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/stringAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/testAttribute" name="testAttribute" label="Test Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/testAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/textAttribute" name="textAttribute" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/textAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timestampAttribute" name="timestampAttribute" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timestampAttribute/Icon" name="schedule"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerEnabler" name="integerEnabler" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerEnabler/Icon" name="check_box"/>
+          </columns>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/booleanAttribute/Filter" name="booleanAttribute#Filter" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/booleanAttribute/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/dateAttribute/Filter" name="dateAttribute#Filter" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/dateAttribute/Filter/Icon" name="calendar_today"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timeStampEnabler/Filter" name="timeStampEnabler#Filter" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timeStampEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerAttribute/Filter" name="integerAttribute#Filter" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerAttribute/Filter/Icon" name="dialpad"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/stringAttribute/Filter" name="stringAttribute#Filter" label="String Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/stringAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/textAttribute/Filter" name="textAttribute#Filter" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/textAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timestampAttribute/Filter" name="timestampAttribute#Filter" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/timestampAttribute/Filter/Icon" name="schedule"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerEnabler/Filter" name="integerEnabler#Filter" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/mobile/tests/Table/integerEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet" name="tablet" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests" name="tests" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table" name="Table" sourceId="_ALgOABVyEey5x6A0RXB3Lw" label="Table" showLabel="true" showIcon="true" col="8.0" row="12.0" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" rowActions="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/booleanAttribute" name="booleanAttribute" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/booleanAttribute/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/dateAttribute" name="dateAttribute" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/dateAttribute/Icon" name="calendar_today"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timeStampEnabler" name="timeStampEnabler" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timeStampEnabler/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerAttribute" name="integerAttribute" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerAttribute/Icon" name="dialpad"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/stringAttribute" name="stringAttribute" label="String Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/stringAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/testAttribute" name="testAttribute" label="Test Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/testAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/textAttribute" name="textAttribute" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/textAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timestampAttribute" name="timestampAttribute" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timestampAttribute/Icon" name="schedule"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerEnabler" name="integerEnabler" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerEnabler/Icon" name="check_box"/>
+          </columns>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/booleanAttribute/Filter" name="booleanAttribute#Filter" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/booleanAttribute/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/dateAttribute/Filter" name="dateAttribute#Filter" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/dateAttribute/Filter/Icon" name="calendar_today"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timeStampEnabler/Filter" name="timeStampEnabler#Filter" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timeStampEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerAttribute/Filter" name="integerAttribute#Filter" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerAttribute/Filter/Icon" name="dialpad"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/stringAttribute/Filter" name="stringAttribute#Filter" label="String Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/stringAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/textAttribute/Filter" name="textAttribute#Filter" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/textAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timestampAttribute/Filter" name="timestampAttribute#Filter" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/timestampAttribute/Filter/Icon" name="schedule"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerEnabler/Filter" name="integerEnabler#Filter" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/tablet/tests/Table/integerEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop" name="desktop" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests" name="tests" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table" name="Table" sourceId="_ALgOABVyEey5x6A0RXB3Lw" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" rowActions="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/booleanAttribute" name="booleanAttribute" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/booleanAttribute/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/dateAttribute" name="dateAttribute" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/dateAttribute/Icon" name="calendar_today"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timeStampEnabler" name="timeStampEnabler" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timeStampEnabler/Icon" name="check_box"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerAttribute" name="integerAttribute" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerAttribute/Icon" name="dialpad"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/stringAttribute" name="stringAttribute" label="String Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/stringAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/testAttribute" name="testAttribute" label="Test Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/testAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/textAttribute" name="textAttribute" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/textAttribute/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timestampAttribute" name="timestampAttribute" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timestampAttribute/Icon" name="schedule"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerEnabler" name="integerEnabler" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Formatted@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerEnabler/Icon" name="check_box"/>
+          </columns>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/booleanAttribute/Filter" name="booleanAttribute#Filter" label="Boolean Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/booleanAttribute/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/dateAttribute/Filter" name="dateAttribute#Filter" label="Date Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/dateAttribute/Filter/Icon" name="calendar_today"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timeStampEnabler/Filter" name="timeStampEnabler#Filter" label="Enabled By Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timeStampEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerAttribute/Filter" name="integerAttribute#Filter" label="Integer Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerAttribute/Filter/Icon" name="dialpad"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/stringAttribute/Filter" name="stringAttribute#Filter" label="String Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/stringAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/textAttribute/Filter" name="textAttribute#Filter" label="Text Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/textAttribute/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timestampAttribute/Filter" name="timestampAttribute#Filter" label="Timestamp Attribute" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/timestampAttribute/Filter/Icon" name="schedule"/>
+          </filters>
+          <filters xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerEnabler/Filter" name="integerEnabler#Filter" label="Integer Enabler" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+            <icon xmi:id="Filter@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/desktop/tests/Table/integerEnabler/Filter/Icon" name="check_box"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View" label="View" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#View" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" type="ROW" target="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View">
+      <icon xmi:id="ViewAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit" label="Edit" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Edit" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" type="ROW" target="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit">
+      <icon xmi:id="EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit/Icon" name="edit"/>
+    </actions>
+    <actions xsi:type="ui:DeleteAction" xmi:id="DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete" label="Delete" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Delete" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" type="ROW">
+      <icon xmi:id="DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete/Icon" name="delete_forever"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Refresh" label="Refresh" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Refresh" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="RefreshAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:FilterAction" xmi:id="FilterAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Filter" label="Add Filter" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Filter" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="FilterAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Filter/Icon" name="filter_alt"/>
+    </actions>
+    <actions xsi:type="ui:CreateAction" xmi:id="CreateAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Create" label="Create" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Create" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" target="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Create">
+      <icon xmi:id="CreateAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Table/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Create/Icon" name="note_add"/>
+    </actions>
+  </pages>
+  <pages xmi:id="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View" name="FormsTest::test::TestActor.tests#View" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/booleanAttribute/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+          <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/dateAttribute/Icon" name="calendar_today"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/timeStampEnabler/Icon" name="check_box"/>
+        </children>
+        <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+          <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/integerAttribute/Icon" name="dialpad"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/stringAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/testAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+          <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/textAttribute/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+          <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/timestampAttribute/Icon" name="schedule"/>
+        </children>
+        <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+          <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/default/View/integerEnabler/Icon" name="check_box"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile" name="mobile" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner" name="View#Inner" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/1" name="View#Group/1" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/2" name="View#Group/2" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/2/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/2/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/3" name="View#Group/3" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/3/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/3/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/4" name="View#Group/4" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/4/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/4/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/5" name="View#Group/5" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/5/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/5/stringAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/6" name="View#Group/6" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/6/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/6/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/7" name="View#Group/7" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/7/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/7/textAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/8" name="View#Group/8" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/8/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/8/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/9" name="View#Group/9" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/9/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/mobile/View/View/Inner/View/Group/9/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet" name="tablet" col="8.0" row="5.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="8.0" row="5.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner" name="View#Inner" col="8.0" row="5.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/1" name="View#Group/1" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/1/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/2" name="View#Group/2" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/2/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/2/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/2/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/3" name="View#Group/3" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/3/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/3/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/3/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/3/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/4" name="View#Group/4" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/4/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/4/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/4/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/4/timestampAttribute/Icon" name="schedule"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/5" name="View#Group/5" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/5/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/5/integerEnabler/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/tablet/View/View/Inner/View/Group/5/View/Group/5/Spacer/1" name="View#Group/5#Spacer/1"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop" name="desktop" col="12.0" row="3.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@FormsTest/test/TestActor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View" name="View" sourceId="_ALV18BVyEey5x6A0RXB3Lw" label="View" showLabel="true" showIcon="true" col="12.0" row="3.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO">
+        <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner" name="View#Inner" col="12.0" row="3.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1" name="View#Group/1" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/booleanAttribute" name="booleanAttribute" sourceId="_lvDH4BVyEey5x6A0RXB3Lw" label="Boolean Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/booleanAttribute/Icon" name="check_box"/>
+            </children>
+            <children xsi:type="ui:DateInput" xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/dateAttribute" name="dateAttribute" sourceId="_lvEWABVyEey5x6A0RXB3Lw" label="Date Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute">
+              <icon xmi:id="DateInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/dateAttribute/Icon" name="calendar_today"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/timeStampEnabler" name="timeStampEnabler" sourceId="_lvE9EBVyEey5x6A0RXB3Lw" label="Time Stamp Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/1/timeStampEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2" name="View#Group/2" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:NumericInput" xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/integerAttribute" name="integerAttribute" sourceId="_lvE9ERVyEey5x6A0RXB3Lw" label="Integer Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute">
+              <icon xmi:id="NumericInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/integerAttribute/Icon" name="dialpad"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/stringAttribute" name="stringAttribute" sourceId="_lvFkIBVyEey5x6A0RXB3Lw" label="String Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/stringAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/testAttribute" name="testAttribute" sourceId="_lvGLMBVyEey5x6A0RXB3Lw" label="Test Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/2/testAttribute/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3" name="View#Group/3" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/textAttribute" name="textAttribute" sourceId="_lvGyQBVyEey5x6A0RXB3Lw" label="Text Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute">
+              <icon xmi:id="TextInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/textAttribute/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:DateTimeInput" xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/timestampAttribute" name="timestampAttribute" sourceId="_lvHZUBVyEey5x6A0RXB3Lw" label="Timestamp Attribute" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute">
+              <icon xmi:id="DateTimeInput@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/timestampAttribute/Icon" name="schedule"/>
+            </children>
+            <children xsi:type="ui:Switch" xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/integerEnabler" name="integerEnabler" sourceId="_BWFVUBVzEey5x6A0RXB3Lw" label="Integer Enabler" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler">
+              <icon xmi:id="Switch@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/desktop/View/View/Inner/View/Group/3/integerEnabler/Icon" name="check_box"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back" label="Back" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Back" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="BackAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Refresh" label="Refresh" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Refresh" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="RefreshAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:DeleteAction" xmi:id="DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete" label="Delete" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Delete" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests">
+      <icon xmi:id="DeleteAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Delete/Icon" name="delete_forever"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit" label="Edit" showLabel="true" showIcon="true" name="FormsTest::test::TestActor::FormsTest::test::TestActor::tests#Edit" dataElement="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" target="PageDefinition@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/Edit">
+      <icon xmi:id="EditAction@FormsTest/test/TestActor/FormsTest/test/TestActor.tests/View/FormsTest/test/TestActor/FormsTest/test/TestActor/tests/Edit/Icon" name="edit"/>
+    </actions>
+  </pages>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@FormsTest/test/TestActor/FormsTest/test/TestActor" name="FormsTest::test::TestActor" isActor="true" simpleName="TestActor">
+    <relations xmi:id="RelationType@FormsTest/test/TestActor/FormsTest/test/TestActor/tests" name="tests" target="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO" relationKind="STATIC" memberType="ACCESS" isAccess="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>CREATE</behaviours>
+      <behaviours>VALIDATE_CREATE</behaviours>
+      <behaviours>REFRESH</behaviours>
+      <behaviours>UPDATE</behaviours>
+      <behaviours>VALIDATE_UPDATE</behaviours>
+      <behaviours>DELETE</behaviours>
+    </relations>
+    <packageNameTokens>test</packageNameTokens>
+  </dataElements>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@FormsTest/test/TestActor/FormsTest/test/TestFormTO" name="FormsTest::test::TestFormTO" representation="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute" transferObjectTypeName="FormsTest::test::TestFormTO" isOptional="true" isForCreateOrUpdateType="true" simpleName="TestFormTO">
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/booleanAttribute" name="booleanAttribute" memberType="MAPPED" isReadOnly="false" dataType="BooleanType@FormsTest/test/TestActor/FormsTest/types.Boolean" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/dateAttribute" name="dateAttribute" memberType="MAPPED" isReadOnly="false" dataType="DateType@FormsTest/test/TestActor/FormsTest/types.Date" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerAttribute" name="integerAttribute" memberType="MAPPED" isReadOnly="false" dataType="NumericType@FormsTest/test/TestActor/FormsTest/types.Integer" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/integerEnabler" name="integerEnabler" memberType="DERIVED" dataType="BooleanType@FormsTest/test/TestActor/FormsTest/types.Boolean" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/stringAttribute" name="stringAttribute" memberType="MAPPED" isReadOnly="false" dataType="StringType@FormsTest/test/TestActor/FormsTest/types.String" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/testAttribute" name="testAttribute" memberType="TRANSIENT" isReadOnly="false" dataType="StringType@FormsTest/test/TestActor/FormsTest/types.String"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/textAttribute" name="textAttribute" memberType="MAPPED" isReadOnly="false" dataType="StringType@FormsTest/test/TestActor/FormsTest/types.Text" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timeStampEnabler" name="timeStampEnabler" memberType="DERIVED" dataType="BooleanType@FormsTest/test/TestActor/FormsTest/types.Boolean" isFilterable="true"/>
+    <attributes xmi:id="AttributeType@FormsTest/test/TestActor/FormsTest/test/TestFormTO/timestampAttribute" name="timestampAttribute" memberType="MAPPED" isReadOnly="false" dataType="TimestampType@FormsTest/test/TestActor/FormsTest/types.Timestamp" isFilterable="true"/>
+    <behaviours>REFRESH</behaviours>
+    <behaviours>UPDATE</behaviours>
+    <behaviours>VALIDATE_UPDATE</behaviours>
+    <behaviours>DELETE</behaviours>
+    <behaviours>TEMPLATE</behaviours>
+    <packageNameTokens>test</packageNameTokens>
+  </dataElements>
+  <dataTypes xsi:type="data:BooleanType" xmi:id="BooleanType@FormsTest/test/TestActor/FormsTest/types.Boolean" name="FormsTest::types.Boolean" operator="EnumerationType@FormsTest/test/TestActor/_BooleanOperation"/>
+  <dataTypes xsi:type="data:DateType" xmi:id="DateType@FormsTest/test/TestActor/FormsTest/types.Date" name="FormsTest::types.Date" operator="EnumerationType@FormsTest/test/TestActor/_NumericOperation"/>
+  <dataTypes xsi:type="data:NumericType" xmi:id="NumericType@FormsTest/test/TestActor/FormsTest/types.Integer" name="FormsTest::types.Integer" operator="EnumerationType@FormsTest/test/TestActor/_NumericOperation" precision="9"/>
+  <dataTypes xsi:type="data:StringType" xmi:id="StringType@FormsTest/test/TestActor/FormsTest/types.String" name="FormsTest::types.String" operator="EnumerationType@FormsTest/test/TestActor/_StringOperation" maxLength="255"/>
+  <dataTypes xsi:type="data:StringType" xmi:id="StringType@FormsTest/test/TestActor/FormsTest/types.Text" name="FormsTest::types.Text" operator="EnumerationType@FormsTest/test/TestActor/_StringOperation" maxLength="250"/>
+  <dataTypes xsi:type="data:TimestampType" xmi:id="TimestampType@FormsTest/test/TestActor/FormsTest/types.Timestamp" name="FormsTest::types.Timestamp" operator="EnumerationType@FormsTest/test/TestActor/_NumericOperation"/>
+  <dataTypes xsi:type="data:EnumerationType" xmi:id="EnumerationType@FormsTest/test/TestActor/_BooleanOperation" name="_BooleanOperation">
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_BooleanOperation/equals" name="equals"/>
+  </dataTypes>
+  <dataTypes xsi:type="data:EnumerationType" xmi:id="EnumerationType@FormsTest/test/TestActor/_NumericOperation" name="_NumericOperation">
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/lessThan" name="lessThan"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/greaterThan" name="greaterThan" ordinal="1"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/lessOrEqual" name="lessOrEqual" ordinal="2"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/greaterOrEqual" name="greaterOrEqual" ordinal="3"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/equal" name="equal" ordinal="4"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_NumericOperation/notEqual" name="notEqual" ordinal="5"/>
+  </dataTypes>
+  <dataTypes xsi:type="data:EnumerationType" xmi:id="EnumerationType@FormsTest/test/TestActor/_StringOperation" name="_StringOperation">
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/lessThan" name="lessThan"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/greaterThan" name="greaterThan" ordinal="1"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/lessOrEqual" name="lessOrEqual" ordinal="2"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/greaterOrEqual" name="greaterOrEqual" ordinal="3"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/equal" name="equal" ordinal="4"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/notEqual" name="notEqual" ordinal="5"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/matches" name="matches" ordinal="6"/>
+    <members xmi:id="EnumerationMember@FormsTest/test/TestActor/_StringOperation/like" name="like" ordinal="7"/>
+  </dataTypes>
+  <layoutTypes xmi:id="LayoutType@FormsTest/test/TestActor/default" name="default"/>
+  <layoutTypes xmi:id="LayoutType@FormsTest/test/TestActor/mobile" name="mobile" cols="4" maximumResolution="599" original="false" menuCollapsed="true"/>
+  <layoutTypes xmi:id="LayoutType@FormsTest/test/TestActor/tablet" name="tablet" cols="8" minimumResolution="600" maximumResolution="839" original="false" menuCollapsed="true"/>
+  <layoutTypes xmi:id="LayoutType@FormsTest/test/TestActor/desktop" name="desktop" minimumResolution="840" maximumResolution="32767" original="false" default="true"/>
+</ui:Application>
