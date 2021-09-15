@@ -10,6 +10,9 @@
 //    Relation TestTransientFields::Actor.campaigns (TestTransientFields::Campaign) behaviours:  LIST  CREATE  VALIDATE_CREATE  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE
 //    TransferObject: TestTransientFields::Campaign behaviours:  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE  TEMPLATE
 //
+//    Relation TestTransientFields::Actor.managers (TestTransientFields::Manager) behaviours:  LIST  REFRESH  DELETE
+//    TransferObject: TestTransientFields::Manager behaviours:  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE  TEMPLATE
+//
 
 part of actor.repository;
 
@@ -17,6 +20,7 @@ part of actor.repository;
 class ActorRepository
     with
         ActorRepositoryForCampaigns,
+        ActorRepositoryForManagers,
         CampaignRepositoryForConfirmationRequests,
         CampaignRepositoryForFutureRequests,
         CampaignRepositoryForMessage,

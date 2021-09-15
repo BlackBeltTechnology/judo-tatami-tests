@@ -136,6 +136,8 @@ class AppLocalizations {
         return AppLocalizations.of(context)._MISSING95REQUIRED95RELATION('');
       case 'Manager':
         return AppLocalizations.of(context)._Manager();
+      case 'Managers':
+        return AppLocalizations.of(context)._Managers();
       case 'Message':
         return AppLocalizations.of(context)._Message();
       case 'Messages':
@@ -200,6 +202,8 @@ class AppLocalizations {
         return AppLocalizations.of(context)._Table();
       case 'Table - Campaigns':
         return AppLocalizations.of(context)._Table324532Campaigns();
+      case 'Table - Managers':
+        return AppLocalizations.of(context)._Table324532Managers();
       case 'Title':
         return AppLocalizations.of(context)._Title();
       case 'Unselect':
@@ -700,6 +704,16 @@ class AppLocalizations {
     );
   }
 
+  String _Managers() {
+    return Intl.message(
+      'Managers',
+      name: '_Managers',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _Message() {
     return Intl.message(
       'Message',
@@ -1014,6 +1028,16 @@ class AppLocalizations {
     return Intl.message(
       'Table - Campaigns',
       name: '_Table324532Campaigns',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Table324532Managers() {
+    return Intl.message(
+      'Table - Managers',
+      name: '_Table324532Managers',
       args: [],
       desc: '',
       locale: localeName,

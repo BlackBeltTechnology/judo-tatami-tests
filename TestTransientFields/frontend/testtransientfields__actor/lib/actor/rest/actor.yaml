@@ -47,6 +47,18 @@ paths:
           description: "Operation completed successfully"
           schema:
             $ref: "#/definitions/TestTransientFields_Campaign"
+  /Actor/managers/~list:
+    post:
+      operationId: "TestTransientFields.Actor#_listManagers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTransientFields_Actor__listManagers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTransientFields_Manager"
   /Actor/~meta:
     get:
       operationId: "TestTransientFields.Actor#_metadata"
@@ -1203,6 +1215,12 @@ parameters:
     required: false
     schema:
       $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerCampaign"
+  TestTransientFields_Actor__listManagers__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTransientFields__extension__QueryCustomizerManager"
   TestTransientFields_Actor__createInstanceCampaigns__input:
     in: "body"
     name: "input"

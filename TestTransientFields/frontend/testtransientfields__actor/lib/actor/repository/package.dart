@@ -24,6 +24,7 @@ part 'mapper.dart';
 part 'repository_filters.dart';
 part 'actor/repository.dart';
 part 'actor/campaigns__repository.dart';
+part 'actor/managers__repository.dart';
 part 'campaign/confirmation_requests__repository.dart';
 part 'campaign/future_requests__repository.dart';
 part 'campaign/message__repository.dart';

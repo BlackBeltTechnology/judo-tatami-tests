@@ -122,6 +122,85 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "Calculate Message",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{campaignID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"effectiveDate\": \"2021-09-17\",\n    \"comment\": \"give us money\",\n    \"funding\": {\n        \"amount\" : 1200,\n        \"source\" : \"unknown\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/TestTransientFields/Actor/Campaign/calculateMessage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"TestTransientFields",
+						"Actor",
+						"Campaign",
+						"calculateMessage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Message/manager/range",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/TestTransientFields/Actor/Message/manager/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"TestTransientFields",
+						"Actor",
+						"Message",
+						"manager",
+						"~range"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }

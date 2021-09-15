@@ -189,7 +189,9 @@
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_BbXnMBIAEeyQIZTPLpy-yQ" name="Actor">
     <accesses xmi:id="_W7wmgBIAEeyQIZTPLpy-yQ" name="campaigns" target="_T7U7YBIAEeyQIZTPLpy-yQ" createable="true" updateable="true" deleteable="true"/>
+    <accesses xmi:id="_04sKoBXtEeyW9bXHZhcl7Q" name="managers" target="_k3Aj8BIBEeyQIZTPLpy-yQ" deleteable="true"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_W7-B4BIAEeyQIZTPLpy-yQ" name="Menu" access="_W7wmgBIAEeyQIZTPLpy-yQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_040GcBXtEeyW9bXHZhcl7Q" name="Menu_2" access="_04sKoBXtEeyW9bXHZhcl7Q"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_T7U7YBIAEeyQIZTPLpy-yQ" name="Campaign" createable="true" updateable="true" deleteable="true">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_h69fABIAEeyQIZTPLpy-yQ" name="confirmationRequests" target="_Zl4qcBIAEeyQIZTPLpy-yQ" updateable="true" deleteable="true" targetDefinedCRUD="true" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" getterExpression="">

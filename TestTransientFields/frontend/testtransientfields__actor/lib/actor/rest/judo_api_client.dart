@@ -307,6 +307,16 @@ class JudoApiClient {
     }
   }
 
+  Future<List<dynamic>> testTransientFieldsActorListManagers(String xJudoSignedIdentifier, {dynamic input, Options options}) async {
+    final path = '/Actor/managers/~list';
+
+    final response = await dioCommand(path, xJudoSignedIdentifier, input, options);
+
+    if (response.data != null && response.data != '') {
+      return json.decode(response.data);
+    }
+  }
+
   Future<List<dynamic>> testTransientFieldsCampaignListFutureRequests(String xJudoSignedIdentifier, {dynamic input, Options options}) async {
     final path = '/Campaign/futureRequests/~list';
 

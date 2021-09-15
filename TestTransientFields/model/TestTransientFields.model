@@ -189,7 +189,9 @@
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_BbXnMBIAEeyQIZTPLpy-yQ" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
     <accesses xmi:id="_W7wmgBIAEeyQIZTPLpy-yQ" lower="0" upper="-1" name="campaigns" target="_T7U7YBIAEeyQIZTPLpy-yQ" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_04sKoBXtEeyW9bXHZhcl7Q" lower="0" upper="-1" name="managers" target="_k3Aj8BIBEeyQIZTPLpy-yQ" createable="false" updateable="false" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_W7-B4BIAEeyQIZTPLpy-yQ" name="Menu" showLabel="true" showIcon="true" hidden="false" access="_W7wmgBIAEeyQIZTPLpy-yQ"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_040GcBXtEeyW9bXHZhcl7Q" name="Menu_2" showLabel="true" showIcon="true" hidden="false" access="_04sKoBXtEeyW9bXHZhcl7Q"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_T7U7YBIAEeyQIZTPLpy-yQ" name="Campaign" createable="true" updateable="true" deleteable="true">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_h69fABIAEeyQIZTPLpy-yQ" lower="0" upper="-1" name="confirmationRequests" target="_Zl4qcBIAEeyQIZTPLpy-yQ" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">

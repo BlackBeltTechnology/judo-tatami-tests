@@ -17,6 +17,9 @@ class Routes {
   static const String actorCampaignsTablePage = '/testtransientfields-actor-campaigns-table';
   static const String _actorCampaignsViewPage = '/testtransientfields-actor-campaigns-view/:id';
   static String actorCampaignsViewPage({@required dynamic id}) => '/testtransientfields-actor-campaigns-view/$id';
+  static const String actorManagersTablePage = '/testtransientfields-actor-managers-table';
+  static const String _actorManagersViewPage = '/testtransientfields-actor-managers-view/:id';
+  static String actorManagersViewPage({@required dynamic id}) => '/testtransientfields-actor-managers-view/$id';
   static const String actorDashboardPage = '/';
   static const String actorCampaignsCreatePage = '/testtransientfields-actor-campaigns-create';
   static const String actorCampaignsUpdatePage = '/testtransientfields-actor-campaigns-edit';
@@ -43,6 +46,8 @@ class Routes {
   static const all = <String>{
     actorCampaignsTablePage,
     _actorCampaignsViewPage,
+    actorManagersTablePage,
+    _actorManagersViewPage,
     actorDashboardPage,
     actorCampaignsCreatePage,
     actorCampaignsUpdatePage,
@@ -75,6 +80,8 @@ class Router extends RouterBase {
   final _routes = <RouteDef>[
     RouteDef(Routes.actorCampaignsTablePage, page: ActorCampaignsTablePage, guards: [AuthGuard]),
     RouteDef(Routes._actorCampaignsViewPage, page: ActorCampaignsViewPage, guards: [AuthGuard]),
+    RouteDef(Routes.actorManagersTablePage, page: ActorManagersTablePage, guards: [AuthGuard]),
+    RouteDef(Routes._actorManagersViewPage, page: ActorManagersViewPage, guards: [AuthGuard]),
     RouteDef(Routes.actorDashboardPage, page: ActorDashboardPage, guards: [AuthGuard]),
     RouteDef(Routes.actorCampaignsCreatePage, page: ActorCampaignsCreatePage, guards: [AuthGuard]),
     RouteDef(Routes.actorCampaignsUpdatePage, page: ActorCampaignsUpdatePage, guards: [AuthGuard]),
@@ -115,6 +122,26 @@ class Router extends RouterBase {
       );
       return PageRouteBuilder<dynamic>(
         pageBuilder: (context, animation, secondaryAnimation) => ActorCampaignsViewPage(
+          key: args.key,
+          idParam: data.pathParams['id'].stringValue,
+        ),
+        settings: data,
+        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+      );
+    },
+    ActorManagersTablePage: (data) {
+      return PageRouteBuilder<dynamic>(
+        pageBuilder: (context, animation, secondaryAnimation) => ActorManagersTablePage(),
+        settings: data,
+        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+      );
+    },
+    ActorManagersViewPage: (data) {
+      final args = data.getArgs<ActorManagersViewPageArguments>(
+        orElse: () => ActorManagersViewPageArguments(),
+      );
+      return PageRouteBuilder<dynamic>(
+        pageBuilder: (context, animation, secondaryAnimation) => ActorManagersViewPage(
           key: args.key,
           idParam: data.pathParams['id'].stringValue,
         ),
@@ -383,6 +410,12 @@ class Router extends RouterBase {
 class ActorCampaignsViewPageArguments {
   final Key key;
   ActorCampaignsViewPageArguments({this.key});
+}
+
+/// ActorManagersViewPage arguments holder class
+class ActorManagersViewPageArguments {
+  final Key key;
+  ActorManagersViewPageArguments({this.key});
 }
 
 /// ActorCampaignsUpdatePage arguments holder class

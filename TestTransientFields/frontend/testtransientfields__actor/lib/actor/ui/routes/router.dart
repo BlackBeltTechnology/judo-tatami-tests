@@ -25,6 +25,18 @@ const List<AutoRoute> bookmarkableRoutes = [
     transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
     guards: [AuthGuard],
   ),
+  CustomRoute(
+    path: '/testtransientfields-actor-managers-table',
+    page: ActorManagersTablePage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientfields-actor-managers-view/:id',
+    page: ActorManagersViewPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
 ];
 
 const List<AutoRoute> otherRoutes = [

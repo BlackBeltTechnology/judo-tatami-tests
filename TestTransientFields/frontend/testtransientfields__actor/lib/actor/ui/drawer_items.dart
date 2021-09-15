@@ -20,5 +20,10 @@ class TestTransientFieldsActorNavigationItems {
       title: 'Campaigns',
       items: [],
     ),
+    NavigationItem(
+      route: Routes.actorManagersTablePage,
+      title: 'Managers',
+      items: [],
+    ),
   ];
 }

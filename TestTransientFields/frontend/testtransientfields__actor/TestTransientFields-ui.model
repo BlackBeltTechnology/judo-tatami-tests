@@ -2,6 +2,7 @@
 <ui:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:data="http://blackbelt.hu/judo/meta/ui/data" xmlns:ui="http://blackbelt.hu/judo/meta/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/ui/data http://blackbelt.hu/judo/meta/ui#//data" xmi:id="Application@TestTransientFields/Actor" name="TestTransientFields::Actor" dashboard="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor/Dashboard" actor="ClassType@TestTransientFields/Actor/TestTransientFields/Actor">
   <navigationController xmi:id="NavigationController@TestTransientFields/Actor/TestTransientFields/Actor/NavigationController" name="TestTransientFields::Actor#NavigationController">
     <items xmi:id="NavigationItem@TestTransientFields/Actor/TestTransientFields/Actor/NavigationController/TestTransientFields/Actor.campaigns/NavigationItem" name="TestTransientFields::Actor.campaigns#NavigationItem" label="Campaigns" showLabel="true" showIcon="true" target="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.campaigns/Table"/>
+    <items xmi:id="NavigationItem@TestTransientFields/Actor/TestTransientFields/Actor/NavigationController/TestTransientFields/Actor.managers/NavigationItem" name="TestTransientFields::Actor.managers#NavigationItem" label="Managers" showLabel="true" showIcon="true" target="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table"/>
   </navigationController>
   <pages xmi:id="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor/Dashboard" name="TestTransientFields::Actor#Dashboard" pageType="DASHBOARD">
     <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor/Dashboard/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/default"/>
@@ -1496,6 +1497,150 @@
     </actions>
     <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestTransientFields/Actor/TestTransientFields/Actor.campaigns/View/TestTransientFields/Actor/TestTransientFields/Actor/campaigns/Edit" label="Edit" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::campaigns#Edit" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/campaigns" target="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.campaigns/Edit">
       <icon xmi:id="EditAction@TestTransientFields/Actor/TestTransientFields/Actor.campaigns/View/TestTransientFields/Actor/TestTransientFields/Actor/campaigns/Edit/Icon" name="edit"/>
+    </actions>
+  </pages>
+  <pages xmi:id="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table" name="TestTransientFields::Actor.managers#Table" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" label="Table - Managers" showLabel="true" showIcon="true" pageType="TABLE">
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers" name="managers" col="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table" name="Table" sourceId="_k3SQwBIBEeyQIZTPLpy-yQ" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" rowActions="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/name" name="name" label="Name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/name/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/email" name="email" label="Email" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/email/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/name/Filter" name="name#Filter" label="Name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/name/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/email/Filter" name="email#Filter" label="Email" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/default/managers/Table/email/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile" name="mobile" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers" name="managers" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table" name="Table" sourceId="_k3SQwBIBEeyQIZTPLpy-yQ" label="Table" showLabel="true" showIcon="true" row="12.0" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" rowActions="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/name" name="name" label="Name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/name/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/email" name="email" label="Email" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/email/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/name/Filter" name="name#Filter" label="Name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/name/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/email/Filter" name="email#Filter" label="Email" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/mobile/managers/Table/email/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet" name="tablet" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers" name="managers" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table" name="Table" sourceId="_k3SQwBIBEeyQIZTPLpy-yQ" label="Table" showLabel="true" showIcon="true" col="8.0" row="12.0" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" rowActions="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/name" name="name" label="Name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/name/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/email" name="email" label="Email" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/email/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/name/Filter" name="name#Filter" label="Name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/name/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/email/Filter" name="email#Filter" label="Email" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/tablet/managers/Table/email/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop" name="desktop" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers" name="managers" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table" name="Table" sourceId="_k3SQwBIBEeyQIZTPLpy-yQ" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" rowActions="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/name" name="name" label="Name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/name/Icon" name="text_fields"/>
+          </columns>
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/email" name="email" label="Email" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Formatted@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/email/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/name/Filter" name="name#Filter" label="Name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/name/Filter/Icon" name="text_fields"/>
+          </filters>
+          <filters xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/email/Filter" name="email#Filter" label="Email" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+            <icon xmi:id="Filter@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/desktop/managers/Table/email/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View" label="View" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#View" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" type="ROW" target="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.managers/View">
+      <icon xmi:id="ViewAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:DeleteAction" xmi:id="DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete" label="Delete" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Delete" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" type="ROW">
+      <icon xmi:id="DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete/Icon" name="delete_forever"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Refresh" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers">
+      <icon xmi:id="RefreshAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:FilterAction" xmi:id="FilterAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Filter" label="Add Filter" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Filter" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers">
+      <icon xmi:id="FilterAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/Table/TestTransientFields/Actor/TestTransientFields/Actor/managers/Filter/Icon" name="filter_alt"/>
+    </actions>
+  </pages>
+  <pages xmi:id="PageDefinition@TestTransientFields/Actor/TestTransientFields/Actor.managers/View" name="TestTransientFields::Actor.managers#View" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default/View" name="View" sourceId="_k3HRoBIBEeyQIZTPLpy-yQ" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestTransientFields/Actor/TestTransientFields/Manager">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default/View/name" name="name" sourceId="_LVsa8BIDEeyQIZTPLpy-yQ" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default/View/email" name="email" sourceId="_LVzIoBIDEeyQIZTPLpy-yQ" label="Email" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/default/View/email/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile" name="mobile" row="2.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View" name="View" sourceId="_k3HRoBIBEeyQIZTPLpy-yQ" label="View" showLabel="true" showIcon="true" row="2.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestTransientFields/Actor/TestTransientFields/Manager">
+        <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner" name="View#Inner" row="2.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/1" name="View#Group/1" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/1/name" name="name" sourceId="_LVsa8BIDEeyQIZTPLpy-yQ" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+              <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/1/name/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/2" name="View#Group/2" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/2/email" name="email" sourceId="_LVzIoBIDEeyQIZTPLpy-yQ" label="Email" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+              <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/mobile/View/View/Inner/View/Group/2/email/Icon" name="text_fields"/>
+            </children>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet/View" name="View" sourceId="_k3HRoBIBEeyQIZTPLpy-yQ" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestTransientFields/Actor/TestTransientFields/Manager">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet/View/name" name="name" sourceId="_LVsa8BIDEeyQIZTPLpy-yQ" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet/View/email" name="email" sourceId="_LVzIoBIDEeyQIZTPLpy-yQ" label="Email" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/tablet/View/email/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestTransientFields/Actor/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View" name="View" sourceId="_k3HRoBIBEeyQIZTPLpy-yQ" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestTransientFields/Actor/TestTransientFields/Manager">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View/name" name="name" sourceId="_LVsa8BIDEeyQIZTPLpy-yQ" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/name">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View/email" name="email" sourceId="_LVzIoBIDEeyQIZTPLpy-yQ" label="Email" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestTransientFields/Actor/TestTransientFields/Manager/email">
+          <icon xmi:id="TextInput@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View/email/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/desktop/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Back" label="Back" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Back" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers">
+      <icon xmi:id="BackAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Refresh" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers">
+      <icon xmi:id="RefreshAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:DeleteAction" xmi:id="DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete" label="Delete" showLabel="true" showIcon="true" name="TestTransientFields::Actor::TestTransientFields::Actor::managers#Delete" dataElement="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers">
+      <icon xmi:id="DeleteAction@TestTransientFields/Actor/TestTransientFields/Actor.managers/View/TestTransientFields/Actor/TestTransientFields/Actor/managers/Delete/Icon" name="delete_forever"/>
     </actions>
   </pages>
   <pages xmi:id="PageDefinition@TestTransientFields/Actor/TestTransientFields/Campaign.calculateMessage/Input" name="TestTransientFields::Campaign.calculateMessage#Input" dataElement="OperationParameterType@TestTransientFields/Actor/TestTransientFields/Campaign/calculateMessage/input" label="Form - Calculate Message" pageType="OPERATION_INPUT">
@@ -4449,6 +4594,11 @@
       <behaviours>REFRESH</behaviours>
       <behaviours>UPDATE</behaviours>
       <behaviours>VALIDATE_UPDATE</behaviours>
+      <behaviours>DELETE</behaviours>
+    </relations>
+    <relations xmi:id="RelationType@TestTransientFields/Actor/TestTransientFields/Actor/managers" name="managers" target="ClassType@TestTransientFields/Actor/TestTransientFields/Manager" relationKind="STATIC" memberType="ACCESS" isAccess="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
       <behaviours>DELETE</behaviours>
     </relations>
   </dataElements>

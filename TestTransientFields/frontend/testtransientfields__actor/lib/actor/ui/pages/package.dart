@@ -24,6 +24,8 @@ export 'actor/campaigns/create/package.dart';
 export 'actor/campaigns/update/package.dart';
 export 'actor/campaigns/table/package.dart';
 export 'actor/campaigns/view/package.dart';
+export 'actor/managers/table/package.dart';
+export 'actor/managers/view/package.dart';
 export 'campaign/calculate_message/operation_input/package.dart';
 export 'campaign/calculate_message/operation_output/package.dart';
 export 'campaign/confirmation_requests/view/package.dart';
