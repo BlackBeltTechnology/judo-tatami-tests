@@ -236,8 +236,8 @@ mixin _$TestTestActorTestsTablePageStore on _TestTestActorTestsTablePageStore, S
   final _$updateTestFormTOAsyncAction = AsyncAction('_TestTestActorTestsTablePageStore.updateTestFormTO');
 
   @override
-  Future<TestTestFormTOStore> updateTestFormTO(TestTestFormTOStore targetStore) {
-    return _$updateTestFormTOAsyncAction.run(() => super.updateTestFormTO(targetStore));
+  Future<void> updateTestFormTO(TestTestFormTOStore newTargetStore) {
+    return _$updateTestFormTOAsyncAction.run(() => super.updateTestFormTO(newTargetStore));
   }
 
   final _$_TestTestActorTestsTablePageStoreActionController = ActionController(name: '_TestTestActorTestsTablePageStore');

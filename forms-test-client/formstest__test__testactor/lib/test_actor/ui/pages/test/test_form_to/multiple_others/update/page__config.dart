@@ -1,0 +1,8 @@
+part of test_actor.ui.pages.test.test_form_to.multiple_others.update;
+
+class TestTestFormTOMultipleOthersUpdateConfig {
+  TestTestFormTOMultipleOthersUpdatePostAttr1Changed postAttr1Changed;
+  TestTestFormTOMultipleOthersUpdatePostAttr2Changed postAttr2Changed;
+  TestTestFormTOMultipleOthersUpdatePageBackAction backAction;
+  TestTestFormTOMultipleOthersUpdatePageExtendActions extendActions;
+}

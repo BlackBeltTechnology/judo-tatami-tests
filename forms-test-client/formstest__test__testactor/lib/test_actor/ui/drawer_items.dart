@@ -17,7 +17,17 @@ class FormsTestTestTestActorNavigationItems {
   static List<NavigationItem> navigationItems = [
     NavigationItem(
       route: Routes.testTestActorTestsTablePage,
-      title: 'Tests',
+      title: 'Menu',
+      items: [],
+    ),
+    NavigationItem(
+      route: Routes.testTestActorOtherTOsTablePage,
+      title: 'Menu 2',
+      items: [],
+    ),
+    NavigationItem(
+      route: Routes.testTestActorOtherAssocTOsTablePage,
+      title: 'Menu 3',
       items: [],
     ),
   ];

@@ -1,0 +1,8 @@
+part of test_actor.ui.pages.test.test_form_to.one_other_assoc_to.update;
+
+class TestTestFormTOOneOtherAssocTOUpdateConfig {
+  TestTestFormTOOneOtherAssocTOUpdatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
+  TestTestFormTOOneOtherAssocTOUpdatePostIntegeeeeerChanged postIntegeeeeerChanged;
+  TestTestFormTOOneOtherAssocTOUpdatePageBackAction backAction;
+  TestTestFormTOOneOtherAssocTOUpdatePageExtendActions extendActions;
+}

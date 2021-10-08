@@ -14,16 +14,19 @@ Widget getTestTestActorDashboardDesktopPage(BuildContext context, TestTestActorD
   final navigation = locator<NavigationState>();
   final tabService = locator<TabService>();
 
-  return CustomScrollView(slivers: [
-    SliverFillRemaining(
-      hasScrollBody: false,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        JudoColumn(
-          col: 12.0,
-          row: 1.0,
-          children: [],
-        ),
-      ]),
-    )
-  ]);
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          JudoColumn(
+            col: 12.0,
+            row: 1.0,
+            children: [],
+          ),
+        ]),
+      )
+    ]),
+  );
 }

@@ -19,6 +19,7 @@ _i1.GetIt $initGetIt(_i1.GetIt get, {String environment, _i2.EnvironmentFilter e
   gh.lazySingleton<_i3.NavigationRegistry>(() => _i3.NavigationRegistry());
   gh.lazySingleton<_i4.NavigationState>(() => _i4.NavigationState());
   gh.lazySingleton<_i5.TabService>(() => _i5.TabService());
+  gh.lazySingleton<_i5.TableService>(() => _i5.TableService());
   gh.lazySingleton<_i6.TestTestActorRepository>(() => _i6.TestTestActorRepository());
   return get;
 }

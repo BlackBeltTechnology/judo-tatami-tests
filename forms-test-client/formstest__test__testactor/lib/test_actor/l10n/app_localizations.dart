@@ -44,6 +44,10 @@ class AppLocalizations {
 
   String lookUpValue(BuildContext context, String value, {List<String> args}) {
     switch (value) {
+      case 'A 1':
+        return AppLocalizations.of(context)._A3249();
+      case 'A 2':
+        return AppLocalizations.of(context)._A3250();
       case 'ACCESS_DENIED':
         return AppLocalizations.of(context)._ACCESS95DENIED();
       case 'ACCESS_DENIED_FOR_INSTANCE_OF_BOUND_OPERATION':
@@ -58,8 +62,16 @@ class AppLocalizations {
         return AppLocalizations.of(context)._AUTHENTICATED95ENTITY95NOT95FOUND('');
       case 'AUTHENTICATION_REQUIRED':
         return AppLocalizations.of(context)._AUTHENTICATION95REQUIRED();
+      case 'Add':
+        return AppLocalizations.of(context)._Add();
       case 'Add Filter':
         return AppLocalizations.of(context)._Add32Filter();
+      case 'Attr 1':
+        return AppLocalizations.of(context)._Attr3249();
+      case 'Attr 2':
+        return AppLocalizations.of(context)._Attr3250();
+      case 'Attributeeeeee':
+        return AppLocalizations.of(context)._Attributeeeeee();
       case 'BOUND_OPERATION_INSTANCE_NOT_FOUND':
         return AppLocalizations.of(context)._BOUND95OPERATION95INSTANCE95NOT95FOUND();
       case 'Back':
@@ -76,18 +88,26 @@ class AppLocalizations {
         return AppLocalizations.of(context)._Delete();
       case 'Edit':
         return AppLocalizations.of(context)._Edit();
-      case 'Enabled By Text Attribute':
-        return AppLocalizations.of(context)._Enabled32By32Text32Attribute();
       case 'Form':
         return AppLocalizations.of(context)._Form();
+      case 'Form - Action':
+        return AppLocalizations.of(context)._Form324532Action();
+      case 'Form - Other Assoc TO':
+        return AppLocalizations.of(context)._Form324532Other32Assoc32TO();
+      case 'Form - Other TO':
+        return AppLocalizations.of(context)._Form324532Other32TO();
       case 'Form - Test Form TO':
         return AppLocalizations.of(context)._Form324532Test32Form32TO();
+      case 'Gyite Paci':
+        return AppLocalizations.of(context)._Gyite32Paci();
       case 'INTERNAL_SERVER_ERROR':
         return AppLocalizations.of(context)._INTERNAL95SERVER95ERROR('');
       case 'INVALID_CONTENT':
         return AppLocalizations.of(context)._INVALID95CONTENT('');
       case 'INVALID_IDENTIFIER':
         return AppLocalizations.of(context)._INVALID95IDENTIFIER();
+      case 'Integeeeeer':
+        return AppLocalizations.of(context)._Integeeeeer();
       case 'Integer Attribute':
         return AppLocalizations.of(context)._Integer32Attribute();
       case 'Integer Enabler':
@@ -106,16 +126,32 @@ class AppLocalizations {
         return AppLocalizations.of(context)._MISSING95REQUIRED95PARAMETER('');
       case 'MISSING_REQUIRED_RELATION':
         return AppLocalizations.of(context)._MISSING95REQUIRED95RELATION('');
+      case 'Menu':
+        return AppLocalizations.of(context)._Menu();
+      case 'Menu 2':
+        return AppLocalizations.of(context)._Menu3250();
+      case 'Menu 3':
+        return AppLocalizations.of(context)._Menu3251();
+      case 'Multiple Other Assoc TO':
+        return AppLocalizations.of(context)._Multiple32Other32Assoc32TO();
+      case 'Multiple Others':
+        return AppLocalizations.of(context)._Multiple32Others();
       case 'NOT_ACCEPTED_BY_RANGE':
         return AppLocalizations.of(context)._NOT95ACCEPTED95BY95RANGE('', '');
       case 'NULL_ITEM_IS_NOT_SUPPORTED':
         return AppLocalizations.of(context)._NULL95ITEM95IS95NOT95SUPPORTED('');
       case 'NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED':
         return AppLocalizations.of(context)._NULL95PARAMETER95ITEM95IS95NOT95SUPPORTED('');
+      case 'Naoszt megse':
+        return AppLocalizations.of(context)._Naoszt32megse();
       case 'Next':
         return AppLocalizations.of(context)._Next();
       case 'No results':
         return AppLocalizations.of(context)._No32results();
+      case 'One Other':
+        return AppLocalizations.of(context)._One32Other();
+      case 'One Other Assoc TO':
+        return AppLocalizations.of(context)._One32Other32Assoc32TO();
       case 'PATTERN_VALIDATION_FAILED':
         return AppLocalizations.of(context)._PATTERN95VALIDATION95FAILED('', '', '');
       case 'PERMISSION_DENIED':
@@ -128,12 +164,16 @@ class AppLocalizations {
         return AppLocalizations.of(context)._Previous();
       case 'Refresh':
         return AppLocalizations.of(context)._Refresh();
+      case 'Remove':
+        return AppLocalizations.of(context)._Remove();
       case 'SCALE_VALIDATION_FAILED':
         return AppLocalizations.of(context)._SCALE95VALIDATION95FAILED('', '', '', '');
       case 'Save':
         return AppLocalizations.of(context)._Save();
       case 'Search':
         return AppLocalizations.of(context)._Search();
+      case 'Select':
+        return AppLocalizations.of(context)._Select();
       case 'Settings':
         return AppLocalizations.of(context)._Settings();
       case 'Something went wrong. Please contact with the system admins.':
@@ -152,26 +192,48 @@ class AppLocalizations {
         return AppLocalizations.of(context)._TOO95MANY95PARAMETERS('', '');
       case 'Table':
         return AppLocalizations.of(context)._Table();
+      case 'Table - Multiple Other Assoc TO':
+        return AppLocalizations.of(context)._Table324532Multiple32Other32Assoc32TO();
+      case 'Table - One Other Assoc TO':
+        return AppLocalizations.of(context)._Table324532One32Other32Assoc32TO();
+      case 'Table - Other Assoc T Os':
+        return AppLocalizations.of(context)._Table324532Other32Assoc32T32Os();
+      case 'Table - Other T Os':
+        return AppLocalizations.of(context)._Table324532Other32T32Os();
       case 'Table - Tests':
         return AppLocalizations.of(context)._Table324532Tests();
       case 'Test Attribute':
         return AppLocalizations.of(context)._Test32Attribute();
-      case 'Tests':
-        return AppLocalizations.of(context)._Tests();
       case 'Text Attribute':
         return AppLocalizations.of(context)._Text32Attribute();
       case 'Time Stamp Enabler':
         return AppLocalizations.of(context)._Time32Stamp32Enabler();
       case 'Timestamp Attribute':
         return AppLocalizations.of(context)._Timestamp32Attribute();
+      case 'Toljad neki':
+        return AppLocalizations.of(context)._Toljad32neki();
+      case 'Unselect':
+        return AppLocalizations.of(context)._Unselect();
       case 'View':
         return AppLocalizations.of(context)._View();
+      case 'attr1':
+        return AppLocalizations.of(context)._attr49();
+      case 'attr2':
+        return AppLocalizations.of(context)._attr50();
+      case 'attributeeeeee':
+        return AppLocalizations.of(context)._attributeeeeee();
       case 'beginWith':
         return AppLocalizations.of(context)._beginWith();
+      case 'booleanAttribute':
+        return AppLocalizations.of(context)._booleanAttribute();
       case 'called successfully':
         return AppLocalizations.of(context)._called32successfully();
       case 'contain':
         return AppLocalizations.of(context)._contain();
+      case 'dateAttribute':
+        return AppLocalizations.of(context)._dateAttribute();
+      case 'enabledByTextAttribute':
+        return AppLocalizations.of(context)._enabledByTextAttribute();
       case 'equal':
         return AppLocalizations.of(context)._equal();
       case 'equals':
@@ -180,6 +242,12 @@ class AppLocalizations {
         return AppLocalizations.of(context)._greaterOrEqual();
       case 'greaterThan':
         return AppLocalizations.of(context)._greaterThan();
+      case 'integeeeeer':
+        return AppLocalizations.of(context)._integeeeeer();
+      case 'integerAttribute':
+        return AppLocalizations.of(context)._integerAttribute();
+      case 'integerEnabler':
+        return AppLocalizations.of(context)._integerEnabler();
       case 'lessOrEqual':
         return AppLocalizations.of(context)._lessOrEqual();
       case 'lessThan':
@@ -190,9 +258,37 @@ class AppLocalizations {
         return AppLocalizations.of(context)._matches();
       case 'notEqual':
         return AppLocalizations.of(context)._notEqual();
+      case 'stringAttribute':
+        return AppLocalizations.of(context)._stringAttribute();
+      case 'testAttribute':
+        return AppLocalizations.of(context)._testAttribute();
+      case 'textAttribute':
+        return AppLocalizations.of(context)._textAttribute();
+      case 'timestampAttribute':
+        return AppLocalizations.of(context)._timestampAttribute();
       default:
         return value;
     }
+  }
+
+  String _A3249() {
+    return Intl.message(
+      'A 1',
+      name: '_A3249',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _A3250() {
+    return Intl.message(
+      'A 2',
+      name: '_A3250',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
   }
 
   String _ACCESS95DENIED() {
@@ -268,10 +364,50 @@ class AppLocalizations {
     );
   }
 
+  String _Add() {
+    return Intl.message(
+      'Add',
+      name: '_Add',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _Add32Filter() {
     return Intl.message(
       'Add Filter',
       name: '_Add32Filter',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Attr3249() {
+    return Intl.message(
+      'Attr 1',
+      name: '_Attr3249',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Attr3250() {
+    return Intl.message(
+      'Attr 2',
+      name: '_Attr3250',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Attributeeeeee() {
+    return Intl.message(
+      'Attributeeeeee',
+      name: '_Attributeeeeee',
       args: [],
       desc: '',
       locale: localeName,
@@ -358,16 +494,6 @@ class AppLocalizations {
     );
   }
 
-  String _Enabled32By32Text32Attribute() {
-    return Intl.message(
-      'Enabled By Text Attribute',
-      name: '_Enabled32By32Text32Attribute',
-      args: [],
-      desc: '',
-      locale: localeName,
-    );
-  }
-
   String _Form() {
     return Intl.message(
       'Form',
@@ -378,10 +504,50 @@ class AppLocalizations {
     );
   }
 
+  String _Form324532Action() {
+    return Intl.message(
+      'Form - Action',
+      name: '_Form324532Action',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Form324532Other32Assoc32TO() {
+    return Intl.message(
+      'Form - Other Assoc TO',
+      name: '_Form324532Other32Assoc32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Form324532Other32TO() {
+    return Intl.message(
+      'Form - Other TO',
+      name: '_Form324532Other32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _Form324532Test32Form32TO() {
     return Intl.message(
       'Form - Test Form TO',
       name: '_Form324532Test32Form32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Gyite32Paci() {
+    return Intl.message(
+      'Gyite Paci',
+      name: '_Gyite32Paci',
       args: [],
       desc: '',
       locale: localeName,
@@ -414,6 +580,16 @@ class AppLocalizations {
       name: '_INVALID95IDENTIFIER',
       args: [],
       desc: 'Signed identifier (signature) is invalid.',
+      locale: localeName,
+    );
+  }
+
+  String _Integeeeeer() {
+    return Intl.message(
+      'Integeeeeer',
+      name: '_Integeeeeer',
+      args: [],
+      desc: '',
       locale: localeName,
     );
   }
@@ -508,6 +684,56 @@ class AppLocalizations {
     );
   }
 
+  String _Menu() {
+    return Intl.message(
+      'Menu',
+      name: '_Menu',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Menu3250() {
+    return Intl.message(
+      'Menu 2',
+      name: '_Menu3250',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Menu3251() {
+    return Intl.message(
+      'Menu 3',
+      name: '_Menu3251',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Multiple32Other32Assoc32TO() {
+    return Intl.message(
+      'Multiple Other Assoc TO',
+      name: '_Multiple32Other32Assoc32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Multiple32Others() {
+    return Intl.message(
+      'Multiple Others',
+      name: '_Multiple32Others',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _NOT95ACCEPTED95BY95RANGE(String identifier, String signedIdentifier) {
     return Intl.message(
       'Invalid reference.',
@@ -538,6 +764,16 @@ class AppLocalizations {
     );
   }
 
+  String _Naoszt32megse() {
+    return Intl.message(
+      'Naoszt megse',
+      name: '_Naoszt32megse',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _Next() {
     return Intl.message(
       'Next',
@@ -552,6 +788,26 @@ class AppLocalizations {
     return Intl.message(
       'No results',
       name: '_No32results',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _One32Other() {
+    return Intl.message(
+      'One Other',
+      name: '_One32Other',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _One32Other32Assoc32TO() {
+    return Intl.message(
+      'One Other Assoc TO',
+      name: '_One32Other32Assoc32TO',
       args: [],
       desc: '',
       locale: localeName,
@@ -618,6 +874,16 @@ class AppLocalizations {
     );
   }
 
+  String _Remove() {
+    return Intl.message(
+      'Remove',
+      name: '_Remove',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _SCALE95VALIDATION95FAILED(String feature, String precision, String scale, String value) {
     return Intl.message(
       'Invalid scale.',
@@ -642,6 +908,16 @@ class AppLocalizations {
     return Intl.message(
       'Search',
       name: '_Search',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Select() {
+    return Intl.message(
+      'Select',
+      name: '_Select',
       args: [],
       desc: '',
       locale: localeName,
@@ -738,6 +1014,46 @@ class AppLocalizations {
     );
   }
 
+  String _Table324532Multiple32Other32Assoc32TO() {
+    return Intl.message(
+      'Table - Multiple Other Assoc TO',
+      name: '_Table324532Multiple32Other32Assoc32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Table324532One32Other32Assoc32TO() {
+    return Intl.message(
+      'Table - One Other Assoc TO',
+      name: '_Table324532One32Other32Assoc32TO',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Table324532Other32Assoc32T32Os() {
+    return Intl.message(
+      'Table - Other Assoc T Os',
+      name: '_Table324532Other32Assoc32T32Os',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Table324532Other32T32Os() {
+    return Intl.message(
+      'Table - Other T Os',
+      name: '_Table324532Other32T32Os',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _Table324532Tests() {
     return Intl.message(
       'Table - Tests',
@@ -752,16 +1068,6 @@ class AppLocalizations {
     return Intl.message(
       'Test Attribute',
       name: '_Test32Attribute',
-      args: [],
-      desc: '',
-      locale: localeName,
-    );
-  }
-
-  String _Tests() {
-    return Intl.message(
-      'Tests',
-      name: '_Tests',
       args: [],
       desc: '',
       locale: localeName,
@@ -798,6 +1104,26 @@ class AppLocalizations {
     );
   }
 
+  String _Toljad32neki() {
+    return Intl.message(
+      'Toljad neki',
+      name: '_Toljad32neki',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _Unselect() {
+    return Intl.message(
+      'Unselect',
+      name: '_Unselect',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _View() {
     return Intl.message(
       'View',
@@ -808,10 +1134,50 @@ class AppLocalizations {
     );
   }
 
+  String _attr49() {
+    return Intl.message(
+      'attr1',
+      name: '_attr49',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _attr50() {
+    return Intl.message(
+      'attr2',
+      name: '_attr50',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _attributeeeeee() {
+    return Intl.message(
+      'attributeeeeee',
+      name: '_attributeeeeee',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
   String _beginWith() {
     return Intl.message(
       'beginWith',
       name: '_beginWith',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _booleanAttribute() {
+    return Intl.message(
+      'booleanAttribute',
+      name: '_booleanAttribute',
       args: [],
       desc: '',
       locale: localeName,
@@ -832,6 +1198,26 @@ class AppLocalizations {
     return Intl.message(
       'contain',
       name: '_contain',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _dateAttribute() {
+    return Intl.message(
+      'dateAttribute',
+      name: '_dateAttribute',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _enabledByTextAttribute() {
+    return Intl.message(
+      'enabledByTextAttribute',
+      name: '_enabledByTextAttribute',
       args: [],
       desc: '',
       locale: localeName,
@@ -872,6 +1258,36 @@ class AppLocalizations {
     return Intl.message(
       'greaterThan',
       name: '_greaterThan',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _integeeeeer() {
+    return Intl.message(
+      'integeeeeer',
+      name: '_integeeeeer',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _integerAttribute() {
+    return Intl.message(
+      'integerAttribute',
+      name: '_integerAttribute',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _integerEnabler() {
+    return Intl.message(
+      'integerEnabler',
+      name: '_integerEnabler',
       args: [],
       desc: '',
       locale: localeName,
@@ -922,6 +1338,46 @@ class AppLocalizations {
     return Intl.message(
       'notEqual',
       name: '_notEqual',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _stringAttribute() {
+    return Intl.message(
+      'stringAttribute',
+      name: '_stringAttribute',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _testAttribute() {
+    return Intl.message(
+      'testAttribute',
+      name: '_testAttribute',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _textAttribute() {
+    return Intl.message(
+      'textAttribute',
+      name: '_textAttribute',
+      args: [],
+      desc: '',
+      locale: localeName,
+    );
+  }
+
+  String _timestampAttribute() {
+    return Intl.message(
+      'timestampAttribute',
+      name: '_timestampAttribute',
       args: [],
       desc: '',
       locale: localeName,

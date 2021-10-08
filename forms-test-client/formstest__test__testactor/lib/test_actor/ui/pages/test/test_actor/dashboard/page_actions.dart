@@ -20,6 +20,15 @@ class TestTestActorDashboardPageActions extends PageActions {
   List<Widget> getActions(BuildContext context) {
     List<Widget> list = [];
 
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+      );
+    }
+
     return list;
   }
 }

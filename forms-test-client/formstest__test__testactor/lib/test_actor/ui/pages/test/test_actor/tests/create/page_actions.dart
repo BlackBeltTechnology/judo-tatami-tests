@@ -35,6 +35,16 @@ class TestTestActorTestsCreatePageActions extends PageActions {
         }
       },
     ));
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+        targetStore: targetStore,
+      );
+    }
+
     return list;
   }
 

@@ -46,5 +46,8 @@ part 'page_actions.dart';
 part 'sort_comparator.dart';
 
 part 'mobile/body.dart';
+part 'mobile/multiple_others__table.dart';
 part 'tablet/body.dart';
+part 'tablet/multiple_others__table.dart';
 part 'desktop/body.dart';
+part 'desktop/multiple_others__table.dart';

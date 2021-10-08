@@ -20,61 +20,61 @@ class FormsTestTestTestActorTestsTableTableTabletTable implements JudoTableDataI
     return [
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Boolean Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'booleanAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Date Attribute'),
-          style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
-        ),
-        onSort: onSort,
-      ),
-      DataColumn(
-        label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Enabled By Text Attribute'),
-          style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
-        ),
-      ),
-      DataColumn(
-        label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Integer Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'dateAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
         onSort: onSort,
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'String Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'enabledByTextAttribute'),
+          style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
+        ),
+      ),
+      DataColumn(
+        label: Text(
+          AppLocalizations.of(context).lookUpValue(context, 'integerAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
         onSort: onSort,
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Test Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'stringAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
         onSort: onSort,
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Text Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'testAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
         onSort: onSort,
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Timestamp Attribute'),
+          AppLocalizations.of(context).lookUpValue(context, 'textAttribute'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
         onSort: onSort,
       ),
       DataColumn(
         label: Text(
-          AppLocalizations.of(context).lookUpValue(context, 'Integer Enabler'),
+          AppLocalizations.of(context).lookUpValue(context, 'timestampAttribute'),
+          style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
+        ),
+        onSort: onSort,
+      ),
+      DataColumn(
+        label: Text(
+          AppLocalizations.of(context).lookUpValue(context, 'integerEnabler'),
           style: JudoComponentCustomizer.get().getTableHeaderTextStyle(Theme.of(context)),
         ),
       ),

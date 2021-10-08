@@ -124,4 +124,104 @@ class TestTestActorRepositoryForTests {
   }
 
   // Target relations
+  /// GET CREATE RANGE FOR multipleOtherAssocTO
+  Future<List<TestOtherAssocTOStore>> formsTestTestTestActorTestsRangeOfMultipleOtherAssocTOToCreate(TestTestFormTOStore target,
+      {String sortColumn,
+      bool sortAscending,
+      List<FilterStore> filterStoreList,
+      int queryLimit,
+      String mask,
+      TestOtherAssocTOStore lastItem,
+      bool reverse}) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTORangeOfMultipleOtherAssocTOToCreate(target,
+        sortColumn: sortColumn,
+        sortAscending: sortAscending,
+        filterStoreList: filterStoreList,
+        queryLimit: queryLimit,
+        mask: mask,
+        lastItem: lastItem,
+        reverse: reverse);
+  }
+
+  /// GET UPDATE RANGE FOR multipleOtherAssocTO
+  Future<List<TestOtherAssocTOStore>> formsTestTestTestActorTestsRangeOfMultipleOtherAssocTOToUpdate(TestTestFormTOStore target,
+      {String sortColumn,
+      bool sortAscending,
+      List<FilterStore> filterStoreList,
+      int queryLimit,
+      String mask,
+      TestOtherAssocTOStore lastItem,
+      bool reverse}) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTORangeOfMultipleOtherAssocTOToUpdate(target,
+        sortColumn: sortColumn,
+        sortAscending: sortAscending,
+        filterStoreList: filterStoreList,
+        queryLimit: queryLimit,
+        mask: mask,
+        lastItem: lastItem,
+        reverse: reverse);
+  }
+
+  /// SET multipleOtherAssocTO (Access) Collection
+  Future<void> formsTestTestTestActorTestsSetMultipleOtherAssocTO(TestTestFormTOStore target, List<TestOtherAssocTOStore> selected) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTOSetMultipleOtherAssocTO(target, selected);
+  }
+
+  /// ADD multipleOtherAssocTO (Access)
+  Future<void> formsTestTestTestActorTestsAddMultipleOtherAssocTO(TestTestFormTOStore target, List<TestOtherAssocTOStore> selected) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTOAddMultipleOtherAssocTO(target, selected);
+  }
+
+  /// REMOVE multipleOtherAssocTO (Access)
+  Future<void> formsTestTestTestActorTestsRemoveMultipleOtherAssocTO(TestTestFormTOStore target, List<TestOtherAssocTOStore> selected) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTORemoveMultipleOtherAssocTO(target, selected);
+  }
+
+  /// GET CREATE RANGE FOR oneOtherAssocTO
+  Future<List<TestOtherAssocTOStore>> formsTestTestTestActorTestsRangeOfOneOtherAssocTOToCreate(TestTestFormTOStore target,
+      {String sortColumn,
+      bool sortAscending,
+      List<FilterStore> filterStoreList,
+      int queryLimit,
+      String mask,
+      TestOtherAssocTOStore lastItem,
+      bool reverse}) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTORangeOfOneOtherAssocTOToCreate(target,
+        sortColumn: sortColumn,
+        sortAscending: sortAscending,
+        filterStoreList: filterStoreList,
+        queryLimit: queryLimit,
+        mask: mask,
+        lastItem: lastItem,
+        reverse: reverse);
+  }
+
+  /// GET UPDATE RANGE FOR oneOtherAssocTO
+  Future<List<TestOtherAssocTOStore>> formsTestTestTestActorTestsRangeOfOneOtherAssocTOToUpdate(TestTestFormTOStore target,
+      {String sortColumn,
+      bool sortAscending,
+      List<FilterStore> filterStoreList,
+      int queryLimit,
+      String mask,
+      TestOtherAssocTOStore lastItem,
+      bool reverse}) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTORangeOfOneOtherAssocTOToUpdate(target,
+        sortColumn: sortColumn,
+        sortAscending: sortAscending,
+        filterStoreList: filterStoreList,
+        queryLimit: queryLimit,
+        mask: mask,
+        lastItem: lastItem,
+        reverse: reverse);
+  }
+
+  /// SET oneOtherAssocTO (Access) Single
+  Future<void> formsTestTestTestActorTestsSetOneOtherAssocTO(TestTestFormTOStore target, TestOtherAssocTOStore selected) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTOSetOneOtherAssocTO(target, selected);
+  }
+
+  /// UNSET oneOtherAssocTO (Access)
+  Future<void> formsTestTestTestActorTestsUnsetOneOtherAssocTO(TestTestFormTOStore target) async {
+    return await locator<TestTestActorRepository>().formsTestTestTestFormTOUnsetOneOtherAssocTO(target);
+  }
 }

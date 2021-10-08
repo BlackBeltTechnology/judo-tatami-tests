@@ -13,3 +13,10 @@ typedef TestTestActorDashboardPageBackAction = Future<void> Function({
   NavigationState navigation,
   TestTestActorDashboardPageStore pageStore,
 });
+
+typedef TestTestActorDashboardPageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  TestTestActorDashboardPageStore pageStore,
+});

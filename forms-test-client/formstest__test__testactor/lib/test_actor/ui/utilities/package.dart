@@ -12,6 +12,7 @@ library judo.ui.pages.utility;
 import 'package:flutter/material.dart';
 import 'package:mobx/mobx.dart';
 import 'package:judo_icon_helper/icons_helper.dart';
+import 'package:injectable/injectable.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -30,3 +31,4 @@ part 'page_state.dart';
 part 'page_actions.dart';
 part 'tab_service.dart';
 part 'tab_store.dart';
+part 'table_service.dart';

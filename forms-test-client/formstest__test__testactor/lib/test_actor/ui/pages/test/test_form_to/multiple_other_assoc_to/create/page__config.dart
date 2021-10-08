@@ -1,0 +1,8 @@
+part of test_actor.ui.pages.test.test_form_to.multiple_other_assoc_to.create;
+
+class TestTestFormTOMultipleOtherAssocTOCreateConfig {
+  TestTestFormTOMultipleOtherAssocTOCreatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
+  TestTestFormTOMultipleOtherAssocTOCreatePostIntegeeeeerChanged postIntegeeeeerChanged;
+  TestTestFormTOMultipleOtherAssocTOCreatePageBackAction backAction;
+  TestTestFormTOMultipleOtherAssocTOCreatePageExtendActions extendActions;
+}

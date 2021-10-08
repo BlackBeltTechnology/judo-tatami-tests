@@ -18,4 +18,7 @@ import 'package:quiver/core.dart' show hash3;
 part 'package.g.dart';
 
 part 'enum_types.dart';
+part 'test/action_input__store.dart';
+part 'test/other_assoc_to__store.dart';
+part 'test/other_to__store.dart';
 part 'test/test_form_to__store.dart';

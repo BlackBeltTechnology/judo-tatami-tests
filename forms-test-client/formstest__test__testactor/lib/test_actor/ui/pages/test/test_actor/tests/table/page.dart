@@ -14,6 +14,7 @@ class TestTestActorTestsTablePageStore extends _TestTestActorTestsTablePageStore
 
 abstract class _TestTestActorTestsTablePageStore with Store {
   TestTestActorRepository _actorRepository = locator<TestTestActorRepository>();
+  TableService tableService = locator<TableService>();
 
   PageState pageState = PageState();
 
@@ -34,17 +35,18 @@ abstract class _TestTestActorTestsTablePageStore with Store {
   TestTestFormTOStore targetStore;
 
   final List<FilterStore> selectableFilters = [
-    FilterStore(attributeName: 'booleanAttribute', attributeLabel: 'Boolean Attribute', filterType: FilterType.boolean),
-    FilterStore(attributeName: 'dateAttribute', attributeLabel: 'Date Attribute', filterType: FilterType.date),
-    FilterStore(attributeName: 'timeStampEnabler', attributeLabel: 'Enabled By Text Attribute', filterType: FilterType.boolean),
-    FilterStore(attributeName: 'integerAttribute', attributeLabel: 'Integer Attribute', filterType: FilterType.numeric),
-    FilterStore(attributeName: 'stringAttribute', attributeLabel: 'String Attribute', filterType: FilterType.string),
-    FilterStore(attributeName: 'textAttribute', attributeLabel: 'Text Attribute', filterType: FilterType.string),
-    FilterStore(attributeName: 'timestampAttribute', attributeLabel: 'Timestamp Attribute', filterType: FilterType.dateTime),
-    FilterStore(attributeName: 'integerEnabler', attributeLabel: 'Integer Enabler', filterType: FilterType.boolean),
+    FilterStore(attributeName: 'booleanAttribute', attributeLabel: 'booleanAttribute', filterType: FilterType.boolean),
+    FilterStore(attributeName: 'dateAttribute', attributeLabel: 'dateAttribute', filterType: FilterType.date),
+    FilterStore(attributeName: 'timeStampEnabler', attributeLabel: 'enabledByTextAttribute', filterType: FilterType.boolean),
+    FilterStore(attributeName: 'integerAttribute', attributeLabel: 'integerAttribute', filterType: FilterType.numeric),
+    FilterStore(attributeName: 'stringAttribute', attributeLabel: 'stringAttribute', filterType: FilterType.string),
+    FilterStore(attributeName: 'textAttribute', attributeLabel: 'textAttribute', filterType: FilterType.string),
+    FilterStore(attributeName: 'timestampAttribute', attributeLabel: 'timestampAttribute', filterType: FilterType.dateTime),
+    FilterStore(attributeName: 'integerEnabler', attributeLabel: 'integerEnabler', filterType: FilterType.boolean),
   ];
 
-  // final String mask = '{booleanAttribute,dateAttribute,timeStampEnabler,integerAttribute,stringAttribute,textAttribute,timestampAttribute,integerEnabler}';
+  final String mask =
+      '{booleanAttribute,dateAttribute,timeStampEnabler,integerAttribute,stringAttribute,testAttribute,textAttribute,timestampAttribute,integerEnabler}';
 
   bool filtersHorizontalOrientation = true;
 
@@ -128,6 +130,12 @@ abstract class _TestTestActorTestsTablePageStore with Store {
 
     testsSortColumnIndex = sortColumnIndex;
     testsSortColumnName = sortColumnName;
+    tableService.storeSorting(
+      'FormsTestTestTestActorTestsTableTests',
+      sortColumnIndex: testsSortColumnIndex,
+      sortColumnName: testsSortColumnName,
+      sortAsc: testsSortAsc,
+    );
     getTests().catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
   }
 
@@ -160,7 +168,7 @@ abstract class _TestTestActorTestsTablePageStore with Store {
         sortAscending: testsSortAsc,
         filterStoreList: availableFilterList,
         queryLimit: queryLimit ?? testsQueryLimit,
-        // mask: mask,
+        mask: mask,
         lastItem: isNext != null ? (isNext ? testsStoreList.last : testsStoreList.first) : null,
         reverse: isNext != null ? !isNext : null,
       ));
@@ -205,10 +213,11 @@ abstract class _TestTestActorTestsTablePageStore with Store {
   }
 
   @action
-  Future<TestTestFormTOStore> updateTestFormTO(TestTestFormTOStore targetStore) async {
+  Future<void> updateTestFormTO(TestTestFormTOStore newTargetStore) async {
     try {
       errorMessage = null;
-      return await _actorRepository.formsTestTestTestFormTOUpdate(targetStore);
+      await _actorRepository.formsTestTestTestFormTOUpdate(newTargetStore);
+      await getTests();
     } on ApiException catch (error) {
       errorMessage = "Could not update FormsTest::test::TestFormTO";
       throw error;
@@ -224,6 +233,7 @@ class TestTestActorTestsTablePage extends StatefulWidget {
 }
 
 class _TestTestActorTestsTablePageState extends State<TestTestActorTestsTablePage> {
+  final tableService = locator<TableService>();
   final TestTestActorTestsTablePageStore pageStore = TestTestActorTestsTablePageStore();
   final TestTestActorTestsTableConfig pageConfig = TestTestActorTestsTableConfig();
   TestTestActorTestsTablePageActions pageActions;
@@ -239,9 +249,16 @@ class _TestTestActorTestsTablePageState extends State<TestTestActorTestsTablePag
     pageStore.setFiltersHorizontalOrientation(pageConfig.testsTableConfig.filtersHorizontalOrientation);
 
     // Table sorting variables init with default values
-    pageStore.testsSortColumnIndex = pageConfig.testsTableConfig.sortColumnIndex; // TODO: JNG-2716
-    pageStore.testsSortColumnName = pageConfig.testsTableConfig.sortColumnName; // TODO: JNG-2716
-    pageStore.testsSortAsc = pageConfig.testsTableConfig.sortAsc; // TODO: JNG-2716
+    SortSettings testsSortSettings = pageStore.tableService.loadSortingUsingFallback(
+      'FormsTestTestTestActorTestsTableTests',
+      sortColumnIndex: pageConfig.testsTableConfig.sortColumnIndex,
+      sortColumnName: pageConfig.testsTableConfig.sortColumnName,
+      sortAsc: pageConfig.testsTableConfig.sortAsc,
+    );
+
+    pageStore.testsSortColumnIndex = testsSortSettings.sortColumnIndex; // TODO: JNG-2716
+    pageStore.testsSortColumnName = testsSortSettings.sortColumnName; // TODO: JNG-2716
+    pageStore.testsSortAsc = testsSortSettings.sortAsc; // TODO: JNG-2716
 
     final navigation = locator<NavigationState>();
     pageActions = TestTestActorTestsTablePageActions(navigation, pageStore, pageConfig);

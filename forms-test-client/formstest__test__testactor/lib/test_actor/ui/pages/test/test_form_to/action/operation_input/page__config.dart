@@ -1,0 +1,10 @@
+part of test_actor.ui.pages.test.test_form_to.action.operation_input;
+
+class TestTestFormTOActionOperationInputConfig {
+  TestTestFormTOActionOperationInputOperationCall operationCall;
+  TestTestFormTOActionOperationInputOperationCallSuccess operationCallSuccess;
+  TestTestFormTOActionOperationInputPostA1Changed postA1Changed;
+  TestTestFormTOActionOperationInputPostA2Changed postA2Changed;
+  TestTestFormTOActionOperationInputPageBackAction backAction;
+  TestTestFormTOActionOperationInputPageExtendActions extendActions;
+}

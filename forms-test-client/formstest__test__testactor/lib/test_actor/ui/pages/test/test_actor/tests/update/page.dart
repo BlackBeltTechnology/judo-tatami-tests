@@ -14,19 +14,27 @@ class TestTestActorTestsUpdatePageStore extends _TestTestActorTestsUpdatePageSto
 
 abstract class _TestTestActorTestsUpdatePageStore with Store {
   TestTestActorRepository _actorRepository = locator<TestTestActorRepository>();
+  final tableService = locator<TableService>();
 
   PageState pageState = PageState();
+  LoadingState actionLoadingState;
 
   LoadingState backActionLoadingState;
   LoadingState saveEditActionLoadingState;
 
   _TestTestActorTestsUpdatePageStore() {
+    actionLoadingState = LoadingState(pageState.setDisabledByLoading);
+
     backActionLoadingState = LoadingState(pageState.setDisabledByLoading);
     saveEditActionLoadingState = LoadingState(pageState.setDisabledByLoading);
   }
 
   @action
-  void initSortAggregatedLists() {}
+  void initSortAggregatedLists() {
+    if (targetStore.multipleOthers != null)
+      targetStore.multipleOthers
+          .sort(TestTestActorTestsUpdatePageStoreSortComparator.getMultipleOthersSortComparator(multipleOthersSortColumnIndex, multipleOthersSortAsc));
+  }
 
   @observable
   String errorMessage;
@@ -45,6 +53,10 @@ abstract class _TestTestActorTestsUpdatePageStore with Store {
     'textAttribute': ErrorMessage(),
     'timeStampEnabler': ErrorMessage(),
     'timestampAttribute': ErrorMessage(),
+    'multipleOtherAssocTO': ErrorMessage(),
+    'multipleOthers': ErrorMessage(),
+    'oneOther': ErrorMessage(),
+    'oneOtherAssocTO': ErrorMessage(),
   }.asObservable();
 
   @action
@@ -68,6 +80,107 @@ abstract class _TestTestActorTestsUpdatePageStore with Store {
       throw error;
     }
   }
+
+  @observable
+  int multipleOthersQueryLimit = (7.0 - 2).round();
+
+  // MultipleOthers embedded table paging
+
+  @computed
+  int get multipleOthersTableItemsRangeStart => multipleOthersTablePageNumber * multipleOthersQueryLimit + 1;
+
+  @computed
+  int get multipleOthersTableItemsRangeEnd => multipleOthersTableItemsRangeStart - 1 + multipleOthersTablePagingList.length;
+
+  @observable
+  int multipleOthersTablePageNumber = 0;
+
+  @computed
+  bool get multipleOthersTablePreviousEnable => multipleOthersTablePageNumber > 0;
+
+  @computed
+  bool get multipleOthersTableNextEnable =>
+      (multipleOthersTablePageNumber * multipleOthersQueryLimit + multipleOthersQueryLimit) < targetStore.multipleOthers.length;
+
+  @action
+  void multipleOthersTableNextPage() {
+    if (multipleOthersTableNextEnable) {
+      multipleOthersTablePageNumber++;
+    }
+  }
+
+  @action
+  void multipleOthersTablePreviousPage() {
+    if (multipleOthersTablePreviousEnable) {
+      multipleOthersTablePageNumber--;
+    }
+  }
+
+  @computed
+  List<TestOtherTOStore> get multipleOthersTablePagingList {
+    int subListStart = multipleOthersTablePageNumber * multipleOthersQueryLimit;
+    int subListEnd;
+    if (multipleOthersTableNextEnable) {
+      subListEnd = subListStart + multipleOthersQueryLimit;
+    } else {
+      subListEnd = targetStore.multipleOthers.length;
+    }
+    return targetStore.multipleOthers.sublist(subListStart, subListEnd);
+  }
+
+  // MultipleOthers range actions
+
+  @observable
+  int oneOtherQueryLimit = 5; // For judo link setter dialog
+
+  // OneOther range actions
+
+  // MultipleOthers embedded table order
+
+  @observable
+  int multipleOthersSortColumnIndex;
+
+  @observable
+  String multipleOthersSortColumnName;
+
+  @observable
+  bool multipleOthersSortAsc;
+
+  @observable
+  Comparator multipleOthersSortCompare;
+
+  @action
+  void multipleOthersSetSort(BuildContext context, String sortColumnName, int sortColumnIndex, bool asc, Comparator sortCompare, TestTestFormTOStore store) {
+    if (multipleOthersSortColumnIndex != sortColumnIndex) {
+      multipleOthersSortAsc = true;
+    } else {
+      multipleOthersSortAsc = !multipleOthersSortAsc;
+    }
+    multipleOthersSortColumnIndex = sortColumnIndex;
+    multipleOthersSortColumnName = sortColumnName;
+    multipleOthersSortCompare = sortCompare;
+
+    tableService.storeSorting(
+      'FormsTestTestTestActorTestsEditMultipleOthers',
+      sortColumnIndex: multipleOthersSortColumnIndex,
+      sortColumnName: multipleOthersSortColumnName,
+      sortAsc: multipleOthersSortAsc,
+    );
+
+    store.multipleOthers.sort(sortCompare);
+  }
+
+  // MultipleOthers aggregation actions
+
+  @observable
+  ObservableFuture testFormTOMultipleOthersStoreFuture;
+
+  // OneOther embedded table order
+
+  // OneOther aggregation actions
+
+  @observable
+  ObservableFuture testFormTOOneOtherStoreFuture;
 }
 
 class TestTestActorTestsUpdatePage extends StatefulWidget {
@@ -84,12 +197,25 @@ class TestTestActorTestsUpdatePage extends StatefulWidget {
 class _TestTestActorTestsUpdatePageState extends State<TestTestActorTestsUpdatePage> {
   final TestTestFormTOStore targetStore;
 
+  final tableService = locator<TableService>();
   final TestTestActorTestsUpdatePageStore pageStore = TestTestActorTestsUpdatePageStore();
   final TestTestActorTestsUpdateConfig pageConfig = TestTestActorTestsUpdateConfig();
   TestTestActorTestsUpdatePageActions pageActions;
 
   _TestTestActorTestsUpdatePageState({@required this.targetStore}) {
     pageStore.targetStore = targetStore;
+
+    /// Aggregate table sorting variables init with default values
+    SortSettings multipleOthersSortSettings = pageStore.tableService.loadSortingUsingFallback(
+      'FormsTestTestTestActorTestsEditMultipleOthers',
+      sortColumnIndex: pageConfig.multipleOthersTableConfig.sortColumnIndex,
+      sortColumnName: pageConfig.multipleOthersTableConfig.sortColumnName,
+      sortAsc: pageConfig.multipleOthersTableConfig.sortAsc,
+    );
+
+    pageStore.multipleOthersSortColumnIndex = multipleOthersSortSettings.sortColumnIndex; // TODO: JNG-2716
+    pageStore.multipleOthersSortColumnName = multipleOthersSortSettings.sortColumnName; // TODO: JNG-2716
+    pageStore.multipleOthersSortAsc = multipleOthersSortSettings.sortAsc; // TODO: JNG-2716
 
     final navigation = locator<NavigationState>();
     pageActions = TestTestActorTestsUpdatePageActions(navigation, targetStore, pageStore, pageConfig);
@@ -105,13 +231,11 @@ class _TestTestActorTestsUpdatePageState extends State<TestTestActorTestsUpdateP
   var inputWidgetKeyMap = {
     'booleanAttribute': GlobalKey(),
     'dateAttribute': GlobalKey(),
-    'timeStampEnabler': GlobalKey(),
     'integerAttribute': GlobalKey(),
     'stringAttribute': GlobalKey(),
     'testAttribute': GlobalKey(),
     'textAttribute': GlobalKey(),
     'timestampAttribute': GlobalKey(),
-    'integerEnabler': GlobalKey(),
   };
 
   @override

@@ -24,6 +24,7 @@ class TestTestActorDashboardPage extends StatefulWidget {
 }
 
 class _TestTestActorDashboardPageState extends State<TestTestActorDashboardPage> {
+  final tableService = locator<TableService>();
   final TestTestActorDashboardPageStore pageStore = TestTestActorDashboardPageStore();
   final TestTestActorDashboardConfig pageConfig = TestTestActorDashboardConfig();
   TestTestActorDashboardPageActions pageActions;

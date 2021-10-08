@@ -14,7 +14,7 @@
         <model-name>FormsTest</model-name>
         <model-version>1.0.0-SNAPSHOT</model-version>
 
-        <judo-tatami-client-version>1.1.0.20210914_112653_92df59a_develop</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>
         <flutter-maven-plugin-version>1.0.0</flutter-maven-plugin-version>
 
     </properties>
@@ -48,7 +48,7 @@
                                     <goal>default-workflow</goal>
                                 </goals>
                                 <configuration>
-                                    <esm>mvn:${project.groupId}:${model-artifactId}:${model-version}!model/${model-name}.model</esm>
+                                    <esm>./${model-name}-esm.model</esm>
                                     <ui>./${model-name}-ui.model</ui>
                                     <modelName>${model-name}</modelName>
                                     <ignoreEsm2Ui>false</ignoreEsm2Ui>

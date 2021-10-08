@@ -13,3 +13,32 @@ typedef TestTestActorTestsUpdatePageBackAction = Future<void> Function({
   NavigationState navigation,
   TestTestActorTestsUpdatePageStore pageStore,
 });
+
+typedef TestTestActorTestsUpdatePageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  TestTestActorTestsUpdatePageStore pageStore,
+  TestTestFormTOStore targetStore,
+});
+
+typedef TestTestActorTestsUpdatePostBooleanAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostDateAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostIntegerAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostStringAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostTestAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostTextAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});
+
+typedef TestTestActorTestsUpdatePostTimestampAttributeChanged = Function(dynamic value,
+    {TestTestActorTestsUpdatePageStore pageStore, TestTestFormTOStore targetStore});

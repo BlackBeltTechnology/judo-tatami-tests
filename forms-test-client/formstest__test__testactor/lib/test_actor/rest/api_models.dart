@@ -240,6 +240,809 @@ class JudoMetaDataSecurity {
 }
 
 /// Query Customizer
+class FormsTestExtensionTestQueryCustomizerActionInput extends RestSerializable {
+  String mask;
+  FormsTestExtensionTestSeekActionInput seek;
+
+  FormsTestExtensionTestQueryCustomizerActionInput();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestQueryCustomizerActionInput[mask=$mask,seek=$seek,,]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    mask = (json[r'_mask'] == null) ? null : (json[r'_mask'] as String);
+    seek = (json[r'_seek'] == null) ? null : FormsTestExtensionTestSeekActionInput.fromJson(json[r'_seek']);
+  }
+
+  FormsTestExtensionTestQueryCustomizerActionInput.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+
+    json[r'_mask'] = mask;
+    json[r'_seek'] = seek != null ? seek.toJson() : null;
+
+    return json;
+  }
+
+  static List<FormsTestExtensionTestQueryCustomizerActionInput> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestQueryCustomizerActionInput>[]
+        : json.map((value) => FormsTestExtensionTestQueryCustomizerActionInput.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestQueryCustomizerActionInput && runtimeType == other.runtimeType) {
+      return mask == other.mask && seek == other.seek;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (seek != null) {
+      hashCode = hashCode * 31 + seek.hashCode;
+    }
+    if (mask != null) {
+      hashCode = hashCode * 31 + mask.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestQueryCustomizerActionInput copyWith({
+    String mask,
+    FormsTestExtensionTestSeekActionInput seek,
+  }) {
+    FormsTestExtensionTestQueryCustomizerActionInput copy = FormsTestExtensionTestQueryCustomizerActionInput();
+    seek ??= this.seek;
+    mask ??= this.mask;
+
+    copy.mask = mask;
+    copy.seek = seek?.copyWith();
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestSeekActionInput extends RestSerializable {
+  dynamic lastItem;
+  int limit;
+  bool reverse;
+
+  FormsTestExtensionTestSeekActionInput();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestSeekActionInput[lastItem=$lastItem, limit=$limit, reverse=$reverse, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    lastItem = json[r'lastItem'];
+    limit = (json[r'limit'] == null) ? null : (json[r'limit'] as int);
+    reverse = (json[r'reverse'] == null) ? null : (json[r'reverse'] as bool);
+  }
+
+  FormsTestExtensionTestSeekActionInput.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'lastItem'] = lastItem;
+    json[r'limit'] = limit;
+    json[r'reverse'] = reverse;
+    return json;
+  }
+
+  static List<FormsTestExtensionTestSeekActionInput> listFromJson(List<dynamic> json) {
+    return json == null ? <FormsTestExtensionTestSeekActionInput>[] : json.map((value) => FormsTestExtensionTestSeekActionInput.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestSeekActionInput && runtimeType == other.runtimeType) {
+      return lastItem == other.lastItem && limit == other.limit && reverse == other.reverse;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (lastItem != null) {
+      hashCode = hashCode * 31 + lastItem.hashCode;
+    }
+
+    if (limit != null) {
+      hashCode = hashCode * 31 + limit.hashCode;
+    }
+
+    if (reverse != null) {
+      hashCode = hashCode * 31 + reverse.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestSeekActionInput copyWith({
+    dynamic lastItem,
+    int limit,
+    bool reverse,
+  }) {
+    FormsTestExtensionTestSeekActionInput copy = FormsTestExtensionTestSeekActionInput();
+    lastItem ??= this.lastItem;
+    limit ??= this.limit;
+    reverse ??= this.reverse;
+
+    copy.lastItem = lastItem;
+    copy.limit = limit;
+    copy.reverse = reverse;
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestQueryCustomizerOtherAssocTO extends RestSerializable {
+  String mask;
+  FormsTestExtensionTestSeekOtherAssocTO seek;
+  List<FormsTestExtensionTestOrderingTypeOtherAssocTO> orderBy = [];
+  List<FormsTestExtensionFilterByString> attributeeeeee = [];
+  List<FormsTestExtensionFilterByInteger> integeeeeer = [];
+
+  FormsTestExtensionTestQueryCustomizerOtherAssocTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestQueryCustomizerOtherAssocTO[mask=$mask,seek=$seek,orderBy=$orderBy,attributeeeeee=$attributeeeeee,integeeeeer=$integeeeeer]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    mask = (json[r'_mask'] == null) ? null : (json[r'_mask'] as String);
+    seek = (json[r'_seek'] == null) ? null : FormsTestExtensionTestSeekOtherAssocTO.fromJson(json[r'_seek']);
+    orderBy = (json[r'_orderBy'] == null) ? null : FormsTestExtensionTestOrderingTypeOtherAssocTO.listFromJson(json[r'_orderBy']);
+    attributeeeeee = json[r'attributeeeeee'] == null ? null : FormsTestExtensionFilterByString.listFromJson(json[r'attributeeeeee']);
+    integeeeeer = json[r'integeeeeer'] == null ? null : FormsTestExtensionFilterByInteger.listFromJson(json[r'integeeeeer']);
+  }
+
+  FormsTestExtensionTestQueryCustomizerOtherAssocTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+
+    json[r'_mask'] = mask;
+    json[r'_seek'] = seek != null ? seek.toJson() : null;
+    json[r'_orderBy'] = orderBy != null ? orderBy.map((v) => v.toJson()).toList() : null;
+    json[r'attributeeeeee'] = attributeeeeee != null ? attributeeeeee.map((v) => v.toJson()).toList() : null;
+    json[r'integeeeeer'] = integeeeeer != null ? integeeeeer.map((v) => v.toJson()).toList() : null;
+
+    return json;
+  }
+
+  static List<FormsTestExtensionTestQueryCustomizerOtherAssocTO> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestQueryCustomizerOtherAssocTO>[]
+        : json.map((value) => FormsTestExtensionTestQueryCustomizerOtherAssocTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestQueryCustomizerOtherAssocTO && runtimeType == other.runtimeType) {
+      return const ListEquality().equals(orderBy, other.orderBy) &&
+          mask == other.mask &&
+          seek == other.seek &&
+          const ListEquality().equals(attributeeeeee, other.attributeeeeee) &&
+          const ListEquality().equals(integeeeeer, other.integeeeeer);
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (seek != null) {
+      hashCode = hashCode * 31 + seek.hashCode;
+    }
+    if (orderBy != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(orderBy);
+    }
+    if (mask != null) {
+      hashCode = hashCode * 31 + mask.hashCode;
+    }
+    if (attributeeeeee != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(attributeeeeee);
+    }
+    if (integeeeeer != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(integeeeeer);
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestQueryCustomizerOtherAssocTO copyWith({
+    String mask,
+    FormsTestExtensionTestSeekOtherAssocTO seek,
+    List<FormsTestExtensionTestOrderingTypeOtherAssocTO> orderBy,
+    List<FormsTestExtensionFilterByString> attributeeeeee,
+    List<FormsTestExtensionFilterByInteger> integeeeeer,
+  }) {
+    FormsTestExtensionTestQueryCustomizerOtherAssocTO copy = FormsTestExtensionTestQueryCustomizerOtherAssocTO();
+    seek ??= this.seek;
+    orderBy ??= this.orderBy;
+    mask ??= this.mask;
+    attributeeeeee ??= this.attributeeeeee;
+    integeeeeer ??= this.integeeeeer;
+
+    copy.mask = mask;
+    copy.seek = seek?.copyWith();
+    copy.orderBy = (orderBy == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionTestOrderingTypeOtherAssocTO>).map((data) => data.copyWith()).toList();
+          }(orderBy));
+    copy.attributeeeeee = (attributeeeeee == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionFilterByString>).map((data) => data.copyWith()).toList();
+          }(attributeeeeee));
+    copy.integeeeeer = (integeeeeer == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionFilterByInteger>).map((data) => data.copyWith()).toList();
+          }(integeeeeer));
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestSeekOtherAssocTO extends RestSerializable {
+  dynamic lastItem;
+  int limit;
+  bool reverse;
+
+  FormsTestExtensionTestSeekOtherAssocTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestSeekOtherAssocTO[lastItem=$lastItem, limit=$limit, reverse=$reverse, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    lastItem = json[r'lastItem'];
+    limit = (json[r'limit'] == null) ? null : (json[r'limit'] as int);
+    reverse = (json[r'reverse'] == null) ? null : (json[r'reverse'] as bool);
+  }
+
+  FormsTestExtensionTestSeekOtherAssocTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'lastItem'] = lastItem;
+    json[r'limit'] = limit;
+    json[r'reverse'] = reverse;
+    return json;
+  }
+
+  static List<FormsTestExtensionTestSeekOtherAssocTO> listFromJson(List<dynamic> json) {
+    return json == null ? <FormsTestExtensionTestSeekOtherAssocTO>[] : json.map((value) => FormsTestExtensionTestSeekOtherAssocTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestSeekOtherAssocTO && runtimeType == other.runtimeType) {
+      return lastItem == other.lastItem && limit == other.limit && reverse == other.reverse;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (lastItem != null) {
+      hashCode = hashCode * 31 + lastItem.hashCode;
+    }
+
+    if (limit != null) {
+      hashCode = hashCode * 31 + limit.hashCode;
+    }
+
+    if (reverse != null) {
+      hashCode = hashCode * 31 + reverse.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestSeekOtherAssocTO copyWith({
+    dynamic lastItem,
+    int limit,
+    bool reverse,
+  }) {
+    FormsTestExtensionTestSeekOtherAssocTO copy = FormsTestExtensionTestSeekOtherAssocTO();
+    lastItem ??= this.lastItem;
+    limit ??= this.limit;
+    reverse ??= this.reverse;
+
+    copy.lastItem = lastItem;
+    copy.limit = limit;
+    copy.reverse = reverse;
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestOrderingTypeOtherAssocTO extends RestSerializable {
+  FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum attribute;
+  bool descending;
+
+  FormsTestExtensionTestOrderingTypeOtherAssocTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestOrderingTypeOtherAssocTO[attribute=$attribute, descending=$descending, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    attribute = (json[r'attribute'] == null) ? null : FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnumExtension.fromJson(json[r'attribute']);
+    descending = (json[r'descending'] == null) ? null : (json[r'descending'] as bool);
+  }
+
+  FormsTestExtensionTestOrderingTypeOtherAssocTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'attribute'] = attribute != null ? attribute.toJson() : null;
+    json[r'descending'] = descending;
+    return json;
+  }
+
+  static List<FormsTestExtensionTestOrderingTypeOtherAssocTO> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestOrderingTypeOtherAssocTO>[]
+        : json.map((value) => FormsTestExtensionTestOrderingTypeOtherAssocTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestOrderingTypeOtherAssocTO && runtimeType == other.runtimeType) {
+      return attribute == other.attribute && descending == other.descending;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (attribute != null) {
+      hashCode = hashCode * 31 + attribute.hashCode;
+    }
+
+    if (descending != null) {
+      hashCode = hashCode * 31 + descending.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestOrderingTypeOtherAssocTO copyWith({
+    FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum attribute,
+    bool descending,
+  }) {
+    FormsTestExtensionTestOrderingTypeOtherAssocTO copy = FormsTestExtensionTestOrderingTypeOtherAssocTO();
+    attribute ??= this.attribute;
+    descending ??= this.descending;
+
+    copy.attribute = attribute;
+    copy.descending = descending;
+
+    return copy;
+  }
+}
+
+enum FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum {
+  attributeeeeee,
+  integeeeeer,
+}
+
+extension FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnumExtension on FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum {
+  static Map<String, FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum> fromMap = {
+    'attributeeeeee': FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum.attributeeeeee,
+    'integeeeeer': FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum.integeeeeer,
+  };
+  static Map<FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum, String> toMap = {
+    FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum.attributeeeeee: 'attributeeeeee',
+    FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum.integeeeeer: 'integeeeeer',
+  };
+
+  String toJson() => toMap[this];
+
+  static FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum fromJson(String key) => key == null ? null : fromMap[key];
+
+  static List<FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum> listFromJson(List<dynamic> json) =>
+      json == null ? <FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum>[] : json.map((value) => fromJson(value)).toList();
+
+  static FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum copyWith(FormsTestExtensionTestOrderingTypeOtherAssocTOAttributeEnum instance) => instance;
+}
+
+class FormsTestExtensionTestQueryCustomizerOtherTO extends RestSerializable {
+  String mask;
+  FormsTestExtensionTestSeekOtherTO seek;
+  List<FormsTestExtensionTestOrderingTypeOtherTO> orderBy = [];
+  List<FormsTestExtensionFilterByString> attr1 = [];
+  List<FormsTestExtensionFilterByInteger> attr2 = [];
+
+  FormsTestExtensionTestQueryCustomizerOtherTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestQueryCustomizerOtherTO[mask=$mask,seek=$seek,orderBy=$orderBy,attr1=$attr1,attr2=$attr2]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    mask = (json[r'_mask'] == null) ? null : (json[r'_mask'] as String);
+    seek = (json[r'_seek'] == null) ? null : FormsTestExtensionTestSeekOtherTO.fromJson(json[r'_seek']);
+    orderBy = (json[r'_orderBy'] == null) ? null : FormsTestExtensionTestOrderingTypeOtherTO.listFromJson(json[r'_orderBy']);
+    attr1 = json[r'attr1'] == null ? null : FormsTestExtensionFilterByString.listFromJson(json[r'attr1']);
+    attr2 = json[r'attr2'] == null ? null : FormsTestExtensionFilterByInteger.listFromJson(json[r'attr2']);
+  }
+
+  FormsTestExtensionTestQueryCustomizerOtherTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+
+    json[r'_mask'] = mask;
+    json[r'_seek'] = seek != null ? seek.toJson() : null;
+    json[r'_orderBy'] = orderBy != null ? orderBy.map((v) => v.toJson()).toList() : null;
+    json[r'attr1'] = attr1 != null ? attr1.map((v) => v.toJson()).toList() : null;
+    json[r'attr2'] = attr2 != null ? attr2.map((v) => v.toJson()).toList() : null;
+
+    return json;
+  }
+
+  static List<FormsTestExtensionTestQueryCustomizerOtherTO> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestQueryCustomizerOtherTO>[]
+        : json.map((value) => FormsTestExtensionTestQueryCustomizerOtherTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestQueryCustomizerOtherTO && runtimeType == other.runtimeType) {
+      return const ListEquality().equals(orderBy, other.orderBy) &&
+          mask == other.mask &&
+          seek == other.seek &&
+          const ListEquality().equals(attr1, other.attr1) &&
+          const ListEquality().equals(attr2, other.attr2);
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (seek != null) {
+      hashCode = hashCode * 31 + seek.hashCode;
+    }
+    if (orderBy != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(orderBy);
+    }
+    if (mask != null) {
+      hashCode = hashCode * 31 + mask.hashCode;
+    }
+    if (attr1 != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(attr1);
+    }
+    if (attr2 != null) {
+      hashCode = hashCode * 31 + const ListEquality().hash(attr2);
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestQueryCustomizerOtherTO copyWith({
+    String mask,
+    FormsTestExtensionTestSeekOtherTO seek,
+    List<FormsTestExtensionTestOrderingTypeOtherTO> orderBy,
+    List<FormsTestExtensionFilterByString> attr1,
+    List<FormsTestExtensionFilterByInteger> attr2,
+  }) {
+    FormsTestExtensionTestQueryCustomizerOtherTO copy = FormsTestExtensionTestQueryCustomizerOtherTO();
+    seek ??= this.seek;
+    orderBy ??= this.orderBy;
+    mask ??= this.mask;
+    attr1 ??= this.attr1;
+    attr2 ??= this.attr2;
+
+    copy.mask = mask;
+    copy.seek = seek?.copyWith();
+    copy.orderBy = (orderBy == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionTestOrderingTypeOtherTO>).map((data) => data.copyWith()).toList();
+          }(orderBy));
+    copy.attr1 = (attr1 == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionFilterByString>).map((data) => data.copyWith()).toList();
+          }(attr1));
+    copy.attr2 = (attr2 == null)
+        ? null
+        : ((data) {
+            return (data as List<FormsTestExtensionFilterByInteger>).map((data) => data.copyWith()).toList();
+          }(attr2));
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestSeekOtherTO extends RestSerializable {
+  dynamic lastItem;
+  int limit;
+  bool reverse;
+
+  FormsTestExtensionTestSeekOtherTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestSeekOtherTO[lastItem=$lastItem, limit=$limit, reverse=$reverse, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    lastItem = json[r'lastItem'];
+    limit = (json[r'limit'] == null) ? null : (json[r'limit'] as int);
+    reverse = (json[r'reverse'] == null) ? null : (json[r'reverse'] as bool);
+  }
+
+  FormsTestExtensionTestSeekOtherTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'lastItem'] = lastItem;
+    json[r'limit'] = limit;
+    json[r'reverse'] = reverse;
+    return json;
+  }
+
+  static List<FormsTestExtensionTestSeekOtherTO> listFromJson(List<dynamic> json) {
+    return json == null ? <FormsTestExtensionTestSeekOtherTO>[] : json.map((value) => FormsTestExtensionTestSeekOtherTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestSeekOtherTO && runtimeType == other.runtimeType) {
+      return lastItem == other.lastItem && limit == other.limit && reverse == other.reverse;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (lastItem != null) {
+      hashCode = hashCode * 31 + lastItem.hashCode;
+    }
+
+    if (limit != null) {
+      hashCode = hashCode * 31 + limit.hashCode;
+    }
+
+    if (reverse != null) {
+      hashCode = hashCode * 31 + reverse.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestSeekOtherTO copyWith({
+    dynamic lastItem,
+    int limit,
+    bool reverse,
+  }) {
+    FormsTestExtensionTestSeekOtherTO copy = FormsTestExtensionTestSeekOtherTO();
+    lastItem ??= this.lastItem;
+    limit ??= this.limit;
+    reverse ??= this.reverse;
+
+    copy.lastItem = lastItem;
+    copy.limit = limit;
+    copy.reverse = reverse;
+
+    return copy;
+  }
+}
+
+class FormsTestExtensionTestOrderingTypeOtherTO extends RestSerializable {
+  FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum attribute;
+  bool descending;
+
+  FormsTestExtensionTestOrderingTypeOtherTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestOrderingTypeOtherTO[attribute=$attribute, descending=$descending, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    attribute = (json[r'attribute'] == null) ? null : FormsTestExtensionTestOrderingTypeOtherTOAttributeEnumExtension.fromJson(json[r'attribute']);
+    descending = (json[r'descending'] == null) ? null : (json[r'descending'] as bool);
+  }
+
+  FormsTestExtensionTestOrderingTypeOtherTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'attribute'] = attribute != null ? attribute.toJson() : null;
+    json[r'descending'] = descending;
+    return json;
+  }
+
+  static List<FormsTestExtensionTestOrderingTypeOtherTO> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestOrderingTypeOtherTO>[]
+        : json.map((value) => FormsTestExtensionTestOrderingTypeOtherTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestOrderingTypeOtherTO && runtimeType == other.runtimeType) {
+      return attribute == other.attribute && descending == other.descending;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (attribute != null) {
+      hashCode = hashCode * 31 + attribute.hashCode;
+    }
+
+    if (descending != null) {
+      hashCode = hashCode * 31 + descending.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestOrderingTypeOtherTO copyWith({
+    FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum attribute,
+    bool descending,
+  }) {
+    FormsTestExtensionTestOrderingTypeOtherTO copy = FormsTestExtensionTestOrderingTypeOtherTO();
+    attribute ??= this.attribute;
+    descending ??= this.descending;
+
+    copy.attribute = attribute;
+    copy.descending = descending;
+
+    return copy;
+  }
+}
+
+enum FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum {
+  attr1,
+  attr2,
+}
+
+extension FormsTestExtensionTestOrderingTypeOtherTOAttributeEnumExtension on FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum {
+  static Map<String, FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum> fromMap = {
+    'attr1': FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum.attr1,
+    'attr2': FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum.attr2,
+  };
+  static Map<FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum, String> toMap = {
+    FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum.attr1: 'attr1',
+    FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum.attr2: 'attr2',
+  };
+
+  String toJson() => toMap[this];
+
+  static FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum fromJson(String key) => key == null ? null : fromMap[key];
+
+  static List<FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum> listFromJson(List<dynamic> json) =>
+      json == null ? <FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum>[] : json.map((value) => fromJson(value)).toList();
+
+  static FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum copyWith(FormsTestExtensionTestOrderingTypeOtherTOAttributeEnum instance) => instance;
+}
+
 class FormsTestExtensionTestQueryCustomizerTestFormTO extends RestSerializable {
   String mask;
   FormsTestExtensionTestSeekTestFormTO seek;
@@ -663,6 +1466,240 @@ extension FormsTestExtensionTestOrderingTypeTestFormTOAttributeEnumExtension on 
 }
 
 /// Filters
+class FormsTestExtensionFilterByString extends RestSerializable {
+  String value;
+
+  FormsTestExtensionFilterByStringOperatorEnum operator_;
+  FormsTestExtensionFilterByString();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionFilterByString[value=$value, operator_=$operator_, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    value = (json[r'value'] == null) ? null : (json[r'value'] as String);
+    operator_ = (json[r'operator'] == null) ? null : FormsTestExtensionFilterByStringOperatorEnumExtension.fromJson(json[r'operator']);
+  }
+
+  FormsTestExtensionFilterByString.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'value'] = value;
+    json[r'operator'] = operator_ != null ? operator_.toJson() : null;
+    return json;
+  }
+
+  static List<FormsTestExtensionFilterByString> listFromJson(List<dynamic> json) {
+    return json == null ? <FormsTestExtensionFilterByString>[] : json.map((value) => FormsTestExtensionFilterByString.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionFilterByString && runtimeType == other.runtimeType) {
+      return value == other.value && operator_ == other.operator_;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (value != null) {
+      hashCode = hashCode * 31 + value.hashCode;
+    }
+
+    if (operator_ != null) {
+      hashCode = hashCode * 31 + operator_.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionFilterByString copyWith({
+    String value,
+    FormsTestExtensionFilterByStringOperatorEnum operator_,
+  }) {
+    FormsTestExtensionFilterByString copy = FormsTestExtensionFilterByString();
+    value ??= this.value;
+    operator_ ??= this.operator_;
+
+    copy.value = value;
+    copy.operator_ = operator_;
+
+    return copy;
+  }
+}
+
+enum FormsTestExtensionFilterByStringOperatorEnum {
+  lessThan,
+  greaterThan,
+  lessOrEqual,
+  greaterOrEqual,
+  equal,
+  notEqual,
+  matches,
+  like,
+}
+
+extension FormsTestExtensionFilterByStringOperatorEnumExtension on FormsTestExtensionFilterByStringOperatorEnum {
+  static Map<String, FormsTestExtensionFilterByStringOperatorEnum> fromMap = {
+    'lessThan': FormsTestExtensionFilterByStringOperatorEnum.lessThan,
+    'greaterThan': FormsTestExtensionFilterByStringOperatorEnum.greaterThan,
+    'lessOrEqual': FormsTestExtensionFilterByStringOperatorEnum.lessOrEqual,
+    'greaterOrEqual': FormsTestExtensionFilterByStringOperatorEnum.greaterOrEqual,
+    'equal': FormsTestExtensionFilterByStringOperatorEnum.equal,
+    'notEqual': FormsTestExtensionFilterByStringOperatorEnum.notEqual,
+    'matches': FormsTestExtensionFilterByStringOperatorEnum.matches,
+    'like': FormsTestExtensionFilterByStringOperatorEnum.like,
+  };
+  static Map<FormsTestExtensionFilterByStringOperatorEnum, String> toMap = {
+    FormsTestExtensionFilterByStringOperatorEnum.lessThan: 'lessThan',
+    FormsTestExtensionFilterByStringOperatorEnum.greaterThan: 'greaterThan',
+    FormsTestExtensionFilterByStringOperatorEnum.lessOrEqual: 'lessOrEqual',
+    FormsTestExtensionFilterByStringOperatorEnum.greaterOrEqual: 'greaterOrEqual',
+    FormsTestExtensionFilterByStringOperatorEnum.equal: 'equal',
+    FormsTestExtensionFilterByStringOperatorEnum.notEqual: 'notEqual',
+    FormsTestExtensionFilterByStringOperatorEnum.matches: 'matches',
+    FormsTestExtensionFilterByStringOperatorEnum.like: 'like',
+  };
+
+  String toJson() => toMap[this];
+  static FormsTestExtensionFilterByStringOperatorEnum fromJson(String key) => key == null ? null : fromMap[key];
+
+  static List<FormsTestExtensionFilterByStringOperatorEnum> listFromJson(List<dynamic> json) =>
+      json == null ? <FormsTestExtensionFilterByStringOperatorEnum>[] : json.map((value) => fromJson(value)).toList();
+
+  static FormsTestExtensionFilterByStringOperatorEnum copyWith(FormsTestExtensionFilterByStringOperatorEnum instance) => instance;
+}
+
+class FormsTestExtensionFilterByInteger extends RestSerializable {
+  int value;
+
+  FormsTestExtensionFilterByIntegerOperatorEnum operator_;
+  FormsTestExtensionFilterByInteger();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionFilterByInteger[value=$value, operator_=$operator_, ]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    value = (json[r'value'] == null) ? null : (json[r'value'] as int);
+    operator_ = (json[r'operator'] == null) ? null : FormsTestExtensionFilterByIntegerOperatorEnumExtension.fromJson(json[r'operator']);
+  }
+
+  FormsTestExtensionFilterByInteger.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'value'] = value;
+    json[r'operator'] = operator_ != null ? operator_.toJson() : null;
+    return json;
+  }
+
+  static List<FormsTestExtensionFilterByInteger> listFromJson(List<dynamic> json) {
+    return json == null ? <FormsTestExtensionFilterByInteger>[] : json.map((value) => FormsTestExtensionFilterByInteger.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionFilterByInteger && runtimeType == other.runtimeType) {
+      return value == other.value && operator_ == other.operator_;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (value != null) {
+      hashCode = hashCode * 31 + value.hashCode;
+    }
+
+    if (operator_ != null) {
+      hashCode = hashCode * 31 + operator_.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionFilterByInteger copyWith({
+    int value,
+    FormsTestExtensionFilterByIntegerOperatorEnum operator_,
+  }) {
+    FormsTestExtensionFilterByInteger copy = FormsTestExtensionFilterByInteger();
+    value ??= this.value;
+    operator_ ??= this.operator_;
+
+    copy.value = value;
+    copy.operator_ = operator_;
+
+    return copy;
+  }
+}
+
+enum FormsTestExtensionFilterByIntegerOperatorEnum {
+  lessThan,
+  greaterThan,
+  lessOrEqual,
+  greaterOrEqual,
+  equal,
+  notEqual,
+}
+
+extension FormsTestExtensionFilterByIntegerOperatorEnumExtension on FormsTestExtensionFilterByIntegerOperatorEnum {
+  static Map<String, FormsTestExtensionFilterByIntegerOperatorEnum> fromMap = {
+    'lessThan': FormsTestExtensionFilterByIntegerOperatorEnum.lessThan,
+    'greaterThan': FormsTestExtensionFilterByIntegerOperatorEnum.greaterThan,
+    'lessOrEqual': FormsTestExtensionFilterByIntegerOperatorEnum.lessOrEqual,
+    'greaterOrEqual': FormsTestExtensionFilterByIntegerOperatorEnum.greaterOrEqual,
+    'equal': FormsTestExtensionFilterByIntegerOperatorEnum.equal,
+    'notEqual': FormsTestExtensionFilterByIntegerOperatorEnum.notEqual,
+  };
+  static Map<FormsTestExtensionFilterByIntegerOperatorEnum, String> toMap = {
+    FormsTestExtensionFilterByIntegerOperatorEnum.lessThan: 'lessThan',
+    FormsTestExtensionFilterByIntegerOperatorEnum.greaterThan: 'greaterThan',
+    FormsTestExtensionFilterByIntegerOperatorEnum.lessOrEqual: 'lessOrEqual',
+    FormsTestExtensionFilterByIntegerOperatorEnum.greaterOrEqual: 'greaterOrEqual',
+    FormsTestExtensionFilterByIntegerOperatorEnum.equal: 'equal',
+    FormsTestExtensionFilterByIntegerOperatorEnum.notEqual: 'notEqual',
+  };
+
+  String toJson() => toMap[this];
+  static FormsTestExtensionFilterByIntegerOperatorEnum fromJson(String key) => key == null ? null : fromMap[key];
+
+  static List<FormsTestExtensionFilterByIntegerOperatorEnum> listFromJson(List<dynamic> json) =>
+      json == null ? <FormsTestExtensionFilterByIntegerOperatorEnum>[] : json.map((value) => fromJson(value)).toList();
+
+  static FormsTestExtensionFilterByIntegerOperatorEnum copyWith(FormsTestExtensionFilterByIntegerOperatorEnum instance) => instance;
+}
+
 class FormsTestExtensionFilterByBoolean extends RestSerializable {
   bool value;
 
@@ -874,240 +1911,6 @@ extension FormsTestExtensionFilterByDateOperatorEnumExtension on FormsTestExtens
       json == null ? <FormsTestExtensionFilterByDateOperatorEnum>[] : json.map((value) => fromJson(value)).toList();
 
   static FormsTestExtensionFilterByDateOperatorEnum copyWith(FormsTestExtensionFilterByDateOperatorEnum instance) => instance;
-}
-
-class FormsTestExtensionFilterByInteger extends RestSerializable {
-  int value;
-
-  FormsTestExtensionFilterByIntegerOperatorEnum operator_;
-  FormsTestExtensionFilterByInteger();
-
-  @override
-  String toString() {
-    return 'FormsTestExtensionFilterByInteger[value=$value, operator_=$operator_, ]';
-  }
-
-  @override
-  fromJson(dynamic json) {
-    if (json == null) return;
-
-    value = (json[r'value'] == null) ? null : (json[r'value'] as int);
-    operator_ = (json[r'operator'] == null) ? null : FormsTestExtensionFilterByIntegerOperatorEnumExtension.fromJson(json[r'operator']);
-  }
-
-  FormsTestExtensionFilterByInteger.fromJson(dynamic json) {
-    fromJson(json);
-  }
-
-  @override
-  dynamic toJson() {
-    final json = <String, dynamic>{};
-    json[r'value'] = value;
-    json[r'operator'] = operator_ != null ? operator_.toJson() : null;
-    return json;
-  }
-
-  static List<FormsTestExtensionFilterByInteger> listFromJson(List<dynamic> json) {
-    return json == null ? <FormsTestExtensionFilterByInteger>[] : json.map((value) => FormsTestExtensionFilterByInteger.fromJson(value)).toList();
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-
-    if (other is FormsTestExtensionFilterByInteger && runtimeType == other.runtimeType) {
-      return value == other.value && operator_ == other.operator_;
-    }
-
-    return false;
-  }
-
-  @override
-  int get hashCode {
-    var hashCode = runtimeType.hashCode;
-
-    if (value != null) {
-      hashCode = hashCode * 31 + value.hashCode;
-    }
-
-    if (operator_ != null) {
-      hashCode = hashCode * 31 + operator_.hashCode;
-    }
-
-    return hashCode;
-  }
-
-  FormsTestExtensionFilterByInteger copyWith({
-    int value,
-    FormsTestExtensionFilterByIntegerOperatorEnum operator_,
-  }) {
-    FormsTestExtensionFilterByInteger copy = FormsTestExtensionFilterByInteger();
-    value ??= this.value;
-    operator_ ??= this.operator_;
-
-    copy.value = value;
-    copy.operator_ = operator_;
-
-    return copy;
-  }
-}
-
-enum FormsTestExtensionFilterByIntegerOperatorEnum {
-  lessThan,
-  greaterThan,
-  lessOrEqual,
-  greaterOrEqual,
-  equal,
-  notEqual,
-}
-
-extension FormsTestExtensionFilterByIntegerOperatorEnumExtension on FormsTestExtensionFilterByIntegerOperatorEnum {
-  static Map<String, FormsTestExtensionFilterByIntegerOperatorEnum> fromMap = {
-    'lessThan': FormsTestExtensionFilterByIntegerOperatorEnum.lessThan,
-    'greaterThan': FormsTestExtensionFilterByIntegerOperatorEnum.greaterThan,
-    'lessOrEqual': FormsTestExtensionFilterByIntegerOperatorEnum.lessOrEqual,
-    'greaterOrEqual': FormsTestExtensionFilterByIntegerOperatorEnum.greaterOrEqual,
-    'equal': FormsTestExtensionFilterByIntegerOperatorEnum.equal,
-    'notEqual': FormsTestExtensionFilterByIntegerOperatorEnum.notEqual,
-  };
-  static Map<FormsTestExtensionFilterByIntegerOperatorEnum, String> toMap = {
-    FormsTestExtensionFilterByIntegerOperatorEnum.lessThan: 'lessThan',
-    FormsTestExtensionFilterByIntegerOperatorEnum.greaterThan: 'greaterThan',
-    FormsTestExtensionFilterByIntegerOperatorEnum.lessOrEqual: 'lessOrEqual',
-    FormsTestExtensionFilterByIntegerOperatorEnum.greaterOrEqual: 'greaterOrEqual',
-    FormsTestExtensionFilterByIntegerOperatorEnum.equal: 'equal',
-    FormsTestExtensionFilterByIntegerOperatorEnum.notEqual: 'notEqual',
-  };
-
-  String toJson() => toMap[this];
-  static FormsTestExtensionFilterByIntegerOperatorEnum fromJson(String key) => key == null ? null : fromMap[key];
-
-  static List<FormsTestExtensionFilterByIntegerOperatorEnum> listFromJson(List<dynamic> json) =>
-      json == null ? <FormsTestExtensionFilterByIntegerOperatorEnum>[] : json.map((value) => fromJson(value)).toList();
-
-  static FormsTestExtensionFilterByIntegerOperatorEnum copyWith(FormsTestExtensionFilterByIntegerOperatorEnum instance) => instance;
-}
-
-class FormsTestExtensionFilterByString extends RestSerializable {
-  String value;
-
-  FormsTestExtensionFilterByStringOperatorEnum operator_;
-  FormsTestExtensionFilterByString();
-
-  @override
-  String toString() {
-    return 'FormsTestExtensionFilterByString[value=$value, operator_=$operator_, ]';
-  }
-
-  @override
-  fromJson(dynamic json) {
-    if (json == null) return;
-
-    value = (json[r'value'] == null) ? null : (json[r'value'] as String);
-    operator_ = (json[r'operator'] == null) ? null : FormsTestExtensionFilterByStringOperatorEnumExtension.fromJson(json[r'operator']);
-  }
-
-  FormsTestExtensionFilterByString.fromJson(dynamic json) {
-    fromJson(json);
-  }
-
-  @override
-  dynamic toJson() {
-    final json = <String, dynamic>{};
-    json[r'value'] = value;
-    json[r'operator'] = operator_ != null ? operator_.toJson() : null;
-    return json;
-  }
-
-  static List<FormsTestExtensionFilterByString> listFromJson(List<dynamic> json) {
-    return json == null ? <FormsTestExtensionFilterByString>[] : json.map((value) => FormsTestExtensionFilterByString.fromJson(value)).toList();
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-
-    if (other is FormsTestExtensionFilterByString && runtimeType == other.runtimeType) {
-      return value == other.value && operator_ == other.operator_;
-    }
-
-    return false;
-  }
-
-  @override
-  int get hashCode {
-    var hashCode = runtimeType.hashCode;
-
-    if (value != null) {
-      hashCode = hashCode * 31 + value.hashCode;
-    }
-
-    if (operator_ != null) {
-      hashCode = hashCode * 31 + operator_.hashCode;
-    }
-
-    return hashCode;
-  }
-
-  FormsTestExtensionFilterByString copyWith({
-    String value,
-    FormsTestExtensionFilterByStringOperatorEnum operator_,
-  }) {
-    FormsTestExtensionFilterByString copy = FormsTestExtensionFilterByString();
-    value ??= this.value;
-    operator_ ??= this.operator_;
-
-    copy.value = value;
-    copy.operator_ = operator_;
-
-    return copy;
-  }
-}
-
-enum FormsTestExtensionFilterByStringOperatorEnum {
-  lessThan,
-  greaterThan,
-  lessOrEqual,
-  greaterOrEqual,
-  equal,
-  notEqual,
-  matches,
-  like,
-}
-
-extension FormsTestExtensionFilterByStringOperatorEnumExtension on FormsTestExtensionFilterByStringOperatorEnum {
-  static Map<String, FormsTestExtensionFilterByStringOperatorEnum> fromMap = {
-    'lessThan': FormsTestExtensionFilterByStringOperatorEnum.lessThan,
-    'greaterThan': FormsTestExtensionFilterByStringOperatorEnum.greaterThan,
-    'lessOrEqual': FormsTestExtensionFilterByStringOperatorEnum.lessOrEqual,
-    'greaterOrEqual': FormsTestExtensionFilterByStringOperatorEnum.greaterOrEqual,
-    'equal': FormsTestExtensionFilterByStringOperatorEnum.equal,
-    'notEqual': FormsTestExtensionFilterByStringOperatorEnum.notEqual,
-    'matches': FormsTestExtensionFilterByStringOperatorEnum.matches,
-    'like': FormsTestExtensionFilterByStringOperatorEnum.like,
-  };
-  static Map<FormsTestExtensionFilterByStringOperatorEnum, String> toMap = {
-    FormsTestExtensionFilterByStringOperatorEnum.lessThan: 'lessThan',
-    FormsTestExtensionFilterByStringOperatorEnum.greaterThan: 'greaterThan',
-    FormsTestExtensionFilterByStringOperatorEnum.lessOrEqual: 'lessOrEqual',
-    FormsTestExtensionFilterByStringOperatorEnum.greaterOrEqual: 'greaterOrEqual',
-    FormsTestExtensionFilterByStringOperatorEnum.equal: 'equal',
-    FormsTestExtensionFilterByStringOperatorEnum.notEqual: 'notEqual',
-    FormsTestExtensionFilterByStringOperatorEnum.matches: 'matches',
-    FormsTestExtensionFilterByStringOperatorEnum.like: 'like',
-  };
-
-  String toJson() => toMap[this];
-  static FormsTestExtensionFilterByStringOperatorEnum fromJson(String key) => key == null ? null : fromMap[key];
-
-  static List<FormsTestExtensionFilterByStringOperatorEnum> listFromJson(List<dynamic> json) =>
-      json == null ? <FormsTestExtensionFilterByStringOperatorEnum>[] : json.map((value) => fromJson(value)).toList();
-
-  static FormsTestExtensionFilterByStringOperatorEnum copyWith(FormsTestExtensionFilterByStringOperatorEnum instance) => instance;
 }
 
 class FormsTestExtensionFilterByText extends RestSerializable {
@@ -1347,6 +2150,86 @@ extension FormsTestExtensionFilterByTimestampOperatorEnumExtension on FormsTestE
 /// Enums
 
 /// RangeInputs
+class FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO extends RestSerializable {
+  dynamic owner;
+
+  FormsTestExtensionTestQueryCustomizerOtherAssocTO queryCustomizer;
+  FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO();
+
+  @override
+  String toString() {
+    return 'FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO[owner=$owner,queryCustomizer=$queryCustomizer]';
+  }
+
+  @override
+  fromJson(dynamic json) {
+    if (json == null) return;
+
+    owner = json[r'owner'];
+    queryCustomizer = (json[r'queryCustomizer'] == null) ? null : FormsTestExtensionTestQueryCustomizerOtherAssocTO.fromJson(json[r'queryCustomizer']);
+  }
+
+  FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO.fromJson(dynamic json) {
+    fromJson(json);
+  }
+
+  @override
+  dynamic toJson() {
+    final json = <String, dynamic>{};
+    json[r'owner'] = owner != null ? owner.toJson() : null;
+    json[r'queryCustomizer'] = queryCustomizer != null ? queryCustomizer.toJson() : null;
+
+    return json;
+  }
+
+  static List<FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO> listFromJson(List<dynamic> json) {
+    return json == null
+        ? <FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO>[]
+        : json.map((value) => FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO.fromJson(value)).toList();
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+
+    if (other is FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO && runtimeType == other.runtimeType) {
+      return owner == other.owner && queryCustomizer == other.queryCustomizer;
+    }
+
+    return false;
+  }
+
+  @override
+  int get hashCode {
+    var hashCode = runtimeType.hashCode;
+
+    if (owner != null) {
+      hashCode = hashCode * 31 + owner.hashCode;
+    }
+
+    if (queryCustomizer != null) {
+      hashCode = hashCode * 31 + queryCustomizer.hashCode;
+    }
+
+    return hashCode;
+  }
+
+  FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO copyWith({
+    dynamic owner,
+    FormsTestExtensionTestQueryCustomizerOtherAssocTO queryCustomizer,
+  }) {
+    FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO copy = FormsTestExtensionTestGetRangeInputTestFormTOMultipleOtherAssocTO();
+    owner ??= this.owner;
+    queryCustomizer ??= this.queryCustomizer;
+
+    copy.owner = owner?.copyWith();
+    copy.queryCustomizer = queryCustomizer?.copyWith();
+
+    return copy;
+  }
+}
 
 /// Extra
 class SingleReference extends RestSerializable {

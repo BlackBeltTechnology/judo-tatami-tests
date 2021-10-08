@@ -5,6 +5,6 @@ class TestTestActorTestsTableConfig {
     sortColumnIndex: 1,
     sortColumnName: 'dateAttribute',
   );
-
   TestTestActorTestsTablePageBackAction backAction;
+  TestTestActorTestsTablePageExtendActions extendActions;
 }

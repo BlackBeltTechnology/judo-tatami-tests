@@ -1,0 +1,8 @@
+part of test_actor.ui.pages.test.test_form_to.multiple_others.create;
+
+class TestTestFormTOMultipleOthersCreateConfig {
+  TestTestFormTOMultipleOthersCreatePostAttr1Changed postAttr1Changed;
+  TestTestFormTOMultipleOthersCreatePostAttr2Changed postAttr2Changed;
+  TestTestFormTOMultipleOthersCreatePageBackAction backAction;
+  TestTestFormTOMultipleOthersCreatePageExtendActions extendActions;
+}

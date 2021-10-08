@@ -48,18 +48,25 @@ class TestTestActorTestsViewPageActions extends PageActions {
       disabled: pageStore.pageState.disabledByLoading || false || !targetStore.internal__updatable,
       padding: EdgeInsets.symmetric(horizontal: 8.0),
       onPressed: () async {
-        TestTestFormTOStore cloned = TestTestFormTOStore();
-        cloned.updateWith(targetStore);
-        var ret = await navigation.open(Routes.testTestActorTestsUpdatePage, arguments: TestTestActorTestsUpdatePageArguments(targetStore: cloned));
-        if (ret != null) {
-          targetStore.updateWith(cloned);
-          var updated = await pageStore.updateTestFormTO(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
-          if (updated != null) {
-            targetStore.updateWith(updated);
-          }
+        pageStore.pageState.disabledByLoading = true;
+        TestTestFormTOStore cloned = TestTestFormTOStore.clone(targetStore);
+        var res = await navigation.open(Routes.testTestActorTestsUpdatePage, arguments: TestTestActorTestsUpdatePageArguments(targetStore: cloned));
+        if (res != null) {
+          await pageStore.updateTestFormTO(cloned, targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
         }
+        pageStore.pageState.disabledByLoading = false;
       },
     ));
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+        targetStore: targetStore,
+      );
+    }
+
     return list;
   }
 

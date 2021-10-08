@@ -12,12 +12,38 @@ part of testActor.repository;
 typedef FilterCreator = dynamic Function(FilterStore filterStore);
 
 enum filter_key {
+  String,
+  Integer,
   Boolean,
   Date,
-  Integer,
-  String,
   Text,
   Timestamp,
+}
+
+FormsTestExtensionFilterByString createFilterByString(FilterStore filterStore) {
+  FormsTestExtensionFilterByString filter = FormsTestExtensionFilterByString();
+
+  if (filterStore.filterOperation == 'contain') {
+    filter.value = '%' + (filterStore.filterValue ?? '') + '%';
+    filter.operator_ = FormsTestExtensionFilterByStringOperatorEnum.like;
+  } else if (filterStore.filterOperation == 'beginWith') {
+    filter.value = (filterStore.filterValue ?? '') + '%';
+    filter.operator_ = FormsTestExtensionFilterByStringOperatorEnum.like;
+  } else {
+    filter.value = filterStore.filterValue as String;
+    filter.operator_ = filterStore.filterOperation.toEnum<FormsTestExtensionFilterByStringOperatorEnum>(FormsTestExtensionFilterByStringOperatorEnum.values);
+  }
+
+  return filter;
+}
+
+FormsTestExtensionFilterByInteger createFilterByInteger(FilterStore filterStore) {
+  FormsTestExtensionFilterByInteger filter = FormsTestExtensionFilterByInteger();
+
+  filter.value = filterStore.filterValue as int;
+  filter.operator_ = filterStore.filterOperation.toEnum<FormsTestExtensionFilterByIntegerOperatorEnum>(FormsTestExtensionFilterByIntegerOperatorEnum.values);
+
+  return filter;
 }
 
 FormsTestExtensionFilterByBoolean createFilterByBoolean(FilterStore filterStore) {
@@ -34,32 +60,6 @@ FormsTestExtensionFilterByDate createFilterByDate(FilterStore filterStore) {
 
   filter.value = filterStore.filterValue as DateTime;
   filter.operator_ = filterStore.filterOperation.toEnum<FormsTestExtensionFilterByDateOperatorEnum>(FormsTestExtensionFilterByDateOperatorEnum.values);
-
-  return filter;
-}
-
-FormsTestExtensionFilterByInteger createFilterByInteger(FilterStore filterStore) {
-  FormsTestExtensionFilterByInteger filter = FormsTestExtensionFilterByInteger();
-
-  filter.value = filterStore.filterValue as int;
-  filter.operator_ = filterStore.filterOperation.toEnum<FormsTestExtensionFilterByIntegerOperatorEnum>(FormsTestExtensionFilterByIntegerOperatorEnum.values);
-
-  return filter;
-}
-
-FormsTestExtensionFilterByString createFilterByString(FilterStore filterStore) {
-  FormsTestExtensionFilterByString filter = FormsTestExtensionFilterByString();
-
-  if (filterStore.filterOperation == 'contain') {
-    filter.value = '%' + (filterStore.filterValue ?? '') + '%';
-    filter.operator_ = FormsTestExtensionFilterByStringOperatorEnum.like;
-  } else if (filterStore.filterOperation == 'beginWith') {
-    filter.value = (filterStore.filterValue ?? '') + '%';
-    filter.operator_ = FormsTestExtensionFilterByStringOperatorEnum.like;
-  } else {
-    filter.value = filterStore.filterValue as String;
-    filter.operator_ = filterStore.filterOperation.toEnum<FormsTestExtensionFilterByStringOperatorEnum>(FormsTestExtensionFilterByStringOperatorEnum.values);
-  }
 
   return filter;
 }
@@ -92,10 +92,10 @@ FormsTestExtensionFilterByTimestamp createFilterByTimestamp(FilterStore filterSt
 }
 
 const Map<filter_key, FilterCreator> repository_filters = {
+  filter_key.String: createFilterByString,
+  filter_key.Integer: createFilterByInteger,
   filter_key.Boolean: createFilterByBoolean,
   filter_key.Date: createFilterByDate,
-  filter_key.Integer: createFilterByInteger,
-  filter_key.String: createFilterByString,
   filter_key.Text: createFilterByText,
   filter_key.Timestamp: createFilterByTimestamp,
 };
