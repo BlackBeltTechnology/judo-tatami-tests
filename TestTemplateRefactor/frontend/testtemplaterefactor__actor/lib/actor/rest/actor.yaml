@@ -1,0 +1,2662 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "Actor"
+host: "localhost:8181"
+basePath: "/api/TestTemplateRefactor/Actor"
+schemes:
+- "http"
+- "https"
+produces:
+- "application/json"
+paths:
+  /Actor/dentists/~create:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_createInstanceDentists"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__createInstanceDentists__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Dentist"
+  /Actor/dentists/~list:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_listDentists"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__listDentists__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_Dentist"
+  /Actor/dentists/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_validateCreateInstanceDentists"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__validateCreateInstanceDentists__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Dentist"
+  /Actor/farmers/~create:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_createInstanceFarmers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__createInstanceFarmers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Farmer"
+  /Actor/farmers/~list:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_listFarmers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__listFarmers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_Farmer"
+  /Actor/farmers/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_validateCreateInstanceFarmers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__validateCreateInstanceFarmers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Farmer"
+  /Actor/hairDressers/~create:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_createInstanceHairDressers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__createInstanceHairDressers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+  /Actor/hairDressers/~list:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_listHairDressers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__listHairDressers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_HairDresser"
+  /Actor/hairDressers/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_validateCreateInstanceHairDressers"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__validateCreateInstanceHairDressers__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+  /Actor/owners/~create:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_createInstanceOwners"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__createInstanceOwners__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+  /Actor/owners/~list:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_listOwners"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__listOwners__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_OwnerInfo"
+  /Actor/owners/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Actor#_validateCreateInstanceOwners"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Actor__validateCreateInstanceOwners__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+  /Actor/~meta:
+    get:
+      operationId: "TestTemplateRefactor.Actor#_metadata"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__MetadataForActor"
+  /Dentist/shops/~list:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_listShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__listShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+  /Dentist/shops/~range:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_getRangeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__getRangeReferenceShops__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+  /Dentist/shops_strange_NameRelation/~list:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_listShops_strange_NameRelation"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__listShops_strange_NameRelation__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+  /Dentist/shops_strange_NameRelation/~range:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_getRangeReferenceShops_strange_NameRelation"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__getRangeReferenceShops_strange_NameRelation__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+  /Dentist/~delete:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_deleteInstanceTestTemplateRefactor_Dentist"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~get:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_refreshInstanceTestTemplateRefactor_Dentist"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__refreshInstanceTestTemplateRefactor_Dentist__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Dentist"
+  /Dentist/~template:
+    get:
+      operationId: "TestTemplateRefactor.Dentist#_getTemplateDentist"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Dentist"
+  /Dentist/~update:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_updateInstanceTestTemplateRefactor_Dentist"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__updateInstanceTestTemplateRefactor_Dentist__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Dentist"
+  /Dentist/~update/shops/~add:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_addReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__addReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~update/shops/~remove:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_removeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__removeReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~update/shops/~set:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_setReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__setReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~update/shops_strange_NameRelation/~add:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_addReferenceShops_strange_NameRelation"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__addReferenceShops_strange_NameRelation__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~update/shops_strange_NameRelation/~remove:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_removeReferenceShops_strange_NameRelation"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__removeReferenceShops_strange_NameRelation__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~update/shops_strange_NameRelation/~set:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_setReferenceShops_strange_NameRelation"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__setReferenceShops_strange_NameRelation__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Dentist/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Dentist#_validateUpdateInstanceTestTemplateRefactor_Dentist"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Dentist__validateUpdateInstanceTestTemplateRefactor_Dentist__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Dentist"
+  /Farmer/shops/~list:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_listShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__listShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /Farmer/shops/~range:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_getRangeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__getRangeReferenceShops__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /Farmer/~delete:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_deleteInstanceTestTemplateRefactor_Farmer"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Farmer/~get:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_refreshInstanceTestTemplateRefactor_Farmer"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__refreshInstanceTestTemplateRefactor_Farmer__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Farmer"
+  /Farmer/~template:
+    get:
+      operationId: "TestTemplateRefactor.Farmer#_getTemplateFarmer"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Farmer"
+  /Farmer/~update:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_updateInstanceTestTemplateRefactor_Farmer"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__updateInstanceTestTemplateRefactor_Farmer__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Farmer"
+  /Farmer/~update/shops/~add:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_addReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__addReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Farmer/~update/shops/~create:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_createInstanceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__createInstanceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /Farmer/~update/shops/~remove:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_removeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__removeReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Farmer/~update/shops/~set:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_setReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__setReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /Farmer/~update/shops/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_validateCreateInstanceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__validateCreateInstanceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /Farmer/~validate:
+    post:
+      operationId: "TestTemplateRefactor.Farmer#_validateUpdateInstanceTestTemplateRefactor_Farmer"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_Farmer__validateUpdateInstanceTestTemplateRefactor_Farmer__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_Farmer"
+  /HairDresser/shops/~list:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_listShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__listShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+  /HairDresser/shops/~range:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_getRangeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__getRangeReferenceShops__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+  /HairDresser/~delete:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_deleteInstanceTestTemplateRefactor_HairDresser"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /HairDresser/~get:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_refreshInstanceTestTemplateRefactor_HairDresser"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__refreshInstanceTestTemplateRefactor_HairDresser__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+  /HairDresser/~template:
+    get:
+      operationId: "TestTemplateRefactor.HairDresser#_getTemplateHairDresser"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_HairDresser"
+  /HairDresser/~update:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_updateInstanceTestTemplateRefactor_HairDresser"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__updateInstanceTestTemplateRefactor_HairDresser__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+  /HairDresser/~update/shops/~add:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_addReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__addReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /HairDresser/~update/shops/~remove:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_removeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__removeReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /HairDresser/~update/shops/~set:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_setReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__setReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /HairDresser/~validate:
+    post:
+      operationId: "TestTemplateRefactor.HairDresser#_validateUpdateInstanceTestTemplateRefactor_HairDresser"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_HairDresser__validateUpdateInstanceTestTemplateRefactor_HairDresser__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+  /OwnerInfo/shops/~list:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_listShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__listShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_GiftShop"
+  /OwnerInfo/shops/~range:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_getRangeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__getRangeReferenceShops__input"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_GiftShop"
+  /OwnerInfo/~delete:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_deleteInstanceTestTemplateRefactor_OwnerInfo"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /OwnerInfo/~get:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_refreshInstanceTestTemplateRefactor_OwnerInfo"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__refreshInstanceTestTemplateRefactor_OwnerInfo__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+  /OwnerInfo/~template:
+    get:
+      operationId: "TestTemplateRefactor.OwnerInfo#_getTemplateOwnerInfo"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo"
+  /OwnerInfo/~update:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_updateInstanceTestTemplateRefactor_OwnerInfo"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__updateInstanceTestTemplateRefactor_OwnerInfo__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+  /OwnerInfo/~update/shops/~add:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_addReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__addReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /OwnerInfo/~update/shops/~remove:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_removeReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__removeReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /OwnerInfo/~update/shops/~set:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_setReferenceShops"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__setReferenceShops__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /OwnerInfo/~validate:
+    post:
+      operationId: "TestTemplateRefactor.OwnerInfo#_validateUpdateInstanceTestTemplateRefactor_OwnerInfo"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_OwnerInfo__validateUpdateInstanceTestTemplateRefactor_OwnerInfo__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Owner"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+  /strange_packageName_shops/GiftShop/~get:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.GiftShop#_refreshInstanceTestTemplateRefactor_strange_packageName_shops_GiftShop"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_GiftShop__refreshInstanceTestTemplateRefactor_strange_packageName_shops_GiftShop__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_GiftShop"
+  /strange_packageName_shops/marketsOtherStrange_name_for_APackage/OrganicMarket/~delete:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.marketsOtherStrange_name_for_APackage.OrganicMarket#_deleteInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        204:
+          description: "Operation completed successfully"
+  /strange_packageName_shops/marketsOtherStrange_name_for_APackage/OrganicMarket/~get:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.marketsOtherStrange_name_for_APackage.OrganicMarket#_refreshInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__refreshInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /strange_packageName_shops/marketsOtherStrange_name_for_APackage/OrganicMarket/~template:
+    get:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.marketsOtherStrange_name_for_APackage.OrganicMarket#_getTemplateOrganicMarket"
+      parameters: []
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /strange_packageName_shops/marketsOtherStrange_name_for_APackage/OrganicMarket/~update:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.marketsOtherStrange_name_for_APackage.OrganicMarket#_updateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__updateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /strange_packageName_shops/marketsOtherStrange_name_for_APackage/OrganicMarket/~validate:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.marketsOtherStrange_name_for_APackage.OrganicMarket#_validateUpdateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__validateUpdateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+  /strange_packageName_shops/services/HairSalon/~get:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.services.HairSalon#_refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_services_HairSalon__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_HairSalon__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+  /strange_packageName_shops/services/medicalServices/DentalClinic/~get:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.services.medicalServices.DentalClinic#_refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+  /strange_packageName_shops/services/medicalServices/OrganicMarket/~get:
+    post:
+      operationId: "TestTemplateRefactor.strange_packageName_shops.services.medicalServices.OrganicMarket#_refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+      consumes:
+      - "application/json"
+      parameters:
+      - $ref: "#/parameters/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__input"
+      - $ref: "#/parameters/__identifier__TestTemplateRefactor_Shop"
+      responses:
+        200:
+          description: "Operation completed successfully"
+          schema:
+            $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+definitions:
+  TestTemplateRefactor_Actor:
+    type: "object"
+    uniqueItems: false
+    description: "Schema of Actor instance"
+  TestTemplateRefactor_Dentist:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      shops_strange_NameRelation:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Dentist instance"
+  TestTemplateRefactor_Dentist__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic"
+      shops_strange_NameRelation:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket"
+    uniqueItems: false
+    description: "Schema of Dentist instance (for creation and updating)"
+  TestTemplateRefactor_Farmer:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Farmer instance"
+  TestTemplateRefactor_Farmer__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+    uniqueItems: false
+    description: "Schema of Farmer instance (for creation and updating)"
+  TestTemplateRefactor_HairDresser:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of HairDresser instance"
+  TestTemplateRefactor_HairDresser__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon"
+    uniqueItems: false
+    description: "Schema of HairDresser instance (for creation and updating)"
+  TestTemplateRefactor_OwnerInfo:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor_strange_packageName_shops_GiftShop"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OwnerInfo instance"
+  TestTemplateRefactor_OwnerInfo__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop"
+    uniqueItems: false
+    description: "Schema of OwnerInfo instance (for creation and updating)"
+  TestTemplateRefactor__MetadataForActor:
+    type: "object"
+    properties:
+      security:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__MetadataSecurityForActor"
+    uniqueItems: false
+    description: "Schema of _MetadataForActor instance"
+  TestTemplateRefactor__MetadataSecurityForActor:
+    type: "object"
+    required:
+    - "clientId"
+    - "defaultScopes"
+    - "name"
+    properties:
+      tokenEndpoint:
+        type: "string"
+      clientId:
+        type: "string"
+      openIdConfigurationUrl:
+        type: "string"
+      authEndpoint:
+        type: "string"
+      logoutEndpoint:
+        type: "string"
+      name:
+        type: "string"
+      defaultScopes:
+        type: "string"
+      clientBaseUrl:
+        type: "string"
+      issuer:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _MetadataSecurityForActor instance"
+  TestTemplateRefactor__extension__FilterByString:
+    type: "object"
+    required:
+    - "operator"
+    - "value"
+    properties:
+      value:
+        type: "string"
+      operator:
+        type: "string"
+        enum:
+        - "lessThan"
+        - "greaterThan"
+        - "lessOrEqual"
+        - "greaterOrEqual"
+        - "equal"
+        - "notEqual"
+        - "matches"
+        - "like"
+    uniqueItems: false
+    description: "Schema of _FilterByString instance"
+  TestTemplateRefactor__extension__GetRangeInputDentistShops:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Dentist"
+      queryCustomizer:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputDentistShops instance"
+  TestTemplateRefactor__extension__GetRangeInputDentistShops_strange_NameRelation:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Dentist"
+      queryCustomizer:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputDentistShops_strange_NameRelation instance"
+  TestTemplateRefactor__extension__GetRangeInputFarmerShops:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Farmer"
+      queryCustomizer:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputFarmerShops instance"
+  TestTemplateRefactor__extension__GetRangeInputHairDresserShops:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_HairDresser"
+      queryCustomizer:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputHairDresserShops instance"
+  TestTemplateRefactor__extension__GetRangeInputOwnerInfoShops:
+    type: "object"
+    properties:
+      owner:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo"
+      queryCustomizer:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop"
+    uniqueItems: false
+    description: "Schema of _GetRangeInputOwnerInfoShops instance"
+  TestTemplateRefactor__extension__OrderingTypeDentist:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeDentist instance"
+  TestTemplateRefactor__extension__OrderingTypeFarmer:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeFarmer instance"
+  TestTemplateRefactor__extension__OrderingTypeHairDresser:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeHairDresser instance"
+  TestTemplateRefactor__extension__OrderingTypeOwnerInfo:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeOwnerInfo instance"
+  TestTemplateRefactor__extension__QueryCustomizerDentist:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension__SeekDentist"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__OrderingTypeDentist"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerDentist instance"
+  TestTemplateRefactor__extension__QueryCustomizerFarmer:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension__SeekFarmer"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__OrderingTypeFarmer"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerFarmer instance"
+  TestTemplateRefactor__extension__QueryCustomizerHairDresser:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension__SeekHairDresser"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__OrderingTypeHairDresser"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerHairDresser instance"
+  TestTemplateRefactor__extension__QueryCustomizerOwnerInfo:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension__SeekOwnerInfo"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__OrderingTypeOwnerInfo"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerOwnerInfo instance"
+  TestTemplateRefactor__extension__SeekDentist:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Dentist"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekDentist instance"
+  TestTemplateRefactor__extension__SeekFarmer:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Farmer"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekFarmer instance"
+  TestTemplateRefactor__extension__SeekHairDresser:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_HairDresser"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekHairDresser instance"
+  TestTemplateRefactor__extension__SeekOwnerInfo:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekOwnerInfo instance"
+  TestTemplateRefactor__extension_strange_packageName_shops__OrderingTypeGiftShop:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeGiftShop instance"
+  TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__SeekGiftShop"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension_strange_packageName_shops__OrderingTypeGiftShop"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerGiftShop instance"
+  TestTemplateRefactor__extension_strange_packageName_shops__SeekGiftShop:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekGiftShop instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__OrderingTypeOrganicMarket:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeOrganicMarket instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__SeekOrganicMarket"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__OrderingTypeOrganicMarket"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerOrganicMarket instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__SeekOrganicMarket:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekOrganicMarket instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services__OrderingTypeHairSalon:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeHairSalon instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__SeekHairSalon"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services__OrderingTypeHairSalon"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerHairSalon instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services__SeekHairSalon:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekHairSalon instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeDentalClinic:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeDentalClinic instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeOrganicMarket:
+    type: "object"
+    required:
+    - "attribute"
+    properties:
+      attribute:
+        type: "string"
+        enum:
+        - "name"
+      descending:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _OrderingTypeOrganicMarket instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekDentalClinic"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeDentalClinic"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerDentalClinic instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket:
+    type: "object"
+    properties:
+      _mask:
+        type: "string"
+      _seek:
+        $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekOrganicMarket"
+      name:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension__FilterByString"
+      _orderBy:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeOrganicMarket"
+      _identifier:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of _QueryCustomizerOrganicMarket instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekDentalClinic:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekDentalClinic instance"
+  TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekOrganicMarket:
+    type: "object"
+    required:
+    - "limit"
+    properties:
+      lastItem:
+        $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket"
+      limit:
+        type: "integer"
+        format: "int32"
+      reverse:
+        type: "boolean"
+    uniqueItems: false
+    description: "Schema of _SeekOrganicMarket instance"
+  TestTemplateRefactor__identifier:
+    type: "object"
+    properties:
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of instance"
+    uniqueItems: false
+    description: "Schema of instance reference"
+  TestTemplateRefactor__optional_transferobjecttypes_Dentist:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      shops_strange_NameRelation:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket"
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Dentist instance"
+  TestTemplateRefactor__optional_transferobjecttypes_Farmer:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of Farmer instance"
+  TestTemplateRefactor__optional_transferobjecttypes_HairDresser:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of HairDresser instance"
+  TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Owner instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Owner instance"
+      name:
+        type: "string"
+      shops:
+        $ref: "#/definitions/arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop"
+      __identifier:
+        type: "string"
+        description: "ID of Owner instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OwnerInfo instance"
+  TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of GiftShop instance"
+  ? TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket
+  : type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance"
+  TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of HairSalon instance"
+  TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of DentalClinic instance"
+  TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance"
+  TestTemplateRefactor_strange_packageName_shops_GiftShop:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of GiftShop instance"
+  TestTemplateRefactor_strange_packageName_shops_GiftShop__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of GiftShop instance (for creation and updating)"
+  TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance"
+  TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance (for creation and updating)"
+  TestTemplateRefactor_strange_packageName_shops_services_HairSalon:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of HairSalon instance"
+  TestTemplateRefactor_strange_packageName_shops_services_HairSalon__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of HairSalon instance (for creation and updating)"
+  TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of DentalClinic instance"
+  TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of DentalClinic instance (for creation and updating)"
+  TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+      __identifier:
+        type: "string"
+        description: "ID of Shop instance"
+        readOnly: true
+      __deleteable:
+        type: "boolean"
+        readOnly: true
+      __updateable:
+        type: "boolean"
+        readOnly: true
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance"
+  TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__forCreateAndUpdate:
+    type: "object"
+    properties:
+      __referenceId:
+        type: "string"
+        description: "Reference ID of Shop instance"
+      __signedIdentifier:
+        type: "string"
+        description: "Signed ID of Shop instance"
+      name:
+        type: "string"
+    uniqueItems: false
+    description: "Schema of OrganicMarket instance (for creation and updating)"
+  _FeedbackItem:
+    type: "object"
+    properties:
+      code:
+        type: "string"
+      level:
+        type: "string"
+        enum:
+        - "ERROR"
+        - "WARNING"
+      location:
+        type: "string"
+    uniqueItems: false
+  _FeedbackItemArray:
+    type: "array"
+    items:
+      $ref: "#/definitions/_FeedbackItem"
+    uniqueItems: false
+  __CollectionReference:
+    type: "array"
+    description: "Schema used to set collection reference"
+    items:
+      type: "object"
+      properties:
+        __signedIdentifier:
+          type: "string"
+          description: "Signed ID of referenced instance"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_Actor:
+    type: "array"
+    description: "Array of Actor instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_Actor"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_Dentist:
+    type: "array"
+    description: "Array of Dentist instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_Dentist__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Dentist instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_Farmer:
+    type: "array"
+    description: "Array of Farmer instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_Farmer__forCreateAndUpdate:
+    type: "array"
+    description: "Array of Farmer instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_HairDresser:
+    type: "array"
+    description: "Array of HairDresser instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_HairDresser__forCreateAndUpdate:
+    type: "array"
+    description: "Array of HairDresser instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_OwnerInfo:
+    type: "array"
+    description: "Array of OwnerInfo instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_OwnerInfo__forCreateAndUpdate:
+    type: "array"
+    description: "Array of OwnerInfo instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__MetadataForActor:
+    type: "array"
+    description: "Array of _MetadataForActor instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__MetadataForActor"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__MetadataSecurityForActor:
+    type: "array"
+    description: "Array of _MetadataSecurityForActor instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__MetadataSecurityForActor"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__FilterByString:
+    type: "array"
+    description: "Array of _FilterByString instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__FilterByString"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__GetRangeInputDentistShops:
+    type: "array"
+    description: "Array of _GetRangeInputDentistShops instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputDentistShops"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__GetRangeInputDentistShops_strange_NameRelation:
+    type: "array"
+    description: "Array of _GetRangeInputDentistShops_strange_NameRelation instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputDentistShops_strange_NameRelation"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__GetRangeInputFarmerShops:
+    type: "array"
+    description: "Array of _GetRangeInputFarmerShops instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputFarmerShops"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__GetRangeInputHairDresserShops:
+    type: "array"
+    description: "Array of _GetRangeInputHairDresserShops instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputHairDresserShops"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__GetRangeInputOwnerInfoShops:
+    type: "array"
+    description: "Array of _GetRangeInputOwnerInfoShops instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputOwnerInfoShops"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__OrderingTypeDentist:
+    type: "array"
+    description: "Array of _OrderingTypeDentist instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__OrderingTypeDentist"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__OrderingTypeFarmer:
+    type: "array"
+    description: "Array of _OrderingTypeFarmer instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__OrderingTypeFarmer"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__OrderingTypeHairDresser:
+    type: "array"
+    description: "Array of _OrderingTypeHairDresser instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__OrderingTypeHairDresser"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__OrderingTypeOwnerInfo:
+    type: "array"
+    description: "Array of _OrderingTypeOwnerInfo instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__OrderingTypeOwnerInfo"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__QueryCustomizerDentist:
+    type: "array"
+    description: "Array of _QueryCustomizerDentist instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerDentist"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__QueryCustomizerFarmer:
+    type: "array"
+    description: "Array of _QueryCustomizerFarmer instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerFarmer"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__QueryCustomizerHairDresser:
+    type: "array"
+    description: "Array of _QueryCustomizerHairDresser instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerHairDresser"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__QueryCustomizerOwnerInfo:
+    type: "array"
+    description: "Array of _QueryCustomizerOwnerInfo instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerOwnerInfo"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__SeekDentist:
+    type: "array"
+    description: "Array of _SeekDentist instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__SeekDentist"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__SeekFarmer:
+    type: "array"
+    description: "Array of _SeekFarmer instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__SeekFarmer"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__SeekHairDresser:
+    type: "array"
+    description: "Array of _SeekHairDresser instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__SeekHairDresser"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension__SeekOwnerInfo:
+    type: "array"
+    description: "Array of _SeekOwnerInfo instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension__SeekOwnerInfo"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops__OrderingTypeGiftShop:
+    type: "array"
+    description: "Array of _OrderingTypeGiftShop instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__OrderingTypeGiftShop"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop:
+    type: "array"
+    description: "Array of _QueryCustomizerGiftShop instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops__SeekGiftShop:
+    type: "array"
+    description: "Array of _SeekGiftShop instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__SeekGiftShop"
+    uniqueItems: false
+  ? arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__OrderingTypeOrganicMarket
+  : type: "array"
+    description: "Array of _OrderingTypeOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__OrderingTypeOrganicMarket"
+    uniqueItems: false
+  ? arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket
+  : type: "array"
+    description: "Array of _QueryCustomizerOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__SeekOrganicMarket:
+    type: "array"
+    description: "Array of _SeekOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__SeekOrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services__OrderingTypeHairSalon:
+    type: "array"
+    description: "Array of _OrderingTypeHairSalon instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__OrderingTypeHairSalon"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon:
+    type: "array"
+    description: "Array of _QueryCustomizerHairSalon instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services__SeekHairSalon:
+    type: "array"
+    description: "Array of _SeekHairSalon instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__SeekHairSalon"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeDentalClinic:
+    type: "array"
+    description: "Array of _OrderingTypeDentalClinic instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeDentalClinic"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeOrganicMarket:
+    type: "array"
+    description: "Array of _OrderingTypeOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__OrderingTypeOrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic:
+    type: "array"
+    description: "Array of _QueryCustomizerDentalClinic instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket:
+    type: "array"
+    description: "Array of _QueryCustomizerOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekDentalClinic:
+    type: "array"
+    description: "Array of _SeekDentalClinic instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekDentalClinic"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekOrganicMarket:
+    type: "array"
+    description: "Array of _SeekOrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__SeekOrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_Dentist:
+    type: "array"
+    description: "Array of Dentist instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Dentist"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_Farmer:
+    type: "array"
+    description: "Array of Farmer instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_Farmer"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_HairDresser:
+    type: "array"
+    description: "Array of HairDresser instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_HairDresser"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo:
+    type: "array"
+    description: "Array of OwnerInfo instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_OwnerInfo"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop:
+    type: "array"
+    description: "Array of GiftShop instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_GiftShop"
+    uniqueItems: false
+  ? arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket
+  : type: "array"
+    description: "Array of OrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon:
+    type: "array"
+    description: "Array of HairSalon instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_HairSalon"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic:
+    type: "array"
+    description: "Array of DentalClinic instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_DentalClinic"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket:
+    type: "array"
+    description: "Array of OrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor__optional_transferobjecttypes_strange_packageName_shops_services_medicalServices_OrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_GiftShop:
+    type: "array"
+    description: "Array of GiftShop instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_GiftShop"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_GiftShop__forCreateAndUpdate:
+    type: "array"
+    description: "Array of GiftShop instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_GiftShop__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket:
+    type: "array"
+    description: "Array of OrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate:
+    type: "array"
+    description: "Array of OrganicMarket instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_HairSalon:
+    type: "array"
+    description: "Array of HairSalon instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_HairSalon"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_HairSalon__forCreateAndUpdate:
+    type: "array"
+    description: "Array of HairSalon instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_HairSalon__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic:
+    type: "array"
+    description: "Array of DentalClinic instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__forCreateAndUpdate:
+    type: "array"
+    description: "Array of DentalClinic instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__forCreateAndUpdate"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket:
+    type: "array"
+    description: "Array of OrganicMarket instances"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket"
+    uniqueItems: false
+  arrayOf__TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__forCreateAndUpdate:
+    type: "array"
+    description: "Array of OrganicMarket instances (for creation and updating)"
+    items:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__forCreateAndUpdate"
+    uniqueItems: false
+parameters:
+  __identifier__TestTemplateRefactor_Shop:
+    name: "X-Judo-SignedIdentifier"
+    in: "header"
+    description: "Signed ID of Shop instance"
+    required: true
+    type: "string"
+  __identifier__TestTemplateRefactor_Owner:
+    name: "X-Judo-SignedIdentifier"
+    in: "header"
+    description: "Signed ID of Owner instance"
+    required: true
+    type: "string"
+  TestTemplateRefactor_Actor__listFarmers__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerFarmer"
+  TestTemplateRefactor_Actor__listDentists__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerDentist"
+  TestTemplateRefactor_Actor__listHairDressers__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerHairDresser"
+  TestTemplateRefactor_Actor__listOwners__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerOwnerInfo"
+  TestTemplateRefactor_Actor__createInstanceFarmers__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__createInstanceDentists__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__createInstanceHairDressers__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__createInstanceOwners__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__validateCreateInstanceFarmers__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__validateCreateInstanceDentists__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__validateCreateInstanceHairDressers__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser__forCreateAndUpdate"
+  TestTemplateRefactor_Actor__validateCreateInstanceOwners__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo__forCreateAndUpdate"
+  TestTemplateRefactor_Farmer__listShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket"
+  TestTemplateRefactor_Farmer__createInstanceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate"
+  TestTemplateRefactor_Farmer__validateCreateInstanceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate"
+  TestTemplateRefactor_Farmer__refreshInstanceTestTemplateRefactor_Farmer__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerFarmer"
+  TestTemplateRefactor_Farmer__updateInstanceTestTemplateRefactor_Farmer__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer__forCreateAndUpdate"
+  TestTemplateRefactor_Farmer__validateUpdateInstanceTestTemplateRefactor_Farmer__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Farmer__forCreateAndUpdate"
+  TestTemplateRefactor_Farmer__setReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Farmer__addReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Farmer__removeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Farmer__getRangeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputFarmerShops"
+  TestTemplateRefactor_HairDresser__listShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon"
+  TestTemplateRefactor_HairDresser__refreshInstanceTestTemplateRefactor_HairDresser__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerHairDresser"
+  TestTemplateRefactor_HairDresser__updateInstanceTestTemplateRefactor_HairDresser__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser__forCreateAndUpdate"
+  TestTemplateRefactor_HairDresser__validateUpdateInstanceTestTemplateRefactor_HairDresser__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_HairDresser__forCreateAndUpdate"
+  TestTemplateRefactor_HairDresser__setReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_HairDresser__addReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_HairDresser__removeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_HairDresser__getRangeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputHairDresserShops"
+  TestTemplateRefactor_Dentist__listShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic"
+  TestTemplateRefactor_Dentist__listShops_strange_NameRelation__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket"
+  TestTemplateRefactor_Dentist__refreshInstanceTestTemplateRefactor_Dentist__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerDentist"
+  TestTemplateRefactor_Dentist__updateInstanceTestTemplateRefactor_Dentist__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist__forCreateAndUpdate"
+  TestTemplateRefactor_Dentist__validateUpdateInstanceTestTemplateRefactor_Dentist__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_Dentist__forCreateAndUpdate"
+  TestTemplateRefactor_Dentist__setReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__setReferenceShops_strange_NameRelation__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__addReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__addReferenceShops_strange_NameRelation__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__removeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__removeReferenceShops_strange_NameRelation__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_Dentist__getRangeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputDentistShops"
+  TestTemplateRefactor_Dentist__getRangeReferenceShops_strange_NameRelation__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputDentistShops_strange_NameRelation"
+  TestTemplateRefactor_OwnerInfo__listShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop"
+  TestTemplateRefactor_OwnerInfo__refreshInstanceTestTemplateRefactor_OwnerInfo__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__QueryCustomizerOwnerInfo"
+  TestTemplateRefactor_OwnerInfo__updateInstanceTestTemplateRefactor_OwnerInfo__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo__forCreateAndUpdate"
+  TestTemplateRefactor_OwnerInfo__validateUpdateInstanceTestTemplateRefactor_OwnerInfo__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_OwnerInfo__forCreateAndUpdate"
+  TestTemplateRefactor_OwnerInfo__setReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_OwnerInfo__addReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_OwnerInfo__removeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/__CollectionReference"
+  TestTemplateRefactor_OwnerInfo__getRangeReferenceShops__input:
+    in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension__GetRangeInputOwnerInfoShops"
+  ? TestTemplateRefactor_strange_packageName_shops_GiftShop__refreshInstanceTestTemplateRefactor_strange_packageName_shops_GiftShop__input
+  : in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops__QueryCustomizerGiftShop"
+  ? TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__refreshInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input
+  : in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_marketsOtherStrange_name_for_APackage__QueryCustomizerOrganicMarket"
+  ? TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__updateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input
+  : in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate"
+  ? TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__validateUpdateInstanceTestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__input
+  : in: "body"
+    name: "input"
+    required: true
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor_strange_packageName_shops_marketsOtherStrange_name_for_APackage_OrganicMarket__forCreateAndUpdate"
+  ? TestTemplateRefactor_strange_packageName_shops_services_HairSalon__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_HairSalon__input
+  : in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services__QueryCustomizerHairSalon"
+  ? TestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_DentalClinic__input
+  : in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerDentalClinic"
+  ? TestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__refreshInstanceTestTemplateRefactor_strange_packageName_shops_services_medicalServices_OrganicMarket__input
+  : in: "body"
+    name: "input"
+    required: false
+    schema:
+      $ref: "#/definitions/TestTemplateRefactor__extension_strange_packageName_shops_services_medicalServices__QueryCustomizerOrganicMarket"
+responses:
+  400:
+    description: "Bad request (validation failed)"
+    schema:
+      $ref: "#/definitions/_FeedbackItemArray"
+  401:
+    description: "Authentication required"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  403:
+    description: "Forbidden"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  404:
+    description: "Not found"
+    schema:
+      $ref: "#/definitions/_FeedbackItem"
+  500:
+    description: "Internal server error"

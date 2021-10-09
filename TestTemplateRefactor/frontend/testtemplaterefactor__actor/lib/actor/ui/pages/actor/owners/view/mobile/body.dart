@@ -1,0 +1,158 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #application.pageContainers.?[!layoutType.original]
+// Path expression: #pageBodyPath(#self.owner,#self.layoutType.name)
+// Overwrite: true
+// Template name: flutter/lib/ui/pages/page/page_body.dart.hbs
+// Application: TestTemplateRefactor::Actor
+// Container: mobile
+
+part of actor.ui.pages.actor.owners.view;
+
+Widget getActorOwnersViewMobilePage(BuildContext context, OwnerInfoStore targetStore, ActorOwnersViewPageStore pageStore, ActorOwnersViewConfig pageConfig) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
+
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          JudoColumn(
+            col: 4.0,
+            row: 5.0,
+            children: [
+              JudoRow(
+                mainAxisAlignment: MainAxisAlignment.start,
+                col: 4.0,
+                row: 5.0,
+                children: [
+                  JudoColumn(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    col: 4.0,
+                    row: 5.0,
+                    children: [
+                      JudoRow(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        col: 4.0,
+                        row: 1.0,
+                        children: [
+                          Observer(
+                              builder: (_) => JudoInputText(
+                                    key: UniqueKey(),
+                                    col: 4.0,
+                                    maxLength: 255 ?? 250,
+                                    readOnly: true,
+                                    label: AppLocalizations.of(context).lookUpValue(context, 'Name'),
+                                    icon: Icon(getIconByString('text_fields')),
+                                    initialValue: targetStore.name,
+                                  )),
+                        ],
+                      ),
+                      JudoRow(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        col: 4.0,
+                        row: 4.0,
+                        children: [
+                          JudoColumn(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            col: 4.0,
+                            row: 4.0,
+                            children: [
+                              JudoLabel(
+                                col: 4.0,
+                                label: AppLocalizations.of(context).lookUpValue(context, 'Shops'),
+                                icon: Icon(getIconByString('table_rows')),
+                                iconMargin: 4.0,
+                              ),
+
+                              // AGGREGATION TABLE
+
+                              Observer(builder: (_) {
+                                var dataInfo = TestTemplateRefactorActorOwnersViewShopsMobileTable(context, disabled: false);
+                                return JudoTable(
+                                  key: UniqueKey(),
+                                  disabled: pageStore.pageState.disabledByLoading,
+                                  col: 4.0,
+                                  row: 3.0 - 1,
+                                  dataInfo: dataInfo,
+                                  rowList: pageStore.shopsTablePagingList,
+                                  sortAscending: pageStore.shopsSortAsc,
+                                  sortColumnIndex: pageStore.shopsSortColumnIndex,
+                                  sortInitially: true,
+                                  onSort: (int columnIndex, bool asc) {
+                                    pageStore.shopsSetSort(context, dataInfo.getColumnFieldByIndex(columnIndex, asc), columnIndex, asc,
+                                        ActorOwnersViewPageStoreSortComparator.getShopsSortComparator(columnIndex, asc), targetStore);
+                                  },
+                                  navigateToViewPageAction: pageConfig.shopsTableConfig.rowClickNavigate
+                                      ? (element) async {
+                                          if (element != null) {
+                                            await navigation.open(Routes.ownerInfoShopsViewPage,
+                                                arguments: OwnerInfoShopsViewPageArguments(ownerStore: targetStore, targetStore: element));
+                                            pageStore.refreshOwnerInfo(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                          }
+                                        }
+                                      : null,
+                                );
+                              }),
+                              Padding(
+                                padding: JudoComponentCustomizer.get().getNavigationButtonBarPadding(),
+                                child: Row(
+                                  children: [
+                                    Padding(
+                                      padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                      child: Observer(
+                                        builder: (_) => Text(
+                                          pageStore.shopsTableItemsRangeEnd != 0
+                                              ? '${pageStore.shopsTableItemsRangeStart} - ${pageStore.shopsTableItemsRangeEnd}'
+                                              : AppLocalizations.of(context).lookUpValue(context, 'No results'),
+                                          style: JudoComponentCustomizer.get().getRowCounterTextStyle(Theme.of(context)),
+                                        ),
+                                      ),
+                                    ),
+                                    Observer(
+                                      builder: (_) => Padding(
+                                        padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                        child: ElevatedButton(
+                                          onPressed: pageStore.shopsTablePreviousEnable
+                                              ? () async {
+                                                  pageStore.shopsTablePreviousPage();
+                                                }
+                                              : null,
+                                          child: Text(AppLocalizations.of(context).lookUpValue(context, 'Previous')),
+                                        ),
+                                      ),
+                                    ),
+                                    Observer(
+                                      builder: (_) => Padding(
+                                        padding: JudoComponentCustomizer.get().getDefaultPadding(),
+                                        child: ElevatedButton(
+                                          onPressed: pageStore.shopsTableNextEnable
+                                              ? () async {
+                                                  pageStore.shopsTableNextPage();
+                                                }
+                                              : null,
+                                          child: Text(AppLocalizations.of(context).lookUpValue(context, 'Next')),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ]),
+      )
+    ]),
+  );
+}
