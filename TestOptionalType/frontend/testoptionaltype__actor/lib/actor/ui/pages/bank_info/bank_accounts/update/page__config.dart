@@ -1,0 +1,10 @@
+part of actor.ui.pages.bank_info.bank_accounts.update;
+
+class BankInfoBankAccountsUpdateConfig {
+  BankInfoBankAccountsUpdatePostCreditChanged postCreditChanged;
+  BankInfoBankAccountsUpdatePostNumberChanged postNumberChanged;
+  BankInfoBankAccountsUpdatePostWithdrawalChanged postWithdrawalChanged;
+  BankInfoBankAccountsUpdatePostDepositChanged postDepositChanged;
+  BankInfoBankAccountsUpdatePageBackAction backAction;
+  BankInfoBankAccountsUpdatePageExtendActions extendActions;
+}

@@ -1,0 +1,10 @@
+part of actor.ui.pages.actor.bank_accounts.create;
+
+class ActorBankAccountsCreateConfig {
+  ActorBankAccountsCreatePostCreditChanged postCreditChanged;
+  ActorBankAccountsCreatePostNumberChanged postNumberChanged;
+  ActorBankAccountsCreatePostWithdrawalChanged postWithdrawalChanged;
+  ActorBankAccountsCreatePostDepositChanged postDepositChanged;
+  ActorBankAccountsCreatePageBackAction backAction;
+  ActorBankAccountsCreatePageExtendActions extendActions;
+}
