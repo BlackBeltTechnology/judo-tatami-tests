@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,27 +10,25 @@
 part of actor.ui.pages.actor.dashboard;
 
 class ActorDashboardPageActions extends PageActions {
+  NavigationState navigation;
 
-    NavigationState navigation;
+  final ActorDashboardPageStore pageStore;
+  final ActorDashboardConfig pageConfig;
 
-            
-                final ActorDashboardPageStore pageStore;
-                final ActorDashboardConfig pageConfig;
-            
-                ActorDashboardPageActions(this.navigation, this.pageStore, this.pageConfig);
+  ActorDashboardPageActions(this.navigation, this.pageStore, this.pageConfig);
 
-    List<Widget> getActions(BuildContext context) {
-        List<Widget> list = [];
+  List<Widget> getActions(BuildContext context) {
+    List<Widget> list = [];
 
-        if (pageConfig.extendActions != null) {
-            return pageConfig.extendActions(list,
-                context: context,
-                navigation: navigation,
-                pageStore: pageStore,
-            );
-        }
-
-        return list;
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+      );
     }
 
+    return list;
+  }
 }

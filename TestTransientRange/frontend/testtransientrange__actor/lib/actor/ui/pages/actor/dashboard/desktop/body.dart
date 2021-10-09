@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,31 +10,23 @@
 
 part of actor.ui.pages.actor.dashboard;
 
+Widget getActorDashboardDesktopPage(BuildContext context, ActorDashboardPageStore pageStore, ActorDashboardConfig pageConfig) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
 
-Widget getActorDashboardDesktopPage(BuildContext context, ActorDashboardPageStore pageStore
-        , ActorDashboardConfig pageConfig) {
-    final navigation = locator<NavigationState>();
-    final tabService = locator<TabService>();
-
-    return Scrollbar(
-        isAlwaysShown: true,
-        child: CustomScrollView(
-            slivers: [
-                SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                            JudoColumn(
-                                    col: 12.0,
-                                    row: 1.0,
-                                    children: [
-                                    ],
-                                ),
-                        ]
-                    ),
-                )
-            ]
-        ),
-    );
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          JudoColumn(
+            col: 12.0,
+            row: 1.0,
+            children: [],
+          ),
+        ]),
+      )
+    ]),
+  );
 }

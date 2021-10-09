@@ -28,4 +28,3 @@ part 'wall_shelf/fruits__repository.dart';
 part 'fruit_info/repository.dart';
 part 'wall_shelf/repository.dart';
 part 'window/repository.dart';
-

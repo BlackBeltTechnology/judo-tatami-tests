@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,151 +10,96 @@
 
 part of actor.ui.pages.actor.windows.create;
 
+Widget getActorWindowsCreateTabletPage(
+    BuildContext context, WindowStore targetStore, ActorWindowsCreatePageStore pageStore, ActorWindowsCreateConfig pageConfig, Map inputWidgetKeyMap) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
 
-Widget getActorWindowsCreateTabletPage(BuildContext context, WindowStore targetStore, ActorWindowsCreatePageStore pageStore
-        , ActorWindowsCreateConfig pageConfig, Map inputWidgetKeyMap) {
-    final navigation = locator<NavigationState>();
-    final tabService = locator<TabService>();
-
-    return Scrollbar(
-        isAlwaysShown: true,
-        child: CustomScrollView(
-            slivers: [
-                SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Column(
-                        mainAxisSize: MainAxisSize.min,
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          JudoColumn(
+            col: 8.0,
+            row: 2.1428571428571432,
+            children: [
+              JudoColumn(
+                col: 8.0,
+                row: 2.0,
+                card: true,
+                frameMargin: EdgeInsets.only(top: 4.0, bottom: 4.0, left: 4.0, right: 4.0),
+                children: [
+                  JudoColumn(
+                    col: 8.0,
+                    row: 2.0,
+                    children: [
+                      JudoRow(
+                        col: 8.0,
+                        row: 1.0,
                         children: [
-                            JudoColumn(
-                                    col: 8.0,
-                                    row: 2.1428571428571432,
-                                    children: [
-
-                                        JudoColumn(
-                                                
-                                                
-                                                
-                                                col: 8.0,
-                                                row: 2.0,
-                                                card: true,
-                                                
-                                                
-                                                frameMargin: EdgeInsets.only(top: 4.0, bottom: 4.0, left: 4.0, right: 4.0),
-                                                children: [
-
-                                        JudoColumn(
-                                                
-                                                
-                                                
-                                                col: 8.0,
-                                                row: 2.0,
-                                                
-                                                children: [
-
-                                        JudoRow(
-                                                
-                                                
-                                                
-                                                col: 8.0,
-                                                row: 1.0,
-                                                
-                                                children: [
-                                                    
-                                                    JudoSpacer(
-                                                        col: 2.0,
-                                                        
-                                                    ),
-                                                    
-
-                                                    Observer(
-                                                        builder: (_) => JudoInputText(
-                                                            key: inputWidgetKeyMap['city'],
-                                                            errorMessage: pageStore.validationAttributeErrorMessageMap['city'].message,
-                                                            col: 4.0,
-                                                            
-                                                            maxLength: 255 ?? 250,
-                                                            
-                                                            label: AppLocalizations.of(context).lookUpValue(context, 'City'),
-                                                            icon: Icon(getIconByString('text_fields')),
-                                                            inCard: true,
-                                                            initialValue: targetStore.city,
-                                                            
-                                                            onChanged: (value) => targetStore.setCity(value.toString()),
-                                                                onBlur: () {
-                                                                    if (pageConfig.postCityChanged != null) {
-                                                                        pageConfig.postCityChanged(targetStore.city, pageStore: pageStore, targetStore: targetStore);
-                                                                    }
-                                                                },
-                                                        )
-                                                    ),
-                                                    
-                                                    
-                                                    JudoSpacer(
-                                                        col: 2.0,
-                                                        
-                                                    ),
-                                                    
-                                                ],
-                                            ),
-                                        
-
-                                        JudoRow(
-                                                
-                                                
-                                                
-                                                col: 8.0,
-                                                row: 1.0,
-                                                
-                                                children: [
-                                                    
-                                                    JudoSpacer(
-                                                        col: 2.0,
-                                                        
-                                                    ),
-                                                    
-
-                                                    Observer(
-                                                        builder: (_) => JudoNumericInput(
-                                                            key: inputWidgetKeyMap['sum'],
-                                                            errorMessage: pageStore.validationAttributeErrorMessageMap['sum'].message,
-                                                            col: 4.0,
-                                                            
-                                                            inCard: true,
-                                                            
-                                                            label: AppLocalizations.of(context).lookUpValue(context, 'Sum'),
-                                                            icon: Icon(getIconByString('dialpad')),
-                                                            initialValue: targetStore.sum?.toString(),
-                                                            
-                                                            onChanged: (value) => targetStore.setSum(int.parse(value)),
-                                                                onBlur: () {
-                                                                    if (pageConfig.postSumChanged != null) {
-                                                                        pageConfig.postSumChanged(targetStore.sum, pageStore: pageStore, targetStore: targetStore);
-                                                                    }
-                                                                },
-                                                        )
-                                                    ),
-                                                    
-                                                    
-                                                    JudoSpacer(
-                                                        col: 2.0,
-                                                        
-                                                    ),
-                                                    
-                                                ],
-                                            ),
-                                        
-                                                ],
-                                            ),
-                                        
-                                                ],
-                                            ),
-                                        
-                                    ],
-                                ),
-                        ]
-                    ),
-                )
-            ]
-        ),
-    );
+                          JudoSpacer(
+                            col: 2.0,
+                          ),
+                          Observer(
+                              builder: (_) => JudoInputText(
+                                    key: inputWidgetKeyMap['city'],
+                                    errorMessage: pageStore.validationAttributeErrorMessageMap['city'].message,
+                                    col: 4.0,
+                                    maxLength: 255 ?? 250,
+                                    label: AppLocalizations.of(context).lookUpValue(context, 'City'),
+                                    icon: Icon(getIconByString('text_fields')),
+                                    inCard: true,
+                                    initialValue: targetStore.city,
+                                    onChanged: (value) => targetStore.setCity(value.toString()),
+                                    onBlur: () {
+                                      if (pageConfig.postCityChanged != null) {
+                                        pageConfig.postCityChanged(targetStore.city, pageStore: pageStore, targetStore: targetStore);
+                                      }
+                                    },
+                                  )),
+                          JudoSpacer(
+                            col: 2.0,
+                          ),
+                        ],
+                      ),
+                      JudoRow(
+                        col: 8.0,
+                        row: 1.0,
+                        children: [
+                          JudoSpacer(
+                            col: 2.0,
+                          ),
+                          Observer(
+                              builder: (_) => JudoNumericInput(
+                                    key: inputWidgetKeyMap['sum'],
+                                    errorMessage: pageStore.validationAttributeErrorMessageMap['sum'].message,
+                                    col: 4.0,
+                                    inCard: true,
+                                    label: AppLocalizations.of(context).lookUpValue(context, 'Sum'),
+                                    icon: Icon(getIconByString('dialpad')),
+                                    initialValue: targetStore.sum?.toString(),
+                                    onChanged: (value) => targetStore.setSum(int.parse(value)),
+                                    onBlur: () {
+                                      if (pageConfig.postSumChanged != null) {
+                                        pageConfig.postSumChanged(targetStore.sum, pageStore: pageStore, targetStore: targetStore);
+                                      }
+                                    },
+                                  )),
+                          JudoSpacer(
+                            col: 2.0,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ]),
+      )
+    ]),
+  );
 }

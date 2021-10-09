@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -38,35 +37,34 @@ class NavigationService {
 
   static Future<PageNavigation> whereToGo(PageNavigation pageNavigation, [Object target, Object owner]) async {
     NavigationState navigationState = locator<NavigationState>();
-    if(pageNavigation == null) return null;
+    if (pageNavigation == null) return null;
 
-    if(pageNavigation.pageType == PageType.View) {
-        if (target == null) {
-            if (pageNavigation.crudFunctions[Crud.Read] != null) {
-                var result = await pageNavigation.crudFunctions[Crud.Read]();
-                if (result != null) {
-                    pageNavigation.targetStore = result;
-                    return pageNavigation;
-                }
-            }
+    if (pageNavigation.pageType == PageType.View) {
+      if (target == null) {
+        if (pageNavigation.crudFunctions[Crud.Read] != null) {
+          var result = await pageNavigation.crudFunctions[Crud.Read]();
+          if (result != null) {
+            pageNavigation.targetStore = result;
+            return pageNavigation;
+          }
         }
-        return pageNavigation.createPage;
+      }
+      return pageNavigation.createPage;
     }
 
-    if(pageNavigation.pageType == PageType.Create) {
-        if(target != null) {
-            if (pageNavigation.crudFunctions[Crud.Create] != null) {
-                var result = await pageNavigation.crudFunctions[Crud.Create](target);
-                if (result != null) {
-                    navigationState.navigateTo(pageNavigation.viewPage.route);
-                    return pageNavigation.viewPage;
-                }
-            }
+    if (pageNavigation.pageType == PageType.Create) {
+      if (target != null) {
+        if (pageNavigation.crudFunctions[Crud.Create] != null) {
+          var result = await pageNavigation.crudFunctions[Crud.Create](target);
+          if (result != null) {
+            navigationState.navigateTo(pageNavigation.viewPage.route);
+            return pageNavigation.viewPage;
+          }
         }
-        return pageNavigation.createPage;
+      }
+      return pageNavigation.createPage;
     }
 
     return null;
-
   }
 }

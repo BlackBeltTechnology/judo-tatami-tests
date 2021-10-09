@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -25,100 +24,98 @@ import 'package.dart';
 
 part 'settings.g.dart';
 
-class TestTransientRangeActorSettingsPageStore extends _TestTransientRangeActorSettingsPageStore
-with _$TestTransientRangeActorSettingsPageStore {}
+class TestTransientRangeActorSettingsPageStore extends _TestTransientRangeActorSettingsPageStore with _$TestTransientRangeActorSettingsPageStore {}
 
 abstract class _TestTransientRangeActorSettingsPageStore with Store {
-    @observable
-    String apiUrl = API_DEFAULT_BASE_URL;
+  @observable
+  String apiUrl = API_DEFAULT_BASE_URL;
 
-    @observable
-    bool loading = true;
+  @observable
+  bool loading = true;
 
-    @action
-    Future<void> loadApiUrl() async {
-        SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-        this.apiUrl = sharedPreferences.getString("apiUrl") ?? apiUrl;
-        loadFinished();
-    }
+  @action
+  Future<void> loadApiUrl() async {
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    this.apiUrl = sharedPreferences.getString("apiUrl") ?? apiUrl;
+    loadFinished();
+  }
 
-    @action
-    void setApiUrl(String apiUrl) {
+  @action
+  void setApiUrl(String apiUrl) {
     this.apiUrl = apiUrl;
-    }
+  }
 
-    @action
-    void loadFinished() {
+  @action
+  void loadFinished() {
     loading = false;
-    }
+  }
 }
 
 class TestTransientRangeActorSettingsPage extends StatefulWidget {
-    static const String title = 'Settings';
+  static const String title = 'Settings';
 
-    @override
-    _TestTransientRangeActorSettingsPageState createState() => _TestTransientRangeActorSettingsPageState();
+  @override
+  _TestTransientRangeActorSettingsPageState createState() => _TestTransientRangeActorSettingsPageState();
 }
 
 class _TestTransientRangeActorSettingsPageState extends State<TestTransientRangeActorSettingsPage> {
+  final TestTransientRangeActorSettingsPageStore store = TestTransientRangeActorSettingsPageStore();
 
-    final TestTransientRangeActorSettingsPageStore store = TestTransientRangeActorSettingsPageStore();
+  _TestTransientRangeActorSettingsPageState() {
+    final navigation = locator<NavigationState>();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      navigation.setCurrentTitle(AppLocalizations.of(context).lookUpValue(context, TestTransientRangeActorSettingsPage.title));
+    });
+    store.loadApiUrl();
+  }
 
-    _TestTransientRangeActorSettingsPageState()  {
-        final navigation = locator<NavigationState>();
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-            navigation.setCurrentTitle(AppLocalizations.of(context).lookUpValue(context, TestTransientRangeActorSettingsPage.title));
-        });
-        store.loadApiUrl();
-    }
+  @override
+  Widget build(BuildContext context) {
+    final navigation = locator<NavigationState>();
 
-    @override
-    Widget build(BuildContext context) {
-        final navigation = locator<NavigationState>();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            JudoButton(
+              col: 1,
+              onPressed: () => navigation.close(),
+              label: AppLocalizations.of(context).lookUpValue(context, 'Back'),
+              icon: Icon(Icons.arrow_back_ios),
+            ),
+            JudoButton(
+              col: 1,
+              onPressed: () async {
+                SharedPreferences prefs = await SharedPreferences.getInstance();
+                await prefs.setString('apiUrl', store.apiUrl);
 
-        return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                            Row(
-                                children: [
-                                    JudoButton(
-                                        col: 1,
-                                        onPressed: () => navigation.close(),
-                                        label: AppLocalizations.of(context).lookUpValue(context, 'Back'),
-                                        icon: Icon(Icons.arrow_back_ios),
-                                    ),
-                                    JudoButton(
-                                        col: 1,
-                                        onPressed: () async {
-                                            SharedPreferences prefs = await SharedPreferences.getInstance();
-                                            await prefs.setString('apiUrl', store.apiUrl);
-
-                                            JudoApiClient apiClient = locator<JudoApiClient>();
-                                            apiClient.getDio().options.baseUrl = store.apiUrl + API_RELATIVE_PATH;
-                                            navigation.close();
-                                        },
-                                        label: AppLocalizations.of(context).lookUpValue(context, 'Save'),
-                                        icon: Icon(Icons.save),
-                                    ),
-                        ],
+                JudoApiClient apiClient = locator<JudoApiClient>();
+                apiClient.getDio().options.baseUrl = store.apiUrl + API_RELATIVE_PATH;
+                navigation.close();
+              },
+              label: AppLocalizations.of(context).lookUpValue(context, 'Save'),
+              icon: Icon(Icons.save),
+            ),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Observer(
+              builder: (_) => store.loading
+                  ? JudoLoadingProgress()
+                  : JudoInputText(
+                      col: 4,
+                      icon: Icon(Icons.web),
+                      label: AppLocalizations.of(context).lookUpValue(context, 'API URL'),
+                      initialValue: store.apiUrl.toString(),
+                      onChanged: (value) => store.setApiUrl(value),
                     ),
-                    Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                            Observer(builder: (_) =>
-                                store.loading ?
-                                JudoLoadingProgress() :
-                                JudoInputText(
-                                    col: 4,
-                                    icon: Icon(Icons.web),
-                                    label: AppLocalizations.of(context).lookUpValue(context, 'API URL'),
-                                    initialValue: store.apiUrl.toString(),
-                                    onChanged: (value) => store.setApiUrl(value),
-                                ),
-                            ),
-                        ],
-                    ),
-                ],
-        );
-    }
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }

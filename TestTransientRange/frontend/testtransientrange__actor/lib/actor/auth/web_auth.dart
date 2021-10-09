@@ -14,7 +14,6 @@ import '../injector/injector.dart';
 import '../oauth.dart';
 import './auth.dart';
 
-
 class WebAuth implements Auth {
   static const AUTH_CODE_VERIFIER_KEY = "auth_code_verifier";
   static const AUTH_CODE_KEY = "auth_code";
@@ -33,7 +32,6 @@ class WebAuth implements Auth {
   bool isAuthenticationRequired() {
     return _securitySettings.clientId != null;
   }
-
 
   bool isLoggedIn() {
     return _authInfo.loggedIn;
@@ -121,11 +119,8 @@ class WebAuth implements Auth {
   Future<void> login() async {
     if (html.window.sessionStorage[AUTH_CODE_VERIFIER_KEY] == null || html.window.sessionStorage[AUTH_CODE_VERIFIER_KEY].isEmpty) {
       var auth = AppAuthWebPlugin();
-      var request = AuthorizationTokenRequest(
-          _securitySettings.clientId,
-          _calculateRedirectUri(),
-          issuer: _securitySettings.issuer,
-          scopes: [_securitySettings.defaultScopes]);
+      var request = AuthorizationTokenRequest(_securitySettings.clientId, _calculateRedirectUri(),
+          issuer: _securitySettings.issuer, scopes: [_securitySettings.defaultScopes]);
       await auth.authorizeAndExchangeCode(request);
     }
   }
@@ -149,7 +144,6 @@ class WebAuth implements Auth {
         _securitySettings = meta.security.first;
       }
       print("Security settings: $_securitySettings");
-
     } on ApiException catch (error) {
       print(error);
       throw error;
@@ -158,14 +152,12 @@ class WebAuth implements Auth {
 
   Future<String> _requestToken(String grantType) async {
     // print("authResponse: ${authResponse.authorizationCode}");
-    var tokenRequest = TokenRequest(
-        _securitySettings.clientId,
-        _calculateRedirectUri(),
+    var tokenRequest = TokenRequest(_securitySettings.clientId, _calculateRedirectUri(),
         scopes: [_securitySettings.defaultScopes],
         grantType: grantType,
         authorizationCode: html.window.sessionStorage[AUTH_CODE_KEY],
         codeVerifier: html.window.sessionStorage[AUTH_CODE_VERIFIER_KEY],
-        refreshToken: grantType == GRANT_REFRESH ? html.window.sessionStorage[AUTH_REFRESH_TOKEN_KEY]: null,
+        refreshToken: grantType == GRANT_REFRESH ? html.window.sessionStorage[AUTH_REFRESH_TOKEN_KEY] : null,
         issuer: _securitySettings.issuer);
 
     var token = await AppAuthWebPlugin.requestToken(tokenRequest).catchError((onError) {
@@ -181,7 +173,7 @@ class WebAuth implements Auth {
       html.window.sessionStorage[AUTH_ACCESS_TOKEN_KEY] = token.accessToken;
       html.window.sessionStorage[AUTH_ACCESS_TOKEN_EXPIRE] = token.accessTokenExpirationDateTime.toString();
       html.window.sessionStorage[AUTH_REFRESH_TOKEN_KEY] = token.refreshToken;
-      
+
       if (html.window.sessionStorage[APP_NAME_KEY] == null) {
         html.window.sessionStorage[APP_NAME_KEY] = APP_NAME;
       }

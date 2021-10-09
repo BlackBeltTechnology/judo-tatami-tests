@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -10,17 +9,16 @@
 
 part of actor.ui.pages.wall_shelf.fruits.view;
 
-
 typedef WallShelfFruitsViewPageBackAction = Future<void> Function({
-    NavigationState navigation,
-    WallShelfFruitsViewPageStore pageStore,
+  NavigationState navigation,
+  WallShelfFruitsViewPageStore pageStore,
 });
 
-typedef WallShelfFruitsViewPageExtendActions = List<Widget> Function(List<Widget> originalListOfActions, {
-    BuildContext context,
-    NavigationState navigation,
-    WallShelfFruitsViewPageStore pageStore,
-WallShelfStore ownerStore,
-        FruitInfoStore targetStore,
+typedef WallShelfFruitsViewPageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  WallShelfFruitsViewPageStore pageStore,
+  WallShelfStore ownerStore,
+  FruitInfoStore targetStore,
 });
-

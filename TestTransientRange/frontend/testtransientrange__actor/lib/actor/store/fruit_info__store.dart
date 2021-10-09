@@ -9,13 +9,10 @@
 
 part of actor.store;
 
-class FruitInfoStore extends _FruitInfoStore
-    with _$FruitInfoStore {
+class FruitInfoStore extends _FruitInfoStore with _$FruitInfoStore {
+  FruitInfoStore() : super();
 
-    FruitInfoStore() : super();
-
-    FruitInfoStore.clone(FruitInfoStore storeToClone) : super.clone(storeToClone);
-
+  FruitInfoStore.clone(FruitInfoStore storeToClone) : super.clone(storeToClone);
 }
 
 abstract class _FruitInfoStore with Store {
@@ -62,12 +59,12 @@ abstract class _FruitInfoStore with Store {
 
   // Relations
 
-
   // Attributes
   @action
   void setQuantity(int quantity) {
     this.quantity = quantity;
   }
+
   @action
   void setType(String type) {
     this.type = type;
@@ -75,27 +72,16 @@ abstract class _FruitInfoStore with Store {
 
   // Relations
 
-
   @override
   bool operator ==(Object other) =>
-    identical(this, other) ||
-    other is _FruitInfoStore &&
-        runtimeType == other.runtimeType &&
-        (
-          (
-            internal__signedIdentifier == other.internal__signedIdentifier &&
-            internal__signedIdentifier != null &&
-            other.internal__signedIdentifier != null
-          ) || (
-            internal__identifier == other.internal__identifier &&
-            internal__identifier != null &&
-            other.internal__identifier != null
-          ) || (
-            internal__referenceIdentifier == other.internal__referenceIdentifier &&
-            internal__referenceIdentifier != null &&
-            other.internal__referenceIdentifier != null
-          )
-        );
+      identical(this, other) ||
+      other is _FruitInfoStore &&
+          runtimeType == other.runtimeType &&
+          ((internal__signedIdentifier == other.internal__signedIdentifier && internal__signedIdentifier != null && other.internal__signedIdentifier != null) ||
+              (internal__identifier == other.internal__identifier && internal__identifier != null && other.internal__identifier != null) ||
+              (internal__referenceIdentifier == other.internal__referenceIdentifier &&
+                  internal__referenceIdentifier != null &&
+                  other.internal__referenceIdentifier != null));
 
   @override
   int get hashCode => hash3(internal__signedIdentifier, internal__identifier, internal__referenceIdentifier);
@@ -108,15 +94,15 @@ abstract class _FruitInfoStore with Store {
     internal__updatable = storeToClone.internal__updatable ?? true;
     internal__deletable = storeToClone.internal__deletable ?? true;
 
-      quantity = storeToClone.quantity;
-      type = storeToClone.type;
+    quantity = storeToClone.quantity;
+    type = storeToClone.type;
 
     // Relations
   }
 
-    ////
+  ////
 
-    /*
+  /*
     @observable
     ObservableFuture<NorthwindServicesProductInfoStore> _northwindServicesProductInfoStoreFuture;
 

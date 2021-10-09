@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -20,19 +19,19 @@ import 'actor/app.dart';
 import 'actor/utilities/package.dart';
 
 void main() async {
-    JudoComponentCustomizer.set(new AppDesignCustomizer());
+  JudoComponentCustomizer.set(new AppDesignCustomizer());
 
-    configureDependencies();
+  configureDependencies();
 
-    var apiUrl = await UrlUtil.getApiUrl();
+  var apiUrl = await UrlUtil.getApiUrl();
 
-    // Call the meta data with no token refresh interceptor
-    JudoApiClient _apiClient = JudoApiClient(baseOptions: BaseOptions(baseUrl: apiUrl));
-    Auth _auth = Auth();
-    locator.registerSingleton<JudoApiClient>(_apiClient);
-    locator.registerSingleton<Auth>(_auth);
+  // Call the meta data with no token refresh interceptor
+  JudoApiClient _apiClient = JudoApiClient(baseOptions: BaseOptions(baseUrl: apiUrl));
+  Auth _auth = Auth();
+  locator.registerSingleton<JudoApiClient>(_apiClient);
+  locator.registerSingleton<Auth>(_auth);
 
-    await _auth.init(apiUrl);
+  await _auth.init(apiUrl);
 
-    runApp(TestTransientRangeActorApplication());
+  runApp(TestTransientRangeActorApplication());
 }

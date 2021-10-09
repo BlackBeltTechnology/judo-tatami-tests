@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -14,67 +13,67 @@ import '../guards/auth_guard.dart';
 import '../pages/package.dart';
 
 const List<AutoRoute> bookmarkableRoutes = [
-    CustomRoute(
-        path: '/testtransientrange-actor-windows-table',
-        page: ActorWindowsTablePage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
-    CustomRoute(
-        path: '/testtransientrange-actor-windows-view/:id',
-        page: ActorWindowsViewPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
+  CustomRoute(
+    path: '/testtransientrange-actor-windows-table',
+    page: ActorWindowsTablePage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientrange-actor-windows-view/:id',
+    page: ActorWindowsViewPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
 ];
 
 const List<AutoRoute> otherRoutes = [
-    CustomRoute(
-        initial: true,
-        path: '/',
-        page: ActorDashboardPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
-    CustomRoute(
-        path: '/testtransientrange-actor-windows-create',
-        page: ActorWindowsCreatePage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
-    CustomRoute(
-        path: '/testtransientrange-actor-windows-edit',
-        page: ActorWindowsUpdatePage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
-    CustomRoute(
-        path: '/testtransientrange-wallshelf-fruits-view',
-        page: WallShelfFruitsViewPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
-    CustomRoute(
-        path: '/testtransientrange-window-decorate-input',
-        page: WindowDecorateOperationInputPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-        guards: [AuthGuard],
-    ),
+  CustomRoute(
+    initial: true,
+    path: '/',
+    page: ActorDashboardPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientrange-actor-windows-create',
+    page: ActorWindowsCreatePage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientrange-actor-windows-edit',
+    page: ActorWindowsUpdatePage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientrange-wallshelf-fruits-view',
+    page: WallShelfFruitsViewPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
+  CustomRoute(
+    path: '/testtransientrange-window-decorate-input',
+    page: WindowDecorateOperationInputPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+    guards: [AuthGuard],
+  ),
 ];
 
 const List<AutoRoute> genericRoutes = [
-    CustomRoute(
-        page: TestTransientRangeActorSettingsPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-    ),
-    CustomRoute(
-        page: TestTransientRangeActorErrorPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-    ),
-    CustomRoute(
-        page: TestTransientRangeActorBlankPage,
-        transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-    ),
+  CustomRoute(
+    page: TestTransientRangeActorSettingsPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+  ),
+  CustomRoute(
+    page: TestTransientRangeActorErrorPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+  ),
+  CustomRoute(
+    page: TestTransientRangeActorBlankPage,
+    transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
+  ),
 ];
 
 const List<AutoRoute> allRoutes = [...bookmarkableRoutes, ...otherRoutes, ...genericRoutes];

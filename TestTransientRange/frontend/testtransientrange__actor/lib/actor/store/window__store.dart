@@ -9,13 +9,10 @@
 
 part of actor.store;
 
-class WindowStore extends _WindowStore
-    with _$WindowStore {
+class WindowStore extends _WindowStore with _$WindowStore {
+  WindowStore() : super();
 
-    WindowStore() : super();
-
-    WindowStore.clone(WindowStore storeToClone) : super.clone(storeToClone);
-
+  WindowStore.clone(WindowStore storeToClone) : super.clone(storeToClone);
 }
 
 abstract class _WindowStore with Store {
@@ -62,12 +59,12 @@ abstract class _WindowStore with Store {
 
   // Relations
 
-
   // Attributes
   @action
   void setCity(String city) {
     this.city = city;
   }
+
   @action
   void setSum(int sum) {
     this.sum = sum;
@@ -75,27 +72,16 @@ abstract class _WindowStore with Store {
 
   // Relations
 
-
   @override
   bool operator ==(Object other) =>
-    identical(this, other) ||
-    other is _WindowStore &&
-        runtimeType == other.runtimeType &&
-        (
-          (
-            internal__signedIdentifier == other.internal__signedIdentifier &&
-            internal__signedIdentifier != null &&
-            other.internal__signedIdentifier != null
-          ) || (
-            internal__identifier == other.internal__identifier &&
-            internal__identifier != null &&
-            other.internal__identifier != null
-          ) || (
-            internal__referenceIdentifier == other.internal__referenceIdentifier &&
-            internal__referenceIdentifier != null &&
-            other.internal__referenceIdentifier != null
-          )
-        );
+      identical(this, other) ||
+      other is _WindowStore &&
+          runtimeType == other.runtimeType &&
+          ((internal__signedIdentifier == other.internal__signedIdentifier && internal__signedIdentifier != null && other.internal__signedIdentifier != null) ||
+              (internal__identifier == other.internal__identifier && internal__identifier != null && other.internal__identifier != null) ||
+              (internal__referenceIdentifier == other.internal__referenceIdentifier &&
+                  internal__referenceIdentifier != null &&
+                  other.internal__referenceIdentifier != null));
 
   @override
   int get hashCode => hash3(internal__signedIdentifier, internal__identifier, internal__referenceIdentifier);
@@ -108,15 +94,15 @@ abstract class _WindowStore with Store {
     internal__updatable = storeToClone.internal__updatable ?? true;
     internal__deletable = storeToClone.internal__deletable ?? true;
 
-      city = storeToClone.city;
-      sum = storeToClone.sum;
+    city = storeToClone.city;
+    sum = storeToClone.sum;
 
     // Relations
   }
 
-    ////
+  ////
 
-    /*
+  /*
     @observable
     ObservableFuture<NorthwindServicesProductInfoStore> _northwindServicesProductInfoStoreFuture;
 

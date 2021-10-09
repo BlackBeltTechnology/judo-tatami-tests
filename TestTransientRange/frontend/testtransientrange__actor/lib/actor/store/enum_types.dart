@@ -14,30 +14,30 @@ T enumFromString<T>(List<T> values, String value) {
 }
 
 enum TypesSize {
-    small,
-    medium,
-    large,
+  small,
+  medium,
+  large,
 }
 enum EnumerationOperation {
-    equals,
-    notEquals,
+  equals,
+  notEquals,
 }
 enum NumericOperation {
-    lessThan,
-    greaterThan,
-    lessOrEqual,
-    greaterOrEqual,
-    equal,
-    notEqual,
+  lessThan,
+  greaterThan,
+  lessOrEqual,
+  greaterOrEqual,
+  equal,
+  notEqual,
 }
 enum StringOperation {
-    lessThan,
-    greaterThan,
-    lessOrEqual,
-    greaterOrEqual,
-    equal,
-    notEqual,
-    matches,
-    contain,
-    beginWith,
+  lessThan,
+  greaterThan,
+  lessOrEqual,
+  greaterOrEqual,
+  equal,
+  notEqual,
+  matches,
+  contain,
+  beginWith,
 }

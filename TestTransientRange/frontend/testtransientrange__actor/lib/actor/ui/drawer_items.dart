@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -14,14 +13,12 @@ import 'package:test_transient_range/actor/ui/routes/router.gr.dart';
 import 'package:test_transient_range/actor/utilities/package.dart';
 import 'package:test_transient_range/actor/l10n/app_localizations.dart';
 
-
 class TestTransientRangeActorNavigationItems {
-    static List<NavigationItem> navigationItems = [
-            NavigationItem(
-                    route: Routes.actorWindowsTablePage,
-                    title: 'Menu',
-                items: [
-                ],
-            ),
-    ];
+  static List<NavigationItem> navigationItems = [
+    NavigationItem(
+      route: Routes.actorWindowsTablePage,
+      title: 'Menu',
+      items: [],
+    ),
+  ];
 }

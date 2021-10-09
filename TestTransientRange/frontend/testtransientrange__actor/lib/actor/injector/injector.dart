@@ -14,8 +14,8 @@ import 'package:test_transient_range/actor/injector/injector.config.dart';
 final locator = GetIt.instance;
 
 @InjectableInit(
-    initializerName: r'$initGetIt', // default
-    preferRelativeImports: true, // default
-    asExtension: false, // default
+  initializerName: r'$initGetIt', // default
+  preferRelativeImports: true, // default
+  asExtension: false, // default
 )
 void configureDependencies() => $initGetIt(locator);

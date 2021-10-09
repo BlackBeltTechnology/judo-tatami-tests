@@ -6,20 +6,12 @@
 // Overwrite: true
 // Template name: flutter/lib/repositories/repository_access_point.dart.hbs
 // Application: TestTransientRange::Actor//
-// 
-//    Relation TestTransientRange::Actor.windows (TestTransientRange::Window) behaviours:  LIST  CREATE  VALIDATE_CREATE  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE 
-//    TransferObject: TestTransientRange::Window behaviours:  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE  TEMPLATE 
-// 
+//
+//    Relation TestTransientRange::Actor.windows (TestTransientRange::Window) behaviours:  LIST  CREATE  VALIDATE_CREATE  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE
+//    TransferObject: TestTransientRange::Window behaviours:  REFRESH  UPDATE  VALIDATE_UPDATE  DELETE  TEMPLATE
+//
 
 part of actor.repository;
 
 @lazySingleton
-class ActorRepository with 
-ActorRepositoryForWindows, 
-WallShelfRepositoryForFruits ,  
-FruitInfoRepository,
-WallShelfRepository,
-WindowRepository
- {
-
-}
+class ActorRepository with ActorRepositoryForWindows, WallShelfRepositoryForFruits, FruitInfoRepository, WallShelfRepository, WindowRepository {}

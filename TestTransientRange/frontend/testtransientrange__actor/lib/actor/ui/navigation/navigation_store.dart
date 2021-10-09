@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -20,9 +19,8 @@ part 'navigation_store.g.dart';
 class NavigationStore extends _NavigationStore with _$NavigationStore {}
 
 abstract class _NavigationStore with Store {
-    ActorRepository _actorRepository = locator<ActorRepository>();
+  ActorRepository _actorRepository = locator<ActorRepository>();
 
-    @observable
-    String errorMessage;
-
+  @observable
+  String errorMessage;
 }

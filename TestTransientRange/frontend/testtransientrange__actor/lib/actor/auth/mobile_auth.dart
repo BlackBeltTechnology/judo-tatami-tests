@@ -8,7 +8,6 @@ class MobileAuth implements Auth {
     return false;
   }
 
-
   bool isAuthorized() {
     return false;
   }
@@ -24,7 +23,7 @@ class MobileAuth implements Auth {
   Future<String> getAccessToken() async {
     return Future.delayed(
       Duration(seconds: 0),
-          () => '',
+      () => '',
     );
   }
 

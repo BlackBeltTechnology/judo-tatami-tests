@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -19,9 +18,8 @@ class AuthInfoStore extends _AuthInfoStore with _$AuthInfoStore {
 }
 
 abstract class _AuthInfoStore with Store {
-
   @observable
-  bool authenticated ;
+  bool authenticated;
 
   @observable
   String userName;
@@ -56,9 +54,7 @@ abstract class _AuthInfoStore with Store {
   void setIsPrincipalAllowed(bool allowed) {
     this.isPrincipalAllowed = allowed;
   }
-
 }
-
 
 Map<String, dynamic> parseJwt(String token) {
   final parts = token.split('.');

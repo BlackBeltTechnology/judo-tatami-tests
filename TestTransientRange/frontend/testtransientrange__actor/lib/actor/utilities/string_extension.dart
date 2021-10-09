@@ -1,11 +1,8 @@
 part of judo.utility;
 
 extension StringExtension on String {
-
   T toEnum<T>(List<T> values) {
-    return values.firstWhere(
-            (e) => e.toString().toLowerCase().split(".").last == '$this'.toLowerCase(),
-        orElse: () => null); //return null if not found
+    return values.firstWhere((e) => e.toString().toLowerCase().split(".").last == '$this'.toLowerCase(), orElse: () => null); //return null if not found
   }
 
   String capitalize() {
@@ -15,5 +12,4 @@ extension StringExtension on String {
   String uncapitalize() {
     return "${this[0].toLowerCase()}${this.substring(1)}";
   }
-
 }

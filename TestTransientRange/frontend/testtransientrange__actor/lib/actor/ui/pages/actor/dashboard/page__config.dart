@@ -1,6 +1,6 @@
 part of actor.ui.pages.actor.dashboard;
 
 class ActorDashboardConfig {
-    ActorDashboardPageBackAction backAction;
-    ActorDashboardPageExtendActions extendActions;
+  ActorDashboardPageBackAction backAction;
+  ActorDashboardPageExtendActions extendActions;
 }

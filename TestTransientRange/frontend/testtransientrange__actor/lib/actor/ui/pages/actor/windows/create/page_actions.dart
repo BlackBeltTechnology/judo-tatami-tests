@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,82 +10,62 @@
 part of actor.ui.pages.actor.windows.create;
 
 class ActorWindowsCreatePageActions extends PageActions {
+  NavigationState navigation;
 
-    NavigationState navigation;
+  final WindowStore targetStore;
+  final ActorWindowsCreatePageStore pageStore;
+  final ActorWindowsCreateConfig pageConfig;
 
-        
-            final WindowStore targetStore;
-            final ActorWindowsCreatePageStore pageStore;
-            final ActorWindowsCreateConfig pageConfig;
-        
-            ActorWindowsCreatePageActions(this.navigation, this.targetStore, this.pageStore, this.pageConfig);
+  ActorWindowsCreatePageActions(this.navigation, this.targetStore, this.pageStore, this.pageConfig);
 
-    List<Widget> getActions(BuildContext context) {
-        List<Widget> list = [];
+  List<Widget> getActions(BuildContext context) {
+    List<Widget> list = [];
 
-        list.add(JudoAppBarButton(
-            loadingState: pageStore.saveCreateActionLoadingState,
-            label: AppLocalizations.of(context).lookUpValue(context, 'Save'),
-            icon: Icon(getIconByString('save')),
-            disabled: pageStore.pageState.disabledByLoading || false
-                        
-            
-            
-            
-,
-            padding: EdgeInsets.symmetric(horizontal: 8.0),
-                onPressed:
-                                        () async {
-                        var res = await pageStore.validate(targetStore)
-                            .catchError((error) => ErrorHandler.showErrorSnack(
-                                context,
-                                error.message,
-                                validationAttributeErrorMessageMap: pageStore.validationAttributeErrorMessageMap
-                            ));
-                        if (res != null) {
-                            navigation.close(targetStore);
-                        }
-                    }
-,
-
-
-
-
-
-
-
-
-
-
-
-        ));
-        if (pageConfig.extendActions != null) {
-            return pageConfig.extendActions(list,
-                context: context,
-                navigation: navigation,
-                pageStore: pageStore,
-                    targetStore: targetStore,
-            );
+    list.add(JudoAppBarButton(
+      loadingState: pageStore.saveCreateActionLoadingState,
+      label: AppLocalizations.of(context).lookUpValue(context, 'Save'),
+      icon: Icon(getIconByString('save')),
+      disabled: pageStore.pageState.disabledByLoading || false,
+      padding: EdgeInsets.symmetric(horizontal: 8.0),
+      onPressed: () async {
+        var res = await pageStore.validate(targetStore).catchError(
+            (error) => ErrorHandler.showErrorSnack(context, error.message, validationAttributeErrorMessageMap: pageStore.validationAttributeErrorMessageMap));
+        if (res != null) {
+          navigation.close(targetStore);
         }
-
-        return list;
+      },
+    ));
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+        targetStore: targetStore,
+      );
     }
 
-    Widget getBackIcon(BuildContext context) {
-        return JudoAppBarButton(
-            padding: EdgeInsets.only(right: 8.0),
-            icon: Icon(getIconByString('arrow_back'), color: Theme.of(context).colorScheme.secondary, size: 28,),
-            label: null,
-            outlined: true,
-            onPressed: () {
-    if (pageConfig.backAction != null) {
-        pageConfig.backAction(navigation: navigation, pageStore: pageStore);
-    } else {
-        navigation.close();
-    }
-}
-,
-            disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
-        );
-    }
+    return list;
+  }
+
+  Widget getBackIcon(BuildContext context) {
+    return JudoAppBarButton(
+      padding: EdgeInsets.only(right: 8.0),
+      icon: Icon(
+        getIconByString('arrow_back'),
+        color: Theme.of(context).colorScheme.secondary,
+        size: 28,
+      ),
+      label: null,
+      outlined: true,
+      onPressed: () {
+        if (pageConfig.backAction != null) {
+          pageConfig.backAction(navigation: navigation, pageStore: pageStore);
+        } else {
+          navigation.close();
+        }
+      },
+      disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
+    );
+  }
 }

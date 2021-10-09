@@ -12,16 +12,11 @@
 //   Relation target: TestTransientRange::FruitInfo
 //   Access: false
 //
-//    Relation: TestTransientRange::WallShelf.fruits (TestTransientRange::FruitInfo) behaviours:  RANGE  REFRESH 
-//    TransferObject: TestTransientRange::FruitInfo behaviours:  REFRESH 
+//    Relation: TestTransientRange::WallShelf.fruits (TestTransientRange::FruitInfo) behaviours:  RANGE  REFRESH
+//    TransferObject: TestTransientRange::FruitInfo behaviours:  REFRESH
 
 part of actor.repository;
 
 class WallShelfRepositoryForFruits {
-
-
-
-
-
   // Target relations
 }

@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -10,26 +9,19 @@
 
 part of actor.ui.pages.actor.windows.create;
 
-
 typedef ActorWindowsCreatePageBackAction = Future<void> Function({
-    NavigationState navigation,
-    ActorWindowsCreatePageStore pageStore,
+  NavigationState navigation,
+  ActorWindowsCreatePageStore pageStore,
 });
 
-typedef ActorWindowsCreatePageExtendActions = List<Widget> Function(List<Widget> originalListOfActions, {
-    BuildContext context,
-    NavigationState navigation,
-    ActorWindowsCreatePageStore pageStore,
-        WindowStore targetStore,
+typedef ActorWindowsCreatePageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  ActorWindowsCreatePageStore pageStore,
+  WindowStore targetStore,
 });
 
-        typedef ActorWindowsCreatePostCityChanged = Function(dynamic value, {
-            ActorWindowsCreatePageStore pageStore,
-            WindowStore targetStore
-        });
+typedef ActorWindowsCreatePostCityChanged = Function(dynamic value, {ActorWindowsCreatePageStore pageStore, WindowStore targetStore});
 
-        typedef ActorWindowsCreatePostSumChanged = Function(dynamic value, {
-            ActorWindowsCreatePageStore pageStore,
-            WindowStore targetStore
-        });
-
+typedef ActorWindowsCreatePostSumChanged = Function(dynamic value, {ActorWindowsCreatePageStore pageStore, WindowStore targetStore});

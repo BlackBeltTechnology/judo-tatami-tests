@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -10,15 +9,14 @@
 
 part of actor.ui.pages.actor.windows.table;
 
-
 typedef ActorWindowsTablePageBackAction = Future<void> Function({
-    NavigationState navigation,
-    ActorWindowsTablePageStore pageStore,
+  NavigationState navigation,
+  ActorWindowsTablePageStore pageStore,
 });
 
-typedef ActorWindowsTablePageExtendActions = List<Widget> Function(List<Widget> originalListOfActions, {
-    BuildContext context,
-    NavigationState navigation,
-    ActorWindowsTablePageStore pageStore,
+typedef ActorWindowsTablePageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  ActorWindowsTablePageStore pageStore,
 });
-

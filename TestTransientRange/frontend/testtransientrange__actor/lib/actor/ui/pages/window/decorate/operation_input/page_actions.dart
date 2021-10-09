@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,46 +10,48 @@
 part of actor.ui.pages.window.decorate.operation_input;
 
 class WindowDecorateOperationInputPageActions extends PageActions {
+  NavigationState navigation;
 
-    NavigationState navigation;
+  final WallShelfStore targetStore;
+  final WindowDecorateOperationInputPageStore pageStore;
+  final WindowDecorateOperationInputConfig pageConfig;
 
-        
-            final WallShelfStore targetStore;
-            final WindowDecorateOperationInputPageStore pageStore;
-            final WindowDecorateOperationInputConfig pageConfig;
-        
-            WindowDecorateOperationInputPageActions(this.navigation, this.targetStore, this.pageStore, this.pageConfig);
+  WindowDecorateOperationInputPageActions(this.navigation, this.targetStore, this.pageStore, this.pageConfig);
 
-    List<Widget> getActions(BuildContext context) {
-        List<Widget> list = [];
+  List<Widget> getActions(BuildContext context) {
+    List<Widget> list = [];
 
-        if (pageConfig.extendActions != null) {
-            return pageConfig.extendActions(list,
-                context: context,
-                navigation: navigation,
-                pageStore: pageStore,
-                    targetStore: targetStore,
-            );
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+        targetStore: targetStore,
+      );
+    }
+
+    return list;
+  }
+
+  Widget getBackIcon(BuildContext context) {
+    return JudoAppBarButton(
+      padding: EdgeInsets.only(right: 8.0),
+      icon: Icon(
+        getIconByString('arrow_back'),
+        color: Theme.of(context).colorScheme.secondary,
+        size: 28,
+      ),
+      label: null,
+      outlined: true,
+      onPressed: () {
+        if (pageConfig.backAction != null) {
+          pageConfig.backAction(navigation: navigation, pageStore: pageStore);
+        } else {
+          navigation.close();
         }
-
-        return list;
-    }
-
-    Widget getBackIcon(BuildContext context) {
-        return JudoAppBarButton(
-            padding: EdgeInsets.only(right: 8.0),
-            icon: Icon(getIconByString('arrow_back'), color: Theme.of(context).colorScheme.secondary, size: 28,),
-            label: null,
-            outlined: true,
-            onPressed: () {
-    if (pageConfig.backAction != null) {
-        pageConfig.backAction(navigation: navigation, pageStore: pageStore);
-    } else {
-        navigation.close();
-    }
-}
-,
-            disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
-        );
-    }
+      },
+      disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
+    );
+  }
 }

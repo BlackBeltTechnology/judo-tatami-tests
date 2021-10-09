@@ -10,7 +10,6 @@
 part of actor.repository;
 
 class ActorRepositoryStoreMapper {
-
   // MAPPERS FOR FruitInfo
   static FruitInfoStore createFruitInfoStoreFromTestTransientRangeFruitInfo(dynamic fruitInfo) {
     if (fruitInfo == null) {
@@ -30,8 +29,8 @@ class ActorRepositoryStoreMapper {
     store.internal__deletable = fruitInfo['__deleteable'];
 
     // Attributes
-            store.quantity = fruitInfo['quantity'];
-            store.type = fruitInfo['type'];
+    store.quantity = fruitInfo['quantity'];
+    store.type = fruitInfo['type'];
     // Relations
   }
 
@@ -45,17 +44,15 @@ class ActorRepositoryStoreMapper {
   }
 
   static void mapFruitInfoStoreToTestTransientRangeFruitInfo(FruitInfoStore store, dynamic fruitInfo) {
-        fruitInfo['__identifier'] = store.internal__identifier;
-        fruitInfo['__signedIdentifier'] = store.internal__signedIdentifier;
-        fruitInfo['__referenceId'] = store.internal__referenceIdentifier;
+    fruitInfo['__identifier'] = store.internal__identifier;
+    fruitInfo['__signedIdentifier'] = store.internal__signedIdentifier;
+    fruitInfo['__referenceId'] = store.internal__referenceIdentifier;
 
     // Attributes
-            fruitInfo['quantity'] = store.quantity;
-            fruitInfo['type'] = store.type;
+    fruitInfo['quantity'] = store.quantity;
+    fruitInfo['type'] = store.type;
     // Relations
-
   }
-
 
   // For rangeable handling
 
@@ -69,8 +66,8 @@ class ActorRepositoryStoreMapper {
     optionalFruitInfo['__referenceId'] = store.internal__referenceIdentifier;
 
     // Attributes
-                optionalFruitInfo['quantity'] = store.quantity;
-                optionalFruitInfo['type'] = store.type;
+    optionalFruitInfo['quantity'] = store.quantity;
+    optionalFruitInfo['type'] = store.type;
 
     // Relations
     return optionalFruitInfo;
@@ -90,17 +87,17 @@ class ActorRepositoryStoreMapper {
   static void mapTestTransientRangeWallShelfToWallShelfStore(dynamic wallShelf, WallShelfStore store) {
     // Identifier
     // Attributes
-            if (wallShelf['size'] != null) {
-                store.size = enumFromString<TypesSize>(TypesSize.values, wallShelf['size']);
-            }
+    if (wallShelf['size'] != null) {
+      store.size = enumFromString<TypesSize>(TypesSize.values, wallShelf['size']);
+    }
     // Relations
-            if (wallShelf['fruits'] != null) {
-                      store.fruits.addAll(wallShelf['fruits'].map<FruitInfoStore>((fruitInfo) {
-                        var store = FruitInfoStore();
-                        mapTestTransientRangeFruitInfoToFruitInfoStore(fruitInfo, store);
-                        return store;
-                      }).toList());
-            }
+    if (wallShelf['fruits'] != null) {
+      store.fruits.addAll(wallShelf['fruits'].map<FruitInfoStore>((fruitInfo) {
+        var store = FruitInfoStore();
+        mapTestTransientRangeFruitInfoToFruitInfoStore(fruitInfo, store);
+        return store;
+      }).toList());
+    }
   }
 
   static dynamic createTestTransientRangeWallShelfFromWallShelfStore(WallShelfStore store) {
@@ -114,32 +111,30 @@ class ActorRepositoryStoreMapper {
 
   static void mapWallShelfStoreToTestTransientRangeWallShelf(WallShelfStore store, dynamic wallShelf) {
     // Attributes
-            if (store.size != null) {
-                wallShelf['size'] = store.size.toString().split('.').last;
-            }
+    if (store.size != null) {
+      wallShelf['size'] = store.size.toString().split('.').last;
+    }
     // Relations
-                if (store.fruits != null) {
-                          wallShelf['fruits'] = store.fruits.map<dynamic>(createTestTransientRangeFruitInfoFromFruitInfoStore).toList();
-                }
-
+    if (store.fruits != null) {
+      wallShelf['fruits'] = store.fruits.map<dynamic>(createTestTransientRangeFruitInfoFromFruitInfoStore).toList();
+    }
   }
 
-
   // For rangeable handling
-          static dynamic createTestTransientRangeExtensionGetRangeInputWallShelfFruitsFromWallShelfStore(WallShelfStore store) {
-            if (store == null) {
-              return null;
-            }
-            var wallShelf = {};
-            mapWallShelfStoreToTestTransientRangeExtensionGetRangeInputWallShelfFruits(wallShelf, store);
-            return wallShelf;
-          }
+  static dynamic createTestTransientRangeExtensionGetRangeInputWallShelfFruitsFromWallShelfStore(WallShelfStore store) {
+    if (store == null) {
+      return null;
+    }
+    var wallShelf = {};
+    mapWallShelfStoreToTestTransientRangeExtensionGetRangeInputWallShelfFruits(wallShelf, store);
+    return wallShelf;
+  }
 
-          static void mapWallShelfStoreToTestTransientRangeExtensionGetRangeInputWallShelfFruits(dynamic wallShelf, WallShelfStore store) {
-            var optionalWallShelf = createTestTransientRangeOptionalTransferobjecttypesWallShelf(store);
+  static void mapWallShelfStoreToTestTransientRangeExtensionGetRangeInputWallShelfFruits(dynamic wallShelf, WallShelfStore store) {
+    var optionalWallShelf = createTestTransientRangeOptionalTransferobjecttypesWallShelf(store);
 
-            wallShelf['owner'] = optionalWallShelf;
-          }
+    wallShelf['owner'] = optionalWallShelf;
+  }
 
   static dynamic createTestTransientRangeOptionalTransferobjecttypesWallShelf(WallShelfStore store) {
     if (store == null) {
@@ -147,14 +142,14 @@ class ActorRepositoryStoreMapper {
     }
     var optionalWallShelf = {};
     // Attributes
-                if (store.size != null) {
-                    optionalWallShelf['size'] = store.size.toString().split('.').last;
-                }
+    if (store.size != null) {
+      optionalWallShelf['size'] = store.size.toString().split('.').last;
+    }
 
     // Relations
-                if (store.fruits != null) {
-                        optionalWallShelf['fruits'] = store.fruits.map<dynamic>(createTestTransientRangeOptionalTransferobjecttypesFruitInfo).toList();
-                }
+    if (store.fruits != null) {
+      optionalWallShelf['fruits'] = store.fruits.map<dynamic>(createTestTransientRangeOptionalTransferobjecttypesFruitInfo).toList();
+    }
     return optionalWallShelf;
   }
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -178,8 +173,8 @@ class ActorRepositoryStoreMapper {
     store.internal__deletable = window['__deleteable'];
 
     // Attributes
-            store.city = window['city'];
-            store.sum = window['sum'];
+    store.city = window['city'];
+    store.sum = window['sum'];
     // Relations
   }
 
@@ -193,33 +188,32 @@ class ActorRepositoryStoreMapper {
   }
 
   static void mapWindowStoreToTestTransientRangeWindow(WindowStore store, dynamic window) {
-        window['__identifier'] = store.internal__identifier;
-        window['__signedIdentifier'] = store.internal__signedIdentifier;
-        window['__referenceId'] = store.internal__referenceIdentifier;
+    window['__identifier'] = store.internal__identifier;
+    window['__signedIdentifier'] = store.internal__signedIdentifier;
+    window['__referenceId'] = store.internal__referenceIdentifier;
 
     // Attributes
-            window['city'] = store.city;
-            window['sum'] = store.sum;
+    window['city'] = store.city;
+    window['sum'] = store.sum;
     // Relations
-
   }
 
-          static dynamic createTestTransientRangeWindowForCreateAndUpdateFromWindowStore(WindowStore store) {
-            var window = {};
-            mapWindowStoreToTestTransientRangeWindowForCreateAndUpdate(store, window);
-            return window;
-          }
+  static dynamic createTestTransientRangeWindowForCreateAndUpdateFromWindowStore(WindowStore store) {
+    var window = {};
+    mapWindowStoreToTestTransientRangeWindowForCreateAndUpdate(store, window);
+    return window;
+  }
 
-          static void mapWindowStoreToTestTransientRangeWindowForCreateAndUpdate(WindowStore store, dynamic window) {
-            // Identifier
-            window['__referenceId'] = store.internal__referenceIdentifier;
-            window['__signedIdentifier'] = store.internal__signedIdentifier;
+  static void mapWindowStoreToTestTransientRangeWindowForCreateAndUpdate(WindowStore store, dynamic window) {
+    // Identifier
+    window['__referenceId'] = store.internal__referenceIdentifier;
+    window['__signedIdentifier'] = store.internal__signedIdentifier;
 
-            // Attributes
-                            window['city'] = store.city;
-                            window['sum'] = store.sum;
-            // Relations
-          }
+    // Attributes
+    window['city'] = store.city;
+    window['sum'] = store.sum;
+    // Relations
+  }
 
   // For rangeable handling
 
@@ -233,8 +227,8 @@ class ActorRepositoryStoreMapper {
     optionalWindow['__referenceId'] = store.internal__referenceIdentifier;
 
     // Attributes
-                optionalWindow['city'] = store.city;
-                optionalWindow['sum'] = store.sum;
+    optionalWindow['city'] = store.city;
+    optionalWindow['sum'] = store.sum;
 
     // Relations
     return optionalWindow;

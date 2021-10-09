@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -39,15 +38,14 @@ import 'package:test_transient_range/actor/error/error_handler.dart';
 import 'package:test_transient_range/actor/l10n/app_localizations.dart';
 import 'package:test_transient_range/actor/error/error_message.dart';
 
-
 part 'package.g.dart';
 part 'page.dart';
 part 'page__config.dart';
 part 'page__config__typedefs.dart';
 part 'page_actions.dart';
 part 'sort_comparator.dart';
-      part 'dialogs/fruits.dart';
-      part 'dialogs/fruits__table.dart';
+part 'dialogs/fruits.dart';
+part 'dialogs/fruits__table.dart';
 
 part 'mobile/body.dart';
 part 'mobile/fruits__table.dart';

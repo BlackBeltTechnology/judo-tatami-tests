@@ -17,8 +17,8 @@ bool isFilterWidgetsBreakable(int numberOfColumns, int numberOfColumnsAfterFilte
   return numberOfColumnsAfterFilterHorizontal > 1 && numberOfColumns >= numberOfColumnsAfterFilterHorizontal;
 }
 
-List<Widget> getInputFilterWidgetsForDialog(BuildContext context, List<FilterStore> filterStoreList, Function getRangeAction,
-	int numberOfColumns, int numberOfColumnsAfterFilterHorizontal, PageState pageState) {
+List<Widget> getInputFilterWidgetsForDialog(BuildContext context, List<FilterStore> filterStoreList, Function getRangeAction, int numberOfColumns,
+    int numberOfColumnsAfterFilterHorizontal, PageState pageState) {
   if (isFilterWidgetsBreakable(numberOfColumns, numberOfColumnsAfterFilterHorizontal)) {
     return breakFilterWidgets(context, filterStoreList, getRangeAction, 2, pageState); // 2 is the number of filter widgets in a row
   } else {
@@ -26,8 +26,8 @@ List<Widget> getInputFilterWidgetsForDialog(BuildContext context, List<FilterSto
   }
 }
 
-List<Widget> getInputFilterWidgetsForTablePage(BuildContext context, List<FilterStore> filterStoreList, int layoutMaxCols,
- Function getAction, bool horizontal, PageState pageState) {
+List<Widget> getInputFilterWidgetsForTablePage(
+    BuildContext context, List<FilterStore> filterStoreList, int layoutMaxCols, Function getAction, bool horizontal, PageState pageState) {
   if (horizontal) {
     return getInputFilterWidgetsHorizontalForTablePage(context, filterStoreList, layoutMaxCols, getAction, pageState);
   } else {
@@ -35,7 +35,8 @@ List<Widget> getInputFilterWidgetsForTablePage(BuildContext context, List<Filter
   }
 }
 
-List<Widget> getInputFilterWidgetsHorizontalForTablePage(BuildContext context, List<FilterStore> filterStoreList, int layoutMaxCols, Function getAction, PageState pageState) {
+List<Widget> getInputFilterWidgetsHorizontalForTablePage(
+    BuildContext context, List<FilterStore> filterStoreList, int layoutMaxCols, Function getAction, PageState pageState) {
   int filtersPerRow;
   if (layoutMaxCols >= 12) {
     filtersPerRow = 3;
@@ -52,7 +53,7 @@ List<Widget> getInputFilterWidgetsHorizontalForTablePage(BuildContext context, L
 
 List<Widget> breakFilterWidgets(BuildContext context, List<FilterStore> filterStoreList, Function getAction, int filtersPerRow, PageState pageState) {
 // wrap filter widget components with row
-List<Widget> rowWrappedFilterWidgets = filterStoreList.map<Widget>((filterStore) {
+  List<Widget> rowWrappedFilterWidgets = filterStoreList.map<Widget>((filterStore) {
     return JudoRow(
       col: 1,
       children: [
@@ -62,19 +63,20 @@ List<Widget> rowWrappedFilterWidgets = filterStoreList.map<Widget>((filterStore)
         ),
         getFilterInputWidget(context: context, filterStore: filterStore, getAction: getAction),
         Padding(
-          padding: const EdgeInsets.only(top: 6), // it's necessary to be centered relative to the input
-          child: Observer(
-              builder: (_) => JudoButtonWidget(
-                                icon: Icon(Icons.close, color: Theme.of(context).colorScheme.secondary,),
-                                disabled: pageState.disabledByLoading || false,
-                                outlined: true,
-                                onPressed: () async {
-                                    filterStoreList.remove(filterStore);
-                                    await getAction();
-                                }
-                    )        )
-                )
-            ],
+            padding: const EdgeInsets.only(top: 6), // it's necessary to be centered relative to the input
+            child: Observer(
+                builder: (_) => JudoButtonWidget(
+                    icon: Icon(
+                      Icons.close,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    disabled: pageState.disabledByLoading || false,
+                    outlined: true,
+                    onPressed: () async {
+                      filterStoreList.remove(filterStore);
+                      await getAction();
+                    })))
+      ],
     );
   }).toList();
 
@@ -96,44 +98,38 @@ List<Widget> rowWrappedFilterWidgets = filterStoreList.map<Widget>((filterStore)
 }
 
 Widget getOperationsIconButton(BuildContext context, FilterStore filterStore, PageState pageState) {
-
-  switch(filterStore.filterType){
+  switch (filterStore.filterType) {
     case FilterType.string:
-        return iconDropDownWidget<StringOperation>(context, filterStore, StringOperation.values, pageState);
+      return iconDropDownWidget<StringOperation>(context, filterStore, StringOperation.values, pageState);
     case FilterType.numeric:
-        return iconDropDownWidget<NumericOperation>(context, filterStore, NumericOperation.values, pageState);
+      return iconDropDownWidget<NumericOperation>(context, filterStore, NumericOperation.values, pageState);
     case FilterType.enumeration:
-        return iconDropDownWidget<EnumerationOperation>(context, filterStore, EnumerationOperation.values, pageState);
+      return iconDropDownWidget<EnumerationOperation>(context, filterStore, EnumerationOperation.values, pageState);
     default:
       return Container();
   }
 }
 
-Map<T, JudoMenuItemData> getPopupMenuFilterOperationItems<T>(List<T> filterOperationList, Function getFilterOperationLabel,
-    FilterStore filterStore, BuildContext context) {
-    return Map<T, JudoMenuItemData>.fromIterable(filterOperationList,
-                key: (item) => item,
-                value: (item) => JudoMenuItemData(
-                        value: item,
-                        label: getFilterOperationLabel(item),
-                        onSelected: () {
-                            filterStore.setFilterOperation(item.toString().split('.').last);
-                            filterStore.setWidgetLabel(context);
-                        }
-                    )
-        );
+Map<T, JudoMenuItemData> getPopupMenuFilterOperationItems<T>(
+    List<T> filterOperationList, Function getFilterOperationLabel, FilterStore filterStore, BuildContext context) {
+  return Map<T, JudoMenuItemData>.fromIterable(filterOperationList,
+      key: (item) => item,
+      value: (item) => JudoMenuItemData(
+          value: item,
+          label: getFilterOperationLabel(item),
+          onSelected: () {
+            filterStore.setFilterOperation(item.toString().split('.').last);
+            filterStore.setWidgetLabel(context);
+          }));
 }
 
 Widget iconDropDownWidget<T>(BuildContext context, FilterStore filterStore, List<T> operationValues, PageState pageState) {
-        return Observer(
-            builder: (_) =>
-                JudoPopupButtonWidget(
-                    icon: filterStore.getOperationIcon,
-                    disabled: pageState.disabledByLoading || false,
-                    items: getPopupMenuFilterOperationItems(operationValues, (element) => AppLocalizations.of(context).lookUpValue(context, element.toString().split('.').last),
-                        filterStore, context)
-                )
-            );
+  return Observer(
+      builder: (_) => JudoPopupButtonWidget(
+          icon: filterStore.getOperationIcon,
+          disabled: pageState.disabledByLoading || false,
+          items: getPopupMenuFilterOperationItems(
+              operationValues, (element) => AppLocalizations.of(context).lookUpValue(context, element.toString().split('.').last), filterStore, context)));
 }
 
 Widget getFilterInputWidget({
@@ -141,18 +137,20 @@ Widget getFilterInputWidget({
   @required FilterStore filterStore,
   Function getAction,
   double col = 1,
-}){
-  switch(filterStore.filterType){
+}) {
+  switch (filterStore.filterType) {
     case FilterType.string:
-      return Observer(builder: (_) => JudoInputText(
-            col: col,
-            label: filterStore.widgetLabel,
-            onChanged: (value) => filterStore.setFilterValue(value),
-            onSubmitted: (_) => getAction(),
+      return Observer(
+        builder: (_) => JudoInputText(
+          col: col,
+          label: filterStore.widgetLabel,
+          onChanged: (value) => filterStore.setFilterValue(value),
+          onSubmitted: (_) => getAction(),
         ),
       );
     case FilterType.numeric:
-      return Observer(builder: (_) => JudoNumericInput(
+      return Observer(
+        builder: (_) => JudoNumericInput(
           col: col,
           label: filterStore.widgetLabel,
           onChanged: (value) => filterStore.setFilterValue(double.parse(value)),
@@ -160,7 +158,8 @@ Widget getFilterInputWidget({
         ),
       );
     case FilterType.date:
-      return Observer(builder: (_) => JudoDateInput(
+      return Observer(
+        builder: (_) => JudoDateInput(
           col: col,
           label: filterStore.widgetLabel,
           onChanged: (value) => filterStore.setFilterValue(value),
@@ -168,7 +167,8 @@ Widget getFilterInputWidget({
         ),
       );
     case FilterType.dateTime:
-      return Observer(builder: (_) => JudoDateTimeInput(
+      return Observer(
+        builder: (_) => JudoDateTimeInput(
           col: col,
           label: filterStore.widgetLabel,
           onChanged: (value) => filterStore.setFilterValue(value),
@@ -178,31 +178,27 @@ Widget getFilterInputWidget({
     case FilterType.boolean:
       return Observer(
           builder: (_) => JudoSwitch(
-              col: 1,
-              label: filterStore.widgetLabel,
-              initialValue: filterStore.filterValue,
-              onChanged: (value) {
-                filterStore.setFilterValue(value);
-                getAction();
-              },
-          )
-      );
+                col: 1,
+                label: filterStore.widgetLabel,
+                initialValue: filterStore.filterValue,
+                onChanged: (value) {
+                  filterStore.setFilterValue(value);
+                  getAction();
+                },
+              ));
     case FilterType.enumeration:
       return Observer(
           builder: (_) => JudoComboBox<dynamic>(
-              col: 1,
-              label: filterStore.widgetLabel,
-              onChanged: (value) {
-                filterStore.setFilterValue(value);
-                getAction();
-              },
-              items: filterStore.enumValues,
-              dropdownMenuShow: (value) => new DropdownMenuItem<dynamic>(
-                  value: value,
-                  child: Text(AppLocalizations.of(context).lookUpValue(context, value.toString().split('.').last))
-              ),
-          )
-      );
+                col: 1,
+                label: filterStore.widgetLabel,
+                onChanged: (value) {
+                  filterStore.setFilterValue(value);
+                  getAction();
+                },
+                items: filterStore.enumValues,
+                dropdownMenuShow: (value) => new DropdownMenuItem<dynamic>(
+                    value: value, child: Text(AppLocalizations.of(context).lookUpValue(context, value.toString().split('.').last))),
+              ));
     default:
       return Container();
   }

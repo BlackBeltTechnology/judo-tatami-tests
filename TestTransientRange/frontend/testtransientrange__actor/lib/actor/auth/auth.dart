@@ -2,19 +2,18 @@ import 'package:test_transient_range/actor/store/package.dart';
 
 import '../oauth.dart';
 import 'auth_stub.dart'
-  // ignore: uri_does_not_exist
-  if (dart.library.io) 'mobile_auth.dart'
-  // ignore: uri_does_not_exist
-  if (dart.library.html) 'web_auth.dart';
+    // ignore: uri_does_not_exist
+    if (dart.library.io) 'mobile_auth.dart'
+    // ignore: uri_does_not_exist
+    if (dart.library.html) 'web_auth.dart';
 
 abstract class Auth {
   /**
    * If App is anonymous or not.
    */
-  bool isAuthenticationRequired(){
+  bool isAuthenticationRequired() {
     return false;
   }
-
 
   bool isLoggedIn() {
     return false;
@@ -34,7 +33,7 @@ abstract class Auth {
   Future<String> getAccessToken() async {
     return Future.delayed(
       Duration(seconds: 0),
-          () => '',
+      () => '',
     );
   }
 

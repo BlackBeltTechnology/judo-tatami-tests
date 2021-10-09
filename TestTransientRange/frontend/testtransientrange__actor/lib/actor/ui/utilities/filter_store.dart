@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -10,9 +9,7 @@
 
 part of judo.ui.pages.utility;
 
-enum FilterType {
-    boolean, numeric, string, enumeration, date, dateTime
-}
+enum FilterType { boolean, numeric, string, enumeration, date, dateTime }
 
 class FilterStore extends _FilterStore with _$FilterStore {
   String attributeLabel;
@@ -40,7 +37,7 @@ abstract class _FilterStore with Store {
     this.attributeName = filterStore.attributeName;
     this.filterType = filterStore.filterType;
     if (filterStore.enumValues != null) {
-        this.enumValues = List.of(filterStore.enumValues);
+      this.enumValues = List.of(filterStore.enumValues);
     }
     this.filterOperation = filterStore.filterOperation;
     this.filterValue = filterStore.filterValue;
@@ -68,7 +65,8 @@ abstract class _FilterStore with Store {
   void setWidgetLabelRaw(String label) => widgetLabel = label;
 
   @action
-  void setWidgetLabel(BuildContext context) => widgetLabel = AppLocalizations.of(context).lookUpValue(context, attributeLabel) + ' ' + AppLocalizations.of(context).lookUpValue(context, filterOperation);
+  void setWidgetLabel(BuildContext context) => widgetLabel =
+      AppLocalizations.of(context).lookUpValue(context, attributeLabel) + ' ' + AppLocalizations.of(context).lookUpValue(context, filterOperation);
 
   @action
   void setFilterOperation(String filterOperation) => this.filterOperation = filterOperation;
@@ -86,7 +84,11 @@ abstract class _FilterStore with Store {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is _FilterStore && runtimeType == other.runtimeType && attributeName == other.attributeName  && filterValue == other.filterValue && filterOperation == other.filterOperation;
+      other is _FilterStore &&
+          runtimeType == other.runtimeType &&
+          attributeName == other.attributeName &&
+          filterValue == other.filterValue &&
+          filterOperation == other.filterOperation;
 
   @override
   int get hashCode => attributeName.hashCode;

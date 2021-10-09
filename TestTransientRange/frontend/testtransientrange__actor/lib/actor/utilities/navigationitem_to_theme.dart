@@ -21,27 +21,31 @@ Theme navigationItemToTheme(
   return _navigationItemToTheme(navigationItem, context, auth, navigationState, selected, setState);
 }
 
-Theme _navigationGroupToTheme(NavigationItem navigationItem, BuildContext context, Auth auth, NavigationState navigationState, String selected, Function setState) => Theme(
-  data: JudoComponentCustomizer.get().getMenuTheme(Theme.of(context)),
-  child: Column(
-    children: [
-      ListTile(
-        title: Text(
-            AppLocalizations.of(context).lookUpValue(context, navigationItem.title),
-            style: TextStyle(color: Theme.of(context).disabledColor),
-        ),
-        selected: false,
+Theme _navigationGroupToTheme(
+        NavigationItem navigationItem, BuildContext context, Auth auth, NavigationState navigationState, String selected, Function setState) =>
+    Theme(
+      data: JudoComponentCustomizer.get().getMenuTheme(Theme.of(context)),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              AppLocalizations.of(context).lookUpValue(context, navigationItem.title),
+              style: TextStyle(color: Theme.of(context).disabledColor),
+            ),
+            selected: false,
+          ),
+          Column(
+            children: (navigationItem.items != null && navigationItem.items.length > 0)
+                ? navigationItem.items.map((e) => _navigationItemToTheme(e, context, auth, navigationState, selected, setState)).toList()
+                : [],
+          ),
+        ],
       ),
-      Column(
-        children: (navigationItem.items != null && navigationItem.items.length > 0)
-            ? navigationItem.items.map((e) => _navigationItemToTheme(e, context, auth, navigationState, selected, setState)).toList()
-            : [],
-      ),
-    ],
-  ),
-);
+    );
 
-Theme _navigationItemToTheme(NavigationItem navigationItem, BuildContext context, Auth auth, NavigationState navigationState, String selected, Function setState) => Theme(
+Theme _navigationItemToTheme(
+        NavigationItem navigationItem, BuildContext context, Auth auth, NavigationState navigationState, String selected, Function setState) =>
+    Theme(
       data: JudoComponentCustomizer.get().getMenuTheme(Theme.of(context)),
       child: ListTile(
         leading: navigationItem.leading,

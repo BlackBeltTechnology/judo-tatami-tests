@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -15,7 +14,6 @@ import 'package:test_transient_range/actor/auth/auth.dart';
 import 'package:test_transient_range/actor/ui/routes/router.gr.dart' as router;
 
 class AuthGuard extends RouteGuard {
-
   @override
   Future<bool> canNavigate(ExtendedNavigatorState navigator, String routeName, Object arguments) async {
     var auth = locator<Auth>();
@@ -29,11 +27,10 @@ class AuthGuard extends RouteGuard {
 
   void _navigateToErrorPage(ExtendedNavigatorState navigation, String routeName) {
     navigation.push(router.Routes.testTransientRangeActorErrorPage,
-      arguments: router.TestTransientRangeActorErrorPageArguments(
-        icon: Icon(Icons.error_outline),
-        title: 'Unauthorized',
-        errorMessage: 'You don\'t have permission to access Page: $routeName!',
-      )
-    );
+        arguments: router.TestTransientRangeActorErrorPageArguments(
+          icon: Icon(Icons.error_outline),
+          title: 'Unauthorized',
+          errorMessage: 'You don\'t have permission to access Page: $routeName!',
+        ));
   }
 }

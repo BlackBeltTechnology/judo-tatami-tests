@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -16,27 +15,23 @@ import '../routes/router.gr.dart';
 
 @lazySingleton
 class NavigationRegistry {
-
   NavigationRegistry() {
     init();
   }
 
-  void init() {
-  }
+  void init() {}
 
-  PageNavigation getPageNavigationByRoute (String route) {
-    switch(route) {
-        default:
-            return null;
+  PageNavigation getPageNavigationByRoute(String route) {
+    switch (route) {
+      default:
+        return null;
     }
   }
 
   static Object pageNavigationArgumentObject({PageNavigation pageNavigation, Object target, Object owner}) {
-    switch(pageNavigation.route) {
-        default:
-            return null;
+    switch (pageNavigation.route) {
+      default:
+        return null;
     }
-
   }
-
 }

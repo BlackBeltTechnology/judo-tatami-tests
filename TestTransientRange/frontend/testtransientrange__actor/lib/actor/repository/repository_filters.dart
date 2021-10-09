@@ -11,42 +11,40 @@ part of actor.repository;
 
 typedef FilterCreator = dynamic Function(FilterStore filterStore);
 
-    enum filter_key {
-            Integer,
-            String,
-    }
+enum filter_key {
+  Integer,
+  String,
+}
 
-        TestTransientRangeExtensionFilterByInteger createFilterByInteger(FilterStore filterStore) {
-            TestTransientRangeExtensionFilterByInteger filter = TestTransientRangeExtensionFilterByInteger();
+TestTransientRangeExtensionFilterByInteger createFilterByInteger(FilterStore filterStore) {
+  TestTransientRangeExtensionFilterByInteger filter = TestTransientRangeExtensionFilterByInteger();
 
+  filter.value = filterStore.filterValue as int;
+  filter.operator_ =
+      filterStore.filterOperation.toEnum<TestTransientRangeExtensionFilterByIntegerOperatorEnum>(TestTransientRangeExtensionFilterByIntegerOperatorEnum.values);
 
+  return filter;
+}
 
-                    filter.value = filterStore.filterValue as int;
-                    filter.operator_ = filterStore.filterOperation.toEnum<TestTransientRangeExtensionFilterByIntegerOperatorEnum>(TestTransientRangeExtensionFilterByIntegerOperatorEnum.values);
+TestTransientRangeExtensionFilterByString createFilterByString(FilterStore filterStore) {
+  TestTransientRangeExtensionFilterByString filter = TestTransientRangeExtensionFilterByString();
 
-            return filter;
-        }
-        TestTransientRangeExtensionFilterByString createFilterByString(FilterStore filterStore) {
-            TestTransientRangeExtensionFilterByString filter = TestTransientRangeExtensionFilterByString();
+  if (filterStore.filterOperation == 'contain') {
+    filter.value = '%' + (filterStore.filterValue ?? '') + '%';
+    filter.operator_ = TestTransientRangeExtensionFilterByStringOperatorEnum.like;
+  } else if (filterStore.filterOperation == 'beginWith') {
+    filter.value = (filterStore.filterValue ?? '') + '%';
+    filter.operator_ = TestTransientRangeExtensionFilterByStringOperatorEnum.like;
+  } else {
+    filter.value = filterStore.filterValue as String;
+    filter.operator_ =
+        filterStore.filterOperation.toEnum<TestTransientRangeExtensionFilterByStringOperatorEnum>(TestTransientRangeExtensionFilterByStringOperatorEnum.values);
+  }
 
-                if (filterStore.filterOperation == 'contain') {
-                    filter.value = '%' + (filterStore.filterValue ?? '') + '%';
-                    filter.operator_ = TestTransientRangeExtensionFilterByStringOperatorEnum.like;
-                } else if (filterStore.filterOperation == 'beginWith') {
-                    filter.value = (filterStore.filterValue ?? '') + '%';
-                    filter.operator_ = TestTransientRangeExtensionFilterByStringOperatorEnum.like;
-                } else {
-                    filter.value = filterStore.filterValue as String;
-                    filter.operator_ = filterStore.filterOperation.toEnum<TestTransientRangeExtensionFilterByStringOperatorEnum>(TestTransientRangeExtensionFilterByStringOperatorEnum.values);
-                }
+  return filter;
+}
 
-
-
-            return filter;
-        }
-
-    const Map<filter_key, FilterCreator> repository_filters = {
-            filter_key.Integer: createFilterByInteger,
-            filter_key.String: createFilterByString,
-    };
-
+const Map<filter_key, FilterCreator> repository_filters = {
+  filter_key.Integer: createFilterByInteger,
+  filter_key.String: createFilterByString,
+};

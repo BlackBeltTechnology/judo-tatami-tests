@@ -19,47 +19,39 @@ class User extends StatelessWidget {
         Image(width: 64, height: 64, image: AssetImage('assets/ninja.png')),
         Padding(
           padding: const EdgeInsets.only(left: 16.0),
-          child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                authInfo.userName != null
-                    ? Padding(
-                      padding: const EdgeInsets.all(2.0),
-                      child: Observer(
-                          builder: (_) => Text(
-                            authInfo.userName,
-                            style: JudoComponentCustomizer.get()
-                                .getUserNameTextStyle(theme),
-                          ),
-                        ),
-                    )
-                    : Container(),
-                authInfo.email != null
-                    ? Padding(
-                  padding: const EdgeInsets.all(2.0),
-                      child: Observer(
-                          builder: (_) => Text(
-                            authInfo.email,
-                            style: authInfo.userName != null
-                                ? JudoComponentCustomizer.get()
-                                    .getEmailTextStyle(theme)
-                                : JudoComponentCustomizer.get()
-                                    .getUserNameTextStyle(theme),
-                          ),
-                        ),
-                    )
-                    : Container(),
-                Padding(
-                  padding: const EdgeInsets.all(2.0),
-                  child: Text(
-                    AppLocalizations.of(context)
-                        .lookUpValue(context, 'actor'),
-                    style: JudoComponentCustomizer.get()
-                        .getActorNameTextStyle(theme),
-                  ),
-                ),
-              ]),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            authInfo.userName != null
+                ? Padding(
+                    padding: const EdgeInsets.all(2.0),
+                    child: Observer(
+                      builder: (_) => Text(
+                        authInfo.userName,
+                        style: JudoComponentCustomizer.get().getUserNameTextStyle(theme),
+                      ),
+                    ),
+                  )
+                : Container(),
+            authInfo.email != null
+                ? Padding(
+                    padding: const EdgeInsets.all(2.0),
+                    child: Observer(
+                      builder: (_) => Text(
+                        authInfo.email,
+                        style: authInfo.userName != null
+                            ? JudoComponentCustomizer.get().getEmailTextStyle(theme)
+                            : JudoComponentCustomizer.get().getUserNameTextStyle(theme),
+                      ),
+                    ),
+                  )
+                : Container(),
+            Padding(
+              padding: const EdgeInsets.all(2.0),
+              child: Text(
+                AppLocalizations.of(context).lookUpValue(context, 'actor'),
+                style: JudoComponentCustomizer.get().getActorNameTextStyle(theme),
+              ),
+            ),
+          ]),
         )
       ],
     );

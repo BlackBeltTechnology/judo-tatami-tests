@@ -9,13 +9,10 @@
 
 part of actor.store;
 
-class WallShelfStore extends _WallShelfStore
-    with _$WallShelfStore {
+class WallShelfStore extends _WallShelfStore with _$WallShelfStore {
+  WallShelfStore() : super();
 
-    WallShelfStore() : super();
-
-    WallShelfStore.clone(WallShelfStore storeToClone) : super.clone(storeToClone);
-
+  WallShelfStore.clone(WallShelfStore storeToClone) : super.clone(storeToClone);
 }
 
 abstract class _WallShelfStore with Store {
@@ -66,7 +63,6 @@ abstract class _WallShelfStore with Store {
   @observable
   var fruits = ObservableList<FruitInfoStore>();
 
-
   // Attributes
   @action
   void setSize(TypesSize size) {
@@ -80,28 +76,16 @@ abstract class _WallShelfStore with Store {
     this.fruits.addAll(fruits);
   }
 
-
-
   @override
   bool operator ==(Object other) =>
-    identical(this, other) ||
-    other is _WallShelfStore &&
-        runtimeType == other.runtimeType &&
-        (
-          (
-            internal__signedIdentifier == other.internal__signedIdentifier &&
-            internal__signedIdentifier != null &&
-            other.internal__signedIdentifier != null
-          ) || (
-            internal__identifier == other.internal__identifier &&
-            internal__identifier != null &&
-            other.internal__identifier != null
-          ) || (
-            internal__referenceIdentifier == other.internal__referenceIdentifier &&
-            internal__referenceIdentifier != null &&
-            other.internal__referenceIdentifier != null
-          )
-        );
+      identical(this, other) ||
+      other is _WallShelfStore &&
+          runtimeType == other.runtimeType &&
+          ((internal__signedIdentifier == other.internal__signedIdentifier && internal__signedIdentifier != null && other.internal__signedIdentifier != null) ||
+              (internal__identifier == other.internal__identifier && internal__identifier != null && other.internal__identifier != null) ||
+              (internal__referenceIdentifier == other.internal__referenceIdentifier &&
+                  internal__referenceIdentifier != null &&
+                  other.internal__referenceIdentifier != null));
 
   @override
   int get hashCode => hash3(internal__signedIdentifier, internal__identifier, internal__referenceIdentifier);
@@ -114,7 +98,7 @@ abstract class _WallShelfStore with Store {
     internal__updatable = storeToClone.internal__updatable ?? true;
     internal__deletable = storeToClone.internal__deletable ?? true;
 
-      size = storeToClone.size;
+    size = storeToClone.size;
 
     // Relations
     if (storeToClone.fruits != null) {
@@ -124,9 +108,9 @@ abstract class _WallShelfStore with Store {
     }
   }
 
-    ////
+  ////
 
-    /*
+  /*
     @observable
     ObservableFuture<NorthwindServicesProductInfoStore> _northwindServicesProductInfoStoreFuture;
 

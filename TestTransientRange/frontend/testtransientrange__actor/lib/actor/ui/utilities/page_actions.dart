@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,16 +10,14 @@
 part of judo.ui.pages.utility;
 
 class PageActions {
+  PageActions();
 
-    PageActions();
+  List<Widget> getActions(BuildContext context) {
+    List<Widget> list = [];
+    return list;
+  }
 
-    List<Widget> getActions(BuildContext context) {
-        List<Widget> list = [];
-        return list;
-    }
-
-    Widget getBackIcon(BuildContext context) {
-        return null;
-    }
-
+  Widget getBackIcon(BuildContext context) {
+    return null;
+  }
 }

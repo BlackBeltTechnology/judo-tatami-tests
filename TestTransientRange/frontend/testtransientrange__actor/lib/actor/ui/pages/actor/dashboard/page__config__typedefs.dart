@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -10,15 +9,14 @@
 
 part of actor.ui.pages.actor.dashboard;
 
-
 typedef ActorDashboardPageBackAction = Future<void> Function({
-    NavigationState navigation,
-    ActorDashboardPageStore pageStore,
+  NavigationState navigation,
+  ActorDashboardPageStore pageStore,
 });
 
-typedef ActorDashboardPageExtendActions = List<Widget> Function(List<Widget> originalListOfActions, {
-    BuildContext context,
-    NavigationState navigation,
-    ActorDashboardPageStore pageStore,
+typedef ActorDashboardPageExtendActions = List<Widget> Function(
+  List<Widget> originalListOfActions, {
+  BuildContext context,
+  NavigationState navigation,
+  ActorDashboardPageStore pageStore,
 });
-

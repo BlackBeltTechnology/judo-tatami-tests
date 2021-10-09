@@ -1,4 +1,3 @@
-
 //////////////////////////////////////////////////////////////////////////////
 // G E N E R A T E D    C L A S S
 // ------------------------------
@@ -11,76 +10,60 @@
 part of actor.ui.pages.wall_shelf.fruits.view;
 
 class WallShelfFruitsViewPageActions extends PageActions {
+  NavigationState navigation;
 
-    NavigationState navigation;
+  final FruitInfoStore targetStore;
+  final WallShelfStore ownerStore;
+  final WallShelfFruitsViewPageStore pageStore;
+  final WallShelfFruitsViewConfig pageConfig;
 
-        
-            final FruitInfoStore targetStore;
-            final WallShelfStore ownerStore;
-            final WallShelfFruitsViewPageStore pageStore;
-            final WallShelfFruitsViewConfig pageConfig;
-        
-            WallShelfFruitsViewPageActions(this.navigation, this.targetStore, this.ownerStore, this.pageStore, this.pageConfig);
+  WallShelfFruitsViewPageActions(this.navigation, this.targetStore, this.ownerStore, this.pageStore, this.pageConfig);
 
-    List<Widget> getActions(BuildContext context) {
-        List<Widget> list = [];
+  List<Widget> getActions(BuildContext context) {
+    List<Widget> list = [];
 
-        list.add(JudoAppBarButton(
-            loadingState: pageStore.refreshActionLoadingState,
-            label: AppLocalizations.of(context).lookUpValue(context, 'Refresh'),
-            icon: Icon(getIconByString('refresh')),
-            disabled: pageStore.pageState.disabledByLoading || false
-                        
-            
-            
-            
-,
-            padding: EdgeInsets.symmetric(horizontal: 8.0),
-                onPressed:
+    list.add(JudoAppBarButton(
+      loadingState: pageStore.refreshActionLoadingState,
+      label: AppLocalizations.of(context).lookUpValue(context, 'Refresh'),
+      icon: Icon(getIconByString('refresh')),
+      disabled: pageStore.pageState.disabledByLoading || false,
+      padding: EdgeInsets.symmetric(horizontal: 8.0),
+      onPressed: () async {
+        await pageStore.refreshFruitInfo(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+      },
+    ));
+    if (pageConfig.extendActions != null) {
+      return pageConfig.extendActions(
+        list,
+        context: context,
+        navigation: navigation,
+        pageStore: pageStore,
+        ownerStore: ownerStore,
+        targetStore: targetStore,
+      );
+    }
 
+    return list;
+  }
 
-
-                                                () async {
-                                await pageStore.refreshFruitInfo(targetStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
-                            }
-,
-
-
-
-
-
-
-
-
-        ));
-        if (pageConfig.extendActions != null) {
-            return pageConfig.extendActions(list,
-                context: context,
-                navigation: navigation,
-                pageStore: pageStore,
-ownerStore: ownerStore,
-                    targetStore: targetStore,
-            );
+  Widget getBackIcon(BuildContext context) {
+    return JudoAppBarButton(
+      padding: EdgeInsets.only(right: 8.0),
+      icon: Icon(
+        getIconByString('arrow_back'),
+        color: Theme.of(context).colorScheme.secondary,
+        size: 28,
+      ),
+      label: null,
+      outlined: true,
+      onPressed: () {
+        if (pageConfig.backAction != null) {
+          pageConfig.backAction(navigation: navigation, pageStore: pageStore);
+        } else {
+          navigation.close();
         }
-
-        return list;
-    }
-
-    Widget getBackIcon(BuildContext context) {
-        return JudoAppBarButton(
-            padding: EdgeInsets.only(right: 8.0),
-            icon: Icon(getIconByString('arrow_back'), color: Theme.of(context).colorScheme.secondary, size: 28,),
-            label: null,
-            outlined: true,
-            onPressed: () {
-    if (pageConfig.backAction != null) {
-        pageConfig.backAction(navigation: navigation, pageStore: pageStore);
-    } else {
-        navigation.close();
-    }
-}
-,
-            disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
-        );
-    }
+      },
+      disabled: pageStore.pageState.disabledByLoading || navigation.stack.length == 0,
+    );
+  }
 }
