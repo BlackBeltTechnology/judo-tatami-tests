@@ -1,0 +1,1221 @@
+{
+  "@@last_modified": "2021-10-09T22:57:21.302355",
+  "_ACCESS95DENIED": "Access denied.",
+  "@_ACCESS95DENIED": {
+    "description": "Operation is not exposed to the given actor.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_ACCESS95DENIED95FOR95INSTANCE95OF95BOUND95OPERATION": "Access denied.",
+  "@_ACCESS95DENIED95FOR95INSTANCE95OF95BOUND95OPERATION": {
+    "description": "Instance of bound operation has type that is not exposed to the given actor. (Actor is resolved by access token that will be changed later to be defined by base path of JAX-RS application.)",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_ACCESS95DENIED95INVALID95TYPE": "Access denied.",
+  "@_ACCESS95DENIED95INVALID95TYPE": {
+    "description": "Mapped transfer object type of bound operation does not match type of signed identifier. User might call an operation by identifier of different representation (transfer object type) of the requested instance.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_ACCESS95TOKEN95EXPIRED": "Token expired.",
+  "@_ACCESS95TOKEN95EXPIRED": {
+    "description": "OAuth 2.0 access token expired, need to refresh it.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_API95URL": "API URL",
+  "@_API95URL": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_ATTRIBUTES": "ATTRIBUTES",
+  "@_ATTRIBUTES": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_AUTHENTICATED95ENTITY95NOT95FOUND": "User not exists or disabled.",
+  "@_AUTHENTICATED95ENTITY95NOT95FOUND": {
+    "description": "No user found in da\tase by claims returned in access token. User may deleted/disabled or application has been changed.",
+    "type": "text",
+    "placeholders": {
+      "actor": {}
+    }
+  },
+  "_AUTHENTICATION95REQUIRED": "Authentication required.",
+  "@_AUTHENTICATION95REQUIRED": {
+    "description": "OAuth 2.0 access token to call an operation is not sent or incorrect. The same services are exposed to all actors so token data (Client ID) is used to detect the client application so invalid access tokens (missing &quot;Bearer &quot; prefix, invalid content) are ignored (causing this fault).",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Add": "Add",
+  "@_Add": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Add32Filter": "Add Filter",
+  "@_Add32Filter": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Address": "Address",
+  "@_Address": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_All32Flowers": "All Flowers",
+  "@_All32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_All32Flowers32Label": "All Flowers Label",
+  "@_All32Flowers32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Any32Gnome": "Any Gnome",
+  "@_Any32Gnome": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Any32Gnome32Label": "Any Gnome Label",
+  "@_Any32Gnome32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_BOUND95OPERATION95INSTANCE95NOT95FOUND": "Not found.",
+  "@_BOUND95OPERATION95INSTANCE95NOT95FOUND": {
+    "description": "Instance of bound operation not found in database. It might be deleted.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Back": "Back",
+  "@_Back": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_CANCEL": "CANCEL",
+  "@_CANCEL": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_CONVERSION95FAILED": "Conversion failed.",
+  "@_CONVERSION95FAILED": {
+    "description": "Failed to convert attribute value to the expected type. Path expression is returned in location field.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "value": {}
+    }
+  },
+  "_Calendula": "Calendula",
+  "@_Calendula": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Colour": "Colour",
+  "@_Colour": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Create": "Create",
+  "@_Create": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Create32Bouquet": "Create Bouquet",
+  "@_Create32Bouquet": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Create32Bouquet32Plan": "Create Bouquet Plan",
+  "@_Create32Bouquet32Plan": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Create32Garden": "Create Garden",
+  "@_Create32Garden": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Daisies": "Daisies",
+  "@_Daisies": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Daisies32Label": "Daisies Label",
+  "@_Daisies32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Daisy": "Daisy",
+  "@_Daisy": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Damaged": "Damaged",
+  "@_Damaged": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Dandelion": "Dandelion",
+  "@_Dandelion": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Decorate32Garden": "Decorate Garden",
+  "@_Decorate32Garden": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Decoration": "Decoration",
+  "@_Decoration": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Decoration32Label": "Decoration Label",
+  "@_Decoration32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Delete": "Delete",
+  "@_Delete": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Delicate32Flowers": "Delicate Flowers",
+  "@_Delicate32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Delicate32Flowers32Label": "Delicate Flowers Label",
+  "@_Delicate32Flowers32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Delicate32flowers": "Delicate flowers",
+  "@_Delicate32flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Desired32Type": "Desired Type",
+  "@_Desired32Type": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Edit": "Edit",
+  "@_Edit": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Equipment": "Equipment",
+  "@_Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Equipment32Label": "Equipment Label",
+  "@_Equipment32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Extra32Gnome": "Extra Gnome",
+  "@_Extra32Gnome": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Extra32Gnome32Label": "Extra Gnome Label",
+  "@_Extra32Gnome32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_First32Working32Equipment": "First Working Equipment",
+  "@_First32Working32Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_First32Working32Equipment32Label": "First Working Equipment Label",
+  "@_First32Working32Equipment32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Flowers": "Flowers",
+  "@_Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Flowers32Label": "Flowers Label",
+  "@_Flowers32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form": "Form",
+  "@_Form": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Create32Garden": "Form - Create Garden",
+  "@_Form324532Create32Garden": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Florist32Info": "Form - Florist Info",
+  "@_Form324532Florist32Info": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Flower": "Form - Flower",
+  "@_Form324532Flower": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Garden32Info": "Form - Garden Info",
+  "@_Form324532Garden32Info": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Gardener32Info": "Form - Gardener Info",
+  "@_Form324532Gardener32Info": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Grow32Flowers": "Form - Grow Flowers",
+  "@_Form324532Grow32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Mown32The32Lawn": "Form - Mown The Lawn",
+  "@_Form324532Mown32The32Lawn": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Form324532Pick32Flowers": "Form - Pick Flowers",
+  "@_Form324532Pick32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Gnome": "Gnome",
+  "@_Gnome": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Gnome32Label": "Gnome Label",
+  "@_Gnome32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Group": "Group",
+  "@_Group": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Grow32Flowers": "Grow Flowers",
+  "@_Grow32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Hat32Colour": "Hat Colour",
+  "@_Hat32Colour": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_INTERNAL95SERVER95ERROR": "Internal server error.",
+  "@_INTERNAL95SERVER95ERROR": {
+    "description": "Internal server error that could not fix by user or client, need to analyze by JUDO developers.",
+    "type": "text",
+    "placeholders": {
+      "exception": {}
+    }
+  },
+  "_INVALID95CONTENT": "Invalid content.",
+  "@_INVALID95CONTENT": {
+    "description": "Content is invalid (collection instead of single value or unknown collection).",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_INVALID95IDENTIFIER": "Invalid identifier.",
+  "@_INVALID95IDENTIFIER": {
+    "description": "Signed identifier (signature) is invalid.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Id": "Id",
+  "@_Id": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Id32Number": "Id Number",
+  "@_Id32Number": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Last32Mowing32Date": "Last Mowing Date",
+  "@_Last32Mowing32Date": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Lawn": "Lawn",
+  "@_Lawn": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Lawn32Label": "Lawn Label",
+  "@_Lawn32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Login": "Login",
+  "@_Login": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Logout": "Logout",
+  "@_Logout": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_MAX95LENGTH95VALIDATION95FAILED": "Value is too long.",
+  "@_MAX95LENGTH95VALIDATION95FAILED": {
+    "description": "Length of value is greater than allowed by model.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "maxLength": {},
+      "value": {}
+    }
+  },
+  "_MISSING95IDENTIFIER95OF95BOUND95OPERATION": "Missing object ID of operation.",
+  "@_MISSING95IDENTIFIER95OF95BOUND95OPERATION": {
+    "description": "Missing signed identifier (HTTP header) of bound operation.",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_MISSING95REQUIRED95ATTRIBUTE": "Missing required attribute.",
+  "@_MISSING95REQUIRED95ATTRIBUTE": {
+    "description": "A required attribute (path expression is returned in location field) is missing from request.",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_MISSING95REQUIRED95PARAMETER": "Missing required parameter.",
+  "@_MISSING95REQUIRED95PARAMETER": {
+    "description": "A required single parameter (name is returned in location field) is missing from request.",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_MISSING95REQUIRED95RELATION": "Missing required relation.",
+  "@_MISSING95REQUIRED95RELATION": {
+    "description": "A required single relation (path expression is returned in location field) is missing from request.",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_Menu": "Menu",
+  "@_Menu": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Menu3250": "Menu 2",
+  "@_Menu3250": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Menu3251": "Menu 3",
+  "@_Menu3251": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_NOT95ACCEPTED95BY95RANGE": "Invalid reference.",
+  "@_NOT95ACCEPTED95BY95RANGE": {
+    "description": "Reference is not accepted because of range expression defined for the given relation.",
+    "type": "text",
+    "placeholders": {
+      "identifier": {},
+      "signedIdentifier": {}
+    }
+  },
+  "_NULL95ITEM95IS95NOT95SUPPORTED": "Null item is not supported.",
+  "@_NULL95ITEM95IS95NOT95SUPPORTED": {
+    "description": "Null item is not accepted as collection relation item.",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_NULL95PARAMETER95ITEM95IS95NOT95SUPPORTED": "Null item is not supported.",
+  "@_NULL95PARAMETER95ITEM95IS95NOT95SUPPORTED": {
+    "description": "Null item is not accepted as collection parameter item.",
+    "type": "text",
+    "placeholders": {
+      "feature": {}
+    }
+  },
+  "_Name": "Name",
+  "@_Name": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Neighbours": "Neighbours",
+  "@_Neighbours": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Neighbours32Label": "Neighbours Label",
+  "@_Neighbours32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Next": "Next",
+  "@_Next": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_No32results": "No results",
+  "@_No32results": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Ok": "Ok",
+  "@_Ok": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_One32Daisy": "One Daisy",
+  "@_One32Daisy": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_One32Daisy32Label": "One Daisy Label",
+  "@_One32Daisy32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Orchid": "Orchid",
+  "@_Orchid": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Origin": "Origin",
+  "@_Origin": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Origin32Label": "Origin Label",
+  "@_Origin32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_PATTERN95VALIDATION95FAILED": "Value does not match pattern.",
+  "@_PATTERN95VALIDATION95FAILED": {
+    "description": "Value must match a regular expression defined by model.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "pattern": {},
+      "value": {}
+    }
+  },
+  "_PERMISSION95DENIED": "Permission denied.",
+  "@_PERMISSION95DENIED": {
+    "description": "Some privileges (CREATE/UPDATE/DELETE) are missing from model element related to the given operation.",
+    "type": "text",
+    "placeholders": {
+      "missingPrivileges": {},
+      "modelElement": {}
+    }
+  },
+  "_PRECISION95VALIDATION95FAILED": "Too many digits.",
+  "@_PRECISION95VALIDATION95FAILED": {
+    "description": "Number of digits of value is greater than defined by model.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "precision": {},
+      "value": {}
+    }
+  },
+  "_Pick32Some32Flowers": "Pick Some Flowers",
+  "@_Pick32Some32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Please32make32sure32all32fields32are32filled32in32correctly46": "Please make sure all fields are filled in correctly.",
+  "@_Please32make32sure32all32fields32are32filled32in32correctly46": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Pretty": "Pretty",
+  "@_Pretty": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Previous": "Previous",
+  "@_Previous": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Purpose": "Purpose",
+  "@_Purpose": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_RELATIONS": "RELATIONS",
+  "@_RELATIONS": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Red32Flowers": "Red Flowers",
+  "@_Red32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Red32Flowers32Label": "Red Flowers Label",
+  "@_Red32Flowers32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Red32flowers": "Red flowers",
+  "@_Red32flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Refresh": "Refresh",
+  "@_Refresh": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Remove": "Remove",
+  "@_Remove": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Rose": "Rose",
+  "@_Rose": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Roses": "Roses",
+  "@_Roses": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Roses32Label": "Roses Label",
+  "@_Roses32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_SCALE95VALIDATION95FAILED": "Invalid scale.",
+  "@_SCALE95VALIDATION95FAILED": {
+    "description": "Scale of decimal value is not supported.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "precision": {},
+      "scale": {},
+      "value": {}
+    }
+  },
+  "_SUBMIT": "SUBMIT",
+  "@_SUBMIT": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Save": "Save",
+  "@_Save": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Search": "Search",
+  "@_Search": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Select": "Select",
+  "@_Select": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Settings": "Settings",
+  "@_Settings": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Single32Daisy": "Single Daisy",
+  "@_Single32Daisy": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Something32went32wrong4632Please32contact32with32the32system32admins46": "Something went wrong. Please contact with the system admins.",
+  "@_Something32went32wrong4632Please32contact32with32the32system32admins46": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Successful32operation": "Successful operation",
+  "@_Successful32operation": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_TOO95FEW95ITEMS": "Too few items in relation.",
+  "@_TOO95FEW95ITEMS": {
+    "description": "Relation (path expression is returned in location field) needs a collection, request contains too few items.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "size": {}
+    }
+  },
+  "_TOO95FEW95PARAMETERS": "Too few items in parameter.",
+  "@_TOO95FEW95PARAMETERS": {
+    "description": "Parameter (name is returned in location field) needs a collection, request contains too few items.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "size": {}
+    }
+  },
+  "_TOO95MANY95ITEMS": "Too many items in relation.",
+  "@_TOO95MANY95ITEMS": {
+    "description": "Relation (path expression is returned in location field) needs a collection, request container too many items.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "size": {}
+    }
+  },
+  "_TOO95MANY95PARAMETERS": "Too many items in parameter.",
+  "@_TOO95MANY95PARAMETERS": {
+    "description": "Parameter (name is returned in location field) needs a collection, request container too many items.",
+    "type": "text",
+    "placeholders": {
+      "feature": {},
+      "size": {}
+    }
+  },
+  "_TabBar": "TabBar",
+  "@_TabBar": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table": "Table",
+  "@_Table": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Equipment": "Table - Equipment",
+  "@_Table324532Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Extra32Gnome": "Table - Extra Gnome",
+  "@_Table324532Extra32Gnome": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532First32Working32Equipment": "Table - First Working Equipment",
+  "@_Table324532First32Working32Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Florists": "Table - Florists",
+  "@_Table324532Florists": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Gardeners": "Table - Gardeners",
+  "@_Table324532Gardeners": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Gardens": "Table - Gardens",
+  "@_Table324532Gardens": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Lawn": "Table - Lawn",
+  "@_Table324532Lawn": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Neighbours": "Table - Neighbours",
+  "@_Table324532Neighbours": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532One32Daisy": "Table - One Daisy",
+  "@_Table324532One32Daisy": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Origin": "Table - Origin",
+  "@_Table324532Origin": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Red32Flowers": "Table - Red Flowers",
+  "@_Table324532Red32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Table324532Working32Equipment": "Table - Working Equipment",
+  "@_Table324532Working32Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Text32Field": "Text Field",
+  "@_Text32Field": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Text32Field3250": "Text Field 2",
+  "@_Text32Field3250": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Text32Field3251": "Text Field 3",
+  "@_Text32Field3251": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Text32Field3252": "Text Field 4",
+  "@_Text32Field3252": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Text32Field3253": "Text Field 5",
+  "@_Text32Field3253": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Tulip": "Tulip",
+  "@_Tulip": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Type": "Type",
+  "@_Type": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Unselect": "Unselect",
+  "@_Unselect": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_View": "View",
+  "@_View": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_View324532Create32Bouquet": "View - Create Bouquet",
+  "@_View324532Create32Bouquet": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_View324532Create32Bouquet32Plan": "View - Create Bouquet Plan",
+  "@_View324532Create32Bouquet32Plan": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_View324532Decorate32Garden": "View - Decorate Garden",
+  "@_View324532Decorate32Garden": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_View324532Pick32Flowers": "View - Pick Flowers",
+  "@_View324532Pick32Flowers": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Welcome32Flower": "Welcome Flower",
+  "@_Welcome32Flower": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Welcome32Flower32Label": "Welcome Flower Label",
+  "@_Welcome32Flower32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Welcome32flower": "Welcome flower",
+  "@_Welcome32flower": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Working32Equipment": "Working Equipment",
+  "@_Working32Equipment": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Working32Equipment32Label": "Working Equipment Label",
+  "@_Working32Equipment32Label": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_Wrapper32Colour": "Wrapper Colour",
+  "@_Wrapper32Colour": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_address": "address",
+  "@_address": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_beginWith": "beginWith",
+  "@_beginWith": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_called32successfully": "called successfully",
+  "@_called32successfully": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_cancel": "cancel",
+  "@_cancel": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_colour": "colour",
+  "@_colour": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_contain": "contain",
+  "@_contain": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_daisies": "daisies",
+  "@_daisies": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_damaged": "damaged",
+  "@_damaged": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_date": "date",
+  "@_date": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_desiredType": "desiredType",
+  "@_desiredType": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_english": "english",
+  "@_english": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_equal": "equal",
+  "@_equal": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_equals": "equals",
+  "@_equals": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_football": "football",
+  "@_football": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_greaterOrEqual": "greaterOrEqual",
+  "@_greaterOrEqual": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_greaterThan": "greaterThan",
+  "@_greaterThan": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_hatColour": "hatColour",
+  "@_hatColour": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_id": "id",
+  "@_id": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_idNumber": "idNumber",
+  "@_idNumber": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_integer": "integer",
+  "@_integer": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_japanese": "japanese",
+  "@_japanese": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_lastMowingDate": "lastMowingDate",
+  "@_lastMowingDate": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_lessOrEqual": "lessOrEqual",
+  "@_lessOrEqual": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_lessThan": "lessThan",
+  "@_lessThan": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_like": "like",
+  "@_like": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_matches": "matches",
+  "@_matches": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_mownTheLawn": "mownTheLawn",
+  "@_mownTheLawn": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_name": "name",
+  "@_name": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_notEqual": "notEqual",
+  "@_notEqual": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_notEquals": "notEquals",
+  "@_notEquals": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_payground": "payground",
+  "@_payground": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_picnic": "picnic",
+  "@_picnic": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_pretty": "pretty",
+  "@_pretty": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_purpose": "purpose",
+  "@_purpose": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_string": "string",
+  "@_string": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_submit": "submit",
+  "@_submit": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_textField9552": "textField_4",
+  "@_textField9552": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  },
+  "_type": "type",
+  "@_type": {
+    "description": "",
+    "type": "text",
+    "placeholders": {}
+  }
+}

@@ -1,0 +1,89 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #application.pageContainers.?[!layoutType.original]
+// Path expression: #pageBodyPath(#self.owner,#self.layoutType.name)
+// Overwrite: true
+// Template name: flutter/lib/ui/pages/page/page_body.dart.hbs
+// Application: TestOperationParameters::Actor
+// Container: mobile
+
+part of actor.ui.pages.garden.first_working_equipment.table;
+
+Widget getGardenFirstWorkingEquipmentTableMobilePage(
+    BuildContext context, GardenStore ownerStore, GardenFirstWorkingEquipmentTablePageStore pageStore, GardenFirstWorkingEquipmentTableConfig pageConfig) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
+
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Observer(
+            builder: (_) => JudoColumn(
+              col: 4.0,
+              row: 2.0 + pageStore.getPlusRowSize,
+              children: [
+                Observer(
+                  builder: (_) => JudoColumn(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    col: 4.0,
+                    row: 2.0 + pageStore.getPlusRowSize,
+                    children: [
+                      // ASSOCIATION TABLE
+
+                      Observer(
+                        builder: (_) => JudoColumn(
+                          col: 1,
+                          row: pageStore.getPlusRowSize as double,
+                          children: getInputFilterWidgetsForTablePage(
+                              context,
+                              pageStore.availableFilterList,
+                              pageStore.pageMaxCol,
+                              () => pageStore.getFirstWorkingEquipment(ownerStore).catchError((error) => ErrorHandler.showErrorSnack(context, error.message)),
+                              pageStore.filtersHorizontalOrientation,
+                              pageStore.pageState),
+                        ),
+                      ),
+                      // ignore: missing_return
+                      Observer(builder: (_) {
+                        switch (pageStore.gardenFirstWorkingEquipmentStoreFuture.status) {
+                          case FutureStatus.pending:
+                            return JudoLoadingProgress();
+                          case FutureStatus.rejected:
+                            return Container();
+                          case FutureStatus.fulfilled:
+                            var dataInfo = TestOperationParametersGardenFirstWorkingEquipmentTableTableMobileTable(context, disabled: false);
+                            return JudoTable(
+                              key: UniqueKey(),
+                              disabled: pageStore.pageState.disabledByLoading,
+                              col: 4.0,
+                              dataInfo: dataInfo,
+                              rowList: [ownerStore.firstWorkingEquipment].asObservable(),
+                              navigateToViewPageAction: pageConfig.firstWorkingEquipmentTableConfig.rowClickNavigate
+                                  ? (element) async {
+                                      if (element != null) {
+                                        await navigation.open(Routes.gardenFirstWorkingEquipmentViewPage,
+                                            arguments: GardenFirstWorkingEquipmentViewPageArguments(ownerStore: ownerStore, targetStore: element));
+                                        pageStore
+                                            .getFirstWorkingEquipment(ownerStore)
+                                            .catchError((error) => ErrorHandler.showErrorSnack(context, error.message));
+                                      }
+                                    }
+                                  : null,
+                            );
+                        }
+                      }),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ]),
+      )
+    ]),
+  );
+}
