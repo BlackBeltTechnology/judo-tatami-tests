@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:data="http://blackbelt.hu/judo/meta/ui/data" xmlns:ui="http://blackbelt.hu/judo/meta/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/ui/data http://blackbelt.hu/judo/meta/ui#//data" xmi:id="Application@TestUpdateAction/Employee" name="TestUpdateAction::Employee" dashboard="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard" actor="ClassType@TestUpdateAction/Employee/TestUpdateAction/Employee">
+  <navigationController xmi:id="NavigationController@TestUpdateAction/Employee/TestUpdateAction/Employee/NavigationController" name="TestUpdateAction::Employee#NavigationController">
+    <items xmi:id="NavigationItem@TestUpdateAction/Employee/TestUpdateAction/Employee/NavigationController/TestUpdateAction/Employee.contractForAction/NavigationItem" name="TestUpdateAction::Employee.contractForAction#NavigationItem" label="Menu" showLabel="true" showIcon="true" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table"/>
+  </navigationController>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit" name="TestUpdateAction::ContractForAction.contractAggregation#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" label="View" showLabel="true" showIcon="true" pageType="UPDATE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveEditAction" xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/SaveEdit" label="Save" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#SaveEdit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation">
+      <icon xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/SaveEdit/Icon" name="save"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View" name="TestUpdateAction::ContractForAction.contractAggregation#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit/Icon" name="edit"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit" name="TestUpdateAction::ContractForAction.contractReference#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" label="View" showLabel="true" showIcon="true" pageType="UPDATE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveEditAction" xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/SaveEdit" label="Save" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#SaveEdit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/SaveEdit/Icon" name="save"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table" name="TestUpdateAction::ContractForAction.contractReference#Table" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" label="Table - Contract Reference" showLabel="true" showIcon="true" pageType="TABLE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference" name="contractReference" col="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="2.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/default/contractReference/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile" name="mobile" row="2.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference" name="contractReference" row="2.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" row="2.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/mobile/contractReference/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet" name="tablet" col="8.0" row="2.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference" name="contractReference" col="8.0" row="2.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="8.0" row="2.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/tablet/contractReference/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop" name="desktop" col="12.0" row="2.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference" name="contractReference" col="12.0" row="2.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="2.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/desktop/contractReference/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View" label="View" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View">
+      <icon xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit/Icon" name="edit"/>
+    </actions>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:FilterAction" xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Filter" label="Add Filter" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Filter" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Filter/Icon" name="filter_alt"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+      <maskRelations xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table/Mask/MaskRelation" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic" relationType="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference"/>
+    </mask>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View" name="TestUpdateAction::ContractForAction.contractReference#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Edit/Icon" name="edit"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/View/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit" name="TestUpdateAction::ContractForAction.contracts2#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" label="View" showLabel="true" showIcon="true" pageType="UPDATE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveEditAction" xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/SaveEdit" label="Save" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#SaveEdit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/SaveEdit/Icon" name="save"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table" name="TestUpdateAction::ContractForAction.contracts2#Table" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" label="Table - Contracts 2" showLabel="true" showIcon="true" pageType="TABLE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2" name="contracts2" col="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/default/contracts2/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile" name="mobile" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2" name="contracts2" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/mobile/contracts2/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet" name="tablet" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2" name="contracts2" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="8.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/tablet/contracts2/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop" name="desktop" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2" name="contracts2" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2/Table" name="Table" sourceId="_NdiBkP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/desktop/contracts2/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View" label="View" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View">
+      <icon xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit/Icon" name="edit"/>
+    </actions>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:FilterAction" xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Filter" label="Add Filter" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Filter" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Filter/Icon" name="filter_alt"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+      <maskRelations xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table/Mask/MaskRelation" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic" relationType="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2"/>
+    </mask>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View" name="TestUpdateAction::ContractForAction.contracts2#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/default/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/default/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/default/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/mobile/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/mobile/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/mobile/View/topic/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/tablet/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/tablet/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/tablet/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/desktop/View" name="View" sourceId="_NdUmMP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/desktop/View/topic" name="topic" sourceId="_w5lDcP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/desktop/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Edit/Icon" name="edit"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/View/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit" name="TestUpdateAction::ContractForAction.partners#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" label="View" showLabel="true" showIcon="true" pageType="UPDATE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/default/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/default/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/default/View/name/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/mobile/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/mobile/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/mobile/View/name/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/tablet/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/tablet/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/tablet/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/desktop/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/desktop/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/desktop/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:SaveEditAction" xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/SaveEdit" label="Save" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#SaveEdit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners">
+      <icon xmi:id="SaveEditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/SaveEdit/Icon" name="save"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View" name="TestUpdateAction::ContractForAction.partners#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/default/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/default/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/default/View/name/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/mobile/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/mobile/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/mobile/View/name/Icon" name="text_fields"/>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/tablet/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/tablet/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/tablet/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/tablet/View/View/Spacer/1" name="View#Spacer/1"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/desktop/View" name="View" sourceId="_tFGKkP-IEeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/desktop/View/name" name="name" sourceId="_0lahYP-IEeus09cQOWzo-A" label="Name" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/desktop/View/name/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/desktop/View/View/Spacer/1" name="View#Spacer/1" col="8.0"/>
+      </children>
+    </containers>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit/Icon" name="edit"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard" name="TestUpdateAction::Employee#Dashboard" pageType="DASHBOARD">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default"/>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard/mobile" name="mobile" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile"/>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard/tablet" name="tablet" col="8.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet"/>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee/Dashboard/desktop" name="desktop" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop"/>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table" name="TestUpdateAction::Employee.contractForAction#Table" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" label="Table - Contract For Action" showLabel="true" showIcon="true" pageType="TABLE">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction" name="contractForAction" col="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction/Table" name="Table" sourceId="_LDJCwP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/default/contractForAction/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile" name="mobile" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction" name="contractForAction" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction/Table" name="Table" sourceId="_LDJCwP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/mobile/contractForAction/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet" name="tablet" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction" name="contractForAction" col="8.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction/Table" name="Table" sourceId="_LDJCwP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="8.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/tablet/contractForAction/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop" name="desktop" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction" name="contractForAction" col="12.0" row="12.0" direction="VERTICAL" mainAxisAlignment="START">
+        <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction/Table" name="Table" sourceId="_LDJCwP91Eeus09cQOWzo-A" label="Table" showLabel="true" showIcon="true" col="12.0" row="12.0" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View">
+          <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction/Table/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction/Table/topic/Icon" name="text_fields"/>
+          </columns>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction/Table/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/desktop/contractForAction/Table/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View" label="View" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::Employee::contractForAction#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View">
+      <icon xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::Employee::contractForAction#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Refresh/Icon" name="refresh"/>
+    </actions>
+    <actions xsi:type="ui:FilterAction" xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Filter" label="Add Filter" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::Employee::contractForAction#Filter" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction">
+      <icon xmi:id="FilterAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Filter/Icon" name="filter_alt"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+      <maskRelations xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/Table/Mask/MaskRelation" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic" relationType="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction"/>
+    </mask>
+  </pages>
+  <pages xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View" name="TestUpdateAction::Employee.contractForAction#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" label="View" showLabel="true" showIcon="true">
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default" name="default" col="12.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/default">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View" name="View" sourceId="_LC-qsP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction">
+        <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/topic" name="topic" sourceId="_w5SvkP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+          <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/topic/Icon" name="text_fields"/>
+        </children>
+        <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractReference/TabularReferenceButton" name="contractReference#TabularReferenceButton" sourceId="_w5YPIP91Eeus09cQOWzo-A" label="Contract Reference" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate">
+          <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractReference/TabularReferenceButton/Icon" name="table_rows"/>
+        </children>
+        <children xsi:type="ui:Link" xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation" name="contractAggregation" sourceId="_w5eVwP91Eeus09cQOWzo-A" label="Contract Aggregation" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" actions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit">
+          <icon xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation/Icon" name="table_rows"/>
+          <parts xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation/topic/Icon" name="text_fields"/>
+          </parts>
+          <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+            <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contractAggregation/topic/Filter/Icon" name="text_fields"/>
+          </filters>
+        </children>
+        <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contracts2/TabularReferenceButton" name="contracts2#TabularReferenceButton" sourceId="_EDZTUP9-Eeus09cQOWzo-A" label="Contracts 2" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate">
+          <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/contracts2/TabularReferenceButton/Icon" name="table_rows"/>
+        </children>
+        <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper" name="partners#LabelWrapper" col="12.0" row="4.0" direction="VERTICAL" mainAxisAlignment="START" crossAxisAlignment="STRETCH">
+          <children xsi:type="ui:Label" xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/Label" name="partners#Label" label="Partners" showLabel="true" showIcon="true" col="12.0" stretch="HORIZONTAL">
+            <icon xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/Label/Icon" name="table_rows"/>
+            <iconMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/Label/Margin"/>
+            <labelMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/Label/Margin"/>
+          </children>
+          <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners" name="partners" sourceId="_0lNtEP-IEeus09cQOWzo-A" label="Partners" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" row="3.0" stretch="BOTH" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit">
+            <icon xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/Icon" name="table_rows"/>
+            <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/name" name="name" label="name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+              <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/name/Icon" name="text_fields"/>
+            </columns>
+            <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/name/Filter" name="name#Filter" label="name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+              <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/partners/LabelWrapper/partners/name/Filter/Icon" name="text_fields"/>
+            </filters>
+          </children>
+        </children>
+        <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/default/View/action" name="action" sourceId="_xHwEsCkqEeyJkPigFJQE_g" label="Action" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" action="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation"/>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile" name="mobile" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/mobile">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View" name="View" sourceId="_LC-qsP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction">
+        <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner" name="View#Inner" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/1" name="View#Group/1" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/1/topic" name="topic" sourceId="_w5SvkP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+              <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/1/topic/Icon" name="text_fields"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/2" name="View#Group/2" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton" name="contractReference#TabularReferenceButton" sourceId="_w5YPIP91Eeus09cQOWzo-A" label="Contract Reference" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3" name="View#Group/3" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Link" xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation" name="contractAggregation" sourceId="_w5eVwP91Eeus09cQOWzo-A" label="Contract Aggregation" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" actions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit">
+              <icon xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation/Icon" name="table_rows"/>
+              <parts xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation/topic/Icon" name="text_fields"/>
+              </parts>
+              <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/3/contractAggregation/topic/Filter/Icon" name="text_fields"/>
+              </filters>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/4" name="View#Group/4" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton" name="contracts2#TabularReferenceButton" sourceId="_EDZTUP9-Eeus09cQOWzo-A" label="Contracts 2" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5" name="View#Group/5" row="4.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper" name="partners#LabelWrapper" row="4.0" direction="VERTICAL" mainAxisAlignment="START" crossAxisAlignment="STRETCH">
+              <children xsi:type="ui:Label" xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label" name="partners#Label" label="Partners" showLabel="true" showIcon="true" stretch="HORIZONTAL">
+                <icon xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Icon" name="table_rows"/>
+                <iconMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+                <labelMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+              </children>
+              <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners" name="partners" sourceId="_0lNtEP-IEeus09cQOWzo-A" label="Partners" showLabel="true" showIcon="true" fit="LOOSE" row="3.0" stretch="BOTH" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit">
+                <icon xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Icon" name="table_rows"/>
+                <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name" name="name" label="name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Icon" name="text_fields"/>
+                </columns>
+                <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter" name="name#Filter" label="name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter/Icon" name="text_fields"/>
+                </filters>
+              </children>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/6" name="View#Group/6" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/mobile/View/View/Inner/View/Group/6/action" name="action" sourceId="_xHwEsCkqEeyJkPigFJQE_g" label="Action" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" action="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet" name="tablet" col="8.0" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/tablet">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View" name="View" sourceId="_LC-qsP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="8.0" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction">
+        <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner" name="View#Inner" col="8.0" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/1" name="View#Group/1" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/1/topic" name="topic" sourceId="_w5SvkP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+              <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/1/topic/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/1/View/Group/1/Spacer/1" name="View#Group/1#Spacer/1"/>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/2" name="View#Group/2" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton" name="contractReference#TabularReferenceButton" sourceId="_w5YPIP91Eeus09cQOWzo-A" label="Contract Reference" showLabel="true" showIcon="true" fit="LOOSE" col="8.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3" name="View#Group/3" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Link" xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation" name="contractAggregation" sourceId="_w5eVwP91Eeus09cQOWzo-A" label="Contract Aggregation" showLabel="true" showIcon="true" fit="LOOSE" col="8.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" actions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit">
+              <icon xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation/Icon" name="table_rows"/>
+              <parts xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation/topic/Icon" name="text_fields"/>
+              </parts>
+              <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/3/contractAggregation/topic/Filter/Icon" name="text_fields"/>
+              </filters>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/4" name="View#Group/4" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton" name="contracts2#TabularReferenceButton" sourceId="_EDZTUP9-Eeus09cQOWzo-A" label="Contracts 2" showLabel="true" showIcon="true" fit="LOOSE" col="8.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5" name="View#Group/5" col="8.0" row="4.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper" name="partners#LabelWrapper" col="8.0" row="4.0" direction="VERTICAL" mainAxisAlignment="START" crossAxisAlignment="STRETCH">
+              <children xsi:type="ui:Label" xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label" name="partners#Label" label="Partners" showLabel="true" showIcon="true" col="8.0" stretch="HORIZONTAL">
+                <icon xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Icon" name="table_rows"/>
+                <iconMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+                <labelMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+              </children>
+              <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners" name="partners" sourceId="_0lNtEP-IEeus09cQOWzo-A" label="Partners" showLabel="true" showIcon="true" fit="LOOSE" col="8.0" row="3.0" stretch="BOTH" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit">
+                <icon xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Icon" name="table_rows"/>
+                <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name" name="name" label="name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Icon" name="text_fields"/>
+                </columns>
+                <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter" name="name#Filter" label="name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter/Icon" name="text_fields"/>
+                </filters>
+              </children>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/6" name="View#Group/6" col="8.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/6/action" name="action" sourceId="_xHwEsCkqEeyJkPigFJQE_g" label="Action" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" action="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation"/>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/tablet/View/View/Inner/View/Group/6/View/Group/6/Spacer/1" name="View#Group/6#Spacer/1"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <containers xmi:id="PageContainer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop" name="desktop" col="12.0" row="9.0" direction="VERTICAL" mainAxisAlignment="START" layoutType="LayoutType@TestUpdateAction/Employee/desktop">
+      <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View" name="View" sourceId="_LC-qsP91Eeus09cQOWzo-A" label="View" showLabel="true" showIcon="true" col="12.0" row="9.0" stretch="BOTH" mainAxisAlignment="START" dataElement="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction">
+        <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner" name="View#Inner" col="12.0" row="9.0" stretch="BOTH" direction="VERTICAL" crossAxisAlignment="CENTER">
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/1" name="View#Group/1" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:TextInput" xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/1/topic" name="topic" sourceId="_w5SvkP91Eeus09cQOWzo-A" label="Topic" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+              <icon xmi:id="TextInput@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/1/topic/Icon" name="text_fields"/>
+            </children>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/1/View/Group/1/Spacer/1" name="View#Group/1#Spacer/1" col="8.0"/>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/2" name="View#Group/2" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton" name="contractReference#TabularReferenceButton" sourceId="_w5YPIP91Eeus09cQOWzo-A" label="Contract Reference" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/2/contractReference/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3" name="View#Group/3" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Link" xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation" name="contractAggregation" sourceId="_w5eVwP91Eeus09cQOWzo-A" label="Contract Aggregation" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" actions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit">
+              <icon xmi:id="Link@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation/Icon" name="table_rows"/>
+              <parts xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation/topic" name="topic" label="topic" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation/topic/Icon" name="text_fields"/>
+              </parts>
+              <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation/topic/Filter" name="topic#Filter" label="topic" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic">
+                <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/3/contractAggregation/topic/Filter/Icon" name="text_fields"/>
+              </filters>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/4" name="View#Group/4" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton" name="contracts2#TabularReferenceButton" sourceId="_EDZTUP9-Eeus09cQOWzo-A" label="Contracts 2" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" action="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate">
+              <icon xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/4/contracts2/TabularReferenceButton/Icon" name="table_rows"/>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5" name="View#Group/5" col="12.0" row="4.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper" name="partners#LabelWrapper" col="12.0" row="4.0" direction="VERTICAL" mainAxisAlignment="START" crossAxisAlignment="STRETCH">
+              <children xsi:type="ui:Label" xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label" name="partners#Label" label="Partners" showLabel="true" showIcon="true" col="12.0" stretch="HORIZONTAL">
+                <icon xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Icon" name="table_rows"/>
+                <iconMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+                <labelMargin xmi:id="Label@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Label/Margin"/>
+              </children>
+              <children xsi:type="ui:Table" xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners" name="partners" sourceId="_0lNtEP-IEeus09cQOWzo-A" label="Partners" showLabel="true" showIcon="true" fit="LOOSE" col="12.0" row="3.0" stretch="BOTH" isReadOnly="true" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" rowActions="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit">
+                <icon xmi:id="Table@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/Icon" name="table_rows"/>
+                <columns xsi:type="ui:Formatted" xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name" name="name" label="name" showLabel="true" showIcon="true" col="2.0" format="%s" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Formatted@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Icon" name="text_fields"/>
+                </columns>
+                <filters xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter" name="name#Filter" label="name" showLabel="true" showIcon="true" col="2.0" attributeType="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name">
+                  <icon xmi:id="Filter@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/5/partners/LabelWrapper/partners/name/Filter/Icon" name="text_fields"/>
+                </filters>
+              </children>
+            </children>
+          </children>
+          <children xsi:type="ui:Flex" xmi:id="Flex@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/6" name="View#Group/6" col="12.0" stretch="BOTH" mainAxisAlignment="START">
+            <children xsi:type="ui:Button" xmi:id="Button@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/6/action" name="action" sourceId="_xHwEsCkqEeyJkPigFJQE_g" label="Action" showLabel="true" showIcon="true" fit="LOOSE" isReadOnly="true" dataElement="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" action="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation"/>
+            <children xsi:type="ui:Spacer" xmi:id="Spacer@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/desktop/View/View/Inner/View/Group/6/View/Group/6/Spacer/1" name="View#Group/6#Spacer/1" col="8.0"/>
+          </children>
+        </children>
+      </children>
+    </containers>
+    <actions xsi:type="ui:NavigationToPageAction" xmi:id="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate" label="Contract Reference" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractReference#Navigate" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" type="BUTTON" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractReference/Table">
+      <icon xmi:id="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference/Navigate/Icon" name="table_rows"/>
+    </actions>
+    <actions xsi:type="ui:NavigationToPageAction" xmi:id="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate" label="Contracts 2" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contracts2#Navigate" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" type="BUTTON" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contracts2/Table">
+      <icon xmi:id="NavigationToPageAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2/Navigate/Icon" name="table_rows"/>
+    </actions>
+    <actions xsi:type="ui:CallOperationAction" xmi:id="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation" label="Action" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::action#CallOperation" dataElement="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" type="BUTTON" operation="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action">
+      <icon xmi:id="CallOperationAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action/CallOperation/Icon" name=""/>
+    </actions>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View" label="View" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/View">
+      <icon xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::partners#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" type="ROW" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.partners/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners/Edit/Icon" name="edit"/>
+    </actions>
+    <actions xsi:type="ui:ViewAction" xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View" label="View" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#View" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" type="LINK" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/View">
+      <icon xmi:id="ViewAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/View/Icon" name="visibility"/>
+    </actions>
+    <actions xsi:type="ui:EditAction" xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit" label="Edit" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::ContractForAction::contractAggregation#Edit" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" type="LINK" target="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/ContractForAction.contractAggregation/Edit">
+      <icon xmi:id="EditAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation/Edit/Icon" name="edit"/>
+    </actions>
+    <actions xsi:type="ui:BackAction" xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Back" label="Back" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::Employee::contractForAction#Back" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction">
+      <icon xmi:id="BackAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Back/Icon" name="arrow_back"/>
+    </actions>
+    <actions xsi:type="ui:RefreshAction" xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Refresh" label="Refresh" showLabel="true" showIcon="true" name="TestUpdateAction::Employee::TestUpdateAction::Employee::contractForAction#Refresh" dataElement="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction">
+      <icon xmi:id="RefreshAction@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction/Refresh/Icon" name="refresh"/>
+    </actions>
+    <mask xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/Mask" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic">
+      <maskRelations xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/Mask/MaskRelation" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic" relationType="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation"/>
+      <maskRelations xmi:id="PageDefinition@TestUpdateAction/Employee/TestUpdateAction/Employee.contractForAction/View/Mask/MaskRelation" attributeTypes="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name" relationType="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners"/>
+    </mask>
+  </pages>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction" name="TestUpdateAction::ContractForAction" representation="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic" transferObjectTypeName="TestUpdateAction::ContractForAction" isOptional="true" simpleName="ContractForAction">
+    <operations xmi:id="OperationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/action" name="action" operationType="STATIC"/>
+    <relations xmi:id="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractAggregation" name="contractAggregation" isCollection="false" target="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo" relationKind="AGGREGATION" memberType="DERIVED" isReadOnly="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
+      <behaviours>UPDATE</behaviours>
+      <behaviours>VALIDATE_UPDATE</behaviours>
+    </relations>
+    <relations xmi:id="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contractReference" name="contractReference" isCollection="false" target="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo" memberType="DERIVED" isReadOnly="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
+      <behaviours>UPDATE</behaviours>
+      <behaviours>VALIDATE_UPDATE</behaviours>
+    </relations>
+    <relations xmi:id="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/contracts2" name="contracts2" target="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo" memberType="DERIVED" isReadOnly="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
+      <behaviours>UPDATE</behaviours>
+      <behaviours>VALIDATE_UPDATE</behaviours>
+    </relations>
+    <relations xmi:id="RelationType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/partners" name="partners" target="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo" relationKind="AGGREGATION" memberType="DERIVED" isReadOnly="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
+      <behaviours>UPDATE</behaviours>
+      <behaviours>VALIDATE_UPDATE</behaviours>
+    </relations>
+    <attributes xmi:id="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction/topic" name="topic" memberType="MAPPED" isReadOnly="false" dataType="StringType@TestUpdateAction/Employee/TestUpdateAction/types.String" isFilterable="true"/>
+    <behaviours>REFRESH</behaviours>
+  </dataElements>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo" name="TestUpdateAction::ContractInfo" representation="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic" transferObjectTypeName="TestUpdateAction::ContractInfo" isOptional="true" isForCreateOrUpdateType="true" simpleName="ContractInfo">
+    <attributes xmi:id="AttributeType@TestUpdateAction/Employee/TestUpdateAction/ContractInfo/topic" name="topic" memberType="MAPPED" isReadOnly="false" dataType="StringType@TestUpdateAction/Employee/TestUpdateAction/types.String" isFilterable="true"/>
+    <behaviours>REFRESH</behaviours>
+    <behaviours>UPDATE</behaviours>
+    <behaviours>VALIDATE_UPDATE</behaviours>
+  </dataElements>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@TestUpdateAction/Employee/TestUpdateAction/Employee" name="TestUpdateAction::Employee" isActor="true" simpleName="Employee">
+    <relations xmi:id="RelationType@TestUpdateAction/Employee/TestUpdateAction/Employee/contractForAction" name="contractForAction" target="ClassType@TestUpdateAction/Employee/TestUpdateAction/ContractForAction" relationKind="STATIC" memberType="ACCESS" isAccess="true" isOrderable="true" isFilterable="true">
+      <behaviours>LIST</behaviours>
+      <behaviours>REFRESH</behaviours>
+    </relations>
+  </dataElements>
+  <dataElements xsi:type="data:ClassType" xmi:id="ClassType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo" name="TestUpdateAction::PartnerInfo" representation="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name" transferObjectTypeName="TestUpdateAction::PartnerInfo" isOptional="true" isForCreateOrUpdateType="true" simpleName="PartnerInfo">
+    <attributes xmi:id="AttributeType@TestUpdateAction/Employee/TestUpdateAction/PartnerInfo/name" name="name" memberType="MAPPED" isReadOnly="false" dataType="StringType@TestUpdateAction/Employee/TestUpdateAction/types.String" isFilterable="true"/>
+    <behaviours>REFRESH</behaviours>
+    <behaviours>UPDATE</behaviours>
+    <behaviours>VALIDATE_UPDATE</behaviours>
+  </dataElements>
+  <dataTypes xsi:type="data:StringType" xmi:id="StringType@TestUpdateAction/Employee/TestUpdateAction/types.String" name="TestUpdateAction::types.String" operator="EnumerationType@TestUpdateAction/Employee/_StringOperation" maxLength="255"/>
+  <dataTypes xsi:type="data:EnumerationType" xmi:id="EnumerationType@TestUpdateAction/Employee/_StringOperation" name="_StringOperation">
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/lessThan" name="lessThan"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/greaterThan" name="greaterThan" ordinal="1"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/lessOrEqual" name="lessOrEqual" ordinal="2"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/greaterOrEqual" name="greaterOrEqual" ordinal="3"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/equal" name="equal" ordinal="4"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/notEqual" name="notEqual" ordinal="5"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/matches" name="matches" ordinal="6"/>
+    <members xmi:id="EnumerationMember@TestUpdateAction/Employee/_StringOperation/like" name="like" ordinal="7"/>
+  </dataTypes>
+  <layoutTypes xmi:id="LayoutType@TestUpdateAction/Employee/default" name="default"/>
+  <layoutTypes xmi:id="LayoutType@TestUpdateAction/Employee/mobile" name="mobile" cols="4" maximumResolution="599" original="false" menuCollapsed="true"/>
+  <layoutTypes xmi:id="LayoutType@TestUpdateAction/Employee/tablet" name="tablet" cols="8" minimumResolution="600" maximumResolution="839" original="false" menuCollapsed="true"/>
+  <layoutTypes xmi:id="LayoutType@TestUpdateAction/Employee/desktop" name="desktop" minimumResolution="840" maximumResolution="32767" original="false" default="true"/>
+</ui:Application>
