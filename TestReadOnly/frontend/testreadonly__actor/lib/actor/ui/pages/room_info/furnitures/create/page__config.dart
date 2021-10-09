@@ -1,0 +1,10 @@
+part of actor.ui.pages.room_info.furnitures.create;
+
+class RoomInfoFurnituresCreateConfig {
+  RoomInfoFurnituresCreatePostNameChanged postNameChanged;
+  RoomInfoFurnituresCreatePostPriceChanged postPriceChanged;
+  RoomInfoFurnituresCreatePostMaterialChanged postMaterialChanged;
+  RoomInfoFurnituresCreatePostSelectMaterialChanged postSelectMaterialChanged;
+  RoomInfoFurnituresCreatePageBackAction backAction;
+  RoomInfoFurnituresCreatePageExtendActions extendActions;
+}

@@ -1,0 +1,10 @@
+part of actor.ui.pages.room_info.furnitures.update;
+
+class RoomInfoFurnituresUpdateConfig {
+  RoomInfoFurnituresUpdatePostNameChanged postNameChanged;
+  RoomInfoFurnituresUpdatePostPriceChanged postPriceChanged;
+  RoomInfoFurnituresUpdatePostMaterialChanged postMaterialChanged;
+  RoomInfoFurnituresUpdatePostSelectMaterialChanged postSelectMaterialChanged;
+  RoomInfoFurnituresUpdatePageBackAction backAction;
+  RoomInfoFurnituresUpdatePageExtendActions extendActions;
+}
