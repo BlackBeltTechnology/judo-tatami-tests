@@ -4,17 +4,17 @@
     
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
-        <artifactId>TestContainerExpressionFrontend</artifactId>
+        <artifactId>ContainerExpressionTestFrontend</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../</relativePath>
     </parent>
-    <artifactId>TestContainerExpressionFrontendActor</artifactId>
+    <artifactId>ContainerExpressionTestFrontendActor</artifactId>
     
-    <name>TestContainerExpression - Actor</name>
+    <name>ContainerExpressionTest - Actor</name>
     <packaging>bundle</packaging>
     
     <properties>
-        <actor>testcontainerexpression__actor</actor>
+        <actor>containerexpressiontest__actor</actor>
         <actor-shortname>actor</actor-shortname>
         <actor-name>Actor</actor-name>
         

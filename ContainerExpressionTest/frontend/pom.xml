@@ -9,15 +9,15 @@
 
 	<modelVersion>4.0.0</modelVersion>
 
-    <artifactId>TestContainerExpressionFrontend</artifactId>
+    <artifactId>ContainerExpressionTestFrontend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
-	<name>TestContainerExpression Flutter Frontend</name>
+	<name>ContainerExpressionTest Flutter Frontend</name>
 	<packaging>pom</packaging>
 
     <properties>
-        <model-artifactId>TestContainerExpression</model-artifactId>
-        <model-name>TestContainerExpression</model-name>
+        <model-artifactId>ContainerExpressionTest</model-artifactId>
+        <model-name>ContainerExpressionTest</model-name>
         <model-version>1.0.0-SNAPSHOT</model-version>
 
         <!--<judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>-->
@@ -25,9 +25,9 @@
 
     </properties>
 
-	<description>Build a TestContainerExpression web project for hosting in Apache Karaf</description>
+	<description>Build a ContainerExpressionTest web project for hosting in Apache Karaf</description>
 
     <modules>
-        <module>testcontainerexpression__actor</module>
+        <module>containerexpressiontest__actor</module>
     </modules>
 </project>
