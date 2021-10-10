@@ -7,8 +7,8 @@
     <version>1.0.0-SNAPSHOT</version>
     
     <properties>
-        <judo-tatami-version>1.1.0.20210818_165452_cbb5dfac_develop</judo-tatami-version>
-        <judo-tatami-client-version>1.1.0.20210818_083958_2f7f616_develop</judo-tatami-client-version>
+        <judo-tatami-version>1.1.0.20211008_211832_9e79654f_develop</judo-tatami-version>
+        <judo-tatami-client-version>1.1.0.20211009_081322_35d2efc0_develop</judo-tatami-client-version>
     </properties>
 
 
@@ -22,20 +22,22 @@
                 </property>
             </activation>
             <modules>
-                <module>RelationModel</module>
-                <module>TestOperationInputs</module>
-                <module>NoSingleSelectionOnCreate</module> 
-                <module>TestTransientRange</module>
-                <module>TestActionGeneration</module>
-                <module>TestAttributeNameGenerating</module>
-                <module>TestCreatePages</module>
-                <module>TestCardsAndLabels</module>
-                <module>TestTemplateRefactor</module>
-                <module>TestOperationWithInputAndOutput</module>
-                <module>TestActionGroup</module>
-                <module>TestContainerExpression</module>
-                <module>TestOptionalType</module>
-                <module>TestUpdateAction</module>
+                <module>OperationParametersTest</module>
+                <module>SetActionTest</module> 
+                <module>TransientRangeTest</module>
+                <module>CRUDActionsTest</module>
+                <module>AttributeNameTest</module>
+                <module>CreatePagesTest</module>
+                <module>CardsAndLabelsTest</module>
+                <module>TemplateRefactorTest</module>
+                <module>OperationWithInputAndOutputTest</module>
+                <module>ActionGroupTest</module>
+                <module>ContainerExpressionTest</module>
+                <module>OptionalTypeTest</module>
+                <module>UpdateActionTest</module>
+                <module>FormsTest</module>
+                <module>ReadOnlyTest</module>
+                <module>TransientFieldsTest</module>
             </modules>
         </profile>
 
