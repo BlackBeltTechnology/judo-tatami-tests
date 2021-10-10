@@ -9,15 +9,15 @@
 
 	<modelVersion>4.0.0</modelVersion>
 
-    <artifactId>TestCreatePagesFrontend</artifactId>
+    <artifactId>CreatePagesTestFrontend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
-	<name>TestCreatePages Flutter Frontend</name>
+	<name>CreatePagesTest Flutter Frontend</name>
 	<packaging>pom</packaging>
 
     <properties>
-        <model-artifactId>TestCreatePages</model-artifactId>
-        <model-name>TestCreatePages</model-name>
+        <model-artifactId>CreatePagesTest</model-artifactId>
+        <model-name>CreatePagesTest</model-name>
         <model-version>1.0.0-SNAPSHOT</model-version>
 
         <!--<judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>-->
@@ -25,9 +25,9 @@
 
     </properties>
 
-	<description>Build a TestCreatePages web project for hosting in Apache Karaf</description>
+	<description>Build a CreatePagesTest web project for hosting in Apache Karaf</description>
 
     <modules>
-        <module>testcreatepages__actor</module>
+        <module>createpagestest__actor</module>
     </modules>
 </project>
