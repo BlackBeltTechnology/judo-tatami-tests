@@ -9,15 +9,15 @@
 
 	<modelVersion>4.0.0</modelVersion>
 
-    <artifactId>TestAttributeNameGeneratingFrontend</artifactId>
+    <artifactId>AttributeNameTestFrontend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
-	<name>TestAttributeNameGenerating Flutter Frontend</name>
+	<name>AttributeNameTest Flutter Frontend</name>
 	<packaging>pom</packaging>
 
     <properties>
-        <model-artifactId>TestAttributeNameGenerating</model-artifactId>
-        <model-name>TestAttributeNameGenerating</model-name>
+        <model-artifactId>AttributeNameTest</model-artifactId>
+        <model-name>AttributeNameTest</model-name>
         <model-version>1.0.0-SNAPSHOT</model-version>
 
         <!--<judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>-->
@@ -25,9 +25,9 @@
 
     </properties>
 
-	<description>Build a TestAttributeNameGenerating web project for hosting in Apache Karaf</description>
+	<description>Build a AttributeNameTest web project for hosting in Apache Karaf</description>
 
     <modules>
-        <module>testattributenamegenerating__actor</module>
+        <module>attributenametest__actor</module>
     </modules>
 </project>
