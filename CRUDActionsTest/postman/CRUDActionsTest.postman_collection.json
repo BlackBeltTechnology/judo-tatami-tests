@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "e11d51cc-4e56-43be-82e2-12cbee2f0bf6",
-		"name": "TestActionGeneration",
+		"name": "CRUDActionsTest",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -57,7 +57,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/Actor/boxManyRelations/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/Actor/boxManyRelations/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -65,7 +65,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"Actor",
 						"boxManyRelations",
 						"~list"
@@ -128,7 +128,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/things/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/things/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -136,7 +136,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"things",
 						"~list"
@@ -199,7 +199,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/things/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/things/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -207,7 +207,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"things",
 						"~list"
@@ -270,7 +270,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/things/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/things/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -278,7 +278,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"things",
 						"~list"
@@ -341,7 +341,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/things/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/things/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -349,7 +349,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"things",
 						"~list"
@@ -412,7 +412,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/things/~list",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/things/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -420,7 +420,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"things",
 						"~list"
@@ -469,7 +469,7 @@
 					}
 				],
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/recycledThings/~range",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/recycledThings/~range",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -477,7 +477,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"recycledThings",
 						"~range"
@@ -532,7 +532,7 @@
 					"raw": "[\n  {\n    \"__signedIdentifier\": \"{{forkThingSignedId}}\"\n  }\n]"
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/~update/recycledThings/~set",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/~update/recycledThings/~set",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -540,7 +540,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"~update",
 						"recycledThings",
@@ -596,7 +596,7 @@
 					"raw": "[\n  {\n    \"__signedIdentifier\": {{glassThingSignedId}}\n  }\n]"
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/TestActionGeneration/BoxManyRelations/~update/recycledThings/~add",
+					"raw": "http://localhost:8181/api/CRUDActionsTest/BoxManyRelations/~update/recycledThings/~add",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -604,7 +604,7 @@
 					"port": "8181",
 					"path": [
 						"api",
-						"TestActionGeneration",
+						"CRUDActionsTest",
 						"BoxManyRelations",
 						"~update",
 						"recycledThings",
