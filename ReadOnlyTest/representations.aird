@@ -5,7 +5,7 @@
     <semanticResources>frontend/readonlytest__actor/ReadOnlyTest-esm.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_RnIu0CUSEeyxvJT27U2qWQ">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_RwxL8CUSEeyxvJT27U2qWQ" name="Model Tree" repPath="#_RvbIICUSEeyxvJT27U2qWQ" changeId="999b0723-ebb7-4d94-bfc8-9fa4e26c3942">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_RwxL8CUSEeyxvJT27U2qWQ" name="Model Tree" repPath="#_RvbIICUSEeyxvJT27U2qWQ" changeId="f33d92cd-947e-473d-a3fc-fe6d2c4485e7">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/ReadOnlyTest.model#_ReqvUCUSEeyxvJT27U2qWQ"/>
       </ownedRepresentationDescriptors>
@@ -21,7 +21,7 @@
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/ReadOnlyTest.model#_ReqvUCUSEeyxvJT27U2qWQ"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_R3MkECUSEeyxvJT27U2qWQ" name="ReadOnlyTest" repPath="#_R2W2kCUSEeyxvJT27U2qWQ" changeId="c42615de-9d90-4c7e-a45a-ab85540b3617">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_R3MkECUSEeyxvJT27U2qWQ" name="ReadOnlyTest" repPath="#_R2W2kCUSEeyxvJT27U2qWQ" changeId="04b83d0c-c2d2-402d-a61d-b1e68ff090b9">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/ReadOnlyTest.model#_ReqvUCUSEeyxvJT27U2qWQ"/>
       </ownedRepresentationDescriptors>
@@ -247,7 +247,7 @@
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZc6ByZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vZc6CSZwEeycg__TXvBysw" name="feedBackAllowed : Boolean">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vZc6CSZwEeycg__TXvBysw" name="feedbackAllowed : Boolean">
           <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_ZxvfECXeEeyXP57lA3oSbA"/>
           <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_ZxvfECXeEeyXP57lA3oSbA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZc6CiZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
@@ -263,6 +263,12 @@
           <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_V1q3YCZoEeyW6uw1IqrDdg"/>
           <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_V1q3YCZoEeyW6uw1IqrDdg"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZc6ECZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fFyckCoFEey-Y_2a8Y89RA" name="updateDoors : Boolean">
+          <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_hUag4CaPEeyhpOaH9a5q0w"/>
+          <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_hUag4CaPEeyhpOaH9a5q0w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fFyckSoFEey-Y_2a8Y89RA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_e3qCUCUVEeyVf7WDs_FwpA" name="colours : Colour [0..*]">
@@ -427,7 +433,7 @@
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZeIMCZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vZeIMiZwEeycg__TXvBysw" name="feedBackAllowed : Boolean">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vZeIMiZwEeycg__TXvBysw" name="feedbackAllowed : Boolean">
           <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_cCO7ACXeEeyXP57lA3oSbA"/>
           <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_cCO7ACXeEeyXP57lA3oSbA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZeIMyZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
@@ -443,6 +449,12 @@
           <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_bU6HQCZoEeyW6uw1IqrDdg"/>
           <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_bU6HQCZoEeyW6uw1IqrDdg"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vZeIOSZwEeycg__TXvBysw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fF0RwCoFEey-Y_2a8Y89RA" name="updateDoors : Boolean">
+          <target xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_j10GoCaPEeyhpOaH9a5q0w"/>
+          <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_j10GoCaPEeyhpOaH9a5q0w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fF0RwSoFEey-Y_2a8Y89RA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_egV5ECUWEeyVf7WDs_FwpA" name="colours : ColourInfo [0..*]">
@@ -498,6 +510,12 @@
           <semanticElements xmi:type="structure:DataMember" href="model/ReadOnlyTest.model#_OAqakCUWEeyVf7WDs_FwpA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_OAxISiUWEeyVf7WDs_FwpA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fF040CoFEey-Y_2a8Y89RA" name="doorInfo : DoorInfo [0..*]">
+          <target xmi:type="structure:OneWayRelationMember" href="model/ReadOnlyTest.model#_f87_UCaJEeyhpOaH9a5q0w"/>
+          <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ReadOnlyTest.model#_f87_UCaJEeyhpOaH9a5q0w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fF040SoFEey-Y_2a8Y89RA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/ReadOnlyTest.model#_OAHoACUWEeyVf7WDs_FwpA"/>
         <ownedStyle xmi:type="tree:TreeItemStyle" uid="_OAvTESUWEeyVf7WDs_FwpA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mappedtransferobject.png"/>
@@ -1641,7 +1659,7 @@
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_2nJCFyWnEeytUOiMEhlp0g" x="117" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_2nJCGCWnEeytUOiMEhlp0g" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_2nJCGSWnEeytUOiMEhlp0g" x="23" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_2nJCGSWnEeytUOiMEhlp0g" x="-35" y="-22"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_2nJCESWnEeytUOiMEhlp0g" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_2nJCEiWnEeytUOiMEhlp0g" fontColor="4408901" fontName="Ubuntu" fontHeight="8"/>
