@@ -54,36 +54,6 @@
                     </instructions>
                 </configuration>
             </plugin>
-
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.2.0</version>
-                <executions>
-                    <execution>
-                        <id>attach-artifacts</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>attach-artifact</goal>
-                        </goals>
-                        <configuration>
-                            <artifacts>
-                                <artifact>
-                                    <file>${basedir}/target/classes/model/${modelName}-asm2sdk.jar</file>
-                                    <type>jar</type>
-                                    <classifier>sdk</classifier>
-                                </artifact>
-                                <artifact>
-                                    <file>${basedir}/target/classes/model/${modelName}-asm2sdk-internal.jar</file>
-                                    <type>jar</type>
-                                    <classifier>sdk-internal</classifier>
-                                </artifact>                                
-                            </artifacts>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
         </plugins>
     </build>
 
