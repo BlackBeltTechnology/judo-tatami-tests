@@ -20,7 +20,7 @@
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/TransientRangeTest.model#_sNmjUGoWEeukCqWBV659mw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_sbTBEWoWEeukCqWBV659mw" name="TransientRangeTest" repPath="#_sbOIkGoWEeukCqWBV659mw" changeId="30b55a93-898b-44e9-a550-5620525cbf30">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_sbTBEWoWEeukCqWBV659mw" name="TransientRangeTest" repPath="#_sbOIkGoWEeukCqWBV659mw" changeId="8d6ab04d-a6b5-4c73-82fa-2c3a80e64179">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/TransientRangeTest.model#_sNmjUGoWEeukCqWBV659mw"/>
       </ownedRepresentationDescriptors>
@@ -675,16 +675,6 @@
               <styles xmi:type="notation:ShapeStyle" xmi:id="_zKO-RmoWEeukCqWBV659mw" fontName="Ubuntu" fontHeight="10"/>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_zKO-R2oWEeukCqWBV659mw" y="40" width="200"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_zKPlVWoWEeukCqWBV659mw" type="3009" element="_zKHpgGoWEeukCqWBV659mw">
-              <children xmi:type="notation:Node" xmi:id="_zKQMYGoWEeukCqWBV659mw" visible="false" type="5004"/>
-              <children xmi:type="notation:Node" xmi:id="_zKQMYWoWEeukCqWBV659mw" type="7003">
-                <styles xmi:type="notation:SortingStyle" xmi:id="_zKQMYmoWEeukCqWBV659mw"/>
-                <styles xmi:type="notation:FilteringStyle" xmi:id="_zKQMY2oWEeukCqWBV659mw"/>
-                <styles xmi:type="notation:DrawerStyle" xmi:id="_zKQMZGoWEeukCqWBV659mw"/>
-              </children>
-              <styles xmi:type="notation:ShapeStyle" xmi:id="_zKPlVmoWEeukCqWBV659mw" fontName="Ubuntu" fontHeight="8" italic="true"/>
-              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_zKPlV2oWEeukCqWBV659mw" y="80" width="200"/>
-            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_zKNwImoWEeukCqWBV659mw"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_zKNwI2oWEeukCqWBV659mw"/>
           </children>
@@ -815,16 +805,6 @@
               </children>
               <styles xmi:type="notation:ShapeStyle" xmi:id="_8ALaFmqsEeukCqWBV659mw" fontName="Ubuntu" fontHeight="10"/>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_8ALaF2qsEeukCqWBV659mw" y="40" width="200"/>
-            </children>
-            <children xmi:type="notation:Node" xmi:id="_8AMBJWqsEeukCqWBV659mw" type="3009" element="_8AEFV2qsEeukCqWBV659mw">
-              <children xmi:type="notation:Node" xmi:id="_8AMBKGqsEeukCqWBV659mw" visible="false" type="5004"/>
-              <children xmi:type="notation:Node" xmi:id="_8AMBKWqsEeukCqWBV659mw" type="7003">
-                <styles xmi:type="notation:SortingStyle" xmi:id="_8AMBKmqsEeukCqWBV659mw"/>
-                <styles xmi:type="notation:FilteringStyle" xmi:id="_8AMBK2qsEeukCqWBV659mw"/>
-                <styles xmi:type="notation:DrawerStyle" xmi:id="_8AMBLGqsEeukCqWBV659mw"/>
-              </children>
-              <styles xmi:type="notation:ShapeStyle" xmi:id="_8AMBJmqsEeukCqWBV659mw" fontName="Ubuntu" fontHeight="8" italic="true"/>
-              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_8AMBJ2qsEeukCqWBV659mw" y="80" width="200"/>
             </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_8AKL8mqsEeukCqWBV659mw"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_8AKL82qsEeukCqWBV659mw"/>
@@ -990,6 +970,18 @@
           <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="__gsTcmqsEeukCqWBV659mw" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
             <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='InheritedRelationFont']"/>
           </endLabelStyleDescription>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="_EpE78in_Eey-Y_2a8Y89RA" labelExpression="aql:self.getMember().getDisplayLabel()" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" tooltipExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember().getDescription()" labelPosition="node" resizeKind="NSEW">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelFormat>italic</labelFormat>
+          <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectMemberFont']"/>
+          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:SquareDescription" xmi:id="_EpGxJCn_Eey-Y_2a8Y89RA" labelExpression="aql:self.getMember().getDisplayLabel() + ' from ' + self.getMember().eContainer().oclAsType(namespace::NamedElement).name" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" tooltipExpression="aql:self.oclAsType(structure::DataFeatureReference).getMember().getDescription()" labelPosition="node" resizeKind="NSEW">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelFormat>italic</labelFormat>
+          <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferObjectInheritedMemberFont']"/>
+          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
         </computedStyleDescriptions>
       </data>
     </ownedAnnotationEntries>
@@ -1191,11 +1183,11 @@
           <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']"/>
-        <ownedElements xmi:type="diagram:DNodeListElement" uid="_mVgSE2oXEeukCqWBV659mw" name="size : Size {transient}" tooltipText=" &#xA; Name: size &#xA; Type: TransientRangeTest::types::Size &#xA; Default value:  &#xA; Required: false &#xA; Read-only: false &#xA; Identifier: false &#xA;">
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_mVgSE2oXEeukCqWBV659mw" name="size : Size" tooltipText=" &#xA; Name: size &#xA; Type: TransientRangeTest::types::Size &#xA; Default value:  &#xA; Required: false &#xA; Read-only: false &#xA; Identifier: false &#xA;">
           <target xmi:type="structure:DataMember" href="model/TransientRangeTest.model#_ka18MGoXEeukCqWBV659mw"/>
           <semanticElements xmi:type="structure:DataMember" href="model/TransientRangeTest.model#_ka18MGoXEeukCqWBV659mw"/>
-          <ownedStyle xmi:type="diagram:Square" uid="_mVgSFGoXEeukCqWBV659mw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" labelPosition="node">
-            <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']/@style"/>
+          <ownedStyle xmi:type="diagram:Square" uid="_EpE79Cn_Eey-Y_2a8Y89RA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" description="_EpE78in_Eey-Y_2a8Y89RA" labelPosition="node">
+            <labelFormat>italic</labelFormat>
           </ownedStyle>
           <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']"/>
         </ownedElements>
@@ -1214,16 +1206,6 @@
           <ownedStyle xmi:type="diagram:Square" uid="_C1DRUGoXEeukCqWBV659mw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_C1CqQGoXEeukCqWBV659mw" labelPosition="node"/>
           <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
         </ownedElements>
-      </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_zKHpgGoWEeukCqWBV659mw" width="20">
-        <target xmi:type="structure:TransferObjectType" href="model/TransientRangeTest.model#_yv3WcGoWEeukCqWBV659mw"/>
-        <semanticElements xmi:type="structure:TransferObjectType" href="model/TransientRangeTest.model#_yv3WcGoWEeukCqWBV659mw"/>
-        <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_zKHpg2oWEeukCqWBV659mw"/>
-        <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_zKHpgWoWEeukCqWBV659mw" showIcon="false" borderSize="1" borderSizeComputationExpression="1" borderColor="136,138,133" hideLabelByDefault="true" foregroundColor="249,244,203">
-          <labelFormat>italic</labelFormat>
-          <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_2cqYUGoWEeukCqWBV659mw" name="Fruit" tooltipText=" &#xA; Name: Fruit &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" incomingEdges="_3mLlImoWEeukCqWBV659mw" width="15" childrenPresentation="VerticalStack">
@@ -1383,11 +1365,11 @@
           <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']"/>
-        <ownedElements xmi:type="diagram:DNodeListElement" uid="__gopGmqsEeukCqWBV659mw" name="size : Size {transient} from Shelf" tooltipText=" &#xA; Name: size &#xA; Type: TransientRangeTest::types::Size &#xA; Default value:  &#xA; Required: false &#xA; Read-only: false &#xA; Identifier: false &#xA;">
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="__gopGmqsEeukCqWBV659mw" name="size : Size from Shelf" tooltipText=" &#xA; Name: size &#xA; Type: TransientRangeTest::types::Size &#xA; Default value:  &#xA; Required: false &#xA; Read-only: false &#xA; Identifier: false &#xA;">
           <target xmi:type="structure:InheritedDataFeatureReference" href="model/TransientRangeTest.model#_ka18MWoXEeukCqWBV659mw"/>
           <semanticElements xmi:type="structure:InheritedDataFeatureReference" href="model/TransientRangeTest.model#_ka18MWoXEeukCqWBV659mw"/>
-          <ownedStyle xmi:type="diagram:Square" uid="__gpQIGqsEeukCqWBV659mw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelColor="136,138,133" labelAlignment="LEFT" labelPosition="node">
-            <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']/@style"/>
+          <ownedStyle xmi:type="diagram:Square" uid="_EpHYMSn_Eey-Y_2a8Y89RA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelColor="136,138,133" labelAlignment="LEFT" description="_EpGxJCn_Eey-Y_2a8Y89RA" labelPosition="node">
+            <labelFormat>italic</labelFormat>
           </ownedStyle>
           <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='InheritedTransferAttribute']"/>
         </ownedElements>
@@ -1406,16 +1388,6 @@
           <ownedStyle xmi:type="diagram:Square" uid="__gp3MGqsEeukCqWBV659mw" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelColor="136,138,133" labelAlignment="LEFT" description="__gpQJGqsEeukCqWBV659mw" labelPosition="node"/>
           <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='InheritedTransferRelation']"/>
         </ownedElements>
-      </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_8AEFV2qsEeukCqWBV659mw" width="20">
-        <target xmi:type="structure:TransferObjectType" href="model/TransientRangeTest.model#_7d_6EGqsEeukCqWBV659mw"/>
-        <semanticElements xmi:type="structure:TransferObjectType" href="model/TransientRangeTest.model#_7d_6EGqsEeukCqWBV659mw"/>
-        <graphicalFilters xmi:type="diagram:HideLabelFilter" uid="_8AEsYWqsEeukCqWBV659mw"/>
-        <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_8AEFWGqsEeukCqWBV659mw" showIcon="false" borderSize="1" borderSizeComputationExpression="1" borderColor="136,138,133" hideLabelByDefault="true" foregroundColor="249,244,203">
-          <labelFormat>italic</labelFormat>
-          <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferOperationCompartment']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="__grsZGqsEeukCqWBV659mw" sourceNode="_7_y_kGqsEeukCqWBV659mw" targetNode="_zJzgcGoWEeukCqWBV659mw">
