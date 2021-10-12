@@ -6,11 +6,10 @@
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
         <artifactId>SetActionTestFrontend</artifactId>
         <version>1.0.0-SNAPSHOT</version>
-        <relativePath>../</relativePath>
     </parent>
     <artifactId>SetActionTestFrontendActor</artifactId>
     
-    <name>SetActionTest - Actor</name>
+    <name>SetActionTest - Flutter Frontend - Actor</name>
     <packaging>bundle</packaging>
     
     <properties>
@@ -18,7 +17,7 @@
         <actor-shortname>actor</actor-shortname>
         <actor-name>Actor</actor-name>
         
-        <flutter-home>${project.parent.basedir}/.flutter</flutter-home>
+        <flutter-home>${project.parent.parent.parent.basedir}/.flutter</flutter-home>
         <override-dir>${project.parent.basedir}/generator-overrides</override-dir>
     </properties>
     
@@ -104,7 +103,7 @@
                             <goal>default-workflow</goal>
                         </goals>
                         <configuration>
-                            <esm>mvn:${project.groupId}:${model-artifactId}:${model-version}!model/${model-name}.model</esm>
+                            <esm>mvn:${project.groupId}:${model-artifactId}:${model-version}!model/${model-name}-esm.model</esm>
                             
                             <destination>${basedir}</destination>
                             <actors>
@@ -165,16 +164,7 @@
                             <arguments>config --enable-web</arguments>
                         </configuration>
                     </execution>
-                    
-                    <execution>
-                        <id>flutter-clean</id>
-                        <phase>pre-clean</phase>
-                        <goals><goal>flutter</goal></goals>
-                        <configuration>
-                            <arguments>clean</arguments>
-                        </configuration>
-                    </execution>
-                    
+
                     <execution>
                         <id>flutter-pub-get</id>
                         <phase>compile</phase>
@@ -298,4 +288,33 @@
             
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>flutter-clean</id>
+            <activation>
+                <file>
+                    <exists>${basedir}/pubspec.yaml</exists>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt</groupId>
+                        <artifactId>flutter-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>flutter-clean</id>
+                                <phase>pre-clean</phase>
+                                <goals><goal>flutter</goal></goals>
+                                <configuration>
+                                    <arguments>clean</arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
