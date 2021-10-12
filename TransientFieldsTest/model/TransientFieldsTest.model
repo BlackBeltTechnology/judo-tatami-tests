@@ -258,8 +258,6 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_LTKEUBIDEeyQIZTPLpy-yQ" name="description" label="description" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_7ST24BICEeyQIZTPLpy-yQ"/>
     </table>
     <view xmi:id="_T7deQBIAEeyQIZTPLpy-yQ" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="CENTER" vertical="TOP" frame="false">
-      <components xsi:type="ui:TextField" xmi:id="_qa_20CHtEeytTI9e6r9JHQ" name="textField" label="Text Label" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" text="I am a text."/>
-      <components xsi:type="ui:DataField" xmi:id="_LS_FMBIDEeyQIZTPLpy-yQ" name="title" label="TITLE" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_JZOjsBICEeyQIZTPLpy-yQ" enumWidget="COMBO" textMultiLine="false" textWidget="TEXT"/>
       <components xsi:type="ui:Group" xmi:id="_GuX_0BIqEeyQIZTPLpy-yQ" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="CENTER" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:OperationForm" xmi:id="_r-zwQBIFEeyQIZTPLpy-yQ" name="calculateMessage" label="calculateMessage" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="calculateMessage"/>
         <components xsi:type="ui:OperationForm" xmi:id="_r-m78BIFEeyQIZTPLpy-yQ" name="submitRequest" label="submitRequest" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" operation="submitRequest"/>
@@ -437,7 +435,11 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_HN4pUBIJEeyQIZTPLpy-yQ" name="costs" dataType="_xjZeZRH-EeyQIZTPLpy-yQ" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_HN53cBIJEeyQIZTPLpy-yQ"/>
     </attributes>
-    <form xmi:id="_H6OrkBIBEeyQIZTPLpy-yQ" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="CENTER" vertical="TOP" frame="false">
+    <form xmi:id="_H6OrkBIBEeyQIZTPLpy-yQ" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_E2VC4CoBEey-Y_2a8Y89RA" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:ActionButton" xmi:id="_w62McBIFEeyQIZTPLpy-yQ" name="cancel" label="cancel" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" action="CANCEL"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_wfBMEBIFEeyQIZTPLpy-yQ" name="save" label="save" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" action="SUBMIT"/>
+      </components>
       <components xsi:type="ui:DataField" xmi:id="_r-86MBIFEeyQIZTPLpy-yQ" name="effectiveDate" iconName="calendar_today" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" dataFeature="_uBGDABIDEeyQIZTPLpy-yQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_IqU8sBIKEeyQIZTPLpy-yQ" name="costs" iconName="dialpad" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" dataFeature="_HN4pUBIJEeyQIZTPLpy-yQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_LVIaQBIDEeyQIZTPLpy-yQ" name="message" iconName="text_fields" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" dataFeature="_rSBqIBICEeyQIZTPLpy-yQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -450,8 +452,6 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_LVbVMBIDEeyQIZTPLpy-yQ" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_KyQzMBICEeyQIZTPLpy-yQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_LVdxcBIDEeyQIZTPLpy-yQ" name="email" label="email" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_Zqw4gBICEeyQIZTPLpy-yQ"/>
       </components>
-      <components xsi:type="ui:ActionButton" xmi:id="_wfBMEBIFEeyQIZTPLpy-yQ" name="save" label="save" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" action="SUBMIT"/>
-      <components xsi:type="ui:ActionButton" xmi:id="_w62McBIFEeyQIZTPLpy-yQ" name="cancel" label="cancel" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" action="CANCEL"/>
     </form>
     <table xmi:id="_H6S9ABIBEeyQIZTPLpy-yQ" name="Table" showLabel="true" showIcon="true">
       <columns xsi:type="ui:DataColumn" xmi:id="_LVKPcBIDEeyQIZTPLpy-yQ" name="message" label="message" iconName="text_fields" showLabel="true" showIcon="true" visible="true" dataFeature="_rSBqIBICEeyQIZTPLpy-yQ"/>
