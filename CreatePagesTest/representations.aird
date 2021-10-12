@@ -20,7 +20,7 @@
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/CreatePagesTest.model#_Y11LoHtUEeusor6jyLynzw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Y_dBsHtUEeusor6jyLynzw" name="CreatePagesTest" repPath="#_Y_alcHtUEeusor6jyLynzw" changeId="4a4a1cfa-43f4-4a7e-afbf-a9d42ae7c0d3">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Y_dBsHtUEeusor6jyLynzw" name="CreatePagesTest" repPath="#_Y_alcHtUEeusor6jyLynzw" changeId="db9ecd66-ee97-462b-a976-add3979e8ebe">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/CreatePagesTest.model#_Y11LoHtUEeusor6jyLynzw"/>
       </ownedRepresentationDescriptors>
@@ -1128,7 +1128,7 @@
         <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
       </ownedElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_rIUrkHtUEeusor6jyLynzw" name="≪ access ≫" sourceNode="_ZqRgUHtUEeusor6jyLynzw" targetNode="_3dpCcHtUEeusor6jyLynzw" endLabel="[0..*]&#xD;&#xA;professionals&#xD;&#xA;{U}">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_rIUrkHtUEeusor6jyLynzw" name="≪ access ≫" sourceNode="_ZqRgUHtUEeusor6jyLynzw" targetNode="_3dpCcHtUEeusor6jyLynzw" endLabel="[0..*]&#xA;professionals&#xA;{U}">
       <target xmi:type="accesspoint:Access" href="model/CreatePagesTest.model#_qcIT8HtUEeusor6jyLynzw"/>
       <semanticElements xmi:type="accesspoint:Access" href="model/CreatePagesTest.model#_qcIT8HtUEeusor6jyLynzw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_rIUrkXtUEeusor6jyLynzw" lineStyle="dash" size="2" routingStyle="manhattan" strokeColor="77,137,20">
@@ -1138,7 +1138,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@edgeMappings[name='Access']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_3dpCcHtUEeusor6jyLynzw" name="Professional" tooltipText="" outgoingEdges="_3duiAHtUEeusor6jyLynzw _jEfGFHtWEeusor6jyLynzw" incomingEdges="_rIUrkHtUEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
+    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_3dpCcHtUEeusor6jyLynzw" name="Professional" tooltipText=" &#xA; Name: Professional &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_3duiAHtUEeusor6jyLynzw _jEfGFHtWEeusor6jyLynzw" incomingEdges="_rIUrkHtUEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
       <target xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_3dVgcHtUEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_3dVgcHtUEeusor6jyLynzw"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -1203,7 +1203,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_0_Nbs3tVEeusor6jyLynzw" sourceNode="_pmK8UHtUEeusor6jyLynzw" targetNode="_agxqgHtUEeusor6jyLynzw" endLabel="[0..*]&#xD;&#xA;skills&#xD;&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_0_Nbs3tVEeusor6jyLynzw" sourceNode="_pmK8UHtUEeusor6jyLynzw" targetNode="_agxqgHtUEeusor6jyLynzw" endLabel="[0..*]&#xA;skills&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_0ZjJ4HtVEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_0ZjJ4HtVEeusor6jyLynzw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_0_OCw3tVEeusor6jyLynzw" description="_0_OCwHtVEeusor6jyLynzw" sourceArrow="FillDiamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1212,7 +1212,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_15RQMHtVEeusor6jyLynzw" name="Skill" tooltipText="" outgoingEdges="_15c2YHtVEeusor6jyLynzw _gs8m9HtWEeusor6jyLynzw _XE5rmHw7EeuigZAP-Q9mJA" incomingEdges="_jEfGFHtWEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
+    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_15RQMHtVEeusor6jyLynzw" name="Skill" tooltipText=" &#xA; Name: Skill &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_15c2YHtVEeusor6jyLynzw _gs8m9HtWEeusor6jyLynzw _XE5rmHw7EeuigZAP-Q9mJA" incomingEdges="_jEfGFHtWEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
       <target xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_14z9MHtVEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_14z9MHtVEeusor6jyLynzw"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -1547,7 +1547,7 @@
         </ownedDiagramElements>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__1NU5ntVEeusor6jyLynzw" sourceNode="_agxqgHtUEeusor6jyLynzw" targetNode="_8alBEHtVEeusor6jyLynzw" beginLabel="[0..*]&#xD;&#xA;skills&#xD;&#xA;" endLabel="[1..1]&#xD;&#xA;competence&#xD;&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__1NU5ntVEeusor6jyLynzw" sourceNode="_agxqgHtUEeusor6jyLynzw" targetNode="_8alBEHtVEeusor6jyLynzw" beginLabel="[0..*]&#xA;skills&#xA;" endLabel="[1..1]&#xA;competence&#xA;">
       <target xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_-Wde8HtVEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_-Wde8HtVEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_-WkMoHtVEeusor6jyLynzw"/>
@@ -1559,7 +1559,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_OI0kcHtWEeusor6jyLynzw" name="Competence" tooltipText="" outgoingEdges="_OJDN-HtWEeusor6jyLynzw" incomingEdges="_gs8m9HtWEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
+    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_OI0kcHtWEeusor6jyLynzw" name="Competence" tooltipText=" &#xA; Name: Competence &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_OJDN-HtWEeusor6jyLynzw" incomingEdges="_gs8m9HtWEeusor6jyLynzw" width="15" childrenPresentation="VerticalStack">
       <target xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_OIRx4HtWEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_OIRx4HtWEeusor6jyLynzw"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -1618,7 +1618,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_gs8m9HtWEeusor6jyLynzw" sourceNode="_15RQMHtVEeusor6jyLynzw" targetNode="_OI0kcHtWEeusor6jyLynzw" endLabel="[1..1]&#xD;&#xA;competence&#xD;&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_gs8m9HtWEeusor6jyLynzw" sourceNode="_15RQMHtVEeusor6jyLynzw" targetNode="_OI0kcHtWEeusor6jyLynzw" endLabel="[1..1]&#xA;competence&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_f89UcHtWEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_f89UcHtWEeusor6jyLynzw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_hLpVLntWEeusor6jyLynzw" description="_hLpVLHtWEeusor6jyLynzw" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1628,7 +1628,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jEfGFHtWEeusor6jyLynzw" sourceNode="_3dpCcHtUEeusor6jyLynzw" targetNode="_15RQMHtVEeusor6jyLynzw" endLabel="[0..*]&#xD;&#xA;skills&#xD;&#xA;{C,D}">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_jEfGFHtWEeusor6jyLynzw" sourceNode="_3dpCcHtUEeusor6jyLynzw" targetNode="_15RQMHtVEeusor6jyLynzw" endLabel="[0..*]&#xA;skills&#xA;{C,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_iGDu8HtWEeusor6jyLynzw"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_iGDu8HtWEeusor6jyLynzw"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_jklicntWEeusor6jyLynzw" description="_jklicHtWEeusor6jyLynzw" sourceArrow="FillDiamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -1697,7 +1697,7 @@
         </ownedElements>
       </ownedDiagramElements>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_K4qYPHw7EeuigZAP-Q9mJA" sourceNode="_agxqgHtUEeusor6jyLynzw" targetNode="_D71I8Hw7EeuigZAP-Q9mJA" beginLabel="[0..*]&#xD;&#xA;skills&#xD;&#xA;" endLabel="[0..*]&#xD;&#xA;projects&#xD;&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_K4qYPHw7EeuigZAP-Q9mJA" sourceNode="_agxqgHtUEeusor6jyLynzw" targetNode="_D71I8Hw7EeuigZAP-Q9mJA" beginLabel="[0..*]&#xA;skills&#xA;" endLabel="[0..*]&#xA;projects&#xA;">
       <target xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_I704EHw7EeuigZAP-Q9mJA"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_I704EHw7EeuigZAP-Q9mJA"/>
       <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/CreatePagesTest.model#_I704Enw7EeuigZAP-Q9mJA"/>
@@ -1707,7 +1707,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_SDxUAHw7EeuigZAP-Q9mJA" name="Project" tooltipText="" outgoingEdges="_SEN__Hw7EeuigZAP-Q9mJA" incomingEdges="_XE5rmHw7EeuigZAP-Q9mJA" width="15" childrenPresentation="VerticalStack">
+    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_SDxUAHw7EeuigZAP-Q9mJA" name="Project" tooltipText=" &#xA; Name: Project &#xA; Abstract: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;" outgoingEdges="_SEN__Hw7EeuigZAP-Q9mJA" incomingEdges="_XE5rmHw7EeuigZAP-Q9mJA" width="15" childrenPresentation="VerticalStack">
       <target xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_QdboUHw7EeuigZAP-Q9mJA"/>
       <semanticElements xmi:type="structure:TransferObjectType" href="model/CreatePagesTest.model#_QdboUHw7EeuigZAP-Q9mJA"/>
       <arrangeConstraints>KEEP_LOCATION</arrangeConstraints>
@@ -1766,7 +1766,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_XE5rmHw7EeuigZAP-Q9mJA" sourceNode="_15RQMHtVEeusor6jyLynzw" targetNode="_SDxUAHw7EeuigZAP-Q9mJA" endLabel="[0..*]&#xD;&#xA;projects&#xD;&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_XE5rmHw7EeuigZAP-Q9mJA" sourceNode="_15RQMHtVEeusor6jyLynzw" targetNode="_SDxUAHw7EeuigZAP-Q9mJA" endLabel="[0..*]&#xA;projects&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_VaexIHw7EeuigZAP-Q9mJA"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/CreatePagesTest.model#_VaexIHw7EeuigZAP-Q9mJA"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_YDsPFnw7EeuigZAP-Q9mJA" description="_YDsPFHw7EeuigZAP-Q9mJA" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
