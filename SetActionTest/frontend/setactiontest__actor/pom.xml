@@ -9,7 +9,7 @@
     </parent>
     <artifactId>SetActionTestFrontendActor</artifactId>
     
-    <name>SetActionTest - Flutter Frontend - Actor</name>
+    <name>SetActionTest - Frontend - Actor</name>
     <packaging>bundle</packaging>
     
     <properties>
@@ -111,13 +111,6 @@
                                     <flutterClient>${actor}</flutterClient>
                                 </actor>
                             </actors>
-                            <additionalFiles>
-                                <additionalFile>
-                                    <flutterClient>${actor}</flutterClient>
-                                    <dest>lib/${actor-shortname}/rest/${actor-shortname}.yaml</dest>
-                                    <source>mvn:${project.groupId}:${model-artifactId}:${model-version}!model/${model-name}-${actor-name}-openapi.yaml</source>
-                                </additionalFile>
-                            </additionalFiles>
                             <saveModels>true</saveModels>
                             <runInParallel>true</runInParallel>
                             <overrides>
