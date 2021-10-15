@@ -1,0 +1,696 @@
+{
+	"info": {
+		"_postman_id": "bef82271-c66b-4b23-b34c-c99e80a81be6",
+		"name": "UpdateOutputTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "create updateable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"updateableObjectID\",jsonData[\"__signedIdentifier\"]);",
+							"",
+							"pm.test(\"Update flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__updateable\");",
+							"    pm.expect(jsonData[\"__updateable\"]).to.eql(true);",
+							"});",
+							"",
+							"pm.test(\"Delete flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__deleteable\");",
+							"    pm.expect(jsonData[\"__deleteable\"]).to.eql(false);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"attribute\": \"update\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/Actor/updateableObjects/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"Actor",
+						"updateableObjects",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update updateable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Updated data\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"attribute\");",
+							"    pm.expect(jsonData[\"attribute\"]).to.eql(\"updated data\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{updateableObjectID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\" : \"updated data\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete updateable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 403\", function () {",
+							"    response.to.have.status(403);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{updateableObjectID}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create deleteable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"deleteableObjectID\",jsonData[\"__signedIdentifier\"]);",
+							"",
+							"pm.test(\"Update flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__updateable\");",
+							"    pm.expect(jsonData[\"__updateable\"]).to.eql(false);",
+							"});",
+							"",
+							"pm.test(\"Delete flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__deleteable\");",
+							"    pm.expect(jsonData[\"__deleteable\"]).to.eql(true);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"attribute\": \"delete\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/Actor/deleteableObjects/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"Actor",
+						"deleteableObjects",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update deleteable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 403\", function () {",
+							"    response.to.have.status(403);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{deleteableObjectID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\" : \"updated data\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete deleteable object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"",
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{deleteableObjectID}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create readonly object",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"readOnlyObjectID\",jsonData[\"__signedIdentifier\"]);",
+							"",
+							"pm.test(\"Update flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__updateable\");",
+							"    pm.expect(jsonData[\"__updateable\"]).to.eql(false);",
+							"});",
+							"",
+							"pm.test(\"Delete flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__deleteable\");",
+							"    pm.expect(jsonData[\"__deleteable\"]).to.eql(false);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"attribute\": \"delete\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/Actor/readOnlyObjects/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"Actor",
+						"readOnlyObjects",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "call updateable and deleteable operation with output",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"outputID\",jsonData[\"__signedIdentifier\"]);",
+							"",
+							"pm.test(\"Update flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__updateable\");",
+							"    pm.expect(jsonData[\"__updateable\"]).to.eql(true);",
+							"});",
+							"",
+							"pm.test(\"Delete flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__deleteable\");",
+							"    pm.expect(jsonData[\"__deleteable\"]).to.eql(true);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{updateableObjectID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\": \"something\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/doSomething",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"doSomething"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update output",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{outputID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\" : \"updated data\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/OutputTO/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"OutputTO",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete output",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 204\", function () {",
+							"    response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{outputID}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/OutputTO/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"OutputTO",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "call updateable operation with output",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"outputID\",jsonData[\"__signedIdentifier\"]);",
+							"",
+							"pm.test(\"Update flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__updateable\");",
+							"    pm.expect(jsonData[\"__updateable\"]).to.eql(true);",
+							"});",
+							"",
+							"pm.test(\"Delete flag\", function () {",
+							"    pm.expect(jsonData).to.include.key(\"__deleteable\");",
+							"    pm.expect(jsonData[\"__deleteable\"]).to.eql(false);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{updateableObjectID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\": \"something\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/TransferObject/doSomeOtherThing",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"TransferObject",
+						"doSomeOtherThing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update output",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{outputID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attribute\" : \"updated data\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/OutputTO/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"OutputTO",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete output",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"",
+							"pm.test(\"Status code is 403\", function () {",
+							"    pm.response.to.have.status(403);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{outputID}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/UpdateOutputTest/Actor/OutputTO/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"UpdateOutputTest",
+						"Actor",
+						"OutputTO",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
