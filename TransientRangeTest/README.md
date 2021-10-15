@@ -1,5 +1,4 @@
 # TransientRangeTest
-
 This test model was created to test whether ~range operation is generated for a transient relation.
 
 ## How to use?
