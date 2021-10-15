@@ -1,5 +1,4 @@
 # UpdateActionTest
-
 This test model was created to reproduce the bug [JNG-3032](https://blackbelt.atlassian.net/browse/JNG-3032)
 
 ## How to use?
