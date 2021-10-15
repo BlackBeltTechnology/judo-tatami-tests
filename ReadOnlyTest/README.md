@@ -1,5 +1,4 @@
 # ReadOnlyTest
-
 This test model was created to test the appearance and behaviour of read only and disabled fields.
 The test model includes text, numeric, date, datetime input fields and link components along with switches that can make fields enabled and disbaled.
 Related issues include [JNG-3144](https://blackbelt.atlassian.net/browse/JNG-3144) and [JNG-3145](https://blackbelt.atlassian.net/browse/JNG-3145)
