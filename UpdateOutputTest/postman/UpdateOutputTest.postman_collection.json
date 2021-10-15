@@ -504,11 +504,9 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
 							"",
 							"pm.test(\"Status code is 204\", function () {",
-							"    response.to.have.status(204);",
+							"    pm.response.to.have.status(204);",
 							"});",
 							""
 						],
