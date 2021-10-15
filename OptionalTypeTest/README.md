@@ -1,5 +1,4 @@
 # OptionalTypeTest
-
 This test model was created to reproduce the bug [JNG-2975](https://blackbelt.atlassian.net/browse/JNG-2975).
 
 ## How to use?
