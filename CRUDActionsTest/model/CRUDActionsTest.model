@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_IsklIHD4EeuESLgmkNJFIA" name="CRUDActionsTest" metaVersion="1.1.0.20210518_092550_db30c6a_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_IsklIHD4EeuESLgmkNJFIA" name="CRUDActionsTest" metaVersion="1.1.0.20210919_140542_7d7b9da_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_IsklIXD4EeuESLgmkNJFIA" name="types">
     <elements xsi:type="type:StringType" xmi:id="_IsklInD4EeuESLgmkNJFIA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_IsklI3D4EeuESLgmkNJFIA" name="Long" precision="18"/>
@@ -240,6 +240,9 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_Vo6fwHD4EeuESLgmkNJFIA" name="size" dataType="_sZSq0HD5EeuESLgmkNJFIA" defaultExpression="" binding="_Vo6fwHD4EeuESLgmkNJFIA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_Vo6fwXD4EeuESLgmkNJFIA"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_o_xHgCx4EeydhaXw7XuT5w" name="flag" dataType="_IsklJ3D4EeuESLgmkNJFIA" defaultExpression="" binding="_o_xHgCx4EeydhaXw7XuT5w" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_o_2nECx4EeydhaXw7XuT5w"/>
+    </attributes>
     <mapping xmi:id="_J9uD8HD4EeuESLgmkNJFIA" target="_J9tc4HD4EeuESLgmkNJFIA"/>
     <operations xmi:id="_l1RyAHKrEeuY5rLP9v1Zgg" name="init" customImplementation="false" body="new CRUDActionsTest::Box(colour = &quot;Red&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;new CRUDActionsTest::Box(colour = &quot;Green&quot;, size = CRUDActionsTest::types::Size#big)&#xA;new CRUDActionsTest::Box(colour = &quot;Purple&quot;, size = CRUDActionsTest::types::Size#medium)&#xA;new CRUDActionsTest::Box(colour = &quot;Pink&quot;, size = CRUDActionsTest::types::Size#huge)&#xA;new CRUDActionsTest::Box(colour = &quot;Yellow&quot;, size = CRUDActionsTest::types::Size#small)&#xA;&#xA;new CRUDActionsTest::Item(name = &quot;candle&quot;, size = CRUDActionsTest::types::Size#medium)&#xA;new CRUDActionsTest::Item(name = &quot;book&quot;, size = CRUDActionsTest::types::Size#small)&#xA;new CRUDActionsTest::Item(name = &quot;pen&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;new CRUDActionsTest::Item(name = &quot;pillow&quot;, size = CRUDActionsTest::types::Size#huge)&#xA;new CRUDActionsTest::Item(name = &quot;bowl&quot;, size = CRUDActionsTest::types::Size#big)&#xA;new CRUDActionsTest::Item(name = &quot;frame&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;&#xA;new CRUDActionsTest::Thing(name = &quot;picture&quot;, size = CRUDActionsTest::types::Size#medium)&#xA;new CRUDActionsTest::Thing(name = &quot;pin&quot;, size = CRUDActionsTest::types::Size#small)&#xA;new CRUDActionsTest::Thing(name = &quot;needle&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;new CRUDActionsTest::Thing(name = &quot;statue&quot;, size = CRUDActionsTest::types::Size#huge)&#xA;new CRUDActionsTest::Thing(name = &quot;fork&quot;, size = CRUDActionsTest::types::Size#big)&#xA;new CRUDActionsTest::Thing(name = &quot;glass&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;&#xA;new CRUDActionsTest::Lining(colour = &quot;Red&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;new CRUDActionsTest::Lining(colour = &quot;Blue&quot;, size = CRUDActionsTest::types::Size#big)&#xA;new CRUDActionsTest::Lining(colour = &quot;Magenta&quot;, size = CRUDActionsTest::types::Size#medium)&#xA;new CRUDActionsTest::Lining(colour = &quot;Burgundy&quot;, size = CRUDActionsTest::types::Size#huge)&#xA;new CRUDActionsTest::Lining(colour = &quot;Yellow&quot;, size = CRUDActionsTest::types::Size#small)&#xA;&#xA;new CRUDActionsTest::Lid(colour = &quot;Gray&quot;, size = CRUDActionsTest::types::Size#tiny)&#xA;new CRUDActionsTest::Lid(colour = &quot;Red&quot;, size = CRUDActionsTest::types::Size#big)&#xA;new CRUDActionsTest::Lid(colour = &quot;Ivory&quot;, size = CRUDActionsTest::types::Size#medium)&#xA;new CRUDActionsTest::Lid(colour = &quot;Maroon&quot;, size = CRUDActionsTest::types::Size#huge)&#xA;new CRUDActionsTest::Lid(colour = &quot;Gold&quot;, size = CRUDActionsTest::types::Size#small)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_l1U1UHKrEeuY5rLP9v1Zgg"/>
@@ -329,6 +332,9 @@
     </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_WhlNIHD4EeuESLgmkNJFIA" name="size" dataType="_sZSq0HD5EeuESLgmkNJFIA" defaultExpression="" binding="_Vo6fwHD4EeuESLgmkNJFIA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_WhlNIXD4EeuESLgmkNJFIA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_rsw5QCx4EeydhaXw7XuT5w" name="flag" dataType="_IsklJ3D4EeuESLgmkNJFIA" defaultExpression="" binding="_o_xHgCx4EeydhaXw7XuT5w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_rsyucCx4EeydhaXw7XuT5w"/>
     </attributes>
     <mapping xmi:id="_Qwf_UHD4EeuESLgmkNJFIA" target="_J9tc4HD4EeuESLgmkNJFIA"/>
     <form xmi:id="_wLOUUZ6sEeuCNrhfBwojJQ" name="form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -528,6 +534,9 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_a3RikHEaEeuESLgmkNJFIA" name="size" dataType="_sZSq0HD5EeuESLgmkNJFIA" defaultExpression="" binding="_Vo6fwHD4EeuESLgmkNJFIA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_a3RikXEaEeuESLgmkNJFIA"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_rIV9kCx4EeydhaXw7XuT5w" name="flag" dataType="_IsklJ3D4EeuESLgmkNJFIA" defaultExpression="" binding="_o_xHgCx4EeydhaXw7XuT5w" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_rIXywCx4EeydhaXw7XuT5w"/>
+    </attributes>
     <mapping xmi:id="_1ZR3EHEZEeuESLgmkNJFIA" target="_J9tc4HD4EeuESLgmkNJFIA"/>
     <form xmi:id="_wLQJgJ6sEeuCNrhfBwojJQ" name="form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_wLQJgZ6sEeuCNrhfBwojJQ" name="attributes" label="Attributes" showLabel="true" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -638,23 +647,23 @@
     <elements xsi:type="accesspoint:ActorType" xmi:id="_RL9MQHD4EeuESLgmkNJFIA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
       <accesses xmi:id="_R5Di0HD4EeuESLgmkNJFIA" lower="0" upper="-1" name="boxSingleRelations" target="_Oi0m0HD4EeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
       <accesses xmi:id="_EVapwHEbEeuESLgmkNJFIA" lower="0" upper="-1" name="boxManyRelations" target="_ys6XcHEZEeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_R5EJ4HD4EeuESLgmkNJFIA" name="Menu" label="Single Relations" showLabel="true" showIcon="true" hidden="false" access="_R5Di0HD4EeuESLgmkNJFIA"/>
-      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_EVdGAHEbEeuESLgmkNJFIA" name="Menu_2" label="Many Releations" showLabel="true" showIcon="true" hidden="false" access="_EVapwHEbEeuESLgmkNJFIA"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_R5EJ4HD4EeuESLgmkNJFIA" name="Menu" label="Single" showLabel="true" showIcon="true" hidden="false" access="_R5Di0HD4EeuESLgmkNJFIA"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_EVdGAHEbEeuESLgmkNJFIA" name="Menu_2" label="Many" showLabel="true" showIcon="true" hidden="false" access="_EVapwHEbEeuESLgmkNJFIA"/>
     </elements>
     <elements xsi:type="namespace:Package" xmi:id="_GMtQINjlEeu9Koh3-NfYTg" name="collections">
       <elements xsi:type="accesspoint:ActorType" xmi:id="_58hWAHzQEeup9paCHQ83Zg" name="CollectionDashboardActor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
         <accesses xmi:id="_AtG5AHzREeup9paCHQ83Zg" lower="0" upper="-1" name="manyRelations" appliedAnnotations="_IsklvnD4EeuESLgmkNJFIA" target="_ys6XcHEZEeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
         <accesses xmi:id="_VHFp4HzREeup9paCHQ83Zg" lower="0" upper="-1" name="boxSingleRelations" target="_Oi0m0HD4EeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_AtMYkHzREeup9paCHQ83Zg" name="Menu" showLabel="true" showIcon="true" hidden="false" access="_AtG5AHzREeup9paCHQ83Zg"/>
-        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_VHLJcHzREeup9paCHQ83Zg" name="Menu_2" showLabel="true" showIcon="true" hidden="false" access="_VHFp4HzREeup9paCHQ83Zg"/>
+        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_AtMYkHzREeup9paCHQ83Zg" name="Menu" label="Many" showLabel="true" showIcon="true" hidden="false" access="_AtG5AHzREeup9paCHQ83Zg"/>
+        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_VHLJcHzREeup9paCHQ83Zg" name="Menu_2" label="Single" showLabel="true" showIcon="true" hidden="false" access="_VHFp4HzREeup9paCHQ83Zg"/>
       </elements>
     </elements>
     <elements xsi:type="namespace:Package" xmi:id="_Kqu6oNjlEeu9Koh3-NfYTg" name="singles">
       <elements xsi:type="accesspoint:ActorType" xmi:id="_3vYwEHzQEeup9paCHQ83Zg" name="SingleDashboardActor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
         <accesses xmi:id="_-_2tAHzQEeup9paCHQ83Zg" lower="0" upper="1" name="singleRelations" appliedAnnotations="_IsklvnD4EeuESLgmkNJFIA" target="_Oi0m0HD4EeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="CRUDActionsTest::Box!filter(b | b.colour == &quot;red&quot;)!any()" accessType="DERIVED"/>
         <accesses xmi:id="_TJacQHzREeup9paCHQ83Zg" lower="0" upper="-1" name="boxManyRelations" target="_ys6XcHEZEeuESLgmkNJFIA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_-_5wUHzQEeup9paCHQ83Zg" name="Menu" showLabel="true" showIcon="true" hidden="false" access="_-_2tAHzQEeup9paCHQ83Zg"/>
-        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_TJeGoHzREeup9paCHQ83Zg" name="Menu_2" showLabel="true" showIcon="true" hidden="false" access="_TJacQHzREeup9paCHQ83Zg"/>
+        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_-_5wUHzQEeup9paCHQ83Zg" name="Menu" label="Single" showLabel="true" showIcon="true" hidden="false" access="_-_2tAHzQEeup9paCHQ83Zg"/>
+        <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_TJeGoHzREeup9paCHQ83Zg" name="Menu_2" label="Many" showLabel="true" showIcon="true" hidden="false" access="_TJacQHzREeup9paCHQ83Zg"/>
       </elements>
     </elements>
   </elements>
