@@ -1,5 +1,4 @@
 # TransientFieldsTest
-
 This test model was created to test the appearance and behaviour of all kinds of transient fields.
 The test model includes transient relations and attributes, together with unmapped transfer objects as input and output parameters.
 Related issues include [JNG-2895](https://blackbelt.atlassian.net/browse/JNG-2895) and [JNG-2329](https://blackbelt.atlassian.net/browse/JNG-2329)
