@@ -1,3 +1,0 @@
-# OperationWithInputAndOutputTest
-
-
