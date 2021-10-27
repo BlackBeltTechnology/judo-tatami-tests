@@ -52,7 +52,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/BinaryTypeTest.model#_OXJvoDc4Eey-MPXkYVFwzA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_OXlNcDc4Eey-MPXkYVFwzA" name="View" repPath="#_OXixMDc4Eey-MPXkYVFwzA" changeId="b323f091-6b9e-4a91-a1fb-1e2270263e45">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_OXlNcDc4Eey-MPXkYVFwzA" name="View" repPath="#_OXixMDc4Eey-MPXkYVFwzA" changeId="b18dcb14-085c-40eb-91a3-5d50ab71e584">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/BinaryTypeTest.model#_OXg8ADc4Eey-MPXkYVFwzA"/>
       </ownedRepresentationDescriptors>
@@ -2360,7 +2360,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
       </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_jth3Zjc4Eey-MPXkYVFwzA" name="Storages   ▶   storages : StorageInfo [0..*]" expanded="true">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_jth3Zjc4Eey-MPXkYVFwzA" name="STORAGE   ▶   storages : StorageInfo [0..*]" expanded="true">
         <target xmi:type="ui:TabularReferenceField" href="model/BinaryTypeTest.model#_iG-wQDc4Eey-MPXkYVFwzA"/>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_BJAd6jc5Eey-MPXkYVFwzA" name="name   ▶   name : String">
           <target xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_iHBMgDc4Eey-MPXkYVFwzA"/>
@@ -2374,19 +2374,19 @@
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_BJBFEDc5Eey-MPXkYVFwzA" labelSize="10"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJYDc5Eey-MPXkYVFwzA" name="allTypes   ▶   allTypes : BinaryType">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJYDc5Eey-MPXkYVFwzA" name="ANYTHING   ▶   allTypes : BinaryType">
           <target xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HGEDc5Eey-MPXkYVFwzA"/>
           <semanticElements xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HGEDc5Eey-MPXkYVFwzA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_F9KJYTc5Eey-MPXkYVFwzA" labelSize="10"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJYzc5Eey-MPXkYVFwzA" name="imageJPG   ▶   imageJPG : ImageJPG">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJYzc5Eey-MPXkYVFwzA" name="JPG pics   ▶   imageJPG : ImageJPG">
           <target xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HGETc5Eey-MPXkYVFwzA"/>
           <semanticElements xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HGETc5Eey-MPXkYVFwzA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_F9KJZDc5Eey-MPXkYVFwzA" labelSize="10"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJZjc5Eey-MPXkYVFwzA" name="imagePNG   ▶   imagePNG : ImagePNG">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_F9KJZjc5Eey-MPXkYVFwzA" name="PNG pics   ▶   imagePNG : ImagePNG">
           <target xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HtIDc5Eey-MPXkYVFwzA"/>
           <semanticElements xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_F9HtIDc5Eey-MPXkYVFwzA"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_F9KJZzc5Eey-MPXkYVFwzA" labelSize="10"/>
@@ -2396,7 +2396,7 @@
         <ownedStyle xmi:type="tree:TreeItemStyle" uid="_jth3Zzc4Eey-MPXkYVFwzA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
         <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
       </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ED07UDdcEey-MPXkYVFwzA" name="PictureInfo   ▶   pictureInfo : PictureInfo [0..1]" expanded="true">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ED07UDdcEey-MPXkYVFwzA" name="pic   ▶   pictureInfo : PictureInfo [0..1]" expanded="true">
         <target xmi:type="ui:TabularReferenceField" href="model/BinaryTypeTest.model#_EDfkIDdcEey-MPXkYVFwzA"/>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ED1icDdcEey-MPXkYVFwzA" name="picture   ▶   picture : ImagePNG">
           <target xmi:type="ui:DataColumn" href="model/BinaryTypeTest.model#_A33VoDdcEey-MPXkYVFwzA"/>
