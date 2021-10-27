@@ -97,3 +97,7 @@ Select "Florists" menu item to test operation outputs. Select a "Florist" andn t
 
 ### AttributeNameTest
 The purpose of this test model was to recreate the bug [JNG-2568](https://blackbelt.atlassian.net/browse/JNG-2568).
+
+### BinaryTypeTest
+This test model was created to test upload and download buttons that represent binary type inputs. It was also used for testing Designer features that allow creating Binary Types and Mime Types.
+The related issues are [JNG-2476](https://blackbelt.atlassian.net/browse/JNG-2476) and [JNG-3194](https://blackbelt.atlassian.net/browse/JNG-3194).
