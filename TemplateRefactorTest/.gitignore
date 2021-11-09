@@ -3,6 +3,6 @@ target
 **/*.iml
 **/*.log
 
-frontend
-**/.flutter
-!**/pom.xml
+frontend/*/*
+!frontend/pom.xml
+!frontend/**/pom.xml

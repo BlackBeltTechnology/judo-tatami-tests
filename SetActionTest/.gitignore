@@ -3,5 +3,6 @@ target
 **/*.iml
 **/*.log
 
-frontend
-!**/pom.xml
+frontend/*/*
+!frontend/pom.xml
+!frontend/**/pom.xml
