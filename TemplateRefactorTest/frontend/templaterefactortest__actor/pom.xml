@@ -5,7 +5,7 @@
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
         <artifactId>TemplateRefactorTestFrontend</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>${revision}</version>
     </parent>
     <artifactId>TemplateRefactorTestFrontendActor</artifactId>
     
@@ -15,7 +15,7 @@
     <properties>
         <actor>templaterefactortest__actor</actor>
         <actor-shortname>actor</actor-shortname>
-        <actor-name>Acto</actor-name>
+        <actor-name>Actor</actor-name>
         
         <flutter-home>${project.parent.parent.parent.basedir}/.flutter</flutter-home>
         <override-dir>${project.parent.basedir}/generator-overrides</override-dir>
