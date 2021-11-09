@@ -1,0 +1,293 @@
+{
+	"info": {
+		"_postman_id": "605bee75-7d36-406b-919b-2a7643da56a2",
+		"name": "TestValidateOperation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "list companies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"for (i = 0; i < jsonData.length; i++) {",
+							"    var name = jsonData[i].name;",
+							"    pm.environment.set(name + \"__name\", jsonData[i].name);",
+							"    pm.environment.set(name + \"__signedId\", jsonData[i].__signedIdentifier);",
+							"    for (j = 0; j < jsonData[i].bankAccounts.length; ++j) {",
+							"        pm.environment.set(name + \"__bankAcc\" + j, jsonData[i].bankAccounts[j].__signedIdentifier);",
+							"    }",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "file",
+					"file": {}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/Actor/companies/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"Actor",
+						"companies",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get range of bank accounts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"owner\": {\n        \"__signedIdentifier\": \"{{MediumWorks Zrt__signedId}}\",\n        \"bankAccounts\": [\n            {\n                \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\n            },\n            {\n                \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc1}}\"\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/mainBankAccount/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"mainBankAccount",
+						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "validate without main account",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{MediumWorks Zrt__signedId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"__signedIdentifier\": \"{{MediumWorks Zrt__signedId}}\",\r\n    \"bankAccounts\": [\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n        },\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc1}}\"\r\n        }\r\n    ],\r\n    \"name\": \"{{MediumWorks Zrt__name}}\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "validate with main account 1",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{MediumWorks Zrt__signedId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"__signedIdentifier\": \"{{MediumWorks Zrt__signedId}}\",\r\n    \"bankAccounts\": [\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n        },\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc1}}\"\r\n        }\r\n    ],\r\n    \"name\": \"{{MediumWorks Zrt__name}}\",\r\n    \"mainBankAccount\": {\r\n        \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "validate with main account 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{MediaWorks Zrt__signedId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"__signedIdentifier\": \"{{MediaWorks Zrt__signedId}}\",\r\n    \"bankAccounts\": [\r\n        {\r\n            \"__signedIdentifier\": \"{{MediaWorks Zrt__bankAcc0}}\"\r\n        },\r\n        {\r\n            \"__signedIdentifier\": \"{{MediaWorks Zrt__bankAcc1}}\"\r\n        }\r\n    ],\r\n    \"name\": \"{{MediaWorks Zrt__name}}\",\r\n    \"mainBankAccount\": {\r\n        \"__signedIdentifier\": \"{{MediaWorks Zrt__bankAcc0}}\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update with main account",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{MediumWorks Zrt__signedId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"__signedIdentifier\": \"{{MediumWorks Zrt__signedId}}\",\r\n    \"bankAccounts\": [\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n        },\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc1}}\"\r\n        }\r\n    ],\r\n    \"name\": \"{{MediumWorks Zrt__name}}\",\r\n    \"mainBankAccount\": {\r\n        \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "validate with any account (no range expr)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{MediumWorks Zrt__signedId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"__signedIdentifier\": \"{{MediumWorks Zrt__signedId}}\",\r\n    \"bankAccounts\": [\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc0}}\"\r\n        },\r\n        {\r\n            \"__signedIdentifier\": \"{{MediumWorks Zrt__bankAcc1}}\"\r\n        }\r\n    ],\r\n    \"name\": \"{{MediumWorks Zrt__name}}\",\r\n    \"anyBankAccount\": {\r\n        \"__signedIdentifier\": \"{{MediaWorks Zrt__bankAcc0}}\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ContainerExpressionTest/Actor/CompanyInfo/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ContainerExpressionTest",
+						"Actor",
+						"CompanyInfo",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

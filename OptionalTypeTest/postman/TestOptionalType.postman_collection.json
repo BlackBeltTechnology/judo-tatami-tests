@@ -1,0 +1,478 @@
+{
+	"info": {
+		"_postman_id": "20d00082-450f-4e3c-9b78-0251fe95b2d4",
+		"name": "OptionalTypeTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "company template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Company/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Company",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "company info template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/CompanyInfo/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"CompanyInfo",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bank template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Bank/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Bank",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bank info template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/BankInfo/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"BankInfo",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bank account template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/BankAccount/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"BankAccount",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bank account info template",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/BankAccountInfo/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"BankAccountInfo",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list banks (bank infos)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"for (i = 0; i < jsonData.length; i++) {",
+							"    var name = jsonData[i].name;",
+							"    pm.environment.set(name + \"__name\", jsonData[i].name);",
+							"    pm.environment.set(name + \"__signedId\", jsonData[i].__signedIdentifier);",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Actor/banks/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Actor",
+						"banks",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list bank accounts of b1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"for (i = 0; i < jsonData.length; i++) {",
+							"   pm.environment.set(\"b1__bankAcc\" + i, jsonData[i].__signedIdentifier);",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{b1__signedId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/BankInfo/bankAccounts/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"BankInfo",
+						"bankAccounts",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list banks (bank infos) - mapped stored sort with seek",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_seek\": {\n        \"lastItem\": {\n            \"__signedIdentifier\": \"{{b1__signedId}}\",\n            \"name\": \"{{b1__name}}\"\n        },\n        \"limit\": 2,\n        \"reverse\": true\n    },\n    \"_orderBy\": [\n        {\n            \"attribute\": \"name\",\n            \"descending\": true\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Actor/banks/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Actor",
+						"banks",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bank info - bank account range - derived sort with seek",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"owner\": {\n        \"__signedIdentifier\": \"{{b1__signedId}}\"\n    },\n    \"queryCustomizer\": {\n        \"_seek\": {\n            \"lastItem\": {\n                \"__signedIdentifier\": \"{{b1__bankAcc2}}\",\n                \"bankName\": \"{{b1__name}}\"\n            },\n            \"limit\": 4,\n            \"reverse\": true\n        },\n        \"_orderBy\": [\n            {\n                \"attribute\": \"bankName\",\n                \"descending\": true\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/BankInfo/bankAccounts/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"BankInfo",
+						"bankAccounts",
+						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list companies (company infos)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"for (i = 0; i < jsonData.length; i++) {",
+							"    var name = jsonData[i].name;",
+							"    pm.environment.set(name + \"__name\", jsonData[i].name);",
+							"    pm.environment.set(name + \"__signedId\", jsonData[i].__signedIdentifier);",
+							"    pm.environment.set(name + \"__nameAndAddress\", jsonData[i].nameAndAddress);",
+							"    pm.environment.set(name + \"__nameAndRegNumber\", jsonData[i].nameAndRegNumber);",
+							"    for (j = 0; j < jsonData[i].bankAccounts.length; ++j) {",
+							"        pm.environment.set(name + \"__bankAcc\" + j, jsonData[i].bankAccounts[j].__signedIdentifier);",
+							"        pm.environment.set(name + \"__balance\" + j, jsonData[i].bankAccounts[j].balance);",
+							"    }",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Actor/companies/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Actor",
+						"companies",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list companies (copmany infos) - mapped derived sort with seek",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_seek\": {\n        \"lastItem\": {\n            \"__signedIdentifier\": \"{{c1__signedId}}\",\n            \"nameAndAddress\" : \"{{c1__nameAndAddress}}\"\n        },\n        \"limit\": 3,\n        \"reverse\": true\n    },\n    \"_orderBy\": [\n        {\n            \"attribute\": \"nameAndAddress\",\n            \"descending\": true\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Actor/companies/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Actor",
+						"companies",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list companies (copmany infos) - derived sort with seek",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_seek\": {\n        \"lastItem\": {\n            \"__signedIdentifier\": \"{{c1__signedId}}\",\n            \"nameAndRegNumber\" : \"{{c1__nameAndRegNumber}}\"\n        },\n        \"limit\": 3,\n        \"reverse\": true\n    },\n    \"_orderBy\": [\n        {\n            \"attribute\": \"nameAndRegNumber\",\n            \"descending\": true\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/Actor/companies/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"Actor",
+						"companies",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "company info - main bank account range - derived sort with seek",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"owner\": {\n        \"__signedIdentifier\": \"{{c1__signedId}}\"\n    },\n    \"queryCustomizer\": {\n        \"_seek\": {\n            \"lastItem\": {\n                \"__signedIdentifier\": \"{{c1__bankAcc2}}\",\n                \"balance\": \"{{c1__balance2}}\"\n            },\n            \"limit\": 3,\n            \"reverse\": true\n        },\n        \"_orderBy\": [\n            {\n                \"attribute\": \"balance\",\n                \"descending\": false\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OptionalTypeTest/Actor/CompanyInfo/mainAccount/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OptionalTypeTest",
+						"Actor",
+						"CompanyInfo",
+						"mainAccount",
+						"~range"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

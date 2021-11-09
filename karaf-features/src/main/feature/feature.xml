@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<features name="tatami-tests-${project.version}"
+    xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
+
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features-sdk</repository>
+
+    <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO Platform - tatami-tests" install="false">
+        <feature dependency="true" prerequisite="true">wrap</feature>
+
+        <feature>war</feature>
+        <feature>pax-cdi-weld</feature>
+        <feature>judo-platform-default-sdk</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ActionGroupTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ActionGroupTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/AttributeNameTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/AttributeNameTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BinaryTypeTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BinaryTypeTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CardsAndLabelsTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CardsAndLabelsTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ContainerExpressionTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ContainerExpressionTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CreatePagesTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CreatePagesTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/FormsTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/FormsTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OptionalTypeTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OptionalTypeTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ReadOnlyTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ReadOnlyTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SetActionTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SetActionTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientFieldsTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientFieldsTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientRangeTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientRangeTestFrontendActor/${project.version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateOutputTest/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateOutputTestFrontendActor/${project.version}</bundle>
+
+
+    </feature>
+
+</features>
