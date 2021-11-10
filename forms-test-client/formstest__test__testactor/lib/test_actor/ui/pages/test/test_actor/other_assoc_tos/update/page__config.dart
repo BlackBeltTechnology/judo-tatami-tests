@@ -1,8 +1,0 @@
-part of test_actor.ui.pages.test.test_actor.other_assoc_tos.update;
-
-class TestTestActorOtherAssocTOsUpdateConfig {
-  TestTestActorOtherAssocTOsUpdatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
-  TestTestActorOtherAssocTOsUpdatePostIntegeeeeerChanged postIntegeeeeerChanged;
-  TestTestActorOtherAssocTOsUpdatePageBackAction backAction;
-  TestTestActorOtherAssocTOsUpdatePageExtendActions extendActions;
-}
