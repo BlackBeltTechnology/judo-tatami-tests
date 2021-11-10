@@ -75,10 +75,19 @@ Test model was created to test custom onBlur handler, the related issue is https
 ### http://localhost:8181/ActionGroupTest/actiongrouptest__god/[ActionGroupTest]
 This test model was created to test the new button widget that groups certain actions as described in the issue https://blackbelt.atlassian.net/browse/JNG-2594[JNG-2594].
 
-### http://localhost:8181/CRUDActionsTest/crudactionstest__actors\_\_actor[CRUDActionsTest]
+### CRUDActionsTest
 This test model was created to test all kinds of CRUD actions.
-All actors have two menu items, "Single" and "Many". "Single" items have single relations, "Many" items have many relations.
+There are three actors, which all have two menu items, "Single" and "Many". "Single" items have single relations, "Many" items have many relations.
 All CRUD flags are enabled, so all possible operations are generated.
+The three applications are:
+
+:actor: http://localhost:8181/CRUDActionsTest/crudactionstest__actors__actor
+:single: http://localhost:8181/CRUDActionsTest/crudactionstest__actors__collections__collectiondashboardactor
+:collection: http://localhost:8181/CRUDActionsTest/crudactionstest__actors__singles__singledashboardactor
+
+* {actor}[Actor]
+* {single}[CollectionDashboardActor]
+* {collection}[SingleDashboardActor]
 
 ### http://localhost:8181/TransientRangeTest/transientrangetest__actor/[TransientRangeTest]
 This test model was created to test whether ~range operation is generated for a transient relation.
