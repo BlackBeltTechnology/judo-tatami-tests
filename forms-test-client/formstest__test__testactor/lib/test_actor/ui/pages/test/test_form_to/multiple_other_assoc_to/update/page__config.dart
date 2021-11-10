@@ -1,8 +1,0 @@
-part of test_actor.ui.pages.test.test_form_to.multiple_other_assoc_to.update;
-
-class TestTestFormTOMultipleOtherAssocTOUpdateConfig {
-  TestTestFormTOMultipleOtherAssocTOUpdatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
-  TestTestFormTOMultipleOtherAssocTOUpdatePostIntegeeeeerChanged postIntegeeeeerChanged;
-  TestTestFormTOMultipleOtherAssocTOUpdatePageBackAction backAction;
-  TestTestFormTOMultipleOtherAssocTOUpdatePageExtendActions extendActions;
-}

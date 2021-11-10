@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<features name="tatami-tests-${project.version}"
+    xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
+
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features-sdk</repository>
+
+    <feature name="tatami-tests-ActionGroupTest" version="${project.version}" description="ActionGroupTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ActionGroupTest/${ActionGroupTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ActionGroupTestFrontendActor/${ActionGroupTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-AttributeNameTest" version="${project.version}" description="AttributeNameTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/AttributeNameTest/${AttributeNameTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/AttributeNameTestFrontendActor/${AttributeNameTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-BinaryTypeTest" version="${project.version}" description="BinaryTypeTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BinaryTypeTest/${BinaryTypeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BinaryTypeTestFrontendActor/${BinaryTypeTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-CardsAndLabelsTest" version="${project.version}" description="CardsAndLabelsTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CardsAndLabelsTest/${CardsAndLabelsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CardsAndLabelsTestFrontendActor/${CardsAndLabelsTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-ContainerExpressionTest" version="${project.version}" description="ContainerExpressionTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ContainerExpressionTest/${ContainerExpressionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ContainerExpressionTestFrontendActor/${ContainerExpressionTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-CreatePagesTest" version="${project.version}" description="CreatePagesTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CreatePagesTest/${CreatePagesTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CreatePagesTestFrontendActor/${CreatePagesTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-CRUDActionsTest" version="${project.version}" description="CRUDActionsTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTest/${CRUDActionsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTestFrontendActor/${CRUDActionsTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-FormsTest" version="${project.version}" description="FormsTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/FormsTest/${FormsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/FormsTestFrontendActor/${FormsTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-OperationParametersTest" version="${project.version}" description="OperationParametersTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTest/${OperationParametersTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTestFrontendActor/${OperationParametersTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-OperationWithInputAndOutputTest" version="${project.version}" description="OperationWithInputAndOutputTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTest/${OperationWithInputAndOutputTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTestFrontendActor/${OperationWithInputAndOutputTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-OptionalTypeTest" version="${project.version}" description="OptionalTypeTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OptionalTypeTest/${OptionalTypeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OptionalTypeTestFrontendActor/${OptionalTypeTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-ReadOnlyTest" version="${project.version}" description="ReadOnlyTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ReadOnlyTest/${ReadOnlyTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/ReadOnlyTestFrontendActor/${ReadOnlyTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-SetActionTest" version="${project.version}" description="SetActionTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SetActionTest/${SetActionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SetActionTestFrontendActor/${SetActionTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-TemplateRefactorTest" version="${project.version}" description="TemplateRefactorTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TemplateRefactorTest/${TransientRangeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TemplateRefactorTestFrontendActor/${TemplateRefactorTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-TransientFieldsTest" version="${project.version}" description="TransientFieldsTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientFieldsTest/${TransientFieldsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientFieldsTestFrontendActor/${TransientFieldsTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-TransientRangeTest" version="${project.version}" description="TransientRangeTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientRangeTest/${TransientRangeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TransientRangeTestFrontendActor/${TransientRangeTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-UpdateActionTest" version="${project.version}" description="UpdateOutputTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateActionTest/${UpdateOutputTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateActionTestFrontendEmployee/${UpdateActionTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-UpdateOutputTest" version="${project.version}" description="UpdateOutputTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateOutputTest/${UpdateOutputTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateOutputTestFrontendActor/${UpdateOutputTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
+        <feature dependency="true" prerequisite="true">wrap</feature>
+
+        <feature>war</feature>
+        <feature>pax-cdi-weld</feature>
+        <feature>judo-platform-default-sdk</feature>
+    </feature>
+
+    <feature name="tatami-tests-all" version="${project.version}" description="JUDO tatami-tests" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <feature>tatami-tests-ActionGroupTest</feature>
+        <feature>tatami-tests-AttributeNameTest</feature>
+        <feature>tatami-tests-BinaryTypeTest</feature>
+        <feature>tatami-tests-CardsAndLabelsTest</feature>
+        <feature>tatami-tests-ContainerExpressionTest</feature>
+        <feature>tatami-tests-CreatePagesTest</feature>
+        <feature>tatami-tests-CRUDActionsTest</feature>
+        <feature>tatami-tests-FormsTest</feature>
+        <feature>tatami-tests-OperationParametersTest</feature>
+        <feature>tatami-tests-OperationWithInputAndOutputTest</feature>
+        <feature>tatami-tests-OptionalTypeTest</feature>
+        <feature>tatami-tests-ReadOnlyTest</feature>
+        <feature>tatami-tests-SetActionTest</feature>
+        <feature>tatami-tests-TemplateRefactorTest</feature>
+        <feature>tatami-tests-TransientFieldsTest</feature>
+        <feature>tatami-tests-TransientRangeTest</feature>
+        <feature>tatami-tests-UpdateActionTest</feature>
+        <feature>tatami-tests-UpdateOutputTest</feature>
+    </feature>
+
+</features>

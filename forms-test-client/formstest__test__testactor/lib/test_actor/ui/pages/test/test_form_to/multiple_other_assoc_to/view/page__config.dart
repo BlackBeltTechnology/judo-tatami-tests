@@ -1,6 +1,0 @@
-part of test_actor.ui.pages.test.test_form_to.multiple_other_assoc_to.view;
-
-class TestTestFormTOMultipleOtherAssocTOViewConfig {
-  TestTestFormTOMultipleOtherAssocTOViewPageBackAction backAction;
-  TestTestFormTOMultipleOtherAssocTOViewPageExtendActions extendActions;
-}

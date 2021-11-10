@@ -1,8 +1,0 @@
-part of test_actor.ui.pages.test.test_actor.other_assoc_tos.create;
-
-class TestTestActorOtherAssocTOsCreateConfig {
-  TestTestActorOtherAssocTOsCreatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
-  TestTestActorOtherAssocTOsCreatePostIntegeeeeerChanged postIntegeeeeerChanged;
-  TestTestActorOtherAssocTOsCreatePageBackAction backAction;
-  TestTestActorOtherAssocTOsCreatePageExtendActions extendActions;
-}
