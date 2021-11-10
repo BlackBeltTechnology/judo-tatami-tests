@@ -14,7 +14,7 @@
         <maven.compiler.target>11</maven.compiler.target>
 
         <judo-tatami-version>1.1.0.20211108_151219_0bcc3288_develop</judo-tatami-version>
-        <judo-tatami-client-version>1.1.0.20211028_153039_b0126d02_feature_JNG_2476_upload_and_download_component</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>
         <judo-platform-version>2.0.1.20211109_081907_a32ccee6_develop</judo-platform-version>
 
         <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
@@ -103,7 +103,6 @@
                 <module>CreatePagesTest</module>
                 <module>CardsAndLabelsTest</module>
                 <module>TemplateRefactorTest</module>
-                <module>OperationWithInputAndOutputTest</module>
                 <module>ActionGroupTest</module>
                 <module>ContainerExpressionTest</module>
                 <module>OptionalTypeTest</module>
