@@ -1,33 +1,33 @@
 # Judo Tatami Tests
 
-Small (or not too big) test models created for frontend (and sometimes backend) testing.
+The goal of this project is to execute small models as a showreel for testing purposes.
 
 ## Requirement
 
-To execute the tests Java 11 SDK install required.
+Java 11 SDK is required to execute the tests.
 
 ## How to Execute?
 
-All of the model are compiled by CI, karaf and docker image are assembled. The goal of this project that the small models
-can be executed as a showreel, the frontend and backedn tests can be performed in a single running instance of karaf.
-The project can support the run of specific version and allows to execute models with specific versions. Two type of
-execution can be perform:
+All of the models are compiled by CI. Karaf and docker image are assembled. The frontend and backend tests can be performed in a single running instance of karaf. The project supports the execution of specific versions of the test models.
+
+There are two options you can use when running the test models:
 
 ```
 ./run.sh [-v target version] [-m <ModelName> ...]
 ```
 
-When target version is defined, the given version of models will be used, if not the project defined one. When models are define with `-m` the given
-models compiled and deployed. When models not defined all models are deployed.
+If provided, the `target version`, otherwise the project defined version of the models is used.
+You can also specify the models you wish to deploy by option `-m`. If no models are provided, all models will be deployed.
 
-Example:
-To deploy specific versions of models and all:
+*Example:*
+
+To deploy a specific version of all models use the following command.
 
 ```
 ./run.sh -v 1.0.0.20211109_185022_c2ed142d_feature_JNG_3152_refactor_test_models
 ```
 
-To compile and deploy ActionGroupTest and UpdateActionTest:
+To compile and deploy ActionGroupTest and UpdateActionTest use the following command.
 
 ```
 ./run.sh -m ActionGroupTest -m UpdateActionTest
@@ -35,18 +35,18 @@ To compile and deploy ActionGroupTest and UpdateActionTest:
 
 ## Compiling models
 
-To generate artifacts, run model transformation pipeline and create and package flutter applications, run `mvn clean install`
+To generate artifacts, run the model transformation pipeline then create and package flutter applications, run `mvn clean install`
 
-Submodules include `model` and `frontend` and can be run separately. Submodule `frontend` includes each actor of the application as submodules, which can also be compiled separately.
+Submodules include `model` and `frontend` which can be run separately as well. Submodule `frontend` includes each actor of the application as submodules, which can also be compiled separately.
 
 ### Actor Submodules
 The following profile options can be used as system parameter to setup the build:
 
 - `skipDist`: Use this profile option to skip web build for the project. When the application is run by Android Studio or other IDE, this is not necessary.
 
-- `forceClean`: Without this profile option, the `build_runner` will make and incremental build, meaning that the cached states are reused. Try this option first, if there are any build problems.
+- `forceClean`: Without this profile option, the build of `build_runner` will be incremental, meaning that the cached states are reused. Try this option first, if there are any build problems.
 
-- `runServer`: Full compile is not necessary every time when there is a frontend model change, e.g. placement, change in component order. In a separate terminal window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. The normal build (with `-DskipDist`) then can be run, and following a page refresh, the new version will be available.
+- `runServer`: Full compile is not necessary every time there is a frontend model change, e.g., placement, change in component order. In a separate terminal window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. Run the normal build (with `-DskipDist`), and refresh the page. The new version will be available.
 
 ## Test Models
 
@@ -75,13 +75,10 @@ Test model was created to test custom onBlur handler, the related issue is https
 ### http://localhost:8181/ActionGroupTest/actiongrouptest__god/[ActionGroupTest]
 This test model was created to test the new button widget that groups certain actions as described in the issue https://blackbelt.atlassian.net/browse/JNG-2594[JNG-2594].
 
-### http://localhost:8181/CRUDActionsTest/crudactionstest__actors__actor/[CRUDActionsTest]
+### http://localhost:8181/CRUDActionsTest/crudactionstest__actors\_\_actor[CRUDActionsTest]
 This test model was created to test all kinds of CRUD actions.
 All actors have two menu items, "Single" and "Many". "Single" items have single relations, "Many" items have many relations.
 All CRUD flags are enabled, so all possible operations are generated.
-
-### http://localhost:8181/OperationWithInputAndOutputTest/operationwithinputandoutputtest__actor/[OperationWithInputAndOutputTest]
-
 
 ### http://localhost:8181/TransientRangeTest/transientrangetest__actor/[TransientRangeTest]
 This test model was created to test whether ~range operation is generated for a transient relation.
