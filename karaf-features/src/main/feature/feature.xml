@@ -47,6 +47,8 @@
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTest/${CRUDActionsTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTestFrontendActor/${CRUDActionsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTestFrontendCollectionDashboardActor/${CRUDActionsTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRUDActionsTestFrontendSingleDashboardActor/${CRUDActionsTest-version}</bundle>
     </feature>
 
     <feature name="tatami-tests-FormsTest" version="${project.version}" description="FormsTest" install="false">
@@ -59,12 +61,6 @@
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTest/${OperationParametersTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationParametersTestFrontendActor/${OperationParametersTest-version}</bundle>
-    </feature>
-
-    <feature name="tatami-tests-OperationWithInputAndOutputTest" version="${project.version}" description="OperationWithInputAndOutputTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTest/${OperationWithInputAndOutputTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationWithInputAndOutputTestFrontendActor/${OperationWithInputAndOutputTest-version}</bundle>
     </feature>
 
     <feature name="tatami-tests-OptionalTypeTest" version="${project.version}" description="OptionalTypeTest" install="false">
@@ -135,7 +131,6 @@
         <feature>tatami-tests-CRUDActionsTest</feature>
         <feature>tatami-tests-FormsTest</feature>
         <feature>tatami-tests-OperationParametersTest</feature>
-        <feature>tatami-tests-OperationWithInputAndOutputTest</feature>
         <feature>tatami-tests-OptionalTypeTest</feature>
         <feature>tatami-tests-ReadOnlyTest</feature>
         <feature>tatami-tests-SetActionTest</feature>
