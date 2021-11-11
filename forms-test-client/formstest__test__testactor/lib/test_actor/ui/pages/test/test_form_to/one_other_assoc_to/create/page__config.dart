@@ -1,8 +1,0 @@
-part of test_actor.ui.pages.test.test_form_to.one_other_assoc_to.create;
-
-class TestTestFormTOOneOtherAssocTOCreateConfig {
-  TestTestFormTOOneOtherAssocTOCreatePostAttributeeeeeeChanged postAttributeeeeeeChanged;
-  TestTestFormTOOneOtherAssocTOCreatePostIntegeeeeerChanged postIntegeeeeerChanged;
-  TestTestFormTOOneOtherAssocTOCreatePageBackAction backAction;
-  TestTestFormTOOneOtherAssocTOCreatePageExtendActions extendActions;
-}
