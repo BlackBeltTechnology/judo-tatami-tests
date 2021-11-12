@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_8biNkGuiEeuWk7Pf0WIG6Q" name="OperationParametersTest" metaVersion="1.1.0-SNAPSHOT" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_8biNkGuiEeuWk7Pf0WIG6Q" name="OperationParametersTest" metaVersion="1.1.0.20211026_000714_0d3dbdac_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_8biNkWuiEeuWk7Pf0WIG6Q" name="types">
     <elements xsi:type="type:StringType" xmi:id="_8biNkmuiEeuWk7Pf0WIG6Q" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_8biNk2uiEeuWk7Pf0WIG6Q" name="Long" precision="18"/>
@@ -268,7 +268,7 @@
     </operations>
     <operations xmi:id="_Dvq1gClAEey1D8zEH2-r3Q" name="pickFlowers" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="pickFlowers" initializer="false">
       <input xmi:id="_DvsDoClAEey1D8zEH2-r3Q" lower="1" upper="1" target="_Lr71gGujEeuWk7Pf0WIG6Q" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-      <output xmi:id="_DvsqsClAEey1D8zEH2-r3Q" lower="0" upper="1" target="_hajNcHtOEeusor6jyLynzw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <output xmi:id="_DvsqsClAEey1D8zEH2-r3Q" lower="0" upper="1" target="_hajNcHtOEeusor6jyLynzw" name="output" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false"/>
       <inherited xmi:id="_DvrckClAEey1D8zEH2-r3Q"/>
     </operations>
     <form xmi:id="_-dHq0GuiEeuWk7Pf0WIG6Q" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -587,7 +587,7 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_RA8wgHtIEeusor6jyLynzw" lower="0" upper="-1" target="_MdYrIGukEeuWk7Pf0WIG6Q" name="redFlowers" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_XQeroHT3EeuSpJ1EvsVdpw" getterExpression="">
       <inherited xmi:id="_RA-lsHtIEeusor6jyLynzw"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_RBBpAntIEeusor6jyLynzw" lower="0" upper="1" target="_GvUxkGujEeuWk7Pf0WIG6Q" name="lawn" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_iqOLEHT3EeuSpJ1EvsVdpw" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_RBBpAntIEeusor6jyLynzw" lower="0" upper="1" target="_goTcIEMHEeyUDuObrSKzYw" name="lawn" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_iqOLEHT3EeuSpJ1EvsVdpw" getterExpression="">
       <inherited xmi:id="_RBDeMHtIEeusor6jyLynzw"/>
     </relations>
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_RBGhgHtIEeusor6jyLynzw" lower="0" upper="-1" target="_MdYrIGukEeuWk7Pf0WIG6Q" name="flowers" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_dUt0oGukEeuWk7Pf0WIG6Q" getterExpression="">
@@ -652,8 +652,8 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_Sy4AIHtTEeusor6jyLynzw" name="damaged" label="damaged" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_CWw7YHtFEeusor6jyLynzw"/>
           </components>
           <components xsi:type="ui:TextField" xmi:id="_qXK9bXwCEeueruvDMfdX8w" name="lawnLabel" label="" showLabel="false" showIcon="false" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="SINGLE STORED ASSOCIATION - AGGREGATION"/>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_SyXp0HtTEeusor6jyLynzw" name="lawn" iconName="grass" showLabel="true" showIcon="true" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBBpAntIEeusor6jyLynzw" targetDefinedTabular="false">
-            <columns xsi:type="ui:DataColumn" xmi:id="_SyZfAHtTEeusor6jyLynzw" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_cSkQkGujEeuWk7Pf0WIG6Q"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_vzInkEMHEeyUDuObrSKzYw" name="lawn" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBBpAntIEeusor6jyLynzw" targetDefinedTabular="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_vzJOoEMHEeyUDuObrSKzYw" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_k8OvcEMHEeyUDuObrSKzYw"/>
           </components>
           <components xsi:type="ui:TextField" xmi:id="_qXK9bnwCEeueruvDMfdX8w" name="workingEquipmentLabel" label="" showLabel="false" showIcon="false" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="MANY STORED ASSOCIATION - AGGREGATION"/>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_Sx8MAHtTEeusor6jyLynzw" name="workingEquipment" iconName="content_cut" showLabel="true" showIcon="true" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RA3Q8ntIEeusor6jyLynzw" targetDefinedTabular="true">
@@ -706,8 +706,8 @@
       <components xsi:type="ui:DataField" xmi:id="_6ZXPoDf0EeyukpDSnzqqwQ" name="picture" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_4yibwDf0EeyukpDSnzqqwQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:Group" xmi:id="_nf78oHwlEeuYlpGemOSoOw" name="RELATIONS" label="RELATIONS" showLabel="true" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:TextField" xmi:id="_2rzQkHwqEeuYPONXdKXD4w" name="lawnLabel" label="" showLabel="false" showIcon="false" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="SINGLE STORED ASSOCIATION - AGGREGATION"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_SyOf4HtTEeusor6jyLynzw" name="lawn" iconName="grass" showLabel="true" showIcon="true" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBBpAntIEeusor6jyLynzw" targetDefinedTabular="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_SyQVEHtTEeusor6jyLynzw" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_cSkQkGujEeuWk7Pf0WIG6Q"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_1fLkYEMHEeyUDuObrSKzYw" name="lawn" iconName="table_rows" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBBpAntIEeusor6jyLynzw" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_1fOAoEMHEeyUDuObrSKzYw" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_k8OvcEMHEeyUDuObrSKzYw"/>
         </components>
         <components xsi:type="ui:TextField" xmi:id="_2rzQkXwqEeuYPONXdKXD4w" name="firstWorkingEquipmentLabel" label="" showLabel="false" showIcon="false" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="SINGLE DERIVED ASSOCIATION - ASSOCIATION"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_Syry4HtTEeusor6jyLynzw" name="firstWorkingEquipment" iconName="content_cut" showLabel="true" showIcon="true" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBPEYHtIEeusor6jyLynzw" targetDefinedTabular="true">
@@ -1173,6 +1173,21 @@
     </table>
     <view xmi:id="_sKfFcHtPEeusor6jyLynzw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_S3VCUHtTEeusor6jyLynzw" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ty4moHtPEeusor6jyLynzw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_goTcIEMHEeyUDuObrSKzYw" name="LawnInfo" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_k8OvcEMHEeyUDuObrSKzYw" name="address" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" defaultExpression="" binding="_cSkQkGujEeuWk7Pf0WIG6Q" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_k8P9kEMHEeyUDuObrSKzYw"/>
+    </attributes>
+    <mapping xmi:id="_kA-BEEMHEeyUDuObrSKzYw" target="_GvUxkGujEeuWk7Pf0WIG6Q"/>
+    <form xmi:id="_golwAEMHEeyUDuObrSKzYw" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_qCNx0EMHEeyUDuObrSKzYw" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_k8OvcEMHEeyUDuObrSKzYw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_govhAEMHEeyUDuObrSKzYw" name="Table" showLabel="true" showIcon="true">
+      <columns xsi:type="ui:DataColumn" xmi:id="_qCQOEEMHEeyUDuObrSKzYw" name="address" label="address" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_k8OvcEMHEeyUDuObrSKzYw"/>
+    </table>
+    <view xmi:id="_godNIEMHEeyUDuObrSKzYw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_qCKugEMHEeyUDuObrSKzYw" name="address" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_k8OvcEMHEeyUDuObrSKzYw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <annotations xmi:id="_8biOLmuiEeuWk7Pf0WIG6Q" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
