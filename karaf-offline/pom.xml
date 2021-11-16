@@ -11,27 +11,7 @@
     <packaging>karaf-assembly</packaging>
 
     <build>
-        <resources>
-            <resource>
-                <directory>${project.basedir}/src/main/feature</directory>
-                <filtering>true</filtering>
-                <targetPath>${project.build.directory}/feature</targetPath>
-            </resource>
-        </resources>
-        
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-resources-plugin</artifactId>
-                <version>3.0.2</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>resources</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
             <!-- Patch features config -->
             <!-- ${env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak} -->
             <plugin>
