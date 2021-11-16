@@ -14,7 +14,7 @@ export JUDO_PLATFORM_NARAYANA_DEFAULT_TIMEOUT=120000
 EXTRA_ARGS=
 
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-MAVEN_VERSION=$(mvn org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dexpression=project.version -q -DforceStdout);
+MAVEN_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dexpression=project.version -q -DforceStdout);
 
 VERSION_NUMBER=$MAVEN_VERSION
 LOCAL_MODELS=
@@ -46,17 +46,17 @@ function parse() {
 
 parse "$@"
 
-mvn clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$MAVEN_VERSION $EXTRA_ARGS
+./mvnw clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
 for modelName in $LOCAL_MODELS
 do
     echo "Processing Model: $modelName"
-    EXTRA_ARGS="$EXTRA_ARGS -D${modelName}-version=${VERSION_NUMBER}"
+    EXTRA_ARGS="$EXTRA_ARGS -D${modelName}-version=${MAVEN_VERSION}"
 
     if [ ! -z $JUDO_STARTUP_FEATURE ]; then
       JUDO_STARTUP_FEATURE="$JUDO_STARTUP_FEATURE,"
     fi
     JUDO_STARTUP_FEATURE="${JUDO_STARTUP_FEATURE}tatami-tests-${modelName}"
-    mvn clean install -f $modelName/pom.xml
+    ./mvnw clean install -f $modelName/pom.xml
 done
 
 echo "Features: $JUDO_STARTUP_FEATURE"
@@ -70,8 +70,8 @@ KARAF_DIR=$CURR_DIR/.karaf
 rm -rf $KARAF_DIR && \
 mkdir $KARAF_DIR && \
 cd $KARAF_DIR && \
-tar xvvzf $CURR_DIR/karaf-offline/target/tatami-tests-karaf-offline-${MAVEN_VERSION}.tar.gz && \
-mv $KARAF_DIR/tatami-tests-karaf-offline-${MAVEN_VERSION}/* $KARAF_DIR/ || exit $?
+tar xvvzf $CURR_DIR/karaf-offline/target/tatami-tests-karaf-offline-${VERSION_NUMBER}.tar.gz && \
+mv $KARAF_DIR/tatami-tests-karaf-offline-${VERSION_NUMBER}/* $KARAF_DIR/ || exit $?
 
 export EXTRA_JAVA_OPTS="-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
 $KARAF_DIR/bin/karaf run clean debug
