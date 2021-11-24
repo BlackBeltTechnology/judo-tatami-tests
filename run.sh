@@ -46,6 +46,8 @@ function parse() {
 
 parse "$@"
 
+kill -9 $(ps aux | grep 'org.apache.karaf.main.Main' | awk '{print $2}') || echo "Process is not running")
+
 ./mvnw clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
 for modelName in $LOCAL_MODELS
 do
