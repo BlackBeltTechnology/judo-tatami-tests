@@ -220,7 +220,7 @@
     </attributes>
     <mapping xmi:id="_uTesIOOjEeuTFeBuQgBSDg" target="_uTdeAOOjEeuTFeBuQgBSDg"/>
     <operations xmi:id="_0Tyr4ORrEeuSU8xLq1yYbw" name="createDarkMatter" customImplementation="false" body="var ActionGroupTest::types::massInKg m = input.mass;&#xA;var ActionGroupTest::types::MatterType t = input.type;&#xA;if (t != ActionGroupTest::types::MatterType#dark) {&#xA;&#x9;return new ActionGroupTest::View::Message(&quot;You are not creating dark matter&quot;);&#xA;} else {&#xA;&#x9;var ActionGroupTest::Matter matter = new ActionGroupTest::Matter(mass = m, type = t);&#xA;&#x9;this.matter += matter;&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_BUgJIORsEeuSU8xLq1yYbw" lower="1" upper="1" target="_nr-FMORqEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_BUgJIORsEeuSU8xLq1yYbw" lower="1" upper="1" target="_D0eC0Oq_EeuMzos2n42msw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <output xmi:id="_ZeGfAORvEeuSU8xLq1yYbw" lower="0" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <inherited xmi:id="_0Tz6AORrEeuSU8xLq1yYbw"/>
     </operations>
@@ -342,10 +342,10 @@
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_nr-FMORqEeuSU8xLq1yYbw" name="Matter" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" xmi:id="_AmTb0ORrEeuSU8xLq1yYbw" name="type" dataType="_xjvbkORqEeuSU8xLq1yYbw" defaultExpression="" binding="_AmTb0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_AmTb0ORrEeuSU8xLq1yYbw" name="type" dataType="_xjvbkORqEeuSU8xLq1yYbw" required="true" defaultExpression="" binding="_AmTb0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_AmWfIORrEeuSU8xLq1yYbw"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_e-lB0ORrEeuSU8xLq1yYbw" name="mass" dataType="_HkLM4ORrEeuSU8xLq1yYbw" defaultExpression="" binding="_e-lB0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_e-lB0ORrEeuSU8xLq1yYbw" name="mass" dataType="_HkLM4ORrEeuSU8xLq1yYbw" required="true" defaultExpression="" binding="_e-lB0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_e-oFIORrEeuSU8xLq1yYbw"/>
     </attributes>
     <mapping xmi:id="_nsBvkORqEeuSU8xLq1yYbw" target="_nr-FMORqEeuSU8xLq1yYbw"/>
@@ -399,26 +399,26 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_NCSioE7rEeycO-gUAWxcVg" name="View">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_D0eC0Oq_EeuMzos2n42msw" name="Matter" createable="false" updateable="false" deleteable="false">
-      <attributes xsi:type="structure:DataMember" xmi:id="_D0_AMOq_EeuMzos2n42msw" name="type" dataType="_xjvbkORqEeuSU8xLq1yYbw" defaultExpression="" binding="_AmTb0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_D0_AMOq_EeuMzos2n42msw" name="type" dataType="_xjvbkORqEeuSU8xLq1yYbw" required="true" defaultExpression="" binding="_AmTb0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_D1CDgOq_EeuMzos2n42msw"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_D1GU8Oq_EeuMzos2n42msw" name="mass" dataType="_HkLM4ORrEeuSU8xLq1yYbw" defaultExpression="" binding="_e-lB0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_D1GU8Oq_EeuMzos2n42msw" name="mass" dataType="_HkLM4ORrEeuSU8xLq1yYbw" required="true" defaultExpression="" binding="_e-lB0ORrEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_D1IxMOq_EeuMzos2n42msw"/>
       </attributes>
       <mapping xmi:id="_D09yEOq_EeuMzos2n42msw" target="_nr-FMORqEeuSU8xLq1yYbw"/>
       <form xmi:id="_D0xk0Oq_EeuMzos2n42msw" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:ActionButton" xmi:id="_Xc-6gOq_EeuMzos2n42msw" name="cancel" label="i changed my mind" iconName="close-thick" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_X6gkAOq_EeuMzos2n42msw" name="save" label="create it" iconName="battlenet" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4Q2kOq_EeuMzos2n42msw" name="type" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" iconName="blur" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_Xc-6gOq_EeuMzos2n42msw" name="cancel" label="i changed my mind" iconName="close-thick" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4Q2kOq_EeuMzos2n42msw" name="type" iconName="chart-bubble" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" iconName="blur" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_X6gkAOq_EeuMzos2n42msw" name="save" label="create it" iconName="battlenet" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
       </form>
       <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" showLabel="true" showIcon="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="list" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
       </table>
       <view xmi:id="_D0qQEOq_EeuMzos2n42msw" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_T4L-EOq_EeuMzos2n42msw" name="type" iconName="list" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4ZZcOq_EeuMzos2n42msw" name="mass" iconName="dialpad" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4L-EOq_EeuMzos2n42msw" name="type" iconName="list" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4ZZcOq_EeuMzos2n42msw" name="mass" iconName="dialpad" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_WhMpAORvEeuSU8xLq1yYbw" name="Message" createable="false" updateable="false" deleteable="false">
@@ -627,7 +627,7 @@
         <inherited xmi:id="_PaO08E7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_PaXX0E7sEeycO-gUAWxcVg" name="createDarkMatter" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createDarkMatter" initializer="false">
-        <input xmi:id="_PaZ0EE7sEeycO-gUAWxcVg" lower="1" upper="1" target="_nr-FMORqEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_PaZ0EE7sEeycO-gUAWxcVg" lower="1" upper="1" target="_D0eC0Oq_EeuMzos2n42msw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_PaabIE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_PaYl8E7sEeycO-gUAWxcVg"/>
       </operations>
