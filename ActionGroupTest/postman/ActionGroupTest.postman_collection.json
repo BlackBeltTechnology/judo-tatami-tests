@@ -1,0 +1,57 @@
+{
+	"info": {
+		"_postman_id": "95f1abba-3863-4ea4-a9c2-ac06f57edf43",
+		"name": "ActionGroupTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "test regexp of string type",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is not 200\", function () {",
+							"    pm.expect(response.code).to.not.equal(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mass\": 123,\n    \"shortNote\": \"CAPS\",\n    \"type\": \"dark\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ActionGroupTest/God/God/matter/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ActionGroupTest",
+						"God",
+						"God",
+						"matter",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
