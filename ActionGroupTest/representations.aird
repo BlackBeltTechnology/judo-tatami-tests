@@ -236,7 +236,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/ActionGroupTest.model#_oUAnYE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUK_dE7rEeycO-gUAWxcVg" name="View" repPath="#_oUK_cE7rEeycO-gUAWxcVg" changeId="b28dcf56-b96c-48f0-9a3b-d37ec184666d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUK_dE7rEeycO-gUAWxcVg" name="View" repPath="#_oUK_cE7rEeycO-gUAWxcVg" changeId="7ca3a11f-9692-480b-bae4-6a3af96f6071">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/ActionGroupTest.model#_oUJKQE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
@@ -5151,14 +5151,14 @@
       <target xmi:type="ui:TransferObjectView" href="model/ActionGroupTest.model#_oUJKQE7rEeycO-gUAWxcVg"/>
       <ownedTreeItems xmi:type="tree:DTreeItem" uid="_GPfWYFDeEey-DYXjl_ShsA" name="Group (H)" expanded="true">
         <target xmi:type="ui:Group" href="model/ActionGroupTest.model#_GPc6IFDeEey-DYXjl_ShsA"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_0ubt0FG2EeyPLvQG3szJXQ" name="Create Life   ▶   createLife()">
+          <target xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1m3EFDkEeyjf_w6-3_EHA"/>
+          <semanticElements xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1m3EFDkEeyjf_w6-3_EHA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_0ubt0VG2EeyPLvQG3szJXQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_qyGr0FDrEeytz62RGRI0CQ" name="actionGroup" expanded="true">
           <target xmi:type="ui:ActionGroup" href="model/ActionGroupTest.model#_TfC5MFDkEeyjf_w6-3_EHA"/>
-          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_qyJvIFDrEeytz62RGRI0CQ" name="Create Life   ▶   createLife()">
-            <target xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1m3EFDkEeyjf_w6-3_EHA"/>
-            <semanticElements xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1m3EFDkEeyjf_w6-3_EHA"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_qyKWMFDrEeytz62RGRI0CQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
-            <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
-          </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_o5j1AFEbEey9FsAGkTPQRw" name="Create Creature   ▶   createCreature(Creature[1..1])">
             <target xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1lo8FDkEeyjf_w6-3_EHA"/>
             <semanticElements xmi:type="ui:OperationForm" href="model/ActionGroupTest.model#_a1lo8FDkEeyjf_w6-3_EHA"/>
