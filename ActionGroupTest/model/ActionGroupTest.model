@@ -198,9 +198,9 @@
     <accesses xmi:id="_MbCVkOOkEeuTFeBuQgBSDg" lower="0" upper="-1" target="_YTkpoE7rEeycO-gUAWxcVg" name="galaxies" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <accesses xmi:id="_ax3bkE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <accesses xmi:id="_C3WYQFESEey9FsAGkTPQRw" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MbEKwOOkEeuTFeBuQgBSDg" name="Menu" label="Galaxies" iconName="octagram-outline" showLabel="true" showIcon="true" hidden="false" access="_MbCVkOOkEeuTFeBuQgBSDg"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ax530E7sEeycO-gUAWxcVg" name="Menu_2" label="Creatures" iconName="unicorn-variant" showLabel="true" showIcon="true" hidden="false" access="_ax3bkE7sEeycO-gUAWxcVg"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_C3eUEFESEey9FsAGkTPQRw" name="Menu_3" label="Matter" iconName="scatter-plot" showLabel="true" showIcon="true" hidden="false" access="_C3WYQFESEey9FsAGkTPQRw"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MbEKwOOkEeuTFeBuQgBSDg" name="Menu" label="Galaxies" iconName="octagram-outline" hidden="false" access="_MbCVkOOkEeuTFeBuQgBSDg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ax530E7sEeycO-gUAWxcVg" name="Menu_2" label="Creatures" iconName="unicorn-variant" hidden="false" access="_ax3bkE7sEeycO-gUAWxcVg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_C3eUEFESEey9FsAGkTPQRw" name="Menu_3" label="Matter" iconName="scatter-plot" hidden="false" access="_C3WYQFESEey9FsAGkTPQRw"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_uTdeAOOjEeuTFeBuQgBSDg" name="Galaxy" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ZAxcEORqEeuSU8xLq1yYbw" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
@@ -240,31 +240,31 @@
     <operations xmi:id="_wIBx4ORyEeuSU8xLq1yYbw" name="init" customImplementation="false" body="var ActionGroupTest::Galaxy mWay = new ActionGroupTest::Galaxy(name = &quot;Milky Way&quot;)&#xA;var ActionGroupTest::Star sun = new ActionGroupTest::Star(name = &quot;Sun&quot;)&#xA;var ActionGroupTest::Planet mercury = new ActionGroupTest::Planet(name = &quot;Mercury&quot;)&#xA;var ActionGroupTest::Planet venus = new ActionGroupTest::Planet(name = &quot;Venus&quot;)&#xA;var ActionGroupTest::Planet earth = new ActionGroupTest::Planet(name = &quot;Earth&quot;)&#xA;var ActionGroupTest::Planet mars = new ActionGroupTest::Planet(name = &quot;Mars&quot;)&#xA;var ActionGroupTest::Planet jupiter = new ActionGroupTest::Planet(name = &quot;Jupiter&quot;)&#xA;var ActionGroupTest::Planet saturn = new ActionGroupTest::Planet(name = &quot;Saturn&quot;)&#xA;var ActionGroupTest::Planet uranus = new ActionGroupTest::Planet(name = &quot;Uranus&quot;)&#xA;var ActionGroupTest::Planet neptune = new ActionGroupTest::Planet(name = &quot;Neptune&quot;)&#xA;sun.planets += mercury&#xA;sun.planets += venus&#xA;sun.planets += earth&#xA;sun.planets += mars&#xA;sun.planets += jupiter&#xA;sun.planets += saturn&#xA;sun.planets += uranus&#xA;sun.planets += neptune&#xA;&#xA;mWay.stars += sun&#xA;&#xA;var ActionGroupTest::Galaxy andromeda = new ActionGroupTest::Galaxy(name = &quot;Andromeda&quot;)&#xA;var ActionGroupTest::Galaxy bEye = new ActionGroupTest::Galaxy(name = &quot;Black Eye&quot;)&#xA;var ActionGroupTest::Galaxy centaurus = new ActionGroupTest::Galaxy(name = &quot;Centaurus A&quot;)&#xA;&#xA;var ActionGroupTest::Matter dark = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#dark, mass = 5678.0 [kg]);&#xA;var ActionGroupTest::Matter stellar = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#interstellarMedium, mass = 123.0 [kg]);&#xA;var ActionGroupTest::Matter galactic = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#intergalacticDust, mass = 85.0 [kg]);&#xA;&#xA;mWay.matter += dark;&#xA;mWay.matter += stellar;&#xA;mWay.matter += galactic;&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_wICY8ORyEeuSU8xLq1yYbw"/>
     </operations>
-    <form xmi:id="_uTsukOOjEeuTFeBuQgBSDg" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" iconName="atom-variant" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <form xmi:id="_uTsukOOjEeuTFeBuQgBSDg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
-    <table xmi:id="_uT0qYOOjEeuTFeBuQgBSDg" name="Table" showLabel="true" showIcon="true">
-      <columns xsi:type="ui:DataColumn" xmi:id="_yEp3sOOjEeuTFeBuQgBSDg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg"/>
+    <table xmi:id="_uT0qYOOjEeuTFeBuQgBSDg" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_yEp3sOOjEeuTFeBuQgBSDg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg"/>
     </table>
-    <view xmi:id="_uTkywOOjEeuTFeBuQgBSDg" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:Group" xmi:id="_7DfzMORtEeuSU8xLq1yYbw" name="group_2" label="Group_2" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
-        <components xsi:type="ui:Group" xmi:id="_YbZWwORtEeuSU8xLq1yYbw" name="Stars" label="Stars" iconName="star-shooting" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_0v_DMORsEeuSU8xLq1yYbw" name="stars" iconName="table_rows" showLabel="false" showIcon="false" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_ZAxcEORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_0v_qQORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
+    <view xmi:id="_uTkywOOjEeuTFeBuQgBSDg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_7DfzMORtEeuSU8xLq1yYbw" name="group_2" label="Group_2" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
+        <components xsi:type="ui:Group" xmi:id="_YbZWwORtEeuSU8xLq1yYbw" name="Stars" label="Stars" iconName="star-shooting" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_0v_DMORsEeuSU8xLq1yYbw" name="stars" iconName="table_rows" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_ZAxcEORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_0v_qQORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
           </components>
-          <components xsi:type="ui:TabularReferenceField" xmi:id="_0wCtkORsEeuSU8xLq1yYbw" name="matter" iconName="chart-bubble" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_pgtZQORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
-            <columns xsi:type="ui:DataColumn" xmi:id="_0wDUoORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
-            <columns xsi:type="ui:DataColumn" xmi:id="_0wEiwORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_0wCtkORsEeuSU8xLq1yYbw" name="matter" iconName="chart-bubble" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_pgtZQORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_0wDUoORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_0wEiwORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_FG0HsORtEeuSU8xLq1yYbw" name="group" label="About" iconName="battlenet" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="VERTICAL" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_yEkYIOOjEeuTFeBuQgBSDg" name="name" iconName="atom-variant" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_0vzdAORsEeuSU8xLq1yYbw" name="darkMatter" label="Mass of Dark Matter" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cdhk4ORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_0v4VgORsEeuSU8xLq1yYbw" name="intergalacticDust" label="Mass of Intergalactic Dust" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_feUcYORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:DataField" xmi:id="_0v7_4ORsEeuSU8xLq1yYbw" name="interstellarMedium" label="Mass of Interstellar Medium" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_iFmnsORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:Group" xmi:id="_FG0HsORtEeuSU8xLq1yYbw" name="group" label="About" iconName="battlenet" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="VERTICAL" row="1" fit="LOOSE">
+          <components xsi:type="ui:DataField" xmi:id="_yEkYIOOjEeuTFeBuQgBSDg" name="name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_0vzdAORsEeuSU8xLq1yYbw" name="darkMatter" label="Mass of Dark Matter" iconName="chart-bubble" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cdhk4ORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_0v4VgORsEeuSU8xLq1yYbw" name="intergalacticDust" label="Mass of Intergalactic Dust" iconName="chart-bubble" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_feUcYORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_0v7_4ORsEeuSU8xLq1yYbw" name="interstellarMedium" label="Mass of Interstellar Medium" iconName="chart-bubble" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_iFmnsORsEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         </components>
       </components>
-      <components xsi:type="ui:Group" xmi:id="_F00AsORuEeuSU8xLq1yYbw" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE"/>
+      <components xsi:type="ui:Group" xmi:id="_F00AsORuEeuSU8xLq1yYbw" name="group" label="Group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_-LVDoORpEeuSU8xLq1yYbw" name="Star" createable="false" updateable="false" deleteable="false">
@@ -275,16 +275,16 @@
       <inherited xmi:id="_ljXZ8ORqEeuSU8xLq1yYbw"/>
     </attributes>
     <mapping xmi:id="_-LW40ORpEeuSU8xLq1yYbw" target="_-LVDoORpEeuSU8xLq1yYbw"/>
-    <form xmi:id="_-Ln-kORpEeuSU8xLq1yYbw" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0wKpYORsEeuSU8xLq1yYbw" name="name" iconName="star-shooting" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <form xmi:id="_-Ln-kORpEeuSU8xLq1yYbw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_0wKpYORsEeuSU8xLq1yYbw" name="name" iconName="star-shooting" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
-    <table xmi:id="_-LteIORpEeuSU8xLq1yYbw" name="Table" showLabel="true" showIcon="true">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wL3gORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
+    <table xmi:id="_-LteIORpEeuSU8xLq1yYbw" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wL3gORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
     </table>
-    <view xmi:id="_-LhQ4ORpEeuSU8xLq1yYbw" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0wKCUORsEeuSU8xLq1yYbw" name="name" iconName="star" showLabel="true" showIcon="true" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_0wMekORsEeuSU8xLq1yYbw" name="planets" label="Planets" iconName="earth" showLabel="true" showIcon="true" col="10" stretch="BOTH" row="10" fit="LOOSE" onBlur="false" relationFeature="_j1NPAORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_0wNssORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
+    <view xmi:id="_-LhQ4ORpEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_0wKCUORsEeuSU8xLq1yYbw" name="name" iconName="star" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_0wMekORsEeuSU8xLq1yYbw" name="planets" label="Planets" iconName="earth" col="10" stretch="BOTH" row="10" fit="LOOSE" onBlur="false" relationFeature="_j1NPAORqEeuSU8xLq1yYbw" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_0wNssORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
       </components>
     </view>
   </elements>
@@ -334,14 +334,14 @@
       <output xmi:id="_joW-UE7wEeycO-gUAWxcVg" lower="0" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
       <inherited xmi:id="_d1p_4k7wEeycO-gUAWxcVg"/>
     </operations>
-    <form xmi:id="_iyRyYORqEeuSU8xLq1yYbw" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0wQwAORsEeuSU8xLq1yYbw" name="name" iconName="brightness-1" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <form xmi:id="_iyRyYORqEeuSU8xLq1yYbw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_0wQwAORsEeuSU8xLq1yYbw" name="name" iconName="brightness-1" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
-    <table xmi:id="_iyX5AORqEeuSU8xLq1yYbw" name="Table" showLabel="true" showIcon="true">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wR-IORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
+    <table xmi:id="_iyX5AORqEeuSU8xLq1yYbw" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wR-IORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
     </table>
-    <view xmi:id="_iyJ2kORqEeuSU8xLq1yYbw" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0wQI8ORsEeuSU8xLq1yYbw" name="name" iconName="brightness-1" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <view xmi:id="_iyJ2kORqEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_0wQI8ORsEeuSU8xLq1yYbw" name="name" iconName="brightness-1" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_nr-FMORqEeuSU8xLq1yYbw" name="Matter" createable="false" updateable="false" deleteable="false">
@@ -355,19 +355,19 @@
       <inherited xmi:id="_lJp9IFENEeyWtMpj61RngA"/>
     </attributes>
     <mapping xmi:id="_nsBvkORqEeuSU8xLq1yYbw" target="_nr-FMORqEeuSU8xLq1yYbw"/>
-    <form xmi:id="_nsOj4ORqEeuSU8xLq1yYbw" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:ActionButton" xmi:id="_ow6FEOueEeuFw4gzldtBeg" name="actionButton_2" label="i changed my mind" iconName="close-thick" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
-      <components xsi:type="ui:DataField" xmi:id="_0wTMQORsEeuSU8xLq1yYbw" name="type" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_0wWPkORsEeuSU8xLq1yYbw" name="mass" iconName="blur" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:ActionButton" xmi:id="_oVOOoOueEeuFw4gzldtBeg" name="actionButton" label="create it" iconName="battlenet" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+    <form xmi:id="_nsOj4ORqEeuSU8xLq1yYbw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:ActionButton" xmi:id="_ow6FEOueEeuFw4gzldtBeg" name="actionButton_2" label="i changed my mind" iconName="close-thick" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      <components xsi:type="ui:DataField" xmi:id="_0wTMQORsEeuSU8xLq1yYbw" name="type" iconName="chart-bubble" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0wWPkORsEeuSU8xLq1yYbw" name="mass" iconName="blur" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:ActionButton" xmi:id="_oVOOoOueEeuFw4gzldtBeg" name="actionButton" label="create it" iconName="battlenet" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
     </form>
-    <table xmi:id="_nsUDcORqEeuSU8xLq1yYbw" name="Table" showLabel="true" showIcon="true">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wUaYORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wW2oORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
+    <table xmi:id="_nsUDcORqEeuSU8xLq1yYbw" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wUaYORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wW2oORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
     </table>
-    <view xmi:id="_nsJrYORqEeuSU8xLq1yYbw" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0wSlMORsEeuSU8xLq1yYbw" name="type" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_0wVBcORsEeuSU8xLq1yYbw" name="mass" iconName="blur" showLabel="true" showIcon="true" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <view xmi:id="_nsJrYORqEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_0wSlMORsEeuSU8xLq1yYbw" name="type" iconName="chart-bubble" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0wVBcORsEeuSU8xLq1yYbw" name="mass" iconName="blur" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_8UXCME7pEeycO-gUAWxcVg" name="Creature" createable="true" updateable="true" deleteable="true">
@@ -399,9 +399,9 @@
       <output xmi:id="_yzSXwE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
       <inherited xmi:id="_UsWgwE7qEeycO-gUAWxcVg"/>
     </operations>
-    <form xmi:id="_8UlEoE7pEeycO-gUAWxcVg" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_8Up9IE7pEeycO-gUAWxcVg" name="Table" showLabel="true" showIcon="true"/>
-    <view xmi:id="_8UgMIE7pEeycO-gUAWxcVg" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <form xmi:id="_8UlEoE7pEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_8Up9IE7pEeycO-gUAWxcVg" name="Table"/>
+    <view xmi:id="_8UgMIE7pEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_NCSioE7rEeycO-gUAWxcVg" name="View">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_D0eC0Oq_EeuMzos2n42msw" name="Matter" createable="false" updateable="false" deleteable="false">
@@ -415,37 +415,37 @@
         <inherited xmi:id="_n6jXcFENEeyWtMpj61RngA"/>
       </attributes>
       <mapping xmi:id="_D09yEOq_EeuMzos2n42msw" target="_nr-FMORqEeuSU8xLq1yYbw"/>
-      <form xmi:id="_D0xk0Oq_EeuMzos2n42msw" name="Form" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:ActionButton" xmi:id="_Xc-6gOq_EeuMzos2n42msw" name="cancel" label="i changed my mind" iconName="close-thick" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4Q2kOq_EeuMzos2n42msw" name="type" iconName="chart-bubble" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" iconName="blur" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_uN0FQFENEeyWtMpj61RngA" name="shortNote" iconName="text_fields" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_X6gkAOq_EeuMzos2n42msw" name="save" label="create it" iconName="battlenet" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+      <form xmi:id="_D0xk0Oq_EeuMzos2n42msw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:ActionButton" xmi:id="_Xc-6gOq_EeuMzos2n42msw" name="cancel" label="i changed my mind" iconName="close-thick" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4Q2kOq_EeuMzos2n42msw" name="type" iconName="chart-bubble" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" iconName="blur" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_uN0FQFENEeyWtMpj61RngA" name="shortNote" iconName="text_fields" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_X6gkAOq_EeuMzos2n42msw" name="save" label="create it" iconName="battlenet" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
       </form>
-      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="list" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
+      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
       </table>
-      <view xmi:id="_D0qQEOq_EeuMzos2n42msw" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_T4L-EOq_EeuMzos2n42msw" name="type" iconName="list" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_T4ZZcOq_EeuMzos2n42msw" name="mass" iconName="dialpad" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_qTvcYFENEeyWtMpj61RngA" name="shortNote" iconName="text_fields" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <view xmi:id="_D0qQEOq_EeuMzos2n42msw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_T4L-EOq_EeuMzos2n42msw" name="type" iconName="list" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D0_AMOq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_T4ZZcOq_EeuMzos2n42msw" name="mass" iconName="dialpad" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_qTvcYFENEeyWtMpj61RngA" name="shortNote" iconName="text_fields" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_WhMpAORvEeuSU8xLq1yYbw" name="Message" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="_fRbIgORvEeuSU8xLq1yYbw" name="message" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_fReL0ORvEeuSU8xLq1yYbw"/>
       </attributes>
-      <form xmi:id="_WhnfwORvEeuSU8xLq1yYbw" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_FzijcORwEeuSU8xLq1yYbw" name="message" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_7-ZxkE7vEeycO-gUAWxcVg" name="actionButton" label="send message" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_8kRewE7vEeycO-gUAWxcVg" name="actionButton_2" label="do not send message" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      <form xmi:id="_WhnfwORvEeuSU8xLq1yYbw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_FzijcORwEeuSU8xLq1yYbw" name="message" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_7-ZxkE7vEeycO-gUAWxcVg" name="actionButton" label="send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_8kRewE7vEeycO-gUAWxcVg" name="actionButton_2" label="do not send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
-      <table xmi:id="_WhtmYORvEeuSU8xLq1yYbw" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_FzjxkORwEeuSU8xLq1yYbw" name="message" label="message" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_fRbIgORvEeuSU8xLq1yYbw"/>
+      <table xmi:id="_WhtmYORvEeuSU8xLq1yYbw" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_FzjxkORwEeuSU8xLq1yYbw" name="message" label="message" iconName="text_fields" visible="true" sort="NONE" dataFeature="_fRbIgORvEeuSU8xLq1yYbw"/>
       </table>
-      <view xmi:id="_Whe84ORvEeuSU8xLq1yYbw" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_FzfgIORwEeuSU8xLq1yYbw" name="message" label="" iconName="" showLabel="false" showIcon="false" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="true" textWidget="TEXT"/>
+      <view xmi:id="_Whe84ORvEeuSU8xLq1yYbw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_FzfgIORwEeuSU8xLq1yYbw" name="message" label="" iconName="" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="true" textWidget="TEXT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_ePJ3QE7rEeycO-gUAWxcVg" name="Star" createable="false" updateable="false" deleteable="false">
@@ -456,19 +456,16 @@
         <inherited xmi:id="_ePnxUE7rEeycO-gUAWxcVg"/>
       </attributes>
       <mapping xmi:id="_ePiRwE7rEeycO-gUAWxcVg" target="_-LVDoORpEeuSU8xLq1yYbw"/>
-      <form xmi:id="_ePX5sE7rEeycO-gUAWxcVg" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_GupdgE7vEeycO-gUAWxcVg" name="name" iconName="star" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <form xmi:id="_ePX5sE7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_GupdgE7vEeycO-gUAWxcVg" name="name" iconName="star" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
-      <table xmi:id="_ePdZQE7rEeycO-gUAWxcVg" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_Gur5wE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+      <table xmi:id="_ePdZQE7rEeycO-gUAWxcVg" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gur5wE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
       </table>
-      <view xmi:id="_ePRzEE7rEeycO-gUAWxcVg" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_GumaME7vEeycO-gUAWxcVg" name="name" iconName="star" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_GuuWAE7vEeycO-gUAWxcVg" name="planets" iconName="earth" showLabel="true" showIcon="true" col="12" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_Hfxf0E7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_GuyAYE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_Gu1DsE7vEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_Gu4HAE7vEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_Gu58ME7vEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
+      <view xmi:id="_ePRzEE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_GumaME7vEeycO-gUAWxcVg" name="name" iconName="star" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_GuuWAE7vEeycO-gUAWxcVg" name="planets" iconName="earth" col="12" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_Hfxf0E7sEeycO-gUAWxcVg" targetDefinedTabular="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_GuyAYE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
         </components>
       </view>
     </elements>
@@ -518,38 +515,38 @@
         <output xmi:id="_mVWJAk7wEeycO-gUAWxcVg" lower="0" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_mVWJAE7wEeycO-gUAWxcVg"/>
       </operations>
-      <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
-      <table xmi:id="_oUSUME7rEeycO-gUAWxcVg" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_QKMx8E7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_QKbbcE7vEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_QKWi8E7vEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_QKSRgE7vEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
+      <table xmi:id="_oUSUME7rEeycO-gUAWxcVg" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_QKMx8E7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_QKbbcE7vEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_QKWi8E7vEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_QKSRgE7vEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
       </table>
-      <view xmi:id="_oUJKQE7rEeycO-gUAWxcVg" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:Group" xmi:id="_GPc6IFDeEey-DYXjl_ShsA" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:OperationForm" xmi:id="_a1m3EFDkEeyjf_w6-3_EHA" name="createLife" label="Create Life" iconName="weather-partly-cloudy" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createLife"/>
-          <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" showLabel="true" showIcon="true" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="2">
-            <actions xmi:id="_a1lo8FDkEeyjf_w6-3_EHA" name="createCreature" label="Create Creature" iconName="unicorn-variant" showLabel="true" showIcon="true" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
-            <actions xmi:id="_a1m3EVDkEeyjf_w6-3_EHA" name="destroyLife" label="Destroy Life" iconName="weather-night-partly-cloudy" showLabel="true" showIcon="true" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="destroyLife"/>
-            <actions xmi:id="_a1pTUFDkEeyjf_w6-3_EHA" name="startWar" label="Start War" iconName="pistol" showLabel="true" showIcon="true" enabledBy="_oUcsQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="startWar"/>
-            <actions xmi:id="_a1neIFDkEeyjf_w6-3_EHA" name="endWar" label="End War" iconName="peace" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" hiddenBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="endWar"/>
-            <actions xmi:id="_a1oFMFDkEeyjf_w6-3_EHA" name="punishCreature" label="Punish Creature" iconName="weather-lightning" showLabel="true" showIcon="true" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
-            <actions xmi:id="_a1osQFDkEeyjf_w6-3_EHA" name="rewardCreature" label="Reward Creature" iconName="sparkles" showLabel="true" showIcon="true" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
-            <actions xmi:id="_a1osQVDkEeyjf_w6-3_EHA" name="sendASign" label="Send a Sign" iconName="broadcast" showLabel="true" showIcon="true" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
+      <view xmi:id="_oUJKQE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:Group" xmi:id="_GPc6IFDeEey-DYXjl_ShsA" name="group" label="Group" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:OperationForm" xmi:id="_a1m3EFDkEeyjf_w6-3_EHA" name="createLife" label="Create Life" iconName="weather-partly-cloudy" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createLife"/>
+          <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="2">
+            <actions xmi:id="_a1lo8FDkEeyjf_w6-3_EHA" name="createCreature" label="Create Creature" iconName="unicorn-variant" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
+            <actions xmi:id="_a1m3EVDkEeyjf_w6-3_EHA" name="destroyLife" label="Destroy Life" iconName="weather-night-partly-cloudy" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="destroyLife"/>
+            <actions xmi:id="_a1pTUFDkEeyjf_w6-3_EHA" name="startWar" label="Start War" iconName="pistol" enabledBy="_oUcsQE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="startWar"/>
+            <actions xmi:id="_a1neIFDkEeyjf_w6-3_EHA" name="endWar" label="End War" iconName="peace" col="4" stretch="NONE" row="1" fit="LOOSE" hiddenBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="endWar"/>
+            <actions xmi:id="_a1oFMFDkEeyjf_w6-3_EHA" name="punishCreature" label="Punish Creature" iconName="weather-lightning" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
+            <actions xmi:id="_a1osQFDkEeyjf_w6-3_EHA" name="rewardCreature" label="Reward Creature" iconName="sparkles" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
+            <actions xmi:id="_a1osQVDkEeyjf_w6-3_EHA" name="sendASign" label="Send a Sign" iconName="broadcast" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
           </components>
         </components>
-        <components xsi:type="ui:Group" xmi:id="_N3sd4FDeEey-DYXjl_ShsA" name="group_2" label="Group_2" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:Group" xmi:id="_O4P78FDeEey-DYXjl_ShsA" name="Left" showLabel="false" showIcon="false" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="12" fit="LOOSE">
-            <components xsi:type="ui:DataField" xmi:id="_QKJHkE7vEeycO-gUAWxcVg" name="name" iconName="circle-double" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKYYIE7vEeycO-gUAWxcVg" name="habitable" iconName="check_box" showLabel="true" showIcon="true" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKTfoE7vEeycO-gUAWxcVg" name="inhabited" iconName="check_box" showLabel="true" showIcon="true" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKOnIE7vEeycO-gUAWxcVg" name="peaceful" iconName="check_box" showLabel="true" showIcon="true" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:Group" xmi:id="_N3sd4FDeEey-DYXjl_ShsA" name="group_2" label="Group_2" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:Group" xmi:id="_O4P78FDeEey-DYXjl_ShsA" name="Left" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="12" fit="LOOSE">
+            <components xsi:type="ui:DataField" xmi:id="_QKJHkE7vEeycO-gUAWxcVg" name="name" iconName="circle-double" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_QKYYIE7vEeycO-gUAWxcVg" name="habitable" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_QKTfoE7vEeycO-gUAWxcVg" name="inhabited" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_QKOnIE7vEeycO-gUAWxcVg" name="peaceful" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
           </components>
-          <components xsi:type="ui:Group" xmi:id="_O4RKEFDeEey-DYXjl_ShsA" name="Right" showLabel="false" showIcon="false" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="1" fit="LOOSE">
-            <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" iconName="unicorn" showLabel="true" showIcon="true" col="6" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-              <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+          <components xsi:type="ui:Group" xmi:id="_O4RKEFDeEey-DYXjl_ShsA" name="Right" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="1" fit="LOOSE">
+            <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" iconName="unicorn" col="6" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+              <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
             </components>
           </components>
         </components>
@@ -584,31 +581,31 @@
         <input xmi:id="_6P6PcE7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_TcFg0E7sEeycO-gUAWxcVg"/>
       </operations>
-      <form xmi:id="_rJEI8E7rEeycO-gUAWxcVg" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_HgR2kFDjEey0iLlaD0x8pw" name="name" iconName="text_fields" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_SMnhYE8KEeycO-gUAWxcVg" name="id" iconName="dialpad" showLabel="true" showIcon="true" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_bvnD8E7xEeycO-gUAWxcVg" name="actionButton" label="create" showLabel="true" showIcon="true" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_cR8U8E7xEeycO-gUAWxcVg" name="actionButton_2" label="do not create" showLabel="true" showIcon="true" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      <form xmi:id="_rJEI8E7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_HgR2kFDjEey0iLlaD0x8pw" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_SMnhYE8KEeycO-gUAWxcVg" name="id" iconName="dialpad" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_bvnD8E7xEeycO-gUAWxcVg" name="actionButton" label="create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_cR8U8E7xEeycO-gUAWxcVg" name="actionButton_2" label="do not create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
-      <table xmi:id="_rJJBcE7rEeycO-gUAWxcVg" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_ZZ2tgE7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_SMsZ4E8KEeycO-gUAWxcVg" name="id" label="id" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
+      <table xmi:id="_rJJBcE7rEeycO-gUAWxcVg" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_ZZ2tgE7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_SMsZ4E8KEeycO-gUAWxcVg" name="id" label="id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
       </table>
-      <view xmi:id="_rI_3gE7rEeycO-gUAWxcVg" name="View" showLabel="true" showIcon="true" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
-        <components xsi:type="ui:ActionGroup" xmi:id="_FyTm8FDlEeyjf_w6-3_EHA" name="actionGroup" label="actionGroup" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="3">
-          <actions xmi:id="_Mk1DoFDlEeyjf_w6-3_EHA" name="hateGod" label="Hate God" iconName="head-alert-outline" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="hateGod"/>
-          <actions xmi:id="_Mk1qsFDlEeyjf_w6-3_EHA" name="loveGod" label="Love God" iconName="head-heart-outline" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="loveGod"/>
-          <actions xmi:id="_Mk1qsVDlEeyjf_w6-3_EHA" name="talkToGod" label="Talk to God" iconName="head-question-outline" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="talkToGod"/>
+      <view xmi:id="_rI_3gE7rEeycO-gUAWxcVg" name="View" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
+        <components xsi:type="ui:ActionGroup" xmi:id="_FyTm8FDlEeyjf_w6-3_EHA" name="actionGroup" label="actionGroup" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="3">
+          <actions xmi:id="_Mk1DoFDlEeyjf_w6-3_EHA" name="hateGod" label="Hate God" iconName="head-alert-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="hateGod"/>
+          <actions xmi:id="_Mk1qsFDlEeyjf_w6-3_EHA" name="loveGod" label="Love God" iconName="head-heart-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="loveGod"/>
+          <actions xmi:id="_Mk1qsVDlEeyjf_w6-3_EHA" name="talkToGod" label="Talk to God" iconName="head-question-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="talkToGod"/>
         </components>
-        <components xsi:type="ui:DataField" xmi:id="_ZZzDIE7xEeycO-gUAWxcVg" name="name" iconName="unicorn-variant" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_SMjP8E8KEeycO-gUAWxcVg" name="id" iconName="" showLabel="true" showIcon="false" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_CTm2AFDmEeyjf_w6-3_EHA" name="rewarded" iconName="sparkles" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_CTln4FDmEeyjf_w6-3_EHA" name="punished" iconName="weather-lightning" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_ZZ4isE7xEeycO-gUAWxcVg" name="planet" label="Planet" iconName="circle-double" showLabel="true" showIcon="true" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ6X4E7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ8NEE7xEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ9bME7xEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ_QYE7xEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
+        <components xsi:type="ui:DataField" xmi:id="_ZZzDIE7xEeycO-gUAWxcVg" name="name" iconName="unicorn-variant" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_SMjP8E8KEeycO-gUAWxcVg" name="id" iconName="" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_CTm2AFDmEeyjf_w6-3_EHA" name="rewarded" iconName="sparkles" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_CTln4FDmEeyjf_w6-3_EHA" name="punished" iconName="weather-lightning" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ZZ4isE7xEeycO-gUAWxcVg" name="planet" label="Planet" iconName="circle-double" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ6X4E7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ8NEE7xEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ9bME7xEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ_QYE7xEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
         </components>
       </view>
     </elements>
@@ -647,35 +644,35 @@
         <output xmi:id="_PadecE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <inherited xmi:id="_PacQUE7sEeycO-gUAWxcVg"/>
       </operations>
-      <form xmi:id="_YTwP0E7rEeycO-gUAWxcVg" name="Form" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" iconName="atom-variant" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <form xmi:id="_YTwP0E7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
-      <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table" showLabel="true" showIcon="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
+      <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table">
+        <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
       </table>
-      <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
-          <components xsi:type="ui:Group" xmi:id="_D4bTwE7uEeycO-gUAWxcVg" name="group" label="Stars" iconName="star-shooting" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
-            <components xsi:type="ui:TabularReferenceField" xmi:id="_8AxbAE7tEeycO-gUAWxcVg" name="stars" iconName="table_rows" showLabel="false" showIcon="false" col="12" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_B7jpUE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-              <columns xsi:type="ui:DataColumn" xmi:id="_8AzQME7tEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+      <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" label="Group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
+          <components xsi:type="ui:Group" xmi:id="_D4bTwE7uEeycO-gUAWxcVg" name="group" label="Stars" iconName="star-shooting" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
+            <components xsi:type="ui:TabularReferenceField" xmi:id="_8AxbAE7tEeycO-gUAWxcVg" name="stars" iconName="table_rows" col="12" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_B7jpUE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+              <columns xsi:type="ui:DataColumn" xmi:id="_8AzQME7tEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
             </components>
-            <components xsi:type="ui:Group" xmi:id="_MmjbkFDdEey-DYXjl_ShsA" name="group" label="Group" showLabel="false" showIcon="false" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="3" stretch="NONE" row="1" fit="LOOSE">
-              <components xsi:type="ui:TabularReferenceField" xmi:id="_8A3hoE7tEeycO-gUAWxcVg" name="matter" iconName="chart-bubble" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EgV6QE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-                <columns xsi:type="ui:DataColumn" xmi:id="_8A4vwE7tEeycO-gUAWxcVg" name="type" label="type" iconName="list" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
-                <columns xsi:type="ui:DataColumn" xmi:id="_8A594E7tEeycO-gUAWxcVg" name="mass" label="mass" iconName="dialpad" showLabel="true" showIcon="true" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
+            <components xsi:type="ui:Group" xmi:id="_MmjbkFDdEey-DYXjl_ShsA" name="group" label="Group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="3" stretch="NONE" row="1" fit="LOOSE">
+              <components xsi:type="ui:TabularReferenceField" xmi:id="_8A3hoE7tEeycO-gUAWxcVg" name="matter" iconName="chart-bubble" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EgV6QE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+                <columns xsi:type="ui:DataColumn" xmi:id="_8A4vwE7tEeycO-gUAWxcVg" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
+                <columns xsi:type="ui:DataColumn" xmi:id="_8A594E7tEeycO-gUAWxcVg" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
               </components>
             </components>
-            <components xsi:type="ui:ActionGroup" xmi:id="_0FxwQFDjEeyjf_w6-3_EHA" name="actionGroup" label="Create Matter" iconName="chevron-down" showLabel="true" showIcon="true" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="0">
-              <actions xmi:id="_4Wq9sFDjEeyjf_w6-3_EHA" name="createDarkMatter" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createDarkMatter"/>
-              <actions xmi:id="_4WrkwFDjEeyjf_w6-3_EHA" name="createIntergalacticDust" iconName="scatter-plot" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createIntergalacticDust"/>
-              <actions xmi:id="_4WsL0FDjEeyjf_w6-3_EHA" name="createInterstellarMedium" iconName="scatter-plot-outline" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createInterstellarMedium"/>
+            <components xsi:type="ui:ActionGroup" xmi:id="_0FxwQFDjEeyjf_w6-3_EHA" name="actionGroup" label="Create Matter" iconName="chevron-down" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="0">
+              <actions xmi:id="_4Wq9sFDjEeyjf_w6-3_EHA" name="createDarkMatter" iconName="chart-bubble" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createDarkMatter"/>
+              <actions xmi:id="_4WrkwFDjEeyjf_w6-3_EHA" name="createIntergalacticDust" iconName="scatter-plot" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createIntergalacticDust"/>
+              <actions xmi:id="_4WsL0FDjEeyjf_w6-3_EHA" name="createInterstellarMedium" iconName="scatter-plot-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createInterstellarMedium"/>
             </components>
           </components>
-          <components xsi:type="ui:Group" xmi:id="_Emq50E7uEeycO-gUAWxcVg" name="group_2" label="About" iconName="battlenet" showLabel="true" showIcon="true" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="VERTICAL" row="1" fit="LOOSE">
-            <components xsi:type="ui:DataField" xmi:id="_8Ad5AE7tEeycO-gUAWxcVg" name="name" iconName="atom-variant" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_8AtJkE7tEeycO-gUAWxcVg" name="interstellarMedium" iconName="scatter-plot" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUIDQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_8AoREE7tEeycO-gUAWxcVg" name="intergalacticDust" iconName="scatter-plot-outline" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUDx0E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_8Aj_oE7tEeycO-gUAWxcVg" name="darkMatter" iconName="chart-bubble" showLabel="true" showIcon="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT-5UE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:Group" xmi:id="_Emq50E7uEeycO-gUAWxcVg" name="group_2" label="About" iconName="battlenet" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="VERTICAL" row="1" fit="LOOSE">
+            <components xsi:type="ui:DataField" xmi:id="_8Ad5AE7tEeycO-gUAWxcVg" name="name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8AtJkE7tEeycO-gUAWxcVg" name="interstellarMedium" iconName="scatter-plot" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUIDQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8AoREE7tEeycO-gUAWxcVg" name="intergalacticDust" iconName="scatter-plot-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUDx0E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8Aj_oE7tEeycO-gUAWxcVg" name="darkMatter" iconName="chart-bubble" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT-5UE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
           </components>
         </components>
       </view>
