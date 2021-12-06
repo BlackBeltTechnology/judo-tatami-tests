@@ -1,0 +1,67 @@
+{
+	"info": {
+		"_postman_id": "95f1abba-3863-4ea4-a9c2-ac06f57edf43",
+		"name": "ActionGroupTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "test regexp of string type",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 400\", function () {",
+							"    response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response has one item\", function () {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"});",
+							"",
+							"pm.test(\"Error code is PATTERN_VALIDATION_FAILED\", function () {",
+							"    pm.expect(jsonData[0].code).to.eql(\"PATTERN_VALIDATION_FAILED\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mass\": 123,\n    \"shortNote\": \"CAPS\",\n    \"type\": \"dark\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/ActionGroupTest/God/God/matter/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"ActionGroupTest",
+						"God",
+						"God",
+						"matter",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
