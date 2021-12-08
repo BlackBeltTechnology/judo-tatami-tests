@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_xS9LcHqcEeu9jbxUevAOAw" name="AttributeNameTest" metaVersion="1.1.0.20210211_165038_3bce12f_develop">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_xS9LcHqcEeu9jbxUevAOAw" name="AttributeNameTest" metaVersion="1.1.0.20210211_165038_3bce12f_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_xS9LcXqcEeu9jbxUevAOAw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_xS9LcnqcEeu9jbxUevAOAw" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_xS9Lc3qcEeu9jbxUevAOAw" name="Long" precision="18"/>
@@ -188,8 +188,8 @@
     </elements>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_4Pp30HqcEeu9jbxUevAOAw" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
-    <accesses xmi:id="_Y0uFgHqdEeuwqb_GRMicyA" lower="0" upper="-1" name="entities" target="_RgLg4HqdEeuwqb_GRMicyA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_Y0uskHqdEeuwqb_GRMicyA" name="Menu" hidden="false" access="_Y0uFgHqdEeuwqb_GRMicyA"/>
+    <accesses xmi:id="_Y0uFgHqdEeuwqb_GRMicyA" lower="0" upper="-1" target="_RgLg4HqdEeuwqb_GRMicyA" name="entities" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_Y0uskHqdEeuwqb_GRMicyA" name="Menu" label="Entities" hidden="false" access="_Y0uFgHqdEeuwqb_GRMicyA"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_RgLg4HqdEeuwqb_GRMicyA" name="Entity" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_M3WiUHqiEeuwqb_GRMicyA" name="attribute_double" dataType="_xS9LdXqcEeu9jbxUevAOAw" defaultExpression="" binding="_M3WiUHqiEeuwqb_GRMicyA" getterExpression="" identifier="false" memberType="STORED">
@@ -199,17 +199,17 @@
       <inherited xmi:id="_N-s6AHqkEeulu7-RKBT9Wg"/>
     </attributes>
     <mapping xmi:id="_RgMvAHqdEeuwqb_GRMicyA" target="_RgLg4HqdEeuwqb_GRMicyA"/>
-    <form xmi:id="_RgtsYHqdEeuwqb_GRMicyA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_krIZMHqlEeulu7-RKBT9Wg" name="attribute_double" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_M3WiUHqiEeuwqb_GRMicyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_krIZMXqlEeulu7-RKBT9Wg" name="attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <form xmi:id="_RgtsYHqdEeuwqb_GRMicyA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_krIZMHqlEeulu7-RKBT9Wg" name="attribute_double" label="Attribute_double" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_M3WiUHqiEeuwqb_GRMicyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_krIZMXqlEeulu7-RKBT9Wg" name="attribute_string" label="Attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
-    <table xmi:id="_Rg1BIHqdEeuwqb_GRMicyA" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_l2VBAHqlEeulu7-RKBT9Wg" name="attribute_double" label="attribute_double" iconName="dialpad" visible="true" dataFeature="_M3WiUHqiEeuwqb_GRMicyA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_l2VBAXqlEeulu7-RKBT9Wg" name="attribute_string" label="attribute_string" iconName="text_fields" visible="true" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg"/>
+    <table xmi:id="_Rg1BIHqdEeuwqb_GRMicyA" name="Table" label="Table" >
+      <columns xsi:type="ui:DataColumn" xmi:id="_l2VBAHqlEeulu7-RKBT9Wg" name="attribute_double" label="attribute_double" iconName="dialpad" visible="true" sort="NONE" dataFeature="_M3WiUHqiEeuwqb_GRMicyA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_l2VBAXqlEeulu7-RKBT9Wg" name="attribute_string" label="attribute_string" iconName="text_fields" visible="true" sort="NONE" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg"/>
     </table>
-    <view xmi:id="_RglJgHqdEeuwqb_GRMicyA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_jnLB0HqlEeulu7-RKBT9Wg" name="attribute_double" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_M3WiUHqiEeuwqb_GRMicyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_jnLo4HqlEeulu7-RKBT9Wg" name="attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <view xmi:id="_RglJgHqdEeuwqb_GRMicyA" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_jnLB0HqlEeulu7-RKBT9Wg" name="attribute_double" label="Attribute_double" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_M3WiUHqiEeuwqb_GRMicyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_jnLo4HqlEeulu7-RKBT9Wg" name="attribute_string" label="Attribute_string" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N-sS8HqkEeulu7-RKBT9Wg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <annotations xmi:id="_xS9MDnqcEeu9jbxUevAOAw" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
