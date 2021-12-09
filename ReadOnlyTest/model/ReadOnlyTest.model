@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ReqvUCUSEeyxvJT27U2qWQ" name="ReadOnlyTest" metaVersion="1.1.0.20210919_140542_7d7b9da_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ReqvUCUSEeyxvJT27U2qWQ" name="ReadOnlyTest" metaVersion="1.1.0.20211206_195025_44749029_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_ReqvUSUSEeyxvJT27U2qWQ" name="types">
     <elements xsi:type="type:StringType" xmi:id="_ReqvUiUSEeyxvJT27U2qWQ" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_ReqvUyUSEeyxvJT27U2qWQ" name="Long" precision="18"/>
@@ -13,6 +13,7 @@
     <elements xsi:type="type:StringType" xmi:id="_ReqvWyUSEeyxvJT27U2qWQ" name="Text" maxLength="250"/>
     <elements xsi:type="type:StringType" xmi:id="_ReqvXCUSEeyxvJT27U2qWQ" name="URL" maxLength="1024"/>
     <elements xsi:type="type:StringType" xmi:id="_ReqvXSUSEeyxvJT27U2qWQ" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_ymTIAFjaEeyV2_3ibolaNQ" name="BinaryType" mimeTypes="_5cMo0FjaEeyV2_3ibolaNQ" maxFileSize="0"/>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_ReqvXiUSEeyxvJT27U2qWQ" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_ReqvXyUSEeyxvJT27U2qWQ" name="Mass">
@@ -247,6 +248,12 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_hUag4CaPEeyhpOaH9a5q0w" name="updateDoors" dataType="_ReqvVyUSEeyxvJT27U2qWQ" defaultExpression="" binding="_hUag4CaPEeyhpOaH9a5q0w" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_hUxtQCaPEeyhpOaH9a5q0w"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_HXWVEFjbEeyV2_3ibolaNQ" name="picture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_HXWVEFjbEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_HXamgFjbEeyV2_3ibolaNQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_XNv7IFjdEeyV2_3ibolaNQ" name="otherPicture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_XNv7IFjdEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_XNxwUFjdEeyV2_3ibolaNQ"/>
+    </attributes>
     <mapping xmi:id="_T0_mICUVEeyVf7WDs_FwpA" target="_T07UsCUVEeyVf7WDs_FwpA"/>
     <operations xmi:id="_Vw73wFhBEeywzMJkJsfjFQ" name="init" customImplementation="false" body="var ReadOnlyTest::Colour lightPink = new ReadOnlyTest::Colour(name = &quot;light pink&quot;, red = 255, green = 182, blue = 193);&#xA;var ReadOnlyTest::Colour antiqueWhite = new ReadOnlyTest::Colour(name = &quot;antique white&quot;, red = 250, green = 235, blue = 215);&#xA;var ReadOnlyTest::Colour beige = new ReadOnlyTest::Colour(name = &quot;beige&quot;, red = 245, green = 245, blue = 220);&#xA;var ReadOnlyTest::Colour rosyBrown = new ReadOnlyTest::Colour(name = &quot;rosy brown&#x9;&quot;, red = 188, green = 143, blue = 143);&#xA;var ReadOnlyTest::Colour mistyRose = new ReadOnlyTest::Colour(name = &quot;misty rose&quot;, red = 255, green = 228, blue = 225);&#xA;var ReadOnlyTest::Colour linen = new ReadOnlyTest::Colour(name = &quot;linen&quot;, red = 250, green = 240, blue = 230);&#xA;&#xA;var ReadOnlyTest::Door door1 = new ReadOnlyTest::Door(material = ReadOnlyTest::Material#wood, sign = &quot;123&quot;);&#xA;var ReadOnlyTest::Door door2 = new ReadOnlyTest::Door(material = ReadOnlyTest::Material#wood, sign = &quot;124&quot;);&#xA;var ReadOnlyTest::Door door3 = new ReadOnlyTest::Door(material = ReadOnlyTest::Material#plastic, sign = &quot;125&quot;);&#xA;var ReadOnlyTest::Door door4 = new ReadOnlyTest::Door(material = ReadOnlyTest::Material#wood, sign = &quot;126&quot;);&#xA;var ReadOnlyTest::Door door5 = new ReadOnlyTest::Door(material = ReadOnlyTest::Material#plastic, sign = &quot;127&quot;);&#xA;&#xA;var ReadOnlyTest::Furniture f1 = new ReadOnlyTest::Furniture(name = &quot;desk&quot;, price = 12, material = ReadOnlyTest::Material#wood);&#xA;var ReadOnlyTest::Furniture f2 = new ReadOnlyTest::Furniture(name = &quot;chair&quot;, price = 6, material = ReadOnlyTest::Material#wood);&#xA;var ReadOnlyTest::Furniture f3 = new ReadOnlyTest::Furniture(name = &quot;lamp&quot;, price = 4, material = ReadOnlyTest::Material#plastic);&#xA;var ReadOnlyTest::Furniture f4 = new ReadOnlyTest::Furniture(name = &quot;bed&quot;, price = 30, material = ReadOnlyTest::Material#wood);&#xA;var ReadOnlyTest::Furniture f5 = new ReadOnlyTest::Furniture(name = &quot;armchair&quot;, price = 20, material = ReadOnlyTest::Material#fabric);&#xA;&#xA;var ReadOnlyTest::Room room1 = new ReadOnlyTest::Room(name = &quot;living room&quot;, frontDoor = door1, area = 20.0, cozy = false);&#xA;room1.colours += mistyRose;&#xA;room1.colours += linen;&#xA;room1.furnitures += f5;&#xA;&#xA;var ReadOnlyTest::Room office = new ReadOnlyTest::Room(name = &quot;office&quot;, frontDoor = door1, area = 20.0, cozy = false);&#xA;office.colours += antiqueWhite;&#xA;office.colours += linen;&#xA;office.furnitures += f1;&#xA;office.furnitures += f2;&#xA;&#xA;var ReadOnlyTest::Room bedroom = new ReadOnlyTest::Room(name = &quot;bedroom&quot;, frontDoor = door2, area = 25.0, cozy = true);&#xA;bedroom.colours += antiqueWhite;&#xA;bedroom.colours += rosyBrown;&#xA;bedroom.furnitures += f4;&#xA;&#xA;var ReadOnlyTest::Room kitchen = new ReadOnlyTest::Room(name = &quot;kitchen&quot;, frontDoor = door3, area = 15, cozy = true);&#xA;kitchen.colours += beige;&#xA;kitchen.colours += linen;&#xA;kitchen.furnitures += f3;&#xA;&#xA;var ReadOnlyTest::Room bath = new ReadOnlyTest::Room(name = &quot;bath&quot;, frontDoor = door4, area = 6, cozy = false);&#xA;bath.colours += lightPink;&#xA;bath.colours += mistyRose;&#xA;&#xA;var ReadOnlyTest::Room longName = new ReadOnlyTest::Room(name = &quot;this is a room that has a very long description instead of name so that we can see what happens to the page title&quot;, frontDoor = door4, area = 6, cozy = false);&#xA;bath.colours += lightPink;&#xA;bath.colours += mistyRose;&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_Vw73wVhBEeywzMJkJsfjFQ"/>
@@ -335,6 +342,9 @@
     </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_1U984CUVEeyVf7WDs_FwpA" name="blue" dataType="_ReqvVCUSEeyxvJT27U2qWQ" defaultExpression="" binding="_1U984CUVEeyVf7WDs_FwpA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_1U_LACUVEeyVf7WDs_FwpA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_cO-HYFjfEeyV2_3ibolaNQ" name="picture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_cO-HYFjfEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_cPWh4FjfEeyV2_3ibolaNQ"/>
     </attributes>
     <mapping xmi:id="_Xao3ICUVEeyVf7WDs_FwpA" target="_Xalz0CUVEeyVf7WDs_FwpA"/>
     <form xmi:id="_XbOF8CUVEeyVf7WDs_FwpA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -467,33 +477,47 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_j10GoCaPEeyhpOaH9a5q0w" name="updateDoors" dataType="_ReqvVyUSEeyxvJT27U2qWQ" defaultExpression="" binding="_hUag4CaPEeyhpOaH9a5q0w" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_j1170CaPEeyhpOaH9a5q0w"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_bxLqEFjdEeyV2_3ibolaNQ" name="otherPicture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_XNv7IFjdEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_bxNfQFjdEeyV2_3ibolaNQ"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_bxQikljdEeyV2_3ibolaNQ" name="picture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_HXWVEFjbEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_bxSXwFjdEeyV2_3ibolaNQ"/>
+    </attributes>
     <mapping xmi:id="_KN8W4CUWEeyVf7WDs_FwpA" target="_T07UsCUVEeyVf7WDs_FwpA"/>
-    <form xmi:id="_KNxXwCUWEeyVf7WDs_FwpA" name="Form" label="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_BNt3ECUXEeyVf7WDs_FwpA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KN898CUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_BNzWoCUXEeyVf7WDs_FwpA" name="area" label="Area" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KOABQCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_BN3oECUXEeyVf7WDs_FwpA" name="built" label="Built" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KODEkCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_BOSe0CUXEeyVf7WDs_FwpA" name="colours" label="Colours" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_egJEwCUWEeyVf7WDs_FwpA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOU7ECUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_OAhQoCUWEeyVf7WDs_FwpA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOXXUCUXEeyVf7WDs_FwpA" name="red" label="red" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAk7ACUWEeyVf7WDs_FwpA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOZzkCUXEeyVf7WDs_FwpA" name="green" label="green" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAn-UCUWEeyVf7WDs_FwpA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_BObBsCUXEeyVf7WDs_FwpA" name="blue" label="blue" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAqakCUWEeyVf7WDs_FwpA"/>
+    <form xmi:id="_KNxXwCUWEeyVf7WDs_FwpA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_oo2DkFjeEeyV2_3ibolaNQ" name="group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="5" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_dJoA4CXeEeyXP57lA3oSbA" name="feedbackAllowed" label="FeedbackAllowed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cCO7ACXeEeyXP57lA3oSbA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_aahJYCWpEeytUOiMEhlp0g" name="style" label="Style" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_9QMkQCWoEeytUOiMEhlp0g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_aaWKQCWpEeytUOiMEhlp0g" name="furnished" label="Furnished" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sb6uwCWoEeytUOiMEhlp0g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_BN3oECUXEeyVf7WDs_FwpA" name="built" label="Built" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KODEkCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_BNzWoCUXEeyVf7WDs_FwpA" name="area" label="Area" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KOABQCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_BNt3ECUXEeyVf7WDs_FwpA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KN898CUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_0J99YFjeEeyV2_3ibolaNQ" name="otherPicture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_bxLqEFjdEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_0J-kcFjeEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_bxQikljdEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_2AXeUFjeEeyV2_3ibolaNQ" name="cozy" label="Cozy" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KOGH4CUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_2AYFYFjeEeyV2_3ibolaNQ" name="uncomfy" label="Uncomfy" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_irOQwCWoEeytUOiMEhlp0g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_BOmn4CUXEeyVf7WDs_FwpA" name="furnitures" label="Furnitures" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_egPLYCUWEeyVf7WDs_FwpA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOodECUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PaIu8CUWEeyVf7WDs_FwpA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOq5UCUXEeyVf7WDs_FwpA" name="price" label="price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PaNAYCUWEeyVf7WDs_FwpA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_BOsugCUXEeyVf7WDs_FwpA" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_PaR44CUWEeyVf7WDs_FwpA"/>
+      <components xsi:type="ui:Group" xmi:id="_swFlwFjeEeyV2_3ibolaNQ" name="group_2" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="5" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_aazdQCWpEeytUOiMEhlp0g" name="backDoor" label="BackDoor" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_DgeE8CWoEeytUOiMEhlp0g" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_aa0rYCWpEeytUOiMEhlp0g" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_yHXrICWnEeytUOiMEhlp0g"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_aa2gkCWpEeytUOiMEhlp0g" name="sign" label="sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_yHdxwCWnEeytUOiMEhlp0g"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_aapsQCWpEeytUOiMEhlp0g" name="frontDoor" label="FrontDoor" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_1Qwd8CWnEeytUOiMEhlp0g" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_aarhcCWpEeytUOiMEhlp0g" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_yHXrICWnEeytUOiMEhlp0g"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_aasvkCWpEeytUOiMEhlp0g" name="sign" label="sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_yHdxwCWnEeytUOiMEhlp0g"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_BOmn4CUXEeyVf7WDs_FwpA" name="furnitures" label="Furnitures" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_egPLYCUWEeyVf7WDs_FwpA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOodECUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PaIu8CUWEeyVf7WDs_FwpA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOq5UCUXEeyVf7WDs_FwpA" name="price" label="price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PaNAYCUWEeyVf7WDs_FwpA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOsugCUXEeyVf7WDs_FwpA" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_PaR44CUWEeyVf7WDs_FwpA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_BOSe0CUXEeyVf7WDs_FwpA" name="colours" label="Colours" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_egJEwCUWEeyVf7WDs_FwpA" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOU7ECUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_OAhQoCUWEeyVf7WDs_FwpA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOXXUCUXEeyVf7WDs_FwpA" name="red" label="red" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAk7ACUWEeyVf7WDs_FwpA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_BOZzkCUXEeyVf7WDs_FwpA" name="green" label="green" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAn-UCUWEeyVf7WDs_FwpA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_BObBsCUXEeyVf7WDs_FwpA" name="blue" label="blue" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAqakCUWEeyVf7WDs_FwpA"/>
+        </components>
       </components>
-      <components xsi:type="ui:DataField" xmi:id="_aaWKQCWpEeytUOiMEhlp0g" name="furnished" label="Furnished" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sb6uwCWoEeytUOiMEhlp0g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_aahJYCWpEeytUOiMEhlp0g" name="style" label="Style" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_9QMkQCWoEeytUOiMEhlp0g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_aapsQCWpEeytUOiMEhlp0g" name="frontDoor" label="FrontDoor" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_1Qwd8CWnEeytUOiMEhlp0g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_aarhcCWpEeytUOiMEhlp0g" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_yHXrICWnEeytUOiMEhlp0g"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_aasvkCWpEeytUOiMEhlp0g" name="sign" label="sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_yHdxwCWnEeytUOiMEhlp0g"/>
-      </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_aazdQCWpEeytUOiMEhlp0g" name="backDoor" label="BackDoor" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_DgeE8CWoEeytUOiMEhlp0g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_aa0rYCWpEeytUOiMEhlp0g" name="material" label="material" iconName="list" visible="true" sort="NONE" dataFeature="_yHXrICWnEeytUOiMEhlp0g"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_aa2gkCWpEeytUOiMEhlp0g" name="sign" label="sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_yHdxwCWnEeytUOiMEhlp0g"/>
-      </components>
-      <components xsi:type="ui:DataField" xmi:id="_dJoA4CXeEeyXP57lA3oSbA" name="feedbackAllowed" label="FeedbackAllowed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cCO7ACXeEeyXP57lA3oSbA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_KN23UCUWEeyVf7WDs_FwpA" name="Table" label="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_BNwTUCUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_KN898CUWEeyVf7WDs_FwpA"/>
@@ -501,11 +525,17 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_BN5dQCUXEeyVf7WDs_FwpA" name="built" label="built" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_KODEkCUWEeyVf7WDs_FwpA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_c-vL0CZoEeyW6uw1IqrDdg" name="cozy" label="cozy" iconName="check_box" visible="true" sort="NONE" dataFeature="_KOGH4CUWEeyVf7WDs_FwpA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_c_A4oCZoEeyW6uw1IqrDdg" name="uncomfy" label="uncomfy" iconName="check_box" visible="true" sort="NONE" dataFeature="_irOQwCWoEeytUOiMEhlp0g"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_Nwd2cFjfEeyV2_3ibolaNQ" name="otherPicture" label="Picture" iconName="file-document-outline" visible="true" sort="NONE" dataFeature="_bxLqEFjdEeyV2_3ibolaNQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_NwedgFjfEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" visible="true" sort="NONE" dataFeature="_bxQikljdEeyV2_3ibolaNQ"/>
     </table>
     <view xmi:id="_KNsfQCUWEeyVf7WDs_FwpA" name="View" label="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_tmlgoCUwEeykyN-7G4km2Q" name="welcome" label="Welcome" iconName="text_fields" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pCUEMCUwEeykyN-7G4km2Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_dJfeACXeEeyXP57lA3oSbA" name="feedbackAllowed" label="Feedback Allowed" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cCO7ACXeEeyXP57lA3oSbA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_l6etECaPEeyhpOaH9a5q0w" name="updateDoors" label="UpdateDoors" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j10GoCaPEeyhpOaH9a5q0w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:Group" xmi:id="_ZpnrMFjeEeyV2_3ibolaNQ" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_l6etECaPEeyhpOaH9a5q0w" name="updateDoors" label="UpdateDoors" iconName="check_box" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j10GoCaPEeyhpOaH9a5q0w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_dJfeACXeEeyXP57lA3oSbA" name="feedbackAllowed" label="Feedback Allowed" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cCO7ACXeEeyXP57lA3oSbA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_fdqtcFjeEeyV2_3ibolaNQ" name="otherPicture" label="Picture" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_bxLqEFjdEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_fdrUgFjeEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_bxQikljdEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      </components>
       <components xsi:type="ui:Group" xmi:id="_NLjNsCWpEeytUOiMEhlp0g" name="group_5" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:Group" xmi:id="_CHXukCWpEeytUOiMEhlp0g" name="group_3" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:DataField" xmi:id="_BNsB4CUXEeyVf7WDs_FwpA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KN898CUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -567,24 +597,30 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_OAqakCUWEeyVf7WDs_FwpA" name="blue" dataType="_ReqvVCUSEeyxvJT27U2qWQ" defaultExpression="" binding="_1U984CUVEeyVf7WDs_FwpA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_OArosCUWEeyVf7WDs_FwpA"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_d2amUFjfEeyV2_3ibolaNQ" name="picture" dataType="_ymTIAFjaEeyV2_3ibolaNQ" defaultExpression="" binding="_cO-HYFjfEeyV2_3ibolaNQ" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_d2b0cFjfEeyV2_3ibolaNQ"/>
+    </attributes>
     <mapping xmi:id="_OAgpkCUWEeyVf7WDs_FwpA" target="_Xalz0CUVEeyVf7WDs_FwpA"/>
-    <form xmi:id="_OAVqcCUWEeyVf7WDs_FwpA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_OAVqcCUWEeyVf7WDs_FwpA" name="Form" label="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_oMdjoCUXEeyVf7WDs_FwpA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAhQoCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMpJ0CUXEeyVf7WDs_FwpA" name="red" label="Red" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAk7ACUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMupYCUXEeyVf7WDs_FwpA" name="green" label="Green" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAn-UCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMyTwCUXEeyVf7WDs_FwpA" name="blue" label="Blue" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAqakCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_i2LE4FjfEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_d2amUFjfEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_OAbKACUWEeyVf7WDs_FwpA" name="Table" label="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_oMkRUCUXEeyVf7WDs_FwpA" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_OAhQoCUWEeyVf7WDs_FwpA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_oMrmECUXEeyVf7WDs_FwpA" name="red" label="red" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAk7ACUWEeyVf7WDs_FwpA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_oMv3gCUXEeyVf7WDs_FwpA" name="green" label="green" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAn-UCUWEeyVf7WDs_FwpA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_oMzh4CUXEeyVf7WDs_FwpA" name="blue" label="blue" iconName="dialpad" visible="true" sort="NONE" dataFeature="_OAqakCUWEeyVf7WDs_FwpA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_lEXawFjfEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" visible="true" sort="NONE" dataFeature="_d2amUFjfEeyV2_3ibolaNQ"/>
     </table>
-    <view xmi:id="_OAO8wCUWEeyVf7WDs_FwpA" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <view xmi:id="_OAO8wCUWEeyVf7WDs_FwpA" name="View" label="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_oMUZsCUXEeyVf7WDs_FwpA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAhQoCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMmtkCUXEeyVf7WDs_FwpA" name="red" label="Red" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAk7ACUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMs0MCUXEeyVf7WDs_FwpA" name="green" label="Green" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAn-UCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_oMxFoCUXEeyVf7WDs_FwpA" name="blue" label="Blue" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_OAqakCUWEeyVf7WDs_FwpA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_gZdK0FjfEeyV2_3ibolaNQ" name="picture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_d2amUFjfEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_PZiSACUWEeyVf7WDs_FwpA" name="FurnitureInfo" createable="false" updateable="false" deleteable="false">
@@ -676,4 +712,5 @@
   </elements>
   <annotations xmi:id="_RerWjSUSEeyxvJT27U2qWQ" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_RerWjiUSEeyxvJT27U2qWQ" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <mimeTypes xmi:id="_5cMo0FjaEeyV2_3ibolaNQ" type="*" subType="*"/>
 </namespace:Model>
