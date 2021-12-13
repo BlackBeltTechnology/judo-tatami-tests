@@ -17,6 +17,8 @@
         <judo-tatami-client-version>1.1.0.20211207_175153_3b844dc2_develop</judo-tatami-client-version>
         <judo-platform-version>2.0.1.20211207_181030_b8bd033b_develop</judo-platform-version>
 
+        <rdbms-dialects>hsqldb</rdbms-dialects>
+
         <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
         <AttributeNameTest-version>${project.version}</AttributeNameTest-version>
         <BinaryTypeTest-version>${project.version}</BinaryTypeTest-version>
@@ -34,6 +36,7 @@
         <TransientRangeTest-version>${project.version}</TransientRangeTest-version>
         <UpdateActionTest-version>${project.version}</UpdateActionTest-version>
         <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
+        <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
 
     </properties>
 
@@ -111,6 +114,7 @@
                 <module>TransientFieldsTest</module>
                 <module>BinaryTypeTest</module>
                 <module>UpdateOutputTest</module>
+                <module>SimpleOrderManagement</module>
                 <module>karaf-features</module>
                 <module>karaf-offline</module>
                 <module>docker</module>
