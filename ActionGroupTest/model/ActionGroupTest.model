@@ -607,15 +607,20 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_SMsZ4E8KEeycO-gUAWxcVg" name="id" label="ID" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
       </table>
       <view xmi:id="_rI_3gE7rEeycO-gUAWxcVg" name="View" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_ZZzDIE7xEeycO-gUAWxcVg" name="name" label="Name" iconName="unicorn-variant" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_SMjP8E8KEeycO-gUAWxcVg" name="id" label="ID" iconName="" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_CTm2AFDmEeyjf_w6-3_EHA" name="rewarded" label="Rewarded" iconName="sparkles" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_CTln4FDmEeyjf_w6-3_EHA" name="punished" label="Punished" iconName="weather-lightning" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_ZZ4isE7xEeycO-gUAWxcVg" name="planet" label="Planet" iconName="circle-double" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+        <components xsi:type="ui:DataField" xmi:id="_ZZzDIE7xEeycO-gUAWxcVg" name="name" label="Name" iconName="unicorn-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_SMjP8E8KEeycO-gUAWxcVg" name="id" label="ID" iconName="" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_CTm2AFDmEeyjf_w6-3_EHA" name="rewarded" label="Rewarded" iconName="sparkles" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_CTln4FDmEeyjf_w6-3_EHA" name="punished" label="Punished" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ZZ4isE7xEeycO-gUAWxcVg" name="planet" label="Planet" iconName="circle-double" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ6X4E7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ8NEE7xEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ9bME7xEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ_QYE7xEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
+        </components>
+        <components xsi:type="ui:ActionGroup" xmi:id="_UjE2kFysEeylCdga_wJIBQ" name="actionGroup" label="actionGroup" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="3">
+          <actions xmi:id="_VgFRYFysEeylCdga_wJIBQ" name="hateGod" label="HateGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="hateGod"/>
+          <actions xmi:id="_VgF4cFysEeylCdga_wJIBQ" name="loveGod" label="LoveGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="loveGod"/>
+          <actions xmi:id="_VgF4cVysEeylCdga_wJIBQ" name="talkToGod" label="TalkToGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="talkToGod"/>
         </components>
       </view>
     </elements>
@@ -712,9 +717,14 @@
               <columns xsi:type="ui:DataColumn" xmi:id="_8A4vwE7tEeycO-gUAWxcVg" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
               <columns xsi:type="ui:DataColumn" xmi:id="_8A594E7tEeycO-gUAWxcVg" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
             </components>
-            <components xsi:type="ui:DataField" xmi:id="_8Aj_oE7tEeycO-gUAWxcVg" name="darkMatter" label="Dark Matter" iconName="chart-bubble" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT-5UE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_8AoREE7tEeycO-gUAWxcVg" name="intergalacticDust" label="Intergalactic Dust" iconName="scatter-plot-outline" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUDx0E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_8AtJkE7tEeycO-gUAWxcVg" name="interstellarMedium" label="Interstellar Medium" iconName="scatter-plot" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUIDQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8Aj_oE7tEeycO-gUAWxcVg" name="darkMatter" label="Dark Matter" iconName="chart-bubble" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT-5UE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8AoREE7tEeycO-gUAWxcVg" name="intergalacticDust" label="Intergalactic Dust" iconName="scatter-plot-outline" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUDx0E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:DataField" xmi:id="_8AtJkE7tEeycO-gUAWxcVg" name="interstellarMedium" label="Interstellar Medium" iconName="scatter-plot" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YUIDQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+            <components xsi:type="ui:ActionGroup" xmi:id="_zk8ooFyrEeylCdga_wJIBQ" name="actionGroup" label="Create Matter" iconName="battlenet" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="0">
+              <actions xmi:id="_5NwrQFyrEeylCdga_wJIBQ" name="createDarkMatter" label="Create Dark Matter" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createDarkMatter"/>
+              <actions xmi:id="_5Nx5YFyrEeylCdga_wJIBQ" name="createIntergalacticDust" label="Create Intergalactic Dust" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createIntergalacticDust"/>
+              <actions xmi:id="_5Nx5YVyrEeylCdga_wJIBQ" name="createInterstellarMedium" label="Create Interstellar Medium" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createInterstellarMedium"/>
+            </components>
           </components>
         </components>
       </view>
