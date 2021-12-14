@@ -366,6 +366,9 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_tbqrEFrbEeyvnsN64-l89Q" lower="0" upper="-1" target="_S6ThsFraEeyvnsN64-l89Q" name="items" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_X4MKQFrVEeyvnsN64-l89Q" getterExpression="">
       <inherited xmi:id="_tbrSIFrbEeyvnsN64-l89Q"/>
     </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_SOuHwFx_EeyMVNwM9F5b5Q" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" getterExpression="self.customer.name" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_SOxLEFx_EeyMVNwM9F5b5Q"/>
+    </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_WoQV8FrhEeyvnsN64-l89Q" name="orderNumber" dataType="_lU4OBFnGEeyAeNnEI42Omw" defaultExpression="" binding="_YGFQwFrfEeyvnsN64-l89Q" getterExpression="self.orderNumber&#xA;" identifier="false" memberType="DERIVED">
       <inherited xmi:id="_WoRkEFrhEeyvnsN64-l89Q"/>
     </attributes>
@@ -413,10 +416,8 @@
     </table>
     <view xmi:id="_Rwy4cFnIEeyr1rjBvgyGCg" name="OrderView" label="Order" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_L8X5QFtpEeyvnsN64-l89Q" name="header" label="Order" iconName="basket" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_kshOkVtoEeyvnsN64-l89Q" name="customer" label="Customer" iconName="people" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_iBkm8FqGEeyr1rjBvgyGCg" targetDefinedTabular="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_kshOkltoEeyvnsN64-l89Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Jv1YAFqfEeyr1rjBvgyGCg"/>
-        </components>
         <components xsi:type="ui:DataField" xmi:id="_kseLQVtoEeyvnsN64-l89Q" name="orderNumber" label="OrderNumber" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_WoQV8FrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_dOj5cFx_EeyMVNwM9F5b5Q" name="name" label="Customer" iconName="people" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SOuHwFx_EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_kseLQFtoEeyvnsN64-l89Q" name="orderDate" label="OrderDate" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_WoNSoFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_kscWEFtoEeyvnsN64-l89Q" name="netValue" label="NetValue" iconName="cash" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_CexCsFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ksh1oVtoEeyvnsN64-l89Q" name="shippingAddress" label="ShippingAddress" iconName="truck" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_yNvsQFrWEeyvnsN64-l89Q" targetDefinedTabular="false">
@@ -447,9 +448,15 @@
       <inherited xmi:id="_Jv3NMFqfEeyr1rjBvgyGCg"/>
     </attributes>
     <mapping xmi:id="_d9T4oFnIEeyr1rjBvgyGCg" target="_WhYIAFnHEeyr1rjBvgyGCg"/>
-    <form xmi:id="_WrAIoFnIEeyr1rjBvgyGCg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_WrB90FnIEeyr1rjBvgyGCg" name="Table"/>
-    <view xmi:id="_Wq-TcFnIEeyr1rjBvgyGCg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <form xmi:id="_WrAIoFnIEeyr1rjBvgyGCg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_K9PeMFx_EeyMVNwM9F5b5Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Jv1YAFqfEeyr1rjBvgyGCg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_WrB90FnIEeyr1rjBvgyGCg" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_K9QsUFx_EeyMVNwM9F5b5Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Jv1YAFqfEeyr1rjBvgyGCg"/>
+    </table>
+    <view xmi:id="_Wq-TcFnIEeyr1rjBvgyGCg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_K9JXkFx_EeyMVNwM9F5b5Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Jv1YAFqfEeyr1rjBvgyGCg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_hS4GQFnIEeyr1rjBvgyGCg" name="AddressDTO" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_kJWGkFqYEeyr1rjBvgyGCg" lower="1" upper="1" target="_RBzN8FqYEeyr1rjBvgyGCg" name="country" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_GnkDsFqYEeyr1rjBvgyGCg" getterExpression="">
@@ -469,13 +476,15 @@
     </attributes>
     <mapping xmi:id="_lHwtIFnIEeyr1rjBvgyGCg" target="_n8jlcFnHEeyr1rjBvgyGCg"/>
     <form xmi:id="_hS9l0FnIEeyr1rjBvgyGCg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_75nowFrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHL58FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75r6MFrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHQLYFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75vkkFrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHSnoFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75yn4FrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHVq8FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_755VkFrjEeyvnsN64-l89Q" name="country" label="Country" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_kJWGkFqYEeyr1rjBvgyGCg" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_756jsFrjEeyvnsN64-l89Q" name="code" label="Code" iconName="text_fields" visible="true" sort="NONE" dataFeature="_bCjhMFqYEeyr1rjBvgyGCg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_757x0FrjEeyvnsN64-l89Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_dcFkYFqYEeyr1rjBvgyGCg"/>
+      <components xsi:type="ui:Group" xmi:id="_jnLPEFyEEeyMVNwM9F5b5Q" name="group" label="Address" iconName="map_marker" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_755VkFrjEeyvnsN64-l89Q" name="country" label="Country" iconName="earth" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_kJWGkFqYEeyr1rjBvgyGCg" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_756jsFrjEeyvnsN64-l89Q" name="code" label="Code" iconName="text_fields" visible="true" sort="NONE" dataFeature="_bCjhMFqYEeyr1rjBvgyGCg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_757x0FrjEeyvnsN64-l89Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_dcFkYFqYEeyr1rjBvgyGCg"/>
+        </components>
+        <components xsi:type="ui:DataField" xmi:id="_75vkkFrjEeyvnsN64-l89Q" name="city" label="City" iconName="city" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHSnoFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75yn4FrjEeyvnsN64-l89Q" name="postalCode" label="Postal Code" iconName="postage_stamp" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHVq8FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75nowFrjEeyvnsN64-l89Q" name="addressLine1" label="Address Line 1" iconName="home" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHL58FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75r6MFrjEeyvnsN64-l89Q" name="addressLine2" label="Address Line 2" iconName="home" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHQLYFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </components>
     </form>
     <table xmi:id="_hS_bAFnIEeyr1rjBvgyGCg" name="Table">
@@ -485,13 +494,15 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_75z2AFrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHVq8FriEeyvnsN64-l89Q"/>
     </table>
     <view xmi:id="_hS7woFnIEeyr1rjBvgyGCg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_75lzkFrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHL58FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75qsEFrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHQLYFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75uWcFrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHSnoFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_75xZwFrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHVq8FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_751rMFrjEeyvnsN64-l89Q" name="country" label="Country" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_kJWGkFqYEeyr1rjBvgyGCg" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_7525UFrjEeyvnsN64-l89Q" name="code" label="Code" iconName="text_fields" visible="true" sort="NONE" dataFeature="_bCjhMFqYEeyr1rjBvgyGCg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_754HcFrjEeyvnsN64-l89Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_dcFkYFqYEeyr1rjBvgyGCg"/>
+      <components xsi:type="ui:Group" xmi:id="_G6xVAFyEEeyMVNwM9F5b5Q" name="group" label="Address" iconName="map_marker" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_751rMFrjEeyvnsN64-l89Q" name="country" label="Country" iconName="earth" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_kJWGkFqYEeyr1rjBvgyGCg" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_7525UFrjEeyvnsN64-l89Q" name="code" label="Code" iconName="text_fields" visible="true" sort="NONE" dataFeature="_bCjhMFqYEeyr1rjBvgyGCg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_754HcFrjEeyvnsN64-l89Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_dcFkYFqYEeyr1rjBvgyGCg"/>
+        </components>
+        <components xsi:type="ui:DataField" xmi:id="_75uWcFrjEeyvnsN64-l89Q" name="city" label="City" iconName="city" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHSnoFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75xZwFrjEeyvnsN64-l89Q" name="postalCode" label="Postal Code" iconName="postage_stamp" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHVq8FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75lzkFrjEeyvnsN64-l89Q" name="addressLine1" label="Address Line 1" iconName="home" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHL58FriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_75qsEFrjEeyvnsN64-l89Q" name="addressLine2" label="Address Line 2" iconName="home" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_pHQLYFriEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </components>
     </view>
   </elements>
@@ -588,7 +599,7 @@
   <elements xsi:type="accesspoint:ActorType" xmi:id="_mGSVYFqNEeyr1rjBvgyGCg" name="Customer" realm="SIMPLEORDER" principal="_NNeZAFqeEeyr1rjBvgyGCg" anonymous="true" kind="HUMAN" managed="true">
     <claims xmi:id="_pE4kwFqeEeyr1rjBvgyGCg" claimType="EMAIL" attribute="_ms718FqeEeyr1rjBvgyGCg"/>
     <accesses xmi:id="_qRa5EFqNEeyr1rjBvgyGCg" lower="0" upper="-1" target="_RwunAFnIEeyr1rjBvgyGCg" name="customerOrders" createable="false" updateable="true" deleteable="false" targetDefinedCRUD="false" getterExpression="SimpleOrderManagement::User!filter(c | c.email == SimpleOrderManagement::types::String!getVariable('ACTOR', 'email')).orders" accessType="DERIVED"/>
-    <accesses xmi:id="_-Iew0FqSEeyr1rjBvgyGCg" lower="0" upper="1" target="_0essIFrfEeyvnsN64-l89Q" name="dashboard" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" getterExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any()" accessType="DERIVED"/>
+    <accesses xmi:id="_-Iew0FqSEeyr1rjBvgyGCg" lower="0" upper="1" target="_0essIFrfEeyvnsN64-l89Q" name="dashboard" createable="false" updateable="true" deleteable="false" targetDefinedCRUD="false" getterExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any()" accessType="DERIVED"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_-If-8FqSEeyr1rjBvgyGCg" name="DashboardMenu" label="Home" hidden="false" access="_-Iew0FqSEeyr1rjBvgyGCg"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_qRcuQFqNEeyr1rjBvgyGCg" name="MyOrders" label="My Orders" hidden="false" access="_qRa5EFqNEeyr1rjBvgyGCg"/>
   </elements>
@@ -701,26 +712,26 @@
     <view xmi:id="__tPpMFrUEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_H_5xAFrXEeyvnsN64-l89Q" name="CreateOrderDTO" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5dKq4FrXEeyvnsN64-l89Q" lower="1" upper="1" target="_hS4GQFnIEeyr1rjBvgyGCg" name="shippingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_c9BJEFtkEeyvnsN64-l89Q" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5dKq4FrXEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="shippingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_c9BJEFtkEeyvnsN64-l89Q" getterExpression="">
       <inherited xmi:id="_5dR_oFrXEeyvnsN64-l89Q"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EmBZMFrZEeyvnsN64-l89Q" lower="1" upper="1" target="_hS4GQFnIEeyr1rjBvgyGCg" name="billingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Z0fR4FtkEeyvnsN64-l89Q" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EmBZMFrZEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="billingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Z0fR4FtkEeyvnsN64-l89Q" getterExpression="">
       <inherited xmi:id="_EmCnUFrZEeyvnsN64-l89Q"/>
     </relations>
     <mapping xmi:id="_LnOsgFtlEeyvnsN64-l89Q" target="_UmsXUFtkEeyvnsN64-l89Q"/>
     <form xmi:id="_H__3oFrXEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_XbTDMFszEeyvnsN64-l89Q" name="group" label="Create New Order" iconName="folder_plus" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:TabularReferenceField" xmi:id="_oK3mMFrjEeyvnsN64-l89Q" name="shippingAddress" label="ShippingAddress" iconName="truck" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5dKq4FrXEeyvnsN64-l89Q" targetDefinedTabular="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_oK73oFrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHVq8FriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oK6pgFrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHSnoFriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oK4NQFrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHL58FriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oK5bYFrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHQLYFriEeyvnsN64-l89Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_x6tckVx4EeyMVNwM9F5b5Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dyVx4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_x6tckFx4EeyMVNwM9F5b5Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dx1x4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_x6sOcFx4EeyMVNwM9F5b5Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dw1x4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_x6s1gFx4EeyMVNwM9F5b5Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dxVx4EeyMVNwM9F5b5Q"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_oLDMYFrjEeyvnsN64-l89Q" name="billingAddress" label="BillingAddress" iconName="receipt" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EmBZMFrZEeyvnsN64-l89Q" targetDefinedTabular="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_oLIr8FrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHVq8FriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oLHd0FrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHSnoFriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oLFBkFrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHL58FriEeyvnsN64-l89Q"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_oLGPsFrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHQLYFriEeyvnsN64-l89Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_zVA3YFx4EeyMVNwM9F5b5Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dyVx4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_zVAQUlx4EeyMVNwM9F5b5Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dx1x4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_zVAQUFx4EeyMVNwM9F5b5Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dw1x4EeyMVNwM9F5b5Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_zVAQUVx4EeyMVNwM9F5b5Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dxVx4EeyMVNwM9F5b5Q"/>
         </components>
       </components>
       <components xsi:type="ui:Group" xmi:id="_nBFsUFszEeyvnsN64-l89Q" name="group_2" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -730,18 +741,8 @@
     </form>
     <table xmi:id="_IABs0FrXEeyvnsN64-l89Q" name="Table"/>
     <view xmi:id="_H_9bYFrXEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_oKxfkFrjEeyvnsN64-l89Q" name="shippingAddress" label="ShippingAddress" iconName="truck" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5dKq4FrXEeyvnsN64-l89Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_oKytsFrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHL58FriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oK0i4FrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHQLYFriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oK1xAFrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHSnoFriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oK2YEFrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHVq8FriEeyvnsN64-l89Q"/>
-      </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_oK9FwFrjEeyvnsN64-l89Q" name="billingAddress" label="BillingAddress" iconName="receipt" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EmBZMFrZEeyvnsN64-l89Q" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_oK-T4FrjEeyvnsN64-l89Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHL58FriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oK_iAFrjEeyvnsN64-l89Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHQLYFriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oLAwIFrjEeyvnsN64-l89Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHSnoFriEeyvnsN64-l89Q"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_oLB-QFrjEeyvnsN64-l89Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_pHVq8FriEeyvnsN64-l89Q"/>
-      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_oKxfkFrjEeyvnsN64-l89Q" name="shippingAddress" label="ShippingAddress" iconName="truck" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5dKq4FrXEeyvnsN64-l89Q" targetDefinedTabular="true"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_oK9FwFrjEeyvnsN64-l89Q" name="billingAddress" label="BillingAddress" iconName="receipt" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EmBZMFrZEeyvnsN64-l89Q" targetDefinedTabular="true"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_S6ThsFraEeyvnsN64-l89Q" name="OrderItemDTO" createable="false" updateable="false" deleteable="false">
@@ -758,25 +759,44 @@
       <inherited xmi:id="_hJp4IFrhEeyvnsN64-l89Q"/>
     </attributes>
     <mapping xmi:id="_qFgdAFraEeyvnsN64-l89Q" target="__tHGUFrUEeyvnsN64-l89Q"/>
-    <form xmi:id="_S6cEkFraEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_S6eg0FraEeyvnsN64-l89Q" name="Table"/>
-    <view xmi:id="_S6YaMFraEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <form xmi:id="_S6cEkFraEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="__BdWwFyAEeyMVNwM9F5b5Q" name="group" label="Item" iconName="format_list_bulleted_triangle" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_4hWVMFx_EeyMVNwM9F5b5Q" name="product" label="Product" iconName="pizza" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEsSUFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4hRcsFx_EeyMVNwM9F5b5Q" name="price" label="Price" iconName="cash" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEpPAFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4hZ_kFx_EeyMVNwM9F5b5Q" name="quantity" label="Quantity" iconName="dialpad" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEvVoFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4heRAFx_EeyMVNwM9F5b5Q" name="netValue" label="Net Value" iconName="sigma" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_hJoqAFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      </components>
+    </form>
+    <table xmi:id="_S6eg0FraEeyvnsN64-l89Q" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_4hTR4Fx_EeyMVNwM9F5b5Q" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_eEpPAFrhEeyvnsN64-l89Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_4hW8QFx_EeyMVNwM9F5b5Q" name="product" label="Product" iconName="text_fields" visible="true" sort="NONE" dataFeature="_eEsSUFrhEeyvnsN64-l89Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_4hbNsFx_EeyMVNwM9F5b5Q" name="quantity" label="Quantity" iconName="dialpad" visible="true" sort="NONE" dataFeature="_eEvVoFrhEeyvnsN64-l89Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_4hffIFx_EeyMVNwM9F5b5Q" name="netValue" label="NetValue" iconName="dialpad" visible="true" sort="NONE" dataFeature="_hJoqAFrhEeyvnsN64-l89Q"/>
+    </table>
+    <view xmi:id="_S6YaMFraEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_9-moEFx_EeyMVNwM9F5b5Q" name="group" label="Item" iconName="format_list_bulleted_triangle" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_4hUgAFx_EeyMVNwM9F5b5Q" name="product" label="Product" iconName="pizza" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEsSUFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4hQOkFx_EeyMVNwM9F5b5Q" name="price" label="Price" iconName="cash" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEpPAFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4hYKYFx_EeyMVNwM9F5b5Q" name="quantity" label="Quantity" iconName="dialpad" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_eEvVoFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_4hdC4Fx_EeyMVNwM9F5b5Q" name="netValue" label="Net Value" iconName="sigma" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_hJoqAFrhEeyvnsN64-l89Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      </components>
+    </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_0essIFrfEeyvnsN64-l89Q" name="Home" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_w2JOgFqGEeyr1rjBvgyGCg" lower="0" upper="-1" target="_hS4GQFnIEeyr1rjBvgyGCg" name="addresses" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_rbJMMFnHEeyr1rjBvgyGCg" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_w2JOgFqGEeyr1rjBvgyGCg" lower="0" upper="-1" target="_hS4GQFnIEeyr1rjBvgyGCg" name="addresses" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_rbJMMFnHEeyr1rjBvgyGCg" getterExpression="">
       <inherited xmi:id="_w2J1kFqGEeyr1rjBvgyGCg"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" xmi:id="_GPiQgFrgEeyvnsN64-l89Q" name="email" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_UokBoFqKEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_GPiQgFrgEeyvnsN64-l89Q" name="email" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_UokBoFqKEeyr1rjBvgyGCg" getterExpression="self.email" identifier="false" memberType="DERIVED">
       <inherited xmi:id="_GPkFsFrgEeyvnsN64-l89Q"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_GPlT0FrgEeyvnsN64-l89Q" name="gender" dataType="_dCvfAFqSEeyr1rjBvgyGCg" defaultExpression="" binding="_4UxFwFqSEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_GPlT0FrgEeyvnsN64-l89Q" name="gender" dataType="_dCvfAFqSEeyr1rjBvgyGCg" defaultExpression="" binding="_4UxFwFqSEeyr1rjBvgyGCg" getterExpression="self.gender&#xA;" identifier="false" memberType="DERIVED">
       <inherited xmi:id="_GPmh8FrgEeyvnsN64-l89Q"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_GPoXIFrgEeyvnsN64-l89Q" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_cl7rcFnHEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_GPoXIFrgEeyvnsN64-l89Q" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_cl7rcFnHEeyr1rjBvgyGCg" getterExpression="self.name" identifier="false" memberType="DERIVED">
       <inherited xmi:id="_GPplQFrgEeyvnsN64-l89Q"/>
     </attributes>
     <mapping xmi:id="_AOVjEFrgEeyvnsN64-l89Q" target="_WhYIAFnHEeyr1rjBvgyGCg"/>
-    <operations xmi:id="_IVnzQFrgEeyvnsN64-l89Q" name="createNewOrder" customImplementation="false" body="&#xA;var SimpleOrderManagement::Address shippingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = input.shippingAddress.postalCode,&#xA;&#x9;city = input.shippingAddress.city,&#xA;&#x9;addressLine1 = input.shippingAddress.addressLine1,&#xA;&#x9;addressLine2 = input.shippingAddress.addressLine2,&#xA;&#x9;country = mutable input.shippingAddress.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::Address billingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = input.billingAddress.postalCode,&#xA;&#x9;city = input.billingAddress.city,&#xA;&#x9;addressLine1 = input.billingAddress.addressLine1,&#xA;&#x9;addressLine2 = input.billingAddress.addressLine2,&#xA;&#x9;country = mutable input.billingAddress.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::User currentUser = SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any()&#xA;&#xA;var SimpleOrderManagement::Order order = new SimpleOrderManagement::Order(&#xA;&#x9;orderNumber = SimpleOrderManagement::Order!count() + 1,&#xA;&#x9;shippingAddress = shippingAddressCloned,&#xA;&#x9;billingAddress = billingAddressCloned,&#xA;&#x9;customer = currentUser&#xA;)&#xA;" stateful="true" operationType="STATIC" binding="createNewOrder" initializer="false">
+    <operations xmi:id="_IVnzQFrgEeyvnsN64-l89Q" name="createNewOrder" customImplementation="false" body="&#xA;var SimpleOrderManagement::Address shippingAddressInput = mutable input.shippingAddress;&#xA;var SimpleOrderManagement::Address billingAddressInput = mutable input.billingAddress;&#xA;&#xA;&#xA;var SimpleOrderManagement::Address shippingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = shippingAddressInput.postalCode,&#xA;&#x9;city = shippingAddressInput.city,&#xA;&#x9;addressLine1 = shippingAddressInput.addressLine1,&#xA;&#x9;addressLine2 = shippingAddressInput.addressLine2,&#xA;&#x9;country = shippingAddressInput.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::Address billingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = billingAddressInput.postalCode,&#xA;&#x9;city = billingAddressInput.city,&#xA;&#x9;addressLine1 = billingAddressInput.addressLine1,&#xA;&#x9;addressLine2 = billingAddressInput.addressLine2,&#xA;&#x9;country = billingAddressInput.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::User currentUser = SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any()&#xA;&#xA;var SimpleOrderManagement::Order order = new SimpleOrderManagement::Order(&#xA;&#x9;orderNumber = SimpleOrderManagement::Order!count() + 1,&#xA;&#x9;shippingAddress = shippingAddressCloned,&#xA;&#x9;billingAddress = billingAddressCloned,&#xA;&#x9;customer = currentUser&#xA;)&#xA;" stateful="true" operationType="STATIC" binding="createNewOrder" initializer="false">
       <input xmi:id="_IVpocFrgEeyvnsN64-l89Q" lower="1" upper="1" target="_H_5xAFrXEeyvnsN64-l89Q" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <inherited xmi:id="_IVpBYFrgEeyvnsN64-l89Q"/>
     </operations>
@@ -851,6 +871,41 @@
     <form xmi:id="_Um39gFtkEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     <table xmi:id="_Um7A0FtkEeyvnsN64-l89Q" name="Table"/>
     <view xmi:id="_Um0TIFtkEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_nQ-dwFx4EeyMVNwM9F5b5Q" name="AddressSelectorDTO" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_nQ-dw1x4EeyMVNwM9F5b5Q" name="addressLine1" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_1mmLIFqZEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_nQ-dxFx4EeyMVNwM9F5b5Q"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_nQ-dxVx4EeyMVNwM9F5b5Q" name="addressLine2" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_3me_QFqZEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_nQ-dxlx4EeyMVNwM9F5b5Q"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_nQ-dx1x4EeyMVNwM9F5b5Q" name="city" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_wJr2gFqZEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_nQ-dyFx4EeyMVNwM9F5b5Q"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_nQ-dyVx4EeyMVNwM9F5b5Q" name="postalCode" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_xqdswFqZEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_nQ-dylx4EeyMVNwM9F5b5Q"/>
+    </attributes>
+    <mapping xmi:id="_nQ-dy1x4EeyMVNwM9F5b5Q" target="_n8jlcFnHEeyr1rjBvgyGCg"/>
+    <form xmi:id="_nQ-dzFx4EeyMVNwM9F5b5Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_W_XaAFyEEeyMVNwM9F5b5Q" name="group" label="Address" iconName="map_marker" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_nQ-dz1x4EeyMVNwM9F5b5Q" name="city" label="City" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dx1x4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_nQ-d0Fx4EeyMVNwM9F5b5Q" name="postalCode" label="PostalCode" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dyVx4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_nQ-dzVx4EeyMVNwM9F5b5Q" name="addressLine1" label="AddressLine1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dw1x4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_nQ-dzlx4EeyMVNwM9F5b5Q" name="addressLine2" label="AddressLine2" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dxVx4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      </components>
+    </form>
+    <table xmi:id="_nQ-d1Fx4EeyMVNwM9F5b5Q" name="Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_nQ-d1Vx4EeyMVNwM9F5b5Q" name="addressLine1" label="AddressLine1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dw1x4EeyMVNwM9F5b5Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nQ-d1lx4EeyMVNwM9F5b5Q" name="addressLine2" label="AddressLine2" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dxVx4EeyMVNwM9F5b5Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nQ-d11x4EeyMVNwM9F5b5Q" name="city" label="City" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dx1x4EeyMVNwM9F5b5Q"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nQ-d2Fx4EeyMVNwM9F5b5Q" name="postalCode" label="PostalCode" iconName="text_fields" visible="true" sort="NONE" dataFeature="_nQ-dyVx4EeyMVNwM9F5b5Q"/>
+    </table>
+    <view xmi:id="_nQ-d2Vx4EeyMVNwM9F5b5Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_nQ-d3Vx4EeyMVNwM9F5b5Q" name="postalCode" label="PostalCode" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dyVx4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_nQ-d3Fx4EeyMVNwM9F5b5Q" name="city" label="City" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dx1x4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_nQ-d2lx4EeyMVNwM9F5b5Q" name="addressLine1" label="AddressLine1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dw1x4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_nQ-d21x4EeyMVNwM9F5b5Q" name="addressLine2" label="AddressLine2" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nQ-dxVx4EeyMVNwM9F5b5Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
   </elements>
   <annotations xmi:id="_lU4On1nGEeyAeNnEI42Omw" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access" elements="_RxqcQFqmEeyr1rjBvgyGCg"/>
   <annotations xmi:id="_lU4OoFnGEeyAeNnEI42Omw" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
