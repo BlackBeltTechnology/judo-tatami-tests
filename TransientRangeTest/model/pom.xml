@@ -33,7 +33,7 @@
                             <modelName>${modelName}</modelName>
                             <destination>${basedir}/target/classes/model</destination>                            
                             <esm>${modelFile}</esm>
-                            <dialectList>hsqldb</dialectList>
+                            <dialectList>${rdbms-dialects}</dialectList>
                         </configuration>
                     </execution>
                 </executions>
