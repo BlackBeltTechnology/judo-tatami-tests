@@ -132,8 +132,8 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 1C \
-          -DskipDist \
           -DskipFrontend \
+          -DskipKaraf \
           deploy
 
       - name: Build Frontend with Maven
