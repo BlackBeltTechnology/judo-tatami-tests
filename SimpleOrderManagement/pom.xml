@@ -16,8 +16,30 @@
         <modelName>SimpleOrderManagement</modelName>
     </properties>
 
-    <modules>
-        <module>model</module>
-        <module>frontend</module>
-    </modules>
+    <profiles>
+        <profile>
+            <id>SimpleOrderManagement-model</id>
+            <activation>
+                <property>
+                    <name>skipModel</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>SimpleOrderManagement-frontend</id>
+            <activation>
+                <property>
+                    <name>skipFrontend</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>frontend</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
