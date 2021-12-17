@@ -115,12 +115,22 @@
                 <module>BinaryTypeTest</module>
                 <module>UpdateOutputTest</module>
                 <module>SimpleOrderManagement</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>dist</id>
+            <activation>
+                <property>
+                    <name>skipKaraf</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
                 <module>karaf-features</module>
                 <module>karaf-offline</module>
                 <module>docker</module>
             </modules>
         </profile>
-
         <profile>
             <id>generate-checksum</id>
             <activation>
