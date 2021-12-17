@@ -141,7 +141,7 @@ jobs:
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 8 \
+          -T 6 \
           -DskipModel \
           -DskipKaraf \
           deploy
