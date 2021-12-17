@@ -126,11 +126,34 @@ jobs:
 #          -P update-category-versions \
 #          tycho-versions:update-eclipse-metadata
 #
-      - name: Build with Maven
+      - name: Build Models with Maven
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
+          -T 1C \
+          -DskipFrontend \
+          -DskipKaraf \
+          deploy
+
+      - name: Build Frontend with Maven
+        run: |-
+          ./mvnw -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipModel \
+          -DskipKaraf \
+          deploy
+
+      - name: Build Karaf and Docker with Maven
+        run: |-
+          ./mvnw -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -DskipModel \
+          -DskipFrontend \
+          -DskipModules \
           deploy
 
 #      - name: Release P2
