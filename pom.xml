@@ -16,6 +16,7 @@
         <judo-tatami-version>1.1.0.20211207_173939_36b7fddf_develop</judo-tatami-version>
         <judo-tatami-client-version>1.1.0.20211215_093413_bfe16584_develop</judo-tatami-client-version>
         <judo-platform-version>2.0.1.20211214_193619_6d5102df_develop</judo-platform-version>
+        <flutter-maven-plugin-version>1.0.2.20211217_205528_5b80ba5_feature_JNG_3391_AddParallelSupport</flutter-maven-plugin-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
 
@@ -115,12 +116,22 @@
                 <module>BinaryTypeTest</module>
                 <module>UpdateOutputTest</module>
                 <module>SimpleOrderManagement</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>dist</id>
+            <activation>
+                <property>
+                    <name>skipKaraf</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
                 <module>karaf-features</module>
                 <module>karaf-offline</module>
                 <module>docker</module>
             </modules>
         </profile>
-
         <profile>
             <id>generate-checksum</id>
             <activation>
