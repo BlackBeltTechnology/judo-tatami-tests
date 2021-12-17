@@ -342,6 +342,7 @@
                                         --output-dir=lib/${actor-shortname}/l10n/arb
                                         lib/${actor-shortname}/l10n/app_localizations.dart
                                     </arguments>
+                                    <parallel>true</parallel>
                                 </configuration>
                             </execution>
                             
@@ -357,6 +358,7 @@
                                         lib/${actor-shortname}/l10n/app_localizations.dart
                                         lib/${actor-shortname}/l10n/arb/intl_messages.arb
                                     </arguments>
+                                    <parallel>true</parallel>
                                 </configuration>
                             </execution>
                             
@@ -369,6 +371,7 @@
                                         pub run build_runner build
                                         --delete-conflicting-outputs
                                     </arguments>
+                                    <parallel>true</parallel>
                                 </configuration>
                             </execution>
                             
@@ -378,6 +381,7 @@
                                 <goals><goal>flutter</goal></goals>
                                 <configuration>
                                     <arguments>format lib --line-length=160</arguments>
+                                    <parallel>true</parallel>
                                 </configuration>
                             </execution>
                         </executions>
@@ -468,6 +472,7 @@
                                         --release
                                         --dart-define=USE_REQUEST_BASE_URL=true
                                     </arguments>
+                                    <parallel>true</parallel>
                                 </configuration>
                             </execution>
                         </executions>
