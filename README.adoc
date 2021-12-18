@@ -6,36 +6,6 @@ The goal of this project is to execute small models as a showreel for testing pu
 
 Java 11 SDK is required to execute the tests.
 
-## How to Build?
-
-If there is some changes in test models sometime reuired to build locally. It can be done with
-
-```
-./mvnw clean install
-```
-
-It will cost lot of time, because there are several actors to buid.
-The project build can be splitted up to 3 phase and the frontend build can be parallelized. There is a script which can run
-with the number of cores. It's important to notice, around 1 thread can consume 1Gb RAM, means when 8 core is used, 8Gb RAM
-is required to build.
-
-```
-./full-build-parallel.sh
-```
-
-### Build switches
-
-The build switches can be called with `-D` parameters.
-
-- `skipFrontend` - It ignore the build of frontend modules. (means actors)
-
-- `skipModel` - It ignore the model transformation pipeline. 
-
-- `skipKaraf` - It ignore the build of karaf and docker image.
-
-- `skipModules` - It compiles the parent/reactor and karaf project only
-
-
 ## How to Execute?
 
 All of the models are compiled by CI. Karaf and docker image are assembled. The frontend and backend tests can be performed in a single running instance of karaf. The project supports the execution of specific versions of the test models.
@@ -76,6 +46,28 @@ To deploy the  SimpleOrderManagement model only with the coresponding version. (
 To generate artifacts, run the model transformation pipeline then create and package flutter applications, run `mvn clean install`
 
 Submodules include `model` and `frontend` which can be run separately as well. Submodule `frontend` includes each actor of the application as submodules, which can also be compiled separately.
+
+It will cost lot of time, because there are several actors to buid.
+The project build can be splitted up to 3 phase and the frontend build can be parallelized. There is a script which can run
+with the number of cores. It's important to notice, around 1 thread can consume 1Gb RAM, means when 8 core is used, 8Gb RAM
+is required to build.
+
+```
+./full-build-parallel.sh
+```
+
+### Build switches
+
+The build switches can be called with `-D` parameters.
+
+- `skipFrontend` - It ignore the build of frontend modules. (means actors)
+
+- `skipModel` - It ignore the model transformation pipeline. 
+
+- `skipKaraf` - It ignore the build of karaf and docker image.
+
+- `skipModules` - It compiles the parent/reactor and karaf project only
+
 
 ### Actor Submodules
 The following profile options can be used as system parameter to setup the build:
