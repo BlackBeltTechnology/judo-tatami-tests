@@ -16,8 +16,29 @@
         <modelName>FormsTest</modelName>
     </properties>
 
-    <modules>
-        <module>model</module>
-        <module>frontend</module>
-    </modules>
+    <profiles>
+        <profile>
+            <id>FormsTest-model</id>
+            <activation>
+                <property>
+                    <name>!skipModel</name>
+                </property>
+            </activation>
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>FormsTest-frontend</id>
+            <activation>
+                <property>
+                    <name>skipFrontend</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>frontend</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
