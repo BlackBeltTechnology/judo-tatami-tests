@@ -1,6 +1,6 @@
 name: Deploy to tatami-tests.judo.technology
 on:
-  repository_dispatch:
+  workflow_dispatch:
     inputs:
       version:
         description: 'Version to deploy'
