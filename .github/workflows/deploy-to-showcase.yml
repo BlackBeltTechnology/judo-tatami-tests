@@ -1,0 +1,21 @@
+name: Deploy to showcase.judo.technology
+on:
+  repository_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy'
+        required: true
+jobs:
+  printInputs:
+    runs-on: judong
+    steps:
+    - run: |
+        echo "Version to deploy: ${{ github.event.inputs.version }}"
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.SHOWCASE_SSH_HOST }}
+        username: ${{ secrets.SHOWCASE_SSH_USER }}
+        key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/update-image.sh ${{ github.event.inputs.version }}
