@@ -1,3 +1,5 @@
+:imagesdir: images
+
 # Judo Tatami Tests
 
 The goal of this project is to execute small models as a showreel for testing purposes.
@@ -40,6 +42,39 @@ To deploy the  SimpleOrderManagement model only with the coresponding version. (
 ```
  ./run.sh -i -m SimpleOrderManagement -v 1.0.0.20211214_025522_f75c7a0e_feature_JNG_3383_SimpleOrderManagement
 ```
+
+## Deploying models
+
+There is dispatcher actions which can deploy given version of tests. The version is compiled earlier.
+
+
+image::deploy01.png[]
+
+image::deploy02.png[]
+
+image::deploy03.png[]
+
+image::deploy04.png[]
+
+image::deploy05.png[]
+
+image::deploy06.png[]
+
+### Access test sites
+
+- https://tatami-tests.judo.technology/apps
+
+- https://showcase.judo.technology/apps
+
+image::deploy07.png[]
+
+### Check healthcheck
+
+- https://tatami-tests.judo.technology/system/health?tags=*
+
+- https://showcase.judo.technology/system/health?tags=*
+
+image::deploy08.png[]
 
 ## Compiling models
 
