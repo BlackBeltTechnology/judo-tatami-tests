@@ -384,19 +384,19 @@
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_8UXCME7pEeycO-gUAWxcVg" name="Creature" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="__2fFIE7pEeycO-gUAWxcVg" lower="1" upper="1" target="_ix-3cORqEeuSU8xLq1yYbw" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="__2co4E7pEeycO-gUAWxcVg" primary="false">
+    <relations xsi:type="structure:TwoWayRelationMember" xmi:id="__2fFIE7pEeycO-gUAWxcVg" lower="0" upper="1" target="_ix-3cORqEeuSU8xLq1yYbw" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="__2co4E7pEeycO-gUAWxcVg" primary="false">
       <inherited xmi:id="__2gTQE7pEeycO-gUAWxcVg"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" xmi:id="_JO0tgE7qEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_JO0tgE7qEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_JO4X4E7qEeycO-gUAWxcVg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_JzXXcE8KEeycO-gUAWxcVg" name="id" dataType="_nhZUVOOjEeuTFeBuQgBSDg" required="true" defaultExpression="" binding="_JzXXcE8KEeycO-gUAWxcVg" getterExpression="" identifier="true" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_JzXXcE8KEeycO-gUAWxcVg" name="id" dataType="_nhZUVOOjEeuTFeBuQgBSDg" required="true" defaultExpression="ActionGroupTest::Creature!count() + 1" binding="_JzXXcE8KEeycO-gUAWxcVg" getterExpression="" identifier="true" memberType="STORED">
       <inherited xmi:id="_JzYlkE8KEeycO-gUAWxcVg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_HuegEFDiEey0iLlaD0x8pw" name="rewarded" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_HuegEFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_HuegEFDiEey0iLlaD0x8pw" name="rewarded" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_HuegEFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_HuwM4FDiEey0iLlaD0x8pw"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_KQE6IFDiEey0iLlaD0x8pw" name="punished" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_KQE6IFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_KQE6IFDiEey0iLlaD0x8pw" name="punished" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_KQE6IFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_KQOrIFDiEey0iLlaD0x8pw"/>
     </attributes>
     <mapping xmi:id="_8UYQUE7pEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
@@ -568,19 +568,19 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="1" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
-      <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_rJQ9QE7rEeycO-gUAWxcVg"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_RCyLgE8KEeycO-gUAWxcVg" name="id" dataType="_nhZUVOOjEeuTFeBuQgBSDg" required="true" defaultExpression="" binding="_JzXXcE8KEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_RCyLgE8KEeycO-gUAWxcVg" name="id" dataType="_nhZUVOOjEeuTFeBuQgBSDg" required="true" defaultExpression="ActionGroupTest::Creature!count() + 1" binding="_JzXXcE8KEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_RCyykE8KEeycO-gUAWxcVg"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_N5f34FDiEey0iLlaD0x8pw" name="punished" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_KQE6IFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_N5f34FDiEey0iLlaD0x8pw" name="punished" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_KQE6IFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_N5htEFDiEey0iLlaD0x8pw"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_N5kJUlDiEey0iLlaD0x8pw" name="rewarded" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_HuegEFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_N5kJUlDiEey0iLlaD0x8pw" name="rewarded" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_HuegEFDiEey0iLlaD0x8pw" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_N5l-gFDiEey0iLlaD0x8pw"/>
       </attributes>
       <mapping xmi:id="_rJNS4E7rEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
@@ -625,7 +625,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_YTkpoE7rEeycO-gUAWxcVg" name="Galaxy" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
         <inherited xmi:id="_B7pI4E7sEeycO-gUAWxcVg"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_pgtZQORqEeuSU8xLq1yYbw" getterExpression="">
@@ -730,7 +730,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_xvp8EF2JEeyJpeLlDpxPSQ" name="PunishCreatueInput" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_jOTm8F2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_jOTm8F2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="self.planet.creatures" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
         <inherited xmi:id="_jOVcIF2TEeyx1bJ4lEuNyQ"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_EFfKQF2SEeyx1bJ4lEuNyQ" name="creatureSelected" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_3Kr6AF2MEeyJpeLlDpxPSQ" getterExpression="self.creature!isDefined()" identifier="false" memberType="DERIVED">
@@ -750,7 +750,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_vb-FYF2NEeyJpeLlDpxPSQ" name="RewardCreatueInput" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_kMWjkF2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_kMWjkF2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="self.planet.creatures" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
         <inherited xmi:id="_kMXxsF2TEeyx1bJ4lEuNyQ"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_FAjrYF2SEeyx1bJ4lEuNyQ" name="creatureSelected" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_3Kr6AF2MEeyJpeLlDpxPSQ" getterExpression="self.creature!isDefined()" identifier="false" memberType="DERIVED">
@@ -770,7 +770,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_xyZxQF2NEeyJpeLlDpxPSQ" name="SendASignCreatueInput" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_lYCTkF2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_lYCTkF2TEeyx1bJ4lEuNyQ" lower="0" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creature" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="self.planet.creatures" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_AbZ-0F2KEeyJpeLlDpxPSQ" getterExpression="">
         <inherited xmi:id="_lYC6oF2TEeyx1bJ4lEuNyQ"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_F_bHYF2SEeyx1bJ4lEuNyQ" name="creatureSelected" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_3Kr6AF2MEeyJpeLlDpxPSQ" getterExpression="self.creature!isDefined()" identifier="false" memberType="DERIVED">
