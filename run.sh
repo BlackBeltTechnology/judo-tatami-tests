@@ -19,6 +19,7 @@ MAVEN_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate
 VERSION_NUMBER=$MAVEN_VERSION
 LOCAL_MODELS=
 JUDO_STARTUP_FEATURE=
+IGNORE_MODEL_BUILD="false"
 
 function parse() {
     for arg in "$@"; do # transform long options to short ones
@@ -26,11 +27,12 @@ function parse() {
         case "$arg" in
             "--model") set -- "$@" "-m" ;;
             "--version") set -- "$@" "-v" ;;
+            "--ignore-model-build") set -- "$@" "-v" ;;
             *) set -- "$@" "$arg"
         esac
     done
 
-    while getopts "m:v:" optname
+    while getopts "m:v:i" optname
     do
         case "$optname" in
             "m") modelName=${OPTARG}
@@ -38,6 +40,9 @@ function parse() {
               ;;
             "v") VERSION_NUMBER=${OPTARG}
               echo "Version: $VERSION_NUMBER"
+              ;;
+            "i") IGNORE_MODEL_BUILD="true"
+              echo "Ignore model build"
               ;;
         esac
     done
@@ -48,7 +53,6 @@ parse "$@"
 
 (kill -9 $(ps aux | grep 'org.apache.karaf.main.Main' | grep -v grep | awk '{print $2}') || echo "Process is not running")
 
-./mvnw clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
 for modelName in $LOCAL_MODELS
 do
     echo "Processing Model: $modelName"
@@ -58,8 +62,13 @@ do
       JUDO_STARTUP_FEATURE="$JUDO_STARTUP_FEATURE,"
     fi
     JUDO_STARTUP_FEATURE="${JUDO_STARTUP_FEATURE}tatami-tests-${modelName}"
-    ./mvnw clean install -f $modelName/pom.xml
+    if [ "$IGNORE_MODEL_BUILD" = "false" ]; then
+      ./mvnw clean install -f $modelName/pom.xml
+    else
+      echo "Ignore build of: $modelName"
+    fi
 done
+./mvnw clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
 
 echo "Features: $JUDO_STARTUP_FEATURE"
 

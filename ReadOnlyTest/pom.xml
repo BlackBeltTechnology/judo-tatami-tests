@@ -16,8 +16,30 @@
         <modelName>ReadOnlyTest</modelName>
     </properties>
 
-    <modules>
-        <module>model</module>
-        <module>frontend</module>
-    </modules>
+    <profiles>
+        <profile>
+            <id>ReadOnlyTest-model</id>
+            <activation>
+                <property>
+                    <name>skipModel</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>ReadOnlyTest-frontend</id>
+            <activation>
+                <property>
+                    <name>skipFrontend</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>frontend</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
