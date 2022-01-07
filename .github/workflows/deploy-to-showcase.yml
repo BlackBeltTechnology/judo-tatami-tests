@@ -9,10 +9,13 @@ jobs:
   printInputs:
     runs-on: judong
     steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
     - name: Copy shell config to remote
       uses: garygrossgarten/github-action-scp@release
       with:
-        local: "${{ env.GITHUB_ACTION_PATH }}/.github/workflows/.update-image.sh"
+        local: "${{ github.workspace }}/.github/workflows/.update-image.sh"
         remote: "/opt/judo/update-image.sh"
         host: ${{ secrets.SHOWCASE_SSH_HOST }}
         username: ${{ secrets.SHOWCASE_SSH_USER }}
