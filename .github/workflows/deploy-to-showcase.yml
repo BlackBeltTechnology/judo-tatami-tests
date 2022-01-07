@@ -16,7 +16,7 @@ jobs:
         username: ${{ secrets.SHOWCASE_SSH_USER }}
         key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
         port: 22
-        source: "./.github/workflows/update-image.sh"
+        source: "./update-image.sh"
         target: "/opt/judo"
     - run: |
         echo "Version to deploy: ${{ github.event.inputs.version }}"
