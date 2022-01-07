@@ -9,6 +9,15 @@ jobs:
   printInputs:
     runs-on: judong
     steps:
+    - name: copy file via ssh
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.SHOWCASE_SSH_HOST }}
+        username: ${{ secrets.SHOWCASE_SSH_USER }}
+        key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
+        port: 22
+        source: "./.github/workflows/update-image.sh"
+        target: "/opt/judo"
     - run: |
         echo "Version to deploy: ${{ github.event.inputs.version }}"
     - name: executing remote ssh commands using password
@@ -18,4 +27,4 @@ jobs:
         username: ${{ secrets.SHOWCASE_SSH_USER }}
         key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo /opt/judo/update-image.sh ${{ github.event.inputs.version }}
+        script: sudo /opt/judo/update-image.sh ${{ github.event.inputs.version }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_PASSWORD }}
