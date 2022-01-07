@@ -12,7 +12,7 @@ jobs:
     - name: Copy shell config to remote
       uses: garygrossgarten/github-action-scp@release
       with:
-        local: "${{ GITHUB_WORKSPACE }}/.github/workflows/.update-image.sh"
+        local: "${{ env.GITHUB_WORKSPACE }}/.github/workflows/.update-image.sh"
         remote: "/opt/judo/update-image.sh"
         host: ${{ secrets.SHOWCASE_SSH_HOST }}
         username: ${{ secrets.SHOWCASE_SSH_USER }}
