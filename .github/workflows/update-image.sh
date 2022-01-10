@@ -25,5 +25,6 @@ docker run --restart=always \
         -e JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=$AUTH_SERVER \
         -e JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY=SAME_EMAIL \
         -e JUDO_PLATFORM_FILESTORE=rdbms \
+        -e JUDO_PLATFORM_RDBMS_DIALECT=hsqldb \
         hu.blackbelt.judo.tatami.itests \
         --entrypoint "/tatami-tests/bin/karaf run clean"
