@@ -25,16 +25,16 @@ jobs:
     - name: chmod update script
       uses: appleboy/ssh-action@master
       with:
-        host: ${{ secrets.SHOWCASE_SSH_HOST }}
-        username: ${{ secrets.SHOWCASE_SSH_USER }}
-        key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
         script: sudo chmod ugo+rx /opt/judo/update-image.sh
     - name: executing remote ssh commands using password
       uses: appleboy/ssh-action@master
       with:
-        host: ${{ secrets.SHOWCASE_SSH_HOST }}
-        username: ${{ secrets.SHOWCASE_SSH_USER }}
-        key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
         script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_PASSWORD }}
