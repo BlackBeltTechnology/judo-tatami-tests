@@ -37,4 +37,4 @@ jobs:
         username: ${{ secrets.SHOWCASE_SSH_USER }}
         key: ${{ secrets.SHOWCASE_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo /opt/judo/update-image.sh showcase ${{ github.event.inputs.version }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_PASSWORD }}
+        script: sudo /opt/judo/update-image.sh showcase ${{ github.event.inputs.version }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }}
