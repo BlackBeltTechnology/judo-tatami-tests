@@ -118,6 +118,12 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/SimpleOrderManagementFrontendCustomer/${SimpleOrderManagement-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-TutorialTest" version="${project.version}" description="TutorialTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TutorialTest/${TutorialTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/TutorialTestFrontendManager/${TutorialTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
         <feature dependency="true" prerequisite="true">wrap</feature>
 
@@ -145,8 +151,9 @@
         <feature>tatami-tests-TransientFieldsTest</feature>
         <feature>tatami-tests-TransientRangeTest</feature>
         <feature>tatami-tests-UpdateActionTest</feature>
-        <feature>tatami-tests-UpdateOutputTest</feature>
-        <feature>tatami-tests-SimpleOrderManagement</feature>
+	    <feature>tatami-tests-UpdateOutputTest</feature>
+	    <feature>tatami-tests-SimpleOrderManagement</feature>
+	    <feature>tatami-tests-TutorialTest</feature> 
     </feature>
 
 </features>
