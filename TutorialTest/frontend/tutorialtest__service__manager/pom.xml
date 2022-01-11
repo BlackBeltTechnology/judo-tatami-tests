@@ -4,16 +4,16 @@
     
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
-        <artifactId>BidirectionalTestFrontend</artifactId>
+        <artifactId>TutorialTestFrontend</artifactId>
         <version>${revision}</version>
     </parent>
-    <artifactId>BidirectionalTestFrontendManager</artifactId>
+    <artifactId>TutorialTestFrontendManager</artifactId>
     
-    <name>BidirectionalTest - Frontend - Manager</name>
+    <name>TutorialTest - Frontend - Manager</name>
     <packaging>bundle</packaging>
     
     <properties>
-        <actor>bidirectionaltest__manager</actor>
+        <actor>tutorialtest__service__manager</actor>
         <actor-shortname>manager</actor-shortname>
         <actor-name>Manager</actor-name>
         
