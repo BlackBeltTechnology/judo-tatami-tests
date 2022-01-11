@@ -4,7 +4,7 @@ export VERSION=$2
 export USER_NAME=$3
 export USER_PASSWORD=$4
 export JUDO_TEST_SIGNER_SECRET=$5
-export AUTH_SERVER=https://auth.tatami-tests.judo.technology/auth
+export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 if [[ ! -f "/tmp/judo-$VERSION.tar" ]]; then
     curl -u $USER_NAME:USER_PASSWORD https://nexus.judo.technology/repository/maven-judong-snapshots/hu/blackbelt/judo/tatami/itests/tatami-tests-docker/$VERSION/tatami-tests-docker-$VERSION.tar -o /tmp/judo-$VERSION.tar
 fi
