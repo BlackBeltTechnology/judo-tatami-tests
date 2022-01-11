@@ -39,6 +39,7 @@
         <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
         <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
 	    <TutorialTest-version>${project.version}</TutorialTest-version>
+        <CRM-version>${project.version}</CRM-version>
 
     </properties>
 
@@ -118,6 +119,7 @@
                 <module>UpdateOutputTest</module>
                 <module>SimpleOrderManagement</module>
  		        <module>TutorialTest</module>
+ 		        <module>CRM</module>
             </modules>
         </profile>
         <profile>
