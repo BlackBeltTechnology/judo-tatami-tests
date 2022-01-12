@@ -37,4 +37,4 @@ jobs:
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.JUDONG_NEXUS_USERNAME }} ${{ secrets.JUDONG_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }}
+        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.SHOWCASE_NEXUS_USER }} ${{ secrets.SHOWCASE_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }}
