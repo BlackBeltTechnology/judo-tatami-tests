@@ -1,4 +1,7 @@
 #!/bin/bash
+
+set -e
+
 export INSTANCE_NAME=$1
 export VERSION=$2
 export USER_NAME=$3
