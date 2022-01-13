@@ -114,7 +114,7 @@ jobs:
               sha: context.sha
             })
 
-                  - name: Remove settings.xml
+      - name: Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
           
       - name: Setup maven settings.xml
