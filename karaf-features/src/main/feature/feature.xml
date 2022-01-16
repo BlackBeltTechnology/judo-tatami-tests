@@ -122,6 +122,7 @@
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRM/${CRM-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/CRMFrontendManager/${CRM-version}</bundle>
+		<bundle>mvn:hu.blackbelt.judo.tatami.itests/CRMFrontendUser/${CRM-version}</bundle>
     </feature>
 
     <feature name="tatami-tests-TutorialTest" version="${project.version}" description="TutorialTest" install="false">
