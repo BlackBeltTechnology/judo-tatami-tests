@@ -198,9 +198,15 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_FLdhsHIIEeyPzq5VE923aQ" name="lastName" dataType="_0NlLonIEEeyPzq5VE923aQ" required="true" defaultExpression="" binding="_FLdhsHIIEeyPzq5VE923aQ" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_FLdhsXIIEeyPzq5VE923aQ"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_-jBYoHbqEey0MPMMtO2oTg" name="active" dataType="_0NlLp3IEEeyPzq5VE923aQ" defaultExpression="" binding="_-jBYoHbqEey0MPMMtO2oTg" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_-jCmwHbqEey0MPMMtO2oTg"/>
+    </attributes>
     <mapping xmi:id="_qjin4HIHEeyPzq5VE923aQ" target="_qjgLoHIHEeyPzq5VE923aQ"/>
     <operations xmi:id="_nZ7EMHIKEey4k6BwqvXL2A" name="init" customImplementation="false" body="var TutorialTest::SalesPerson willy = new TutorialTest::SalesPerson(firstName = &quot;Willy&quot;, lastName = &quot;Loman&quot;)&#xA;var TutorialTest::SalesPerson jordan = new TutorialTest::SalesPerson(firstName = &quot;Jordan&quot;, lastName = &quot;Belfort&quot;)&#xA;var TutorialTest::SalesPerson edward = new TutorialTest::SalesPerson(firstName = &quot;Edward&quot;, lastName = &quot;Bloom&quot;)&#xA;&#xA;var TutorialTest::Customer john = new TutorialTest::Customer(firstName = &quot;John&quot;, lastName = &quot;Doe&quot;)&#xA;var TutorialTest::Customer juan = new TutorialTest::Customer(firstName = &quot;Juan&quot;, lastName = &quot;Perez&quot;)&#xA;var TutorialTest::Customer jean = new TutorialTest::Customer(firstName = &quot;Jean&quot;, lastName = &quot;Dupont&quot;)&#xA;&#xA;var TutorialTest::Lead lead1 = new TutorialTest::Lead(salesPerson = willy, customer = john, value = 500, probability = 50, date = `2021-12-01`, closed = false)&#xA;&#xA;var TutorialTest::Lead lead2 = new TutorialTest::Lead(salesPerson = jordan, customer = juan, value = 300, probability = 90, date = `2021-12-14`, closed = false)&#xA;var TutorialTest::Lead lead3 = new TutorialTest::Lead(salesPerson = jordan, customer = jean, value = 432, probability = 85, date = `2021-12-03`, closed = true)&#xA;&#xA;var TutorialTest::Lead lead4 = new TutorialTest::Lead(salesPerson = edward, customer = john, value = 210, probability = 74, date = `2021-12-19`, closed = false)&#xA;var TutorialTest::Lead lead5 = new TutorialTest::Lead(salesPerson = edward, customer = jean, value = 605, probability = 32, date = `2021-12-04`, closed = true)&#xA;var TutorialTest::Lead lead6 = new TutorialTest::Lead(salesPerson = edward, customer = jean, value = 120, probability = 87, date = `2021-12-04`, closed = false)&#xA;var TutorialTest::Lead lead7 = new TutorialTest::Lead(salesPerson = edward, customer = jean, value = 30, probability = 99, date = `2021-12-04`, closed = false)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_nZ9gcHIKEey4k6BwqvXL2A"/>
+    </operations>
+    <operations xmi:id="_6XX3kHbqEey0MPMMtO2oTg" name="setInactive" customImplementation="false" body="if (this.leads!filter(lead | not lead.closed)!empty()) {&#xA;&#x9;this.active = false&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="_6XYeoHbqEey0MPMMtO2oTg"/>
     </operations>
     <form xmi:id="_qjzGkHIHEeyPzq5VE923aQ" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_IZm4sHIIEeyPzq5VE923aQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__2NUQHIHEeyPzq5VE923aQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -210,10 +216,12 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_jCoeYHILEey4k6BwqvXL2A" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_dNcCEHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_jCpsgHILEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_fTS7UHIKEey4k6BwqvXL2A"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_wsn-oHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-jBYoHbqEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_qj3YAHIHEeyPzq5VE923aQ" name="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_IZot4HIIEeyPzq5VE923aQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="__2NUQHIHEeyPzq5VE923aQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_IZwCoHIIEeyPzq5VE923aQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_FLdhsHIIEeyPzq5VE923aQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_wspMwHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_-jBYoHbqEey0MPMMtO2oTg"/>
     </table>
     <view xmi:id="_qjs_8HIHEeyPzq5VE923aQ" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_IZKMwHIIEeyPzq5VE923aQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__2NUQHIHEeyPzq5VE923aQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -224,6 +232,8 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_jChJoHILEey4k6BwqvXL2A" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_dNcCEHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_jCjl4HILEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_fTS7UHIKEey4k6BwqvXL2A"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_wsmJcHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-jBYoHbqEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_wsrB8HbsEey0MPMMtO2oTg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
     </view>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_lIr20HIJEey4k6BwqvXL2A" name="Service">
@@ -248,7 +258,13 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_mfKR0HIaEey4k6BwqvXL2A" name="successRate" dataType="_0NlLpXIEEeyPzq5VE923aQ" defaultExpression="" getterExpression="self.leads!count() > 0 ? self.leads!filter(lead | lead.closed)!count() / self.leads!count() : 0" identifier="false" memberType="DERIVED">
         <inherited xmi:id="_mfN8MHIaEey4k6BwqvXL2A"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="__1lMsHbqEey0MPMMtO2oTg" name="active" dataType="_0NlLp3IEEeyPzq5VE923aQ" defaultExpression="" binding="_-jBYoHbqEey0MPMMtO2oTg" getterExpression="self.active" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="__1lzwHbqEey0MPMMtO2oTg"/>
+      </attributes>
       <mapping xmi:id="_Qj9ZEHIKEey4k6BwqvXL2A" target="_qjgLoHIHEeyPzq5VE923aQ"/>
+      <operations xmi:id="_wN4NIHbsEey0MPMMtO2oTg" name="setInactive" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="setInactive" initializer="false">
+        <inherited xmi:id="_wN40MHbsEey0MPMMtO2oTg"/>
+      </operations>
       <form xmi:id="_Qjp3EHIKEey4k6BwqvXL2A" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_mFC78HIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Qj_1UHIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_mFK3wHIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_QkNQsHIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -259,11 +275,13 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_fD2nwHIjEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_jZCBoHIKEey4k6BwqvXL2A"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_fD4c8HIjEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" visible="true" sort="NONE" dataFeature="_l5FJQHIaEey4k6BwqvXL2A"/>
         </components>
+        <components xsi:type="ui:DataField" xmi:id="_wsuFQHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__1lMsHbqEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_QjzoEHIKEey4k6BwqvXL2A" name="Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_mFF_QHIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Qj_1UHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_mFMs8HIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_QkNQsHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_wuR7wHIbEey4k6BwqvXL2A" name="successRate" label="SuccessRate" iconName="dialpad" visible="true" sort="NONE" dataFeature="_mfKR0HIaEey4k6BwqvXL2A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_wsv6cHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="__1lMsHbqEey0MPMMtO2oTg"/>
       </table>
       <view xmi:id="_QjiiUHIKEey4k6BwqvXL2A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_mE_RkHIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Qj_1UHIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -275,6 +293,8 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_fDrooHIjEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_jZCBoHIKEey4k6BwqvXL2A"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_fDuE4HIjEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" visible="true" sort="NONE" dataFeature="_l5FJQHIaEey4k6BwqvXL2A"/>
         </components>
+        <components xsi:type="ui:DataField" xmi:id="_wssQEHbsEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__1lMsHbqEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_wsxIkHbsEey0MPMMtO2oTg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_VuouNHIKEey4k6BwqvXL2A" name="Customer" createable="false" updateable="false" deleteable="false">
@@ -284,18 +304,29 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_VupVQXIKEey4k6BwqvXL2A" name="lastName" dataType="_0NlLonIEEeyPzq5VE923aQ" required="true" defaultExpression="" binding="_Vucg83IKEey4k6BwqvXL2A" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_VupVQnIKEey4k6BwqvXL2A"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_ys4pYHbwEey0MPMMtO2oTg" name="active" dataType="_0NlLp3IEEeyPzq5VE923aQ" defaultExpression="" binding="_vRjK8HbwEey0MPMMtO2oTg" getterExpression="self.active" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_ys53gHbwEey0MPMMtO2oTg"/>
+      </attributes>
       <mapping xmi:id="_VupVQ3IKEey4k6BwqvXL2A" target="_Vucg8HIKEey4k6BwqvXL2A"/>
+      <operations xmi:id="_gdbZ4HbxEey0MPMMtO2oTg" name="setInactive" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="setInactive" initializer="false">
+        <input xmi:id="_gddPEHbxEey0MPMMtO2oTg" lower="1" upper="1" target="_P8ZQgHbxEey0MPMMtO2oTg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <inherited xmi:id="_gdcoAHbxEey0MPMMtO2oTg"/>
+      </operations>
       <form xmi:id="_VupVRHIKEey4k6BwqvXL2A" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_mFQ-YHIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VuouNXIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_mFWd8HIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VupVQXIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_g8NnoHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ys4pYHbwEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_VupVRXIKEey4k6BwqvXL2A" name="Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_mFTaoHIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VuouNXIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_mFYTIHIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VupVQXIKEey4k6BwqvXL2A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_g8QD4HbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_ys4pYHbwEey0MPMMtO2oTg"/>
       </table>
       <view xmi:id="_VupVRnIKEey4k6BwqvXL2A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_mFPJMHIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VuouNXIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_mFUowHIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VupVQXIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_g8J9QHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ys4pYHbwEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_g8U8YHbxEey0MPMMtO2oTg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_jYbksHIKEey4k6BwqvXL2A" name="Lead" createable="true" updateable="true" deleteable="true">
@@ -353,6 +384,28 @@
         <components xsi:type="ui:DataField" xmi:id="_wujBgHIbEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_l5FJQHIaEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_P8ZQgHbxEey0MPMMtO2oTg" name="SetInactiveInput" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_V6veQHbxEey0MPMMtO2oTg" lower="1" upper="1" target="_VuouNHIKEey4k6BwqvXL2A" name="customer" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+        <inherited xmi:id="_V6zIoHbxEey0MPMMtO2oTg"/>
+      </relations>
+      <form xmi:id="_P8sygHbxEey0MPMMtO2oTg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_g8hJoHbxEey0MPMMtO2oTg" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_V6veQHbxEey0MPMMtO2oTg" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8i-0HbxEey0MPMMtO2oTg" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VuouNXIKEey4k6BwqvXL2A"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8k0AHbxEey0MPMMtO2oTg" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VupVQXIKEey4k6BwqvXL2A"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8nQQHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_ys4pYHbwEey0MPMMtO2oTg"/>
+        </components>
+        <components xsi:type="ui:ActionButton" xmi:id="_iYA3QHbxEey0MPMMtO2oTg" name="submit" label="submit" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_ix4v0HbxEey0MPMMtO2oTg" name="cancel" label="cancel" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      </form>
+      <table xmi:id="_P8zgMHbxEey0MPMMtO2oTg" name="Table"/>
+      <view xmi:id="_P8jokHbxEey0MPMMtO2oTg" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_g8WxkHbxEey0MPMMtO2oTg" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_V6veQHbxEey0MPMMtO2oTg" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8ab8HbxEey0MPMMtO2oTg" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VuouNXIKEey4k6BwqvXL2A"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8c4MHbxEey0MPMMtO2oTg" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VupVQXIKEey4k6BwqvXL2A"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_g8etYHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_ys4pYHbwEey0MPMMtO2oTg"/>
+        </components>
+      </view>
+    </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_Vucg8HIKEey4k6BwqvXL2A" name="Customer" createable="true" updateable="true" deleteable="true">
     <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_hhRZUHILEey4k6BwqvXL2A" lower="0" upper="-1" target="_Z6gRsHIKEey4k6BwqvXL2A" name="leads" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_hhJdgHILEey4k6BwqvXL2A" primary="false">
@@ -364,7 +417,14 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_Vucg83IKEey4k6BwqvXL2A" name="lastName" dataType="_0NlLonIEEeyPzq5VE923aQ" required="true" defaultExpression="" binding="_Vucg83IKEey4k6BwqvXL2A" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_Vucg9HIKEey4k6BwqvXL2A"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_vRjK8HbwEey0MPMMtO2oTg" name="active" dataType="_0NlLp3IEEeyPzq5VE923aQ" defaultExpression="" binding="_vRjK8HbwEey0MPMMtO2oTg" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_vRsU4HbwEey0MPMMtO2oTg"/>
+    </attributes>
     <mapping xmi:id="_Vucg9XIKEey4k6BwqvXL2A" target="_Vucg8HIKEey4k6BwqvXL2A"/>
+    <operations xmi:id="_B58pcHbxEey0MPMMtO2oTg" name="setInactive" customImplementation="false" body="if (this.leads!filter(lead | not lead.closed)!empty()) {&#xA;&#x9;this.active = false&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_dmVQ8HbxEey0MPMMtO2oTg" lower="1" upper="1" target="_P8ZQgHbxEey0MPMMtO2oTg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_B593kHbxEey0MPMMtO2oTg"/>
+    </operations>
     <form xmi:id="_Vucg9nIKEey4k6BwqvXL2A" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_Vucg93IKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Vucg8XIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_Vucg-HIKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Vucg83IKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -373,10 +433,12 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_jC15wHILEey4k6BwqvXL2A" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_dNcCEHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_jC3H4HILEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_fTS7UHIKEey4k6BwqvXL2A"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_g8rhsHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vRjK8HbwEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_Vucg-XIKEey4k6BwqvXL2A" name="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_Vucg-nIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Vucg8XIKEey4k6BwqvXL2A"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_Vucg-3IKEey4k6BwqvXL2A" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Vucg83IKEey4k6BwqvXL2A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_g8tW4HbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_vRjK8HbwEey0MPMMtO2oTg"/>
     </table>
     <view xmi:id="_Vucg_HIKEey4k6BwqvXL2A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_Vucg_XIKEey4k6BwqvXL2A" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Vucg8XIKEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -386,6 +448,8 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_jCulAHILEey4k6BwqvXL2A" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_dNcCEHIKEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_jCwaMHILEey4k6BwqvXL2A" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_fTS7UHIKEey4k6BwqvXL2A"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_g8psgHbxEey0MPMMtO2oTg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vRjK8HbwEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:OperationForm" xmi:id="_g8vzIHbxEey0MPMMtO2oTg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_Z6gRsHIKEey4k6BwqvXL2A" name="Lead" createable="true" updateable="true" deleteable="true">
