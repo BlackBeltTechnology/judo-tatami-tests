@@ -44,6 +44,7 @@
 	    <TutorialTest-version>${project.version}</TutorialTest-version>
 	    <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
         <CRM-version>${project.version}</CRM-version>
+        <AuthenticationTest-version>${project.version}</AuthenticationTest-version>
         <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
 
     </properties>
@@ -236,6 +237,7 @@
  		        <module>CRM</module>
  		        <module>MultiPrincipalTest</module>
                 <module>OperationFaultTest</module>
+		        <module>AuthenticationTest</module>
             </modules>
         </profile>
         <profile>
