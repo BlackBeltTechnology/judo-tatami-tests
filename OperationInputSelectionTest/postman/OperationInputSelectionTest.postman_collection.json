@@ -1,0 +1,762 @@
+{
+	"info": {
+		"_postman_id": "ff6decd9-aa66-4e8c-876c-d86e26fbb46e",
+		"name": "OperationInputSelectionTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "get Planets",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"for (idx = 0; idx < jsonData.length; idx++) {",
+							"    pm.environment.set(jsonData[idx][\"name\"],jsonData[idx][\"__signedIdentifier\"]);",
+							"    pm.environment.set(jsonData[idx][\"name\"] + \"Object\",JSON.stringify(jsonData[idx]));",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/God/planets/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"God",
+						"planets",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get Creatures",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"for (idx = 0; idx < jsonData.length; idx++) {",
+							"    pm.environment.set(jsonData[idx][\"name\"],jsonData[idx][\"__signedIdentifier\"]);",
+							"    pm.environment.set(jsonData[idx][\"name\"] + \"ID\",jsonData[idx][\"id\"]);",
+							"    pm.environment.set(jsonData[idx][\"name\"] + \"Object\",JSON.stringify(jsonData[idx]));",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/God/creatures/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"God",
+						"creatures",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get Signs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"for (idx = 0; idx < jsonData.length; idx++) {",
+							"    pm.environment.set(jsonData[idx][\"sign\"],jsonData[idx][\"__signedIdentifier\"]);",
+							"    pm.environment.set(jsonData[idx][\"sign\"] + \"Object\",JSON.stringify(jsonData[idx]));",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/God/signs/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"God",
+						"signs",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reward creature (valid creature)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"UnicornRewardedBefore\",JSON.parse(pm.environment.get(\"UnicornObject\"))[\"rewarded\"]);"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Creature/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Unicorn\")",
+							"    }",
+							"}, function (err, res) {",
+							"    var newRewarded = parseInt(res.json()[\"rewarded\"]);",
+							"    var rewarded = parseInt(pm.environment.get(\"UnicornRewardedBefore\"));",
+							"",
+							"    pm.test(\"Rewarded of Unicorn incremented\", function () {",
+							"        pm.expect(newRewarded).to.eql(rewarded + 1);",
+							"    });",
+							"});",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{Venus}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " {{UnicornObject}} ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/rewardCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"rewardCreature"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reward creature (invalid creature)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"FairyRewardedBefore\",JSON.parse(pm.environment.get(\"FairyObject\"))[\"rewarded\"]);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Creature/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Fairy\")",
+							"    }",
+							"}, function (err, res) {",
+							"    ",
+							"    var newRewarded = parseInt(res.json()[\"rewarded\"]);",
+							"    var rewarded = parseInt(pm.environment.get(\"FairyRewardedBefore\"));",
+							"    ",
+							"    pm.test(\"Rewarded of Fairy incremented\", function () {",
+							"        pm.expect(newRewarded).to.eql(rewarded + 1);",
+							"    });",
+							"",
+							"",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{Venus}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " {{FairyObject}} ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/rewardCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"rewardCreature"
+					]
+				},
+				"description": "invalid, because only creaturees of the planet can be selected (it is currently not possible to make that constraint)"
+			},
+			"response": []
+		},
+		{
+			"name": "reward creature (test updating)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"FairyNameBefore\",JSON.parse(pm.environment.get(\"FairyObject\"))[\"name\"]);",
+							"pm.environment.set(\"FairyRewardedBefore\",JSON.parse(pm.environment.get(\"FairyObject\"))[\"rewarded\"]);",
+							"",
+							"console.log(pm.environment.get(\"FairyRewardedBefore\"));"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Creature/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Fairy\")",
+							"    }",
+							"}, function (err, res) {",
+							"    console.log(JSON.stringify(res.json()));",
+							"    var newRewarded = parseInt(res.json()[\"rewarded\"]);",
+							"    var rewarded = parseInt(pm.environment.get(\"FairyRewardedBefore\"));",
+							"    ",
+							"    pm.test(\"Rewarded of Fairy incremented\", function () {",
+							"        pm.expect(newRewarded).to.eql(rewarded + 1);",
+							"    });",
+							"",
+							"    var newName = res.json()[\"name\"];",
+							"    var name = pm.environment.get(\"FairyNameBefore\");",
+							"    ",
+							"    pm.test(\"Fairy renamed\", function () {",
+							"        pm.expect(newName).to.not.eql(name);",
+							"    });",
+							"",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{Venus}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " {\n     \"__signedIdentifier\": \"{{Fairy}}\",\n    \"id\": 113,\n    \"name\": \"Pixie\",\n    \"punished\": 0,\n    \"rewarded\": 3,\n    \"signs\": 0\n }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/rewardCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"rewardCreature"
+					]
+				},
+				"description": "invalid, because only creaturees of the planet can be selected (it is currently not possible to make that constraint)"
+			},
+			"response": []
+		},
+		{
+			"name": "reward creature (test new)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"FairyNameBefore\",JSON.parse(pm.environment.get(\"FairyObject\"))[\"name\"]);",
+							"pm.environment.set(\"FairyRewardedBefore\",JSON.parse(pm.environment.get(\"FairyObject\"))[\"rewarded\"]);"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Creature/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Fairy\")",
+							"    }",
+							"}, function (err, res) {",
+							"    ",
+							"    var newRewarded = parseInt(res.json()[\"rewarded\"]);",
+							"    var rewarded = parseInt(pm.environment.get(\"FairyRewardedBefore\"));",
+							"    ",
+							"    pm.test(\"Rewarded of Fairy incremented\", function () {",
+							"        pm.expect(newRewarded).to.eql(rewarded + 1);",
+							"    });",
+							"",
+							"    var newName = res.json()[\"name\"];",
+							"    var name = pm.environment.get(\"FairyNameBefore\");",
+							"    ",
+							"    pm.test(\"Fairy renamed\", function () {",
+							"        pm.expect(newName).to.not.eql(name);",
+							"    });",
+							"",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{Venus}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " {\n    \"id\": 113,\n    \"name\": \"Pixie\",\n    \"punished\": 0,\n    \"rewarded\": 3,\n    \"signs\": 0\n }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/rewardCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"rewardCreature"
+					]
+				},
+				"description": "invalid, because only creaturees of the planet can be selected (it is currently not possible to make that constraint)"
+			},
+			"response": []
+		},
+		{
+			"name": "create creature",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Earth\")",
+							"    }",
+							"}, function (err, res) {",
+							"    pm.environment.set(\"EarthCreatures\", JSON.stringify(res.json()[\"creatures\"]));",
+							"    pm.environment.set(\"InputId\", JSON.stringify(res.json()[\"creatures\"].length + 1));",
+							"    pm.environment.set(\"InputName\", \"Elf\");",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Earth\")",
+							"    }",
+							"}, function (err, res) {",
+							"    var creatures = JSON.parse(pm.environment.get(\"EarthCreatures\"));",
+							"    var newCreatures = res.json()[\"creatures\"];",
+							"",
+							"    pm.test(\"New Creature Added\", function () {",
+							"        pm.expect(newCreatures.length).to.eql(creatures.length + 1);",
+							"    });",
+							"    pm.test(\"New Creature Id valid\", function () {",
+							"        var found = false;",
+							"        for (idx = 0; idx < newCreatures.length && !found; idx++) {",
+							"            if (newCreatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                found = true;",
+							"            }",
+							"        }",
+							"        pm.expect(found).to.be.true;",
+							"        pm.environment.set(\"NewCreature\", JSON.stringify(newCreatures[idx]))",
+							"    });",
+							"    pm.test(\"New Creature Name valid\", function () {",
+							"        pm.expect(JSON.parse(pm.environment.get(\"NewCreature\"))[\"name\"]).to.eql(pm.environment.get(\"InputName\"));",
+							"    });",
+							"",
+							"    pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Sign/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"dreams\")",
+							"    }",
+							"    }, function (err, res) {",
+							"        var creatures = res.json()[\"creatures\"];",
+							"        ",
+							"        pm.test(\"New Creature Added to dreams\", function () {",
+							"            var found = false;",
+							"            for (idx = 0; idx < creatures.length && !found; idx++) {",
+							"                if (creatures[idx][\"name\"] == pm.environment.get(\"InputName\") && creatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                    found = true;",
+							"                }",
+							"            }",
+							"            pm.expect(found).to.be.true;",
+							"        });",
+							"    });",
+							"",
+							"    pm.sendRequest({",
+							"        url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Sign/~get\",",
+							"        method: 'POST',",
+							"        header: {",
+							"            'X-Judo-SignedIdentifier' : pm.environment.get(\"voices\")",
+							"        }",
+							"        }, function (err, res) {",
+							"            var creatures = res.json()[\"creatures\"];",
+							"            ",
+							"            pm.test(\"New Creature Added to voices\", function () {",
+							"                var found = false;",
+							"                for (idx = 0; idx < creatures.length && !found; idx++) {",
+							"                    if (creatures[idx][\"name\"] == pm.environment.get(\"InputName\") && creatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                        found = true;",
+							"                    }",
+							"                }",
+							"                pm.expect(found).to.be.true;",
+							"            });",
+							"        });",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{Earth}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"signs\": [\n    {{dreamsObject}},\n    {{voicesObject}}\n  ],\n  \"name\": \"{{InputName}}\",\n  \"id\": {{InputId}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/createCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"createCreature"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create creature (test with ids)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Earth\")",
+							"    }",
+							"}, function (err, res) {",
+							"    pm.environment.set(\"EarthCreatures\", JSON.stringify(res.json()[\"creatures\"]));",
+							"    pm.environment.set(\"InputId\", JSON.stringify(res.json()[\"creatures\"].length + 1));",
+							"    pm.environment.set(\"InputName\", \"Elf\");",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"Earth\")",
+							"    }",
+							"}, function (err, res) {",
+							"    var creatures = JSON.parse(pm.environment.get(\"EarthCreatures\"));",
+							"    var newCreatures = res.json()[\"creatures\"];",
+							"    var newCreature;",
+							"",
+							"    pm.test(\"New Creature Added\", function () {",
+							"        pm.expect(newCreatures.length).to.eql(creatures.length + 1);",
+							"    });",
+							"    pm.test(\"New Creature Id valid\", function () {",
+							"        var found = false;",
+							"        for (idx = 0; idx < newCreatures.length && !found; idx++) {",
+							"            if (newCreatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                found = true;",
+							"            }",
+							"        }",
+							"        pm.expect(found).to.be.true;",
+							"        newCreature = newCreatures[idx];",
+							"    });",
+							"    pm.test(\"New Creature Name valid\", function () {",
+							"        pm.expect(newCreature[\"name\"]).to.eql(pm.environment.get(\"InputName\"));",
+							"    });",
+							"    pm.environment.set(\"NewCreature\", JSON.stringify(newCreature));",
+							"",
+							"    pm.sendRequest({",
+							"    url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Sign/~get\",",
+							"    method: 'POST',",
+							"    header: {",
+							"        'X-Judo-SignedIdentifier' : pm.environment.get(\"dreams\")",
+							"    }",
+							"    }, function (err, res) {",
+							"        var creatures = res.json()[\"creatures\"];",
+							"        ",
+							"        pm.test(\"New Creature Added to dreams\", function () {",
+							"            var found = false;",
+							"            for (idx = 0; idx < creatures.length && !found; idx++) {",
+							"                if (creatures[idx][\"name\"] == pm.environment.get(\"InputName\") && creatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                    found = true;",
+							"                }",
+							"            }",
+							"            pm.expect(found).to.be.true;",
+							"        });",
+							"    });",
+							"",
+							"    pm.sendRequest({",
+							"        url: \"http://localhost:8181/api/OperationInputSelectionTest/God/View/Sign/~get\",",
+							"        method: 'POST',",
+							"        header: {",
+							"            'X-Judo-SignedIdentifier' : pm.environment.get(\"voices\")",
+							"        }",
+							"        }, function (err, res) {",
+							"            var creatures = res.json()[\"creatures\"];",
+							"            ",
+							"            pm.test(\"New Creature Added to voices\", function () {",
+							"                var found = false;",
+							"                for (idx = 0; idx < creatures.length && !found; idx++) {",
+							"                    if (creatures[idx][\"name\"] == pm.environment.get(\"InputName\") && creatures[idx][\"id\"] == pm.environment.get(\"InputId\")) {",
+							"                        found = true;",
+							"                    }",
+							"                }",
+							"                pm.expect(found).to.be.true;",
+							"            });",
+							"        });",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"type": "text",
+						"value": "{{Earth}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"signs\": [\n    {\n        \"__signedIdentifier\": \"{{dreams}}\"\n    },\n    {\n        \"__signedIdentifier\": \"{{voices}}\"\n    }\n  ],\n  \"name\": \"{{InputName}}\",\n  \"id\": {{InputId}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/OperationInputSelectionTest/God/View/Planet/createCreature",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"OperationInputSelectionTest",
+						"God",
+						"View",
+						"Planet",
+						"createCreature"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
