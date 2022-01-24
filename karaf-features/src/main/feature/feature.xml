@@ -111,6 +111,12 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/UpdateOutputTestFrontendActor/${UpdateOutputTest-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-AuthenticationTest" version="${project.version}" description="-AuthenticationTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/-AuthenticationTest/${-AuthenticationTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/-AuthenticationTestFrontendActor/${-AuthenticationTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-SimpleOrderManagement" version="${project.version}" description="SimpleOrderManagement" install="false">
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/SimpleOrderManagement/${SimpleOrderManagement-version}</bundle>
