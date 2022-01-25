@@ -14,9 +14,9 @@
         <maven.compiler.target>11</maven.compiler.target>
 
         <judo-tatami-version>1.1.0.20211207_173939_36b7fddf_develop</judo-tatami-version>
-        <judo-tatami-client-version>1.1.0.20220105_165135_78692392_develop</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0.20220121_220746_168bbd0d_develop</judo-tatami-client-version>
         <judo-platform-version>2.0.1.20220112_172910_dfbfdedf_develop</judo-platform-version>
-        <flutter-maven-plugin-version>1.0.2.20211217_205528_5b80ba5_feature_JNG_3391_AddParallelSupport</flutter-maven-plugin-version>
+        <flutter-maven-plugin-version>1.0.2.20211220_124739_bb41990_feature_JNG_3391_AddParallelSupport</flutter-maven-plugin-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
 
@@ -39,7 +39,9 @@
         <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
         <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
         <OperationInputSelectionTest-version>${project.version}</OperationInputSelectionTest-version>
-
+	    <TutorialTest-version>${project.version}</TutorialTest-version>
+        <CRM-version>${project.version}</CRM-version>
+        
     </properties>
 
     <build>
@@ -117,7 +119,10 @@
                 <module>BinaryTypeTest</module>
                 <module>UpdateOutputTest</module>
                 <module>SimpleOrderManagement</module>
-		<module>OperationInputSelectionTest</module>
+				<module>OperationInputSelectionTest</module>
+ 		        <module>TutorialTest</module>
+ 		        <module>CRM</module>
+
             </modules>
         </profile>
         <profile>
