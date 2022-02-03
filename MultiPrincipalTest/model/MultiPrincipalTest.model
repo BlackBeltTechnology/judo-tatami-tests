@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_KDHUwITuEeypQoR8DNbjCA" name="MultiPrincipal" metaVersion="1.1.0.20211206_195025_44749029_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_KDHUwITuEeypQoR8DNbjCA" name="MultiPrincipalTest" metaVersion="1.1.0.20211206_195025_44749029_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_KDLmMITuEeypQoR8DNbjCA" name="types">
     <elements xsi:type="type:StringType" xmi:id="_KDMNQITuEeypQoR8DNbjCA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_KDMNQYTuEeypQoR8DNbjCA" name="Long" precision="18"/>
@@ -221,7 +221,7 @@
         <inherited xmi:id="_xJViUITuEeypQoR8DNbjCA"/>
       </attributes>
       <mapping xmi:id="_ta9MEITuEeypQoR8DNbjCA" target="_ta0CIITuEeypQoR8DNbjCA"/>
-      <operations xmi:id="_1_-rsITvEeypQoR8DNbjCA" name="init" customImplementation="false" body="var MultiPrincipal::admin::Principal principal1 = new MultiPrincipal::admin::Principal(email = &quot;admin@bb.hu&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <operations xmi:id="_1_-rsITvEeypQoR8DNbjCA" name="init" customImplementation="false" body="var MultiPrincipalTest::admin::Principal principal1 = new MultiPrincipalTest::admin::Principal(email = &quot;admin@bb.hu&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
         <inherited xmi:id="_2AJq0ITvEeypQoR8DNbjCA"/>
       </operations>
       <form xmi:id="_tbia4ITuEeypQoR8DNbjCA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
@@ -261,7 +261,7 @@
         <inherited xmi:id="_zDCO4ITuEeypQoR8DNbjCA"/>
       </attributes>
       <mapping xmi:id="_uzsgoITuEeypQoR8DNbjCA" target="_uzkk0ITuEeypQoR8DNbjCA"/>
-      <operations xmi:id="_34aM8ITvEeypQoR8DNbjCA" name="init" customImplementation="false" body="var MultiPrincipal::user::Principal principal1 = new MultiPrincipal::user::Principal(email = &quot;user@bb.hu&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <operations xmi:id="_34aM8ITvEeypQoR8DNbjCA" name="init" customImplementation="false" body="var MultiPrincipalTest::user::Principal principal1 = new MultiPrincipalTest::user::Principal(email = &quot;user@bb.hu&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
         <inherited xmi:id="_34eeYITvEeypQoR8DNbjCA"/>
       </operations>
       <form xmi:id="_uz-0gITuEeypQoR8DNbjCA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
