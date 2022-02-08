@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_DSw8gO33Eeu9cqJxS0td5g" name="ContainerExpressionTest" metaVersion="1.1.0.20220125_092550_53412789_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_DSw8gO33Eeu9cqJxS0td5g" name="ContainerExpressionTest" metaVersion="1.1.0.20220206_213617_a9cab066_feature_JNG_3516_UpdateEclipse" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_DSw8ge33Eeu9cqJxS0td5g" name="types">
     <elements xsi:type="type:StringType" xmi:id="_DSw8gu33Eeu9cqJxS0td5g" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_DSw8g-33Eeu9cqJxS0td5g" name="Long" precision="18"/>
@@ -204,13 +204,13 @@
     <form xmi:id="_CjQOUO37Eeu9cqJxS0td5g" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_VRlG8O4BEeu9cqJxS0td5g" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Uj_P4O37Eeu9cqJxS0td5g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_VRtCwO4BEeu9cqJxS0td5g" name="bankAccounts" label="BankAccounts" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_JqxDkO37Eeu9cqJxS0td5g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_VRuQ4O4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_VRuQ4O4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_VRzwcO4BEeu9cqJxS0td5g" name="mainBankAccount" label="MainBankAccount" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_p_OCYO37Eeu9cqJxS0td5g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_VR1loO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_VR1loO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_j2mcQO7VEeurJZcUFXZYFQ" name="anyBankAccount" label="AnyBankAccount" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_dDzSwO7VEeurJZcUFXZYFQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_j2qGoO7VEeurJZcUFXZYFQ" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_j2qGoO7VEeurJZcUFXZYFQ" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
     </form>
     <table xmi:id="_CjTRoO37Eeu9cqJxS0td5g" name="Table" label="Table">
@@ -219,18 +219,18 @@
     <view xmi:id="_CjLV0O37Eeu9cqJxS0td5g" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_VRiqsO4BEeu9cqJxS0td5g" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Uj_P4O37Eeu9cqJxS0td5g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_VRoxUO4BEeu9cqJxS0td5g" name="bankAccounts" label="BankAccounts" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_JqxDkO37Eeu9cqJxS0td5g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_VRqmgO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_VRqmgO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_VRwGEO4BEeu9cqJxS0td5g" name="mainBankAccount" label="MainBankAccount" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_p_OCYO37Eeu9cqJxS0td5g" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_VRyiUO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_VRyiUO4BEeu9cqJxS0td5g" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_j2UvcO7VEeurJZcUFXZYFQ" name="anyBankAccount" label="AnyBankAccount" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_dDzSwO7VEeurJZcUFXZYFQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_j2gVoO7VEeurJZcUFXZYFQ" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8KbwO37Eeu9cqJxS0td5g"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_j2gVoO7VEeurJZcUFXZYFQ" name="accountNumber" label="accountNumber" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c8NfEO37Eeu9cqJxS0td5g"/>
       </components>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_DapJUO37Eeu9cqJxS0td5g" name="BankAccount" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" xmi:id="_c8KbwO37Eeu9cqJxS0td5g" name="accountNumber" dataType="_DSw8gu33Eeu9cqJxS0td5g" defaultExpression="" binding="_c8KbwO37Eeu9cqJxS0td5g" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_c8KbwO37Eeu9cqJxS0td5g" name="accountNumber" dataType="_cx-qkIgCEey9gbypAg1XAw" required="true" defaultExpression="" binding="_c8KbwO37Eeu9cqJxS0td5g" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_c8NfEO37Eeu9cqJxS0td5g"/>
     </attributes>
     <mapping xmi:id="_DatawO37Eeu9cqJxS0td5g" target="_DapJUO37Eeu9cqJxS0td5g"/>
@@ -301,7 +301,7 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_F0ShQO37Eeu9cqJxS0td5g" name="BankAccountInfo" createable="false" updateable="false" deleteable="false">
-    <attributes xsi:type="structure:DataMember" xmi:id="_d7BQsO37Eeu9cqJxS0td5g" name="accountNumber" dataType="_DSw8gu33Eeu9cqJxS0td5g" defaultExpression="" binding="_c8KbwO37Eeu9cqJxS0td5g" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_d7BQsO37Eeu9cqJxS0td5g" name="accountNumber" dataType="_cx-qkIgCEey9gbypAg1XAw" required="true" defaultExpression="" binding="_c8KbwO37Eeu9cqJxS0td5g" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_d7FiIO37Eeu9cqJxS0td5g"/>
     </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_eZ6zMO37Eeu9cqJxS0td5g" name="isMain" dataType="_DSw8h-33Eeu9cqJxS0td5g" defaultExpression="" getterExpression="self!container(ContainerExpressionTest::Company).mainBankAccount!isDefined()" identifier="false" memberType="DERIVED">
@@ -339,6 +339,7 @@
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_PTF-AO37Eeu9cqJxS0td5g" name="Menu" label="Companies" hidden="false" access="_PS_QUO37Eeu9cqJxS0td5g"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_YBGBMO4BEeu9cqJxS0td5g" name="Menu_2" label="Accounts" hidden="false" access="_YAu00O4BEeu9cqJxS0td5g"/>
   </elements>
+  <elements xsi:type="type:StringType" xmi:id="_cx-qkIgCEey9gbypAg1XAw" name="AccountNumber" maxLength="26" regExp="^[0-9]{8}-[0-9]{8}(-[0-9]{8})?$"/>
   <annotations xmi:id="_DSw9Hu33Eeu9cqJxS0td5g" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_DSw9H-33Eeu9cqJxS0td5g" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
 </namespace:Model>
