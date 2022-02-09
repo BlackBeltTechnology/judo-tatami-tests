@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>OperationFaultTestParent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>OperationFaultTest</artifactId>
+    <packaging>bundle</packaging>
+    <name>OperationFaultTest - Model</name>
+
+    <properties>
+        <modelFile>${project.basedir}/OperationFaultTest.model</modelFile>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>hu.blackbelt.judo.tatami</groupId>
+                <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
+                <version>${judo-tatami-version}</version>
+                <executions>
+                    <execution>
+                        <id>execute-model-from-file</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>default-workflow</goal>
+                        </goals>
+                        <configuration>
+                            <modelName>${modelName}</modelName>
+                            <destination>${basedir}/target/classes/model</destination>                            
+                            <esm>${modelFile}</esm>
+                            <dialectList>${rdbms-dialects}</dialectList>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>3.5.1</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Judo-Models>name=${modelName}</Judo-Models>
+                        <Include-Resource>
+                          {maven-resources},
+                          target/classes
+                        </Include-Resource>
+                    </instructions>
+                </configuration>
+            </plugin>
+
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-artifacts</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>attach-artifact</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <file>${project.basedir}/target/classes/model/${project.artifactId}-asm2sdk.jar</file>
+                                    <type>jar</type>
+                                    <classifier>sdk</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/classes/model/${project.artifactId}-asm2sdk-internal.jar</file>
+                                    <type>jar</type>
+                                    <classifier>sdk-internal</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/classes/model/${project.artifactId}-asm2jaxrsapi.jar</file>
+                                    <type>jar</type>
+                                    <classifier>jaxrsapi</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/classes/model/${project.artifactId}-script2operation.jar</file>
+                                    <type>jar</type>
+                                    <classifier>script2operation</classifier>
+                                </artifact>
+                            </artifacts>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+    </dependencies>
+</project>
