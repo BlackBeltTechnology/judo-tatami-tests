@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" metaVersion="1.1.0.20220110_095041_489d0f7d_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" metaVersion="1.1.0-SNAPSHOT" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -195,16 +195,21 @@
     </elements>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_tQBrEOOjEeuTFeBuQgBSDg" name="God" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
-    <accesses xmi:id="_ax3bkE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_ax3bkE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="planetCreatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="OperationInputSelectionTest::Creature!filter(c | c.planet!isDefined())" accessType="DERIVED"/>
     <accesses xmi:id="_MuBBIF2kEeyQjYf9d33o_w" lower="0" upper="-1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planets" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="OperationInputSelectionTest::Planet!filter(p | p.name == &quot;Earth&quot;)!any()" accessType="ALL"/>
     <accesses xmi:id="_vA-tEHuKEey9krGRlumw3g" lower="0" upper="-1" target="_YM5XsHhdEey9csXxVoFLvA" name="signs" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ax530E7sEeycO-gUAWxcVg" name="creatures" label="Creatures" iconName="unicorn-variant" hidden="false" access="_ax3bkE7sEeycO-gUAWxcVg"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MuFSkF2kEeyQjYf9d33o_w" name="planets" label="Planets" iconName="earth" hidden="false" access="_MuBBIF2kEeyQjYf9d33o_w"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_vBBwYHuKEey9krGRlumw3g" name="signs" label="Signs" iconName="routes" hidden="false" access="_vA-tEHuKEey9krGRlumw3g"/>
+    <accesses xmi:id="_6HMH4H58Eey-I49yAxPHiw" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="spaceCreatures" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="OperationInputSelectionTest::Creature!filter(c | c.planet!isUndefined())" accessType="DERIVED"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ax530E7sEeycO-gUAWxcVg" name="creaturesmenu1" label="Planet Creatures" iconName="unicorn-variant" hidden="false" access="_ax3bkE7sEeycO-gUAWxcVg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MuFSkF2kEeyQjYf9d33o_w" name="planetsmenu1" label="Planets" iconName="earth" hidden="false" access="_MuBBIF2kEeyQjYf9d33o_w"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_vBBwYHuKEey9krGRlumw3g" name="signsmenu1" label="Signs" iconName="routes" hidden="false" access="_vA-tEHuKEey9krGRlumw3g"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_6HcmkH58Eey-I49yAxPHiw" name="creaturesmenu2" label="Space Creatures" iconName="hiking" hidden="false" access="_6HMH4H58Eey-I49yAxPHiw"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_ix-3cORqEeuSU8xLq1yYbw" name="Planet" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:TwoWayRelationMember" xmi:id="__2co4E7pEeycO-gUAWxcVg" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="__2fFIE7pEeycO-gUAWxcVg" primary="true">
       <inherited xmi:id="__2eeEE7pEeycO-gUAWxcVg"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_x-HGAH3OEey-57FW872-IA" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="visitors" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="OperationInputSelectionTest::Creature!filter(c | c.planet!isUndefined())" relationKind="ASSOCIATION" memberType="STORED" rangeType="DERIVED" binding="_x-HGAH3OEey-57FW872-IA" getterExpression="">
+      <inherited xmi:id="_x-NzsH3OEey-57FW872-IA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_mRaywORqEeuSU8xLq1yYbw" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_mRaywORqEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_mRhgcORqEeuSU8xLq1yYbw"/>
@@ -220,22 +225,22 @@
     </attributes>
     <mapping xmi:id="_iyB6wORqEeuSU8xLq1yYbw" target="_ix-3cORqEeuSU8xLq1yYbw"/>
     <operations xmi:id="_OBzmQE7oEeycO-gUAWxcVg" name="createCreature" customImplementation="false" body="&#xA;var OperationInputSelectionTest::Creature newCreature = new OperationInputSelectionTest::Creature(name = input.name, id = input.id, planet = this, punished = 0, rewarded = 0);&#xA;this.creatures += newCreature;&#xA;&#xA;for (sign in input.signs) {&#xA;&#x9;(mutable sign).creatures += newCreature&#xA;}&#xA;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_E39TkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_E39TkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_OB00YE7oEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_ZOeTAE7oEeycO-gUAWxcVg" name="rewardCreature" customImplementation="false" body="(mutable input).rewarded = input.rewarded + 1" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_7U4OEHhdEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_7U4OEHhdEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_ZOgvQE7oEeycO-gUAWxcVg"/>
     </operations>
-    <operations xmi:id="_PEzkgHfeEeyGNO8bN7TFmg" name="punishCreature" customImplementation="false" body="(mutable input).punished = input.punished + 1" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_SxaZIHfeEeyGNO8bN7TFmg" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_PEzkgHfeEeyGNO8bN7TFmg" name="punishCreature" customImplementation="false" body="(mutable input).punished = input.punished + 1;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_SxaZIHfeEeyGNO8bN7TFmg" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_PFC1EHfeEeyGNO8bN7TFmg"/>
     </operations>
-    <operations xmi:id="_d1p_4E7wEeycO-gUAWxcVg" name="sendASign" customImplementation="false" body="&#xA;for (c in input.creatures) {&#xA;&#x9;var OperationInputSelectionTest::types::Integer signs = (mutable c).signs + 1;&#xA;&#x9;(mutable c).signs = signs;&#xA;}&#xA;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_BSOxwHhoEey9csXxVoFLvA" lower="1" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_d1p_4E7wEeycO-gUAWxcVg" name="sendASign" customImplementation="false" body="&#xA;if (input!isDefined()) {&#xA;&#x9;for (c in this.creatures) {&#xA;&#x9;&#x9;(mutable c).signs = c.signs + 1;&#xA;&#x9;&#x9;(mutable input).creatures += c;&#xA;&#x9;}&#xA;} else {&#xA;&#x9;var OperationInputSelectionTest::types::Integer n = OperationInputSelectionTest::Sign!count();&#xA;&#x9;var OperationInputSelectionTest::Sign s = new OperationInputSelectionTest::Sign(sign = n!asString() + &quot; Butterflies&quot;, supernatural = false);&#xA;&#x9;for (c in this.creatures) {&#xA;&#x9;&#x9;(mutable c).signs = c.signs + 1;&#xA;&#x9;&#x9;s.creatures += c;&#xA;&#x9;}&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_BSOxwHhoEey9csXxVoFLvA" lower="0" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_d1p_4k7wEeycO-gUAWxcVg"/>
     </operations>
-    <operations xmi:id="_FEJDgHhwEey9csXxVoFLvA" name="init" customImplementation="false" body="var OperationInputSelectionTest::Planet p1 = new OperationInputSelectionTest::Planet(name = &quot;Mercuury&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p2 = new OperationInputSelectionTest::Planet(name = &quot;Venus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p3 = new OperationInputSelectionTest::Planet(name = &quot;Earth&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p4 = new OperationInputSelectionTest::Planet(name = &quot;Mars&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p5 = new OperationInputSelectionTest::Planet(name = &quot;Jupiter&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p6 = new OperationInputSelectionTest::Planet(name = &quot;Saturn&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p7 = new OperationInputSelectionTest::Planet(name = &quot;Uranus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p8 = new OperationInputSelectionTest::Planet(name = &quot;Neptune&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p9 = new OperationInputSelectionTest::Planet(name = &quot;Pluto&quot;, habitable = true, peaceful = true)&#xA;&#xA;var OperationInputSelectionTest::Creature c1 = new OperationInputSelectionTest::Creature(name = &quot;Unicorn&quot;, id = 1, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c2 = new OperationInputSelectionTest::Creature(name = &quot;Gnome&quot;, id = 2, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c3 = new OperationInputSelectionTest::Creature(name = &quot;Fairy&quot;, id = 3, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c4 = new OperationInputSelectionTest::Creature(name = &quot;Mermaid&quot;, id = 4, rewarded = 0, punished = 0, signs = 0)&#xA;&#xA;p6.creatures += c3&#xA;p6.creatures += c4&#xA;p2.creatures += c1&#xA;p2.creatures += c2&#xA;&#xA;var OperationInputSelectionTest::Sign s1 = new OperationInputSelectionTest::Sign(sign = &quot;burning bush&quot;)&#xA;var OperationInputSelectionTest::Sign s2 = new OperationInputSelectionTest::Sign(sign = &quot;shooting star&quot;)&#xA;var OperationInputSelectionTest::Sign s3 = new OperationInputSelectionTest::Sign(sign = &quot;voices&quot;)&#xA;var OperationInputSelectionTest::Sign s4 = new OperationInputSelectionTest::Sign(sign = &quot;dreams&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+    <operations xmi:id="_FEJDgHhwEey9csXxVoFLvA" name="init" customImplementation="false" body="var OperationInputSelectionTest::Planet p1 = new OperationInputSelectionTest::Planet(name = &quot;Mercuury&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p2 = new OperationInputSelectionTest::Planet(name = &quot;Venus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p3 = new OperationInputSelectionTest::Planet(name = &quot;Earth&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p4 = new OperationInputSelectionTest::Planet(name = &quot;Mars&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p5 = new OperationInputSelectionTest::Planet(name = &quot;Jupiter&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p6 = new OperationInputSelectionTest::Planet(name = &quot;Saturn&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p7 = new OperationInputSelectionTest::Planet(name = &quot;Uranus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p8 = new OperationInputSelectionTest::Planet(name = &quot;Neptune&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p9 = new OperationInputSelectionTest::Planet(name = &quot;Pluto&quot;, habitable = true, peaceful = true)&#xA;&#xA;var OperationInputSelectionTest::Creature c1 = new OperationInputSelectionTest::Creature(name = &quot;Unicorn&quot;, id = 1, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c2 = new OperationInputSelectionTest::Creature(name = &quot;Gnome&quot;, id = 2, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c3 = new OperationInputSelectionTest::Creature(name = &quot;Fairy&quot;, id = 3, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c4 = new OperationInputSelectionTest::Creature(name = &quot;Mermaid&quot;, id = 4, rewarded = 0, punished = 0, signs = 0)&#xA;&#xA;p6.creatures += c3&#xA;p6.creatures += c4&#xA;p2.creatures += c1&#xA;p2.creatures += c2&#xA;&#xA;var OperationInputSelectionTest::Sign s1 = new OperationInputSelectionTest::Sign(sign = &quot;burning bush&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s2 = new OperationInputSelectionTest::Sign(sign = &quot;shooting star&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s3 = new OperationInputSelectionTest::Sign(sign = &quot;voices&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s4 = new OperationInputSelectionTest::Sign(sign = &quot;dreams&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s5 = new OperationInputSelectionTest::Sign(sign = &quot;ghost&quot;, supernatural = true)&#xA;var OperationInputSelectionTest::Sign s6 = new OperationInputSelectionTest::Sign(sign = &quot;talking animals&quot;, supernatural = true)&#xA;&#xA;new OperationInputSelectionTest::Creature(name = &quot;Wanderer&quot;, id = 100, rewarded = 0, punished = 0, signs = 0)&#xA;new OperationInputSelectionTest::Creature(name = &quot;Explorer&quot;, id = 101, rewarded = 0, punished = 0, signs = 0)&#xA;new OperationInputSelectionTest::Creature(name = &quot;Traveler&quot;, id = 102, rewarded = 0, punished = 0, signs = 0)&#xA;&#xA;&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_FEKRoHhwEey9csXxVoFLvA"/>
     </operations>
     <form xmi:id="_iyRyYORqEeuSU8xLq1yYbw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -249,6 +254,13 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_c8FF0HhsEey9csXxVoFLvA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_HuegEFDiEey0iLlaD0x8pw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_c8G7AHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_KQE6IFDiEey0iLlaD0x8pw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_c8IwMHhsEey9csXxVoFLvA" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_x95vQHhrEey9csXxVoFLvA"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_w4uOcH3SEey-57FW872-IA" name="visitors" label="Visitors" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_x-HGAH3OEey-57FW872-IA" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4wqsH3SEey-57FW872-IA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_JO0tgE7qEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4zG8H3SEey-57FW872-IA" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_JzXXcE8KEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w408IH3SEey-57FW872-IA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_HuegEFDiEey0iLlaD0x8pw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w43YYH3SEey-57FW872-IA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_KQE6IFDiEey0iLlaD0x8pw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w450oH3SEey-57FW872-IA" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_x95vQHhrEey9csXxVoFLvA"/>
       </components>
     </form>
     <table xmi:id="_iyX5AORqEeuSU8xLq1yYbw" name="Table">
@@ -274,6 +286,13 @@
       <components xsi:type="ui:OperationForm" xmi:id="_c8MakHhsEey9csXxVoFLvA" name="punishCreature" label="PunishCreature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
       <components xsi:type="ui:OperationForm" xmi:id="_c8NBoHhsEey9csXxVoFLvA" name="sendASign" label="SendASign" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
       <components xsi:type="ui:OperationForm" xmi:id="_pPUiYHuIEey9krGRlumw3g" name="init" label="Init" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="init"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_w4gMAH3SEey-57FW872-IA" name="visitors" label="Visitors" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_x-HGAH3OEey-57FW872-IA" targetDefinedTabular="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4ioQH3SEey-57FW872-IA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_JO0tgE7qEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4lrkH3SEey-57FW872-IA" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_JzXXcE8KEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4oH0H3SEey-57FW872-IA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_HuegEFDiEey0iLlaD0x8pw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4p9AH3SEey-57FW872-IA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_KQE6IFDiEey0iLlaD0x8pw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w4ryMH3SEey-57FW872-IA" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_x95vQHhrEey9csXxVoFLvA"/>
+      </components>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_8UXCME7pEeycO-gUAWxcVg" name="Creature" createable="true" updateable="true" deleteable="true">
@@ -296,16 +315,16 @@
       <inherited xmi:id="_x98ykHhrEey9csXxVoFLvA"/>
     </attributes>
     <mapping xmi:id="_8UYQUE7pEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
-    <operations xmi:id="_PnI6cE7qEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="//todo" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_3dJM4E7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_PnI6cE7qEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="var OperationInputSelectionTest::Sign sign = new OperationInputSelectionTest::Sign(sign = &quot;lights&quot;, supernatural = true);&#xA;&#xA;if (this.planet!isDefined()) {&#xA;&#x9;this.planet.sendASign(sign);&#xA;} else {&#xA;&#x9;sign.creatures += this;&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_3dJM4E7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_PnKvoE7qEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_S_R68E7qEeycO-gUAWxcVg" name="hateGod" customImplementation="false" body="return new OperationInputSelectionTest::View::Message(message = &quot;I hate you, God!&quot;);" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <output xmi:id="_wojlkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+      <output xmi:id="_wojlkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_S_TwIE7qEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_UsUrkE7qEeycO-gUAWxcVg" name="loveGod" customImplementation="false" body="return new  OperationInputSelectionTest::View::Message(message = &quot;I love you, God!&quot;);" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <output xmi:id="_yzSXwE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+      <output xmi:id="_yzSXwE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_UsWgwE7qEeycO-gUAWxcVg"/>
     </operations>
     <form xmi:id="_8UlEoE7pEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -366,6 +385,9 @@
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_KoNQYE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="__2co4E7pEeycO-gUAWxcVg" getterExpression="">
         <inherited xmi:id="_KoQTsE7sEeycO-gUAWxcVg"/>
       </relations>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_My2PYH51EeymTboSSODKIQ" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="visitors" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="OperationInputSelectionTest::Creature!filter(c | c.planet!isUndefined())" relationKind="AGGREGATION" memberType="MAPPED" rangeType="DERIVED" binding="_x-HGAH3OEey-57FW872-IA" getterExpression="">
+        <inherited xmi:id="_My4EkH51EeymTboSSODKIQ"/>
+      </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_oUXzwE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_mRaywORqEeuSU8xLq1yYbw" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_oUaQAE7rEeycO-gUAWxcVg"/>
       </attributes>
@@ -380,31 +402,35 @@
       </attributes>
       <mapping xmi:id="_oUWloE7rEeycO-gUAWxcVg" target="_ix-3cORqEeuSU8xLq1yYbw"/>
       <operations xmi:id="_ObMEsHhrEey9csXxVoFLvA" name="rewardCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="rewardCreature" initializer="false">
-        <input xmi:id="_ObN54HhrEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_ObN54HhrEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="DERIVED" rangeExpression="self.creatures"/>
         <inherited xmi:id="_ObNS0HhrEey9csXxVoFLvA"/>
       </operations>
       <operations xmi:id="_ObSyYHhrEey9csXxVoFLvA" name="punishCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="punishCreature" initializer="false">
-        <input xmi:id="_ObUAgHhrEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_ObUAgHhrEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="DERIVED" rangeExpression="self.creatures"/>
         <inherited xmi:id="_ObTZcHhrEey9csXxVoFLvA"/>
       </operations>
       <operations xmi:id="_ObPIAnhrEey9csXxVoFLvA" name="sendASign" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="sendASign" initializer="false">
-        <input xmi:id="_ObRkQHhrEey9csXxVoFLvA" lower="1" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_ObRkQHhrEey9csXxVoFLvA" lower="0" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="DERIVED" rangeExpression="OperationInputSelectionTest::Sign!filter(s | s.supernatural)"/>
         <inherited xmi:id="_ObQ9MHhrEey9csXxVoFLvA"/>
       </operations>
       <operations xmi:id="_ObVOonhrEey9csXxVoFLvA" name="createCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createCreature" initializer="false">
-        <input xmi:id="_ObY5AHhrEey9csXxVoFLvA" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_ObY5AHhrEey9csXxVoFLvA" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_ObYR8HhrEey9csXxVoFLvA"/>
       </operations>
-      <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_c88BcHhsEey9csXxVoFLvA" name="peaceful" label="Peaceful" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_c89PkHhsEey9csXxVoFLvA" name="inhabited" label="Inhabited" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_c8_EwHhsEey9csXxVoFLvA" name="habitable" label="Habitable" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_c9A58HhsEey9csXxVoFLvA" name="creatures" label="Creatures" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+      <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="earth" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_c9A58HhsEey9csXxVoFLvA" name="creatures" label="Creatures" iconName="unicorn" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_c9CvIHhsEey9csXxVoFLvA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_c9EkUHhsEey9csXxVoFLvA" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_c9GZgHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_c9IOsHhsEey9csXxVoFLvA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_eFSLEH52EeymTboSSODKIQ" name="visitors" label="Visitors" iconName="hiking" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_My2PYH51EeymTboSSODKIQ" targetDefinedTabular="true">
+          <columns xsi:type="ui:DataColumn" xmi:id="_eFUAQH52EeymTboSSODKIQ" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_eFV1cH52EeymTboSSODKIQ" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_eFYRsH52EeymTboSSODKIQ" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_eFaG4H52EeymTboSSODKIQ" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_eFb8EH52EeymTboSSODKIQ" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_fjf0AHhsEey9csXxVoFLvA"/>
         </components>
       </form>
       <table xmi:id="_oUSUME7rEeycO-gUAWxcVg" name="Table">
@@ -415,25 +441,29 @@
       </table>
       <view xmi:id="_oUJKQE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:Group" xmi:id="_GPc6IFDeEey-DYXjl_ShsA" name="group" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="2"/>
-        </components>
-        <components xsi:type="ui:Group" xmi:id="_N3sd4FDeEey-DYXjl_ShsA" name="group_2" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:Group" xmi:id="_O4P78FDeEey-DYXjl_ShsA" name="Left" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="12" fit="LOOSE">
-            <components xsi:type="ui:DataField" xmi:id="_QKJHkE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="circle-double" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKYYIE7vEeycO-gUAWxcVg" name="habitable" label="Habitable" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKTfoE7vEeycO-gUAWxcVg" name="inhabited" label="Inhabited" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-            <components xsi:type="ui:DataField" xmi:id="_QKOnIE7vEeycO-gUAWxcVg" name="peaceful" label="Peaceful" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-          </components>
-          <components xsi:type="ui:Group" xmi:id="_O4RKEFDeEey-DYXjl_ShsA" name="Right" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="1" fit="LOOSE">
-            <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" label="Creatures" iconName="unicorn" col="6" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-              <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
-            </components>
+          <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="4">
+            <actions xmi:id="_c9MgIHhsEey9csXxVoFLvA" name="createCreature" label="CreateCreature" iconName="unicorn-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
+            <actions xmi:id="_c9LSAHhsEey9csXxVoFLvA" name="punishCreature" label="PunishCreature" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature" confirmationMessage="Are your sure you want to punish this creature? :(" confirmationType="MANDATORY"/>
+            <actions xmi:id="_c9Kq8HhsEey9csXxVoFLvA" name="sendASign" label="SendASign" iconName="weather-hazy" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
+            <actions xmi:id="_c9KD4HhsEey9csXxVoFLvA" name="rewardCreature" label="RewardCreature" iconName="sparkles" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
           </components>
         </components>
-        <components xsi:type="ui:OperationForm" xmi:id="_c9KD4HhsEey9csXxVoFLvA" name="rewardCreature" label="RewardCreature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_c9Kq8HhsEey9csXxVoFLvA" name="sendASign" label="SendASign" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_c9LSAHhsEey9csXxVoFLvA" name="punishCreature" label="PunishCreature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
-        <components xsi:type="ui:OperationForm" xmi:id="_c9MgIHhsEey9csXxVoFLvA" name="createCreature" label="CreateCreature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
+        <components xsi:type="ui:Group" xmi:id="_N3sd4FDeEey-DYXjl_ShsA" name="group_2" layout="HORIZONTAL" horizontal="CENTER" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:DataField" xmi:id="_QKJHkE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="circle-double" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_QKOnIE7vEeycO-gUAWxcVg" name="peaceful" label="Peaceful" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_QKTfoE7vEeycO-gUAWxcVg" name="inhabited" label="Inhabited" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_QKYYIE7vEeycO-gUAWxcVg" name="habitable" label="Habitable" iconName="check_box" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" label="Creatures" iconName="unicorn" col="6" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+          </components>
+          <components xsi:type="ui:TabularReferenceField" xmi:id="_eFGk4H52EeymTboSSODKIQ" name="visitors" label="Visitors" iconName="hiking" col="6" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_My2PYH51EeymTboSSODKIQ" targetDefinedTabular="true">
+            <columns xsi:type="ui:DataColumn" xmi:id="_eFIaEH52EeymTboSSODKIQ" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_eFKPQH52EeymTboSSODKIQ" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_eFMrgH52EeymTboSSODKIQ" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_eFOgsH52EeymTboSSODKIQ" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_eFQV4H52EeymTboSSODKIQ" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_fjf0AHhsEey9csXxVoFLvA"/>
+          </components>
+        </components>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
@@ -457,15 +487,15 @@
       </attributes>
       <mapping xmi:id="_rJNS4E7rEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
       <operations xmi:id="_TcB2cE7sEeycO-gUAWxcVg" name="loveGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="loveGod" initializer="false">
-        <output xmi:id="_gqzvcE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <output xmi:id="_gqzvcE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_TcCdgE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_TcDroE7sEeycO-gUAWxcVg" name="hateGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="hateGod" initializer="false">
-        <output xmi:id="_lvCeUE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <output xmi:id="_lvCeUE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_TcESsE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_TcE5wk7sEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="talkToGod" initializer="false">
-        <input xmi:id="_6P6PcE7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_6P6PcE7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_TcFg0E7sEeycO-gUAWxcVg"/>
       </operations>
       <form xmi:id="_rJEI8E7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -473,15 +503,6 @@
         <components xsi:type="ui:DataField" xmi:id="_SMnhYE8KEeycO-gUAWxcVg" name="id" label="ID" iconName="dialpad" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_bvnD8E7xEeycO-gUAWxcVg" name="actionButton" label="create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_cR8U8E7xEeycO-gUAWxcVg" name="actionButton_2" label="do not create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
-        <components xsi:type="ui:DataField" xmi:id="_c9NHMHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_c9QxkHhsEey9csXxVoFLvA" name="rewarded" label="Rewarded" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_c9T04HhsEey9csXxVoFLvA" name="planet" label="Planet" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_c9VqEHhsEey9csXxVoFLvA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_c9XfQHhsEey9csXxVoFLvA" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_c9ZUcHhsEey9csXxVoFLvA" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_c9bJoHhsEey9csXxVoFLvA" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
-        </components>
-        <components xsi:type="ui:DataField" xmi:id="_wB08wHhuEey9csXxVoFLvA" name="signs" label="Signs" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fjf0AHhsEey9csXxVoFLvA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_rJJBcE7rEeycO-gUAWxcVg" name="Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_ZZ2tgE7xEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
@@ -516,6 +537,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_G-is8HhrEey9csXxVoFLvA" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="___t5oHhqEey9csXxVoFLvA" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_G-jUAHhrEey9csXxVoFLvA"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_0r82MIBIEeyOJNY1vpBkig" name="supernatural" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_scVwcIBIEeyOJNY1vpBkig" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_0r_5gIBIEeyOJNY1vpBkig"/>
+      </attributes>
       <mapping xmi:id="_YNWqsHhdEey9csXxVoFLvA" target="_WZmOEHhdEey9csXxVoFLvA"/>
       <form xmi:id="_YNLrkHhdEey9csXxVoFLvA" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_c9e0AHhsEey9csXxVoFLvA" name="sign" label="Sign" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_G-is8HhrEey9csXxVoFLvA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -525,9 +549,11 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_c9uroHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_c9wg0HhsEey9csXxVoFLvA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
         </components>
+        <components xsi:type="ui:DataField" xmi:id="_13_LgIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_0r82MIBIEeyOJNY1vpBkig" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_YNSZQHhdEey9csXxVoFLvA" name="Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_c9gCIHhsEey9csXxVoFLvA" name="sign" label="Sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_G-is8HhrEey9csXxVoFLvA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_14BnwIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" visible="true" sort="NONE" dataFeature="_0r82MIBIEeyOJNY1vpBkig"/>
       </table>
       <view xmi:id="_YNDvwHhdEey9csXxVoFLvA" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_c9c-0HhsEey9csXxVoFLvA" name="sign" label="Sign" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_G-is8HhrEey9csXxVoFLvA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -537,6 +563,7 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_c9mv0HhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_c9n98HhsEey9csXxVoFLvA" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
         </components>
+        <components xsi:type="ui:DataField" xmi:id="_137hIIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_0r82MIBIEeyOJNY1vpBkig" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
   </elements>
@@ -546,6 +573,9 @@
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="___t5oHhqEey9csXxVoFLvA" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="___t5oHhqEey9csXxVoFLvA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="___zZMHhqEey9csXxVoFLvA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_scVwcIBIEeyOJNY1vpBkig" name="supernatural" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_scVwcIBIEeyOJNY1vpBkig" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_scbQAIBIEeyOJNY1vpBkig"/>
     </attributes>
     <mapping xmi:id="_WZncMHhdEey9csXxVoFLvA" target="_WZmOEHhdEey9csXxVoFLvA"/>
     <form xmi:id="_WZzCYHhdEey9csXxVoFLvA" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -557,9 +587,11 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_c-GfEHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_KQE6IFDiEey0iLlaD0x8pw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_c-IUQHhsEey9csXxVoFLvA" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_x95vQHhrEey9csXxVoFLvA"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_14HHUIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_scVwcIBIEeyOJNY1vpBkig" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_WZ364HhdEey9csXxVoFLvA" name="Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_c90yQHhsEey9csXxVoFLvA" name="sign" label="Sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="___t5oHhqEey9csXxVoFLvA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_14JjkIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" visible="true" sort="NONE" dataFeature="_scVwcIBIEeyOJNY1vpBkig"/>
     </table>
     <view xmi:id="_WZti0HhdEey9csXxVoFLvA" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_c9xu8HhsEey9csXxVoFLvA" name="sign" label="Sign" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="___t5oHhqEey9csXxVoFLvA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -570,10 +602,11 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_c98uEHhsEey9csXxVoFLvA" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_KQE6IFDiEey0iLlaD0x8pw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_c9-jQHhsEey9csXxVoFLvA" name="signs" label="Signs" iconName="dialpad" visible="true" sort="NONE" dataFeature="_x95vQHhrEey9csXxVoFLvA"/>
       </components>
+      <components xsi:type="ui:DataField" xmi:id="_14ErEIBIEeyOJNY1vpBkig" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_scVwcIBIEeyOJNY1vpBkig" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_F_pqgHhlEey9csXxVoFLvA" name="CreateCreatureInput" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0508kHhlEey9csXxVoFLvA" lower="0" upper="-1" target="_YM5XsHhdEey9csXxVoFLvA" name="signs" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0508kHhlEey9csXxVoFLvA" lower="0" upper="-1" target="_YM5XsHhdEey9csXxVoFLvA" name="signs" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="OperationInputSelectionTest::Sign!filter(s | not s.supernatural)" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="DERIVED" getterExpression="">
       <inherited xmi:id="_053Y0HhlEey9csXxVoFLvA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_OCopgHhlEey9csXxVoFLvA" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" getterExpression="" identifier="false" memberType="TRANSIENT">
