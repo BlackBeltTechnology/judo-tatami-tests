@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" metaVersion="1.1.0.20220125_092550_53412789_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" metaVersion="1.1.0-SNAPSHOT" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -225,19 +225,19 @@
     </attributes>
     <mapping xmi:id="_iyB6wORqEeuSU8xLq1yYbw" target="_ix-3cORqEeuSU8xLq1yYbw"/>
     <operations xmi:id="_OBzmQE7oEeycO-gUAWxcVg" name="createCreature" customImplementation="false" body="&#xA;var OperationInputSelectionTest::Creature newCreature = new OperationInputSelectionTest::Creature(name = input.name, id = input.id, planet = this, punished = 0, rewarded = 0);&#xA;this.creatures += newCreature;&#xA;&#xA;for (sign in input.signs) {&#xA;&#x9;(mutable sign).creatures += newCreature&#xA;}&#xA;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_E39TkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_E39TkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_OB00YE7oEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_ZOeTAE7oEeycO-gUAWxcVg" name="rewardCreature" customImplementation="false" body="(mutable input).rewarded = input.rewarded + 1" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_7U4OEHhdEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_7U4OEHhdEey9csXxVoFLvA" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_ZOgvQE7oEeycO-gUAWxcVg"/>
     </operations>
-    <operations xmi:id="_PEzkgHfeEeyGNO8bN7TFmg" name="punishCreature" customImplementation="false" body="(mutable input).punished = input.punished + 1" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_SxaZIHfeEeyGNO8bN7TFmg" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_PEzkgHfeEeyGNO8bN7TFmg" name="punishCreature" customImplementation="false" body="(mutable input).punished = input.punished + 1;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_SxaZIHfeEeyGNO8bN7TFmg" lower="1" upper="1" target="_rI5J0E7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_PFC1EHfeEeyGNO8bN7TFmg"/>
     </operations>
-    <operations xmi:id="_d1p_4E7wEeycO-gUAWxcVg" name="sendASign" customImplementation="false" body="&#xA;for (c in input.creatures) {&#xA;&#x9;var OperationInputSelectionTest::types::Integer signs = (mutable c).signs + 1;&#xA;&#x9;(mutable c).signs = signs;&#xA;}&#xA;&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_BSOxwHhoEey9csXxVoFLvA" lower="1" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_d1p_4E7wEeycO-gUAWxcVg" name="sendASign" customImplementation="false" body="&#xA;if (input!isDefined()) {&#xA;&#x9;for (c in this.creatures) {&#xA;&#x9;&#x9;(mutable c).signs = c.signs + 1;&#xA;&#x9;&#x9;(mutable input).creatures += c;&#xA;&#x9;}&#xA;} else {&#xA;&#x9;var OperationInputSelectionTest::types::Integer n = OperationInputSelectionTest::Sign!count();&#xA;&#x9;var OperationInputSelectionTest::Sign s = new OperationInputSelectionTest::Sign(sign = n!asString() + &quot; Butterflies&quot;, supernatural = false);&#xA;&#x9;for (c in this.creatures) {&#xA;&#x9;&#x9;(mutable c).signs = c.signs + 1;&#xA;&#x9;&#x9;s.creatures += c;&#xA;&#x9;}&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_BSOxwHhoEey9csXxVoFLvA" lower="0" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_d1p_4k7wEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_FEJDgHhwEey9csXxVoFLvA" name="init" customImplementation="false" body="var OperationInputSelectionTest::Planet p1 = new OperationInputSelectionTest::Planet(name = &quot;Mercuury&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p2 = new OperationInputSelectionTest::Planet(name = &quot;Venus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p3 = new OperationInputSelectionTest::Planet(name = &quot;Earth&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p4 = new OperationInputSelectionTest::Planet(name = &quot;Mars&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p5 = new OperationInputSelectionTest::Planet(name = &quot;Jupiter&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p6 = new OperationInputSelectionTest::Planet(name = &quot;Saturn&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p7 = new OperationInputSelectionTest::Planet(name = &quot;Uranus&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p8 = new OperationInputSelectionTest::Planet(name = &quot;Neptune&quot;, habitable = true, peaceful = true)&#xA;var OperationInputSelectionTest::Planet p9 = new OperationInputSelectionTest::Planet(name = &quot;Pluto&quot;, habitable = true, peaceful = true)&#xA;&#xA;var OperationInputSelectionTest::Creature c1 = new OperationInputSelectionTest::Creature(name = &quot;Unicorn&quot;, id = 1, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c2 = new OperationInputSelectionTest::Creature(name = &quot;Gnome&quot;, id = 2, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c3 = new OperationInputSelectionTest::Creature(name = &quot;Fairy&quot;, id = 3, rewarded = 0, punished = 0, signs = 0)&#xA;var OperationInputSelectionTest::Creature c4 = new OperationInputSelectionTest::Creature(name = &quot;Mermaid&quot;, id = 4, rewarded = 0, punished = 0, signs = 0)&#xA;&#xA;p6.creatures += c3&#xA;p6.creatures += c4&#xA;p2.creatures += c1&#xA;p2.creatures += c2&#xA;&#xA;var OperationInputSelectionTest::Sign s1 = new OperationInputSelectionTest::Sign(sign = &quot;burning bush&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s2 = new OperationInputSelectionTest::Sign(sign = &quot;shooting star&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s3 = new OperationInputSelectionTest::Sign(sign = &quot;voices&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s4 = new OperationInputSelectionTest::Sign(sign = &quot;dreams&quot;, supernatural = false)&#xA;var OperationInputSelectionTest::Sign s5 = new OperationInputSelectionTest::Sign(sign = &quot;ghost&quot;, supernatural = true)&#xA;var OperationInputSelectionTest::Sign s6 = new OperationInputSelectionTest::Sign(sign = &quot;talking animals&quot;, supernatural = true)&#xA;&#xA;new OperationInputSelectionTest::Creature(name = &quot;Wanderer&quot;, id = 100, rewarded = 0, punished = 0, signs = 0)&#xA;new OperationInputSelectionTest::Creature(name = &quot;Explorer&quot;, id = 101, rewarded = 0, punished = 0, signs = 0)&#xA;new OperationInputSelectionTest::Creature(name = &quot;Traveler&quot;, id = 102, rewarded = 0, punished = 0, signs = 0)&#xA;&#xA;&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
@@ -315,16 +315,16 @@
       <inherited xmi:id="_x98ykHhrEey9csXxVoFLvA"/>
     </attributes>
     <mapping xmi:id="_8UYQUE7pEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
-    <operations xmi:id="_PnI6cE7qEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="//todo" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_3dJM4E7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+    <operations xmi:id="_PnI6cE7qEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="var OperationInputSelectionTest::Sign sign = new OperationInputSelectionTest::Sign(sign = &quot;lights&quot;, supernatural = true);&#xA;&#xA;if (this.planet!isDefined()) {&#xA;&#x9;this.planet.sendASign(sign);&#xA;} else {&#xA;&#x9;sign.creatures += this;&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_3dJM4E7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_PnKvoE7qEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_S_R68E7qEeycO-gUAWxcVg" name="hateGod" customImplementation="false" body="return new OperationInputSelectionTest::View::Message(message = &quot;I hate you, God!&quot;);" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <output xmi:id="_wojlkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+      <output xmi:id="_wojlkE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_S_TwIE7qEeycO-gUAWxcVg"/>
     </operations>
     <operations xmi:id="_UsUrkE7qEeycO-gUAWxcVg" name="loveGod" customImplementation="false" body="return new  OperationInputSelectionTest::View::Message(message = &quot;I love you, God!&quot;);" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <output xmi:id="_yzSXwE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+      <output xmi:id="_yzSXwE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_UsWgwE7qEeycO-gUAWxcVg"/>
     </operations>
     <form xmi:id="_8UlEoE7pEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -410,11 +410,11 @@
         <inherited xmi:id="_ObTZcHhrEey9csXxVoFLvA"/>
       </operations>
       <operations xmi:id="_ObPIAnhrEey9csXxVoFLvA" name="sendASign" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="sendASign" initializer="false">
-        <input xmi:id="_ObRkQHhrEey9csXxVoFLvA" lower="1" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="DERIVED" rangeExpression="OperationInputSelectionTest::Sign!filter(s | s.supernatural)"/>
+        <input xmi:id="_ObRkQHhrEey9csXxVoFLvA" lower="0" upper="1" target="_YM5XsHhdEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="DERIVED" rangeExpression="OperationInputSelectionTest::Sign!filter(s | s.supernatural)"/>
         <inherited xmi:id="_ObQ9MHhrEey9csXxVoFLvA"/>
       </operations>
       <operations xmi:id="_ObVOonhrEey9csXxVoFLvA" name="createCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createCreature" initializer="false">
-        <input xmi:id="_ObY5AHhrEey9csXxVoFLvA" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_ObY5AHhrEey9csXxVoFLvA" lower="1" upper="1" target="_F_pqgHhlEey9csXxVoFLvA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_ObYR8HhrEey9csXxVoFLvA"/>
       </operations>
       <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -443,9 +443,9 @@
         <components xsi:type="ui:Group" xmi:id="_GPc6IFDeEey-DYXjl_ShsA" name="group" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" featuredActions="4">
             <actions xmi:id="_c9MgIHhsEey9csXxVoFLvA" name="createCreature" label="CreateCreature" iconName="unicorn-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
-            <actions xmi:id="_c9LSAHhsEey9csXxVoFLvA" name="punishCreature" label="PunishCreature" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
+            <actions xmi:id="_c9LSAHhsEey9csXxVoFLvA" name="punishCreature" label="PunishCreature" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature" confirmationMessage="Are your sure you want to punish this creature? :(" confirmationType="MANDATORY"/>
             <actions xmi:id="_c9Kq8HhsEey9csXxVoFLvA" name="sendASign" label="SendASign" iconName="weather-hazy" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="sendASign"/>
-            <actions xmi:id="_c9KD4HhsEey9csXxVoFLvA" name="rewardCreature" label="RewardCreature" iconName="shimmer" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
+            <actions xmi:id="_c9KD4HhsEey9csXxVoFLvA" name="rewardCreature" label="RewardCreature" iconName="sparkles" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
           </components>
         </components>
         <components xsi:type="ui:Group" xmi:id="_N3sd4FDeEey-DYXjl_ShsA" name="group_2" layout="HORIZONTAL" horizontal="CENTER" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -487,15 +487,15 @@
       </attributes>
       <mapping xmi:id="_rJNS4E7rEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
       <operations xmi:id="_TcB2cE7sEeycO-gUAWxcVg" name="loveGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="loveGod" initializer="false">
-        <output xmi:id="_gqzvcE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <output xmi:id="_gqzvcE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_TcCdgE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_TcDroE7sEeycO-gUAWxcVg" name="hateGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="hateGod" initializer="false">
-        <output xmi:id="_lvCeUE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <output xmi:id="_lvCeUE7tEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_TcESsE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_TcE5wk7sEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="talkToGod" initializer="false">
-        <input xmi:id="_6P6PcE7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <input xmi:id="_6P6PcE7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_TcFg0E7sEeycO-gUAWxcVg"/>
       </operations>
       <form xmi:id="_rJEI8E7rEeycO-gUAWxcVg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -606,7 +606,7 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_F_pqgHhlEey9csXxVoFLvA" name="CreateCreatureInput" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0508kHhlEey9csXxVoFLvA" lower="0" upper="-1" target="_YM5XsHhdEey9csXxVoFLvA" name="signs" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_0508kHhlEey9csXxVoFLvA" lower="0" upper="-1" target="_YM5XsHhdEey9csXxVoFLvA" name="signs" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="OperationInputSelectionTest::Sign!filter(s | not s.supernatural)" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="DERIVED" getterExpression="">
       <inherited xmi:id="_053Y0HhlEey9csXxVoFLvA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_OCopgHhlEey9csXxVoFLvA" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" getterExpression="" identifier="false" memberType="TRANSIENT">
