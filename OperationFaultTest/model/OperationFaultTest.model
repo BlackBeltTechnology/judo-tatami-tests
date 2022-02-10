@@ -210,6 +210,10 @@
       <output xmi:id="_8g4lkIohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
       <inherited xmi:id="_z6JZEIn8EeyPEMBdJwa8mw"/>
     </operations>
+    <operations xmi:id="_06YeEIqsEeyPEMBdJwa8mw" name="bang" customImplementation="false" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <faults xmi:id="_839_sIqsEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <inherited xmi:id="_06ZFIIqsEeyPEMBdJwa8mw"/>
+    </operations>
     <form xmi:id="_uTsukOOjEeuTFeBuQgBSDg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
@@ -243,11 +247,15 @@
         <inherited xmi:id="_llYS8In8EeyPEMBdJwa8mw"/>
       </operations>
       <operations xmi:id="_BFgAEIn9EeyPEMBdJwa8mw" name="createChaosForInstance" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createChaosForInstance" initializer="false">
-        <faults xmi:id="_BFgnIYn9EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <faults xmi:id="_BFgnIon9EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_x4Kz0Iq4Eeyhg5PPQAbzgA" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <input xmi:id="_OpAy8In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <output xmi:id="_4vZQ8IohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
         <inherited xmi:id="_BFgnIIn9EeyPEMBdJwa8mw"/>
+      </operations>
+      <operations xmi:id="_Czx20IqtEeyPEMBdJwa8mw" name="bang" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="bang" initializer="false">
+        <faults xmi:id="_Czx20oqtEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <inherited xmi:id="_Czx20YqtEeyPEMBdJwa8mw"/>
       </operations>
       <form xmi:id="_YTwP0E7rEeycO-gUAWxcVg" name="Form" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="atom-variant" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>

@@ -122,6 +122,8 @@
             <artifactId>OperationFaultTest</artifactId>
             <version>${project.version}</version>
             <classifier>sdk-internal</classifier>
+            <type>jar</type>
+            <scope>compile</scope>
         </dependency>
 
         <dependency>
@@ -129,6 +131,8 @@
             <artifactId>OperationFaultTest</artifactId>
             <version>${project.version}</version>
             <classifier>sdk</classifier>
+            <type>jar</type>
+            <scope>compile</scope>
         </dependency>
 
         <dependency>
