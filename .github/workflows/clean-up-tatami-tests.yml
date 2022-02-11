@@ -1,0 +1,37 @@
+name: Clean up tatami-tests.judo.technology
+on:
+  #schedule:
+  #  - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  cleanupTatami-tests:
+    runs-on: judong
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+    - name: Copy shell config to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: "${{ github.workspace }}/.github/workflows/cleanup-image.sh"
+        remote: "/opt/judo/cleanup-image.sh"
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+    - name: chmod update script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/cleanup-image.sh
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/cleanup-image.sh
