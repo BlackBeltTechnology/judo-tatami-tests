@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationFaultTest" metaVersion="$VERSION_PLACEHOLDER$" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationFaultTest" metaVersion="1.1.0.20220208_205625_7d624d23_develop" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -203,16 +203,19 @@
       <inherited xmi:id="_vBisAOOjEeuTFeBuQgBSDg"/>
     </attributes>
     <mapping xmi:id="_uTesIOOjEeuTFeBuQgBSDg" target="_uTdeAOOjEeuTFeBuQgBSDg"/>
-    <operations xmi:id="_z6IyAIn8EeyPEMBdJwa8mw" name="createChaosForInstance" customImplementation="false" body="// Custom implemetation&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+    <operations xmi:id="_z6IyAIn8EeyPEMBdJwa8mw" name="createChaosForInstance" customImplementation="true" body="// Custom implemetation&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
       <faults xmi:id="_30ThgIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <faults xmi:id="_6DpG4In8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <input xmi:id="_LxcI4In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <output xmi:id="_8g4lkIohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
       <inherited xmi:id="_z6JZEIn8EeyPEMBdJwa8mw"/>
     </operations>
-    <operations xmi:id="_06YeEIqsEeyPEMBdJwa8mw" name="bang" customImplementation="false" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+    <operations xmi:id="_06YeEIqsEeyPEMBdJwa8mw" name="bang" customImplementation="true" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
       <faults xmi:id="_839_sIqsEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
       <inherited xmi:id="_06ZFIIqsEeyPEMBdJwa8mw"/>
+    </operations>
+    <operations xmi:id="_9c3dQI2xEey4hK1LuEtkNQ" name="init" customImplementation="false" body="var OperationFaultTest::Chaos chaos = new OperationFaultTest::Chaos(name = &quot;Main Reason of Galaxy&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <inherited xmi:id="_9c4rYI2xEey4hK1LuEtkNQ"/>
     </operations>
     <form xmi:id="_uTsukOOjEeuTFeBuQgBSDg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
@@ -236,10 +239,7 @@
         <inherited xmi:id="_YT8dEE7rEeycO-gUAWxcVg"/>
       </attributes>
       <mapping xmi:id="_YT5ZwE7rEeycO-gUAWxcVg" target="_uTdeAOOjEeuTFeBuQgBSDg"/>
-      <operations xmi:id="_Wm2EgFgfEeywzMJkJsfjFQ" name="init" customImplementation="false" body="var OperationFaultTest::Chaos chaos = new OperationFaultTest::Chaos(name = &quot;Main Reason of Galaxy&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
-        <inherited xmi:id="_Wm2EgVgfEeywzMJkJsfjFQ"/>
-      </operations>
-      <operations xmi:id="_llXr4In8EeyPEMBdJwa8mw" name="createStaticChaos" customImplementation="false" body="// Custom implementation" stateful="true" operationType="STATIC" binding="" initializer="false">
+      <operations xmi:id="_llXr4In8EeyPEMBdJwa8mw" name="createStaticChaos" customImplementation="true" body="// Custom implementation" stateful="true" operationType="STATIC" binding="" initializer="false">
         <faults xmi:id="_mxKJkIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <faults xmi:id="_plnOMIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
         <input xmi:id="_IVZf0In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
@@ -270,9 +270,10 @@
       <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="BOTH" row="6" fit="LOOSE">
           <components xsi:type="ui:DataField" xmi:id="_iLUU8In-EeyPEMBdJwa8mw" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-          <components xsi:type="ui:Group" xmi:id="_oduuMIn-EeyPEMBdJwa8mw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:Group" xmi:id="_oduuMIn-EeyPEMBdJwa8mw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:OperationForm" xmi:id="_qCwyUIn-EeyPEMBdJwa8mw" name="createChaosForInstance" label="CreateChaosForInstance" iconName="flash" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createChaosForInstance"/>
             <components xsi:type="ui:OperationForm" xmi:id="_qCyAcIn-EeyPEMBdJwa8mw" name="createStaticChaos" label="CreateStaticChaos" iconName="theme-light-dark" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticChaos"/>
+            <components xsi:type="ui:OperationForm" xmi:id="_oOF1kI21Eey4hK1LuEtkNQ" name="bang" label="Bang" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="bang"/>
           </components>
         </components>
       </view>

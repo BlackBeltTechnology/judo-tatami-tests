@@ -49,7 +49,21 @@
                         <Judo-Models>name=${modelName}</Judo-Models>
                         <Include-Resource>
                           {maven-resources},
-                          target/classes
+                            model/OperationFaultTest-esm.model=target/classes/model/OperationFaultTest-esm.model,
+                            model/OperationFaultTest-psm.model=target/classes/model/OperationFaultTest-psm.model,
+                            model/OperationFaultTest-psm2measure.model=target/classes/model/OperationFaultTest-psm2measure.model,
+                            model/OperationFaultTest-measure.model=target/classes/model/OperationFaultTest-measure.model,
+                            model/OperationFaultTest-psm2asm.model=target/classes/model/OperationFaultTest-psm2asm.model,
+                            model/OperationFaultTest-asm.model=target/classes/model/OperationFaultTest-asm.model,
+                            model/OperationFaultTest-asm2rdbms_hsqldb.model=target/classes/model/OperationFaultTest-asm2rdbms_hsqldb.model,
+                            model/OperationFaultTest-rdbms_hsqldb.model=target/classes/model/OperationFaultTest-rdbms_hsqldb.model,
+                            model/OperationFaultTest-asm2openapi.model=target/classes/model/OperationFaultTest-asm2openapi.model,
+                            model/OperationFaultTest-openapi.model=target/classes/model/OperationFaultTest-openapi.model,
+                            model/OperationFaultTest-asm2keycloak.model=target/classes/model/OperationFaultTest-asm2keycloak.model,
+                            model/OperationFaultTest-keycloak.model=target/classes/model/OperationFaultTest-keycloak.model,
+                            model/OperationFaultTest-script.model=target/classes/model/OperationFaultTest-script.model,
+                            model/OperationFaultTest-expression.model=target/classes/model/OperationFaultTest-expression.model,
+                            model/OperationFaultTest-liquibase_hsqldb.changelog.xml=target/classes/model/OperationFaultTest-liquibase_hsqldb.changelog.xml
                         </Include-Resource>
                     </instructions>
                 </configuration>

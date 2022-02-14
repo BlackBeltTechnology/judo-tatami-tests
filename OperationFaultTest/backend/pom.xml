@@ -39,9 +39,6 @@
                         <Bundle-SymbolicName>${project.groupId}.${project.artifactId}</Bundle-SymbolicName>
                         <Import-Package>
                             !lombok,
-                            sdk.operationfaulttest.*;resolution:=optional,
-                            operation.operationfaulttest.*;resolution:=optional,
-                            operation.operationfaulttest.view.*;resolution:=optional,
                             *
                         </Import-Package>
                         <!--
@@ -49,9 +46,11 @@
                             sdk.operationfaulttest.*,
                             operation.operationfaulttest.*,
                             operation.operationfaulttest.view.*
-                        </DynamicImport-Package>
+                        </DynamicImport-Package
                         -->
+                        <!--
                         <Export-Package>hu.blackbelt.judo.tatami.itests.operationfaulttest.operations.*</Export-Package>
+                        -->
                     </instructions>
                 </configuration>
                 <executions>
@@ -118,6 +117,13 @@
         </dependency>
 
         <dependency>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-dispatcher-api</artifactId>
+            <version>${judo-dispatcher-api-version}</version>
+        </dependency>
+
+        <!--
+        <dependency>
             <groupId>hu.blackbelt.judo.tatami.itests</groupId>
             <artifactId>OperationFaultTest</artifactId>
             <version>${project.version}</version>
@@ -125,13 +131,19 @@
             <type>jar</type>
             <scope>compile</scope>
         </dependency>
-
         <dependency>
             <groupId>hu.blackbelt.judo.tatami.itests</groupId>
             <artifactId>OperationFaultTest</artifactId>
             <version>${project.version}</version>
             <classifier>sdk</classifier>
             <type>jar</type>
+            <scope>compile</scope>
+        </dependency>
+        -->
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+            <artifactId>OperationFaultTestSDK</artifactId>
+            <version>${project.version}</version>
             <scope>compile</scope>
         </dependency>
 

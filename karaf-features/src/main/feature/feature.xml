@@ -146,7 +146,13 @@
 
     <feature name="tatami-tests-OperationFaultTest" version="${project.version}" description="OperationFaultTest" install="false">
         <feature>tatami-tests-prototype</feature>
+
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTest/${OperationFaultTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTest/${OperationFaultTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTest/${OperationFaultTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTest/${OperationFaultTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTest/${OperationFaultTest-version}/jar/script2operation</bundle>
+
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTestBackend/${OperationFaultTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTestFrontendActor/${OperationFaultTest-version}</bundle>
     </feature>
