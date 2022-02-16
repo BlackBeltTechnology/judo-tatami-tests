@@ -478,7 +478,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -548,7 +548,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_YM5XsHhdEey9csXxVoFLvA" name="Sign" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_HsmFwHhrEey9csXxVoFLvA" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_9zy0oHhqEey9csXxVoFLvA" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_HsmFwHhrEey9csXxVoFLvA" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" binding="_9zy0oHhqEey9csXxVoFLvA" getterExpression="">
         <inherited xmi:id="_HspJEHhrEey9csXxVoFLvA"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_G-is8HhrEey9csXxVoFLvA" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="___t5oHhqEey9csXxVoFLvA" getterExpression="" identifier="false" memberType="MAPPED">
@@ -588,7 +588,7 @@
         <inherited xmi:id="_yr-fEIqnEey6jPmh4cDl3w"/>
       </relations>
       <form xmi:id="_uewQsIqnEey6jPmh4cDl3w" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_6IllIIqoEey6jPmh4cDl3w" name="signs" label="Signs" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yr60sIqnEey6jPmh4cDl3w" targetDefinedTabular="false"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_6IllIIqoEey6jPmh4cDl3w" name="signs" label="Signs" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yr60sIqnEey6jPmh4cDl3w" targetDefinedTabular="true"/>
       </form>
       <table xmi:id="_ue4MgIqnEey6jPmh4cDl3w" name="Table" label="Signs" iconName="routes"/>
       <view xmi:id="_uent0IqnEey6jPmh4cDl3w" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -597,7 +597,7 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_WZmOEHhdEey9csXxVoFLvA" name="Sign" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_9zy0oHhqEey9csXxVoFLvA" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_9zy0oHhqEey9csXxVoFLvA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_9zy0oHhqEey9csXxVoFLvA" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_9zy0oHhqEey9csXxVoFLvA" getterExpression="">
       <inherited xmi:id="_9z3GEHhqEey9csXxVoFLvA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="___t5oHhqEey9csXxVoFLvA" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="___t5oHhqEey9csXxVoFLvA" getterExpression="" identifier="false" memberType="STORED">
