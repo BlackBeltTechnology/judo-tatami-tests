@@ -137,6 +137,13 @@
 		<bundle>mvn:hu.blackbelt.judo.tatami.itests/CRMFrontendUser/${CRM-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-MultiPrincipalTest" version="${project.version}" description="MultiPrincipalTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/MultiPrincipalTest/${MultiPrincipalTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/MultiPrincipalTestFrontendAdmin/${MultiPrincipalTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/MultiPrincipalTestFrontendUser/${MultiPrincipalTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-TutorialTest" version="${project.version}" description="TutorialTest" install="false">
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/TutorialTest/${TutorialTest-version}</bundle>
@@ -174,6 +181,8 @@
 	    <feature>tatami-tests-SimpleOrderManagement</feature>
 	    <feature>tatami-tests-TutorialTest</feature>
 	    <feature>tatami-tests-CRM</feature>
+        <feature>tatami-tests-MultiPrincipalTest</feature>
+        <feature>tatami-tests-OperationInputSelectionTest</feature>
 	    <feature>tatami-tests-AuthenticationTest</feature>
     </feature>
 
