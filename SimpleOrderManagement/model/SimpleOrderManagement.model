@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_lU4OAFnGEeyAeNnEI42Omw" name="SimpleOrderManagement" metaVersion="1.1.0.20211206_195025_44749029_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_lU4OAFnGEeyAeNnEI42Omw" name="SimpleOrderManagement" metaVersion="1.1.0-SNAPSHOT" advanced="true">
   <elements xsi:type="namespace:Package" xmi:id="_lU4OAVnGEeyAeNnEI42Omw" name="types">
     <elements xsi:type="type:StringType" xmi:id="_lU4OAlnGEeyAeNnEI42Omw" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_lU4OA1nGEeyAeNnEI42Omw" name="Long" precision="18"/>
@@ -512,7 +512,7 @@
     </attributes>
     <mapping xmi:id="_JtTEkFqjEeyr1rjBvgyGCg" target="_luNi4FqpEeyr1rjBvgyGCg"/>
     <operations xmi:id="_yD0bMFqJEeyr1rjBvgyGCg" name="registerNewUser" customImplementation="false" body="if (SimpleOrderManagement::User!filter(c | c.email == input.email)!empty()) {&#xA;&#x9;&#xA;&#x9;// Important note: to create managed user in Keycloak the mapped pricnipal have to be used&#xA;    // for creating user&#xA;&#x9;var SimpleOrderManagement::User customer = new SimpleOrderManagement::CustomerPrincipal(&#xA;&#x9;&#x9;name = input.name, &#xA;&#x9;&#x9;email = input.email,&#xA;&#x9;&#x9;gender = input.gender&#xA;&#x9;);&#xA;&#x9;&#xA;&#x9;var SimpleOrderManagement::Address defaultAddress = new SimpleOrderManagement::Address(&#xA;&#x9;&#x9;country = mutable input.country,&#xA;&#x9;&#x9;postalCode = input.postalCode,&#xA;&#x9;&#x9;city = input.city,&#xA;&#x9;&#x9;addressLine1 = input.addressLine1,&#xA;&#x9;&#x9;addressLine2 = input.addressLine2&#xA;&#x9;)&#x9;&#xA;&#x9;customer.addresses += defaultAddress;&#x9;&#xA;}&#xA;&#xA;// TODO: Throw error&#xA;&#xA;" stateful="true" operationType="STATIC" binding="registerNewUser" initializer="false">
-      <input xmi:id="_4bThsFqJEeyr1rjBvgyGCg" lower="1" upper="1" target="_oZUEwFqJEeyr1rjBvgyGCg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_4bThsFqJEeyr1rjBvgyGCg" lower="1" upper="1" target="_oZUEwFqJEeyr1rjBvgyGCg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_yD1CQFqJEeyr1rjBvgyGCg"/>
     </operations>
     <form xmi:id="_jplRIFqHEeyr1rjBvgyGCg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
@@ -527,31 +527,30 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_oZUEwFqJEeyr1rjBvgyGCg" name="NewUser" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_vK2FIFqYEeyr1rjBvgyGCg" lower="1" upper="1" target="_RBzN8FqYEeyr1rjBvgyGCg" name="country" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_8I2aUFthEeyvnsN64-l89Q" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_vK2FIFqYEeyr1rjBvgyGCg" lower="1" upper="1" target="_RBzN8FqYEeyr1rjBvgyGCg" name="country" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
       <inherited xmi:id="_vK3TQFqYEeyr1rjBvgyGCg"/>
     </relations>
-    <attributes xsi:type="structure:DataMember" xmi:id="_qShCEFqJEeyr1rjBvgyGCg" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_DlMskFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_qShCEFqJEeyr1rjBvgyGCg" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_qSiQMFqJEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_r2TJAFqJEeyr1rjBvgyGCg" name="email" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_Q5MSMFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_r2TJAFqJEeyr1rjBvgyGCg" name="email" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_r2TwEFqJEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_kp1MMFqSEeyr1rjBvgyGCg" name="gender" dataType="_dCvfAFqSEeyr1rjBvgyGCg" required="true" defaultExpression="" binding="_UZHVsFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_kp1MMFqSEeyr1rjBvgyGCg" name="gender" dataType="_dCvfAFqSEeyr1rjBvgyGCg" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_kp2aUFqSEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_8aF4MFqZEeyr1rjBvgyGCg" name="city" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_WZi8YFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_8aF4MFqZEeyr1rjBvgyGCg" name="city" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_8aHGUFqZEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="__hOBMFqZEeyr1rjBvgyGCg" name="postalCode" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_X33UgFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="__hOBMFqZEeyr1rjBvgyGCg" name="postalCode" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="__hOoQFqZEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_SKoMUFqaEeyr1rjBvgyGCg" name="addressLine1" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_Z0TMAFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_SKoMUFqaEeyr1rjBvgyGCg" name="addressLine1" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_SKpacFqaEeyr1rjBvgyGCg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_Tj-k4FqaEeyr1rjBvgyGCg" name="addressLine2" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_b3_iEFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_Tj-k4FqaEeyr1rjBvgyGCg" name="addressLine2" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
       <inherited xmi:id="_Tj_L8FqaEeyr1rjBvgyGCg"/>
     </attributes>
-    <mapping xmi:id="_gLPf8FthEeyvnsN64-l89Q" target="_8KPW4FtgEeyvnsN64-l89Q"/>
     <form xmi:id="_oZV59VqJEeyr1rjBvgyGCg" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_RRXMkFqbEeyr1rjBvgyGCg" name="address" label="Address" iconName="map_marker" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:TabularReferenceField" xmi:id="_dBCVMFqaEeyr1rjBvgyGCg" name="country" label="Country" iconName="earth" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_vK2FIFqYEeyr1rjBvgyGCg" targetDefinedTabular="true">
@@ -712,13 +711,12 @@
     <view xmi:id="__tPpMFrUEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_H_5xAFrXEeyvnsN64-l89Q" name="CreateOrderDTO" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5dKq4FrXEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="shippingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_c9BJEFtkEeyvnsN64-l89Q" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_5dKq4FrXEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="shippingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
       <inherited xmi:id="_5dR_oFrXEeyvnsN64-l89Q"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EmBZMFrZEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="billingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Z0fR4FtkEeyvnsN64-l89Q" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EmBZMFrZEeyvnsN64-l89Q" lower="1" upper="1" target="_nQ-dwFx4EeyMVNwM9F5b5Q" name="billingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
       <inherited xmi:id="_EmCnUFrZEeyvnsN64-l89Q"/>
     </relations>
-    <mapping xmi:id="_LnOsgFtlEeyvnsN64-l89Q" target="_UmsXUFtkEeyvnsN64-l89Q"/>
     <form xmi:id="_H__3oFrXEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_XbTDMFszEeyvnsN64-l89Q" name="group" label="Create New Order" iconName="folder_plus" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:TabularReferenceField" xmi:id="_oK3mMFrjEeyvnsN64-l89Q" name="shippingAddress" label="ShippingAddress" iconName="truck" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5dKq4FrXEeyvnsN64-l89Q" targetDefinedTabular="false">
@@ -797,7 +795,7 @@
     </attributes>
     <mapping xmi:id="_AOVjEFrgEeyvnsN64-l89Q" target="_WhYIAFnHEeyr1rjBvgyGCg"/>
     <operations xmi:id="_IVnzQFrgEeyvnsN64-l89Q" name="createNewOrder" customImplementation="false" body="&#xA;var SimpleOrderManagement::Address shippingAddressInput = mutable input.shippingAddress;&#xA;var SimpleOrderManagement::Address billingAddressInput = mutable input.billingAddress;&#xA;&#xA;&#xA;var SimpleOrderManagement::Address shippingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = shippingAddressInput.postalCode,&#xA;&#x9;city = shippingAddressInput.city,&#xA;&#x9;addressLine1 = shippingAddressInput.addressLine1,&#xA;&#x9;addressLine2 = shippingAddressInput.addressLine2,&#xA;&#x9;country = shippingAddressInput.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::Address billingAddressCloned = new SimpleOrderManagement::Address(&#xA;&#x9;postalCode = billingAddressInput.postalCode,&#xA;&#x9;city = billingAddressInput.city,&#xA;&#x9;addressLine1 = billingAddressInput.addressLine1,&#xA;&#x9;addressLine2 = billingAddressInput.addressLine2,&#xA;&#x9;country = billingAddressInput.country&#xA;)&#xA;&#xA;var SimpleOrderManagement::User currentUser = SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any()&#xA;&#xA;var SimpleOrderManagement::Order order = new SimpleOrderManagement::Order(&#xA;&#x9;orderNumber = SimpleOrderManagement::Order!count() + 1,&#xA;&#x9;shippingAddress = shippingAddressCloned,&#xA;&#x9;billingAddress = billingAddressCloned,&#xA;&#x9;customer = currentUser&#xA;)&#xA;" stateful="true" operationType="STATIC" binding="createNewOrder" initializer="false">
-      <input xmi:id="_IVpocFrgEeyvnsN64-l89Q" lower="1" upper="1" target="_H_5xAFrXEeyvnsN64-l89Q" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <input xmi:id="_IVpocFrgEeyvnsN64-l89Q" lower="1" upper="1" target="_H_5xAFrXEeyvnsN64-l89Q" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_IVpBYFrgEeyvnsN64-l89Q"/>
     </operations>
     <form xmi:id="_0eyywFrfEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -829,48 +827,6 @@
         <components xsi:type="ui:OperationForm" xmi:id="_hBeiAFstEeyvnsN64-l89Q" name="createNewOrder" label="Create New Order" iconName="basket" col="4" stretch="VERTICAL" row="1" fit="TIGHT" onBlur="false" operation="createNewOrder"/>
       </components>
     </view>
-  </elements>
-  <elements xsi:type="structure:EntityType" xmi:id="_8KPW4FtgEeyvnsN64-l89Q" name="NewUserTemp" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_8I2aUFthEeyvnsN64-l89Q" lower="1" upper="1" target="_X1yxoFqVEeyr1rjBvgyGCg" name="country" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_8I2aUFthEeyvnsN64-l89Q" getterExpression="">
-      <inherited xmi:id="_8I4PgFthEeyvnsN64-l89Q"/>
-    </relations>
-    <attributes xsi:type="structure:DataMember" xmi:id="_DlMskFthEeyvnsN64-l89Q" name="name" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_DlMskFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_DlN6sFthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_Q5MSMFthEeyvnsN64-l89Q" name="email" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_Q5MSMFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_Q5OHYFthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_UZHVsFthEeyvnsN64-l89Q" name="gender" dataType="_dCvfAFqSEeyr1rjBvgyGCg" required="true" defaultExpression="" binding="_UZHVsFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_UZIj0FthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_WZi8YFthEeyvnsN64-l89Q" name="city" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_WZi8YFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_WZi8YVthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_X33UgFthEeyvnsN64-l89Q" name="postalCode" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_X33UgFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_X34ioFthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_Z0TMAFthEeyvnsN64-l89Q" name="addressLine1" dataType="_lU4OAlnGEeyAeNnEI42Omw" required="true" defaultExpression="" binding="_Z0TMAFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_Z0UaIFthEeyvnsN64-l89Q"/>
-    </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_b3_iEFthEeyvnsN64-l89Q" name="addressLine2" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_b3_iEFthEeyvnsN64-l89Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_b4AwMFthEeyvnsN64-l89Q"/>
-    </attributes>
-    <mapping xmi:id="_8KP98FtgEeyvnsN64-l89Q" target="_8KPW4FtgEeyvnsN64-l89Q"/>
-    <form xmi:id="_8KWroFtgEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_8KYg0FtgEeyvnsN64-l89Q" name="Table"/>
-    <view xmi:id="_8KUPYFtgEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-  </elements>
-  <elements xsi:type="structure:EntityType" xmi:id="_UmsXUFtkEeyvnsN64-l89Q" name="CreateOrderTemp" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Z0fR4FtkEeyvnsN64-l89Q" lower="1" upper="1" target="_n8jlcFnHEeyr1rjBvgyGCg" name="billingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable('ACTOR', 'email')).addresses!any()" rangeExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable('ACTOR', 'email')).addresses" relationKind="ASSOCIATION" memberType="STORED" rangeType="DERIVED" binding="_Z0fR4FtkEeyvnsN64-l89Q" getterExpression="">
-      <inherited xmi:id="_Z0jjUFtkEeyvnsN64-l89Q"/>
-    </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_c9BJEFtkEeyvnsN64-l89Q" lower="1" upper="1" target="_n8jlcFnHEeyr1rjBvgyGCg" name="shippingAddress" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable('ACTOR', 'email')).addresses!any()" rangeExpression="SimpleOrderManagement::User!filter(u | u.email == SimpleOrderManagement::types::String!getVariable('ACTOR', 'email')).addresses" relationKind="ASSOCIATION" memberType="STORED" rangeType="DERIVED" binding="_c9BJEFtkEeyvnsN64-l89Q" getterExpression="">
-      <inherited xmi:id="_c9DlUFtkEeyvnsN64-l89Q"/>
-    </relations>
-    <mapping xmi:id="_UmvaoFtkEeyvnsN64-l89Q" target="_UmsXUFtkEeyvnsN64-l89Q"/>
-    <form xmi:id="_Um39gFtkEeyvnsN64-l89Q" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_Um7A0FtkEeyvnsN64-l89Q" name="Table"/>
-    <view xmi:id="_Um0TIFtkEeyvnsN64-l89Q" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_nQ-dwFx4EeyMVNwM9F5b5Q" name="AddressSelectorDTO" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_nQ-dw1x4EeyMVNwM9F5b5Q" name="addressLine1" dataType="_lU4OAlnGEeyAeNnEI42Omw" defaultExpression="" binding="_1mmLIFqZEeyr1rjBvgyGCg" getterExpression="" identifier="false" memberType="MAPPED">
