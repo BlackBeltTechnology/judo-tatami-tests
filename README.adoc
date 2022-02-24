@@ -43,12 +43,18 @@ To deploy the  SimpleOrderManagement model only with the coresponding version. (
  ./run.sh -i -m SimpleOrderManagement -v 1.0.0.20211214_025522_f75c7a0e_feature_JNG_3383_SimpleOrderManagement
 ```
 
+To find the corresponding version you have to go Actions (In judo-tatami-tests), and there you have to search in the latest workflows where the workflow was run on the develop. Like in this:
+
+image::findCorrespondingVersion.png[]
+
+There you have to click on the Action (in this case Merge pull request #34 etc.) -> Build, test and deploy artifacts and search for Calculate version number. There the Building version is the Corresponding version.
+
 ## How to execute in docker
 
-This sample script is used in test servers. Youn can adapt locally.
+This sample script is used in test servers. You can adapt locally.
 The script accepts the required version as parameter. To operate correctly have to run keycloak.
 
-IMPORTANT: To download the artifatc have to define your github user / access token in the scriopt. (Same as in your `~/.m2/settings.xml`)
+IMPORTANT: To download the artifact have to define your github user / access token in the scriopt. (Same as in your `~/.m2/settings.xml`)
 
 [source, shell]
 ----
