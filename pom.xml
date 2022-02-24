@@ -12,6 +12,9 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
 
+        <judo-dao-api-version>1.0.2.20211104_152509_0c96c4e3_develop</judo-dao-api-version>
+        <judo-dispatcher-api-version>1.0.2.20211021_104251_84f05cf1_develop</judo-dispatcher-api-version>
+        <judo-sdk-common-version>1.0.0.20220111_141417_c3426f5f_develop</judo-sdk-common-version>
         <judo-tatami-version>1.1.0.20220222_214009_01b81a1a_develop</judo-tatami-version>
         <judo-tatami-client-version>1.1.0.20220222_214809_fe0fc744_develop</judo-tatami-client-version>
         <judo-platform-version>2.0.1.20220223_015524_8f8fcede_develop</judo-platform-version>
@@ -41,7 +44,8 @@
 	    <TutorialTest-version>${project.version}</TutorialTest-version>
 	    <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
         <CRM-version>${project.version}</CRM-version>
-        
+        <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
+
     </properties>
 
     <build>
@@ -59,7 +63,115 @@
                     <version>2.8.2</version>
                 </plugin>
 
-            </plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.8.1</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.2.0</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.0.0-M5</version>
+                </plugin>
+
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                	<groupId>org.eclipse.m2e</groupId>
+                	<artifactId>lifecycle-mapping</artifactId>
+                	<version>1.0.0</version>
+                	<configuration>
+                		<lifecycleMappingMetadata>
+                			<pluginExecutions>
+                				<pluginExecution>
+                					<pluginExecutionFilter>
+                						<groupId>
+                							hu.blackbelt.judo.tatami
+                						</groupId>
+                						<artifactId>
+                							judo-tatami-workflow-maven-plugin
+                						</artifactId>
+                						<versionRange>
+                							[1.1.0.20220208_212014_8431adb2_develop,)
+                						</versionRange>
+                						<goals>
+                							<goal>
+                								default-workflow
+                							</goal>
+                						</goals>
+                					</pluginExecutionFilter>
+                					<action>
+                						<ignore></ignore>
+                					</action>
+                				</pluginExecution>
+                				<pluginExecution>
+                					<pluginExecutionFilter>
+                						<groupId>
+                							com.google.code.maven-replacer-plugin
+                						</groupId>
+                						<artifactId>
+                							replacer
+                						</artifactId>
+                						<versionRange>
+                							[1.5.2,)
+                						</versionRange>
+                						<goals>
+                							<goal>replace</goal>
+                						</goals>
+                					</pluginExecutionFilter>
+                					<action>
+                						<ignore></ignore>
+                					</action>
+                				</pluginExecution>
+                				<pluginExecution>
+                					<pluginExecutionFilter>
+                						<groupId>
+                							org.apache.karaf.tooling
+                						</groupId>
+                						<artifactId>
+                							karaf-maven-plugin
+                						</artifactId>
+                						<versionRange>
+                							[4.3.3,)
+                						</versionRange>
+                						<goals>
+                							<goal>assembly</goal>
+                						</goals>
+                					</pluginExecutionFilter>
+                					<action>
+                						<ignore></ignore>
+                					</action>
+                				</pluginExecution>
+                				<pluginExecution>
+                					<pluginExecutionFilter>
+                						<groupId>
+                							org.apache.maven.plugins
+                						</groupId>
+                						<artifactId>
+                							maven-antrun-plugin
+                						</artifactId>
+                						<versionRange>
+                							[1.3,)
+                						</versionRange>
+                						<goals>
+                							<goal>run</goal>
+                						</goals>
+                					</pluginExecutionFilter>
+                					<action>
+                						<ignore></ignore>
+                					</action>
+                				</pluginExecution>
+                			</pluginExecutions>
+                		</lifecycleMappingMetadata>
+                	</configuration>
+                </plugin>
+             </plugins>
         </pluginManagement>
 
         <plugins>
@@ -123,7 +235,7 @@
  		        <module>TutorialTest</module>
  		        <module>CRM</module>
  		        <module>MultiPrincipalTest</module>
-
+                <module>OperationFaultTest</module>
             </modules>
         </profile>
         <profile>
@@ -259,6 +371,7 @@
                     <plugin>
                         <groupId>org.sonatype.plugins</groupId>
                         <artifactId>nexus-staging-maven-plugin</artifactId>
+                        <version>1.6.8</version>
                         <extensions>true</extensions>
                         <configuration>
                             <serverId>ossrh</serverId>
@@ -270,6 +383,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
+                        <version>3.2.1</version>
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
