@@ -235,7 +235,7 @@
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oCPUo1qhEeyr1rjBvgyGCg" name="Table" repPath="#_oCOtkFqhEeyr1rjBvgyGCg" changeId="16f475a5-52aa-4ba2-8a94-39e14a72016b">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_26cpkVqiEeyr1rjBvgyGCg" name="Registration Diagram" repPath="#_26cCgFqiEeyr1rjBvgyGCg" changeId="ef161628-dd58-487a-8a69-ec940e360ed2">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_26cpkVqiEeyr1rjBvgyGCg" name="Registration Diagram" repPath="#_26cCgFqiEeyr1rjBvgyGCg" changeId="c67268c8-6720-4e13-820f-7916fb07e92d">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/SimpleOrderManagement.model#_lU4OAFnGEeyAeNnEI42Omw"/>
       </ownedRepresentationDescriptors>
@@ -5009,7 +5009,7 @@
           <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']"/>
-        <ownedElements xmi:type="diagram:DNodeListElement" uid="_TgmDQVqmEeyr1rjBvgyGCg" name="country : CountryDTO [1..1]" visible="false" tooltipText=" &#xA; Name: country &#xA; Target: SimpleOrderManagement::CountryDTO &#xA; Cardinality: [1..1] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_TgmDQVqmEeyr1rjBvgyGCg" name="country : CountryDTO [1..1]" visible="false" tooltipText=" &#xA; Name: country &#xA; Target: SimpleOrderManagement::CountryDTO &#xA; Cardinality: [1..1] &#xA; Default value: SimpleOrderManagement::Country!filter(c | c.code == &quot;HU&quot;)!any() &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_vK2FIFqYEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_vK2FIFqYEeyr1rjBvgyGCg"/>
           <ownedStyle xmi:type="diagram:Square" uid="_ucKtH1tPEeyvnsN64-l89Q" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_ucKtHVtPEeyvnsN64-l89Q" labelPosition="node">
