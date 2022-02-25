@@ -80,6 +80,23 @@
         </plugins>
     </build>
     <dependencies>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+            <artifactId>OperationFaultTest</artifactId>
+            <version>${project.version}</version>
+            <classifier>sdk-internal</classifier>
+            <type>jar</type>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+            <artifactId>OperationFaultTest</artifactId>
+            <version>${project.version}</version>
+            <classifier>sdk</classifier>
+            <type>jar</type>
+        </dependency>
+
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-sdk-common</artifactId>
