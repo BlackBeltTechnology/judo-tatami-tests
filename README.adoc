@@ -24,7 +24,7 @@ When `-i` parameter is given, it will deploy the given model, but the maven comp
 When `-a` argument provided it passes the given parameter as `-D` parameter for maven
 build.
 
-The KARAF runtime is aggragating all models, partial model (`-m` parameter given) is given only just the selected modules are activated. That means the given version of model (with `-v` parameter) or CI/CD version is used for the models. For given models
+The KARAF runtime is aggregating all models, partial model (`-m` parameter given) is given only just the selected modules are activated. That means the given version of model (with `-v` parameter) or CI/CD version is used for the models. For given models
 the current compiled snapshot version is used, and the given or default version for the rest.
 
 *Example:*
@@ -36,13 +36,13 @@ To deploy a specific version of all models use the following command.
 ```
 
 To compile and deploy ActionGroupTest and UpdateActionTest use the following command.
-It will use SNAPSHOT versions for the given models and latest CI/CD versions for other models. (Technically have to embedd all models to karaf.)
+It will use SNAPSHOT versions for the given models and latest CI/CD versions for other models. (Technically have to embed all models to karaf.)
 
 ```
 ./run.sh -m ActionGroupTest -m UpdateActionTest
 ```
 
-To deploy the  SimpleOrderManagement model only with the coresponding version. (ignore compile, use other modules and give version number), use the following command.
+To deploy the  SimpleOrderManagement model only with the corresponding version. (ignore compile, use other modules and give version number), use the following command.
 
 ```
  ./run.sh -i -m SimpleOrderManagement -v 1.0.0.20211214_025522_f75c7a0e_feature_JNG_3383_SimpleOrderManagement
@@ -272,7 +272,7 @@ The related issues are https://blackbelt.atlassian.net/browse/JNG-2476[JNG-2476]
 This test model was created to test operation's faults pages. This test model includes operations which causes faults. The faults have to be displayed as a dialog with the modeled fault attributes.
 It tests static operation, operation with input and output and without any input and output parameter.
 Select the the given `ChaosEmitter` instance and there
-is operations `createStaticChaos`, `createChaosForInstance` and `bang` which will cause faults from SDK. The spepciality of
+is operations `createStaticChaos`, `createChaosForInstance` and `bang` which will cause faults from SDK. The speciality of
 this model is it have generated SDK where the fault generation is
 implemented.
 
