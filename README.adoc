@@ -24,8 +24,7 @@ When `-i` parameter is given, it will deploy the given model, but the maven comp
 When `-a` argument provided it passes the given parameter as `-D` parameter for maven
 build.
 
-The KARAF runtime is aggregating all models, partial model (`-m` parameter given) is given only just the selected modules are activated. That means the given version of model (with `-v` parameter) or CI/CD version is used for the models. For given models
-the current compiled snapshot version is used, and the given or default version for the rest.
+The KARAF runtime always aggregates all models! Whenever we provide the -m parameter we only tell it to explicitly activate those models.
 
 *Example:*
 
@@ -271,10 +270,11 @@ The related issues are https://blackbelt.atlassian.net/browse/JNG-2476[JNG-2476]
 ### http://localhost:8181/OperationFaultTest/operationfaulttest__actor/[OperationParametersTest]
 This test model was created to test operation's faults pages. This test model includes operations which causes faults. The faults have to be displayed as a dialog with the modeled fault attributes.
 It tests static operation, operation with input and output and without any input and output parameter.
-Select the the given `ChaosEmitter` instance and there
-is operations `createStaticChaos`, `createChaosForInstance` and `bang` which will cause faults from SDK. The speciality of
-this model is it have generated SDK where the fault generation is
-implemented.
+By selecting the given `ChaosEmitter`, we get three options to
+chose from: `createStaticChaos`, `createChaosForInstance` and
+`bang`. Both of these operations throw Faults from the SDK. In this
+particular model, we have a hand-crafted implementation of each
+fault on the SDK level.
 
 
 ### http://localhost:8181/BidirectionalRangeTest/bidirectionalrangetest__actor/#/[SimpleOrderManagement]
