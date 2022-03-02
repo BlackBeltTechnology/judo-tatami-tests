@@ -15,13 +15,17 @@ All of the models are compiled by CI. Karaf and docker image are assembled. The 
 There are two options you can use when running the test models:
 
 ```
-./run.sh [-v target version] [-m <ModelName> ...] [-i]
+./run.sh [-v target version] [-m <ModelName> ...] [-i] [-a <extra maven arg> ...]
 ```
 
-If provided, the `target version`, otherwise the project defined version of the models is used.
-You can also specify the models you wish to deploy by option `-m`. If no models are provided, all models will be deployed.
-When `-i` parameter is given, it will deploy the model, but the maven compile will be ignored. It can be used when you wanna partial build by hand, 
-for example just one frontend actor.
+If provided, the `target version`, otherwise the CI/CD tagged `v` prefixed tag version of models are used.
+You can also specify the models you wish to compile and deploy by option `-m`. If no models are provided, all models will be deployed. 
+When `-i` parameter is given, it will deploy the given model, but the maven compile will be ignored. The `-i` parameter is used for the given models with `-m`. So when no models are selected it is ignored. 
+When `-a` argument provided it passes the given parameter as `-D` parameter for maven
+build.
+
+The KARAF runtime is aggragating all models, partial model (`-m` parameter given) is given only just the selected modules are activated. That means the given version of model (with `-v` parameter) or CI/CD version is used for the models. For given models
+the current compiled snapshot version is used, and the given or default version for the rest.
 
 *Example:*
 
@@ -32,15 +36,23 @@ To deploy a specific version of all models use the following command.
 ```
 
 To compile and deploy ActionGroupTest and UpdateActionTest use the following command.
+It will use SNAPSHOT versions for the given models and latest CI/CD versions for other models. (Technically have to embedd all models to karaf.)
 
 ```
 ./run.sh -m ActionGroupTest -m UpdateActionTest
 ```
 
-To deploy the  SimpleOrderManagement model only with the coresponding version. (ignore compile, use module and give version number), use the following command.
+To deploy the  SimpleOrderManagement model only with the coresponding version. (ignore compile, use other modules and give version number), use the following command.
 
 ```
  ./run.sh -i -m SimpleOrderManagement -v 1.0.0.20211214_025522_f75c7a0e_feature_JNG_3383_SimpleOrderManagement
+```
+
+To compile and deploy the SimpleOrderManagement model only and skip frontend build, use the following command. It can be useful when no frontend rebuild
+is required.
+
+```
+ ./run.sh -a skipFrontend -m SimpleOrderManagement 
 ```
 
 To find the corresponding version you have to go Actions (In judo-tatami-tests), and there you have to search in the latest workflows where the workflow was run on the develop. Like in this:
@@ -255,7 +267,17 @@ The purpose of this test model was to recreate the bug https://blackbelt.atlassi
 This test model was created to test upload and download buttons that represent binary type inputs. It was also used for testing Designer features that allow creating Binary Types and Mime Types.
 The related issues are https://blackbelt.atlassian.net/browse/JNG-2476[JNG-2476] and https://blackbelt.atlassian.net/browse/JNG-3194[JNG-3194].
 
-### SimpleOrderManagement
+
+### http://localhost:8181/OperationFaultTest/operationfaulttest__actor/[OperationParametersTest]
+This test model was created to test operation's faults pages. This test model includes operations which causes faults. The faults have to be displayed as a dialog with the modeled fault attributes.
+It tests static operation, operation with input and output and without any input and output parameter.
+Select the the given `ChaosEmitter` instance and there
+is operations `createStaticChaos`, `createChaosForInstance` and `bang` which will cause faults from SDK. The spepciality of
+this model is it have generated SDK where the fault generation is
+implemented.
+
+
+### http://localhost:8181/BidirectionalRangeTest/bidirectionalrangetest__actor/#/[SimpleOrderManagement]
 This model was created to represents a simple appilcation with registration and very simple order management
 There are two actors, one is for registration - it can be accessed without any authentication. The other one is for the registered users, and have to login with email address and password is same as email address.
 When a new user is registered, it is created in the authentication system too, and can be used in customer application.
