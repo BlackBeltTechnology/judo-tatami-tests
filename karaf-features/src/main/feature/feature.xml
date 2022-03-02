@@ -157,6 +157,14 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTestFrontendActor/${OperationFaultTest-version}</bundle>
     </feature>
 
+
+    <feature name="tatami-tests-BidirectionalRangeTest" version="${project.version}" description="BidirectionalRangeTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BidirectionalRangeTest/${BidirectionalRangeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/BidirectionalRangeTestFrontendActor/${BidirectionalRangeTest-version}</bundle>
+    </feature>
+
+
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
         <feature dependency="true" prerequisite="true">wrap</feature>
 
@@ -191,6 +199,7 @@
 	    <feature>tatami-tests-MultiPrincipalTest</feature>
         <feature>tatami-tests-OperationFaultTest</feature>
         <feature>tatami-tests-OperationInputSelectionTest</feature>
+        <feature>tatami-tests-BidirectionalRangeTest</feature>
     </feature>
 
 </features>

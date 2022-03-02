@@ -45,7 +45,7 @@
 	    <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
         <CRM-version>${project.version}</CRM-version>
         <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
-
+        <BidirectionalRangeTest-version>${project.version}</BidirectionalRangeTest-version>
     </properties>
 
     <build>
@@ -236,6 +236,7 @@
  		        <module>CRM</module>
  		        <module>MultiPrincipalTest</module>
                 <module>OperationFaultTest</module>
+                <module>BidirectionalRangeTest</module>
             </modules>
         </profile>
         <profile>
