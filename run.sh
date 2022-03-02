@@ -17,10 +17,15 @@ EXTRA_ARGS=
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 MAVEN_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dexpression=project.version -q -DforceStdout);
 
-VERSION_NUMBER=$MAVEN_VERSION
 LOCAL_MODELS=
 JUDO_STARTUP_FEATURE=
+EXTRA_BUILD_ARGS=
 IGNORE_MODEL_BUILD="false"
+
+CURRENT_COMMIT_ID="$(git rev-parse HEAD)"
+LAST_CI_VERSION="$(git show-ref --tags -d | grep ^${CURRENT_COMMIT_ID} | sed -e 's,.* refs/tags/,,' -e 's/\^{}//' | grep ^v | cut -c 2-)"
+
+VERSION_NUMBER=$LAST_CI_VERSION
 
 function parse() {
     for arg in "$@"; do # transform long options to short ones
@@ -29,11 +34,12 @@ function parse() {
             "--model") set -- "$@" "-m" ;;
             "--version") set -- "$@" "-v" ;;
             "--ignore-model-build") set -- "$@" "-v" ;;
+            "--extra-arg") set -- "$@" "-a" ;;
             *) set -- "$@" "$arg"
         esac
     done
 
-    while getopts "m:v:i" optname
+    while getopts "m:v:ia:" optname
     do
         case "$optname" in
             "m") modelName=${OPTARG}
@@ -45,12 +51,22 @@ function parse() {
             "i") IGNORE_MODEL_BUILD="true"
               echo "Ignore model build"
               ;;
+            "a") extraArg=${OPTARG}
+              EXTRA_BUILD_ARGS="$EXTRA_BUILD_ARGS $extraArg"
+              ;;
         esac
     done
     shift "$((OPTIND-1))" # shift out all the already processed options
 }
 
 parse "$@"
+
+if [[ $VERSION_NUMBER == "latest_ci" ]]; then
+   VERSION_NUMBER = $LAST_CI_VERSION
+fi
+if [[ $VERSION_NUMBER == "snapshot" ]]; then
+   VERSION_NUMBER = $MAVEN_VERSION
+fi
 
 (kill -9 $(ps aux | grep 'org.apache.karaf.main.Main' | grep -v grep | awk '{print $2}') || echo "Process is not running")
 
@@ -59,12 +75,19 @@ do
     echo "Processing Model: $modelName"
     EXTRA_ARGS="$EXTRA_ARGS -D${modelName}-version=${MAVEN_VERSION}"
 
+    MAVEN_ARGS=
+    for arg in $EXTRA_BUILD_ARGS
+    do
+        echo "Extra arg: ${arg}"
+        MAVEN_ARGS="$MAVEN_ARGS -D${arg}"
+    done
+
     if [ ! -z $JUDO_STARTUP_FEATURE ]; then
       JUDO_STARTUP_FEATURE="$JUDO_STARTUP_FEATURE,"
     fi
     JUDO_STARTUP_FEATURE="${JUDO_STARTUP_FEATURE}tatami-tests-${modelName}"
     if [ "$IGNORE_MODEL_BUILD" = "false" ]; then
-      ./mvnw clean install -f $modelName/pom.xml
+      ./mvnw clean install $MAVEN_ARGS -f $modelName/pom.xml
     else
       echo "Ignore build of: $modelName"
     fi
