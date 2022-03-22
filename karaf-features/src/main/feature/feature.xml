@@ -163,6 +163,12 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/OperationFaultTestFrontendActor/${OperationFaultTest-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-SmallTablesTest" version="${project.version}" description="SmallTablesTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SmallTablesTest/${SmallTablesTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/SmallTablesTestFrontendSmallTablesActor/${SmallTablesTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
         <feature dependency="true" prerequisite="true">wrap</feature>
 
@@ -198,6 +204,7 @@
         <feature>tatami-tests-OperationFaultTest</feature>
         <feature>tatami-tests-OperationInputSelectionTest</feature>
         <feature>tatami-tests-AuthenticationTest</feature>
+	    <feature>tatami-tests-SmallTablesTest</feature>
     </feature>
 
 </features>

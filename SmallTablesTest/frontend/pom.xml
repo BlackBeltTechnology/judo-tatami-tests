@@ -1,0 +1,27 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>SmallTablesTestParent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>SmallTablesTestFrontend</artifactId>
+
+    <name>SmallTablesTest - Frontend</name>
+    <packaging>pom</packaging>
+
+    <properties>
+        <model-artifactId>SmallTablesTest</model-artifactId>
+        <model-name>SmallTablesTest</model-name>
+        <model-version>${project.version}</model-version>
+    </properties>
+
+	<description>Build a SmallTablesTest web project for hosting in Apache Karaf</description>
+
+    <modules>
+        <module>smalltablestest__smalltablesactor</module>
+    </modules>
+</project>

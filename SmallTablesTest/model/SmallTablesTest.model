@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_A98hoKa8EeyqC5Duda6iEw" name="SmallTablesTest" metaVersion="1.1.0-SNAPSHOT" advanced="true">
+  <elements xsi:type="namespace:Package" xmi:id="_A98hoaa8EeyqC5Duda6iEw" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_A98hoqa8EeyqC5Duda6iEw" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_A98ho6a8EeyqC5Duda6iEw" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_A98hpKa8EeyqC5Duda6iEw" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_A98hpaa8EeyqC5Duda6iEw" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_A98hpqa8EeyqC5Duda6iEw" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_A98hp6a8EeyqC5Duda6iEw" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_A98hqKa8EeyqC5Duda6iEw" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_A98hqaa8EeyqC5Duda6iEw" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:TimeType" xmi:id="_A98hqqa8EeyqC5Duda6iEw" name="Time" baseUnit="second"/>
+    <elements xsi:type="type:StringType" xmi:id="_A98hq6a8EeyqC5Duda6iEw" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_A98hrKa8EeyqC5Duda6iEw" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_A98hraa8EeyqC5Duda6iEw" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_A98hrqa8EeyqC5Duda6iEw" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$"/>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_A98hr6a8EeyqC5Duda6iEw" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_A98hsKa8EeyqC5Duda6iEw" name="Mass">
+      <units xmi:id="_A98hsaa8EeyqC5Duda6iEw" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
+      <units xmi:id="_A98hsqa8EeyqC5Duda6iEw" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
+      <units xmi:id="_A98hs6a8EeyqC5Duda6iEw" name="dekagram" rateDividend="0.01" rateDivisor="1.0" symbol="dkg"/>
+      <units xmi:id="_A98htKa8EeyqC5Duda6iEw" name="kilogram" rateDividend="1.0" rateDivisor="1.0" symbol="kg"/>
+      <units xmi:id="_A98htaa8EeyqC5Duda6iEw" name="quintal" rateDividend="100.0" rateDivisor="1.0" symbol="q"/>
+      <units xmi:id="_A98htqa8EeyqC5Duda6iEw" name="tonne" rateDividend="1000.0" rateDivisor="1.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98ht6a8EeyqC5Duda6iEw" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98huKa8EeyqC5Duda6iEw" name="millisecond" rateDividend="0.001" rateDivisor="1.0" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98huaa8EeyqC5Duda6iEw" name="second" rateDividend="1.0" rateDivisor="1.0" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98huqa8EeyqC5Duda6iEw" name="minute" rateDividend="60.0" rateDivisor="1.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98hu6a8EeyqC5Duda6iEw" name="hour" rateDividend="3600.0" rateDivisor="1.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98hvKa8EeyqC5Duda6iEw" name="day" rateDividend="86400.0" rateDivisor="1.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_A98hvaa8EeyqC5Duda6iEw" name="week" rateDividend="604800.0" rateDivisor="1.0" symbol=""/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98hvqa8EeyqC5Duda6iEw" name="Length">
+      <units xmi:id="_A98hv6a8EeyqC5Duda6iEw" name="nanometre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nm"/>
+      <units xmi:id="_A98hwKa8EeyqC5Duda6iEw" name="micrometre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μm"/>
+      <units xmi:id="_A98hwaa8EeyqC5Duda6iEw" name="millimetre" rateDividend="0.001" rateDivisor="1.0" symbol="mm"/>
+      <units xmi:id="_A98hwqa8EeyqC5Duda6iEw" name="centimetre" rateDividend="0.01" rateDivisor="1.0" symbol="cm"/>
+      <units xmi:id="_A98hw6a8EeyqC5Duda6iEw" name="decimetre" rateDividend="0.1" rateDivisor="1.0" symbol="dm"/>
+      <units xmi:id="_A98hxKa8EeyqC5Duda6iEw" name="metre" rateDividend="1.0" rateDivisor="1.0" symbol="m"/>
+      <units xmi:id="_A98hxaa8EeyqC5Duda6iEw" name="kilometre" rateDividend="1000.0" rateDivisor="1.0" symbol="km"/>
+      <units xmi:id="_A98hxqa8EeyqC5Duda6iEw" name="inch" rateDividend="0.0254" rateDivisor="1.0" symbol="&quot;"/>
+      <units xmi:id="_A98hx6a8EeyqC5Duda6iEw" name="foot" rateDividend="0.3048" rateDivisor="1.0" symbol="ft"/>
+      <units xmi:id="_A98hyKa8EeyqC5Duda6iEw" name="mile" rateDividend="1609.344" rateDivisor="1.0" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98hyaa8EeyqC5Duda6iEw" name="Temperature">
+      <units xmi:id="_A98hyqa8EeyqC5Duda6iEw" name="celsius" rateDividend="1.0" rateDivisor="1.0" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98hy6a8EeyqC5Duda6iEw" name="Area">
+      <units xmi:id="_A98hzKa8EeyqC5Duda6iEw" name="squareMillimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mm²"/>
+      <units xmi:id="_A98hzaa8EeyqC5Duda6iEw" name="squareCentimetre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="cm²"/>
+      <units xmi:id="_A98hzqa8EeyqC5Duda6iEw" name="squareDecimetre" rateDividend="0.01" rateDivisor="1.0" symbol="dm²"/>
+      <units xmi:id="_A98hz6a8EeyqC5Duda6iEw" name="squareMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m²"/>
+      <units xmi:id="_A98h0Ka8EeyqC5Duda6iEw" name="hectare" rateDividend="10000.0" rateDivisor="1.0" symbol="ha"/>
+      <units xmi:id="_A98h0aa8EeyqC5Duda6iEw" name="squareKilometre" rateDividend="1000000.0" rateDivisor="1.0" symbol="km²"/>
+      <terms xmi:id="_A98h0qa8EeyqC5Duda6iEw" exponent="2" unit="_A98hxKa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h06a8EeyqC5Duda6iEw" name="Volume">
+      <units xmi:id="_A98h1Ka8EeyqC5Duda6iEw" name="cubicMillimetre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="mm³"/>
+      <units xmi:id="_A98h1aa8EeyqC5Duda6iEw" name="cubicCentimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="cm³"/>
+      <units xmi:id="_A98h1qa8EeyqC5Duda6iEw" name="cubicDecimetre" rateDividend="0.001" rateDivisor="1.0" symbol="dm³"/>
+      <units xmi:id="_A98h16a8EeyqC5Duda6iEw" name="cubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m³"/>
+      <units xmi:id="_A98h2Ka8EeyqC5Duda6iEw" name="millilitre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="ml"/>
+      <units xmi:id="_A98h2aa8EeyqC5Duda6iEw" name="centilitre" rateDividend="1.0E-5" rateDivisor="1.0" symbol="cl"/>
+      <units xmi:id="_A98h2qa8EeyqC5Duda6iEw" name="decilitre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="dl"/>
+      <units xmi:id="_A98h26a8EeyqC5Duda6iEw" name="litre" rateDividend="0.001" rateDivisor="1.0" symbol="l"/>
+      <units xmi:id="_A98h3Ka8EeyqC5Duda6iEw" name="hectolitre" rateDividend="0.1" rateDivisor="1.0" symbol="hl"/>
+      <terms xmi:id="_A98h3aa8EeyqC5Duda6iEw" exponent="3" unit="_A98hxKa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h3qa8EeyqC5Duda6iEw" name="Velocity">
+      <units xmi:id="_A98h36a8EeyqC5Duda6iEw" name="kilometrePerHour" rateDividend="1.0" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_A98h4Ka8EeyqC5Duda6iEw" name="metrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="m/s"/>
+      <terms xmi:id="_A98h4aa8EeyqC5Duda6iEw" exponent="1" unit="_A98hxKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h4qa8EeyqC5Duda6iEw" exponent="-1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h46a8EeyqC5Duda6iEw" name="Acceleration">
+      <units xmi:id="_A98h5Ka8EeyqC5Duda6iEw" name="metrePerSecondSquared" rateDividend="1.0" rateDivisor="1.0" symbol="m/s²"/>
+      <terms xmi:id="_A98h5aa8EeyqC5Duda6iEw" exponent="1" unit="_A98h4Ka8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h5qa8EeyqC5Duda6iEw" exponent="-1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h56a8EeyqC5Duda6iEw" name="Momentum">
+      <units xmi:id="_A98h6Ka8EeyqC5Duda6iEw" name="kilogramMetrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="kg*m/s"/>
+      <terms xmi:id="_A98h6aa8EeyqC5Duda6iEw" exponent="1" unit="_A98htKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h6qa8EeyqC5Duda6iEw" exponent="1" unit="_A98h4Ka8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h66a8EeyqC5Duda6iEw" name="Force">
+      <units xmi:id="_A98h7Ka8EeyqC5Duda6iEw" name="newton" rateDividend="1.0" rateDivisor="1.0" symbol="N"/>
+      <terms xmi:id="_A98h7aa8EeyqC5Duda6iEw" exponent="1" unit="_A98htKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h7qa8EeyqC5Duda6iEw" exponent="1" unit="_A98h5Ka8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h76a8EeyqC5Duda6iEw" name="Work">
+      <units xmi:id="_A98h8Ka8EeyqC5Duda6iEw" name="joule" rateDividend="1.0" rateDivisor="1.0" symbol="J"/>
+      <units xmi:id="_A98h8aa8EeyqC5Duda6iEw" name="kilojoule" rateDividend="1000.0" rateDivisor="1.0" symbol="kJ"/>
+      <units xmi:id="_A98h8qa8EeyqC5Duda6iEw" name="megajoule" rateDividend="1000000.0" rateDivisor="1.0" symbol="MJ"/>
+      <units xmi:id="_A98h86a8EeyqC5Duda6iEw" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+      <units xmi:id="_A98h9Ka8EeyqC5Duda6iEw" name="kilowatthour" rateDividend="3600000.0" rateDivisor="1.0" symbol="kWh"/>
+      <terms xmi:id="_A98h9aa8EeyqC5Duda6iEw" exponent="1" unit="_A98h7Ka8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h9qa8EeyqC5Duda6iEw" exponent="1" unit="_A98hxKa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h96a8EeyqC5Duda6iEw" name="Power">
+      <units xmi:id="_A98h-Ka8EeyqC5Duda6iEw" name="watt" rateDividend="1.0" rateDivisor="1.0" symbol="W"/>
+      <units xmi:id="_A98h-aa8EeyqC5Duda6iEw" name="kilowatt" rateDividend="1000.0" rateDivisor="1.0" symbol="kW"/>
+      <units xmi:id="_A98h-qa8EeyqC5Duda6iEw" name="megawatt" rateDividend="1000000.0" rateDivisor="1.0" symbol="MW"/>
+      <terms xmi:id="_A98h-6a8EeyqC5Duda6iEw" exponent="1" unit="_A98h8Ka8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98h_Ka8EeyqC5Duda6iEw" exponent="-1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98h_aa8EeyqC5Duda6iEw" name="Frequency">
+      <units xmi:id="_A98h_qa8EeyqC5Duda6iEw" name="hertz" rateDividend="1.0" rateDivisor="1.0" symbol="Hz"/>
+      <units xmi:id="_A98h_6a8EeyqC5Duda6iEw" name="kilohertz" rateDividend="1000.0" rateDivisor="1.0" symbol="kHz"/>
+      <units xmi:id="_A98iAKa8EeyqC5Duda6iEw" name="megahertz" rateDividend="1000000.0" rateDivisor="1.0" symbol="Mhz"/>
+      <units xmi:id="_A98iAaa8EeyqC5Duda6iEw" name="gigahertz" rateDividend="1.0E9" rateDivisor="1.0" symbol="Ghz"/>
+      <terms xmi:id="_A98iAqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iA6a8EeyqC5Duda6iEw" name="Pressure">
+      <units xmi:id="_A98iBKa8EeyqC5Duda6iEw" name="pascal" rateDividend="1.0" rateDivisor="1.0" symbol="Pa"/>
+      <units xmi:id="_A98iBaa8EeyqC5Duda6iEw" name="hectopascal" rateDividend="100.0" rateDivisor="1.0" symbol="hPa"/>
+      <terms xmi:id="_A98iBqa8EeyqC5Duda6iEw" exponent="1" unit="_A98h7Ka8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iB6a8EeyqC5Duda6iEw" exponent="-1" unit="_A98hz6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iCKa8EeyqC5Duda6iEw" name="Density">
+      <units xmi:id="_A98iCaa8EeyqC5Duda6iEw" name="kilogramPerCubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="kg/m³"/>
+      <units xmi:id="_A98iCqa8EeyqC5Duda6iEw" name="gramPerCubicCentimetre" rateDividend="1000.0" rateDivisor="1.0" symbol="g/cm³"/>
+      <terms xmi:id="_A98iC6a8EeyqC5Duda6iEw" exponent="1" unit="_A98htKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iDKa8EeyqC5Duda6iEw" exponent="-1" unit="_A98h16a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iDaa8EeyqC5Duda6iEw" name="ElectricCurrent">
+      <units xmi:id="_A98iDqa8EeyqC5Duda6iEw" name="milliampere" rateDividend="0.001" rateDivisor="1.0" symbol="mA"/>
+      <units xmi:id="_A98iD6a8EeyqC5Duda6iEw" name="ampere" rateDividend="1.0" rateDivisor="1.0" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iEKa8EeyqC5Duda6iEw" name="ThermodynamicTemperature">
+      <units xmi:id="_A98iEaa8EeyqC5Duda6iEw" name="kelvin" rateDividend="1.0" rateDivisor="1.0" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iEqa8EeyqC5Duda6iEw" name="AmountOfSubstance">
+      <units xmi:id="_A98iE6a8EeyqC5Duda6iEw" name="mol" rateDividend="1.0" rateDivisor="1.0" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iFKa8EeyqC5Duda6iEw" name="LuminousIntensity">
+      <units xmi:id="_A98iFaa8EeyqC5Duda6iEw" name="candela" rateDividend="1.0" rateDivisor="1.0" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iFqa8EeyqC5Duda6iEw" name="ElectricCharge">
+      <units xmi:id="_A98iF6a8EeyqC5Duda6iEw" name="coulomb" rateDividend="1.0" rateDivisor="1.0" symbol="C"/>
+      <terms xmi:id="_A98iGKa8EeyqC5Duda6iEw" exponent="1" unit="_A98iD6a8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iGaa8EeyqC5Duda6iEw" exponent="1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iGqa8EeyqC5Duda6iEw" name="ElectricPotential">
+      <units xmi:id="_A98iG6a8EeyqC5Duda6iEw" name="volt" rateDividend="1.0" rateDivisor="1.0" symbol="V"/>
+      <units xmi:id="_A98iHKa8EeyqC5Duda6iEw" name="kilovolt" rateDividend="1000.0" rateDivisor="1.0" symbol="kV"/>
+      <terms xmi:id="_A98iHaa8EeyqC5Duda6iEw" exponent="1" unit="_A98h8Ka8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iHqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98iF6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iH6a8EeyqC5Duda6iEw" name="Capacitance">
+      <units xmi:id="_A98iIKa8EeyqC5Duda6iEw" name="pikofarad" rateDividend="1.0E-12" rateDivisor="1.0" symbol="pF"/>
+      <units xmi:id="_A98iIaa8EeyqC5Duda6iEw" name="nanofarad" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nF"/>
+      <units xmi:id="_A98iIqa8EeyqC5Duda6iEw" name="microfarad" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μF"/>
+      <units xmi:id="_A98iI6a8EeyqC5Duda6iEw" name="farad" rateDividend="1.0" rateDivisor="1.0" symbol="F"/>
+      <terms xmi:id="_A98iJKa8EeyqC5Duda6iEw" exponent="1" unit="_A98iF6a8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iJaa8EeyqC5Duda6iEw" exponent="-1" unit="_A98iG6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iJqa8EeyqC5Duda6iEw" name="ElectricalResistance">
+      <units xmi:id="_A98iJ6a8EeyqC5Duda6iEw" name="microohm" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μΩ"/>
+      <units xmi:id="_A98iKKa8EeyqC5Duda6iEw" name="milliohm" rateDividend="0.001" rateDivisor="1.0" symbol="mΩ"/>
+      <units xmi:id="_A98iKaa8EeyqC5Duda6iEw" name="ohm" rateDividend="1.0" rateDivisor="1.0" symbol="Ω"/>
+      <terms xmi:id="_A98iKqa8EeyqC5Duda6iEw" exponent="1" unit="_A98iG6a8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iK6a8EeyqC5Duda6iEw" exponent="-1" unit="_A98iD6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iLKa8EeyqC5Duda6iEw" name="ElectricalConductance">
+      <units xmi:id="_A98iLaa8EeyqC5Duda6iEw" name="siemens" rateDividend="1.0" rateDivisor="1.0" symbol="S"/>
+      <terms xmi:id="_A98iLqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98iKaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iL6a8EeyqC5Duda6iEw" name="MagneticFlux">
+      <units xmi:id="_A98iMKa8EeyqC5Duda6iEw" name="weber" rateDividend="1.0" rateDivisor="1.0" symbol="Wb"/>
+      <terms xmi:id="_A98iMaa8EeyqC5Duda6iEw" exponent="1" unit="_A98iG6a8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iMqa8EeyqC5Duda6iEw" exponent="1" unit="_A98huaa8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iM6a8EeyqC5Duda6iEw" name="MagneticFluxDensity">
+      <units xmi:id="_A98iNKa8EeyqC5Duda6iEw" name="tesla" rateDividend="1.0" rateDivisor="1.0" symbol="T"/>
+      <terms xmi:id="_A98iNaa8EeyqC5Duda6iEw" exponent="1" unit="_A98iMKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iNqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98hz6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iN6a8EeyqC5Duda6iEw" name="Inductance">
+      <units xmi:id="_A98iOKa8EeyqC5Duda6iEw" name="henry" rateDividend="1.0" rateDivisor="1.0" symbol="H"/>
+      <terms xmi:id="_A98iOaa8EeyqC5Duda6iEw" exponent="1" unit="_A98iMKa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iOqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98iD6a8EeyqC5Duda6iEw"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_A98iO6a8EeyqC5Duda6iEw" name="Illuminance">
+      <units xmi:id="_A98iPKa8EeyqC5Duda6iEw" name="lux" rateDividend="1.0" rateDivisor="1.0" symbol="lx"/>
+      <terms xmi:id="_A98iPaa8EeyqC5Duda6iEw" exponent="1" unit="_A98iFaa8EeyqC5Duda6iEw"/>
+      <terms xmi:id="_A98iPqa8EeyqC5Duda6iEw" exponent="-1" unit="_A98hz6a8EeyqC5Duda6iEw"/>
+    </elements>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_E1_xQKa8EeyqC5Duda6iEw" name="Root" createable="true" updateable="true" deleteable="true">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_I0u3sKa8EeyqC5Duda6iEw" lower="0" upper="-1" target="_FoMDMKa8EeyqC5Duda6iEw" name="compositions" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_I0u3sKa8EeyqC5Duda6iEw" getterExpression="">
+      <inherited xmi:id="_I00XQKa8EeyqC5Duda6iEw"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JrTTUKa8EeyqC5Duda6iEw" lower="0" upper="-1" target="_Gp9CMKa8EeyqC5Duda6iEw" name="associations" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_JrTTUKa8EeyqC5Duda6iEw" getterExpression="">
+      <inherited xmi:id="_JrYy4Ka8EeyqC5Duda6iEw"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_O22LIKa8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_O22LIKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_O25OcKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_E2FQ0Ka8EeyqC5Duda6iEw" target="_E1_xQKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_E2SFIKa8EeyqC5Duda6iEw" name="Entity_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_E2VIcKa8EeyqC5Duda6iEw" name="Entity_Table"/>
+    <view xmi:id="_E2NzsKa8EeyqC5Duda6iEw" name="Entity_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_FoMDMKa8EeyqC5Duda6iEw" name="Composited" createable="true" updateable="true" deleteable="true">
+    <attributes xsi:type="structure:DataMember" xmi:id="_PTecwKa8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_PTecwKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_PTiHIKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_FoPGgKa8EeyqC5Duda6iEw" target="_FoMDMKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_FoVNIKa8EeyqC5Duda6iEw" name="Entity_2_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_FoXpYKa8EeyqC5Duda6iEw" name="Entity_2_Table"/>
+    <view xmi:id="_FoSw4Ka8EeyqC5Duda6iEw" name="Entity_2_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_Gp9CMKa8EeyqC5Duda6iEw" name="Associated" createable="true" updateable="true" deleteable="true">
+    <attributes xsi:type="structure:DataMember" xmi:id="_P0WVMKa8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_P0WVMKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_P0ZYgKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_Gp_ecKa8EeyqC5Duda6iEw" target="_Gp9CMKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_GqGzMKa8EeyqC5Duda6iEw" name="Entity_3_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_GqJPcKa8EeyqC5Duda6iEw" name="Entity_3_Table"/>
+    <view xmi:id="_GqDv4Ka8EeyqC5Duda6iEw" name="Entity_3_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_RK87wKa8EeyqC5Duda6iEw" name="RootTO" createable="true" updateable="true" deleteable="true">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_nCQmQKa8EeyqC5Duda6iEw" lower="0" upper="-1" target="_XoPIQKa8EeyqC5Duda6iEw" name="compositedTOs" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_I0u3sKa8EeyqC5Duda6iEw" getterExpression="">
+      <inherited xmi:id="_nCR0YKa8EeyqC5Duda6iEw"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_pgXncKa8EeyqC5Duda6iEw" lower="0" upper="-1" target="_ZPnVwKa8EeyqC5Duda6iEw" name="associatedTO" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_JrTTUKa8EeyqC5Duda6iEw" getterExpression="">
+      <inherited xmi:id="_pgY1kKa8EeyqC5Duda6iEw"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_W0xrAKa8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_O22LIKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_W0y5IKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_UXgXUKa8EeyqC5Duda6iEw" target="_E1_xQKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_RLGFsKa8EeyqC5Duda6iEw" name="TransferObject_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_Ghz9YKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_W0xrAKa8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_Gh8gQKa9EeyqC5Duda6iEw" name="compositedTOs" label="CompositedTOs" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_nCQmQKa8EeyqC5Duda6iEw" targetDefinedTabular="false" smallTable="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gh9HUKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_DT8Ka8EeyqC5Duda6iEw"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_Gh-VcKa9EeyqC5Duda6iEw" name="associatedTO" label="AssociatedTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_pgXncKa8EeyqC5Duda6iEw" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gh-8gKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_kjO_EKa8EeyqC5Duda6iEw"/>
+      </components>
+    </form>
+    <table xmi:id="_RLIh8Ka8EeyqC5Duda6iEw" name="TransferObject_Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_Gh1ykKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_W0xrAKa8EeyqC5Duda6iEw"/>
+    </table>
+    <view xmi:id="_RLDCYKa8EeyqC5Duda6iEw" name="TransferObject_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_GhwTAKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_W0xrAKa8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_Gh6EAKa9EeyqC5Duda6iEw" name="compositedTOs" label="CompositedTOs" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_nCQmQKa8EeyqC5Duda6iEw" targetDefinedTabular="false" smallTable="true">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gh75MKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_DT8Ka8EeyqC5Duda6iEw"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_Gh9HUaa9EeyqC5Duda6iEw" name="associatedTO" label="AssociatedTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_pgXncKa8EeyqC5Duda6iEw" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gh9uYKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_kjO_EKa8EeyqC5Duda6iEw"/>
+      </components>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_XoPIQKa8EeyqC5Duda6iEw" name="CompositedTO" createable="true" updateable="true" deleteable="true">
+    <attributes xsi:type="structure:DataMember" xmi:id="_j_DT8Ka8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_PTecwKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_j_EiEKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_a4JZ0Ka8EeyqC5Duda6iEw" target="_FoMDMKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_XoV18Ka8EeyqC5Duda6iEw" name="TransferObject_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HE4OMKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_DT8Ka8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_XoXrIKa8EeyqC5Duda6iEw" name="TransferObject_Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HE5cUKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_DT8Ka8EeyqC5Duda6iEw"/>
+    </table>
+    <view xmi:id="_XoUAwKa8EeyqC5Duda6iEw" name="TransferObject_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_HE2ZAKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_DT8Ka8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_ZPnVwKa8EeyqC5Duda6iEw" name="AssociatedTO" createable="true" updateable="true" deleteable="true">
+    <attributes xsi:type="structure:DataMember" xmi:id="_kjO_EKa8EeyqC5Duda6iEw" name="attribute" dataType="_A98hoqa8EeyqC5Duda6iEw" defaultExpression="" binding="_P0WVMKa8EeyqC5Duda6iEw" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_kjQNMKa8EeyqC5Duda6iEw"/>
+    </attributes>
+    <mapping xmi:id="_d8nQYKa8EeyqC5Duda6iEw" target="_Gp9CMKa8EeyqC5Duda6iEw"/>
+    <form xmi:id="_ZPvRkKa8EeyqC5Duda6iEw" name="TransferObject_Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_HiL1QKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kjO_EKa8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </form>
+    <table xmi:id="_ZPxGwKa8EeyqC5Duda6iEw" name="TransferObject_Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_HiNDYKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_kjO_EKa8EeyqC5Duda6iEw"/>
+    </table>
+    <view xmi:id="_ZPs1UKa8EeyqC5Duda6iEw" name="TransferObject_View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_HiKAEKa9EeyqC5Duda6iEw" name="attribute" label="Attribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kjO_EKa8EeyqC5Duda6iEw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    </view>
+  </elements>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="__JVT8Ka8EeyqC5Duda6iEw" name="SmallTablesActor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
+    <accesses xmi:id="_B6kFcKa9EeyqC5Duda6iEw" lower="0" upper="-1" target="_RK87wKa8EeyqC5Duda6iEw" name="roots" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_B6sBQKa9EeyqC5Duda6iEw" name="Menu" label="roots" hidden="false" access="_B6kFcKa9EeyqC5Duda6iEw"/>
+  </elements>
+  <annotations xmi:id="_A98iP6a8EeyqC5Duda6iEw" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_A98iQKa8EeyqC5Duda6iEw" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+</namespace:Model>
