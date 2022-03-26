@@ -3,6 +3,18 @@ target
 **/*.iml
 **/*.log
 
-frontend/*/*
-!frontend/pom.xml
-!frontend/**/pom.xml
+launcher/*
+
+application/*.*
+application/app/*.*
+application/docker/**/*
+application/frontend/**/*
+application/docker/**/*
+application/karaf-features/**/*
+application/karaf-offline/**/*
+application/launcher/**/*
+application/model/**/*
+application/schema/**/*
+application/sdk/**/*
+
+!application/app/src/*
