@@ -1,0 +1,208 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- To define create 'pom.xml.project-definition.fragment.hbs' file -->
+    <artifactId>emptytableonmappedinputtest-application</artifactId>
+    <groupId>com.example</groupId>
+    <version>1.0.0-SNAPSHOT</version>
+    
+    <name>EmptyTableOnMappedInputTest backend</name>
+    <!-- End of 'pom.xml.project-definition.fragment.hbs' -->
+
+    <packaging>pom</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <timestamp>${maven.build.timestamp}</timestamp>
+        <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+
+        <pax-cdi-version>1.1.3</pax-cdi-version>
+        <slf4j-version>1.6.6</slf4j-version>
+        <karaf-version>4.3.4</karaf-version>
+
+        <!-- To redifine create 'pom.xml.model-properties-definition.fragment.hbs' override file -->
+        <model-groupId>com.example</model-groupId>
+        <model-artifactId>EmptyTableOnMappedInputTest</model-artifactId>
+        <model-name>EmptyTableOnMappedInputTest</model-name>
+        <model-version>1.0.0-SNAPSHOT</model-version>
+        
+        <dialectList>hsqldb</dialectList>
+        <ignoreOpenapi>true</ignoreOpenapi>
+        <validateModels>false</validateModels>
+        <!-- End of 'pom.xml.model-properties-definition.fragment.hbs' -->
+
+        <!-- To define create 'pom.xml.judo-properties-definition.fragment.hbs' file -->
+        <flutter-maven-plugin-version>1.0.1</flutter-maven-plugin-version>
+        <structured-map-proxy-version>1.0.6.20220301_160543_e228df4d_develop</structured-map-proxy-version>
+        <judo-dao-api-version>1.0.2.20220301_152834_cea2e81e_develop</judo-dao-api-version>
+        <judo-dispatcher-api-version>1.0.2.20220301_152852_a63b2efa_develop</judo-dispatcher-api-version>
+        <judo-sdk-common-version>1.0.0.20220316_215953_21c38a89_develop</judo-sdk-common-version>
+        <mapper-version>1.0.3.20220301_153541_5a46e1fe_develop</mapper-version>
+        
+        <judo-tatami-version>1.1.0.20220322_182550_0d2d02ed_develop </judo-tatami-version>
+        <judo-platform-version>2.0.1.20220322_134919_9ad01fe6_develop</judo-platform-version>
+        <judo-services-version>1.1.0.20220322_184606_4465ae71_develop</judo-services-version>
+        <judo-rdbms-schema-version>1.0.0.20220322_183406_de6dbc90_develop</judo-rdbms-schema-version>
+        <judo-tatami-client-version>1.1.0.20220322_183404_b9cb7a8e_develop</judo-tatami-client-version>
+        <!-- End of 'pom.xml.judo-properties-definition.fragment.hbs' -->
+
+        <!-- To define create 'pom.xml.properties-definition.fragment.hbs' file -->
+        <!-- End of 'pom.xml.properties-definition.fragment.hbs' -->
+
+    </properties>
+
+    <build>
+
+        <pluginManagement>
+            <plugins>
+
+                <plugin>
+                    <groupId>org.apache.karaf.tooling</groupId>
+                    <artifactId>karaf-maven-plugin</artifactId>
+                    <version>${karaf-version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>2.5.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>2.8.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>3.0.0-M5</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- To define create 'pom.xml.extra-plugin-management.fragment.hbs' file -->
+                <!-- End of 'pom.xml.extra-plugin-management.fragment.hbs' -->
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <!-- Report active profiles on console. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-help-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>show-profiles</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>active-profiles</goal>
+                        </goals>
+                        <inherited>false</inherited>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- To define create 'pom.xml.extra-plugins.fragment.hbs' file -->
+            <!-- End of 'pom.xml.extra-plugins.fragment.hbs' -->
+        </plugins>
+    </build>
+
+    <modules>
+        <module>app</module>
+        <!-- To define create 'pom.xml.extra-modules.fragment.hbs' file -->
+        <!-- End of 'pom.xml.extra-modules.fragment.hbs' -->
+    </modules>
+
+    <profiles>
+        <profile>
+            <id>build-model</id>
+            <activation>
+                <property>
+                    <name>!skipModel</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>build-schema</id>
+            <activation>
+                <property>
+                    <name>!skipSchema</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>schema</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>build-frontend</id>
+            <activation>
+                <property>
+                    <name>!skipFrontend</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>frontend</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>build-docker</id>
+            <activation>
+                <property>
+                    <name>!skipDocker</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>docker</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>build-karaf</id>
+            <activation>
+                <property>
+                    <name>!skipKaraf</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>karaf-features</module>
+                <module>karaf-offline</module>
+            </modules>
+        </profile>
+        <!-- To define create 'pom.xml.extra-profiles.fragment.hbs' file -->
+        <!-- End of 'pom.xml.extra-profiles.fragment.hbs' -->
+    </profiles>
+    <repositories>
+        <!-- To define create 'pom.xml.repository-definition.fragment.hbs' file -->
+        <!-- End of 'pom.xml.repository-definition.fragment.hbs' -->
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>5.8.0</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>

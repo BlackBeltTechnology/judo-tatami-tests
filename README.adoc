@@ -1,4 +1,6 @@
 :imagesdir: images
+:sectnums:
+:toc: left
 
 # Judo Tatami Tests
 
@@ -62,10 +64,10 @@ There you have to click on the Action (in this case Merge pull request #34 etc.)
 
 ## How to execute in docker
 
-This sample script is used in test servers. Youn can adapt locally.
+This sample script is used in test servers. You can adapt locally.
 The script accepts the required version as parameter. To operate correctly have to run keycloak.
 
-IMPORTANT: To download the artifatc have to define your github user / access token in the scriopt. (Same as in your `~/.m2/settings.xml`)
+IMPORTANT: To download the artifact have to define your github user / access token in the script. (Same as in your `~/.m2/settings.xml`)
 
 [source, shell]
 ----
@@ -142,8 +144,8 @@ To generate artifacts, run the model transformation pipeline then create and pac
 
 Submodules include `model` and `frontend` which can be run separately as well. Submodule `frontend` includes each actor of the application as submodules, which can also be compiled separately.
 
-It will cost lot of time, because there are several actors to buid.
-The project build can be splitted up to 3 phase and the frontend build can be parallelized. There is a script which can run
+It will cost lot of time, because there are several actors to build.
+The project build can be split up to 3 phase and the frontend build can be parallelized. There is a script which can run
 with the number of cores. It's important to notice, around 1 thread can consume 1Gb RAM, means when 8 core is used, 8Gb RAM
 is required to build.
 
@@ -172,6 +174,10 @@ The following profile options can be used as system parameter to setup the build
 - `forceClean`: Without this profile option, the build of `build_runner` will be incremental, meaning that the cached states are reused. Try this option first, if there are any build problems.
 
 - `runServer`: Full compile is not necessary every time there is a frontend model change, e.g., placement, change in component order. In a separate terminal window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. Run the normal build (with `-DskipDist`), and refresh the page. The new version will be available.
+
+## Add new test
+
+TODO!
 
 ## Test Models
 
@@ -223,7 +229,7 @@ The operation has an input parameter, which has a transient relation 'fruits'. I
 This test model was created to reproduce bug https://blackbelt.atlassian.net/browse/JNG-2978[JNG-2978].
 
 ### http://localhost:8181/TransientFieldsTest/transientfieldstest__actor/[TransientFieldsTest]
-This test model was created to test the appearance and behaviour of all kinds of transient fields.
+This test model was created to test the appearance and behavior of all kinds of transient fields.
 The test model includes transient relations and attributes, together with unmapped transfer objects as input and output parameters.
 Related issues include https://blackbelt.atlassian.net/browse/JNG-2895[JNG-2895] and https://blackbelt.atlassian.net/browse/JNG-2329[JNG-2329]
 Run the application, select 'Campaigns' menu item. Create a new 'Campaign', then check the view page of your newly created campaign.
@@ -232,16 +238,16 @@ Try to call the operations 'Submit Request' (unmapped input) and 'Calculate Mess
 ### http://localhost:8181/UpdateOutputTest/updateoutputtest__actor/[UpdateOutputTest]
 This test model was created to test the changes related to https://blackbelt.atlassian.net/browse/JNG-3169[JNG-3169].
 It can also be used to test https://blackbelt.atlassian.net/browse/JNG-2329[JNG-2329].
-Run the application. There are three menu items, each represent a behaviour (update, delete, readOnly).
+Run the application. There are three menu items, each represent a behavior (update, delete, readOnly).
 Go through each menu items, and test the possible actions.
 
 ### http://localhost:8181/ReadOnlyTest/readonlytest__actor/[ReadOnlyTest]
-This test model was created to test the appearance and behaviour of read only and disabled fields.
-The test model includes text, numeric, date, datetime input fields and link components along with switches that can make fields enabled and disbaled.
+This test model was created to test the appearance and behavior of read only and disabled fields.
+The test model includes text, numeric, date, datetime input fields and link components along with switches that can make fields enabled and disabled.
 Related issues include https://blackbelt.atlassian.net/browse/JNG-3144[JNG-3144] and https://blackbelt.atlassian.net/browse/JNG-3145[JNG-3145]
 Run the application, select 'Doors' menu item. Create a new 'Door', check how the combobox on the create page behaves.
-Then select the 'Rooms' menu item and create a new 'Room'. Check the view page of your newly created 'Door'. On the view page create furnitures and colours, and check test their create pages as well.
-Go to the edit page of the 'Room' and test enabled and disabled behaviour and look with the switches.
+Then select the 'Rooms' menu item and create a new 'Room'. Check the view page of your newly created 'Door'. On the view page create furniture and colors, and check test their create pages as well.
+Go to the edit page of the 'Room' and test enabled and disabled behavior and look with the switches.
 
 ### http://localhost:8181/CardsAndLabelsTest/cardsandlabelstest__skillmanager/[CardsAndLabelsTest]
 The purpose of this test model is to test design features, especially card groups and group labels.
@@ -257,7 +263,7 @@ This test model was created to test operation input and output pages. This test 
 It also includes an operation that has both input and output.
 Run the application. Select "Gardeners" menu item to test operation inputs. Select a "Gardener" and try all operations on its VIEW page. These operations create "Garden" objects. The menu item "Gardens" is created to review the "Garden" objects created by the mentioned operations.
 There is also an operation here that has both input and output.
-Select "Florists" menu item to test operation outputs. Select a "Florist" andn try all operations on its VIEW page.
+Select "Florists" menu item to test operation outputs. Select a "Florist" and try all operations on its VIEW page.
 
 ### http://localhost:8181/AttributeNameTest/attributenametest__actor/[AttributeNameTest]
 The purpose of this test model was to recreate the bug https://blackbelt.atlassian.net/browse/JNG-2568[JNG-2568].
@@ -278,7 +284,7 @@ fault on the SDK level.
 
 
 ### http://localhost:8181/BidirectionalRangeTest/bidirectionalrangetest__actor/#/[SimpleOrderManagement]
-This model was created to represents a simple appilcation with registration and very simple order management
+This model was created to represents a simple application with registration and very simple order management
 There are two actors, one is for registration - it can be accessed without any authentication. The other one is for the registered users, and have to login with email address and password is same as email address.
 When a new user is registered, it is created in the authentication system too, and can be used in customer application.
 Two user created by default `test1@bb.hu` and `test2@bb.hu`.
