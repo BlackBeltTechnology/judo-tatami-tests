@@ -1,4 +1,6 @@
 :imagesdir: images
+:sectnums:
+:toc: left
 
 # Judo Tatami Tests
 
@@ -172,6 +174,14 @@ The following profile options can be used as system parameter to setup the build
 - `forceClean`: Without this profile option, the build of `build_runner` will be incremental, meaning that the cached states are reused. Try this option first, if there are any build problems.
 
 - `runServer`: Full compile is not necessary every time there is a frontend model change, e.g., placement, change in component order. In a separate terminal window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. Run the normal build (with `-DskipDist`), and refresh the page. The new version will be available.
+
+## Add new test
+
+- create new project in Judo Designer
+- add model elements for testing
+- run `import-judo-project.sh` with the path to the project as the first parameter: e.g. `$ ./import-judo-project.sh /home/user/path/to/workspace/Judo_Default_Project`
+
+NOTE: With newer versions of Judo Designer the frontend directory (containing files for the generated UI) might be located inside an *application* directory. Keep in mind that by using `import-judo-project.sh` this frontend directory will be moved to explicitly under test project directory and the application directory will be deleted.
 
 ## Test Models
 
