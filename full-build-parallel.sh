@@ -2,11 +2,15 @@
 
 set -e
 
-mvn -T 1C clean install -DgenerateProject -DskipKaraf -DskipApplicationModules
+# Generate project source codes and make model project build
+mvn -T 1C clean install -DgenerateProject -DskipTestsDist -DskipApplicationModules
 
-mvn -T 1C clean install -DskipKaraf -DskipModules -DskipKaraf -DskipSchema -DskipDocker -DskipFrontend
-mvn -T 1C install -DskipModel -DskipKaraf -DskipModules -DskipKaraf -DskipSchema -DskipDocker
+# Execute backend and frontend model transformation and backend custom application compilation
+mvn -T 1C clean install -DskipKaraf -DskipModelModules -DskipTestsDist -DskipKaraf -DskipSchema -DskipDocker -DskipFlutter
 
-mvn -T 1C install -DskipKaraf -DskipModules -DskipKaraf -DskipSchema -DskipDocker
-mvn clean install -DskipModules -DskipApplicationModules
+# Execute frontend flutter application compilation
+mvn -T 1C install -DskipModel -DskipKaraf -DskipModelModules -DskipTestsDist -DskipKaraf -DskipSchema -DskipDocker -DskipFrontendModel
+
+# Create aggregated karaf
+mvn clean install -DskipModelModules -DskipApplicationModules
 

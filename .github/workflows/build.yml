@@ -146,17 +146,33 @@ jobs:
       - name: Print settings.xml
         run: cat $HOME/.m2/settings.xml
 
-      - name: Build Models with Maven
+      - name: Generate project source codes and make model project build
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 8 \
-          -DskipFrontend \
-          -DskipKaraf \
+          -DgenerateProject \
+          -DskipTestsDist \
+          -DskipApplicationModules \
           deploy
 
-      - name: Build Frontend with Maven
+      - name: Execute backend and frontend model transformation and backend custom application compilation
+        run: |-
+          ./mvnw -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 8 \
+          -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFlutter \
+          deploy
+
+      - name: Execute frontend flutter application compilation
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
@@ -164,16 +180,21 @@ jobs:
           -T 4 \
           -DskipModel \
           -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFrontendModel \
           deploy
 
-      - name: Build Karaf and Docker with Maven
+      - name:  Create aggregated karaf
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -DskipModel \
-          -DskipFrontend \
-          -DskipModules \
+          -DskipModelModules \
+          -DskipApplicationModules \
           deploy
 
       - name: Create message

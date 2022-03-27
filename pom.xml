@@ -218,10 +218,10 @@
 
     <profiles>
         <profile>
-            <id>modules</id>
+            <id>model-modules</id>
             <activation>
                 <property>
-                    <name>skipModules</name>
+                    <name>skipModelModules</name>
                     <value>!true</value>
                 </property>
             </activation>
@@ -290,10 +290,10 @@
             </modules>
         </profile>
         <profile>
-            <id>dist</id>
+            <id>tests-dist</id>
             <activation>
                 <property>
-                    <name>skipKaraf</name>
+                    <name>skipTestsDist</name>
                     <value>!true</value>
                 </property>
             </activation>
