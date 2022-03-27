@@ -254,6 +254,42 @@
             </modules>
         </profile>
         <profile>
+            <id>application-modules</id>
+            <activation>
+                <property>
+                    <name>skipApplicationModules</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>OperationParametersTest/application</module>
+                <module>SetActionTest/application</module>
+                <module>TransientRangeTest/application</module>
+                <module>CRUDActionsTest/application</module>
+                <module>AttributeNameTest/application</module>
+                <module>CreatePagesTest/application</module>
+                <module>CardsAndLabelsTest/application</module>
+                <module>TemplateRefactorTest/application</module>
+                <module>ActionGroupTest/application</module>
+                <module>ContainerExpressionTest/application</module>
+                <module>OptionalTypeTest/application</module>
+                <module>UpdateActionTest/application</module>
+                <module>FormsTest/application</module>
+                <module>ReadOnlyTest/application</module>
+                <module>TransientFieldsTest/application</module>
+                <module>BinaryTypeTest/application</module>
+                <module>UpdateOutputTest/application</module>
+                <module>SimpleOrderManagement/application</module>
+				<module>OperationInputSelectionTest/application</module>
+ 		        <module>TutorialTest/application</module>
+ 		        <module>CRM/application</module>
+ 		        <module>MultiPrincipalTest/application</module>
+                <module>OperationFaultTest/application</module>
+		        <module>AuthenticationTest/application</module>
+ 		        <module>SmallTablesTest/application</module>
+            </modules>
+        </profile>
+        <profile>
             <id>dist</id>
             <activation>
                 <property>
