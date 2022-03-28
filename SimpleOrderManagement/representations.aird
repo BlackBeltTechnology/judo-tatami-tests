@@ -159,7 +159,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/SimpleOrderManagement.model#_oZUEwFqJEeyr1rjBvgyGCg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oZV581qJEeyr1rjBvgyGCg" name="View" repPath="#_oZVS4VqJEeyr1rjBvgyGCg" changeId="180f8056-b766-4ed7-929e-078eb6bc0b07">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oZV581qJEeyr1rjBvgyGCg" name="View" repPath="#_oZVS4VqJEeyr1rjBvgyGCg" changeId="68cfa0f8-5ebd-4f3f-bc2c-c0f769f12596">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_oZVS4FqJEeyr1rjBvgyGCg"/>
       </ownedRepresentationDescriptors>
@@ -3993,8 +3993,14 @@
   </tree:DTree>
   <tree:DTree uid="_oZVS4VqJEeyr1rjBvgyGCg">
     <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_oZVS4FqJEeyr1rjBvgyGCg"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_oZV58FqJEeyr1rjBvgyGCg" name="View (H)   ▶   SimpleOrderManagement::TransferObject">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_oZV58FqJEeyr1rjBvgyGCg" name="View / Edit Page (H)   ▶   SimpleOrderManagement::NewUser">
       <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_oZVS4FqJEeyr1rjBvgyGCg"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_qSEUMKCoEeyjrtgDGEnuZQ">
+        <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_M-JaAFqSEeyr1rjBvgyGCg"/>
+        <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_M-JaAFqSEeyr1rjBvgyGCg"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_qSEUMaCoEeyjrtgDGEnuZQ" labelColor="209,209,209" backgroundColor="209,209,209"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_oZVS4FqJEeyr1rjBvgyGCg"/>
       <ownedStyle xmi:type="tree:TreeItemStyle" uid="_oZV58VqJEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
