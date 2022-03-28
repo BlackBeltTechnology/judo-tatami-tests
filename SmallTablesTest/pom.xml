@@ -181,6 +181,7 @@
 		                        <configuration>
 		                            <uris>
 		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
 		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
