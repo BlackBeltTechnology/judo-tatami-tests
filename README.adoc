@@ -138,7 +138,7 @@ image::deploy08.png[]
 
 ## Compiling models
 
-There is two command to compile the whole project, or use the `full-build-parallel.sh`.
+There are two commands to compile the whole project, or use the `full-build-parallel.sh`.
 
 - First, generate the application's code from models with archetype:
 +
@@ -146,24 +146,24 @@ There is two command to compile the whole project, or use the `full-build-parall
 mvn -clean install -DgenerateProject -DskipTestsDist -DskipApplicationModules
 ```
 
-- After normal compilation we execution all of the application's build
+- After normal compilation we can execute all of the application's build
 +
 ```
 mvn -clean install -DskipModelModules
 ```
 
-The tests project submodule's the model project itself. All mdoels have same project structure
-as JUDO Designer creates them, except the model's `pom.xml` have customization to be integrated to
-tests project. Means the `judo-tatami-tests`'s `pom.xml` defines the JUDO version number, and a shared flutter home is used to
-save disk and network. As in Designer the model's application projects are loosely coupled to model project itself. They
-uses the model generated artifact only. They are seprated maven projects - so application
-project have no parent project. This results that all model project can be opened and edited in `JUDO Designer` as a modeling
-project, all the `JUDO Designer` integrated features can be used, except the version update function.
+The tests project submodule's the model project itself. All models have the same project structure as the one which the
+JUDO Designer creates, except the model's `pom.xml`, where we can add customizations to tests project. This means that
+the `judo-tatami-tests`'s `pom.xml` defines the JUDO version number, and a shared flutter home is used to save disk and
+network (all Flutter dependencies are aggregate in the same single folder). As in Designer the model's application
+projects are loosely coupled to model project itself. They use the model generated artifact only. They are separated
+maven projects - so application projects have no parent project. This results in all model projects can be opened and
+edited in `JUDO Designer` as a modeling project, all the `JUDO Designer` integrated features can be used, except the
+version update function.
 
-
-The project build can be splitted up to 4 phase and the frontend build can be parallelized. There is a script which can run
-with the number of cores. It's important to notice, around 1 thread can consume 1Gb RAM, means when 8 core is used, 8Gb RAM
-is required to build.
+The project's build can be split up to 4 phases and the frontend build can be parallelized. There is a script which can
+be run with the number of cores available. It's important to notice, around 1 thread can consume 1Gb RAM, which means
+when 8 cores are used, 8Gb RAM is required also.
 
 ```
 ./full-build-parallel.sh
@@ -173,10 +173,9 @@ is required to build.
 
 The build switches can be called with `-D` parameters.
 
-Three categories of switches are defined. First group related the profiles which are
-defined with the `judo-tatami-tests` project. The second is the model's profiles.
-The third is the generated application's profiles. The second and third group of switches
-details  are documented in
+Three categories of switches are defined. The first group is related to the profiles which are defined with the
+`judo-tatami-tests` project. The second is the model's profiles. The third is the generated application's profiles. The
+details of the second and third group of switches are documented in
 https://github.com/BlackBeltTechnology/judo-esm-fullstack-project-archetype/blob/develop/README.adoc[archetype]
 project and in the generated application itself. The switches can be added to maven with `-D` prefix.
 
@@ -194,11 +193,11 @@ These switches can be applied only when `skipModelModules` isn't applied.
 +
  - `skipModels` - Do not create models. When its ignored, the created artifact will not contain
    models required to build backend and frontend.
- - `generateProject` - Thos profile os nor activated by default.
+ - `generateProject` - This profile is not activated by default.
 
 3. Application project defined switches
 +
- - `skipBackendModels` - Do not
+ - `skipBackendModels` - Do not create backend models
 
  - `skipSchema` - Do not create schema evolution
 
@@ -209,7 +208,7 @@ These switches can be applied only when `skipModelModules` isn't applied.
 
  - `skipKaraf` - Do not create karaf build for application.
 
- - `skipFrontendModel` - It skip frontend model (UI) model building
+ - `skipFrontendModel` - Skip frontend model (UI) model building
 
  - `skipFlutter` - Skips the flutter application building
 
@@ -217,18 +216,19 @@ These switches can be applied only when `skipModelModules` isn't applied.
    application is run by Android Studio or other IDE, this is not necessary.
 
  - `forceClean`: In actor's frontend project. Without this profile option, the build of `build_runner` will
-   be incremental, meaning that the cached states are reused. Try this option
+   be incremental, which means that the cached states are reused. Try this option
    first, if there are any build problems.
 
- - `runServer`: In actor's frontend project. Full compile is not necessary every time there is a frontend model
+ - `runServer`: In actor's frontend project. Full compile is not necessary every time when there is a frontend model
    change, e.g., placement, change in component order. In a separate terminal
-   window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. Run the normal build (with `-DskipDist`), and refresh the page. The new version will be available.
+   window run `mvn install -DskipDist -DrunServer`. Go to `http://localhost:5555`. Run the normal build (with `-DskipDist`),
+   and refresh the page. The new version will be available.
 
 ## Add new model
 
-Any `JUDO Desinger` created model can be added, by copy of the project. After that the following steps have to be made:
+Any `JUDO Desinger` created model can be added, by copying the project. After that, the following steps have to be made:
 
-1. Overwrite `pom.xml` int the mdoel subproject and replace `MODEL-NAME` with the given model name.
+1. Overwrite `pom.xml` int the model subproject and replace `MODEL-NAME` with the given model name.
 +
 ```
 <?xml version="1.0" encoding="UTF-8"?>
