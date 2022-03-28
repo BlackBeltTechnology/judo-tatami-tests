@@ -414,6 +414,7 @@ Any `JUDO Desinger` created model can be added, by copy of the project. After th
 		                        <configuration>
 		                            <uris>
 		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+										<uri>${basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
 		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>

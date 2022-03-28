@@ -181,6 +181,7 @@
 		                        <configuration>
 		                            <uris>
 		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+										<uri>${basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
 		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
@@ -217,8 +218,9 @@
 		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
 										<flutterHome>${flutterHome}</flutterHome>
+										<!--
 										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-
+										-->
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
