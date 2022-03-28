@@ -62,10 +62,10 @@ function parse() {
 parse "$@"
 
 if [[ $VERSION_NUMBER == "latest_ci" ]]; then
-   VERSION_NUMBER = $LAST_CI_VERSION
+   VERSION_NUMBER=$LAST_CI_VERSION
 fi
 if [[ $VERSION_NUMBER == "snapshot" ]]; then
-   VERSION_NUMBER = $MAVEN_VERSION
+   VERSION_NUMBER=$MAVEN_VERSION
 fi
 
 (kill -9 $(ps aux | grep 'org.apache.karaf.main.Main' | grep -v grep | awk '{print $2}') || echo "Process is not running")
