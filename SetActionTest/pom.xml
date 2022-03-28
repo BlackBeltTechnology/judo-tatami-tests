@@ -8,38 +8,233 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>SetActionTestParent</artifactId>
-    <packaging>pom</packaging>
-    <name>SetActionTest - Parent</name>
+    <artifactId>SetActionTest</artifactId>
+    <packaging>jar</packaging>
+    <name>SetActionTest</name>
 
     <properties>
-        <modelName>SetActionTest</modelName>
+		<sqlDialects>hsqldb</sqlDialects>
     </properties>
 
-    <profiles>
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>copy-model-resources</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${basedir}/target/classes/model</outputDirectory>
+							<resources>
+								<resource>
+									<directory>model</directory>
+									<filtering>false</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+		            <groupId>hu.blackbelt.judo.archetype</groupId>
+		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
+					<version>${judo-esm-archetype-version}</version>
+				</plugin>
+				
+				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											hu.blackbelt.judo.tatami
+										</groupId>
+										<artifactId>
+											judo-tatami-workflow-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1.0.0,)
+										</versionRange>
+										<goals>
+											<goal>
+												default-workflow
+											</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore></ignore>
+									</action>
+								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.codehaus.mojo
+										</groupId>
+										<artifactId>
+											flatten-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1.1.0,)
+										</versionRange>
+										<goals>
+											<goal>flatten</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore></ignore>
+									</action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>1.6.2</version>
+		</dependency>
+	</dependencies>
+
+	<profiles>
+
         <profile>
-            <id>SetActionTest-model</id>
+            <id>create-models</id>
             <activation>
                 <property>
-                    <name>skipModel</name>
-                    <value>!true</value>
+                    <name>!skipModels</name>
                 </property>
             </activation>
-            <modules>
-                <module>model</module>
-            </modules>
+            
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.tatami</groupId>
+                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
+                        <version>${judo-tatami-version}</version>
+                        <executions>
+                            <execution>
+                                <id>transform-esm-file</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>default-workflow</goal>
+                                </goals>
+                                <configuration>
+                                    <modelName>${project.artifactId}</modelName>
+                                    <destination>${basedir}/target/classes/model</destination>
+                                    <esm>${basedir}/model/${project.artifactId}.model</esm>
+                                    <ignorePsm2Measure>false</ignorePsm2Measure>
+                                    <ignorePsm2Asm>false</ignorePsm2Asm>
+                                    <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
+                                    <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
+                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
+                                    <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
+                                    <ignoreAsm2Script>true</ignoreAsm2Script>
+                                    <dialectList>${sqlDialects}</dialectList>
+                                    <validateModels>true</validateModels>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
-        <profile>
-            <id>SetActionTest-frontend</id>
-            <activation>
-                <property>
-                    <name>skipFrontend</name>
-                    <value>!true</value>
-                </property>
-            </activation>
-            <modules>
-                <module>frontend</module>
-            </modules>
-        </profile>
-    </profiles>
+
+		<profile>
+			<id>generate-project</id>
+			<activation>
+				<property>
+					<name>generateProject</name>
+				</property>
+			</activation>
+
+		    <build>
+		        <plugins>
+		            <plugin>
+		                <groupId>hu.blackbelt.judo.archetype</groupId>
+		                <artifactId>judo-esm-archetype-maven-plugin</artifactId>
+		                <version>${judo-esm-archetype-version}</version>
+		                <executions>
+		                    <execution>
+		                        <id>execute-esm-test-model-from-artifact</id>
+		                        <phase>generate-sources</phase>
+		                        <goals>
+		                            <goal>generate</goal>
+		                        </goals>
+		                        <configuration>
+		                            <uris>
+		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+										<uri>${basedir}/generator-overrides</uri>
+		                            </uris>
+		                            <helpers>
+		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
+		                            </helpers>
+		                            <type>fullstack-project</type>
+		                            <esm>
+		                                ${basedir}/model/${project.artifactId}.model
+		                            </esm>
+		                            <destination>${basedir}/application</destination>
+		                            <templateParameters>
+		                                <groupId>${project.groupId}</groupId>
+		                                <projectPostfix>-application</projectPostfix>
+		                                <version>${project.version}</version>
+		
+		                                <modelGroupId>${project.groupId}</modelGroupId>
+		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
+		                                <modelVersion>${project.version}</modelVersion>
+		
+		                                <sqlDialects>${sqlDialects}</sqlDialects>
+		                                <ignoreOpenAPI>true</ignoreOpenAPI>
+		                                <validateModels>false</validateModels>
+		
+		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
+		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
+		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
+		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
+		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
+		                                <mapperVersion>${mapper-version}</mapperVersion>
+		
+		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
+		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
+		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
+		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
+										<flutterHome>${flutterHome}</flutterHome>
+										<overrideDirectory>${overrideDirectory}</overrideDirectory>
+
+									</templateParameters>
+		                        </configuration>
+		                    </execution>
+		                </executions>
+		
+		                <dependencies>
+		                    <dependency>
+		                        <groupId>hu.blackbelt.judo.archetype</groupId>
+		                        <artifactId>judo-esm-fullstack-project-archetype</artifactId>
+		                        <version>${judo-esm-fullstack-project-archetype-version}</version>
+		                    </dependency>
+		                </dependencies>
+		            </plugin>
+		        </plugins>
+		    </build>
+		</profile>
+	</profiles>
 </project>
