@@ -6,18 +6,24 @@
 	</projects>
 	<buildSpec>
 		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+		<buildCommand>
 			<name>org.eclipse.m2e.core.maven2Builder</name>
 			<arguments>
 			</arguments>
 		</buildCommand>
 	</buildSpec>
 	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
 		<nature>org.eclipse.m2e.core.maven2Nature</nature>
 		<nature>org.eclipse.sirius.nature.modelingproject</nature>
 	</natures>
 	<filteredResources>
 		<filter>
-			<id>1626157743602</id>
+			<id>1648342904442</id>
 			<name></name>
 			<type>26</type>
 			<matcher>
@@ -26,39 +32,48 @@
 			</matcher>
 		</filter>
 		<filter>
-			<id>1626157743616</id>
+			<id>1648342904444</id>
 			<name></name>
 			<type>26</type>
 			<matcher>
 				<id>org.eclipse.ui.ide.multiFilter</id>
-				<arguments>1.0-name-matches-false-false-flutter-client</arguments>
+				<arguments>1.0-name-matches-false-false-build</arguments>
 			</matcher>
 		</filter>
 		<filter>
-			<id>1639379226472</id>
+			<id>1648342904446</id>
 			<name></name>
 			<type>26</type>
 			<matcher>
 				<id>org.eclipse.ui.ide.multiFilter</id>
-				<arguments>1.0-name-matches-false-false-frontend</arguments>
+				<arguments>1.0-name-matches-false-false-HornetqJournalStore</arguments>
 			</matcher>
 		</filter>
 		<filter>
-			<id>1639379226476</id>
+			<id>1648342904447</id>
 			<name></name>
 			<type>26</type>
 			<matcher>
 				<id>org.eclipse.ui.ide.multiFilter</id>
-				<arguments>1.0-name-matches-false-false-target</arguments>
+				<arguments>1.0-name-matches-false-false-hsqldb</arguments>
 			</matcher>
 		</filter>
 		<filter>
-			<id>1639379226478</id>
+			<id>1648342904448</id>
 			<name></name>
 			<type>26</type>
 			<matcher>
 				<id>org.eclipse.ui.ide.multiFilter</id>
-				<arguments>1.0-name-matches-false-false-backend</arguments>
+				<arguments>1.0-name-matches-false-false-ObjectStore</arguments>
+			</matcher>
+		</filter>
+		<filter>
+			<id>1648342904449</id>
+			<name></name>
+			<type>22</type>
+			<matcher>
+				<id>org.eclipse.ui.ide.multiFilter</id>
+				<arguments>1.0-name-matches-false-false-*-esm.model</arguments>
 			</matcher>
 		</filter>
 	</filteredResources>
