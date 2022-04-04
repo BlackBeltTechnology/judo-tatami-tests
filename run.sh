@@ -87,7 +87,8 @@ do
     fi
     JUDO_STARTUP_FEATURE="${JUDO_STARTUP_FEATURE}tatami-tests-${modelName}"
     if [ "$IGNORE_MODEL_BUILD" = "false" ]; then
-      ./mvnw clean install $MAVEN_ARGS -f $modelName/pom.xml
+      ./mvnw clean install $MAVEN_ARGS -f $modelName/pom.xml -DgenerateProject
+      ./mvnw clean install $MAVEN_ARGS -f $modelName/application/pom.xml -DskipDocker -DskipKaraf -DskipSchema
     else
       echo "Ignore build of: $modelName"
     fi
