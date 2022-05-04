@@ -93,7 +93,7 @@ do
       echo "Ignore build of: $modelName"
     fi
 done
-./mvnw clean install -rf :tatami-tests-karaf-features -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
+./mvnw clean install -rf :tatami-tests-karaf-features -DskipModelModules=true -DskipApplicationModules=true -DskipDocker -Drevision=$VERSION_NUMBER $EXTRA_ARGS
 
 echo "Features: $JUDO_STARTUP_FEATURE"
 
