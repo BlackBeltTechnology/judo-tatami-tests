@@ -15,7 +15,7 @@ export JUDO_PLATFORM_NARAYANA_DEFAULT_TIMEOUT=120000
 EXTRA_ARGS=
 
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-MAVEN_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dexpression=project.version -q -DforceStdout);
+MAVEN_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -DskipModelModules=true -DskipApplicationModules=true -Dexpression=project.version -q -DforceStdout);
 
 LOCAL_MODELS=
 JUDO_STARTUP_FEATURE=
