@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+      
+    <changeSet author="tatami-rdbms2liquibase" context="full and 1.0.0" dbms="hsqldb" id="create-table-T_PARMTRIZDQURYTST_QUERYCONTAINER" logicalFilePath="create-tables">
+            
+        <createTable remarks="ParameterizedQueryTest.QueryContainer" tableName="T_PARMTRIZDQURYTST_QUERYCONTAINER">
+                  
+            <column name="ID" remarks="ParameterizedQueryTest.QueryContainer#_id" type="VARCHAR(36)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+                  
+            <column name="TYPE" remarks="ParameterizedQueryTest.QueryContainer#_type" type="VARCHAR(255)"/>
+                  
+            <column name="VERSION" remarks="ParameterizedQueryTest.QueryContainer#_version" type="INTEGER"/>
+                  
+            <column name="CREATE_USERNAME" remarks="ParameterizedQueryTest.QueryContainer#_create_username" type="VARCHAR(255)"/>
+                  
+            <column name="CREATE_USER_ID" remarks="ParameterizedQueryTest.QueryContainer#_create_user_id" type="VARCHAR(36)"/>
+                  
+            <column name="CREATE_TIMESTAMP" remarks="ParameterizedQueryTest.QueryContainer#_create_timestamp" type="TIMESTAMP WITH TIME ZONE"/>
+                  
+            <column name="UPDATE_USERNAME" remarks="ParameterizedQueryTest.QueryContainer#_update_username" type="VARCHAR(255)"/>
+                  
+            <column name="UPDATE_USER_ID" remarks="ParameterizedQueryTest.QueryContainer#_update_user_id" type="VARCHAR(36)"/>
+                  
+            <column name="UPDATE_TIMESTAMP" remarks="ParameterizedQueryTest.QueryContainer#_update_timestamp" type="TIMESTAMP WITH TIME ZONE"/>
+                  
+            <column name="C_ATTRIBUTE" remarks="ParameterizedQueryTest.QueryContainer#attribute" type="VARCHAR(255)"/>
+                
+        </createTable>
+          
+    </changeSet>
+      
+    <changeSet author="tatami-rdbms2liquibase" context="full and 1.0.0" dbms="hsqldb" id="create-table-T_PARMTRIZDQURYTST_TESTER" logicalFilePath="create-tables">
+            
+        <createTable remarks="ParameterizedQueryTest.Tester" tableName="T_PARMTRIZDQURYTST_TESTER">
+                  
+            <column name="ID" remarks="ParameterizedQueryTest.Tester#_id" type="VARCHAR(36)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+                  
+            <column name="TYPE" remarks="ParameterizedQueryTest.Tester#_type" type="VARCHAR(255)"/>
+                  
+            <column name="VERSION" remarks="ParameterizedQueryTest.Tester#_version" type="INTEGER"/>
+                  
+            <column name="CREATE_USERNAME" remarks="ParameterizedQueryTest.Tester#_create_username" type="VARCHAR(255)"/>
+                  
+            <column name="CREATE_USER_ID" remarks="ParameterizedQueryTest.Tester#_create_user_id" type="VARCHAR(36)"/>
+                  
+            <column name="CREATE_TIMESTAMP" remarks="ParameterizedQueryTest.Tester#_create_timestamp" type="TIMESTAMP WITH TIME ZONE"/>
+                  
+            <column name="UPDATE_USERNAME" remarks="ParameterizedQueryTest.Tester#_update_username" type="VARCHAR(255)"/>
+                  
+            <column name="UPDATE_USER_ID" remarks="ParameterizedQueryTest.Tester#_update_user_id" type="VARCHAR(36)"/>
+                  
+            <column name="UPDATE_TIMESTAMP" remarks="ParameterizedQueryTest.Tester#_update_timestamp" type="TIMESTAMP WITH TIME ZONE"/>
+                  
+            <column name="C_ATTRIBUTE" remarks="ParameterizedQueryTest.Tester#attribute" type="VARCHAR(255)"/>
+                
+        </createTable>
+          
+    </changeSet>
+      
+    <changeSet author="tatami-rdbms2liquibase" context="1.0.0" dbms="hsqldb" id="add-not-null-T_PARMTRIZDQURYTST_QUERYCONTAINER" logicalFilePath="add-not-null">
+            
+        <addNotNullConstraint columnDataType="VARCHAR(255)" columnName="TYPE" tableName="T_PARMTRIZDQURYTST_QUERYCONTAINER"/>
+          
+    </changeSet>
+      
+    <changeSet author="tatami-rdbms2liquibase" context="1.0.0" dbms="hsqldb" id="add-not-null-T_PARMTRIZDQURYTST_TESTER" logicalFilePath="add-not-null">
+            
+        <addNotNullConstraint columnDataType="VARCHAR(255)" columnName="TYPE" tableName="T_PARMTRIZDQURYTST_TESTER"/>
+          
+    </changeSet>
+    
+</databaseChangeLog>

@@ -1,0 +1,7 @@
+part of actor.ui.pages.query_result.static_query_containers.view;
+
+class QueryResultStaticQueryContainersViewConfig {
+  QueryResultStaticQueryContainersViewPageBackAction backAction;
+  QueryResultStaticQueryContainersViewPageExtendActions extendActions;
+  QueryResultStaticQueryContainersViewPageTitleGenerator titleGenerator;
+}

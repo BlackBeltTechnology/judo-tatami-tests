@@ -1,0 +1,36 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #factoryExpressionForPageContainers(#application)
+// Path expression: #pageBodyPath(#self.owner,#self.layoutType.name)
+// Overwrite: true
+// Template name: flutter/lib/ui/pages/page/page_body.dart.hbs
+// Application: ParameterizedQueryTest::Actor
+// Container: tablet
+
+part of actor.ui.pages.actor.dashboard;
+
+Widget getActorDashboardTabletPage(BuildContext context, ActorDashboardPageStore pageStore, ActorDashboardConfig pageConfig) {
+  final navigation = locator<NavigationState>();
+  final tabService = locator<TabService>();
+  final messageHandler = locator<MessageHandler>();
+
+  return Scrollbar(
+    isAlwaysShown: true,
+    child: CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: FocusTraversalGroup(
+          policy: OrderedTraversalPolicy(),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            JudoColumn(
+              col: 8.0,
+              row: 1.0,
+              children: [],
+            ),
+          ]),
+        ),
+      )
+    ]),
+  );
+}

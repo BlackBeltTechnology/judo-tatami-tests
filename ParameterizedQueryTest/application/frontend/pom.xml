@@ -1,0 +1,54 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- This is generated file. It is composed from template fragment which can be extended -->
+
+    <!-- To redefine create 'frontend/pom.xml.project-definition.fragment.hbs' file -->
+    <parent>
+        <artifactId>parameterizedquerytest-application</artifactId>
+        <groupId>hu.blackbelt.tatami.tests</groupId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>parameterizedquerytest-application-frontend</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    
+    <name>ParameterizedQueryTest frontend reactor</name>
+    <description>ParameterizedQueryTest frontend reactor in ParameterizedQueryTest-application</description>
+    
+    <!-- End of 'frontend/pom.xml.project-definition.fragment.hbs' -->
+
+    <packaging>pom</packaging>
+
+    <properties>
+        <!-- To define create 'frontend/pom.xml.properties-definition.fragment.hbs' file -->
+        <!-- End of 'frontend/pom.xml.properties-definition.fragment.hbs' -->
+    </properties>
+
+    <profiles>
+        <profile>
+            <id>build-frontend-model</id>
+            <activation>
+                <property>
+                    <name>!skipFrontendModel</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>build-flutter</id>
+            <activation>
+                <property>
+                    <name>!skipFlutter</name>
+                </property>
+            </activation>
+
+            <modules>
+                    <module>parameterized_query_test__actor</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>
