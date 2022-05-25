@@ -93,7 +93,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:EntityType" href="model/ParameterizedQueryTest.model#_xKSQ0NqeEey8PYy6-UtKzA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xKivgNqeEey8PYy6-UtKzA" name="Entity View/Edit Page" repPath="#_xKfsMNqeEey8PYy6-UtKzA">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xKivgNqeEey8PYy6-UtKzA" name="Entity View/Edit Page" repPath="#_xKfsMNqeEey8PYy6-UtKzA" changeId="9e1c196d-23e1-4542-9a09-d5a1c349ea6c">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_xKd3ANqeEey8PYy6-UtKzA"/>
       </ownedRepresentationDescriptors>
@@ -121,7 +121,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/ParameterizedQueryTest.model#_GdnZoNqhEey8PYy6-UtKzA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Gd0N89qhEey8PYy6-UtKzA" name="TransferObject View/Edit Page" repPath="#_Gdzm4NqhEey8PYy6-UtKzA">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Gd0N89qhEey8PYy6-UtKzA" name="TransferObject View/Edit Page" repPath="#_Gdzm4NqhEey8PYy6-UtKzA" changeId="ea0d9196-58c0-46b5-b266-aa1eed79be92">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_Gdy_0NqhEey8PYy6-UtKzA"/>
       </ownedRepresentationDescriptors>
@@ -1818,8 +1818,14 @@
   </tree:DTree>
   <tree:DTree uid="_xKfsMNqeEey8PYy6-UtKzA">
     <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_xKd3ANqeEey8PYy6-UtKzA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xKg6UNqeEey8PYy6-UtKzA" name="View / Edit Page (V)   ▶   ParameterizedQueryTest::Entity">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xKg6UNqeEey8PYy6-UtKzA" name="View / Edit Page (V)   ▶   ParameterizedQueryTest::Tester">
       <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_xKd3ANqeEey8PYy6-UtKzA"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vcTfkNxgEeycEJ86IQIcqw">
+        <target xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1pRrANqmEey8PYy6-UtKzA"/>
+        <semanticElements xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1pRrANqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vcTfkdxgEeycEJ86IQIcqw" labelColor="209,209,209" backgroundColor="209,209,209"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_xKd3ANqeEey8PYy6-UtKzA"/>
       <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xKg6UdqeEey8PYy6-UtKzA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
@@ -1912,8 +1918,62 @@
   </tree:DTree>
   <tree:DTree uid="_Gdzm4NqhEey8PYy6-UtKzA">
     <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_Gdy_0NqhEey8PYy6-UtKzA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Gd0N8NqhEey8PYy6-UtKzA" name="View / Edit Page (V)   ▶   ParameterizedQueryTest::TransferObject">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Gd0N8NqhEey8PYy6-UtKzA" name="View / Edit Page (V)   ▶   ParameterizedQueryTest::QueryResult" expanded="true">
       <target xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_Gdy_0NqhEey8PYy6-UtKzA"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tU-msNxgEeycEJ86IQIcqw" name="Attribute   ▶   attribute : String">
+        <target xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1qmgsNqmEey8PYy6-UtKzA"/>
+        <semanticElements xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1qmgsNqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tU-msdxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiTRANxgEeycEJ86IQIcqw" name="StaticAttribute   ▶   staticAttribute : String">
+        <target xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1qzVANqmEey8PYy6-UtKzA"/>
+        <semanticElements xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1qzVANqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiTRAdxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiVGMNxgEeycEJ86IQIcqw" name="MappedAttribute   ▶   mappedAttribute : String">
+        <target xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1q_iQNqmEey8PYy6-UtKzA"/>
+        <semanticElements xmi:type="ui:DataField" href="model/ParameterizedQueryTest.model#_1q_iQNqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiVGMdxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiVGM9xgEeycEJ86IQIcqw" name="QueryContainers   ▶   queryContainers : QueryContainer [0..*]">
+        <target xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1rOy0NqmEey8PYy6-UtKzA"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiXicNxgEeycEJ86IQIcqw">
+          <target xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1rTEQNqmEey8PYy6-UtKzA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1rTEQNqmEey8PYy6-UtKzA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiXicdxgEeycEJ86IQIcqw" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1rOy0NqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiVGNNxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiVtQNxgEeycEJ86IQIcqw" name="StaticQueryContainers   ▶   staticQueryContainers : QueryContainer [0..*]">
+        <target xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1rn0YNqmEey8PYy6-UtKzA"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiXictxgEeycEJ86IQIcqw">
+          <target xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1rsF0NqmEey8PYy6-UtKzA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1rsF0NqmEey8PYy6-UtKzA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiXic9xgEeycEJ86IQIcqw" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1rn0YNqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiVtQdxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiWUUdxgEeycEJ86IQIcqw" name="MappedQueryContainers   ▶   mappedQueryContainers : MappedQueryContainer [0..*]">
+        <target xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1sDSMNqmEey8PYy6-UtKzA"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tiYJgNxgEeycEJ86IQIcqw">
+          <target xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1sHjoNqmEey8PYy6-UtKzA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ParameterizedQueryTest.model#_1sHjoNqmEey8PYy6-UtKzA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiYJgdxgEeycEJ86IQIcqw" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:TabularReferenceField" href="model/ParameterizedQueryTest.model#_1sDSMNqmEey8PYy6-UtKzA"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tiWUUtxgEeycEJ86IQIcqw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectView" href="model/ParameterizedQueryTest.model#_Gdy_0NqhEey8PYy6-UtKzA"/>
       <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Gd0N8dqhEey8PYy6-UtKzA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
