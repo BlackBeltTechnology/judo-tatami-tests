@@ -1,7 +1,0 @@
-part of actor.ui.pages.query_result.mapped_query_containers.view;
-
-class QueryResultMappedQueryContainersViewConfig {
-  QueryResultMappedQueryContainersViewPageBackAction backAction;
-  QueryResultMappedQueryContainersViewPageExtendActions extendActions;
-  QueryResultMappedQueryContainersViewPageTitleGenerator titleGenerator;
-}
