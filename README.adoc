@@ -1,4 +1,6 @@
 :imagesdir: images
+:toc: left
+:sectnums:
 
 # Judo Tatami Tests
 
@@ -414,7 +416,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                        <configuration>
 		                            <uris>
 		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
-										<uri>${basedir}/generator-overrides</uri>
+										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
 		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
@@ -503,7 +505,7 @@ The `ACTOR_ARTIFACT_ID` is the frontend's actor `artifactId` in `pom.xml`
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/jaxrsapi</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/script2operation</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-app/${MODEL-NAME-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/<ACTOR ARTIFACT_IDD>/${MODEL-NAME-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/<ACTOR ARTIFACT_ID>/${MODEL-NAME-version}</bundle>
     </feature>
 
 ```
