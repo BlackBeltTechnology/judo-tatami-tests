@@ -130,6 +130,17 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-frontend-optional_type_test__actor/${OptionalTypeTest-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-ParameterizedQueryTest" version="${project.version}" description="ParameterizedQueryTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-app/${ParameterizedQueryTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-frontend-parameterized_query_test__actor/${ParameterizedQueryTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-ReadOnlyTest" version="${project.version}" description="ReadOnlyTest" install="false">
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/readonlytest-application-model/${ReadOnlyTest-version}</bundle>
@@ -308,6 +319,7 @@
         <feature>tatami-tests-FormsTest</feature>
         <feature>tatami-tests-OperationParametersTest</feature>
         <feature>tatami-tests-OptionalTypeTest</feature>
+        <feature>tatami-tests-ParameterizedQueryTest</feature>
         <feature>tatami-tests-ReadOnlyTest</feature>
         <feature>tatami-tests-SetActionTest</feature>
         <feature>tatami-tests-TemplateRefactorTest</feature>
