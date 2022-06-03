@@ -1,4 +1,6 @@
 :imagesdir: images
+:toc: left
+:sectnums:
 
 # Judo Tatami Tests
 
@@ -414,7 +416,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                        <configuration>
 		                            <uris>
 		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
-										<uri>${basedir}/generator-overrides</uri>
+										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
 		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
@@ -503,7 +505,7 @@ The `ACTOR_ARTIFACT_ID` is the frontend's actor `artifactId` in `pom.xml`
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/jaxrsapi</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/script2operation</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-app/${MODEL-NAME-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/<ACTOR ARTIFACT_IDD>/${MODEL-NAME-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/<ACTOR ARTIFACT_ID>/${MODEL-NAME-version}</bundle>
     </feature>
 
 ```
@@ -625,6 +627,11 @@ Two user created by default `test1@bb.hu` and `test2@bb.hu`.
 
 :registration: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__registration
 :customer: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__customer
+
+### ParameterizedQueryTest
+This test model contains entities, their mapped transferobjects and unmapped transferobjects with both primitive- and complex queries that can be be tested.
+
+Testing workflow: create a `Tester` instance and call `testOp` operation on it. On the result page all string attributes must be filled with the `Tester` instance's original name or an other string containing it.
 
 ### TutorialTest
 TODO
