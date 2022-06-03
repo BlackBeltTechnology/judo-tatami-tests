@@ -628,6 +628,11 @@ Two user created by default `test1@bb.hu` and `test2@bb.hu`.
 :registration: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__registration
 :customer: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__customer
 
+### ParameterizedQueryTest
+This test model contains entities, their mapped transferobjects and unmapped transferobjects with both primitive- and complex queries that can be be tested.
+
+Testing workflow: create a `Tester` instance and call `testOp` operation on it. On the result page all string attributes must be filled with the `Tester` instance's original name or an other string containing it.
+
 ### TutorialTest
 TODO
 
