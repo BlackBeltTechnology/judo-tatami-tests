@@ -45,6 +45,39 @@ jobs:
           java-version: '11'
           distribution: 'zulu'
 
+      - name: Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+          
+      - name: Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v20
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Print settings.xml
+        run: cat $HOME/.m2/settings.xml
+
+
       - name: Get the current PR number
         uses: jwalton/gh-find-current-pr@v1
         id: current-pr
@@ -113,38 +146,6 @@ jobs:
               ref: 'refs/tags/create-release/${{ steps.version.outputs.version }}',
               sha: context.sha
             })
-
-      - name: Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
-          
-      - name: Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v20
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: Print settings.xml
-        run: cat $HOME/.m2/settings.xml
 
       - name: Generate project source codes and make model project build
         run: |-
