@@ -409,9 +409,6 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_2X4_gIpMEey5y6LC5xJDPg" name="signs" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_2X4_gIpMEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_2X94AIpMEey5y6LC5xJDPg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_B5PBIBMYEe2_DOUDKkB20Q" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_B5PBIBMYEe2_DOUDKkB20Q" getterExpression="" identifier="false" memberType="STORED">
-      <inherited xmi:id="_B5SEcBMYEe2_DOUDKkB20Q"/>
-    </attributes>
     <mapping xmi:id="_8UYQUE7pEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
     <operations xmi:id="_PnI6cE7qEeycO-gUAWxcVg" name="talkToGod" customImplementation="false" body="var ActionGroupTest::Sign sign = new ActionGroupTest::Sign(sign = &quot;lights&quot;, supernatural = true);&#xA;&#xA;if (this.planet!isDefined()) {&#xA;&#x9;this.planet.sendASign(sign);&#xA;} else {&#xA;&#x9;sign.creatures += this;&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
       <input xmi:id="_3dJM4E7vEeycO-gUAWxcVg" lower="1" upper="1" target="_WhMpAORvEeuSU8xLq1yYbw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
@@ -583,7 +580,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -600,9 +597,6 @@
       </attributes>
       <attributes xsi:type="structure:DataMember" xmi:id="_4vl2sIpMEey5y6LC5xJDPg" name="signs" dataType="_nhZUVOOjEeuTFeBuQgBSDg" defaultExpression="0" binding="_2X4_gIpMEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_4vmdwIpMEey5y6LC5xJDPg"/>
-      </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_7sIlsBMXEe2_DOUDKkB20Q" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="ActionGroupTest::types::Date!now()" binding="_B5PBIBMYEe2_DOUDKkB20Q" getterExpression="" identifier="false" memberType="MAPPED">
-        <inherited xmi:id="_7sLB8BMXEe2_DOUDKkB20Q"/>
       </attributes>
       <mapping xmi:id="_rJNS4E7rEeycO-gUAWxcVg" target="_8UXCME7pEeycO-gUAWxcVg"/>
       <operations xmi:id="_TcB2cE7sEeycO-gUAWxcVg" name="loveGod" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="loveGod" initializer="false">
@@ -646,10 +640,10 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_YTkpoE7rEeycO-gUAWxcVg" name="Galaxy" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_B7pI4E7sEeycO-gUAWxcVg"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_pgtZQORqEeuSU8xLq1yYbw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_EgXvcE7sEeycO-gUAWxcVg"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Jr3IkBMbEe2_DOUDKkB20Q" lower="0" upper="1" target="_3t5HIBMaEe2_DOUDKkB20Q" name="astronomer" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ptfHcBMaEe2_DOUDKkB20Q" getterExpression="">
@@ -708,6 +702,11 @@
         <components xsi:type="ui:DataField" xmi:id="_iqFysFjJEeyV2_3ibolaNQ" name="nakedEye" label="Naked Eye" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ABotwFjFEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_iqFLoFjJEeyV2_3ibolaNQ" name="magnitude" label="Magnitude" iconName="star-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ABu0YFjFEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_iqGZwFjJEeyV2_3ibolaNQ" name="originOfName" label="OriginOfName" iconName="weather-night" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_AB0T8VjFEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_CmhQkBiMEe2m5_EoA3xvow" name="discovered" label="Discovered" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ANdmYBMZEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_CmiesBiMEe2m5_EoA3xvow" name="astronomer" label="Astronomer" iconName="table_rows" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_Jr3IkBMbEe2_DOUDKkB20Q" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_CmjFwBiMEe2m5_EoA3xvow" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_d5MOgBmzEe2m5_EoA3xvow" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_QtXtcBmzEe2m5_EoA3xvow"/>
+        </components>
       </form>
       <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table" label="Galaxies">
         <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
@@ -741,6 +740,7 @@
             <components xsi:type="ui:DataField" xmi:id="_conRABMcEe2_DOUDKkB20Q" name="discovered" label="Discovered" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ANdmYBMZEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
             <components xsi:type="ui:TabularReferenceField" xmi:id="_conRARMcEe2_DOUDKkB20Q" name="astronomer" label="Astronomer" iconName="table_rows" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_Jr3IkBMbEe2_DOUDKkB20Q" targetDefinedTabular="false" smallTable="false">
               <columns xsi:type="ui:DataColumn" xmi:id="_con4EBMcEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+              <columns xsi:type="ui:DataColumn" xmi:id="_beOA4BmzEe2m5_EoA3xvow" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_QtXtcBmzEe2m5_EoA3xvow"/>
             </components>
           </components>
           <components xsi:type="ui:Group" xmi:id="_KkOiwFjFEeyV2_3ibolaNQ" name="group_3" label="Matter" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -784,7 +784,7 @@
       <view xmi:id="_Ndod8IpLEey5y6LC5xJDPg" name="View" label="Creature details" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_czqz0IpLEey5y6LC5xJDPg" name="Sign" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
         <inherited xmi:id="_e180oIpLEey5y6LC5xJDPg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_c0ZMkIpLEey5y6LC5xJDPg" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_ZnE8AIpLEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -847,20 +847,26 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_RB8lUBMbEe2_DOUDKkB20Q" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" required="true" defaultExpression="" binding="_w-geABMaEe2_DOUDKkB20Q" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_RB-agBMbEe2_DOUDKkB20Q"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_QtXtcBmzEe2m5_EoA3xvow" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_TVHy0BmzEe2m5_EoA3xvow" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_QtY7kBmzEe2m5_EoA3xvow"/>
+      </attributes>
       <mapping xmi:id="_D-nR4BMbEe2_DOUDKkB20Q" target="_i34hkBMaEe2_DOUDKkB20Q"/>
       <form xmi:id="_3uEGQBMaEe2_DOUDKkB20Q" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_WgmmYBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_YS0b4BmzEe2m5_EoA3xvow" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_QtXtcBmzEe2m5_EoA3xvow" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_3uHwoBMaEe2_DOUDKkB20Q" name="TransferObject_Table" label="TransferObject Table">
         <columns xsi:type="ui:DataColumn" xmi:id="_WgnNcBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_YS1C8BmzEe2m5_EoA3xvow" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_QtXtcBmzEe2m5_EoA3xvow"/>
       </table>
       <view xmi:id="_3t-msBMaEe2_DOUDKkB20Q" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:DataField" xmi:id="_WglYQBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_YSzNwBmzEe2m5_EoA3xvow" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_QtXtcBmzEe2m5_EoA3xvow" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_WD0QoIpLEey5y6LC5xJDPg" name="Sign" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Ys2vcIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Ys2vcIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
       <inherited xmi:id="_YtIcQIpLEey5y6LC5xJDPg"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_ZnE8AIpLEey5y6LC5xJDPg" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_ZnE8AIpLEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="STORED">
@@ -877,6 +883,9 @@
   <elements xsi:type="structure:EntityType" xmi:id="_i34hkBMaEe2_DOUDKkB20Q" name="Astronomer" createable="true" updateable="true" deleteable="true">
     <attributes xsi:type="structure:DataMember" xmi:id="_w-geABMaEe2_DOUDKkB20Q" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" required="true" defaultExpression="" binding="_w-geABMaEe2_DOUDKkB20Q" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_w-i6QBMaEe2_DOUDKkB20Q"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_TVHy0BmzEe2m5_EoA3xvow" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_TVHy0BmzEe2m5_EoA3xvow" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_TVJA8BmzEe2m5_EoA3xvow"/>
     </attributes>
     <mapping xmi:id="_i35vsBMaEe2_DOUDKkB20Q" target="_i34hkBMaEe2_DOUDKkB20Q"/>
     <form xmi:id="_i4MDkBMaEe2_DOUDKkB20Q" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
