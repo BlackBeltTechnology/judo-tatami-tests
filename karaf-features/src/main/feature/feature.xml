@@ -298,6 +298,18 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-frontend-small_tables_test__small_tables_actor/${SmallTablesTest-version}</bundle>
     </feature>
 
+
+    <feature name="tatami-tests-IdentifierAttributeTest" version="${project.version}" description="IdentifierAttributeTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-app/${IdentifierAttributeTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-identifier_attribute_test__identifier_attribute_test_actor/${SmallTablesTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
         <feature dependency="true" prerequisite="true">wrap</feature>
 
@@ -335,6 +347,7 @@
         <feature>tatami-tests-OperationInputSelectionTest</feature>
         <feature>tatami-tests-AuthenticationTest</feature>
 	    <feature>tatami-tests-SmallTablesTest</feature>
+	    <feature>tatami-tests-IdentifierAttributeTest</feature>
     </feature>
 
 </features>
