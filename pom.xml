@@ -26,10 +26,10 @@
         <judo-dispatcher-api-version>1.0.2.20220901_121018_b6e9cf92_develop</judo-dispatcher-api-version>
         <judo-sdk-common-version>1.0.0.20220902_155840_4580d478_develop</judo-sdk-common-version>
         <mapper-version>1.0.3.20220301_153541_5a46e1fe_develop</mapper-version>
-        <judo-platform-version>2.0.1.20220904_234248_a67fda68_develop</judo-platform-version>
-        <judo-services-version>1.1.0.20220904_232747_ac91f68a_develop</judo-services-version>
+        <judo-platform-version>2.0.1.20220908_233220_90da61df_develop</judo-platform-version>
+        <judo-services-version>1.1.0.20220908_233141_0d927e41_develop</judo-services-version>
         <judo-rdbms-schema-version>1.0.0.20220902_161033_3209394d_develop</judo-rdbms-schema-version>
-        <judo-tatami-client-version>1.1.0.20220904_232747_8418b9eb_develop</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0.20220908_233313_6ef1c8ba_develop</judo-tatami-client-version>
         <judo-esm-fullstack-project-archetype-version>1.0.0.20220904_235135_1ae0094a_develop</judo-esm-fullstack-project-archetype-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
@@ -60,6 +60,7 @@
         <AuthenticationTest-version>${project.version}</AuthenticationTest-version>
         <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
         <SmallTablesTest-version>${project.version}</SmallTablesTest-version>
+        <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
     </properties>
 
     <dependencyManagement>
@@ -265,7 +266,8 @@
                 <module>OperationFaultTest</module>
 		        <module>AuthenticationTest</module>
  		        <module>SmallTablesTest</module>
-            </modules>
+ 		        <module>IdentifierAttributeTest</module>
+            </modules>            
         </profile>
         <profile>
             <id>application-modules</id>
@@ -302,6 +304,7 @@
                 <module>OperationFaultTest/application</module>
 		        <module>AuthenticationTest/application</module>
  		        <module>SmallTablesTest/application</module>
+ 		        <module>IdentifierAttributeTest/application</module>
             </modules>
         </profile>
         <profile>
