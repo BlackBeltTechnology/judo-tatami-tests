@@ -18,7 +18,7 @@
         <overrideDirectory>${project.parent.basedir}/generator-overrides</overrideDirectory>
 
         <judo-esm-archetype-version>1.0.0.20220905_162022_3eb6f608_develop</judo-esm-archetype-version>
-        <judo-meta-esm-version>1.1.0.20220921_233715_a2febb01_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.1.0</judo-meta-esm-version>
         <judo-tatami-version>1.1.0.20220904_232141_d5747ad7_develop</judo-tatami-version>
         <flutter-maven-plugin-version>1.0.2.20220326_002737_efc0629e_develop</flutter-maven-plugin-version>
         <structured-map-proxy-version>1.1.0</structured-map-proxy-version>
@@ -470,6 +470,7 @@
                             <serverId>ossrh</serverId>
                             <nexusUrl>https://oss.sonatype.org/</nexusUrl>
                             <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                            <stagingProgressTimeoutMinutes>15</stagingProgressTimeoutMinutes>
                         </configuration>
                     </plugin>
 
