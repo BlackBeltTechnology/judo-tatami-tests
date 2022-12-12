@@ -222,6 +222,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_MJT0cHfOEe2A_sPd29Cv8Q" name="trinaryAttribute" dataType="_ncjA9xVxEey5x6A0RXB3Lw" defaultExpression="" binding="_MJT0cHfOEe2A_sPd29Cv8Q" getterExpression="" identifier="false" memberType="STORED">
         <inherited xmi:id="_MJW3wHfOEe2A_sPd29Cv8Q"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_84k4UHodEe29K9pNxLT6Fg" name="booleanAttribute" dataType="_ncjA9xVxEey5x6A0RXB3Lw" defaultExpression="" binding="_84k4UHodEe29K9pNxLT6Fg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_84mGcHodEe29K9pNxLT6Fg"/>
+      </attributes>
       <mapping xmi:id="_t5hrcBVxEey5x6A0RXB3Lw" target="_t5bk0BVxEey5x6A0RXB3Lw"/>
       <operations xmi:id="_5en9AChOEeyl8vcsJ5YNZA" name="action" customImplementation="false" body="//&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
         <input xmi:id="_0VcnQChPEeyl8vcsJ5YNZA" lower="1" upper="1" target="_Lsl0MChNEeyl8vcsJ5YNZA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
@@ -274,6 +277,9 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_O5D_QHfOEe2A_sPd29Cv8Q" name="trinaryAttribute" dataType="_ncjA9xVxEey5x6A0RXB3Lw" defaultExpression="" binding="_MJT0cHfOEe2A_sPd29Cv8Q" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_O5GbgHfOEe2A_sPd29Cv8Q"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_AAfrgHoeEe29K9pNxLT6Fg" name="booleanAttribute" dataType="_ncjA9xVxEey5x6A0RXB3Lw" defaultExpression="self.booleanAttribute&#xA;" binding="_84k4UHodEe29K9pNxLT6Fg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_AAgSkHoeEe29K9pNxLT6Fg"/>
+      </attributes>
       <mapping xmi:id="_GS_JoBVyEey5x6A0RXB3Lw" target="_t5bk0BVxEey5x6A0RXB3Lw"/>
       <operations xmi:id="_72VbQChOEeyl8vcsJ5YNZA" name="action" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="action" initializer="false">
         <input xmi:id="_ndtf0ChPEeyl8vcsJ5YNZA" lower="1" upper="1" target="_Lsl0MChNEeyl8vcsJ5YNZA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
@@ -320,7 +326,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_AQCTQBVzEey5x6A0RXB3Lw" name="integerEnabler" label="integerEnabler" iconName="check_box" visible="true" sort="NONE" dataFeature="_zKW2cBVyEey5x6A0RXB3Lw"/>
       </table>
       <view xmi:id="_ALV18BVyEey5x6A0RXB3Lw" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-        <components xsi:type="ui:DataField" xmi:id="_lvDH4BVyEey5x6A0RXB3Lw" name="checkboxAttribute" label="BooleanAttribute" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8LZcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_lvDH4BVyEey5x6A0RXB3Lw" name="checkboxAttribute" label="BooleanAttribute" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8LZcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="COMBO"/>
         <components xsi:type="ui:DataField" xmi:id="_RUe40HfOEe2A_sPd29Cv8Q" name="trinaryAttribute" label="TrinaryAttribute" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_O5D_QHfOEe2A_sPd29Cv8Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="COMBO"/>
         <components xsi:type="ui:DataField" xmi:id="_lvEWABVyEey5x6A0RXB3Lw" name="dateAttribute" label="DateAttribute" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8Q5ABVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_lvE9EBVyEey5x6A0RXB3Lw" name="timeStampEnabler" label="TimeStampEnabler" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KWfbUBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
