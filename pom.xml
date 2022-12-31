@@ -61,6 +61,7 @@
         <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
         <SmallTablesTest-version>${project.version}</SmallTablesTest-version>
         <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
+        <DebateTest-version>${project.version}</DebateTest-version>
     </properties>
 
     <dependencyManagement>
@@ -267,7 +268,8 @@
 		        <module>AuthenticationTest</module>
  		        <module>SmallTablesTest</module>
  		        <module>IdentifierAttributeTest</module>
-            </modules>            
+                <module>DebateTest</module>
+            </modules>
         </profile>
         <profile>
             <id>application-modules</id>
@@ -305,6 +307,7 @@
 		        <module>AuthenticationTest/application</module>
  		        <module>SmallTablesTest/application</module>
  		        <module>IdentifierAttributeTest/application</module>
+                <module>DebateTest/application</module>
             </modules>
         </profile>
         <profile>
