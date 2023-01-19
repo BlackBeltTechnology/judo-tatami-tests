@@ -44,9 +44,9 @@
 		<pluginManagement>
 			<plugins>
 				<plugin>
-		            <groupId>hu.blackbelt.judo.archetype</groupId>
-		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-					<version>${judo-esm-archetype-version}</version>
+		            <groupId>hu.blackbelt.judo.meta</groupId>
+		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
+					<version>${judo-meta-esm-version}</version>
 				</plugin>
 				
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
@@ -168,9 +168,9 @@
 		    <build>
 		        <plugins>
 		            <plugin>
-		                <groupId>hu.blackbelt.judo.archetype</groupId>
-		                <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-		                <version>${judo-esm-archetype-version}</version>
+		                <groupId>hu.blackbelt.judo.meta</groupId>
+		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
+		                <version>${judo-meta-esm-version}</version>
 		                <executions>
 		                    <execution>
 		                        <id>execute-esm-test-model-from-artifact</id>
@@ -180,12 +180,9 @@
 		                        </goals>
 		                        <configuration>
 		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
 										<uri>${project.parent.basedir}/generator-overrides</uri>
 									</uris>
-		                            <helpers>
-		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
-		                            </helpers>
 		                            <type>fullstack-project</type>
 		                            <esm>
 		                                ${basedir}/model/${project.artifactId}.model
@@ -227,9 +224,9 @@
 		
 		                <dependencies>
 		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.archetype</groupId>
-		                        <artifactId>judo-esm-fullstack-project-archetype</artifactId>
-		                        <version>${judo-esm-fullstack-project-archetype-version}</version>
+		                        <groupId>hu.blackbelt.judo.template</groupId>
+		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
+		                        <version>${judo-esm-fullstack-project-template-version}</version>
 		                    </dependency>
 		                </dependencies>
 		            </plugin>

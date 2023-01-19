@@ -178,7 +178,7 @@ The build switches can be called with `-D` parameters.
 Three categories of switches are defined. The first group is related to the profiles which are defined with the
 `judo-tatami-tests` project. The second is the model's profiles. The third is the generated application's profiles. The
 details of the second and third group of switches are documented in
-https://github.com/BlackBeltTechnology/judo-esm-fullstack-project-archetype/blob/develop/README.adoc[archetype]
+https://github.com/BlackBeltTechnology/judo-esm-fullstack-project-template/blob/develop/README.adoc[archetype]
 project and in the generated application itself. The switches can be added to maven with `-D` prefix.
 
 
@@ -279,9 +279,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		<pluginManagement>
 			<plugins>
 				<plugin>
-		            <groupId>hu.blackbelt.judo.archetype</groupId>
-		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-					<version>${judo-esm-archetype-version}</version>
+		            <groupId>hu.blackbelt.judo.meta</groupId>
+		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
+					<version>${judo-meta-esm-version}</version>
 				</plugin>
 
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
@@ -403,9 +403,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		    <build>
 		        <plugins>
 		            <plugin>
-		                <groupId>hu.blackbelt.judo.archetype</groupId>
-		                <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-		                <version>${judo-esm-archetype-version}</version>
+		                <groupId>hu.blackbelt.judo.meta</groupId>
+		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
+		                <version>${judo-meta-esm-version}</version>
 		                <executions>
 		                    <execution>
 		                        <id>execute-esm-test-model-from-artifact</id>
@@ -415,7 +415,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                        </goals>
 		                        <configuration>
 		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
 										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
 		                            <helpers>
@@ -462,9 +462,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 
 		                <dependencies>
 		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.archetype</groupId>
-		                        <artifactId>judo-esm-fullstack-project-archetype</artifactId>
-		                        <version>${judo-esm-fullstack-project-archetype-version}</version>
+		                        <groupId>hu.blackbelt.judo.template</groupId>
+		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
+		                        <version>${judo-esm-fullstack-project-template-version}</version>
 		                    </dependency>
 		                </dependencies>
 		            </plugin>
