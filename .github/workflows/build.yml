@@ -152,7 +152,7 @@ jobs:
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 4 \
+          -T 2 \
           -DgenerateProject \
           -DskipTestsDist \
           -DskipApplicationModules \
@@ -163,7 +163,7 @@ jobs:
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 4 \
+          -T 2 \
           -DskipKaraf \
           -DskipModelModules \
           -DskipTestsDist \
