@@ -48,7 +48,7 @@
 		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
 					<version>${judo-meta-esm-version}</version>
 				</plugin>
-				
+
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -122,7 +122,7 @@
                     <name>!skipModels</name>
                 </property>
             </activation>
-            
+
             <build>
                 <plugins>
                     <plugin>
@@ -228,22 +228,22 @@
 		                                <groupId>${project.groupId}</groupId>
 		                                <projectPostfix>-application</projectPostfix>
 		                                <version>${project.version}</version>
-		
+
 		                                <modelGroupId>${project.groupId}</modelGroupId>
 		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
 		                                <modelVersion>${project.version}</modelVersion>
-		
+
 		                                <sqlDialects>${sqlDialects}</sqlDialects>
 		                                <ignoreOpenAPI>true</ignoreOpenAPI>
 		                                <validateModels>false</validateModels>
-		
+
 		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
 		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
 		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
 		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
 		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
 		                                <mapperVersion>${mapper-version}</mapperVersion>
-		
+
 		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
 		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
 		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
@@ -254,14 +254,12 @@
 										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
 
 										<flutterHome>${flutterHome}</flutterHome>
-										<!--
 										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										-->
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
 		                </executions>
-		
+
 		                <dependencies>
 		                    <dependency>
 		                        <groupId>hu.blackbelt.judo.template</groupId>

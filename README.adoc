@@ -391,6 +391,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
                 </plugins>
             </build>
         </profile>
+
 		<profile>
 			<id>force-clean-application</id>
 			<activation>
@@ -435,8 +436,6 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 					<name>generateProject</name>
 				</property>
 			</activation>
-
-
 		    <build>
 		        <plugins>
 		            <plugin>
@@ -455,9 +454,6 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
 										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
-		                            <helpers>
-		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
-		                            </helpers>
 		                            <type>fullstack-project</type>
 		                            <esm>
 		                                ${basedir}/model/${project.artifactId}.model
@@ -489,9 +485,11 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
 		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
+										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
+
 										<flutterHome>${flutterHome}</flutterHome>
 										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
