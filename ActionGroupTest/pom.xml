@@ -48,7 +48,7 @@
 		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
 					<version>${judo-meta-esm-version}</version>
 				</plugin>
-				
+
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -122,7 +122,7 @@
                     <name>!skipModels</name>
                 </property>
             </activation>
-            
+
             <build>
                 <plugins>
                     <plugin>
@@ -158,13 +158,49 @@
         </profile>
 
 		<profile>
+			<id>force-clean-application</id>
+			<activation>
+				<property>
+					<name>forceClean</name>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-clean-plugin</artifactId>
+						<version>3.1.0</version>
+						<executions>
+							<execution>
+								<id>clean-generated-application</id>
+								<phase>pre-clean</phase>
+								<goals>
+									<goal>clean</goal>
+								</goals>
+								<configuration>
+									<filesets>
+										<fileset>
+											<directory>${basedir}/application</directory>
+											<includes>
+												<include>**/*</include>
+											</includes>
+											<followSymlinks>false</followSymlinks>
+										</fileset>
+									</filesets>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<profile>
 			<id>generate-project</id>
 			<activation>
 				<property>
 					<name>generateProject</name>
 				</property>
 			</activation>
-
 		    <build>
 		        <plugins>
 		            <plugin>
@@ -192,37 +228,38 @@
 		                                <groupId>${project.groupId}</groupId>
 		                                <projectPostfix>-application</projectPostfix>
 		                                <version>${project.version}</version>
-		
+
 		                                <modelGroupId>${project.groupId}</modelGroupId>
 		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
 		                                <modelVersion>${project.version}</modelVersion>
-		
+
 		                                <sqlDialects>${sqlDialects}</sqlDialects>
 		                                <ignoreOpenAPI>true</ignoreOpenAPI>
 		                                <validateModels>false</validateModels>
-		
+
 		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
 		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
 		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
 		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
 		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
 		                                <mapperVersion>${mapper-version}</mapperVersion>
-		
+
 		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
 		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
 		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
 		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
 		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
+										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
+
 										<flutterHome>${flutterHome}</flutterHome>
-										<!--
 										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										-->
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
 		                </executions>
-		
+
 		                <dependencies>
 		                    <dependency>
 		                        <groupId>hu.blackbelt.judo.template</groupId>
