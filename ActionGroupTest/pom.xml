@@ -158,13 +158,49 @@
         </profile>
 
 		<profile>
+			<id>force-clean-application</id>
+			<activation>
+				<property>
+					<name>forceClean</name>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-clean-plugin</artifactId>
+						<version>3.1.0</version>
+						<executions>
+							<execution>
+								<id>clean-generated-application</id>
+								<phase>pre-clean</phase>
+								<goals>
+									<goal>clean</goal>
+								</goals>
+								<configuration>
+									<filesets>
+										<fileset>
+											<directory>${basedir}/application</directory>
+											<includes>
+												<include>**/*</include>
+											</includes>
+											<followSymlinks>false</followSymlinks>
+										</fileset>
+									</filesets>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<profile>
 			<id>generate-project</id>
 			<activation>
 				<property>
 					<name>generateProject</name>
 				</property>
 			</activation>
-
 		    <build>
 		        <plugins>
 		            <plugin>
@@ -213,6 +249,9 @@
 		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
 		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
 		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
+										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
 
 										<flutterHome>${flutterHome}</flutterHome>
 										<!--
