@@ -42,6 +42,7 @@
             <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
+                <version>${karaf-version}</version>
                 <extensions>true</extensions>
 
                 <configuration>
@@ -56,10 +57,12 @@
                         <feature>tatami-tests-all</feature>
                     </installedFeatures>
                     <javase>11</javase>
+                    <!--
                     <libraries>
                         <library>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xerces/2.12.1_1;type:=endorsed</library>
                         <library>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xmlresolver/1.2_5;type:=endorsed</library>
                     </libraries>
+                    -->
                 </configuration>
             </plugin>
         </plugins>

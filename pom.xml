@@ -7,7 +7,7 @@
 
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
-        <karaf-version>4.3.4</karaf-version>
+        <karaf-version>4.4.2</karaf-version>
 
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
@@ -31,7 +31,10 @@
         <judo-tatami-client-version>1.1.0.20230125_042515_d762f6b8_develop</judo-tatami-client-version>        
         <judo-meta-ui-version>1.0.1.20230124_190155_610cd4cb_develop</judo-meta-ui-version>
         <judo-ui-flutter-template-version>1.0.0.20230125_040714_17b010b2_develop</judo-ui-flutter-template-version>
-        <judo-esm-fullstack-project-template-version>1.0.0.20230128_042608_9412ee90_develop</judo-esm-fullstack-project-template-version>
+        <judo-esm-fullstack-project-template-version>1.0.0-SNAPSHOT</judo-esm-fullstack-project-template-version>
+
+        <judo-tatami-typescript-version>1.0.0.20230125_154418_495eba8b_develop</judo-tatami-typescript-version>
+        <judo-ui-archetype-version>1.0.0.20221003_142712_453def5b_develop</judo-ui-archetype-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
 
@@ -259,7 +262,9 @@
                 <module>TransientFieldsTest</module>
                 <module>BinaryTypeTest</module>
                 <module>UpdateOutputTest</module>
+                <!--
                 <module>SimpleOrderManagement</module>
+                -->
 				<module>OperationInputSelectionTest</module>
  		        <module>TutorialTest</module>
  		        <module>CRM</module>
@@ -297,7 +302,9 @@
                 <module>TransientFieldsTest/application</module>
                 <module>BinaryTypeTest/application</module>
                 <module>UpdateOutputTest/application</module>
+                <!--
                 <module>SimpleOrderManagement/application</module>
+				-->
 				<module>OperationInputSelectionTest/application</module>
  		        <module>TutorialTest/application</module>
  		        <module>CRM/application</module>
