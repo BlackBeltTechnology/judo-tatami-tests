@@ -350,9 +350,6 @@
     </feature>
 
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
-        <feature dependency="true" prerequisite="true">wrap</feature>
-
-        <feature>war</feature>
         <feature>pax-cdi-weld</feature>
         <feature>judo-platform-default-sdk</feature>
     </feature>

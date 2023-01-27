@@ -90,6 +90,9 @@
         <profile>
             <id>verify-feature</id>
             <activation>
+                <property>
+                    <name>!skipFeatureVerification</name>
+                </property>
             </activation>
             <build>
                 <plugins>
@@ -98,10 +101,6 @@
                         <artifactId>karaf-maven-plugin</artifactId>
                         <extensions>true</extensions>
                         <configuration>
-                            <blacklistedRepositories>
-                                <repository>mvn:org.ops4j.pax.transx/pax-transx-features/0.4.4/xml/features</repository>
-                                <repository>mvn:org.ops4j.pax.transx/pax-transx-features/0.5.0/xml/features</repository>
-                            </blacklistedRepositories>
                             <enableGeneration>true</enableGeneration>
                             <aggregateFeatures>true</aggregateFeatures>
                         </configuration>
@@ -115,6 +114,7 @@
                                 <configuration>
                                     <descriptors>
                                         <descriptor>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features-sdk</descriptor>
                                     </descriptors>
                                     <distribution>org.apache.karaf.features:framework</distribution>
                                     <javase>11</javase>

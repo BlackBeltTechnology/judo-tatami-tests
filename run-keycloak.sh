@@ -1,7 +1,7 @@
 #!/bin/bash
 
 INSTANCE_NAME=keycloak-tatami-tests
-KEYCLOAK_PORT=30000
+KEYCLOAK_PORT=40000
 KEYCLOAK_TIMEOUT_LIMIT=120 # sec
 
 # Test running instance is presented or doesn't
