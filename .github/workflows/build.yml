@@ -156,6 +156,7 @@ jobs:
           -DgenerateProject \
           -DskipTestsDist \
           -DskipApplicationModules \
+          -DforceClean \
           deploy
 
       - name: Execute backend and frontend model transformation and backend custom application compilation
@@ -171,6 +172,7 @@ jobs:
           -DskipSchema \
           -DskipDocker \
           -DskipFlutter \
+          -DskipReact \
           deploy
 
       - name: Execute frontend flutter application compilation
