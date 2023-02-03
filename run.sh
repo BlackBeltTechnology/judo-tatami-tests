@@ -121,5 +121,5 @@ tar xvvzf $CURR_DIR/karaf-offline/target/tatami-tests-karaf-offline-${VERSION_NU
 mv $KARAF_DIR/tatami-tests-karaf-offline-${VERSION_NUMBER}/* $KARAF_DIR/ || exit $?
 
 export KARAF_DEBUG=true
-export EXTRA_JAVA_OPTS="-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
+export JAVA_OPTS="-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -DdisableJudoAnsiColors=true -DjudoApplicationBannerEnabled=false"
 $KARAF_DIR/bin/karaf run clean debug
