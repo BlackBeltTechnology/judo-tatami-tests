@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_Tsf7QIj0Ee2u0fVmwtP5bA" name="DebateTest" metaVersion="1.1.1.20221212_161312_094cdd8d_develop" advanced="true">
+  <elements xsi:type="namespace:Package" xmi:id="_Tsf7QYj0Ee2u0fVmwtP5bA" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_Tsf7Qoj0Ee2u0fVmwtP5bA" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Tsf7Q4j0Ee2u0fVmwtP5bA" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Tsf7RIj0Ee2u0fVmwtP5bA" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Tsf7RYj0Ee2u0fVmwtP5bA" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_Tsf7Roj0Ee2u0fVmwtP5bA" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_Tsf7R4j0Ee2u0fVmwtP5bA" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_Tsf7SIj0Ee2u0fVmwtP5bA" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_Tsf7SYj0Ee2u0fVmwtP5bA" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:TimeType" xmi:id="_Tsf7Soj0Ee2u0fVmwtP5bA" name="Time" baseUnit="second"/>
+    <elements xsi:type="type:StringType" xmi:id="_Tsf7S4j0Ee2u0fVmwtP5bA" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_Tsf7TIj0Ee2u0fVmwtP5bA" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_Tsf7TYj0Ee2u0fVmwtP5bA" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_Tsf7Toj0Ee2u0fVmwtP5bA" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(\.[A-Za-z]{2,})$"/>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_TsgiUIj0Ee2u0fVmwtP5bA" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiUYj0Ee2u0fVmwtP5bA" name="Mass">
+      <units xmi:id="_TsgiUoj0Ee2u0fVmwtP5bA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
+      <units xmi:id="_TsgiU4j0Ee2u0fVmwtP5bA" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
+      <units xmi:id="_TsgiVIj0Ee2u0fVmwtP5bA" name="dekagram" rateDividend="0.01" rateDivisor="1.0" symbol="dkg"/>
+      <units xmi:id="_TsgiVYj0Ee2u0fVmwtP5bA" name="kilogram" rateDividend="1.0" rateDivisor="1.0" symbol="kg"/>
+      <units xmi:id="_TsgiVoj0Ee2u0fVmwtP5bA" name="quintal" rateDividend="100.0" rateDivisor="1.0" symbol="q"/>
+      <units xmi:id="_TsgiV4j0Ee2u0fVmwtP5bA" name="tonne" rateDividend="1000.0" rateDivisor="1.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiWIj0Ee2u0fVmwtP5bA" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiWYj0Ee2u0fVmwtP5bA" name="millisecond" rateDividend="0.001" rateDivisor="1.0" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiWoj0Ee2u0fVmwtP5bA" name="second" rateDividend="1.0" rateDivisor="1.0" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiW4j0Ee2u0fVmwtP5bA" name="minute" rateDividend="60.0" rateDivisor="1.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiXIj0Ee2u0fVmwtP5bA" name="hour" rateDividend="3600.0" rateDivisor="1.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiXYj0Ee2u0fVmwtP5bA" name="day" rateDividend="86400.0" rateDivisor="1.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_TsgiXoj0Ee2u0fVmwtP5bA" name="week" rateDividend="604800.0" rateDivisor="1.0" symbol=""/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiX4j0Ee2u0fVmwtP5bA" name="Length">
+      <units xmi:id="_TsgiYIj0Ee2u0fVmwtP5bA" name="nanometre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nm"/>
+      <units xmi:id="_TsgiYYj0Ee2u0fVmwtP5bA" name="micrometre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μm"/>
+      <units xmi:id="_TsgiYoj0Ee2u0fVmwtP5bA" name="millimetre" rateDividend="0.001" rateDivisor="1.0" symbol="mm"/>
+      <units xmi:id="_TsgiY4j0Ee2u0fVmwtP5bA" name="centimetre" rateDividend="0.01" rateDivisor="1.0" symbol="cm"/>
+      <units xmi:id="_TsgiZIj0Ee2u0fVmwtP5bA" name="decimetre" rateDividend="0.1" rateDivisor="1.0" symbol="dm"/>
+      <units xmi:id="_TsgiZYj0Ee2u0fVmwtP5bA" name="metre" rateDividend="1.0" rateDivisor="1.0" symbol="m"/>
+      <units xmi:id="_TsgiZoj0Ee2u0fVmwtP5bA" name="kilometre" rateDividend="1000.0" rateDivisor="1.0" symbol="km"/>
+      <units xmi:id="_TsgiZ4j0Ee2u0fVmwtP5bA" name="inch" rateDividend="0.0254" rateDivisor="1.0" symbol="&quot;"/>
+      <units xmi:id="_TsgiaIj0Ee2u0fVmwtP5bA" name="foot" rateDividend="0.3048" rateDivisor="1.0" symbol="ft"/>
+      <units xmi:id="_TsgiaYj0Ee2u0fVmwtP5bA" name="mile" rateDividend="1609.344" rateDivisor="1.0" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgiaoj0Ee2u0fVmwtP5bA" name="Temperature">
+      <units xmi:id="_Tsgia4j0Ee2u0fVmwtP5bA" name="celsius" rateDividend="1.0" rateDivisor="1.0" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgibIj0Ee2u0fVmwtP5bA" name="Area">
+      <units xmi:id="_TsgibYj0Ee2u0fVmwtP5bA" name="squareMillimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mm²"/>
+      <units xmi:id="_Tsgiboj0Ee2u0fVmwtP5bA" name="squareCentimetre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="cm²"/>
+      <units xmi:id="_Tsgib4j0Ee2u0fVmwtP5bA" name="squareDecimetre" rateDividend="0.01" rateDivisor="1.0" symbol="dm²"/>
+      <units xmi:id="_TsgicIj0Ee2u0fVmwtP5bA" name="squareMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m²"/>
+      <units xmi:id="_TsgicYj0Ee2u0fVmwtP5bA" name="hectare" rateDividend="10000.0" rateDivisor="1.0" symbol="ha"/>
+      <units xmi:id="_Tsgicoj0Ee2u0fVmwtP5bA" name="squareKilometre" rateDividend="1000000.0" rateDivisor="1.0" symbol="km²"/>
+      <terms xmi:id="_Tsgic4j0Ee2u0fVmwtP5bA" exponent="2" unit="_TsgiZYj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgidIj0Ee2u0fVmwtP5bA" name="Volume">
+      <units xmi:id="_TsgidYj0Ee2u0fVmwtP5bA" name="cubicMillimetre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="mm³"/>
+      <units xmi:id="_Tsgidoj0Ee2u0fVmwtP5bA" name="cubicCentimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="cm³"/>
+      <units xmi:id="_Tsgid4j0Ee2u0fVmwtP5bA" name="cubicDecimetre" rateDividend="0.001" rateDivisor="1.0" symbol="dm³"/>
+      <units xmi:id="_TsgieIj0Ee2u0fVmwtP5bA" name="cubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m³"/>
+      <units xmi:id="_TsgieYj0Ee2u0fVmwtP5bA" name="millilitre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="ml"/>
+      <units xmi:id="_Tsgieoj0Ee2u0fVmwtP5bA" name="centilitre" rateDividend="1.0E-5" rateDivisor="1.0" symbol="cl"/>
+      <units xmi:id="_Tsgie4j0Ee2u0fVmwtP5bA" name="decilitre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="dl"/>
+      <units xmi:id="_TsgifIj0Ee2u0fVmwtP5bA" name="litre" rateDividend="0.001" rateDivisor="1.0" symbol="l"/>
+      <units xmi:id="_TsgifYj0Ee2u0fVmwtP5bA" name="hectolitre" rateDividend="0.1" rateDivisor="1.0" symbol="hl"/>
+      <terms xmi:id="_Tsgifoj0Ee2u0fVmwtP5bA" exponent="3" unit="_TsgiZYj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgif4j0Ee2u0fVmwtP5bA" name="Velocity">
+      <units xmi:id="_TsgigIj0Ee2u0fVmwtP5bA" name="kilometrePerHour" rateDividend="1.0" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_TsgigYj0Ee2u0fVmwtP5bA" name="metrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="m/s"/>
+      <terms xmi:id="_Tsgigoj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiZYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgig4j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgihIj0Ee2u0fVmwtP5bA" name="Acceleration">
+      <units xmi:id="_TsgihYj0Ee2u0fVmwtP5bA" name="metrePerSecondSquared" rateDividend="1.0" rateDivisor="1.0" symbol="m/s²"/>
+      <terms xmi:id="_Tsgihoj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgigYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgih4j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiiIj0Ee2u0fVmwtP5bA" name="Momentum">
+      <units xmi:id="_TsgiiYj0Ee2u0fVmwtP5bA" name="kilogramMetrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="kg*m/s"/>
+      <terms xmi:id="_Tsgiioj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiVYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgii4j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgigYj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgijIj0Ee2u0fVmwtP5bA" name="Force">
+      <units xmi:id="_TsgijYj0Ee2u0fVmwtP5bA" name="newton" rateDividend="1.0" rateDivisor="1.0" symbol="N"/>
+      <terms xmi:id="_Tsgijoj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiVYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgij4j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgihYj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgikIj0Ee2u0fVmwtP5bA" name="Work">
+      <units xmi:id="_TsgikYj0Ee2u0fVmwtP5bA" name="joule" rateDividend="1.0" rateDivisor="1.0" symbol="J"/>
+      <units xmi:id="_Tsgikoj0Ee2u0fVmwtP5bA" name="kilojoule" rateDividend="1000.0" rateDivisor="1.0" symbol="kJ"/>
+      <units xmi:id="_Tsgik4j0Ee2u0fVmwtP5bA" name="megajoule" rateDividend="1000000.0" rateDivisor="1.0" symbol="MJ"/>
+      <units xmi:id="_TsgilIj0Ee2u0fVmwtP5bA" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+      <units xmi:id="_TsgilYj0Ee2u0fVmwtP5bA" name="kilowatthour" rateDividend="3600000.0" rateDivisor="1.0" symbol="kWh"/>
+      <terms xmi:id="_Tsgiloj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgijYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgil4j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiZYj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgimIj0Ee2u0fVmwtP5bA" name="Power">
+      <units xmi:id="_TsgimYj0Ee2u0fVmwtP5bA" name="watt" rateDividend="1.0" rateDivisor="1.0" symbol="W"/>
+      <units xmi:id="_Tsgimoj0Ee2u0fVmwtP5bA" name="kilowatt" rateDividend="1000.0" rateDivisor="1.0" symbol="kW"/>
+      <units xmi:id="_Tsgim4j0Ee2u0fVmwtP5bA" name="megawatt" rateDividend="1000000.0" rateDivisor="1.0" symbol="MW"/>
+      <terms xmi:id="_TsginIj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgikYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_TsginYj0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsginoj0Ee2u0fVmwtP5bA" name="Frequency">
+      <units xmi:id="_Tsgin4j0Ee2u0fVmwtP5bA" name="hertz" rateDividend="1.0" rateDivisor="1.0" symbol="Hz"/>
+      <units xmi:id="_TsgioIj0Ee2u0fVmwtP5bA" name="kilohertz" rateDividend="1000.0" rateDivisor="1.0" symbol="kHz"/>
+      <units xmi:id="_TsgioYj0Ee2u0fVmwtP5bA" name="megahertz" rateDividend="1000000.0" rateDivisor="1.0" symbol="Mhz"/>
+      <units xmi:id="_Tsgiooj0Ee2u0fVmwtP5bA" name="gigahertz" rateDividend="1.0E9" rateDivisor="1.0" symbol="Ghz"/>
+      <terms xmi:id="_Tsgio4j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgipIj0Ee2u0fVmwtP5bA" name="Pressure">
+      <units xmi:id="_TsgipYj0Ee2u0fVmwtP5bA" name="pascal" rateDividend="1.0" rateDivisor="1.0" symbol="Pa"/>
+      <units xmi:id="_Tsgipoj0Ee2u0fVmwtP5bA" name="hectopascal" rateDividend="100.0" rateDivisor="1.0" symbol="hPa"/>
+      <terms xmi:id="_Tsgip4j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgijYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_TsgiqIj0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgicIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiqYj0Ee2u0fVmwtP5bA" name="Density">
+      <units xmi:id="_Tsgiqoj0Ee2u0fVmwtP5bA" name="kilogramPerCubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="kg/m³"/>
+      <units xmi:id="_Tsgiq4j0Ee2u0fVmwtP5bA" name="gramPerCubicCentimetre" rateDividend="1000.0" rateDivisor="1.0" symbol="g/cm³"/>
+      <terms xmi:id="_TsgirIj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiVYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_TsgirYj0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgieIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgiroj0Ee2u0fVmwtP5bA" name="ElectricCurrent">
+      <units xmi:id="_Tsgir4j0Ee2u0fVmwtP5bA" name="milliampere" rateDividend="0.001" rateDivisor="1.0" symbol="mA"/>
+      <units xmi:id="_TsgisIj0Ee2u0fVmwtP5bA" name="ampere" rateDividend="1.0" rateDivisor="1.0" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgisYj0Ee2u0fVmwtP5bA" name="ThermodynamicTemperature">
+      <units xmi:id="_Tsgisoj0Ee2u0fVmwtP5bA" name="kelvin" rateDividend="1.0" rateDivisor="1.0" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgis4j0Ee2u0fVmwtP5bA" name="AmountOfSubstance">
+      <units xmi:id="_TsgitIj0Ee2u0fVmwtP5bA" name="mol" rateDividend="1.0" rateDivisor="1.0" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgitYj0Ee2u0fVmwtP5bA" name="LuminousIntensity">
+      <units xmi:id="_Tsgitoj0Ee2u0fVmwtP5bA" name="candela" rateDividend="1.0" rateDivisor="1.0" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgit4j0Ee2u0fVmwtP5bA" name="ElectricCharge">
+      <units xmi:id="_TsgiuIj0Ee2u0fVmwtP5bA" name="coulomb" rateDividend="1.0" rateDivisor="1.0" symbol="C"/>
+      <terms xmi:id="_TsgiuYj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgisIj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgiuoj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgiu4j0Ee2u0fVmwtP5bA" name="ElectricPotential">
+      <units xmi:id="_TsgivIj0Ee2u0fVmwtP5bA" name="volt" rateDividend="1.0" rateDivisor="1.0" symbol="V"/>
+      <units xmi:id="_TsgivYj0Ee2u0fVmwtP5bA" name="kilovolt" rateDividend="1000.0" rateDivisor="1.0" symbol="kV"/>
+      <terms xmi:id="_Tsgivoj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgikYj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgiv4j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgiuIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgiwIj0Ee2u0fVmwtP5bA" name="Capacitance">
+      <units xmi:id="_TsgiwYj0Ee2u0fVmwtP5bA" name="pikofarad" rateDividend="1.0E-12" rateDivisor="1.0" symbol="pF"/>
+      <units xmi:id="_Tsgiwoj0Ee2u0fVmwtP5bA" name="nanofarad" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nF"/>
+      <units xmi:id="_Tsgiw4j0Ee2u0fVmwtP5bA" name="microfarad" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μF"/>
+      <units xmi:id="_TsgixIj0Ee2u0fVmwtP5bA" name="farad" rateDividend="1.0" rateDivisor="1.0" symbol="F"/>
+      <terms xmi:id="_TsgixYj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiuIj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgixoj0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgivIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgix4j0Ee2u0fVmwtP5bA" name="ElectricalResistance">
+      <units xmi:id="_TsgiyIj0Ee2u0fVmwtP5bA" name="microohm" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μΩ"/>
+      <units xmi:id="_TsgiyYj0Ee2u0fVmwtP5bA" name="milliohm" rateDividend="0.001" rateDivisor="1.0" symbol="mΩ"/>
+      <units xmi:id="_Tsgiyoj0Ee2u0fVmwtP5bA" name="ohm" rateDividend="1.0" rateDivisor="1.0" symbol="Ω"/>
+      <terms xmi:id="_Tsgiy4j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgivIj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_TsgizIj0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgisIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_TsgizYj0Ee2u0fVmwtP5bA" name="ElectricalConductance">
+      <units xmi:id="_Tsgizoj0Ee2u0fVmwtP5bA" name="siemens" rateDividend="1.0" rateDivisor="1.0" symbol="S"/>
+      <terms xmi:id="_Tsgiz4j0Ee2u0fVmwtP5bA" exponent="-1" unit="_Tsgiyoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgi0Ij0Ee2u0fVmwtP5bA" name="MagneticFlux">
+      <units xmi:id="_Tsgi0Yj0Ee2u0fVmwtP5bA" name="weber" rateDividend="1.0" rateDivisor="1.0" symbol="Wb"/>
+      <terms xmi:id="_Tsgi0oj0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgivIj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgi04j0Ee2u0fVmwtP5bA" exponent="1" unit="_TsgiWoj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgi1Ij0Ee2u0fVmwtP5bA" name="MagneticFluxDensity">
+      <units xmi:id="_Tsgi1Yj0Ee2u0fVmwtP5bA" name="tesla" rateDividend="1.0" rateDivisor="1.0" symbol="T"/>
+      <terms xmi:id="_Tsgi1oj0Ee2u0fVmwtP5bA" exponent="1" unit="_Tsgi0Yj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgi14j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgicIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgi2Ij0Ee2u0fVmwtP5bA" name="Inductance">
+      <units xmi:id="_Tsgi2Yj0Ee2u0fVmwtP5bA" name="henry" rateDividend="1.0" rateDivisor="1.0" symbol="H"/>
+      <terms xmi:id="_Tsgi2oj0Ee2u0fVmwtP5bA" exponent="1" unit="_Tsgi0Yj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgi24j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgisIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_Tsgi3Ij0Ee2u0fVmwtP5bA" name="Illuminance">
+      <units xmi:id="_Tsgi3Yj0Ee2u0fVmwtP5bA" name="lux" rateDividend="1.0" rateDivisor="1.0" symbol="lx"/>
+      <terms xmi:id="_Tsgi3oj0Ee2u0fVmwtP5bA" exponent="1" unit="_Tsgitoj0Ee2u0fVmwtP5bA"/>
+      <terms xmi:id="_Tsgi34j0Ee2u0fVmwtP5bA" exponent="-1" unit="_TsgicIj0Ee2u0fVmwtP5bA"/>
+    </elements>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_cd44YIj0Ee2u0fVmwtP5bA" name="Debate" createable="true" updateable="true" deleteable="true">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_cd44Y4j0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_cd44Y4j0Ee2u0fVmwtP5bA" getterExpression="">
+      <inherited xmi:id="_cd44ZIj0Ee2u0fVmwtP5bA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_cd44a4j0Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44a4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_cd44bIj0Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_cd44bYj0Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7TIj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44bYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_cd44boj0Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <mapping xmi:id="_cd44c4j0Ee2u0fVmwtP5bA" target="_cd44YIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_ZKoQgIj3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = this.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = this.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_chamIIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_ZKo3kIj3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_cd44eoj0Ee2u0fVmwtP5bA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_cd44e4j0Ee2u0fVmwtP5bA" name="Entity_Table" label="Entity Table"/>
+    <view xmi:id="_cd44fIj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_cd_mEIj0Ee2u0fVmwtP5bA" name="Pro" createable="true" updateable="true" deleteable="true">
+    <generalizations xmi:id="_cd_mEYj0Ee2u0fVmwtP5bA" target="_ceBbQIj0Ee2u0fVmwtP5bA"/>
+    <mapping xmi:id="_cd_mEoj0Ee2u0fVmwtP5bA" target="_cd_mEIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_d6B-4Ij3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = this.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = this.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_ja9Q0Ij3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_d6Cl8Ij3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_8vDyUIj3Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="this.voteUpCount = this.voteUpCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="_8vEZYIj3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_94MkoIj3Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="this.voteDownCount = this.voteDownCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="_94MkoYj3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_cd_mG4j0Ee2u0fVmwtP5bA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_cd_mHIj0Ee2u0fVmwtP5bA" name="Entity_Table" label="Entity Table"/>
+    <view xmi:id="_cd_mHYj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_ceBbQIj0Ee2u0fVmwtP5bA" name="Argument" createable="false" updateable="true" deleteable="true">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ceBbQYj0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_ceBbQYj0Ee2u0fVmwtP5bA" getterExpression="">
+      <inherited xmi:id="_ceBbQoj0Ee2u0fVmwtP5bA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_ceBbSYj0Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_ceBbSoj0Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_ceBbS4j0Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7TIj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbS4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_ceBbTIj0Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_AW_NMIj2Ee2u0fVmwtP5bA" name="voteUpCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="0" binding="_AW_NMIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_AXBCYIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_CeHRwIj2Ee2u0fVmwtP5bA" name="voteDownCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="0" binding="_CeHRwIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_CeIf4Ij2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <mapping xmi:id="_ceBbT4j0Ee2u0fVmwtP5bA" target="_ceBbQIj0Ee2u0fVmwtP5bA"/>
+    <form xmi:id="_ceBbUIj0Ee2u0fVmwtP5bA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_ceBbUYj0Ee2u0fVmwtP5bA" name="Entity_Table" label="Entity Table"/>
+    <view xmi:id="_ceBbUoj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" xmi:id="_ceEekIj0Ee2u0fVmwtP5bA" name="Con" createable="true" updateable="true" deleteable="true">
+    <generalizations xmi:id="_ceEekYj0Ee2u0fVmwtP5bA" target="_ceBbQIj0Ee2u0fVmwtP5bA"/>
+    <mapping xmi:id="_ceEekoj0Ee2u0fVmwtP5bA" target="_ceEekIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_g228YIj3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = this.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = this.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_kzz6IIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_g23jcIj3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="__Sy6YIj3Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="this.voteUpCount = this.voteUpCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="__SzhcIj3Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_AUavcIj4Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="this.voteDownCount = this.voteDownCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <inherited xmi:id="_AUavcYj4Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_ceEem4j0Ee2u0fVmwtP5bA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+    <table xmi:id="_ceEenIj0Ee2u0fVmwtP5bA" name="Entity_Table" label="Entity Table"/>
+    <view xmi:id="_ceEenYj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_PVqzAIj2Ee2u0fVmwtP5bA" name="ProTO" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_yy4AkIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+      <inherited xmi:id="_yy4noIj4Ee2u0fVmwtP5bA"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Mjoo4Ij5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+      <inherited xmi:id="_MjpP8Ij5Ee2u0fVmwtP5bA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_PV3nUIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_PV41cIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_PV6qoIj2Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7TIj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbS4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_PV7RsIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_PV9G4Ij2Ee2u0fVmwtP5bA" name="voteUpCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="" binding="_AW_NMIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_PV9t8Ij2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_PV-8EIj2Ee2u0fVmwtP5bA" name="voteDownCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="" binding="_CeHRwIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_PWAKMIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <mapping xmi:id="_PV2ZMIj2Ee2u0fVmwtP5bA" target="_cd_mEIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_UmwKwIj5Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
+      <input xmi:id="_Umx_8Ij5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_UmxY4Ij5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_UmynAIj5Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteDown" initializer="false">
+      <inherited xmi:id="_UmynAYj5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_UmzOEIj5Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteUp" initializer="false">
+      <inherited xmi:id="_Umz1IIj5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_PVxgsIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_ofkIQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_ofoZsIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_ofsrIIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_ofw8kIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_of7UoIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_of8iwIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_of9w4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_of_mEIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogA0MIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_ogJXEIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogKlMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogMaYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogNogIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogO2oIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+      </components>
+    </form>
+    <table xmi:id="_PVz88Ij2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_oflWYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_ofpn0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_ofugUIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_ofyKsIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+    </table>
+    <view xmi:id="_PVvEcIj2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:Group" xmi:id="_-g6fkIj5Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_ofiTEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_ofmkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_ogQr0Ij5Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
+        <components xsi:type="ui:Group" xmi:id="_gFtPcIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:OperationForm" xmi:id="_ogR58Ij5Ee2u0fVmwtP5bA" name="voteUp" label="VoteUp" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteUp"/>
+          <components xsi:type="ui:DataField" xmi:id="_ofrdAIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+          <components xsi:type="ui:OperationForm" xmi:id="_ogRS4Ij5Ee2u0fVmwtP5bA" name="voteDown" label="VoteDown" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteDown"/>
+          <components xsi:type="ui:DataField" xmi:id="_ofvucIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ofz_4Ij5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_of1OAIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_of2cIIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_of4RUIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_of5fcIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ogCCUIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogD3gIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogFFoIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogGTwIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogII8Ij5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+        </components>
+      </components>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_SSfJcIj2Ee2u0fVmwtP5bA" name="ConTO" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_48GooIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+      <inherited xmi:id="_48H2wIj4Ee2u0fVmwtP5bA"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GVUFcIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+      <inherited xmi:id="_GVUsgIj5Ee2u0fVmwtP5bA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_SSrWsIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_SSsk0Ij2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_SSuaAIj2Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7TIj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbS4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_SSvoIIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_SSxdUIj2Ee2u0fVmwtP5bA" name="voteUpCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="" binding="_AW_NMIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_SSyrcIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_SSz5kIj2Ee2u0fVmwtP5bA" name="voteDownCount" dataType="_Tsf7RIj0Ee2u0fVmwtP5bA" defaultExpression="" binding="_CeHRwIj2Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_SS1HsIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <mapping xmi:id="_SSqvoIj2Ee2u0fVmwtP5bA" target="_ceEekIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_WTy7YIj5Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
+      <input xmi:id="_WT0JgIj5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_WTzicIj5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_WT0wkIj5Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteDown" initializer="false">
+      <inherited xmi:id="_WT1XoIj5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <operations xmi:id="_WT1-sIj5Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteUp" initializer="false">
+      <inherited xmi:id="_WT2lwIj5Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_SSl3IIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:DataField" xmi:id="_nk6d4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_nk_WYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_nlDn0Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_nlHSMIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlRqQIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlS4YIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlUtkIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlV7sIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlXJ0Ij5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+      </components>
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlgTwIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlhh4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nljXEIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlklMIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nllzUIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+      </components>
+    </form>
+    <table xmi:id="_SSoTYIj2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_nk8TEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nlAkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nlE18Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nlJHYIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+    </table>
+    <view xmi:id="_SSja4Ij2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:Group" xmi:id="_xHn4UIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_nk4osIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_nk9hMIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_nlnogIj5Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
+        <components xsi:type="ui:Group" xmi:id="_zEi4AIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:OperationForm" xmi:id="_nlpdsIj5Ee2u0fVmwtP5bA" name="voteUp" label="VoteUp" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteUp"/>
+          <components xsi:type="ui:DataField" xmi:id="_nlByoIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+          <components xsi:type="ui:OperationForm" xmi:id="_nlo2oIj5Ee2u0fVmwtP5bA" name="voteDown" label="VoteDown" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteDown"/>
+          <components xsi:type="ui:DataField" xmi:id="_nlGrIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlY_AIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlaNIIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlcCUIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nldQcIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nleekIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlKVgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlMKsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlNY0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlOm8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlQcIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+        </components>
+      </components>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_VhRZoIj2Ee2u0fVmwtP5bA" name="DebateTO" createable="false" updateable="false" deleteable="false">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_iMK-8Ij2Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+      <inherited xmi:id="_iMNbMIj2Ee2u0fVmwtP5bA"/>
+    </relations>
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_reInoIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+      <inherited xmi:id="_reJ1wIj4Ee2u0fVmwtP5bA"/>
+    </relations>
+    <attributes xsi:type="structure:DataMember" xmi:id="_VhfcEIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44a4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_VhgqMIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_VhifYIj2Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7TIj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44bYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_VhjtgIj2Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <mapping xmi:id="_VheN8Ij2Ee2u0fVmwtP5bA" target="_cd44YIj0Ee2u0fVmwtP5bA"/>
+    <operations xmi:id="_cJj_cIj6Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
+      <input xmi:id="_cJlNkIj6Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <inherited xmi:id="_cJkmgIj6Ee2u0fVmwtP5bA"/>
+    </operations>
+    <form xmi:id="_VhYuYIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_GVQJIIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_l0OjYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0SNwIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_BUdv0Ij7Ee2u0fVmwtP5bA" name="ok" label="OK" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_DrpCkIj7Ee2u0fVmwtP5bA" name="cancel" label="Cancel" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      </components>
+    </form>
+    <table xmi:id="_VhbxsIj2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_l0PxgIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_l0Tb4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA"/>
+    </table>
+    <view xmi:id="_VhWSIIj2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:Group" xmi:id="_MzWDYIj6Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_l0MuMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0Q_oIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_gyocUIj6Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0VREIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_iMK-8Ij2Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0XGQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0YUYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0ZigIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0awoIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0jTgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_reInoIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0lIsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0mW0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0nk8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0paIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
+        </components>
+      </components>
+    </view>
+  </elements>
+  <elements xsi:type="type:EnumerationType" xmi:id="_Tu4ZgIj3Ee2u0fVmwtP5bA" name="CreateArgumentInputType">
+    <members xmi:id="_Tu4ZgYj3Ee2u0fVmwtP5bA" name="PRO" ordinal="1"/>
+    <members xmi:id="_Tu4Zgoj3Ee2u0fVmwtP5bA" name="CON" ordinal="2"/>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_V3j9QIj3Ee2u0fVmwtP5bA" name="CreateArgumentInput" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_V3j9QYj3Ee2u0fVmwtP5bA" name="type" dataType="_Tu4ZgIj3Ee2u0fVmwtP5bA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <inherited xmi:id="_V3j9Qoj3Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_V3j9Q4j3Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <inherited xmi:id="_V3j9RIj3Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_V3j9RYj3Ee2u0fVmwtP5bA" name="description" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <inherited xmi:id="_V3j9Roj3Ee2u0fVmwtP5bA"/>
+    </attributes>
+    <form xmi:id="_V3j9R4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_Form" label="Add argument" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <components xsi:type="ui:Group" xmi:id="_V3j9SIj3Ee2u0fVmwtP5bA" name="group" label="Add argument" iconName="account-voice" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:DataField" xmi:id="_V3j9SYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_V3j9Soj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_V3j9S4j3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="true" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      </components>
+      <components xsi:type="ui:Group" xmi:id="_V3j9TIj3Ee2u0fVmwtP5bA" name="buttons" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <components xsi:type="ui:ActionButton" xmi:id="_V3j9TYj3Ee2u0fVmwtP5bA" name="ok" label="Ok" iconName="check" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
+        <components xsi:type="ui:ActionButton" xmi:id="_V3j9Toj3Ee2u0fVmwtP5bA" name="cancel" label="cancel" iconName="close-circle-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
+      </components>
+    </form>
+    <table xmi:id="_V3j9T4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_Table" label="TransferObject Table">
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" visible="true" sort="NONE" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9Uoj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA"/>
+    </table>
+    <view xmi:id="_V3j9U4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_View" label="CreateArgumentInput View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_V3j9VIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_V3j9VYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_V3j9Voj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+    </view>
+  </elements>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_gCcK8Ij5Ee2u0fVmwtP5bA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
+    <accesses xmi:id="_hjSSoIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_VhRZoIj2Ee2u0fVmwtP5bA" name="debates" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_hjUH0Ij5Ee2u0fVmwtP5bA" name="Menu" label="DebateTO" hidden="false" access="_hjSSoIj5Ee2u0fVmwtP5bA"/>
+  </elements>
+  <annotations xmi:id="_Tsgi4Ij0Ee2u0fVmwtP5bA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_Tsgi4Yj0Ee2u0fVmwtP5bA" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+</namespace:Model>
