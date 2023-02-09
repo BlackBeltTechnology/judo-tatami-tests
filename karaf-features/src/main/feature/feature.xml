@@ -344,7 +344,19 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-model/${IdentifierAttributeTest-version}/jar/script2operation</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-app/${IdentifierAttributeTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-flutter-identifier_attribute_test__actor/${SmallTablesTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-react-identifier_attribute_test__actor/${SmallTablesTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-react-identifier_attribute_test__actor/${IdentifierAttributeTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-DebateTest" version="${project.version}" description="DebateTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-model/${DebateTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-model/${DebateTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-model/${DebateTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-model/${DebateTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-model/${DebateTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-app/${DebateTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-frontend-flutter-debate_test__actor/${DebateTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-frontend-react-debate_test__actor/${DebateTest-version}</bundle>
     </feature>
 
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
@@ -382,6 +394,7 @@
         <feature>tatami-tests-AuthenticationTest</feature>
 	    <feature>tatami-tests-SmallTablesTest</feature>
 	    <feature>tatami-tests-IdentifierAttributeTest</feature>
+        <feature>tatami-tests-DebateTest</feature>
     </feature>
 
 </features>
