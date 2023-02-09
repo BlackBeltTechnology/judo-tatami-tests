@@ -12,6 +12,17 @@ export JUDO_PLATFORM_LOG_SMTP_SERVER=true
 
 export JUDO_PLATFORM_HIKARI_CONNECTION_TIMEOUT=120000
 export JUDO_PLATFORM_NARAYANA_DEFAULT_TIMEOUT=120000
+
+#export JUDO_PLATFORM_CXF_LOGGING_ENABLED=true
+#export JUDO_PLATFORM_CXF_METRICS_ENABLED=true
+#export JUDO_PLATFORM_METRICS_RETURNED=true
+export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:40000/auth
+export JUDO_PLATFORM_MANAGED_DATASOURCE_FACTORY=none
+export JUDO_PLATFORM_RDBMS_DB_POOL=hikari
+#export JUDO_STARTUP_FEATURE=judo-platform-default
+#export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
+
+
 EXTRA_ARGS=
 
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -110,5 +121,5 @@ tar xvvzf $CURR_DIR/karaf-offline/target/tatami-tests-karaf-offline-${VERSION_NU
 mv $KARAF_DIR/tatami-tests-karaf-offline-${VERSION_NUMBER}/* $KARAF_DIR/ || exit $?
 
 export KARAF_DEBUG=true
-export EXTRA_JAVA_OPTS="-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
+export JAVA_OPTS="-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -DdisableJudoAnsiColors=true -DapplicationBannerEnabled=false"
 $KARAF_DIR/bin/karaf run clean debug

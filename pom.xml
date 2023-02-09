@@ -7,7 +7,7 @@
 
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
-        <karaf-version>4.3.4</karaf-version>
+        <karaf-version>4.4.3</karaf-version>
 
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
@@ -17,22 +17,24 @@
         <!--suppress UnresolvedMavenProperty -->
         <overrideDirectory>${project.parent.basedir}/generator-overrides</overrideDirectory>
 
-        <judo-esm-archetype-version>1.0.0.20230104_114325_83e77ef7_develop</judo-esm-archetype-version>
-        <judo-meta-esm-version>1.1.1.20230104_100946_58cce477_develop</judo-meta-esm-version>
-        <judo-tatami-version>1.1.0.20230105_224631_aa0f3495_develop</judo-tatami-version>
-        
+        <judo-meta-esm-version>1.1.1.20230207_041944_186fd7db_develop</judo-meta-esm-version>
+        <judo-tatami-version>1.1.0.20230208_082413_6826233f_develop</judo-tatami-version>
         <flutter-maven-plugin-version>1.0.2.20220326_002737_efc0629e_develop</flutter-maven-plugin-version>
         <structured-map-proxy-version>1.2.0</structured-map-proxy-version>
         <judo-dao-api-version>1.0.4.20230104_113815_13de0045_develop</judo-dao-api-version>
         <judo-dispatcher-api-version>1.0.2</judo-dispatcher-api-version>
-        <judo-sdk-common-version>1.0.4.20230105_040714_da0cf9d6_develop</judo-sdk-common-version>
+        <judo-sdk-common-version>1.0.4.20230207_042417_6df166c2_develop</judo-sdk-common-version>
         <mapper-version>1.0.3</mapper-version>
+        <judo-platform-version>2.0.1.20230208_083944_3e2ae6f5_develop</judo-platform-version>
+        <judo-services-version>1.1.0.20230208_083327_4984d1c8_develop</judo-services-version>
+        <judo-rdbms-schema-version>1.0.0.20230208_082051_9d2b3cc9_develop</judo-rdbms-schema-version>
+        <judo-tatami-client-version>1.1.0.20230208_083328_a673e7b9_develop</judo-tatami-client-version>
+        <judo-meta-ui-version>1.0.1.20230207_071531_85a9b1eb_develop</judo-meta-ui-version>
+        <judo-ui-flutter-template-version>1.0.0.20230208_080158_283478a2_develop</judo-ui-flutter-template-version>
+        <judo-esm-fullstack-project-template-version>1.0.0.20230208_084929_d40dba31_develop</judo-esm-fullstack-project-template-version>
 
-        <judo-platform-version>2.0.1.20230106_041334_81294424_develop</judo-platform-version>
-        <judo-services-version>1.1.0.20230106_040733_171881fe_develop</judo-services-version>
-        <judo-rdbms-schema-version>1.0.0.20230105_041146_1114d298_develop</judo-rdbms-schema-version>
-        <judo-tatami-client-version>1.1.0.20230106_040727_73fdf9b2_develop</judo-tatami-client-version>
-        <judo-esm-fullstack-project-archetype-version>1.0.0.20230106_042134_c9f4789a_develop</judo-esm-fullstack-project-archetype-version>
+        <judo-tatami-typescript-version>1.0.0.20230201_150343_5dfa8127_develop</judo-tatami-typescript-version>
+        <judo-ui-archetype-version>1.0.0.20221003_142712_453def5b_develop</judo-ui-archetype-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
 
@@ -81,6 +83,12 @@
     <build>
         <pluginManagement>
             <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.2.0</version>
+                </plugin>
+
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-install-plugin</artifactId>

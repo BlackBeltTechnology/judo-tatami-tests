@@ -178,7 +178,7 @@ The build switches can be called with `-D` parameters.
 Three categories of switches are defined. The first group is related to the profiles which are defined with the
 `judo-tatami-tests` project. The second is the model's profiles. The third is the generated application's profiles. The
 details of the second and third group of switches are documented in
-https://github.com/BlackBeltTechnology/judo-esm-fullstack-project-archetype/blob/develop/README.adoc[archetype]
+https://github.com/BlackBeltTechnology/judo-esm-fullstack-project-template/blob/develop/README.adoc[archetype]
 project and in the generated application itself. The switches can be added to maven with `-D` prefix.
 
 
@@ -279,9 +279,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		<pluginManagement>
 			<plugins>
 				<plugin>
-		            <groupId>hu.blackbelt.judo.archetype</groupId>
-		            <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-					<version>${judo-esm-archetype-version}</version>
+		            <groupId>hu.blackbelt.judo.meta</groupId>
+		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
+					<version>${judo-meta-esm-version}</version>
 				</plugin>
 
 				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
@@ -393,19 +393,55 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
         </profile>
 
 		<profile>
+			<id>force-clean-application</id>
+			<activation>
+				<property>
+					<name>forceClean</name>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-clean-plugin</artifactId>
+						<version>3.1.0</version>
+						<executions>
+							<execution>
+								<id>clean-generated-application</id>
+								<phase>pre-clean</phase>
+								<goals>
+									<goal>clean</goal>
+								</goals>
+								<configuration>
+									<filesets>
+										<fileset>
+											<directory>${basedir}/application</directory>
+											<includes>
+												<include>**/*</include>
+											</includes>
+											<followSymlinks>false</followSymlinks>
+										</fileset>
+									</filesets>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<profile>
 			<id>generate-project</id>
 			<activation>
 				<property>
 					<name>generateProject</name>
 				</property>
 			</activation>
-
 		    <build>
 		        <plugins>
 		            <plugin>
-		                <groupId>hu.blackbelt.judo.archetype</groupId>
-		                <artifactId>judo-esm-archetype-maven-plugin</artifactId>
-		                <version>${judo-esm-archetype-version}</version>
+		                <groupId>hu.blackbelt.judo.meta</groupId>
+		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
+		                <version>${judo-meta-esm-version}</version>
 		                <executions>
 		                    <execution>
 		                        <id>execute-esm-test-model-from-artifact</id>
@@ -415,12 +451,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                        </goals>
 		                        <configuration>
 		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.archetype:judo-esm-fullstack-project-archetype:${judo-esm-fullstack-project-archetype-version}</uri>
+		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
 										<uri>${project.parent.basedir}/generator-overrides</uri>
 		                            </uris>
-		                            <helpers>
-		                                <helper>hu.blackbelt.judo.esm.fullstack.project.archetype.EsmProjectHelper</helper>
-		                            </helpers>
 		                            <type>fullstack-project</type>
 		                            <esm>
 		                                ${basedir}/model/${project.artifactId}.model
@@ -452,9 +485,17 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
 		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
+										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
+										<judoUIArchetypeVersion>${judo-ui-archetype-version}</judoUIArchetypeVersion>
+										<judoTatamiUI2WebVersion>${judo-tatami-typescript-version}</judoTatamiUI2WebVersion>
+										<judoTatamiUI2TypeScriptMavenPluginVersion>${judo-tatami-typescript-version}</judoTatamiUI2TypeScriptMavenPluginVersion>
+										<judoTatamiUIExternalPackagesVersion>${judo-tatami-typescript-version}</judoTatamiUIExternalPackagesVersion>
+
+
 										<flutterHome>${flutterHome}</flutterHome>
 										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-
+										<frontendType>flutter,react</frontendType>
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
@@ -462,9 +503,9 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 
 		                <dependencies>
 		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.archetype</groupId>
-		                        <artifactId>judo-esm-fullstack-project-archetype</artifactId>
-		                        <version>${judo-esm-fullstack-project-archetype-version}</version>
+		                        <groupId>hu.blackbelt.judo.template</groupId>
+		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
+		                        <version>${judo-esm-fullstack-project-template-version}</version>
 		                    </dependency>
 		                </dependencies>
 		            </plugin>
