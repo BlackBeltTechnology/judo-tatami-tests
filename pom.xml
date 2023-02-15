@@ -39,6 +39,7 @@
         <rdbms-dialects>hsqldb</rdbms-dialects>
 
         <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
+        <ApplicationSelectionTest-version>${project.version}</ApplicationSelectionTest-version>
         <AttributeNameTest-version>${project.version}</AttributeNameTest-version>
         <BinaryTypeTest-version>${project.version}</BinaryTypeTest-version>
         <CardsAndLabelsTest-version>${project.version}</CardsAndLabelsTest-version>
@@ -258,6 +259,7 @@
                 <module>CreatePagesTest</module>
                 <module>CardsAndLabelsTest</module>
                 <module>TemplateRefactorTest</module>
+                <module>ApplicationSelectionTest</module>
                 <module>ActionGroupTest</module>
                 <module>ContainerExpressionTest</module>
                 <module>OptionalTypeTest</module>
@@ -288,6 +290,7 @@
                 </property>
             </activation>
             <modules>
+                <module>ApplicationSelectionTest/application</module>
                 <module>OperationParametersTest/application</module>
                 <module>SetActionTest/application</module>
                 <module>TransientRangeTest/application</module>
