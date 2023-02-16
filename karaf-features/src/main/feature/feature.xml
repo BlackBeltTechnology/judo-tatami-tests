@@ -10,13 +10,33 @@
     <feature name="tatami-tests-ActionGroupTest" version="${project.version}" description="ActionGroupTest" install="false">
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${ActionGroupTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${OperationFaultTest-version}/jar/sdk</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${OperationFaultTest-version}/jar/sdk-internal</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${OperationFaultTest-version}/jar/jaxrsapi</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${OperationFaultTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${ActionGroupTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${ActionGroupTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${ActionGroupTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-model/${ActionGroupTest-version}/jar/script2operation</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-app/${ActionGroupTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-frontend-flutter-action_group_test__god/${ActionGroupTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/actiongrouptest-application-frontend-react-action_group_test__god/${ActionGroupTest-version}</bundle>
+    </feature>
+
+    <feature name="tatami-tests-ApplicationSelectionTest" version="${project.version}" description="ApplicationSelectionTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-model/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-model/${ApplicationSelectionTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-model/${ApplicationSelectionTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-model/${ApplicationSelectionTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-model/${ApplicationSelectionTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-app/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-flutter-application_selection_test__actor_anon1/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-flutter-application_selection_test__actor_anon2/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-flutter-application_selection_test__actor_with_other_realm/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-flutter-application_selection_test__actor_with_realm/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-flutter-application_selection_test__actor_with_same_realm/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_anon1/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_anon2/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_with_other_realm/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_with_realm/${ApplicationSelectionTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_with_same_realm/${ApplicationSelectionTest-version}</bundle>
     </feature>
 
     <feature name="tatami-tests-OperationInputSelectionTest" version="${project.version}" description="OperationInputSelectionTest" install="false">
@@ -368,6 +388,7 @@
         <feature>tatami-tests-prototype</feature>
 
         <feature>tatami-tests-ActionGroupTest</feature>
+        <feature>tatami-tests-ApplicationSelectionTest</feature>
         <feature>tatami-tests-AttributeNameTest</feature>
         <feature>tatami-tests-BinaryTypeTest</feature>
         <feature>tatami-tests-CardsAndLabelsTest</feature>
