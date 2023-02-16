@@ -681,16 +681,42 @@ TODO
 TODO
 
 ### MultiPrincipalTest
-TODO
+This model was created to showcase an application with multiple actors, both with principals. Don't search for any other
+functionality. iF you can log in and the app works, then thats it.
+
+Admin actor user/password: `admin@bb.hu`
+User actor user/password: `user@bb.hu`
 
 ### OperationInputSelectionTest
 TODO
 
 ### AuthenticationTest
-TODO
+This model was created to showcase the security integration.
+
+Example user/password: `john@test.auth`
+
+### ApplicationSelectionTest
+This model was created to showcase the application selector functionality of the frontend app.
+
+- Actors which don't have realms see each other
+- Actors with the same realm see each other
+- Actors without realm or consisting alone in a realm don't have an app selector
+
+*No realm:*
+
+ActorAnon1, ActorAnon2
+
+*COOL_STORY realm:*
+
+ActorWithRealm (`user1@test.hu`), ActorWithSameRealm (`user2@test.hu`)
+
+*OTHER_STORY realm:*
+
+ActorWithOtherRealm (`user3@test.hu`)
 
 ### SmallTablesTest
-TODO
+This test model was created to showcase the table configuration "Small Tables" which transforms the visual table from a
+paged display to an infinite scroll solution.
 
 ### IdentifierAttributeTest
 This test model contains one entity with one identifier attribute of all defined default datatypes. It can be used to test unique value vilolations for data types.
