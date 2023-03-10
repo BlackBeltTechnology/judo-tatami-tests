@@ -1,0 +1,5 @@
+services:
+  ui:
+    image: cypress/base:12.7.0
+    volumes:
+      - ./:/e2e
