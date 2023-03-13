@@ -1,0 +1,36 @@
+name: E2E test ActionGroupTest
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Remote URL'
+        required: false
+
+jobs:
+  ui-chrome-tests:
+    runs-on: ubuntu-latest
+    container: cypress/browsers:node18.12.0-chrome107
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: 'UI Tests - Chrome'
+        uses: cypress-io/github-action@v5
+        with:
+          working-directory: ./ActionGroupTest/e2e
+          install: true
+          command: npm test
+          wait-on: 'https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god'
+          wait-on-timeout: 120
+          browser: chrome
+          record: false
+          parallel: false
+          group: 'ActionGroupTest - UI - Chrome'
+          spec: cypress/e2e/*
+          ci-build-id: '${{ github.sha }}-${{ github.workflow }}-${{ github.event_name }}'
+        env:
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+          # Recommended: pass the GitHub token lets this action correctly
+          # determine the unique run id necessary to re-run the checks
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
