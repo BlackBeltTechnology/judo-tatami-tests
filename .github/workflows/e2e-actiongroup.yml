@@ -17,9 +17,9 @@ jobs:
       - name: 'UI Tests - Chrome'
         uses: cypress-io/github-action@v5
         with:
-          project: ./ActionGroupTest/e2e
+          working-directory: ./ActionGroupTest/e2e
           install: false
-          start: npm test
+          command: npm test
           wait-on: 'https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god'
           wait-on-timeout: 120
           browser: chrome
@@ -27,6 +27,7 @@ jobs:
           parallel: false
           group: 'ActionGroupTest - UI - Chrome'
           spec: cypress/e2e/*
+          ci-build-id: '${{ github.sha }}-${{ github.workflow }}-${{ github.event_name }}'
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           # Recommended: pass the GitHub token lets this action correctly
