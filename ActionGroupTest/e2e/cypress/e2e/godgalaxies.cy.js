@@ -2,8 +2,8 @@ import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 
 describe('GodGalaxies', () => {
-  let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let application;
+  let page;
 
   before(() => {
     application = new ApplicationPO();

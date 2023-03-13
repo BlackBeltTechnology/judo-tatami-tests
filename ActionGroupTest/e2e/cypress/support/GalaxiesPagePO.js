@@ -14,13 +14,13 @@ export class GalaxiesPagePO {
     return cy.get('.MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
   }
 
-  getCellContentForRow(element: any, columnName: string) {
+  getCellContentForRow(element, columnName) {
     console.info(element);
     console.info(`.MuiDataGrid-cell[data-field="${columnName}"] .MuiDataGrid-cellContent`);
     return cy.wrap(element).find(`div.MuiDataGrid-cell[data-field="${columnName}"] div.MuiDataGrid-cellContent`);
   }
 
-  getSortBy(columnName: string) {
+  getSortBy(columnName) {
     return cy.get(`div.MuiDataGrid-columnHeader[data-field="${columnName}"]`);
   }
 }

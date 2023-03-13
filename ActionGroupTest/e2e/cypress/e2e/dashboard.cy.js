@@ -1,7 +1,7 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 
 describe('Dashboard', () => {
-  let application: ApplicationPO;
+  let application;
 
   before(() => {
     application = new ApplicationPO();
