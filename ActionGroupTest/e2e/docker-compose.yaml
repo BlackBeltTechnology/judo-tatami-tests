@@ -1,0 +1,14 @@
+version: '3'
+services:
+  e2e:
+    image: cypress
+    build: .
+    container_name: cypress-actiongrouptest
+    environment:
+      - CYPRESS_VIDEO=false
+      - CYPRESS_BASE_URL=https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god
+    command: npm run test
+    volumes:
+      - ./cypress:/app/cypress
+      - ./cypress.config.js:/app/cypress.config.js
+      - ./results:/app/results
