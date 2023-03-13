@@ -1,0 +1,21 @@
+{
+  "name": "e2e",
+  "version": "1.0.0",
+  "description": "yolo",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "pretest": "rimraf results/*.xml",
+    "test": "cypress run --browser chrome",
+    "cypress:verify": "cypress verify",
+    "format": "prettier --config .prettierrc \"cypress/**/*.{js,jsx,ts,tsx}\" --write --loglevel error"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cypress": "12.7.0",
+    "dotenv": "^16.0.3",
+    "prettier": "^2.8.4",
+    "rimraf": "^4.4.0"
+  }
+}
