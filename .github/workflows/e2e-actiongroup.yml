@@ -18,7 +18,7 @@ jobs:
         uses: cypress-io/github-action@v5
         with:
           project: ./ActionGroupTest/e2e
-          install: true
+          install: false
           start: npm test
           wait-on: 'https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god'
           wait-on-timeout: 120
