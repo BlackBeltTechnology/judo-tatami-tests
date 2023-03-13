@@ -5,12 +5,13 @@ on:
     branches: [ develop ]
   pull_request:
     branches: [ develop, master, increment/*, release/* ]
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build, test and deploy artifacts
+    name: ⏳ Build, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 30
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -23,12 +24,12 @@ jobs:
         uses: actions/checkout@v3
         with:
           fetch-depth: 2
-
+        
       - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Set up JDK 17
+      - name: 🛠 Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
@@ -42,8 +43,8 @@ jobs:
 
       - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
-
-      - name: 🛠 Setup maven settings.xml
+          
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -201,7 +202,22 @@ jobs:
         with:
           toTag: v${{ steps.version.outputs.version }}
 
-      - name: Create message
+      - name: 📖 Create release
+        if: |-
+          ${{ always() && 
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') && 
+          job.status == 'success' }}
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          name: v${{ steps.version.outputs.version }}
+          tag: v${{ steps.version.outputs.version }}
+          generateReleaseNotes: false
+          body: ${{steps.create_changelog.outputs.changelog}}
+          draft: false
+          prerelease: true
+
+      - name: 🎤 Create message
         id: message
         if: ${{ always() }}
         run: |-
@@ -217,15 +233,10 @@ jobs:
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
 
-      - name: Write message to file
-        run: |-
-          echo "${{ steps.message.outputs.message }}"
-          echo "${{ steps.message.outputs.message }}" > build.msg
-
-      - name: Send message to discord
+      - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
         if: always()
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "Gitub action"
+          title: "Github action"
           description: "${{ steps.message.outputs.message }}"
