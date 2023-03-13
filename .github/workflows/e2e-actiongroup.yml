@@ -1,11 +1,10 @@
 name: E2E test ActionGroupTest
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Remote URL'
-        required: false
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ develop, master, increment/*, release/* ]
 
 jobs:
   ui-chrome-tests:
