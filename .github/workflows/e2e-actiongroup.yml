@@ -14,7 +14,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
-      - name: 'UI Tests - Chrome'
+      - name: 'Test UI - ActionGroupTest - Chrome'
         uses: cypress-io/github-action@v5
         with:
           working-directory: ./ActionGroupTest/e2e
@@ -33,3 +33,26 @@ jobs:
           # Recommended: pass the GitHub token lets this action correctly
           # determine the unique run id necessary to re-run the checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Test UI - ActionGroupTest - Chrome "
+          description: "${{ steps.message.outputs.message }}"
