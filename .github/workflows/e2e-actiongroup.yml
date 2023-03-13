@@ -1,10 +1,11 @@
 name: E2E test ActionGroupTest
 
 on:
-  push:
-    branches: [ develop ]
-  pull_request:
-    branches: [ develop, master, increment/*, release/* ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Remote URL'
+        required: false
 
 jobs:
   ui-chrome-tests:
@@ -18,7 +19,7 @@ jobs:
         uses: cypress-io/github-action@v5
         with:
           working-directory: ./ActionGroupTest/e2e
-          install: false
+          install: true
           command: npm test
           wait-on: 'https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god'
           wait-on-timeout: 120
