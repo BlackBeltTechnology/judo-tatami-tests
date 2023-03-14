@@ -1,0 +1,33 @@
+# ActionGroupTest E2E
+
+## Commands
+
+### Install
+
+```bash
+npm i
+```
+
+### Run tests with Node:
+
+```bash
+npm test
+```
+
+### Run tests via compose:
+
+```bash
+docker-compose up
+```
+
+### Open Cypress testing tool:
+
+```bash
+npm run cypress:open
+```
+
+## Architecture
+
+- `cypress/e2e`: tests dir
+- `cypress/support`: Page Objects dir, with other support stuff
+- `results`: test reports dir
