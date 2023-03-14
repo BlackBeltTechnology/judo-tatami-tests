@@ -51,6 +51,7 @@ jobs:
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
+
       - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
         if: always()
