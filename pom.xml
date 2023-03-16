@@ -18,22 +18,22 @@
         <overrideDirectory>${project.parent.basedir}/generator-overrides</overrideDirectory>
 
         <judo-meta-esm-version>1.2.0.20230310_041345_a1c53122_develop</judo-meta-esm-version>
-        <judo-tatami-version>1.1.0.20230310_143443_1c5b5f1a_develop</judo-tatami-version>
-        <flutter-maven-plugin-version>1.0.2.20220326_002737_efc0629e_develop</flutter-maven-plugin-version>
+        <judo-tatami-version>1.1.0.20230314_042120_32920785_develop</judo-tatami-version>
+        <flutter-maven-plugin-version>1.0.2.20230313_135924_a9319e3a_develop</flutter-maven-plugin-version>
         <structured-map-proxy-version>1.2.0</structured-map-proxy-version>
         <judo-dao-api-version>1.0.4.20230309_120321_78415dc0_develop</judo-dao-api-version>
         <judo-dispatcher-api-version>1.0.2</judo-dispatcher-api-version>
         <judo-sdk-common-version>1.0.4.20230310_041623_d20e2980_develop</judo-sdk-common-version>
         <mapper-version>1.0.3</mapper-version>
-        <judo-platform-version>2.0.1.20230311_041653_187ef42b_develop</judo-platform-version>
-        <judo-services-version>1.1.0.20230311_040730_4f5be29d_develop</judo-services-version>
-        <judo-rdbms-schema-version>1.0.0.20230310_043038_653cdace_develop</judo-rdbms-schema-version>
-        <judo-tatami-client-version>1.1.0.20230311_040730_30cca722_develop</judo-tatami-client-version>
+        <judo-platform-version>2.0.1.20230314_043856_5b032d24_develop</judo-platform-version>
+        <judo-services-version>1.1.0.20230314_043138_d1060d77_develop</judo-services-version>
+        <judo-rdbms-schema-version>1.0.0.20230314_042119_7767a480_develop</judo-rdbms-schema-version>
+        <judo-tatami-client-version>1.1.0.20230314_043143_546fa59f_develop</judo-tatami-client-version>
         <judo-meta-ui-version>1.1.0.20230310_041400_05176b99_develop</judo-meta-ui-version>
         <judo-ui-flutter-template-version>1.0.0.20230310_041919_58f5f251_develop</judo-ui-flutter-template-version>
-        <judo-esm-fullstack-project-template-version>1.0.0.20230311_042727_9dfc3974_develop</judo-esm-fullstack-project-template-version>
+        <judo-esm-fullstack-project-template-version>1.0.0.20230314_044902_27ef90ba_develop</judo-esm-fullstack-project-template-version>
 
-        <judo-ui-react-template-version>1.0.0.20230310_152844_06ca4efe_develop</judo-ui-react-template-version>
+        <judo-ui-react-template-version>1.0.0.20230314_135910_643c295b_develop</judo-ui-react-template-version>
         <judo-ui-typescript-rest-template-version>1.0.0.20230310_041908_6063856e_develop</judo-ui-typescript-rest-template-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
@@ -68,6 +68,14 @@
         <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
         <DebateTest-version>${project.version}</DebateTest-version>
     </properties>
+
+    <licenses>
+        <license>
+            <distribution>repo</distribution>
+            <name>Eclipse Public License 2.0</name>
+            <url>https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt</url>
+        </license>
+    </licenses>
 
     <dependencyManagement>
         <dependencies>
@@ -491,5 +499,163 @@
                 </repository>
             </distributionManagement>
         </profile>
+
+        <profile>
+            <id>generate-github-asciidoc-diagrams</id>
+
+            <properties>
+                <asciidoctor.maven.plugin.version>2.2.2</asciidoctor.maven.plugin.version>
+                <asciidoctorj.version>2.5.6</asciidoctorj.version>
+                <asciidoctorj.diagram.version>2.2.3</asciidoctorj.diagram.version>
+                <jruby.version>9.3.4.0</jruby.version>
+            </properties>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctor-maven-plugin</artifactId>
+                        <version>${asciidoctor.maven.plugin.version}</version>
+                        <dependencies>
+                            <!-- Comment this section to use the default jruby artifact provided by the plugin -->
+                            <dependency>
+                                <groupId>org.jruby</groupId>
+                                <artifactId>jruby-complete</artifactId>
+                                <version>${jruby.version}</version>
+                            </dependency>
+                            <!-- Comment this section to use the default AsciidoctorJ artifact provided by the plugin -->
+                            <dependency>
+                                <groupId>org.asciidoctor</groupId>
+                                <artifactId>asciidoctorj</artifactId>
+                                <version>${asciidoctorj.version}</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.asciidoctor</groupId>
+                                <artifactId>asciidoctorj-diagram</artifactId>
+                                <version>${asciidoctorj.diagram.version}</version>
+                            </dependency>
+                            <!-- Since asciidoctorj-diagram v2.2.0, uncomment to use specific version of plantuml or ditaa -->
+                            <dependency>
+                                <groupId>org.asciidoctor</groupId>
+                                <artifactId>asciidoctorj-diagram-plantuml</artifactId>
+                                <version>1.2022.5</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.asciidoctor</groupId>
+                                <artifactId>asciidoctorj-diagram-ditaamini</artifactId>
+                                <version>1.0.3</version>
+                            </dependency>
+                        </dependencies>
+                        <configuration>
+                            <sourceDirectory>./.github</sourceDirectory>
+                            <requires>
+                                <require>asciidoctor-diagram</require>
+                            </requires>
+                            <attributes>
+                                <!-- Example below shows how to specify in this pom instead of System's PATH, the location of dot command of Graphviz, required by PlantUML libraries -->
+                                <!-- Windows:
+                                    <graphvizdot>C:\Program Files (x86)\Graphviz2.38\bin\dot.exe</graphvizdot>
+                                -->
+                                <!-- *nix :
+                                    <graphvizdot>/usr/local/bin/dot</graphvizdot>
+                                -->
+                            </attributes>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>generate-html-doc</id>
+                                <phase>generate-resources</phase>
+                                <goals>
+                                    <goal>process-asciidoc</goal>
+                                </goals>
+                                <configuration>
+                                    <backend>html5</backend>
+                                    <attributes>
+                                        <imagesdir>./images</imagesdir>
+                                        <toc>left</toc>
+                                        <icons>font</icons>
+                                        <sectanchors>true</sectanchors>
+                                        <idprefix />
+                                        <idseparator>-</idseparator>
+                                    </attributes>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <version>3.3.0</version>
+                        <executions>
+                            <execution>
+                                <id>copy-generated-gitflow-diagrams</id>
+                                <phase>generate-resources</phase>
+                                <goals>
+                                    <goal>copy-resources</goal>
+                                </goals>
+
+                                <configuration>
+                                    <outputDirectory>${basedir}/.github</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>${basedir}/target/generated-docs/images/</directory>
+                                            <includes>
+                                                <include>*.png</include>
+                                            </includes>
+                                        </resource>
+                                    </resources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>update-source-code-license</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>license-maven-plugin</artifactId>
+                        <version>2.0.0</version>
+                        <configuration>
+                            <verbose>true</verbose>
+                            <addSvnKeyWords>false</addSvnKeyWords>
+                            <organizationName>BlackBelt Technology</organizationName>
+                            <inceptionYear>2018</inceptionYear>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>first</id>
+                                <goals>
+                                    <goal>update-file-header</goal>
+                                </goals>
+                                <phase>process-sources</phase>
+                                <configuration>
+                                    <licenseName>epl_v2</licenseName>
+                                    <roots>
+                                        <root>src/main/java</root>
+                                        <root>src/test</root>
+                                    </roots>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>second</id>
+                                <goals>
+                                    <goal>update-project-license</goal>
+                                </goals>
+                                <phase>process-sources</phase>
+                                <configuration>
+                                    <licenseName>epl_v2</licenseName>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
     </profiles>
 </project>
