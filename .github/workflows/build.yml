@@ -16,6 +16,7 @@ jobs:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
       SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
 
@@ -121,23 +122,6 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               ref: 'refs/tags/merge-pr/${{ steps.current-pr.outputs.pr }}',
-              sha: context.sha
-            })
-
-      - name: Tag to trigger release on master / develop branch
-        if: |-
-          ${{ always() && 
-          (contains(github.head_ref, 'develop') || contains(github.ref, 'develop') || 
-            contains(github.head_ref, 'master') || contains(github.ref, 'master')) && 
-          job.status == 'success' }}
-        uses: actions/github-script@v5
-        with:
-          github-token: ${{ secrets.OSS_PAT }}
-          script: |
-            github.rest.git.createRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: 'refs/tags/create-release/${{ steps.version.outputs.version }}',
               sha: context.sha
             })
 
