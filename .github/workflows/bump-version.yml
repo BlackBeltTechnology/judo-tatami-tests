@@ -71,7 +71,7 @@ jobs:
         id: version
         run: |-
           TAG_NAME=$(echo "${{ steps.context.outputs.branch }}" | cut -d ' ' -f2 | tr '#\/\.-' '_')
-          BASE_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout | cut -d'-' -f 1)
+          BASE_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -DskipApplicationModules=true -Dexpression=project.version -q -DforceStdout | cut -d'-' -f 1)
           VERSION_NUMBER=${BASE_VERSION}
           echo "Base version from POM: $BASE_VERSION"
           echo "Building version: ${VERSION_NUMBER}"
@@ -84,13 +84,13 @@ jobs:
           NEXT_VERSION="${{ github.event.inputs.next_version }}"
           if [ -z "$NEXT_VERSION" ] || [ $NEXT_VERSION == "Auto" ]; then
             NEXT_VERSION=`(echo $(./mvnw build-helper:parse-version org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate \
-              -Dtycho.mode=maven -DskipModules=true -Dexpression="parsedVersion.majorVersion" -q -DforceStdout) &&\
+              -Dtycho.mode=maven -DskipModules=true -DskipApplicationModules=true -Dexpression="parsedVersion.majorVersion" -q -DforceStdout) &&\
             echo "." && \
             echo $(./mvnw build-helper:parse-version org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate \
-              -Dtycho.mode=maven -DskipModules=true -Dexpression="parsedVersion.minorVersion" -q -DforceStdout) &&\
+              -Dtycho.mode=maven -DskipModules=true -DskipApplicationModules=true -Dexpression="parsedVersion.minorVersion" -q -DforceStdout) &&\
             echo "." && \
             echo $(./mvnw build-helper:parse-version org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate \
-              -Dtycho.mode=maven -DskipModules=true -Dexpression="parsedVersion.nextIncrementalVersion" -q -DforceStdout) &&\
+              -Dtycho.mode=maven -DskipModules=true -DskipApplicationModules=true -Dexpression="parsedVersion.nextIncrementalVersion" -q -DforceStdout) &&\
             echo "-SNAPSHOT") \
             | tr -d '\n'`
           fi

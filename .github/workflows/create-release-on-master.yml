@@ -60,7 +60,7 @@ jobs:
       - name: 🔢 Calculate version number
         id: version
         run: |-
-          POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout)
+          POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -DskipApplicationModules=true -Dexpression=project.version -q -DforceStdout)
           if [[ "${POM_VERSION}" == *-SNAPSHOT ]]; then
             BASE_VERSION=$(echo "${POM_VERSION}" | cut -d'-' -f 1)
           else
