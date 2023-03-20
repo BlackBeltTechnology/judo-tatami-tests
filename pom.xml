@@ -28,12 +28,12 @@
         <judo-platform-version>2.0.1.20230318_043404_ebf53bdb_develop</judo-platform-version>
         <judo-services-version>1.1.0.20230318_042647_9fc26830_develop</judo-services-version>
         <judo-rdbms-schema-version>1.0.0.20230314_042119_7767a480_develop</judo-rdbms-schema-version>
-        <judo-tatami-client-version>1.1.0.20230318_042657_67bd9050_develop</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0.20230320_113910_29a7364c_develop</judo-tatami-client-version>
         <judo-meta-ui-version>1.1.0.20230317_164302_8b77760c_develop</judo-meta-ui-version>
         <judo-ui-flutter-template-version>1.0.0.20230318_040730_04286b3a_develop</judo-ui-flutter-template-version>
         <judo-esm-fullstack-project-template-version>1.0.0.20230318_044354_1f3a968f_develop</judo-esm-fullstack-project-template-version>
 
-        <judo-ui-react-template-version>1.0.0.20230318_040727_2deaa031_develop</judo-ui-react-template-version>
+        <judo-ui-react-template-version>1.0.0.20230320_182710_20ecdb1f_feature_JNG_4647_customizable_elements</judo-ui-react-template-version>
         <judo-ui-typescript-rest-template-version>1.0.0.20230318_040726_58a3d665_develop</judo-ui-typescript-rest-template-version>
 
         <rdbms-dialects>hsqldb</rdbms-dialects>
@@ -45,6 +45,7 @@
         <CardsAndLabelsTest-version>${project.version}</CardsAndLabelsTest-version>
         <ContainerExpressionTest-version>${project.version}</ContainerExpressionTest-version>
         <CreatePagesTest-version>${project.version}</CreatePagesTest-version>
+        <ComponentOverrideTest-version>${project.version}</ComponentOverrideTest-version>
         <CRUDActionsTest-version>${project.version}</CRUDActionsTest-version>
         <FormsTest-version>${project.version}</FormsTest-version>
         <OperationParametersTest-version>${project.version}</OperationParametersTest-version>
@@ -266,6 +267,7 @@
                 <module>CRUDActionsTest</module>
                 <module>AttributeNameTest</module>
                 <module>CreatePagesTest</module>
+                <module>ComponentOverrideTest</module>
                 <module>CardsAndLabelsTest</module>
                 <module>TemplateRefactorTest</module>
                 <module>ApplicationSelectionTest</module>
