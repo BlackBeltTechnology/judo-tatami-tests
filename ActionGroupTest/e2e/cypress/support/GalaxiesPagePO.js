@@ -7,7 +7,7 @@ export class GalaxiesPagePO {
   }
 
   getPageActions() {
-    return cy.get('#page-actions div.css-11hlwqc:nth-child(1) > .MuiGrid-item button');
+    return cy.get('#page-layout-container div.css-11hlwqc:nth-child(1) > .MuiGrid-item button');
   }
 
   getRows() {

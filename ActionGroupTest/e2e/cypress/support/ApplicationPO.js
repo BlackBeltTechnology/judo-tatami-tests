@@ -15,7 +15,7 @@ export class ApplicationPO {
   }
 
   getMenuItems() {
-    return cy.get('#page-action-navigator div.MuiButtonBase-root.MuiListItemButton-root');
+    return cy.get('#application-navigator div.MuiButtonBase-root.MuiListItemButton-root');
   }
 
   getMenuItemIconFor(element) {
@@ -27,7 +27,7 @@ export class ApplicationPO {
   }
 
   getGalaxiesMenuItem() {
-    return cy.get('#page-action-navigator .MuiListItemButton-root:nth-child(1)');
+    return cy.get('#application-navigator .MuiListItemButton-root:nth-child(1)');
   }
 
   visitGodGalaxies() {
