@@ -6,17 +6,16 @@ export class ApplicationPO {
   url() {
     return cy.url();
   }
-
   getApplicationName() {
-    return cy.get('p.MuiTypography-body1');
+    return cy.get('#application-name');
   }
 
   getPageTitle() {
-    return cy.get('.MuiTypography-h5');
+    return cy.get('#application-page-header-title');
   }
 
   getMenuItems() {
-    return cy.get('nav.MuiList-root div.MuiButtonBase-root.MuiListItemButton-root');
+    return cy.get('#application-navigator div.MuiButtonBase-root.MuiListItemButton-root');
   }
 
   getMenuItemIconFor(element) {
@@ -28,7 +27,7 @@ export class ApplicationPO {
   }
 
   getGalaxiesMenuItem() {
-    return cy.get('.MuiList-root .MuiListItemButton-root:nth-child(1)');
+    return cy.get('#application-navigator .MuiListItemButton-root:nth-child(1)');
   }
 
   visitGodGalaxies() {
