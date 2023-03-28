@@ -1,6 +1,7 @@
 export class GalaxiesPagePO {
   static URI = '/#/god/galaxies/table';
   filter = new GalaxiesPageFilter();
+  create = new CreateGalaxy();
 
   getPageTitle() {
     return cy.get('.MuiTypography-h5');
@@ -20,6 +21,25 @@ export class GalaxiesPagePO {
 
   getSortBy(columnName) {
     return cy.get(`#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`);
+  }
+  
+}
+
+export class CreateGalaxy {
+  open() {
+    cy.get('#page-action-create').click();
+  }
+
+  defaultValues() {
+    // create id
+    return cy.get('.MuiInputBase-root.MuiFilledInput-root.MuiFilledInput-underline.MuiInputBase-colorSecondary.MuiInputBase-fullWidth.MuiInputBase-formControl.MuiInputBase-adornedStart.css-trsve');
+  }
+}
+
+export class GalaxiesPageSort {
+  sortByDescend() {
+    // create ids for
+    cy.get('.MuiDataGrid-menuIcon');
   }
 }
 
