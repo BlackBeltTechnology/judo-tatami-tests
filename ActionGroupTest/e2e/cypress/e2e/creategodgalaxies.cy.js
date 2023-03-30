@@ -37,11 +37,11 @@ describe('GodGalaxies', () => {
 
     // Check values of created galaxy
     page.getPageTitle().should('have.text', 'AsD-99');
-    page.create.checkGalaxyName().should('have.value', 'AsD-99');
-    page.create.checkRealValue().should('have.text', 'Yes');
-    page.create.checkConsteallationValue().should('have.value', 'Maia Borealis');
-    page.create.checkMagnitudeValue().should('have.value', 5);
-    page.create.checkOriginOfNameValue().should('have.value', '');
+    page.view.checkGalaxyName().should('have.value', 'AsD-99');
+    page.view.checkRealValue().should('have.text', 'Yes');
+    page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
+    page.view.checkMagnitudeValue().should('have.value', 5);
+    page.view.checkOriginOfNameValue().should('have.value', '');
 
     // Delete the galaxy
     page.create.deleteGalaxy();

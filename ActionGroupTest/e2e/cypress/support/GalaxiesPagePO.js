@@ -2,6 +2,10 @@ export class GalaxiesPagePO {
   static URI = '/#/god/galaxies/table';
   filter = new GalaxiesPageFilter();
   create = new CreateGalaxy();
+  view = new ViewGalaxy();
+  creatureView = new Creatures();
+  astronomerEditor = new AstronomerEditor();
+  stars = new StarsOfGalaxy();
 
   getPageTitle() {
     return cy.get('#application-page-header-title');
@@ -24,6 +28,7 @@ export class GalaxiesPagePO {
   }
   
 }
+
 
 export class CreateGalaxy {
   open() {
@@ -77,12 +82,76 @@ export class CreateGalaxy {
     cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageCreate-action-form-action-create').click();
   }
 
+  createGalaxyForCheckAccessViewPage() {
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AAsD-99');
+    cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(5);
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal-true').click();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type('Maia Borealis');
+    cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormDiscovered').type('03/29/2023 03:11 PM');
+    cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageCreate-action-form-action-create').click();
+  }
+
+  createGalaxyForAstronomer() {
+    cy.get('#page-action-create').click();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AAsD-99');
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type('Maia Borealis');
+    cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer').click();
+    cy.get('.PrivateSwitchBase-input.css-1m9pwf3:nth(2)').click();
+    cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-action-submit').click();
+    cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageCreate-action-form-action-create').click();
+  }
+
+  createGalaxyWithStarsForTest() {
+    cy.get('#page-action-create').click();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AsD-99');
+    cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(5);
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal-true').click();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type('Maia Borealis');
+    cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormDiscovered').type('03/29/2023 03:11 PM');
+    cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageCreate-action-form-action-create').click();
+    // for test paging
+    /*for (let index = 0; index < 10; index++) {
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate').click();
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type('star' + (index + 1).toString());
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
+    }*/
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate').click();
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type('astar');
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate').click();
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type('bstar');
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate').click();
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type('star');
+      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
+    cy.wait(5000);
+    this.deleteGalaxy();
+  }
+
+  testStarSort() {
+    cy.get('.MuiSvgIcon-root.MuiSvgIcon-fontSizeSmall.css-1k33q06').click();
+    cy.get('.MuiButtonBase-root.MuiMenuItem-root.MuiMenuItem-gutters.MuiMenuItem-root.MuiMenuItem-gutters.css-1ia0ikd').click();
+  }
+
   deleteGalaxy() {
     cy.get('#page-action-delete').click();
   }
 
   closeErrorsSnackBar() {
     cy.get('.css-ryjt5g').click();
+  }
+
+  getRows() {
+    return cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
+  }
+
+}
+
+export class ViewGalaxy {
+  openGalaxy() {
+    cy.get('.css-1inm7gi :nth(1)').click();
   }
 
   checkGalaxyName() {
@@ -103,6 +172,69 @@ export class CreateGalaxy {
 
   checkOriginOfNameValue() {
     return cy.get('#TextAreaActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2OriginOfName');
+  }
+
+  checkNakedEye() {
+    return cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2NakedEye');
+  }
+
+  getStars() {
+    return cy.get('#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars');
+  }
+
+  getNameValidationError(){
+    return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName-helper-text');
+  }
+
+  getConstellationValidationError() {
+    return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Constellation-helper-text');
+  }
+
+  clickOnEdit(){
+    cy.get('#page-action-edit').click();
+  }
+
+  clickOnSave() {
+    cy.get('#page-action-edit-save').click();
+  }
+
+  editPrimitiveCells() {
+    this.clickOnEdit();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').clear();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').type('Changed Name');
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal').click();
+    cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal-false').click();
+    cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered').type('03/27/2023 03:11 PM');
+    this.clickOnSave();
+  }
+
+  triggerValidationError() {
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').clear();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Constellation').clear();
+  }
+
+  resolveValidationError() {
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').type('Changed Name');
+    cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Constellation').type('Changed Constellation');
+  }
+
+  navigateToMatterViewPage() {
+    cy.get('#NavigationToPageActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyMatterButtonNavigate').click();
+  }
+
+  addToListOfMatters() {
+    cy.get('#page-action-add').click();
+    cy.get('.PrivateSwitchBase-input.css-1m9pwf3:nth(4)').click();
+    cy.get('#AddActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageAdd-action-submit').click();
+  }
+
+  removeFromListOfMetters() {
+    cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyMatter').click();
+    cy.get('#RemoveActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterRowRemove').click();
+  }
+
+  getRows() {
+    return cy.get('#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
   }
 
 }
@@ -138,4 +270,41 @@ export class GalaxiesPageFilter {
   cancelFilter() {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-action-cancel').click();
   }
+}
+
+// TODO: put it into another helper .js file
+export class Creatures {
+  getRows() {
+    return cy.get('#PageDefinitionActionGroupTestGodActionGroupTestGodCreaturesTable-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
+  }
+
+  clickOnPlanet() {
+    cy.get('#NavigationToPageActionActionGroupTestGodActionGroupTestGodCreaturesViewActionGroupTestGodActionGroupTestViewCreaturePlanetButtonNavigate').click();
+  }
+}
+
+export class AstronomerEditor {
+  editAstronomer() {
+    cy.wait(1000);
+    cy.get('.css-1t674zn:nth(0)').click();
+    cy.wait(1000);
+    cy.get('#page-action-edit').click();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewName').clear();
+    cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewName').type('Max TengMark Edited');
+    cy.get('#DateInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewBorn').clear();
+    cy.get('#DateInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewBorn').type('03/10/1950');
+    cy.get('#page-action-edit-save').click();
+  }
+
+  getAstronomerName() {
+    return cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewName');
+  }
+
+  getAstronomersBornDate() {
+    return cy.get('#DateInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewBorn');
+  }
+}
+
+export class StarsOfGalaxy {
+
 }
