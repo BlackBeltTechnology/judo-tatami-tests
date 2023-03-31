@@ -330,6 +330,18 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-frontend-react-tutorial_test__service__manager/${TutorialTest-version}</bundle>
     </feature>
 
+    <feature name="tatami-tests-RelationTest" version="${project.version}" description="RelationTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-model/${RelationTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-model/${RelationTest-version}/jar/sdk</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-model/${RelationTest-version}/jar/sdk-internal</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-model/${RelationTest-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-model/${RelationTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-app/${RelationTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-frontend-flutter-relation_test__actor/${RelationTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/relationtest-application-frontend-react-relation_test__actor/${RelationTest-version}</bundle>
+    </feature>
+
     <feature name="tatami-tests-OperationFaultTest" version="${project.version}" description="OperationFaultTest" install="false">
         <feature>tatami-tests-prototype</feature>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationfaulttest-application-model/${OperationFaultTest-version}</bundle>
