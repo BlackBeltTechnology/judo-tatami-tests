@@ -14,6 +14,8 @@ describe('GodGalaxies', () => {
     application.visitGodGalaxies();
     page.create.createGalaxyWithStarsForTest();
     //star per pages
+    cy.wait(5000);
+    page.create.deleteGalaxy();
   });
 
 });

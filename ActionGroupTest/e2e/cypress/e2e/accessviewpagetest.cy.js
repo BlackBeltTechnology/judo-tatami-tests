@@ -32,6 +32,10 @@ describe('GodGalaxies', () => {
 
     // TODO: check relation type values, check for derived
 
+    /*page.view.getStarsRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
+    })*/
+
     // Check that editing works for primitives
     page.view.editPrimitiveCells();
 

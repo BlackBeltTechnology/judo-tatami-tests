@@ -17,6 +17,7 @@ describe('GodGalaxies', () => {
     });
 
     page.creatureView.clickOnPlanet();
+    application.url().should('include', '/view/creature/planet/view');
 
   });
 
