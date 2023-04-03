@@ -13,6 +13,21 @@ describe('GodGalaxies', () => {
   it('Open view galaxy page', () => {
     application.visitGodGalaxies();
 
+    page.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').click();
+    });
+
+    page.view.checkGalaxyName().should('have.value', 'AG-20');
+    page.view.checkRealValue().should('have.text', 'No');
+    page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
+    page.view.checkNakedEye().should('have.text', 'No');
+
+    page.view.getStarsRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
+    });
+
+    application.visitGodGalaxies();
+
     page.create.open();
 
     // Set galaxy attributes and clcik on create
@@ -31,10 +46,6 @@ describe('GodGalaxies', () => {
     page.view.checkNakedEye().should('have.text', 'Unknown');
 
     // TODO: check relation type values, check for derived
-
-    /*page.view.getStarsRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
-    })*/
 
     // Check that editing works for primitives
     page.view.editPrimitiveCells();
