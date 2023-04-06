@@ -217,6 +217,9 @@
       <inherited xmi:id="_S6tP0M7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_DyrgwM7uEe27c5LD4UmIwA" target="_Dyq5sM7uEe27c5LD4UmIwA"/>
+    <operations xmi:id="_pAl74NRfEe2a5pIPtokNfg" name="init" customImplementation="false" body="var RelationTest::EntityB entityB = new RelationTest::EntityB(field = &quot;The B&quot;)&#xA;var RelationTest::EntityC entityC = new RelationTest::EntityC(field = &quot;Giga C&quot;)&#xA;var RelationTest::EntityD entityD = new RelationTest::EntityD(field = &quot;Mostly D&quot;)&#xA;var RelationTest::EntityE entityE = new RelationTest::EntityE(field = &quot;Meh E&quot;)&#xA;&#xA;var RelationTest::EntityA entityA = new RelationTest::EntityA(field = &quot;First A&quot;)&#xA;entityA.singleAssociationB = entityB&#xA;entityA.singleAssociationC = entityC&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+      <inherited xmi:id="_pAnxENRfEe2a5pIPtokNfg"/>
+    </operations>
     <form xmi:id="_DyukEs7uEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     <table xmi:id="_DywZQs7uEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table"/>
     <view xmi:id="_Dysu5M7uEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
@@ -243,23 +246,23 @@
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_8nPGYM7wEe27c5LD4UmIwA" lower="0" upper="-1" target="_lIJlwM7wEe27c5LD4UmIwA" name="manyAggregationComposition" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_TDBMYM7wEe27c5LD4UmIwA" getterExpression="">
       <inherited xmi:id="_8nPtcM7wEe27c5LD4UmIwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_nIYaEM-eEe27c5LD4UmIwA" lower="0" upper="1" target="_ZVpS8M7uEe27c5LD4UmIwA" name="singleAssociationAssociation" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_V2HoEM-eEe27c5LD4UmIwA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_nIYaEM-eEe27c5LD4UmIwA" lower="0" upper="1" target="_ZVpS8M7uEe27c5LD4UmIwA" name="singleAssociationAssociation" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_V2HoEM-eEe27c5LD4UmIwA" getterExpression="">
       <inherited xmi:id="_nIa2UM-eEe27c5LD4UmIwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_snfHEM-eEe27c5LD4UmIwA" lower="0" upper="1" target="_jAmqcM7wEe27c5LD4UmIwA" name="singleAggregationAssociation" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_aTfLQM-eEe27c5LD4UmIwA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_snfHEM-eEe27c5LD4UmIwA" lower="0" upper="1" target="_jAmqcM7wEe27c5LD4UmIwA" name="singleAggregationAssociation" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_aTfLQM-eEe27c5LD4UmIwA" getterExpression="">
       <inherited xmi:id="_sng8QM-eEe27c5LD4UmIwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GSxZgM-fEe27c5LD4UmIwA" lower="0" upper="1" target="_kcGYEM7wEe27c5LD4UmIwA" name="singleAssociationComposition" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_d8lY4M-eEe27c5LD4UmIwA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GSxZgM-fEe27c5LD4UmIwA" lower="0" upper="1" target="_kcGYEM7wEe27c5LD4UmIwA" name="singleAssociationComposition" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_d8lY4M-eEe27c5LD4UmIwA" getterExpression="">
       <inherited xmi:id="_GSz1wM-fEe27c5LD4UmIwA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_NuxRAM-fEe27c5LD4UmIwA" lower="0" upper="1" target="_lIJlwM7wEe27c5LD4UmIwA" name="singleAggregationComposition" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ig__QM-eEe27c5LD4UmIwA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_NuxRAM-fEe27c5LD4UmIwA" lower="0" upper="1" target="_lIJlwM7wEe27c5LD4UmIwA" name="singleAggregationComposition" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ig__QM-eEe27c5LD4UmIwA" getterExpression="">
       <inherited xmi:id="_NuyfIM-fEe27c5LD4UmIwA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_cOAnMM7uEe27c5LD4UmIwA" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_S6raoM7uEe27c5LD4UmIwA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_cOB1UM7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_bDIvgM7uEe27c5LD4UmIwA" target="_Dyq5sM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_WfY3gM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_WfY3gM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject A Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_5t66cM7xEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_5t9WsM7xEe27c5LD4UmIwA" name="manyAssociationAssociation" label="ManyAssociationAssociation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_fK52IM7uEe27c5LD4UmIwA" targetDefinedTabular="false" smallTable="false">
         <columns xsi:type="ui:DataColumn" xmi:id="_5t9Wsc7xEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_cj7M0M7uEe27c5LD4UmIwA"/>
@@ -286,10 +289,10 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_UqMyEM-fEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_lIOeQs7wEe27c5LD4UmIwA"/>
       </components>
     </form>
-    <table xmi:id="_WfaFoM7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject Table">
+    <table xmi:id="_WfaFoM7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject A Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_5t7hgM7xEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_cOAnMM7uEe27c5LD4UmIwA"/>
     </table>
-    <view xmi:id="_WfXCUM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_WfXCUM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cOAnMM7uEe27c5LD4UmIwA">
       <components xsi:type="ui:DataField" xmi:id="_Nic04M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:TabBar" xmi:id="_XvZBYM-fEe27c5LD4UmIwA" name="tabBar" col="12" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_YTB58M-fEe27c5LD4UmIwA" name="group" label="Many" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -328,13 +331,13 @@
       <inherited xmi:id="_cj7z4M7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_bq9kgM7uEe27c5LD4UmIwA" target="_HiVpYM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_ZVs9UM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_ZVs9UM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject B Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_H4m3gM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_ZVuLcc7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject Table">
+    <table xmi:id="_ZVuLcc7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject B Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_H4nekM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_cj7M0M7uEe27c5LD4UmIwA"/>
     </table>
-    <view xmi:id="_ZVrIIM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_ZVrIIM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cj7M0M7uEe27c5LD4UmIwA">
       <components xsi:type="ui:DataField" xmi:id="_H4lCUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
@@ -370,13 +373,13 @@
       <inherited xmi:id="_jAri8M7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_jAqU1s7wEe27c5LD4UmIwA" target="_0Wl7UM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_jApGsM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_jApGsM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject C Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_Ib4jsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_jAptxc7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject Table">
+    <table xmi:id="_jAptxc7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject C Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_Ib5KwM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_jAq74M7wEe27c5LD4UmIwA"/>
     </table>
-    <view xmi:id="_jAn4l87wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_jAn4l87wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_jAq74M7wEe27c5LD4UmIwA">
       <components xsi:type="ui:DataField" xmi:id="_Ib3VkM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
@@ -385,13 +388,13 @@
       <inherited xmi:id="_kcQwIM7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_kcPiAM7wEe27c5LD4UmIwA" target="_37PGwM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_kcL3oM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_kcL3oM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject D Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_JFC1cM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_kcNs0s7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject Table">
+    <table xmi:id="_kcNs0s7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject D Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_JFDcgM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_kcPiAc7wEe27c5LD4UmIwA"/>
     </table>
-    <view xmi:id="_kcJbYM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_kcJbYM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_kcPiAc7wEe27c5LD4UmIwA">
       <components xsi:type="ui:DataField" xmi:id="_JFBnUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
@@ -400,19 +403,27 @@
       <inherited xmi:id="_lIPFUM7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_lIOeQc7wEe27c5LD4UmIwA" target="_7McY0M7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_lIMpFc7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_lIMpFc7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject E Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_JqC_8M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_lIN3Ms7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject Table">
+    <table xmi:id="_lIN3Ms7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject E Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_JqEOEM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" visible="true" sort="NONE" dataFeature="_lIOeQs7wEe27c5LD4UmIwA"/>
     </table>
-    <view xmi:id="_lIMCAM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_lIMCAM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_lIOeQs7wEe27c5LD4UmIwA">
       <components xsi:type="ui:DataField" xmi:id="_JqAjsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_dFu8kM7yEe27c5LD4UmIwA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
     <accesses xmi:id="_f9xgsM7yEe27c5LD4UmIwA" lower="0" upper="-1" target="_WfVNIM7uEe27c5LD4UmIwA" name="transferObjectA" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_Hi-8oNRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_lIJlwM7wEe27c5LD4UmIwA" name="transferObjectE" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_K3sOoNRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_kcGYEM7wEe27c5LD4UmIwA" name="transferObjectD" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_SWF54NRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_jAmqcM7wEe27c5LD4UmIwA" name="transferObjectC" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_dlFh4NRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_ZVpS8M7uEe27c5LD4UmIwA" name="transferObjectB" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_f9yu0M7yEe27c5LD4UmIwA" name="Menu" label="TransferObjectA" hidden="false" access="_f9xgsM7yEe27c5LD4UmIwA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_Hi_jsNRfEe2a5pIPtokNfg" name="Menu_2" label="TransferObjectE" hidden="false" access="_Hi-8oNRfEe2a5pIPtokNfg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_K3uD0NRfEe2a5pIPtokNfg" name="Menu_3" label="TransferObjectD" hidden="false" access="_K3sOoNRfEe2a5pIPtokNfg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_SWGg8NRfEe2a5pIPtokNfg" name="Menu_4" label="TransferObjectC" hidden="false" access="_SWF54NRfEe2a5pIPtokNfg"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_dlGI8NRfEe2a5pIPtokNfg" name="Menu_5" label="TransferObjectB" hidden="false" access="_dlFh4NRfEe2a5pIPtokNfg"/>
   </elements>
   <annotations xmi:id="_ANotT87uEe27c5LD4UmIwA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_ANotUM7uEe27c5LD4UmIwA" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
