@@ -1,6 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
-
+import { HeaderPO } from '../support/HeaderPO';
 describe('GodGalaxies', () => {
   let application;
   let page;
@@ -12,15 +12,16 @@ describe('GodGalaxies', () => {
 
   it('Test sort and filter on list aggregations', () => {
     application.visitGodGalaxies();
-    page.create.createGalaxyWithStarForTest();
-    page.view.getStarsRows().then((items) => {
+    header.openCreateModal();
+    createGalaxyModal.createGalaxyWithStarForTest();
+    stars.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     //star per pages
     cy.wait(1000);
-    page.stars.clickOnCreatePlanet();
+    stars.openCreatePlanetModal();
     cy.wait(1000);
-    page.stars.createPlanet('planet');
+    stars.createPlanet('planet');
     cy.wait(1000);
     page.planet.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
@@ -41,7 +42,7 @@ describe('GodGalaxies', () => {
     cy.wait(2000);
     page.planet.clickOnDestroyLife();
     cy.go('back');
-    page.create.deleteGalaxy();
+    header.delete();
   });
 
 });

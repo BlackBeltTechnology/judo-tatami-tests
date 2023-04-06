@@ -1,6 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
-
+import { HeaderPO } from '../support/HeaderPO';
 describe('GodGalaxies', () => {
   let application;
   let page;
@@ -17,21 +17,44 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    page.view.checkGalaxyName().should('have.value', 'AG-20');
+    stars.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').click();
+    });
+
+    page.planet.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').click();
+    });
+    page.planet.clickOnCreateLife();
+    page.planet.clickOnCreateCreatures();
+    page.planet.getDefaultId().should('have.value', 5);
+    page.planet.getDefaultName().should('have.value', 'Creature');
+    page.planet.createCreature();
+    //TODO: check for validation error, potentional dervied fields?
+
+    page.planet.getRowsOfCreatures().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');
+      page.getCellContentForRow(items[0], 'id').should('have.text', 5);
+      page.getCellContentForRow(items[0], 'name').click();
+    });
+
+    header.delete();
+    //page.planet.triggerValidationError();
+
+    /*page.view.checkGalaxyName().should('have.value', 'AG-20');
     page.view.checkRealValue().should('have.text', 'No');
     page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
     page.view.checkNakedEye().should('have.text', 'No');
 
-    page.view.getStarsRows().then((items) => {
+    stars.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
     });
 
     application.visitGodGalaxies();
 
-    page.create.open();
+    header.openCreateModal();;
 
     // Set galaxy attributes and clcik on create
-    page.create.createGalaxyForCheckAccessViewPage();
+    createGalaxyModal.createGalaxyForCheckAccessViewPage();
     cy.wait(500);
     application.visitGodGalaxies();
     cy.wait(1000);
@@ -51,17 +74,19 @@ describe('GodGalaxies', () => {
     page.view.editPrimitiveCells();
 
     // Check for validation error
-    page.view.clickOnEdit();
+    header.edit();
     page.view.triggerValidationError();
-    page.view.clickOnSave();
+    header.save();
     page.view.getNameValidationError().should('have.text', 'Missing required attribute.');
     page.view.getConstellationValidationError().should('have.text', 'Missing required attribute.');
     page.view.resolveValidationError();
-    page.view.clickOnSave();
+    header.save();
     
 
 
-    page.create.deleteGalaxy();
+    header.delete();*/
+
+
 
   });
 

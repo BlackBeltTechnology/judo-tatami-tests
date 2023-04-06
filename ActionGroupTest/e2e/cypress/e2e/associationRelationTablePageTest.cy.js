@@ -1,6 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
-
+import { HeaderPO } from '../support/HeaderPO';
 describe('GodGalaxies', () => {
   let application;
   let page;
@@ -103,11 +103,11 @@ describe('GodGalaxies', () => {
 
   /*it('Test Add and Remove works', () => {
     application.visitGodGalaxies();
-    page.create.open();
+    header.openCreateModal();;
 
 
     // Set galaxy attributes and clcik on create
-    page.create.createGalaxyForCheckAccessViewPage();
+    createGalaxyModal.createGalaxyForCheckAccessViewPage();
     cy.wait(500);
     
     page.view.navigateToMatterViewPage();
@@ -120,7 +120,7 @@ describe('GodGalaxies', () => {
     });
     page.view.removeFromListOfMetters();
     cy.go('back');
-    page.create.deleteGalaxy();
+    header.delete();
   });*/
 
 });

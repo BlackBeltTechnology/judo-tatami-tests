@@ -1,5 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
+import { HeaderPO } from '../support/HeaderPO';import { HeaderPO } from '../support/HeaderPO';
 
 describe('GodGalaxies', () => {
   let application;
@@ -22,16 +23,16 @@ describe('GodGalaxies', () => {
     page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
     page.view.checkNakedEye().should('have.text', 'No');
 
-    page.view.getStarsRows().then((items) => {
+    stars.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
     });
 
     application.visitGodGalaxies();
 
-    page.create.open();
+    header.openCreateModal();;
 
     // Set galaxy attributes and clcik on create
-    page.create.createGalaxyForCheckAccessViewPage();
+    createGalaxyModal.createGalaxyForCheckAccessViewPage();
     cy.wait(500);
     application.visitGodGalaxies();
     cy.wait(1000);
@@ -51,17 +52,17 @@ describe('GodGalaxies', () => {
     page.view.editPrimitiveCells();
 
     // Check for validation error
-    page.view.clickOnEdit();
+    header.edit();
     page.view.triggerValidationError();
-    page.view.clickOnSave();
+    header.save();
     page.view.getNameValidationError().should('have.text', 'Missing required attribute.');
     page.view.getConstellationValidationError().should('have.text', 'Missing required attribute.');
     page.view.resolveValidationError();
-    page.view.clickOnSave();
+    header.save();
     
 
 
-    page.create.deleteGalaxy();
+    header.delete();
 
   });
 

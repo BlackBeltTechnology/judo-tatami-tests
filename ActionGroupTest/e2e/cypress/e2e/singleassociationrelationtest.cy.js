@@ -1,6 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
-
+import { HeaderPO } from '../support/HeaderPO';
 describe('GodGalaxies', () => {
   let application;
   let page;
