@@ -7,6 +7,10 @@ export class GalaxyViewPagePO {
     getPageTitle() {
       return cy.get('#application-page-header-title');
     }
+
+    openGalaxy() {
+      cy.get('.css-1inm7gi :nth(1)').click();
+    }
 }
 
 export class GalaxyData {
@@ -44,13 +48,11 @@ export class GalaxyData {
   }
 
   editPrimitiveCells() {
-    this.clickOnEdit();
     cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').clear();
     cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').type('Changed Name');
     cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal').click();
     cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal-false').click();
     cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered').type('03/27/2023 03:11 PM');
-    this.clickOnSave();
   }
 
   triggerValidationError() {

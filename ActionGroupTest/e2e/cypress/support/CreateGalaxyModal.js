@@ -65,7 +65,7 @@ export class CreateGalaxyModal {
     }
 
     createGalaxyWithStarForTest() {
-      cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AsD-99');
+      cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AAsD-99');
       cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(5);
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal-true').click();
@@ -77,17 +77,8 @@ export class CreateGalaxyModal {
       cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
     }
 
-//    testStarSort() {
-//      cy.get('.MuiSvgIcon-root.MuiSvgIcon-fontSizeSmall.css-1k33q06').click();
-//      cy.get('.MuiButtonBase-root.MuiMenuItem-root.MuiMenuItem-gutters.MuiMenuItem-root.MuiMenuItem-gutters.css-1ia0ikd').click();
-//    }
-
     closeErrorsSnackBar() {
-      cy.get('.css-ryjt5g').click();
+      cy.get('.css-1t674zn').click();
     }
-
-//    getRows() {
-//      return cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
-//    }
 
 }

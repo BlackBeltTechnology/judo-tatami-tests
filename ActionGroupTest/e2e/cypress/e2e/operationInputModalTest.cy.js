@@ -40,7 +40,7 @@ describe('GodGalaxies', () => {
     planet.creatures.getDefaultId().should('have.value', 5);
     planet.creatures.getDefaultName().should('have.value', 'Creature');
     planet.creatures.createCreature();
-    //TODO: check for validation error, potentional dervied fields?
+    //TODO: check for validation error, potentional dervied fields
 
     planet.creatures.getRowsOfCreatures().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');

@@ -27,7 +27,6 @@ describe('GodGalaxies', () => {
     cy.wait(1000);
     cy.get('.css-1t674zn:nth(0)').click();
     cy.wait(1000);
-    pageActions.edit();
     galaxy.discoverer.editAstronomer();
     pageActions.save();
     galaxy.discoverer.getAstronomerName().should('have.value', 'Max TengMark Edited');

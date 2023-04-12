@@ -20,8 +20,9 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    creatures.clickOnPlanet();
-    application.url().should('include', '/view/creature/planet/view');
+    // Now we can not navigate to planet, because planet button is disabled
+    //creatures.clickOnPlanet();
+    //application.url().should('include', '/view/creature/planet/view');
 
   });
 

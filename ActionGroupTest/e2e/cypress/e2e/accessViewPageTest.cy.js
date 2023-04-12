@@ -26,10 +26,10 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    page.view.checkGalaxyName().should('have.value', 'AG-20');
-    page.view.checkRealValue().should('have.text', 'No');
-    page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
-    page.view.checkNakedEye().should('have.text', 'No');
+    galaxy.data.checkGalaxyName().should('have.value', 'AG-20');
+    galaxy.data.checkRealValue().should('have.text', 'No');
+    galaxy.data.checkConsteallationValue().should('have.value', 'Maia Borealis');
+    galaxy.data.checkNakedEye().should('have.text', 'No');
 
     galaxy.stars.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
@@ -37,7 +37,7 @@ describe('GodGalaxies', () => {
 
     application.visitGodGalaxies();
 
-    pageActions.openCreateModal();;
+    pageActions.openCreateModal();
 
     // Set galaxy attributes and clcik on create
     createGalaxyModal.createGalaxyForCheckAccessViewPage();
@@ -45,29 +45,28 @@ describe('GodGalaxies', () => {
     application.visitGodGalaxies();
     cy.wait(1000);
     
-    page.view.openGalaxy();
+    galaxy.openGalaxy();
     
     // Check values of created galaxy
-    page.view.checkGalaxyName().should('have.value', 'AAsD-99');
-    page.view.checkRealValue().should('have.text', 'Yes');
-    page.view.checkConsteallationValue().should('have.value', 'Maia Borealis');
-    page.view.checkMagnitudeValue().should('have.value', 5);
-    page.view.checkNakedEye().should('have.text', 'Unknown');
-
-    // TODO: check relation type values, check for derived
+    galaxy.data.checkGalaxyName().should('have.value', 'AAsD-99');
+    galaxy.data.checkRealValue().should('have.text', 'Yes');
+    galaxy.data.checkConsteallationValue().should('have.value', 'Maia Borealis');
+    galaxy.data.checkMagnitudeValue().should('have.value', 5);
+    galaxy.data.checkNakedEye().should('have.text', 'Unknown');
+    // TODO: check for derived
 
     // Check that editing works for primitives
-    pageActions.edit();
-    page.view.editPrimitiveCells();
+    galaxy.data.editPrimitiveCells();
     pageActions.save();
 
     // Check for validation error
-    pageActions.edit();
-    page.view.triggerValidationError();
+    cy.wait(1000);
+    galaxy.data.triggerValidationError();
     pageActions.save();
-    page.view.getNameValidationError().should('have.text', 'Missing required attribute.');
-    page.view.getConstellationValidationError().should('have.text', 'Missing required attribute.');
-    page.view.resolveValidationError();
+    cy.wait(500);
+    galaxy.data.getNameValidationError().should('have.text', 'Missing required attribute.');
+    galaxy.data.getConstellationValidationError().should('have.text', 'Missing required attribute.');
+    galaxy.data.resolveValidationError();
     pageActions.save();
     
 

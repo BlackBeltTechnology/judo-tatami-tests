@@ -34,7 +34,7 @@ describe('GodGalaxies', () => {
       page.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
         page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
-        page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
+        page.getCellContentForRow(items[2], 'name').should('have.text', 'Alcyoneus Nebula');
       });
   });
 
