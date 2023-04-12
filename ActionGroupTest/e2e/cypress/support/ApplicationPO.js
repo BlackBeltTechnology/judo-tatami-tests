@@ -33,4 +33,8 @@ export class ApplicationPO {
   visitGodGalaxies() {
     return cy.visit('/#/god/galaxies/table');
   }
+
+  visitGodCreatures() {
+    return cy.visit('/#/god/creatures/table');
+  }
 }
