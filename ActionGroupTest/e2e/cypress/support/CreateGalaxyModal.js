@@ -35,7 +35,6 @@ export class CreateGalaxyModal {
       return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation-helper-text');
     }
 
-
     createGalaxy() {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AsD-99');
       cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(5);
@@ -57,7 +56,6 @@ export class CreateGalaxyModal {
     }
 
     createGalaxyForAstronomer() {
-      cy.get('#page-action-create').click();
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AAsD-99');
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type('Maia Borealis');
       cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer').click();
@@ -67,7 +65,6 @@ export class CreateGalaxyModal {
     }
 
     createGalaxyWithStarForTest() {
-      cy.get('#page-action-create').click();
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type('AsD-99');
       cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(5);
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();

@@ -1,48 +1,63 @@
 import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
+import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
+import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
+import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
+import { StarsPO } from '../support/StarsPO';
+import { PlanetPagePO } from '../support/PlanetPagePO';
+
 describe('GodGalaxies', () => {
   let application;
   let page;
+  let pageActions;
+  let createGalaxyModal;
+  let galaxy;
+  let star;
+  let planet;
 
   before(() => {
     application = new ApplicationPO();
     page = new GalaxiesPagePO();
+    pageActions = new HeaderPO();
+    createGalaxyModal = new CreateGalaxyModal();
+    galaxy = new GalaxyViewPagePO();
+    star = new StarsPO();
+    planet = new PlanetPagePO();
   });
 
   it('Test sort and filter on list aggregations', () => {
     application.visitGodGalaxies();
-    header.openCreateModal();
+    pageActions.openCreateModal();
     createGalaxyModal.createGalaxyWithStarForTest();
-    stars.getRows().then((items) => {
+    galaxy.stars.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     //star per pages
     cy.wait(1000);
-    stars.openCreatePlanetModal();
+    star.openCreatePlanetModal();
     cy.wait(1000);
-    stars.createPlanet('planet');
+    star.createPlanet('planet');
     cy.wait(1000);
-    page.planet.getRows().then((items) => {
+    planet.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
-    page.planet.clickOnCreateLife();
-    page.planet.createCreatures();
-    cy.wait(500);
-    page.planet.getRowsOfCreatures().then((items) => {
+    planet.clickOnCreateLife();
+    planet.creatures.createCreatures();
+    cy.wait(1000);
+    planet.creatures.getRowsOfCreatures().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature1');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature2');
     });
-    page.planet.sortByName();
+    planet.creatures.sortByName();
     cy.wait(500);
-    page.planet.getRowsOfCreatures().then((items) => {
+    planet.creatures.getRowsOfCreatures().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature2');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature1');
     });
     cy.wait(2000);
-    page.planet.clickOnDestroyLife();
+    planet.clickOnDestroyLife();
     cy.go('back');
-    header.delete();
+    pageActions.delete();
   });
 
 });

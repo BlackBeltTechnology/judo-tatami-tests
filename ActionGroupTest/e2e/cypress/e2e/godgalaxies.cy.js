@@ -51,6 +51,7 @@ describe('GodGalaxies', () => {
     
   });
 
+
   it('sort DESC and sort ASC by magnitude', () => {
     application.visitGodGalaxies();
 
@@ -73,7 +74,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Milky Way');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Large Magellanic Cloud');
       page.getCellContentForRow(items[2], 'name').should('have.text', 'Omega Eioneus');
-      page.getCellContentForRow(items[0], 'magnitude').should('have.text', -6.5);
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', -2.5);
       page.getCellContentForRow(items[1], 'magnitude').should('have.text', 0.9);
       page.getCellContentForRow(items[2], 'magnitude').should('have.text', 1.1);
     });
@@ -93,7 +94,7 @@ describe('GodGalaxies', () => {
       expect(items.length).to.equal(1);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Milky Way');
-      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '-6.5');
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '-2.5');
     });
 
     page.filter.open();

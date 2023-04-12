@@ -1,13 +1,22 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
+import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
+import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
+
 describe('GodGalaxies', () => {
   let application;
   let page;
+  let pageAction;
+  let galaxy;
+  let createGalaxyModal;
 
   before(() => {
     application = new ApplicationPO();
     page = new GalaxiesPagePO();
+    pageAction = new HeaderPO();
+    galaxy = new GalaxyViewPagePO();
+    createGalaxyModal = new CreateGalaxyModal();
   });
 
   it('Open matters view and loads data', () => {
@@ -18,8 +27,8 @@ describe('GodGalaxies', () => {
     page.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'name').click();
     });
-    page.view.navigateToMatterViewPage();
-    page.view.getRows().then((items) => {
+    galaxy.matters.navigateToMatterViewPage();
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
         page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
@@ -33,16 +42,16 @@ describe('GodGalaxies', () => {
     page.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'name').click();
     });
-    page.view.navigateToMatterViewPage();
-    page.sortGalaxyMattersBy('mass').click();
+    galaxy.matters.navigateToMatterViewPage();
+    galaxy.matters.sortGalaxyMattersBy('mass').click();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
         page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[1], 'mass').should('have.text', 10);
     });
-    page.sortGalaxyMattersBy('mass').click();
+    galaxy.matters.sortGalaxyMattersBy('mass').click();
   });
 
   it('Open matters view and filter', () => {
@@ -53,74 +62,73 @@ describe('GodGalaxies', () => {
     });
 
     // numeric types (eq, lt, gt, gte, lte)
-    page.view.navigateToMatterViewPage();
-    page.view.openMatterFilter();
-    page.view.filterMassEqual(20);
-    page.view.applyMatterFilter();
+    galaxy.matters.navigateToMatterViewPage();
+    galaxy.matters.openMatterFilter();
+    galaxy.matters.filterMassEqual(20);
+    galaxy.matters.applyMatterFilter();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
     });
-    page.view.clearAllMatterFilter();
+    galaxy.matters.clearAllMatterFilter();
 
-    page.view.filterMassLessThan(20);
-    page.view.applyMatterFilter();
+    galaxy.matters.filterMassLessThan(20);
+    galaxy.matters.applyMatterFilter();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    page.view.clearAllMatterFilter();
+    galaxy.matters.clearAllMatterFilter();
 
-    page.view.filterMassGreaterThan(5);
-    page.view.applyMatterFilter();
+    galaxy.matters.filterMassGreaterThan(5);
+    galaxy.matters.applyMatterFilter();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    page.view.clearAllMatterFilter();
+    galaxy.matters.clearAllMatterFilter();
 
-    page.view.filterMassLessThanOrEqual(20);
-    page.view.applyMatterFilter();
+    galaxy.matters.filterMassLessThanOrEqual(20);
+    galaxy.matters.applyMatterFilter();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    page.view.clearAllMatterFilter();
+    galaxy.matters.clearAllMatterFilter();
 
-    page.view.filterMassGreaterThanOrEqual(20);
-    page.view.applyMatterFilter();
+    galaxy.matters.filterMassGreaterThanOrEqual(20);
+    galaxy.matters.applyMatterFilter();
     cy.wait(500);
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
     });
-    page.view.clearAllMatterFilter();
+    galaxy.matters.clearAllMatterFilter();
   });
 
-  /*it('Test Add and Remove works', () => {
+  it('Test Add and Remove works', () => {
     application.visitGodGalaxies();
-    header.openCreateModal();;
-
+    pageAction.openCreateModal();
 
     // Set galaxy attributes and clcik on create
     createGalaxyModal.createGalaxyForCheckAccessViewPage();
     cy.wait(500);
     
-    page.view.navigateToMatterViewPage();
+    galaxy.matters.navigateToMatterViewPage();
     // Check that add and remove works
-    page.view.addToListOfMatters();
+    galaxy.matters.addToListOfMatters();
 
-    page.view.getRows().then((items) => {
+    galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 123);
     });
-    page.view.removeFromListOfMetters();
+    galaxy.matters.removeFromListOfMetters();
     cy.go('back');
-    header.delete();
-  });*/
+    pageAction.delete();
+  });
 
 });

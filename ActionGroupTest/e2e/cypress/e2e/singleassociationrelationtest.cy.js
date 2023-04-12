@@ -1,22 +1,26 @@
 import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
+import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
+import { CreaturePagePO } from '../support/CreaturesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
+
 describe('GodGalaxies', () => {
   let application;
   let page;
+  let creatures;
 
   before(() => {
     application = new ApplicationPO();
     page = new GalaxiesPagePO();
+    creatures = new CreaturePagePO();
   });
 
   it('Naviagte from Creatures view page to planet view page', () => {
     application.visitGodCreatures();
-    page.creatureView.getRows().then((items) => {
+    creatures.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    page.creatureView.clickOnPlanet();
+    creatures.clickOnPlanet();
     application.url().should('include', '/view/creature/planet/view');
 
   });

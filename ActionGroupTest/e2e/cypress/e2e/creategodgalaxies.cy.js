@@ -1,20 +1,26 @@
 import { ApplicationPO } from '../support/ApplicationPO';
+import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
+import { HeaderPO } from '../support/HeaderPO';
 
 describe('GodGalaxies', () => {
   let application;
   let page;
+  let pageActions;
+  let createGalaxyModal;
 
   before(() => {
     application = new ApplicationPO();
     page = new GalaxiesPagePO();
+    pageActions = new HeaderPO();
+    createGalaxyModal = new CreateGalaxyModal();
   });
 
   it('Open create galaxy page', () => {
     application.visitGodGalaxies();
 
     // Open create galaxy form
-    header.openCreateModal();;
+    pageActions.openCreateModal();;
 
     // Check default values
     createGalaxyModal.nameDefaultValue().should('have.value', '');
@@ -44,7 +50,7 @@ describe('GodGalaxies', () => {
     page.view.checkOriginOfNameValue().should('have.value', '');
 
     // Delete the galaxy
-    header.delete();
+    pageActions.delete();
   });
 
 });
