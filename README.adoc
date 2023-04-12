@@ -556,6 +556,15 @@ And add tatami-tests-MODEL_NAME to the `tatami-tests-all` feature.
 
 ## Test Models
 
+### Sandbox
+This model contains no model elements whatsoever (outside the default types etc.). Its only propose is to have a copy-able empty project and an instantly accessible place to try out new features.
+
+This model is not connected to karaf features, therefore cannot be run with `run.sh` and is not visible to CI operations.
+
+IMPORTANT: changes made in this model shall not be pushed to repository!
+
+`untrack-changes.sh` in Sandbox folder can be used to tell git to ignore changes made inside Sandbox. To start track changes again run `untrack-changes.sh off`
+
 ### http://localhost:8181/CreatePagesTest/createpagestest__actor/[CreatePagesTest]
 This model was created to test in memory SET, ADD and REMOVE actions on CREATE pages. The related issue is https://blackbelt.atlassian.net/browse/JNG-2571[JNG-2571].
 Run the application. Navigate to the VIEW page of a "Professional" and on the "Skills" table chose the CREATE action.
