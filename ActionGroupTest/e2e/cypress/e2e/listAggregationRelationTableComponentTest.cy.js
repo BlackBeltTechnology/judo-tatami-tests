@@ -28,7 +28,20 @@ describe('GodGalaxies', () => {
   it('Test add new element', () => {
     application.visitGodGalaxies();
     pageActions.openCreateModal();
-    createGalaxyModal.createGalaxyWithStarForTest();
+
+    const galaxyProps = {
+      name: 'AAsd-99', 
+      real: 'true', 
+      constellation: 'Maia Borealis', 
+      nakedEye: ' ', 
+      magnitude: 5, 
+      originOfName: '', 
+      discovered: '03/29/2023 03:11', 
+      astronomerName: ''
+    };
+
+    createGalaxyModal.createGalaxy(galaxyProps);
+    galaxy.stars.createStar('star');
 
     galaxy.stars.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
@@ -46,7 +59,10 @@ describe('GodGalaxies', () => {
     });
 
     planet.clickOnCreateLife();
-    planet.creatures.createCreatures();
+
+    planet.creatures.createCreatures({name: 'Creature1'});
+    const creatureProps = {name: 'Creature2', id: 7};
+    planet.creatures.createCreatures(creatureProps);
     cy.wait(1000);
 
   });

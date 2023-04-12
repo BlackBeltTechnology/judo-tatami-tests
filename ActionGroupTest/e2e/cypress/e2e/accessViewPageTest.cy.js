@@ -39,13 +39,24 @@ describe('GodGalaxies', () => {
 
     pageActions.openCreateModal();
 
+    const galaxyProps = {
+      name: 'AAsD-99', 
+      real: 'true', 
+      constellation: 'Maia Borealis', 
+      nakedEye: ' ', 
+      magnitude: 5, 
+      originOfName: '', 
+      discovered: '03/29/2023 03:11', 
+      astronomerName: 'Neil deGrasse Tyson'
+    };
+
     // Set galaxy attributes and clcik on create
-    createGalaxyModal.createGalaxyForCheckAccessViewPage();
+    createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(500);
     application.visitGodGalaxies();
     cy.wait(1000);
     
-    galaxy.openGalaxy();
+    page.openGalaxy('AAsD-99');
     
     // Check values of created galaxy
     galaxy.data.checkGalaxyName().should('have.value', 'AAsD-99');
@@ -56,8 +67,23 @@ describe('GodGalaxies', () => {
     // TODO: check for derived
 
     // Check that editing works for primitives
-    galaxy.data.editPrimitiveCells();
+    const editProps = {
+      name: 'Changed Name', 
+      real: 'true', 
+      constellation: 'Maia Borealis', 
+      nakedEye: ' ', 
+      magnitude: 10, 
+      originOfName: '', 
+      discovered: '03/19/2023 03:11', 
+      astronomerName: ''
+    };
+    galaxy.data.editPrimitiveCells(editProps);
     pageActions.save();
+
+    galaxy.data.checkGalaxyName().should('have.value', 'Changed Name');
+    galaxy.data.checkRealValue().should('have.text', 'Yes');
+    galaxy.data.checkConsteallationValue().should('have.value', 'Maia Borealis');
+    galaxy.data.checkMagnitudeValue().should('have.value', 10);
 
     // Check for validation error
     cy.wait(1000);
@@ -69,8 +95,6 @@ describe('GodGalaxies', () => {
     galaxy.data.resolveValidationError();
     pageActions.save();
     
-
-
     pageActions.delete();
 
   });

@@ -126,14 +126,24 @@ describe('GodGalaxies', () => {
     cy.wait(1000);
     pageAction.openCreateModal();
 
+    const galaxyProps = {
+      name: 'AAsd-99', 
+      real: 'true', 
+      constellation: 'Maia Borealis', 
+      nakedEye: ' ', 
+      magnitude: null, 
+      originOfName: '', 
+      discovered: '03/29/2023 03:11', 
+      astronomerName: ''
+    };
     // Set galaxy attributes and clcik on create
-    createGalaxyModal.createGalaxyForCheckAccessViewPage();
+    createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(1000);
     
     galaxy.matters.navigateToMatterViewPage();
     cy.wait(1000);
     // Check that add and remove works
-    galaxy.matters.addToListOfMatters();
+    galaxy.matters.addToListOfMatters(4);
 
     galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');

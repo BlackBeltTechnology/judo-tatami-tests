@@ -21,6 +21,10 @@ export class GalaxiesPagePO {
   getSortBy(columnName) {
     return cy.get(`#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`);
   }
+
+  openGalaxy(name) {
+    cy.get('.MuiDataGrid-cellContent').contains(`${name}`).click();
+  }
   
 }
 
