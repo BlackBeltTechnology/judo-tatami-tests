@@ -28,6 +28,21 @@ describe('GodGalaxies', () => {
     });
   });
 
+  it('Loads data', () => {
+    application.visitGodGalaxies();
+    page.getRows().then((items) => {
+        page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
+        page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Maia Borealis');
+        page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
+        page.getCellContentForRow(items[0], 'darkMatter').should('have.text', 30);
+        page.getCellContentForRow(items[0], 'intergalacticDust').should('have.text', '');
+        page.getCellContentForRow(items[0], 'interstellarMedium').should('have.text', '');
+        page.getCellContentForRow(items[0], 'discovered').should('have.text', '1969-12-31T23:00:00Z');
+        page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
+        page.getCellContentForRow(items[2], 'name').should('have.text', 'Alcyoneus Nebula');
+      });
+  });
+
   it('Default sort and sort descending by name', () => {
     application.visitGodGalaxies();
 
@@ -36,7 +51,7 @@ describe('GodGalaxies', () => {
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
-      page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'Alcyoneus Nebula');
     });
 
     page.getSortBy('name').click();
@@ -48,13 +63,44 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Zeta Eusebeia');
       page.getCellContentForRow(items[2], 'name').should('have.text', 'ZC-999');
     });
+    
+  });
+
+
+  it('sort DESC and sort ASC by magnitude', () => {
+    application.visitGodGalaxies();
+
+    page.getSortBy('magnitude').click();
+    cy.wait(500);
+    page.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Yoloistan');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Teacup Cloud');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'KJJ 00A');
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
+      page.getCellContentForRow(items[1], 'magnitude').should('have.text', '');
+      page.getCellContentForRow(items[2], 'magnitude').should('have.text', '');
+    });
+
+    page.getSortBy('magnitude').click();
+
+    cy.wait(500);
+
+    page.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Milky Way');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Large Magellanic Cloud');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'Omega Eioneus');
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', -2.5);
+      page.getCellContentForRow(items[1], 'magnitude').should('have.text', 0.9);
+      page.getCellContentForRow(items[2], 'magnitude').should('have.text', 1.1);
+    });
+    
   });
 
   it('Filter works', () => {
     application.visitGodGalaxies();
 
     page.filter.open();
-    page.filter.nameLike('Milky');
+    page.filter.filterName('Milky', 'like');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -63,8 +109,107 @@ describe('GodGalaxies', () => {
       expect(items.length).to.equal(1);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Milky Way');
-      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '-6.5');
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '-2.5');
     });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterName('AG-20', 'equal');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(1);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Maia Borealis');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterName('AG-20', 'notEqual');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(10);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Acallaris');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Eastern Diamond');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterMagnitude(4.1, 'equal');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(1);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Alcyoneus Nebula');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterMagnitude(3.5, 'lessThan');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(8);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Andromeda Galaxy');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Andromeda');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterMagnitude(3.3, 'greaterThan');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(10);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Alcyoneus Nebula');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterMagnitude(6.3, 'lessOrEqual');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(10);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Alcyoneus Nebula');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
+    });
+
+    page.filter.open();
+    page.filter.clearAllFilter();
+    page.filter.filterMagnitude(7.4, 'greaterOrEqual');
+    page.filter.applyFilter();
+
+    cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
+
+    page.getRows().then((items) => {
+      expect(items.length).to.equal(3);
+
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'BI-62');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Choloepus Occidentalis');
+    });
+
   });
 
   it('Has all page actions', () => {
