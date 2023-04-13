@@ -65,7 +65,6 @@ describe('Test GalaxyViewPage values and edited values', () => {
     galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
     galaxy.data.getMagnitudeValue().should('have.value', 5);
     galaxy.data.getNakedEye().should('have.text', 'Unknown');
-    // TODO: check for derived
 
     // Check that editing works for primitives
     const editProps = {

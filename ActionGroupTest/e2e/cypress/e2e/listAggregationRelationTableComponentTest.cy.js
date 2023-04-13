@@ -45,7 +45,6 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    //star per pages
     cy.wait(1000);
     star.openCreatePlanetModal();
     cy.wait(1000);
