@@ -55,7 +55,6 @@ describe('Test GalaxyViewPage values and edited values', () => {
     createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(500);
     application.visitGodGalaxies();
-    cy.wait(1000);
     
     page.openGalaxy('AAsD-99');
     
@@ -87,7 +86,6 @@ describe('Test GalaxyViewPage values and edited values', () => {
     cy.wait(1000);
     galaxy.data.triggerValidationError();
     pageActions.save();
-    cy.wait(500);
     galaxy.data.getNameValidationError().should('have.text', 'Missing required attribute.');
     galaxy.data.getConstellationValidationError().should('have.text', 'Missing required attribute.');
     galaxy.data.resolveValidationError();

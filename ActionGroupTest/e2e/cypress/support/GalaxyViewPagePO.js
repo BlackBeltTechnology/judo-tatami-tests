@@ -90,6 +90,14 @@ export class GalaxyData {
 
 export class GalaxyMatters {
 
+  massInputFields = {
+    equal: '#\\:r2d\\:',
+    lessThan: '#\\:r2s\\:',
+    greaterThan: '#\\:r3b\\:',
+    lessOrEqual: '#\\:r3q\\:',
+    greaterOrEqual: '#\\:r49\\:'
+  }
+
   sortGalaxyMattersBy(columnName) {
     return cy.get(`#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`);
   }
@@ -126,44 +134,12 @@ export class GalaxyMatters {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-action-clear-all').click();
   }
 
-  filterMassEqual(value) {
+  filterMass(value, comparison) {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="equal"]').click();
-    cy.get('#\\:r2d\\:').clear().type(value);
-  }
-
-  filterMassLessThan(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="lessThan"]').click();
-    cy.get('#\\:r2s\\:').clear().type(value);
-  }
-
-  filterMassGreaterThan(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="greaterThan"]').click();
-    cy.get('#\\:r3b\\:').clear().type(value);
-  }
-
-  filterMassLessThanOrEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="lessOrEqual"]').click();
-    cy.get('#\\:r3q\\:').clear().type(value);
-  }
-
-  filterMassGreaterThanOrEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="greaterOrEqual"]').click();
-    cy.get('#\\:r49\\:').clear().type(value);
+    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(this.massInputFields[comparison]).clear().type(value);
   }
 
 }

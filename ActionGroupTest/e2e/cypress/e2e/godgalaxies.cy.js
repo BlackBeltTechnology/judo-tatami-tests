@@ -100,7 +100,7 @@ describe('GodGalaxies', () => {
     application.visitGodGalaxies();
 
     page.filter.open();
-    page.filter.nameLike('Milky');
+    page.filter.filterName('Milky', 'like');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -114,7 +114,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.nameEqual('AG-20');
+    page.filter.filterName('AG-20', 'equal');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -128,7 +128,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.nameNotEqual('AG-20');
+    page.filter.filterName('AG-20', 'notEqual');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -142,7 +142,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.magnitudeEqual(4.1);
+    page.filter.filterMagnitude(4.1, 'equal');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -156,7 +156,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.magnitudeLessThan(3.5);
+    page.filter.filterMagnitude(3.5, 'lessThan');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -170,7 +170,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.magnitudeGreaterThan(3.3);
+    page.filter.filterMagnitude(3.3, 'greaterThan');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -184,7 +184,7 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.magnitudeLessThanOrEqual(6.3);
+    page.filter.filterMagnitude(6.3, 'lessOrEqual');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
@@ -198,13 +198,13 @@ describe('GodGalaxies', () => {
 
     page.filter.open();
     page.filter.clearAllFilter();
-    page.filter.magnitudeGreaterThanOrEqual(7.4);
+    page.filter.filterMagnitude(7.4, 'greaterOrEqual');
     page.filter.applyFilter();
 
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(2);
+      expect(items.length).to.equal(3);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'BI-62');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Choloepus Occidentalis');

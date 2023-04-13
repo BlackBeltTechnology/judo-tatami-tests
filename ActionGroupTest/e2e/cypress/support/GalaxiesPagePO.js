@@ -29,72 +29,40 @@ export class GalaxiesPagePO {
 }
 
 export class GalaxiesPageFilter {
+
+  nameInputFields = {
+    like: '#\\:r1b\\:',
+    equal: '#\\:r1q\\:',
+    notEqual: '#\\:r29\\:'
+  }
+
+  magnitudeInputFields = {
+    equal: '#\\:r2o\\:',
+    lessThan: '#\\:r37\\:',
+    greaterThan: '#\\:r3m\\:',
+    lessOrEqual: '#\\:r45\\:',
+    greaterOrEqual: '#\\:r4k\\:'
+  }
+
+
   open() {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter').click();
   }
 
-  nameLike(value) {
+  filterName(value, comparison) {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="like"]').click();
-    cy.get('#\\:r1b\\:').clear().type(value);
+    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(this.nameInputFields[comparison]).clear().type(value);
   }
 
-  nameEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="equal"]').click();
-    cy.get('#\\:r1q\\:').clear().type(value);
-  }
-
-  nameNotEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="notEqual"]').click();
-    cy.get('#\\:r29\\:').clear().type(value);
-  }
-
-  magnitudeEqual(value) {
+  filterMagnitude(value, comparison) {
     cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="equal"]').click();
-    cy.get('#\\:r2o\\:').clear().type(value);
-  }
-
-  magnitudeLessThan(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="lessThan"]').click();
-    cy.get('#\\:r37\\:').clear().type(value);
-  }
-
-  magnitudeGreaterThan(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="greaterThan"]').click();
-    cy.get('#\\:r3m\\:').clear().type(value);
-  }
-
-  magnitudeLessThanOrEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="lessOrEqual"]').click();
-    cy.get('#\\:r45\\:').clear().type(value);
-  }
-
-  magnitudeGreaterThanOrEqual(value) {
-    cy.get('#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter').click();
-    cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator').click();
-    cy.get('li.MuiButtonBase-root.MuiMenuItem-root[data-value="greaterOrEqual"]').click();
-    cy.get('#\\:r4k\\:').clear().type(value);
+    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(this.magnitudeInputFields[comparison]).clear().type(value);
   }
 
   clearName() {

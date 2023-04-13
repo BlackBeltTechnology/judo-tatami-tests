@@ -45,12 +45,10 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    cy.wait(1000);
     star.openCreatePlanetModal();
-    cy.wait(1000);
+
     const planetProps = {name: 'planet'};
     star.createPlanet(planetProps);
-    cy.wait(1000);
 
     planet.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
@@ -59,9 +57,8 @@ describe('Test sort, filter and add on Creatures', () => {
     planet.clickOnCreateLife();
 
     planet.creatures.createCreature({name: 'Creature1'});
-    const creatureProps = {name: 'Creature2', id: 7};
+    const creatureProps = {name: 'Creature2', id: 6};
     planet.creatures.createCreature(creatureProps);
-    cy.wait(1000);
 
   });
 
@@ -84,20 +81,36 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature1');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature2');
     });
+
     planet.creatures.sortByName();
-    cy.wait(500);
+
     planet.creatures.getRowsOfCreatures().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature2');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature1');
     });
 
-    cy.wait(1000);
+    for (let index = 0; index < 25; index++) {
+      const creatureObj = {name: `Creature${(index + 3).toString()}`};
+      planet.creatures.createCreature(creatureObj);
+    }
+
+    planet.creatures.setRowPerPage(25);
+    planet.creatures.pageForward();
+
+    planet.creatures.getRowsOfCreatures().then((items) => {
+      expect(items.length).to.equal(2);
+    });
+
+    planet.creatures.pageBackward();
+    
+    planet.creatures.getRowsOfCreatures().then((items) => {
+      expect(items.length).to.equal(25);
+    });
+
+
     planet.clickOnDestroyLife();
-    cy.wait(500);
     cy.go('back');
-    cy.wait(500);
     pageActions.delete();
-    cy.wait(500);
     pageActions.delete();
   });
 

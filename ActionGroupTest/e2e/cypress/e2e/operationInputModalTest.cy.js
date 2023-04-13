@@ -39,7 +39,6 @@ describe('Test create Creature modal', () => {
     planet.creatures.getDefaultId().should('have.value', 5);
     planet.creatures.getDefaultName().should('have.value', 'Creature');
     planet.creatures.cancelCreateCreatureModal();
-    //TODO: check for validation error, potentional dervied fields
 
     planet.creatures.createCreature({});
     planet.creatures.getRowsOfCreatures().then((items) => {

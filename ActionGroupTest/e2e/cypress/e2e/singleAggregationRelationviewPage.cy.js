@@ -29,10 +29,10 @@ describe('Edit astronomer', () => {
       astronomerName: 'Max TengMark'
     };
 
-    createGalaxyModal.createGalaxy(galaxyProps)
-    cy.wait(1000);
+    createGalaxyModal.createGalaxy(galaxyProps);
 
     // Edit the date of birth of the astronomers does not work
+//    cy.wait(500);
 //    cy.get('.css-1t674zn:nth(0)').click();
 //    cy.wait(1000);
 //

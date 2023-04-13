@@ -28,14 +28,13 @@ describe('Test galaxy matters values and actions', () => {
     });
     cy.wait(500);
     galaxy.matters.navigateToMatterViewPage();
-    cy.wait(1000);
+    cy.wait(500);
     galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
         page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[1], 'mass').should('have.text', 20);
     });
-    cy.wait(2000);
   });
 
   it('Open matters view and sort', () => {
@@ -47,7 +46,7 @@ describe('Test galaxy matters values and actions', () => {
     cy.wait(500);
     galaxy.matters.navigateToMatterViewPage();
     galaxy.matters.sortGalaxyMattersBy('mass').click();
-    cy.wait(1000);
+    cy.wait(500);
     galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
@@ -60,17 +59,17 @@ describe('Test galaxy matters values and actions', () => {
   it('Open matters view and filter', () => {
     application.visitGodGalaxies();
 
-    cy.wait(1000);
+    cy.wait(500);
     page.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'name').click();
     });
 
     // numeric types (eq, lt, gt, gte, lte)
-    cy.wait(1000);
+    cy.wait(500);
     galaxy.matters.navigateToMatterViewPage();
-    cy.wait(1000);
+    cy.wait(500);
     galaxy.matters.openMatterFilter();
-    galaxy.matters.filterMassEqual(20);
+    galaxy.matters.filterMass(20, 'equal');
     galaxy.matters.applyMatterFilter();
     cy.wait(500);
     galaxy.matters.getRows().then((items) => {
@@ -80,7 +79,7 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.clearAllMatterFilter();
     cy.wait(500);
 
-    galaxy.matters.filterMassLessThan(20);
+    galaxy.matters.filterMass(20, 'lessThan');
     galaxy.matters.applyMatterFilter();
     cy.wait(500);
     galaxy.matters.getRows().then((items) => {
@@ -90,7 +89,7 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.clearAllMatterFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMassGreaterThan(5);
+    galaxy.matters.filterMass(5, 'greaterThan');
     galaxy.matters.applyMatterFilter();
     cy.wait(500);
     galaxy.matters.getRows().then((items) => {
@@ -100,7 +99,7 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.clearAllMatterFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMassLessThanOrEqual(20);
+    galaxy.matters.filterMass(20, 'lessOrEqual');
     galaxy.matters.applyMatterFilter();
     cy.wait(500);
     galaxy.matters.getRows().then((items) => {
@@ -110,7 +109,7 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.clearAllMatterFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMassGreaterThanOrEqual(20);
+    galaxy.matters.filterMass(20, 'greaterOrEqual');
     galaxy.matters.applyMatterFilter();
     cy.wait(500);
     galaxy.matters.getRows().then((items) => {
@@ -121,9 +120,9 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Test Add and Remove works', () => {
-    cy.wait(1000);
+    cy.wait(500);
     application.visitGodGalaxies();
-    cy.wait(1000);
+    cy.wait(500);
     pageAction.openCreateModal();
 
     const galaxyProps = {
@@ -141,13 +140,13 @@ describe('Test galaxy matters values and actions', () => {
     cy.wait(1000);
     
     galaxy.matters.navigateToMatterViewPage();
-    cy.wait(1000);
+    cy.wait(500);
     // Check that add and remove works
-    galaxy.matters.addToListOfMatters(4);
+    galaxy.matters.addToListOfMatters(3);
 
     galaxy.matters.getRows().then((items) => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
-        page.getCellContentForRow(items[0], 'mass').should('have.text', 123);
+        page.getCellContentForRow(items[0], 'mass').should('have.text', 23);
     });
     galaxy.matters.removeFromListOfMatters(0);
     cy.go('back');

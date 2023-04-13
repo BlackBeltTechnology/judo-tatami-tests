@@ -54,7 +54,7 @@ export class Creatures {
       if(creatureProps.id != null){
         cy.get('#NumericInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormId').type('{selectall}').type(creatureProps.id);
       }
-      
+
       cy.get('#CallOperationActionActionGroupTestGodActionGroupTestViewStarPlanetsViewActionGroupTestGodActionGroupTestViewPlanetCreateCreatureButtonCallOperation-action-form-action-submit').click();
     }
 
@@ -64,5 +64,18 @@ export class Creatures {
 
     sortByName() {
       cy.get('.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-sizeSmall.css-lawd66:nth(0)').click();
+    }
+
+    setRowPerPage(value) {
+      cy.get('#\\:r2j\\:').click();
+      cy.get(`li.css-kl6k1z[data-value="${value}"]`).click();
+    }
+
+    pageBackward() {
+      cy.get('.css-junwmw:nth(0)').click();
+    }
+
+    pageForward() {
+      cy.get('.css-junwmw:nth(1)').click();
     }
 }
