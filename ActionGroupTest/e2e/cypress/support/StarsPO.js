@@ -1,11 +1,11 @@
 export class StarsPO {
     
-    openCreatePlanetModal(){
+    openCreatePlanetModal() {
       cy.get('#CreateActionActionGroupTestGodActionGroupTestViewGalaxyStarsViewActionGroupTestGodActionGroupTestViewStarPlanetsTableCreate').click();
     }
   
-    createPlanet(name) {
-      cy.get('#TextInputActionGroupTestGodActionGroupTestViewStarPlanetsCreateDefaultFormName').type(name);
+    createPlanet(planet) {
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewStarPlanetsCreateDefaultFormName').type(planet.name);
       cy.get('#CreateActionActionGroupTestGodActionGroupTestViewGalaxyStarsViewActionGroupTestGodActionGroupTestViewStarPlanetsTableCreate-action-form-action-create').click();
     }
 }

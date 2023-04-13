@@ -4,7 +4,7 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 
-describe('GodGalaxies', () => {
+describe('Test create galaxy modal', () => {
   let application;
   let page;
   let pageActions;
@@ -36,21 +36,30 @@ describe('GodGalaxies', () => {
     createGalaxyModal.astronomerDefaultValue().should('have.value', '');
 
     // Click on create and expect validation errors
-    createGalaxyModal.clickCreateWithUnfilledMandatoryAtributes();
+    createGalaxyModal.createGalaxy({});
     createGalaxyModal.getNameFieldError().should('have.text', 'Missing required attribute.');
     createGalaxyModal.getConstellationFieldError().should('have.text', 'Missing required attribute.');
     createGalaxyModal.closeErrorsSnackBar();
 
     // Set galaxy attributes and clcik on create
-    createGalaxyModal.createGalaxy();
+
+    const galaxyProps = {
+      name: 'AsD-99', 
+      real: 'true', 
+      constellation: 'Maia Borealis',
+      magnitude: 5,
+      discovered: '03/19/2023 03:11',
+    };
+
+    createGalaxyModal.createGalaxy(galaxyProps);
 
     // Check values of created galaxy
     page.getPageTitle().should('have.text', 'AsD-99');
-    galaxy.data.checkGalaxyName().should('have.value', 'AsD-99');
-    galaxy.data.checkRealValue().should('have.text', 'Yes');
-    galaxy.data.checkConsteallationValue().should('have.value', 'Maia Borealis');
-    galaxy.data.checkMagnitudeValue().should('have.value', 5);
-    galaxy.data.checkOriginOfNameValue().should('have.value', '');
+    galaxy.data.getGalaxyName().should('have.value', 'AsD-99');
+    galaxy.data.getRealValue().should('have.text', 'Yes');
+    galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
+    galaxy.data.getMagnitudeValue().should('have.value', 5);
+    galaxy.data.getOriginOfNameValue().should('have.value', '');
 
     // Delete the galaxy
     pageActions.delete();

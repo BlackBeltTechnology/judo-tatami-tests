@@ -3,9 +3,8 @@ import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { PlanetPagePO } from '../support/PlanetPagePO';
-import { StarsPO } from '../support/StarsPO';
 
-describe('GodGalaxies', () => {
+describe('Test create Creature modal', () => {
   let application;
   let page;
   let pageActions;
@@ -39,9 +38,10 @@ describe('GodGalaxies', () => {
     planet.creatures.clickOnCreateCreatures();
     planet.creatures.getDefaultId().should('have.value', 5);
     planet.creatures.getDefaultName().should('have.value', 'Creature');
-    planet.creatures.createCreature();
+    planet.creatures.cancelCreateCreatureModal();
     //TODO: check for validation error, potentional dervied fields
 
+    planet.creatures.createCreature({});
     planet.creatures.getRowsOfCreatures().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');
       page.getCellContentForRow(items[0], 'id').should('have.text', 5);

@@ -4,7 +4,7 @@ import { HeaderPO } from '../support/HeaderPO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 
-describe('GodGalaxies', () => {
+describe('Test galaxy matters values and actions', () => {
   let application;
   let page;
   let pageAction;
@@ -149,7 +149,7 @@ describe('GodGalaxies', () => {
         page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
         page.getCellContentForRow(items[0], 'mass').should('have.text', 123);
     });
-    galaxy.matters.removeFromListOfMetters();
+    galaxy.matters.removeFromListOfMatters(0);
     cy.go('back');
     pageAction.delete();
   });

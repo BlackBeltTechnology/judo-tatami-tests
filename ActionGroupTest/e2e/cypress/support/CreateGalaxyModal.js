@@ -23,10 +23,6 @@ export class CreateGalaxyModal {
       return cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer');
     }
 
-    clickCreateWithUnfilledMandatoryAtributes() {
-      cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageCreate-action-form-action-create').click();
-    }
-
     getNameFieldError() {
       return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName-helper-text');
     }
@@ -36,32 +32,37 @@ export class CreateGalaxyModal {
     }
 
     createGalaxy(galaxyProps) {
-      if(galaxyProps.name != ''){
+      if(galaxyProps.name != '' && galaxyProps.name != null){
         cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type(galaxyProps.name);
       }
 
-      cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
-      cy.get(`li.css-1ia0ikd[data-value="${galaxyProps.real}"]`).click();
+      if(galaxyProps.real != null) {
+        cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
+        cy.get(`li.css-1ia0ikd[data-value="${galaxyProps.real}"]`).click();
+      }
 
-      if(galaxyProps.constellation != ''){
+      if(galaxyProps.constellation != '' && galaxyProps.constellation != null){
         cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type(galaxyProps.constellation);
       }
-      cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormNakedEye').click();
-      cy.get(`.css-1rv5ekw li[data-value="${galaxyProps.nakedEye}"]`).click();
+      
+      if(galaxyProps.nakedEye != null) {
+        cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormNakedEye').click();
+        cy.get(`.css-1rv5ekw li[data-value="${galaxyProps.nakedEye}"]`).click();
+      }
 
-      if(galaxyProps.magnitude != null){
+      if(galaxyProps.magnitude != null && galaxyProps.magnitude != null){
         cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(galaxyProps.magnitude);
       }
 
-      if(galaxyProps.originOfName != '') {
+      if(galaxyProps.originOfName != '' && galaxyProps.originOfName != null) {
         cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormOriginOfName').type(galaxyProps.originOfName);
       }
 
-      if(galaxyProps.discovered != ''){
+      if(galaxyProps.discovered != '' && galaxyProps.discovered != null){
         cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormDiscovered').type(galaxyProps.discovered);
       }
       
-      if(galaxyProps.astronomerName != ''){
+      if(galaxyProps.astronomerName != '' && galaxyProps.astronomerName != null){
         cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer').click();
         cy.contains(`${galaxyProps.astronomerName}`).click();
         cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-action-submit').click();

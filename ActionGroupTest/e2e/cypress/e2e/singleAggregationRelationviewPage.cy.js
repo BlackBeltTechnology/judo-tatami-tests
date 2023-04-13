@@ -4,7 +4,7 @@ import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { HeaderPO } from '../support/HeaderPO';
 
-describe('GodGalaxies', () => {
+describe('Edit astronomer', () => {
   let application;
   let page;
   let pageActions;
@@ -23,13 +23,9 @@ describe('GodGalaxies', () => {
     application.visitGodGalaxies(); 
 
     pageActions.openCreateModal();
-    const galaxyProps = {name: 'AAsd-99', 
-      real: ' ', 
-      constellation: 'Maia Borealis', 
-      nakedEye: ' ', 
-      magnitude: null, 
-      originOfName: '', 
-      discovered: '', 
+    const galaxyProps = {
+      name: 'AAsd-99',
+      constellation: 'Maia Borealis',
       astronomerName: 'Max TengMark'
     };
 

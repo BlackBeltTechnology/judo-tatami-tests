@@ -3,7 +3,7 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { CreaturePagePO } from '../support/CreaturesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 
-describe('GodGalaxies', () => {
+describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
   let application;
   let page;
   let creatures;
@@ -17,12 +17,11 @@ describe('GodGalaxies', () => {
   it('Naviagte from Creatures view page to planet view page', () => {
     application.visitGodCreatures();
     creatures.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').click();
+      page.getCellContentForRow(items[2], 'name').click();
     });
 
-    // Now we can not navigate to planet, because planet button is disabled
-    //creatures.clickOnPlanet();
-    //application.url().should('include', '/view/creature/planet/view');
+    creatures.clickOnPlanet();
+    application.url().should('include', '/view/creature/planet/view');
 
   });
 

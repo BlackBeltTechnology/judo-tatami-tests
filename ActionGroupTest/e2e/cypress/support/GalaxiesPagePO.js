@@ -97,6 +97,7 @@ export class GalaxiesPageFilter {
     cy.get('#\\:r4k\\:').clear().type(value);
   }
 
+  //
   clearName() {
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-close .mdi-close').click();
   }

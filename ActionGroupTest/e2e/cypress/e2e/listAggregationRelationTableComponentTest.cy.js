@@ -3,10 +3,10 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { StarsPO } from '../support/StarsPO';
 import { PlanetPagePO } from '../support/PlanetPagePO';
+import { StarsPO } from '../support/StarsPO';
 
-describe('GodGalaxies', () => {
+describe('Test sort, filter and add on Creatures', () => {
   let application;
   let page;
   let pageActions;
@@ -32,16 +32,14 @@ describe('GodGalaxies', () => {
     const galaxyProps = {
       name: 'AAsd-99', 
       real: 'true', 
-      constellation: 'Maia Borealis', 
-      nakedEye: ' ', 
-      magnitude: 5, 
-      originOfName: '', 
-      discovered: '03/29/2023 03:11', 
-      astronomerName: ''
+      constellation: 'Maia Borealis',
+      magnitude: 5,
+      discovered: '03/29/2023 03:11',
     };
 
     createGalaxyModal.createGalaxy(galaxyProps);
-    galaxy.stars.createStar('star');
+    const starProps = {name: 'star'};
+    galaxy.stars.createStar(starProps);
 
     galaxy.stars.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
@@ -51,7 +49,8 @@ describe('GodGalaxies', () => {
     cy.wait(1000);
     star.openCreatePlanetModal();
     cy.wait(1000);
-    star.createPlanet('planet');
+    const planetProps = {name: 'planet'};
+    star.createPlanet(planetProps);
     cy.wait(1000);
 
     planet.getRows().then((items) => {
@@ -60,9 +59,9 @@ describe('GodGalaxies', () => {
 
     planet.clickOnCreateLife();
 
-    planet.creatures.createCreatures({name: 'Creature1'});
+    planet.creatures.createCreature({name: 'Creature1'});
     const creatureProps = {name: 'Creature2', id: 7};
-    planet.creatures.createCreatures(creatureProps);
+    planet.creatures.createCreature(creatureProps);
     cy.wait(1000);
 
   });

@@ -13,12 +13,28 @@ export class PlanetPagePO {
       cy.get('#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupDestroyLife').click();
     }
 
+    getHabitable() {
+      return cy.get('#SwitchActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2LeftHabitable');
+    }
+
+    getInhabited() {
+      return cy.get('#SwitchActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2LeftInhabited');
+    }
+
+    getPeaceful(){
+      return cy.get('#SwitchActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2LeftPeaceful');
+    }
+
 }
 
 export class Creatures {
 
     clickOnCreateCreatures() {
       cy.get('#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupCreateCreature').click();
+    }
+
+    cancelCreateCreatureModal() {
+      cy.get('#CallOperationActionActionGroupTestGodActionGroupTestViewStarPlanetsViewActionGroupTestGodActionGroupTestViewPlanetCreateCreatureButtonCallOperation-action-form-action-cancel').click();
     }
 
     getDefaultId() {
@@ -29,26 +45,16 @@ export class Creatures {
       return cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName');
     }
 
-    triggerValidationError() {
-      this.getDefaultId().clear();
-    }
-
-    createCreature() {
-      cy.get('#CallOperationActionActionGroupTestGodActionGroupTestViewStarPlanetsViewActionGroupTestGodActionGroupTestViewPlanetCreateCreatureButtonCallOperation-action-form-action-submit').click();
-    }
-
-    createCreatures(creatureProps) {
+    createCreature(creatureProps) {
       cy.get('#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupCreateCreature').click();
-      if(creatureProps.name != null){
+      if(creatureProps.name != '' && creatureProps.name != null){
         cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName').clear().type(creatureProps.name);
       }
 
       if(creatureProps.id != null){
         cy.get('#NumericInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormId').type('{selectall}').type(creatureProps.id);
       }
-//      cy.get('#CallOperationActionActionGroupTestGodActionGroupTestViewStarPlanetsViewActionGroupTestGodActionGroupTestViewPlanetCreateCreatureButtonCallOperation-action-form-action-submit').click();
-//      cy.get('#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupCreateCreature').click();
-//      cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName').clear().type('Creature2');
+      
       cy.get('#CallOperationActionActionGroupTestGodActionGroupTestViewStarPlanetsViewActionGroupTestGodActionGroupTestViewPlanetCreateCreatureButtonCallOperation-action-form-action-submit').click();
     }
 

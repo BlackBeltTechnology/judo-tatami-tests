@@ -11,27 +11,27 @@ export class GalaxyViewPagePO {
 
 export class GalaxyData {
 
-  checkGalaxyName() {
+  getGalaxyName() {
     return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName');
   }
 
-  checkRealValue() {
+  getRealValue() {
     return cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal');
   }
 
-  checkConsteallationValue() {
+  getConsteallationValue() {
     return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Constellation');
   }
 
-  checkMagnitudeValue() {
+  getMagnitudeValue() {
     return cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Magnitude');
   }
 
-  checkOriginOfNameValue() {
+  getOriginOfNameValue() {
     return cy.get('#TextAreaActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2OriginOfName');
   }
 
-  checkNakedEye() {
+  getNakedEye() {
     return cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2NakedEye');
   }
 
@@ -44,9 +44,6 @@ export class GalaxyData {
   }
 
   editPrimitiveCells(galaxyProps) {
-
-    //cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupReal').click();
-    //cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered').type('03/27/2023 03:11 PM');
   
     if(galaxyProps.name != '' && galaxyProps.name != null){
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName').clear();
@@ -72,6 +69,7 @@ export class GalaxyData {
       cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered').type(galaxyProps.discovered);
     }
     
+    // Can not change an astronomers date of birth
     /*if(galaxyProps.astronomerName != ''){
       cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererAstronomer').click();
       cy.contains(`${galaxyProps.astronomerName}`).click();
@@ -106,8 +104,8 @@ export class GalaxyMatters {
     cy.get('#AddActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageAdd-action-submit').click();
   }
 
-  removeFromListOfMetters() {
-    cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyMatter').click();
+  removeFromListOfMatters(matter) {
+    cy.get(`#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyMatter:nth(${matter})`).click();
     cy.get('#RemoveActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterRowRemove').click();
   }
 
@@ -196,9 +194,9 @@ export class GalaxyStars {
       return cy.get('#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row');
     }
 
-    createStar(name) {
+    createStar(star) {
       cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate').click();
-      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type(name);
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type(star.name);
       cy.get('#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate-action-form-action-create').click();
     }
 
