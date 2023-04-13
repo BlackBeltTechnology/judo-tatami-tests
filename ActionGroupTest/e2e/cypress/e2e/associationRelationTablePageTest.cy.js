@@ -128,13 +128,10 @@ describe('Test galaxy matters values and actions', () => {
     const galaxyProps = {
       name: 'AAsd-99', 
       real: 'true', 
-      constellation: 'Maia Borealis', 
-      nakedEye: ' ', 
-      magnitude: null, 
-      originOfName: '', 
-      discovered: '03/29/2023 03:11', 
-      astronomerName: ''
+      constellation: 'Maia Borealis',
+      discovered: '03/29/2023 03:11'
     };
+    
     // Set galaxy attributes and clcik on create
     createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(1000);

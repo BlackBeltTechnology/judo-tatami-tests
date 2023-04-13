@@ -14,6 +14,8 @@ describe('Test sort, filter and add on Creatures', () => {
   let galaxy;
   let star;
   let planet;
+  const creatureProps = {name: 'Creature1'};
+  const creature2Props = {name: 'Creature2', id: 6};
 
   before(() => {
     application = new ApplicationPO();
@@ -56,9 +58,8 @@ describe('Test sort, filter and add on Creatures', () => {
 
     planet.clickOnCreateLife();
 
-    planet.creatures.createCreature({name: 'Creature1'});
-    const creatureProps = {name: 'Creature2', id: 6};
     planet.creatures.createCreature(creatureProps);
+    planet.creatures.createCreature(creature2Props);
 
   });
 
@@ -78,15 +79,15 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     planet.creatures.getRowsOfCreatures().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature1');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature2');
+      page.getCellContentForRow(items[0], 'name').should('have.text', creatureProps.name);
+      page.getCellContentForRow(items[1], 'name').should('have.text', creature2Props.name);
     });
 
     planet.creatures.sortByName();
 
     planet.creatures.getRowsOfCreatures().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature2');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Creature1');
+      page.getCellContentForRow(items[0], 'name').should('have.text', creature2Props.name);
+      page.getCellContentForRow(items[1], 'name').should('have.text', creatureProps.name);
     });
 
     for (let index = 0; index < 25; index++) {

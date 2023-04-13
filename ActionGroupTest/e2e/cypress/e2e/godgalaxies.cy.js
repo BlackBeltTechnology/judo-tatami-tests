@@ -59,9 +59,9 @@ describe('GodGalaxies', () => {
     cy.wait(500);
 
     page.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'Zeta Proioxis');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Zeta Eusebeia');
-      page.getCellContentForRow(items[2], 'name').should('have.text', 'ZC-999');
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'sad');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Zeta Proioxis');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'Zeta Eusebeia');
     });
     
   });

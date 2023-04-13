@@ -1,7 +1,6 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { CreaturePagePO } from '../support/CreaturesPagePO';
-import { HeaderPO } from '../support/HeaderPO';
 
 describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
   let application;

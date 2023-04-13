@@ -54,11 +54,11 @@ describe('Test create galaxy modal', () => {
     createGalaxyModal.createGalaxy(galaxyProps);
 
     // Check values of created galaxy
-    page.getPageTitle().should('have.text', 'AsD-99');
-    galaxy.data.getGalaxyName().should('have.value', 'AsD-99');
+    page.getPageTitle().should('have.text', galaxyProps.name);
+    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
     galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
-    galaxy.data.getMagnitudeValue().should('have.value', 5);
+    galaxy.data.getConsteallationValue().should('have.value', galaxyProps.constellation);
+    galaxy.data.getMagnitudeValue().should('have.value', galaxyProps.magnitude);
     galaxy.data.getOriginOfNameValue().should('have.value', '');
 
     // Delete the galaxy

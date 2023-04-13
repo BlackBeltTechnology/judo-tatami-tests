@@ -59,10 +59,10 @@ describe('Test GalaxyViewPage values and edited values', () => {
     page.openGalaxy('AAsD-99');
     
     // Check values of created galaxy
-    galaxy.data.getGalaxyName().should('have.value', 'AAsD-99');
+    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
     galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
-    galaxy.data.getMagnitudeValue().should('have.value', 5);
+    galaxy.data.getConsteallationValue().should('have.value', galaxyProps.constellation);
+    galaxy.data.getMagnitudeValue().should('have.value', galaxyProps.magnitude);
     galaxy.data.getNakedEye().should('have.text', 'Unknown');
 
     // Check that editing works for primitives
@@ -77,10 +77,10 @@ describe('Test GalaxyViewPage values and edited values', () => {
     galaxy.data.editPrimitiveCells(editProps);
     pageActions.save();
 
-    galaxy.data.getGalaxyName().should('have.value', 'Changed Name');
+    galaxy.data.getGalaxyName().should('have.value', editProps.name);
     galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
-    galaxy.data.getMagnitudeValue().should('have.value', 10);
+    galaxy.data.getConsteallationValue().should('have.value', editProps.constellation);
+    galaxy.data.getMagnitudeValue().should('have.value', editProps.magnitude);
 
     // Check for validation error
     cy.wait(1000);
