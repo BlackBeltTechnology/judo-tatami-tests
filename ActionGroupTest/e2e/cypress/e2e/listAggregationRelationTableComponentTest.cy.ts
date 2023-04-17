@@ -14,8 +14,8 @@ describe('Test sort, filter and add on Creatures', () => {
   let galaxy;
   let star;
   let planet;
-  const creatureProps = {name: 'Creature1'};
-  const creature2Props = {name: 'Creature2', id: 6};
+  const creatureProps = { name: 'Creature1' };
+  const creature2Props = { name: 'Creature2', id: 6 };
 
   before(() => {
     application = new ApplicationPO();
@@ -32,15 +32,15 @@ describe('Test sort, filter and add on Creatures', () => {
     pageActions.openCreateModal();
 
     const galaxyProps = {
-      name: 'AAsd-99', 
-      real: 'true', 
+      name: 'AAsd-99',
+      real: 'true',
       constellation: 'Maia Borealis',
       magnitude: 5,
       discovered: '03/29/2023 03:11',
     };
 
     createGalaxyModal.createGalaxy(galaxyProps);
-    const starProps = {name: 'star'};
+    const starProps = { name: 'star' };
     galaxy.stars.createStar(starProps);
 
     galaxy.stars.getStarsRows().then((items) => {
@@ -49,7 +49,7 @@ describe('Test sort, filter and add on Creatures', () => {
 
     star.openCreatePlanetModal();
 
-    const planetProps = {name: 'planet'};
+    const planetProps = { name: 'planet' };
     star.createPlanet(planetProps);
 
     planet.getRows().then((items) => {
@@ -60,7 +60,6 @@ describe('Test sort, filter and add on Creatures', () => {
 
     planet.creatures.createCreature(creatureProps);
     planet.creatures.createCreature(creature2Props);
-
   });
 
   it('Test sort and filter on list aggregations', () => {
@@ -91,7 +90,7 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     for (let index = 0; index < 25; index++) {
-      const creatureObj = {name: `Creature${(index + 3).toString()}`};
+      const creatureObj = { name: `Creature${(index + 3).toString()}` };
       planet.creatures.createCreature(creatureObj);
     }
 
@@ -103,16 +102,14 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     planet.creatures.pageBackward();
-    
+
     planet.creatures.getRowsOfCreatures().then((items) => {
       expect(items.length).to.equal(25);
     });
-
 
     planet.clickOnDestroyLife();
     cy.go('back');
     pageActions.delete();
     pageActions.delete();
   });
-
 });

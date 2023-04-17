@@ -23,13 +23,20 @@ describe('Test create galaxy modal', () => {
     application.visitGodGalaxies();
 
     // Open create galaxy form
-    pageActions.openCreateModal();;
+    pageActions.openCreateModal();
 
     // Check default values
     createGalaxyModal.nameDefaultValue().should('have.value', '');
     createGalaxyModal.realDefaultValue().should('have.text', 'Unknown');
     createGalaxyModal.magnitudeDefaultValue().should('have.value', '');
-    let date = new Date().toLocaleString('en-US', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false});
+    let date = new Date().toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
     let splittedDate = date.split(',');
     date = splittedDate[0] + splittedDate[1];
     createGalaxyModal.discoveredDefaultValue().should('have.value', date);
@@ -44,8 +51,8 @@ describe('Test create galaxy modal', () => {
     // Set galaxy attributes and clcik on create
 
     const galaxyProps = {
-      name: 'AsD-99', 
-      real: 'true', 
+      name: 'AsD-99',
+      real: 'true',
       constellation: 'Maia Borealis',
       magnitude: 5,
       discovered: '03/19/2023 03:11',
@@ -64,5 +71,4 @@ describe('Test create galaxy modal', () => {
     // Delete the galaxy
     pageActions.delete();
   });
-
 });

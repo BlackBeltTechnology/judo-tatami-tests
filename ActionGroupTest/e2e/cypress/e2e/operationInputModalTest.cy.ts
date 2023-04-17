@@ -1,5 +1,5 @@
 import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO, viewGalaxy } from '../support/GalaxiesPagePO';
+import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { PlanetPagePO } from '../support/PlanetPagePO';
@@ -49,5 +49,4 @@ describe('Test create Creature modal', () => {
 
     pageActions.delete();
   });
-
 });

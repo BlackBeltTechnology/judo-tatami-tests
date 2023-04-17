@@ -21,7 +21,5 @@ describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
 
     creatures.clickOnPlanet();
     application.url().should('include', '/view/creature/planet/view');
-
   });
-
 });
