@@ -18,11 +18,11 @@ export class ApplicationPO {
     return cy.get('#application-navigator div.MuiButtonBase-root.MuiListItemButton-root');
   }
 
-  getMenuItemIconFor(element) {
+  getMenuItemIconFor(element: any) {
     return cy.wrap(element).find('span.mdi');
   }
 
-  getMenuItemLabelFor(element) {
+  getMenuItemLabelFor(element: any) {
     return cy.wrap(element).find('span.MuiTypography-root');
   }
 
