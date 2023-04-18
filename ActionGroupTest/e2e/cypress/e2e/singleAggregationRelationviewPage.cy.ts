@@ -27,24 +27,33 @@ describe('Edit astronomer', () => {
     const galaxyProps: Galaxy = {
       name: 'AAsd-99',
       constellation: 'Maia Borealis',
-      astronomerName: 'Max Tegmark',
+      astronomerName: 'Max TegMark',
     };
 
     createGalaxyModal.createGalaxy(galaxyProps);
 
-    // Edit the date of birth of the astronomers does not work
-    //    cy.wait(500);
-    //    cy.get('.css-1t674zn:nth(0)').click();
-    //    cy.wait(1000);
-    //
-    //    const astronomerProps = {name: 'Max TengMark Edited', dateOfBirth: '03/08/1950'};
-    //
-    //    galaxy.discoverer.editAstronomer(astronomerProps);
-    //    pageActions.save();
-    //    galaxy.discoverer.getAstronomerName().should('have.value', 'Max TengMark Edited');
-    //    galaxy.discoverer.getAstronomersBornDate().should('have.value', '03/10/1950');
-    //    //cy.go('back');
-    //    cy.wait(500);
+    cy.wait(500);
+    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
+    galaxy.data.getAstronomer().should('have.value', 'Max TegMark - 1950-01-10');
+    cy.get('.css-1t674zn:nth(0)').click();
+    cy.wait(1000);  
+    
+    const astronomerProps = {name: 'Max TegMark Edited', dateOfBirth: '01/08/1950'};
+    galaxy.discoverer.editAstronomer(astronomerProps);
+    pageActions.save();
+    galaxy.discoverer.getAstronomerName().should('have.value', 'Max TegMark Edited');
+    galaxy.discoverer.getAstronomersBornDate().should('have.value', '01/08/1950');
+    pageActions.pageBack();
+    galaxy.data.getAstronomer().should('have.value', 'Max TegMark Edited - 1950-01-08');
+
+    const restoreAstronomerProps = {name: 'Max TegMark', dateOfBirth: '01/10/1950'};
+    cy.get('.css-1t674zn:nth(0)').click();
+    cy.wait(1000);
+    galaxy.discoverer.editAstronomer(restoreAstronomerProps);
+    pageActions.save();
+    pageActions.pageBack();
+    galaxy.data.getAstronomer().should('have.value', 'Max TegMark - 1950-01-10');
     pageActions.delete();
+    application.confirmDelete();
   });
 });

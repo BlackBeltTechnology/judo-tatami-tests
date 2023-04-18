@@ -41,10 +41,15 @@ describe('Test sort, filter and add on Creatures', () => {
     };
 
     createGalaxyModal.createGalaxy(galaxyProps);
+
+    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
+    galaxy.data.getRealValue().should('have.text', 'Yes');
+
     const starProps = { name: 'star' };
     galaxy.stars.createStar(starProps);
 
     galaxy.stars.getStarsRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'star')
       page.getCellContentForRow(items[0], 'name').click();
     });
 
@@ -54,6 +59,7 @@ describe('Test sort, filter and add on Creatures', () => {
     star.createPlanet(planetProps);
 
     planet.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'planet');
       page.getCellContentForRow(items[0], 'name').click();
     });
 
@@ -112,6 +118,8 @@ describe('Test sort, filter and add on Creatures', () => {
     planet.clickOnDestroyLife();
     cy.go('back');
     pageActions.delete();
+    application.confirmDelete();
     pageActions.delete();
+    application.confirmDelete();
   });
 });

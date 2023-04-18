@@ -71,5 +71,6 @@ describe('Test create galaxy modal', () => {
 
     // Delete the galaxy
     pageActions.delete();
+    application.confirmDelete();
   });
 });

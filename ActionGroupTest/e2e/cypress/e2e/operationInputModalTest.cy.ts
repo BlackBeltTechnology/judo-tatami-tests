@@ -48,5 +48,6 @@ describe('Test create Creature modal', () => {
     });
 
     pageActions.delete();
+    application.confirmDelete();
   });
 });

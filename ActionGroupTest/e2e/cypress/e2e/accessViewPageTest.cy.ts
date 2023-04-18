@@ -94,6 +94,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     pageActions.save();
 
     pageActions.delete();
+    application.confirmDelete();
   });
 
   it('Check that derived fileds are disabled', () => {

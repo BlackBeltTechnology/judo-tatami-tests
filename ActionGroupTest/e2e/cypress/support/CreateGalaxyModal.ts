@@ -36,45 +36,45 @@ export class CreateGalaxyModal {
   }
 
   createGalaxy(galaxyProps: Galaxy) {
-    if (galaxyProps.name != '' && galaxyProps.name != undefined) {
+    if (galaxyProps.name !== '' && galaxyProps.name) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type(galaxyProps.name);
     }
 
-    if (galaxyProps.real != undefined) {
+    if (galaxyProps.real !== undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
       cy.get(`li.css-1ia0ikd[data-value="${galaxyProps.real}"]`).click();
     }
 
-    if (galaxyProps.constellation != '' && galaxyProps.constellation != undefined) {
+    if (galaxyProps.constellation !== '' && galaxyProps.constellation) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type(
         galaxyProps.constellation,
       );
     }
 
-    if (galaxyProps.nakedEye != undefined) {
+    if (galaxyProps.nakedEye !== undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormNakedEye').click();
       cy.get(`.css-1rv5ekw li[data-value="${galaxyProps.nakedEye}"]`).click();
     }
 
-    if (galaxyProps.magnitude != undefined) {
+    if (galaxyProps.magnitude !== undefined) {
       cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(
         galaxyProps.magnitude.toString(),
       );
     }
 
-    if (galaxyProps.originOfName != '' && galaxyProps.originOfName != undefined) {
+    if (galaxyProps.originOfName !== '' && galaxyProps.originOfName) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormOriginOfName').type(
         galaxyProps.originOfName,
       );
     }
 
-    if (galaxyProps.discovered != '' && galaxyProps.discovered != undefined) {
+    if (galaxyProps.discovered !== '' && galaxyProps.discovered) {
       cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormDiscovered').type(
         galaxyProps.discovered,
       );
     }
 
-    if (galaxyProps.astronomerName != '' && galaxyProps.astronomerName != undefined) {
+    if (galaxyProps.astronomerName !== '' && galaxyProps.astronomerName) {
       cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer').click();
       cy.contains(`${galaxyProps.astronomerName}`).click();
       cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-action-submit').click();

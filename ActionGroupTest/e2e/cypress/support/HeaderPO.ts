@@ -10,4 +10,8 @@ export class HeaderPO {
   save() {
     cy.get('#page-action-edit-save').click();
   }
+
+  pageBack() {
+    cy.get('.mdi-arrow-left').click();
+  }
 }

@@ -136,6 +136,8 @@ describe('Test galaxy matters values and actions', () => {
     // Set galaxy attributes and clcik on create
     createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(1000);
+    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
+    galaxy.data.getRealValue().should('have.text', 'Yes');
 
     galaxy.matters.navigateToMatterViewPage();
     cy.wait(500);
@@ -149,5 +151,6 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.removeFromListOfMatters(0);
     cy.go('back');
     pageAction.delete();
+    application.confirmDelete();
   });
 });

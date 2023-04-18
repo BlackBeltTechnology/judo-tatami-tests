@@ -1,3 +1,5 @@
+import { numberComparisons, stringComparisons } from "./ComparisonTypes";
+
 export class GalaxiesPagePO {
   static URI = '/#/god/galaxies/table';
   filter = new GalaxiesPageFilter();
@@ -16,7 +18,7 @@ export class GalaxiesPagePO {
     );
   }
 
-  getCellContentForRow(element: any, columnName: string) {
+  getCellContentForRow(element: HTMLElement, columnName: string) {
     return cy.wrap(element).find(`div.MuiDataGrid-cell[data-field="${columnName}"] div.MuiDataGrid-cellContent`);
   }
 
@@ -32,13 +34,13 @@ export class GalaxiesPagePO {
 }
 
 export class GalaxiesPageFilter {
-  nameInputFields: {[key:string]: string} = {
+  nameInputFields: Record<string, string> = {
     like: '#\\:r1b\\:',
     equal: '#\\:r1q\\:',
     notEqual: '#\\:r29\\:',
   };
 
-  magnitudeInputFields: {[key:string]: string} = {
+  magnitudeInputFields: Record<string, string>  = {
     equal: '#\\:r2o\\:',
     lessThan: '#\\:r37\\:',
     greaterThan: '#\\:r3m\\:',
@@ -52,7 +54,7 @@ export class GalaxiesPageFilter {
     ).click();
   }
 
-  filterName(value: string, comparison: string) {
+  filterName(value: string, comparison: stringComparisons) {
     cy.get(
       '#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown',
     ).click();
@@ -62,7 +64,7 @@ export class GalaxiesPageFilter {
     cy.get(this.nameInputFields[comparison]).clear().type(value);
   }
 
-  filterMagnitude(value: number, comparison: string) {
+  filterMagnitude(value: number, comparison: numberComparisons) {
     cy.get(
       '#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown',
     ).click();

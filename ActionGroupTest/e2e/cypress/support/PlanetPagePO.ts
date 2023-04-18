@@ -57,13 +57,13 @@ export class Creatures {
     cy.get(
       '#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupCreateCreature',
     ).click();
-    if (creatureProps.name != '' && creatureProps.name != undefined) {
+    if (creatureProps.name !== '' && creatureProps.name) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName')
         .clear()
         .type(creatureProps.name);
     }
 
-    if (creatureProps.id != undefined) {
+    if (creatureProps.id !== undefined) {
       cy.get('#NumericInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormId')
         .type('{selectall}')
         .type(creatureProps.id.toString());

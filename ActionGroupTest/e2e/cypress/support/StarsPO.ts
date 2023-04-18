@@ -8,7 +8,7 @@ export class StarsPO {
   }
 
   createPlanet(planet: Planet) {
-    if(planet.name != undefined && planet.name != '') {
+    if(planet.name && planet.name !== '') {
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewStarPlanetsCreateDefaultFormName').type(planet.name);
     }
     cy.get(

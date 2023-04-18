@@ -1,3 +1,4 @@
+import { numberComparisons } from "./ComparisonTypes";
 import { Astronomer, Galaxy, Star } from "./Interfaces";
 
 export class GalaxyViewPagePO {
@@ -48,6 +49,10 @@ export class GalaxyData {
     );
   }
 
+  getAstronomer() {
+    return cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererAstronomer');
+  }
+
   getNameValidationError() {
     return cy.get(
       '#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName-helper-text',
@@ -61,7 +66,7 @@ export class GalaxyData {
   }
 
   editPrimitiveCells(galaxyProps: Galaxy) {
-    if (galaxyProps.name != '' && galaxyProps.name != undefined) {
+    if (galaxyProps.name !== '' && galaxyProps.name) {
       cy.get(
         '#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2GroupName',
       ).clear();
@@ -70,7 +75,7 @@ export class GalaxyData {
       ).type(galaxyProps.name);
     }
 
-    if (galaxyProps.constellation != '' && galaxyProps.constellation != undefined) {
+    if (galaxyProps.constellation !== '' && galaxyProps.constellation) {
       cy.get(
         '#TextInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Constellation',
       ).clear();
@@ -79,7 +84,7 @@ export class GalaxyData {
       ).type(galaxyProps.constellation);
     }
 
-    if (galaxyProps.magnitude != undefined && galaxyProps.magnitude != undefined) {
+    if (galaxyProps.magnitude !== undefined && galaxyProps.magnitude !== undefined) {
       cy.get(
         '#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2Magnitude',
       )
@@ -87,7 +92,7 @@ export class GalaxyData {
         .type(galaxyProps.magnitude.toString());
     }
 
-    if (galaxyProps.originOfName != '' && galaxyProps.originOfName != undefined) {
+    if (galaxyProps.originOfName !== '' && galaxyProps.originOfName) {
       cy.get(
         '#TextAreaActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroup2LabelWrapperGroup2OriginOfName',
       ).clear();
@@ -96,7 +101,7 @@ export class GalaxyData {
       ).type(galaxyProps.originOfName);
     }
 
-    if (galaxyProps.discovered != '' && galaxyProps.discovered != undefined) {
+    if (galaxyProps.discovered !== '' && galaxyProps.discovered) {
       cy.get(
         '#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered',
       ).clear();
@@ -104,13 +109,6 @@ export class GalaxyData {
         '#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererDiscovered',
       ).type(galaxyProps.discovered);
     }
-
-    // Can not change an astronomers date of birth
-    /*if(galaxyProps.astronomerName != ''){
-      cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupDiscovererLabelWrapperDiscovererAstronomer').click();
-      cy.contains(`${galaxyProps.astronomerName}`).click();
-      cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-action-submit').click();
-    }*/
   }
 
   triggerValidationError() {
@@ -133,7 +131,7 @@ export class GalaxyData {
 }
 
 export class GalaxyMatters {
-  massInputFields: {[key: string]: string} = {
+  massInputFields: Record<string, string>  = {
     equal: '#\\:r2d\\:',
     lessThan: '#\\:r2s\\:',
     greaterThan: '#\\:r3b\\:',
@@ -195,7 +193,7 @@ export class GalaxyMatters {
     ).click();
   }
 
-  filterMass(value: number, comparison: string) {
+  filterMass(value: number, comparison: numberComparisons) {
     cy.get(
       '#FilterActionActionGroupTestGodActionGroupTestViewGalaxyMatterTableActionGroupTestGodActionGroupTestViewGalaxyMatterPageFilter-filter-dropdown',
     ).click();
@@ -210,18 +208,17 @@ export class GalaxyMatters {
 
 export class GalaxyDiscoverer {
   editAstronomer(astronomer: Astronomer) {
-    if(astronomer.name != undefined && astronomer.name != ''){
+    if(astronomer.name && astronomer.name !== ''){
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewName').clear();
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewName').type(
-        astronomer.name,
+        astronomer.name
       );
     }
 
-    if(astronomer.dateOfBirth != undefined && astronomer.dateOfBirth != '') {
-      cy.get('#DateInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewBorn').clear();
-      cy.get('#DateInputActionGroupTestGodActionGroupTestViewGalaxyAstronomerViewDefaultTransferObjectViewBorn').type(
-        astronomer.dateOfBirth,
-      );
+    if(astronomer.dateOfBirth && astronomer.dateOfBirth !== '') {
+      const day: number = Number(astronomer.dateOfBirth.split('/')[1]);
+      cy.get('.css-14k1zpi').click();
+      cy.get(`.css-6afq4i:nth(${day - 1})`).click();
     }
   }
 
@@ -251,7 +248,7 @@ export class GalaxyStars {
     cy.get(
       '#CreateActionActionGroupTestGodActionGroupTestGodGalaxiesViewActionGroupTestGodActionGroupTestViewGalaxyStarsTableCreate',
     ).click();
-    if(star.name != undefined && star.name != ''){
+    if(star.name && star.name !== ''){
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewGalaxyStarsCreateDefaultFormName').type(star.name);
     }
     
