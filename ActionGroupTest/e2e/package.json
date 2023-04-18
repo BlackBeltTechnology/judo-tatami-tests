@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "yolo",
   "scripts": {
-    "cypress:open": "cypress open",
+    "cypress:open": "tsc -p cypress/tsconfig.json --noEmit && cypress open",
     "pretest": "rimraf results/*.xml",
-    "test": "cypress run --browser chrome",
+    "test": "npm run type-check && cypress run --browser chrome",
     "cypress:verify": "cypress verify",
-    "format": "prettier --config .prettierrc \"cypress/**/*.{js,jsx,ts,tsx}\" --write --loglevel error"
+    "format": "prettier --config .prettierrc \"cypress/**/*.{js,jsx,ts,tsx}\" --write --loglevel error",
+    "type-check": "tsc -p cypress/tsconfig.json --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -17,5 +18,8 @@
     "dotenv": "^16.0.3",
     "prettier": "^2.8.4",
     "rimraf": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.4"
   }
 }
