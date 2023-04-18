@@ -1,3 +1,5 @@
+import { Galaxy } from "./Interfaces";
+
 export class CreateGalaxyModal {
   defaultValues() {
     return cy.get(
@@ -33,46 +35,46 @@ export class CreateGalaxyModal {
     return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation-helper-text');
   }
 
-  createGalaxy(galaxyProps) {
-    if (galaxyProps.name != '' && galaxyProps.name != null) {
+  createGalaxy(galaxyProps: Galaxy) {
+    if (galaxyProps.name != '' && galaxyProps.name != undefined) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName').type(galaxyProps.name);
     }
 
-    if (galaxyProps.real != null) {
+    if (galaxyProps.real != undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
       cy.get(`li.css-1ia0ikd[data-value="${galaxyProps.real}"]`).click();
     }
 
-    if (galaxyProps.constellation != '' && galaxyProps.constellation != null) {
+    if (galaxyProps.constellation != '' && galaxyProps.constellation != undefined) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormConstellation').type(
         galaxyProps.constellation,
       );
     }
 
-    if (galaxyProps.nakedEye != null) {
+    if (galaxyProps.nakedEye != undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormNakedEye').click();
       cy.get(`.css-1rv5ekw li[data-value="${galaxyProps.nakedEye}"]`).click();
     }
 
-    if (galaxyProps.magnitude != null && galaxyProps.magnitude != null) {
+    if (galaxyProps.magnitude != undefined) {
       cy.get('#NumericInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormMagnitude').type(
-        galaxyProps.magnitude,
+        galaxyProps.magnitude.toString(),
       );
     }
 
-    if (galaxyProps.originOfName != '' && galaxyProps.originOfName != null) {
+    if (galaxyProps.originOfName != '' && galaxyProps.originOfName != undefined) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormOriginOfName').type(
         galaxyProps.originOfName,
       );
     }
 
-    if (galaxyProps.discovered != '' && galaxyProps.discovered != null) {
+    if (galaxyProps.discovered != '' && galaxyProps.discovered != undefined) {
       cy.get('#DateTimeInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormDiscovered').type(
         galaxyProps.discovered,
       );
     }
 
-    if (galaxyProps.astronomerName != '' && galaxyProps.astronomerName != null) {
+    if (galaxyProps.astronomerName != '' && galaxyProps.astronomerName != undefined) {
       cy.get('#LinkActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormAstronomer').click();
       cy.contains(`${galaxyProps.astronomerName}`).click();
       cy.get('#RelationTypeActionGroupTestGodActionGroupTestViewGalaxyAstronomer-action-submit').click();

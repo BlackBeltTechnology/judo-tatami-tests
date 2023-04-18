@@ -5,17 +5,18 @@ import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { PlanetPagePO } from '../support/PlanetPagePO';
 import { StarsPO } from '../support/StarsPO';
+import { Creature, Galaxy } from '../support/Interfaces';
 
 describe('Test sort, filter and add on Creatures', () => {
-  let application;
-  let page;
-  let pageActions;
-  let createGalaxyModal;
-  let galaxy;
-  let star;
-  let planet;
-  const creatureProps = { name: 'Creature1' };
-  const creature2Props = { name: 'Creature2', id: 6 };
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let pageActions: HeaderPO;
+  let createGalaxyModal: CreateGalaxyModal;
+  let galaxy: GalaxyViewPagePO;
+  let star: StarsPO;
+  let planet: PlanetPagePO;
+  const creatureProps: Creature = { name: 'Creature1' };
+  const creature2Props: Creature = { name: 'Creature2', id: 6 };
 
   before(() => {
     application = new ApplicationPO();
@@ -31,7 +32,7 @@ describe('Test sort, filter and add on Creatures', () => {
     application.visitGodGalaxies();
     pageActions.openCreateModal();
 
-    const galaxyProps = {
+    const galaxyProps: Galaxy = {
       name: 'AAsd-99',
       real: 'true',
       constellation: 'Maia Borealis',
@@ -60,6 +61,7 @@ describe('Test sort, filter and add on Creatures', () => {
 
     planet.creatures.createCreature(creatureProps);
     planet.creatures.createCreature(creature2Props);
+    cy.wait(500);
   });
 
   it('Test sort and filter on list aggregations', () => {
@@ -90,7 +92,7 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     for (let index = 0; index < 25; index++) {
-      const creatureObj = { name: `Creature${(index + 3).toString()}` };
+      const creatureObj: Creature = { name: `Creature${(index + 3).toString()}`, id: index + 7 };
       planet.creatures.createCreature(creatureObj);
     }
 

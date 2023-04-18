@@ -3,13 +3,14 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
+import { Galaxy } from '../support/Interfaces';
 
 describe('Test galaxy matters values and actions', () => {
-  let application;
-  let page;
-  let pageAction;
-  let galaxy;
-  let createGalaxyModal;
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let pageAction: HeaderPO;
+  let galaxy: GalaxyViewPagePO;
+  let createGalaxyModal: CreateGalaxyModal;
 
   before(() => {
     application = new ApplicationPO();
@@ -125,7 +126,7 @@ describe('Test galaxy matters values and actions', () => {
     cy.wait(500);
     pageAction.openCreateModal();
 
-    const galaxyProps = {
+    const galaxyProps: Galaxy = {
       name: 'AAsd-99',
       real: 'true',
       constellation: 'Maia Borealis',
@@ -142,8 +143,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matters.addToListOfMatters(3);
 
     galaxy.matters.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 23);
+      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
     galaxy.matters.removeFromListOfMatters(0);
     cy.go('back');

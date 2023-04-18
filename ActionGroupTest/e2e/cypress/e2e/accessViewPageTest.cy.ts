@@ -4,14 +4,16 @@ import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { PlanetPagePO } from '../support/PlanetPagePO';
+import { Galaxy } from '../support/Interfaces';
+
 
 describe('Test GalaxyViewPage values and edited values', () => {
-  let application;
-  let page;
-  let pageActions;
-  let galaxy;
-  let createGalaxyModal;
-  let planet;
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let pageActions: HeaderPO;
+  let galaxy: GalaxyViewPagePO;
+  let createGalaxyModal: CreateGalaxyModal;
+  let planet: PlanetPagePO;
 
   before(() => {
     application = new ApplicationPO();
@@ -42,7 +44,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
 
     pageActions.openCreateModal();
 
-    const galaxyProps = {
+    const galaxyProps: Galaxy = {
       name: 'AAsD-99',
       real: 'true',
       constellation: 'Maia Borealis',

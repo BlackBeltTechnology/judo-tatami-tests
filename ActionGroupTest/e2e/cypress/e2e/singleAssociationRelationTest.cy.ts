@@ -3,9 +3,9 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { CreaturePagePO } from '../support/CreaturesPagePO';
 
 describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
-  let application;
-  let page;
-  let creatures;
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let creatures: CreaturePagePO;
 
   before(() => {
     application = new ApplicationPO();

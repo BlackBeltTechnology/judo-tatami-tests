@@ -1,7 +1,7 @@
-require("dotenv").config()
-const { defineConfig } = require("cypress");
+require("dotenv").config();
+import { defineConfig } from 'cypress';
 
-module.exports = defineConfig({
+export default defineConfig({
   viewportWidth: 1920,
   viewportHeight: 1080,
   e2e: {

@@ -3,13 +3,14 @@ import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { HeaderPO } from '../support/HeaderPO';
+import { Galaxy } from '../support/Interfaces';
 
 describe('Edit astronomer', () => {
-  let application;
-  let page;
-  let pageActions;
-  let galaxy;
-  let createGalaxyModal;
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let pageActions: HeaderPO;
+  let galaxy: GalaxyViewPagePO;
+  let createGalaxyModal: CreateGalaxyModal;
 
   before(() => {
     application = new ApplicationPO();
@@ -23,10 +24,10 @@ describe('Edit astronomer', () => {
     application.visitGodGalaxies();
 
     pageActions.openCreateModal();
-    const galaxyProps = {
+    const galaxyProps: Galaxy = {
       name: 'AAsd-99',
       constellation: 'Maia Borealis',
-      astronomerName: 'Max TengMark',
+      astronomerName: 'Max Tegmark',
     };
 
     createGalaxyModal.createGalaxy(galaxyProps);

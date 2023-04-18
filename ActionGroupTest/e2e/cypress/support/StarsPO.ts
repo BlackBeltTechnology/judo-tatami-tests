@@ -1,3 +1,5 @@
+import { Planet } from "./Interfaces";
+
 export class StarsPO {
   openCreatePlanetModal() {
     cy.get(
@@ -5,8 +7,10 @@ export class StarsPO {
     ).click();
   }
 
-  createPlanet(planet) {
-    cy.get('#TextInputActionGroupTestGodActionGroupTestViewStarPlanetsCreateDefaultFormName').type(planet.name);
+  createPlanet(planet: Planet) {
+    if(planet.name != undefined && planet.name != '') {
+      cy.get('#TextInputActionGroupTestGodActionGroupTestViewStarPlanetsCreateDefaultFormName').type(planet.name);
+    }
     cy.get(
       '#CreateActionActionGroupTestGodActionGroupTestViewGalaxyStarsViewActionGroupTestGodActionGroupTestViewStarPlanetsTableCreate-action-form-action-create',
     ).click();

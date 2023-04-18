@@ -1,3 +1,5 @@
+import { Creature } from "./Interfaces";
+
 export class PlanetPagePO {
   creatures = new Creatures();
 
@@ -51,20 +53,20 @@ export class Creatures {
     return cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName');
   }
 
-  createCreature(creatureProps) {
+  createCreature(creatureProps: Creature) {
     cy.get(
       '#ButtonActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroupActionGroupCreateCreature',
     ).click();
-    if (creatureProps.name != '' && creatureProps.name != null) {
+    if (creatureProps.name != '' && creatureProps.name != undefined) {
       cy.get('#TextInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormName')
         .clear()
         .type(creatureProps.name);
     }
 
-    if (creatureProps.id != null) {
+    if (creatureProps.id != undefined) {
       cy.get('#NumericInputActionGroupTestGodActionGroupTestViewPlanetCreateCreatureInputDefaultFormId')
         .type('{selectall}')
-        .type(creatureProps.id);
+        .type(creatureProps.id.toString());
     }
 
     cy.get(
@@ -82,7 +84,7 @@ export class Creatures {
     cy.get('.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-sizeSmall.css-lawd66:nth(0)').click();
   }
 
-  setRowPerPage(value) {
+  setRowPerPage(value: number) {
     cy.get('#\\:r2j\\:').click();
     cy.get(`li.css-kl6k1z[data-value="${value}"]`).click();
   }

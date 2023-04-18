@@ -1,15 +1,16 @@
 import { ApplicationPO } from '../support/ApplicationPO';
 import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
 import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
+import { Galaxy } from '../support/Interfaces';
 import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
 import { HeaderPO } from '../support/HeaderPO';
 
 describe('Test create galaxy modal', () => {
-  let application;
-  let page;
-  let pageActions;
-  let createGalaxyModal;
-  let galaxy;
+  let application: ApplicationPO;
+  let page: GalaxiesPagePO;
+  let pageActions: HeaderPO;
+  let createGalaxyModal: CreateGalaxyModal;
+  let galaxy: GalaxyViewPagePO;
 
   before(() => {
     application = new ApplicationPO();
@@ -50,7 +51,7 @@ describe('Test create galaxy modal', () => {
 
     // Set galaxy attributes and clcik on create
 
-    const galaxyProps = {
+    const galaxyProps: Galaxy = {
       name: 'AsD-99',
       real: 'true',
       constellation: 'Maia Borealis',

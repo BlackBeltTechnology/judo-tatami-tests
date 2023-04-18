@@ -16,29 +16,29 @@ export class GalaxiesPagePO {
     );
   }
 
-  getCellContentForRow(element, columnName) {
+  getCellContentForRow(element: any, columnName: string) {
     return cy.wrap(element).find(`div.MuiDataGrid-cell[data-field="${columnName}"] div.MuiDataGrid-cellContent`);
   }
 
-  getSortBy(columnName) {
+  getSortBy(columnName: string) {
     return cy.get(
       `#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`,
     );
   }
 
-  openGalaxy(name) {
+  openGalaxy(name: string) {
     cy.get('.MuiDataGrid-cellContent').contains(`${name}`).click();
   }
 }
 
 export class GalaxiesPageFilter {
-  nameInputFields = {
+  nameInputFields: {[key:string]: string} = {
     like: '#\\:r1b\\:',
     equal: '#\\:r1q\\:',
     notEqual: '#\\:r29\\:',
   };
 
-  magnitudeInputFields = {
+  magnitudeInputFields: {[key:string]: string} = {
     equal: '#\\:r2o\\:',
     lessThan: '#\\:r37\\:',
     greaterThan: '#\\:r3m\\:',
@@ -52,7 +52,7 @@ export class GalaxiesPageFilter {
     ).click();
   }
 
-  filterName(value, comparison) {
+  filterName(value: string, comparison: string) {
     cy.get(
       '#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown',
     ).click();
@@ -62,7 +62,7 @@ export class GalaxiesPageFilter {
     cy.get(this.nameInputFields[comparison]).clear().type(value);
   }
 
-  filterMagnitude(value, comparison) {
+  filterMagnitude(value: number, comparison: string) {
     cy.get(
       '#FilterActionActionGroupTestGodActionGroupTestGodGalaxiesTableActionGroupTestGodActionGroupTestGodGalaxiesPageFilter-filter-dropdown',
     ).click();
@@ -71,7 +71,7 @@ export class GalaxiesPageFilter {
       '#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator',
     ).click();
     cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
-    cy.get(this.magnitudeInputFields[comparison]).clear().type(value);
+    cy.get(this.magnitudeInputFields[comparison]).clear().type(value.toString());
   }
 
   clearName() {
