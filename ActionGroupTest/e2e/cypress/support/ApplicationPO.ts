@@ -18,11 +18,11 @@ export class ApplicationPO {
     return cy.get('#application-navigator div.MuiButtonBase-root.MuiListItemButton-root');
   }
 
-  getMenuItemIconFor(element) {
+  getMenuItemIconFor(element: HTMLElement) {
     return cy.wrap(element).find('span.mdi');
   }
 
-  getMenuItemLabelFor(element) {
+  getMenuItemLabelFor(element: HTMLElement) {
     return cy.wrap(element).find('span.MuiTypography-root');
   }
 
@@ -36,5 +36,9 @@ export class ApplicationPO {
 
   visitGodCreatures() {
     return cy.visit('/#/god/creatures/table');
+  }
+
+  confirmDelete() {
+    cy.get('#row-delete-action-action-confirm').click();
   }
 }
