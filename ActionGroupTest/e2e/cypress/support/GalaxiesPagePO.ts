@@ -9,12 +9,12 @@ export class GalaxiesPagePO {
   }
 
   getPageActions() {
-    return cy.get('#page-layout-container div.css-11hlwqc:nth-child(1) > .MuiGrid-item button');
+    return cy.get('.page-action button');
   }
 
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid .table-row',
     );
   }
 
@@ -60,7 +60,7 @@ export class GalaxiesPageFilter {
     ).click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter').click();
     cy.get('#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-operator').click();
-    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(`.filter-operation-item[data-value="${comparison}"]`).click();
     cy.get(this.nameInputFields[comparison]).clear().type(value);
   }
 
@@ -72,13 +72,13 @@ export class GalaxiesPageFilter {
     cy.get(
       '#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableMagnitudeFilter-operator',
     ).click();
-    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(`.filter-operation-item[data-value="${comparison}"]`).click();
     cy.get(this.magnitudeInputFields[comparison]).clear().type(value.toString());
   }
 
   clearName() {
     cy.get(
-      '#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-close .mdi-close',
+      '#FilterActionGroupTestGodActionGroupTestGodGalaxiesTableDefaultGalaxiesTableNameFilter-close',
     ).click();
   }
 

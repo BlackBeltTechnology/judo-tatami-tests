@@ -15,19 +15,20 @@ export class ApplicationPO {
   }
 
   getMenuItems() {
-    return cy.get('#application-navigator div.MuiButtonBase-root.MuiListItemButton-root');
+    return cy.get('#application-navigator div.navigation-item');
   }
 
+  //TODO: create classname for MdiIcon
   getMenuItemIconFor(element: HTMLElement) {
     return cy.wrap(element).find('span.mdi');
   }
 
   getMenuItemLabelFor(element: HTMLElement) {
-    return cy.wrap(element).find('span.MuiTypography-root');
+    return cy.wrap(element).find('span.navigation-item-label');
   }
 
   getGalaxiesMenuItem() {
-    return cy.get('#application-navigator .MuiListItemButton-root:nth-child(1)');
+    return cy.get('#NavigationItemActionGroupTestGodActionGroupTestGodNavigationControllerActionGroupTestGodGalaxiesNavigationItem');
   }
 
   visitGodGalaxies() {

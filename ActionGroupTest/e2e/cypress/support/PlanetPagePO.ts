@@ -5,7 +5,7 @@ export class PlanetPagePO {
 
   getRows() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .table-row',
     );
   }
 
@@ -76,7 +76,7 @@ export class Creatures {
 
   getRowsOfCreatures() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .table-row',
     );
   }
 

@@ -1,11 +1,6 @@
 import { Galaxy } from "./Interfaces";
 
 export class CreateGalaxyModal {
-  defaultValues() {
-    return cy.get(
-      '.MuiInputBase-root.MuiFilledInput-root.MuiFilledInput-underline.MuiInputBase-colorSecondary.MuiInputBase-fullWidth.MuiInputBase-formControl.MuiInputBase-adornedStart.css-trsve input',
-    );
-  }
 
   nameDefaultValue() {
     return cy.get('#TextInputActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormName');
@@ -86,6 +81,6 @@ export class CreateGalaxyModal {
   }
 
   closeErrorsSnackBar() {
-    cy.get('.css-1t674zn').click();
+    cy.get('.close-error-snackbar').click();
   }
 }
