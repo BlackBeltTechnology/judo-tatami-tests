@@ -38,7 +38,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'darkMatter').should('have.text', 30);
       page.getCellContentForRow(items[0], 'intergalacticDust').should('have.text', '');
       page.getCellContentForRow(items[0], 'interstellarMedium').should('have.text', '');
-      page.getCellContentForRow(items[0], 'discovered').should('have.text', '12/31/1969, 23:00:00');
+      page.getCellContentForRow(items[0], 'discovered').should('have.text', '04/30/1969, 19:00:00');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
       page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
     });
@@ -202,7 +202,7 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(2);
+      expect(items.length).to.equal(3);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'BI-62');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Choloepus Occidentalis');
