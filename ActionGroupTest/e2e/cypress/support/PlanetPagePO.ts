@@ -5,7 +5,7 @@ export class PlanetPagePO {
 
   getRows() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .table-row',
+      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .data-grid-row',
     );
   }
 
@@ -76,7 +76,7 @@ export class Creatures {
 
   getRowsOfCreatures() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .table-row',
+      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .data-grid-row',
     );
   }
 

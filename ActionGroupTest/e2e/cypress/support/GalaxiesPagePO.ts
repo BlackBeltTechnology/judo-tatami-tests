@@ -14,7 +14,7 @@ export class GalaxiesPagePO {
 
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.table-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.data-grid-row',
     );
   }
 

@@ -202,7 +202,7 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(2);
+      expect(items.length).to.equal(3);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'BI-62');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Choloepus Occidentalis');

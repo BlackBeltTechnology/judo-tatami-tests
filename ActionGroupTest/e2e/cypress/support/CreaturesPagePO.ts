@@ -1,7 +1,7 @@
 export class CreaturePagePO {
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestGodCreaturesTable-data-grid .table-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestGodCreaturesTable-data-grid .data-grid-row',
     );
   }
 

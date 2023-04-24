@@ -18,7 +18,6 @@ export class ApplicationPO {
     return cy.get('#application-navigator div.navigation-item');
   }
 
-  //TODO: create classname for MdiIcon
   getMenuItemIconFor(element: HTMLElement) {
     return cy.wrap(element).find('div.navigation-item-icon > span');
   }

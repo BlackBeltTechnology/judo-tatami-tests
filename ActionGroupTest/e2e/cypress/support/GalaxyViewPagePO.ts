@@ -168,7 +168,7 @@ export class GalaxyMatters {
 
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid .table-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid .data-grid-row',
     );
   }
 
@@ -244,7 +244,7 @@ export class GalaxyStars {
 
   getStarsRows() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars .table-row',
+      '#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars .data-grid-row',
     );
   }
 
