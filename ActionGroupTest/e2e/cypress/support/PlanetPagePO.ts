@@ -5,7 +5,7 @@ export class PlanetPagePO {
 
   getRows() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#TableActionGroupTestGodActionGroupTestViewGalaxyStarsViewDefaultViewPlanetsLabelWrapperPlanets .data-grid-row',
     );
   }
 
@@ -76,24 +76,24 @@ export class Creatures {
 
   getRowsOfCreatures() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures .data-grid-row',
     );
   }
 
   sortByName() {
-    cy.get('.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-sizeSmall.css-lawd66:nth(0)').click();
+    cy.get('#TableActionGroupTestGodActionGroupTestViewStarPlanetsViewDefaultViewGroup2RightCreaturesLabelWrapperCreatures div.data-grid-column-header[data-field="name"]').click();
   }
 
   setRowPerPage(value: number) {
     cy.get('#\\:r2j\\:').click();
-    cy.get(`li.css-kl6k1z[data-value="${value}"]`).click();
+    cy.get(`ul > li[data-value="${value}"]`).click();
   }
 
   pageBackward() {
-    cy.get('.css-junwmw:nth(0)').click();
+    cy.get('button > svg[data-testid="KeyboardArrowLeftIcon"]').click();
   }
 
   pageForward() {
-    cy.get('.css-junwmw:nth(1)').click();
+    cy.get('button > svg[data-testid="KeyboardArrowRightIcon"]').click();
   }
 }
