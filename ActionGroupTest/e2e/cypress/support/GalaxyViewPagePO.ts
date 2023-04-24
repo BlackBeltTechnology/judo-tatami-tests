@@ -141,7 +141,7 @@ export class GalaxyMatters {
 
   sortGalaxyMattersBy(columnName: string) {
     return cy.get(
-      `#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`,
+      `#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid div.data-grid-column-header[data-field="${columnName}"]`,
     );
   }
 
@@ -168,7 +168,7 @@ export class GalaxyMatters {
 
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestViewGalaxyMatterTable-data-grid .table-row',
     );
   }
 
@@ -201,7 +201,7 @@ export class GalaxyMatters {
     cy.get(
       '#FilterActionGroupTestGodActionGroupTestViewGalaxyMatterTableDefaultMatterTableMassFilter-operator',
     ).click();
-    cy.get(`li.MuiButtonBase-root.MuiMenuItem-root[data-value="${comparison}"]`).click();
+    cy.get(`.filter-operation-item[data-value="${comparison}"]`).click();
     cy.get(this.massInputFields[comparison]).clear().type(value.toString());
   }
 }
@@ -217,9 +217,13 @@ export class GalaxyDiscoverer {
 
     if(astronomer.dateOfBirth && astronomer.dateOfBirth !== '') {
       const day: number = Number(astronomer.dateOfBirth.split('/')[1]);
-      cy.get('.css-14k1zpi').click();
-      cy.get(`.css-6afq4i:nth(${day - 1})`).click();
+      cy.get('div.relation-page-data button').click();
+      cy.get(`button:nth(${day + 8})`).click();
     }
+  }
+
+  clickOnEditAstronomer() {
+    cy.get('.astronomer-edit').click();
   }
 
   getAstronomerName() {
@@ -240,7 +244,7 @@ export class GalaxyStars {
 
   getStarsRows() {
     return cy.get(
-      '#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars .MuiDataGrid-virtualScrollerRenderZone > .MuiDataGrid-row',
+      '#TableActionGroupTestGodActionGroupTestGodGalaxiesViewDefaultViewGroupGroupLabelWrapperGroupStarsLabelWrapperStars .table-row',
     );
   }
 

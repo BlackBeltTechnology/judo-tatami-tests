@@ -57,6 +57,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     createGalaxyModal.createGalaxy(galaxyProps);
     cy.wait(500);
     application.visitGodGalaxies();
+    cy.wait(1000);
 
     page.openGalaxy('AAsD-99');
 
