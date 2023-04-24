@@ -37,7 +37,7 @@ export class CreateGalaxyModal {
 
     if (galaxyProps.real !== undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormReal').click();
-      cy.get(`li.css-1ia0ikd[data-value="${galaxyProps.real}"]`).click();
+      cy.get(`li.switch-menu-item[data-value="${galaxyProps.real}"]`).click();
     }
 
     if (galaxyProps.constellation !== '' && galaxyProps.constellation) {
@@ -48,7 +48,7 @@ export class CreateGalaxyModal {
 
     if (galaxyProps.nakedEye !== undefined) {
       cy.get('#SwitchActionGroupTestGodActionGroupTestGodGalaxiesCreateDefaultFormNakedEye').click();
-      cy.get(`.css-1rv5ekw li[data-value="${galaxyProps.nakedEye}"]`).click();
+      cy.get(`li.switch-menu-item[data-value="${galaxyProps.nakedEye}"]`).click();
     }
 
     if (galaxyProps.magnitude !== undefined) {

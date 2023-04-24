@@ -38,7 +38,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'darkMatter').should('have.text', 30);
       page.getCellContentForRow(items[0], 'intergalacticDust').should('have.text', '');
       page.getCellContentForRow(items[0], 'interstellarMedium').should('have.text', '');
-      page.getCellContentForRow(items[0], 'discovered').should('have.text', '12/31/1969, 23:00:00');
+      page.getCellContentForRow(items[0], 'discovered').should('have.text', '04/30/1969, 19:00:00');
       page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
       page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
     });

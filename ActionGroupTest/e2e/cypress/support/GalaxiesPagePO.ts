@@ -14,22 +14,22 @@ export class GalaxiesPagePO {
 
   getRows() {
     return cy.get(
-      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid .table-row',
+      '#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.table-row',
     );
   }
 
   getCellContentForRow(element: HTMLElement, columnName: string) {
-    return cy.wrap(element).find(`div.MuiDataGrid-cell[data-field="${columnName}"] div.MuiDataGrid-cellContent`);
+    return cy.wrap(element).find(` > div[data-field="${columnName}"] div`);
   }
 
   getSortBy(columnName: string) {
     return cy.get(
-      `#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.MuiDataGrid-columnHeader[data-field="${columnName}"]`,
+      `#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.data-grid-column-header[data-field="${columnName}"]`,
     );
   }
 
   openGalaxy(name: string) {
-    cy.get('.MuiDataGrid-cellContent').contains(`${name}`).click();
+    cy.get('.data-grid-cell').contains(`${name}`).click();
   }
 }
 
