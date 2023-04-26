@@ -35,7 +35,7 @@ describe('Edit astronomer', () => {
     cy.wait(500);
     galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
     galaxy.data.getAstronomer().should('have.value', 'Max TegMark - 1950-01-10');
-    cy.get('.css-1t674zn:nth(0)').click();
+    galaxy.discoverer.clickOnEditAstronomer();
     cy.wait(1000);  
     
     const astronomerProps = {name: 'Max TegMark Edited', dateOfBirth: '01/08/1950'};
@@ -47,7 +47,7 @@ describe('Edit astronomer', () => {
     galaxy.data.getAstronomer().should('have.value', 'Max TegMark Edited - 1950-01-08');
 
     const restoreAstronomerProps = {name: 'Max TegMark', dateOfBirth: '01/10/1950'};
-    cy.get('.css-1t674zn:nth(0)').click();
+    galaxy.discoverer.clickOnEditAstronomer();
     cy.wait(1000);
     galaxy.discoverer.editAstronomer(restoreAstronomerProps);
     pageActions.save();

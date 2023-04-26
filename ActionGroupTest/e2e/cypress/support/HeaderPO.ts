@@ -12,6 +12,6 @@ export class HeaderPO {
   }
 
   pageBack() {
-    cy.get('.mdi-arrow-left').click();
+    cy.get('#navigate-back-button').click();
   }
 }
