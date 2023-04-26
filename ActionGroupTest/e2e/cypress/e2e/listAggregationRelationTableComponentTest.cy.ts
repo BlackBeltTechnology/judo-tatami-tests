@@ -116,7 +116,7 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     planet.clickOnDestroyLife();
-    cy.go('back');
+    pageActions.pageBack();
     pageActions.delete();
     application.confirmDelete();
     pageActions.delete();
