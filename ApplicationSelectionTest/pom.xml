@@ -237,6 +237,9 @@
                                         <ignoreOpenAPI>true</ignoreOpenAPI>
                                         <validateModels>false</validateModels>
 
+                                        <judoMetaPsmVersion>${judo-meta-psm-version}</judoMetaPsmVersion>
+                                        <judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+
                                         <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
                                         <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
                                         <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
@@ -249,15 +252,10 @@
                                         <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
                                         <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
-                                        <judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
-
-                                        <judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
                                         <judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
-
-
-                                        <overrideDirectory>${overrideDirectory}</overrideDirectory>
-                                        <frontendType>react</frontendType>
-
+                                        <judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+                                        <judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+                                        <frontendType>${frontendType}</frontendType>
                                     </templateParameters>
                                 </configuration>
                             </execution>

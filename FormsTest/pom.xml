@@ -224,42 +224,38 @@
 		                                ${basedir}/model/${project.artifactId}.model
 		                            </esm>
 		                            <destination>${basedir}/application</destination>
-		                            <templateParameters>
-		                                <groupId>${project.groupId}</groupId>
-		                                <projectPostfix>-application</projectPostfix>
-		                                <version>${project.version}</version>
-		
-		                                <modelGroupId>${project.groupId}</modelGroupId>
-		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
-		                                <modelVersion>${project.version}</modelVersion>
-		
-		                                <sqlDialects>${sqlDialects}</sqlDialects>
-		                                <ignoreOpenAPI>true</ignoreOpenAPI>
-		                                <validateModels>false</validateModels>
-		
-		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
-		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
-		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
-		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
-		                                <mapperVersion>${mapper-version}</mapperVersion>
-		
-		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
-		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
-		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
-		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
-		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+									<templateParameters>
+										<groupId>${project.groupId}</groupId>
+										<projectPostfix>-application</projectPostfix>
+										<version>${project.version}</version>
 
+										<modelGroupId>${project.groupId}</modelGroupId>
+										<modelArtifactId>${project.artifactId}</modelArtifactId>
+										<modelVersion>${project.version}</modelVersion>
+
+										<sqlDialects>${sqlDialects}</sqlDialects>
+										<ignoreOpenAPI>true</ignoreOpenAPI>
+										<validateModels>false</validateModels>
+
+										<judoMetaPsmVersion>${judo-meta-psm-version}</judoMetaPsmVersion>
 										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
-										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+
+										<structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
+										<judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
+										<judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
+										<judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
+										<mapperVersion>${mapper-version}</mapperVersion>
+
+										<judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
+										<judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
+										<judoServicesVersion>${judo-services-version}</judoServicesVersion>
+										<judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+										<judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
 										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
-
-
-
-										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										<frontendType>react</frontendType>
-
+										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+										<judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+										<frontendType>${frontendType}</frontendType>
 									</templateParameters>
 		                        </configuration>
 		                    </execution>

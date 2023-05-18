@@ -223,38 +223,38 @@
 		                                ${basedir}/model/${project.artifactId}.model
 		                            </esm>
 		                            <destination>${basedir}/application</destination>
-		                            <templateParameters>
-		                                <groupId>${project.groupId}</groupId>
-		                                <projectPostfix>-application</projectPostfix>
-		                                <version>${project.version}</version>
+									<templateParameters>
+										<groupId>${project.groupId}</groupId>
+										<projectPostfix>-application</projectPostfix>
+										<version>${project.version}</version>
 
-		                                <modelGroupId>${project.groupId}</modelGroupId>
-		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
-		                                <modelVersion>${project.version}</modelVersion>
+										<modelGroupId>${project.groupId}</modelGroupId>
+										<modelArtifactId>${project.artifactId}</modelArtifactId>
+										<modelVersion>${project.version}</modelVersion>
 
-		                                <sqlDialects>${sqlDialects}</sqlDialects>
-		                                <ignoreOpenAPI>true</ignoreOpenAPI>
-		                                <validateModels>false</validateModels>
+										<sqlDialects>${sqlDialects}</sqlDialects>
+										<ignoreOpenAPI>true</ignoreOpenAPI>
+										<validateModels>false</validateModels>
 
-		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
-		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
-		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
-		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
-		                                <mapperVersion>${mapper-version}</mapperVersion>
-
-		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
-		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
-		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
-		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
-		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
-
+										<judoMetaPsmVersion>${judo-meta-psm-version}</judoMetaPsmVersion>
 										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
 
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
-										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
+										<structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
+										<judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
+										<judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
+										<judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
+										<mapperVersion>${mapper-version}</mapperVersion>
 
-										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										<frontendType>react</frontendType>
+										<judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
+										<judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
+										<judoServicesVersion>${judo-services-version}</judoServicesVersion>
+										<judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+										<judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
+										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
+										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+										<judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+										<frontendType>${frontendType}</frontendType>
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
