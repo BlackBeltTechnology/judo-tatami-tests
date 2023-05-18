@@ -144,7 +144,6 @@
                                     <ignorePsm2Asm>false</ignorePsm2Asm>
                                     <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
                                     <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
                                     <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
@@ -238,7 +237,6 @@
                                         <ignoreOpenAPI>true</ignoreOpenAPI>
                                         <validateModels>false</validateModels>
 
-                                        <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
                                         <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
                                         <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
                                         <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
@@ -252,12 +250,11 @@
                                         <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
                                         <judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
-                                        <judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
 
                                         <judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
                                         <judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
 
-                                        <flutterHome>${flutterHome}</flutterHome>
+
                                         <overrideDirectory>${overrideDirectory}</overrideDirectory>
                                         <frontendType>react</frontendType>
 

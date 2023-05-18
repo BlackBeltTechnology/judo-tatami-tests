@@ -144,7 +144,6 @@
 									<ignorePsm2Asm>false</ignorePsm2Asm>
 									<ignoreAsm2Openapi>true</ignoreAsm2Openapi>
 									<ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-									<ignoreAsm2sdk>true</ignoreAsm2sdk>
 									<ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
 									<ignoreAsm2Script>true</ignoreAsm2Script>
 									<dialectList>${sqlDialects}</dialectList>
@@ -256,8 +255,7 @@
 										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
 
 
-										<flutterHome>${flutterHome}</flutterHome>
-										<overrideDirectory>${overrideDirectory}</overrideDirectory>
+																				<overrideDirectory>${overrideDirectory}</overrideDirectory>
 										<frontendType>react</frontendType>
 
 									</templateParameters>
