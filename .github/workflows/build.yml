@@ -34,6 +34,7 @@ jobs:
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: 🛠 Install maven daemon
+        id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
       - name: 🛠️ Set up JDK 17
