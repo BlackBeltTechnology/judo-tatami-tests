@@ -33,6 +33,9 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
