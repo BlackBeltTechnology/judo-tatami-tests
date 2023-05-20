@@ -33,7 +33,7 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - id: 🛠Install maven daemon
+      - name: 🛠 Install maven daemon
         uses: ./.github/actions/install-mvnd
 
       - name: 🛠️ Set up JDK 17
