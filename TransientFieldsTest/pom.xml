@@ -11,36 +11,8 @@
     <artifactId>TransientFieldsTest</artifactId>
     <packaging>jar</packaging>
     <name>TransientFieldsTest</name>
-
-    <properties>
-		<sqlDialects>hsqldb</sqlDialects>
-    </properties>
-
 	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.1.0</version>
-				<executions>
-					<execution>
-						<id>copy-model-resources</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>copy-resources</goal>
-						</goals>
-						<configuration>
-							<outputDirectory>${basedir}/target/classes/model</outputDirectory>
-							<resources>
-								<resource>
-									<directory>model</directory>
-									<filtering>false</filtering>
-								</resource>
-							</resources>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
+
 		<pluginManagement>
 			<plugins>
 				<plugin>
@@ -199,8 +171,6 @@
 					<name>generateProject</name>
 				</property>
 			</activation>
-
-
 		    <build>
 		        <plugins>
 		            <plugin>

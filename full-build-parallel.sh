@@ -1,15 +1,37 @@
 #!/bin/bash
 set -e
 
+MVND_OPTS=$(cat << EOF
+-Dmvnd.threads=4
+-V
+-Dhttp.keepAlive=false
+-Dmaven.wagon.http.pool=false
+-Dmaven.wagon.httpconnectionManager.ttlSeconds=120
+--no-transfer-progress
+--color always
+--fail-fast
+-e
+EOF
+)
+
+echo "Stop mvnd..."
+mvnd --stop
+
+mvnd $MVND_OPTS clean -DgenerateProject -DskipTestsDist -DskipApplicationModules -DvalidateChecksum=false
+mvnd $MVND_OPTS clean -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DvalidateChecksum=false
+mvnd $MVND_OPTS clean -DskipModelModules -DskipApplicationModules -DvalidateChecksum=false
+
+[ -d target ] || mkdir target
+
+
 echo "Generate project source codes and make model project build..."
-mvnd -l target/build.log -Dmvnd.threads=4 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e clean install -DgenerateProject -DskipTestsDist -DskipApplicationModules -DforceClean
+mvnd -l target/generate.log $MVND_OPTS install -DgenerateProject -DskipTestsDist -DskipApplicationModules -DvalidateChecksum=false
 
 echo "Execute backend and frontend model transformation and backend custom application compilation..."
-mvnd -l target/build.log -Dmvnd.threads=4 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e clean -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact
-mvnd -l target/build.log -Dmvnd.threads=4 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e install -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact
+mvnd -l target/transformation.log $MVND_OPTS install -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DvalidateChecksum=false
 
 echo "Execute frontend flutter application compilation..."
-mvnd -l target/build.log -Dmvnd.threads=4 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e install -DskipModel -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipFrontendModel
+mvnd -l target/build.log $MVND_OPTS install -DskipModel -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipFrontendModel -DvalidateChecksum=false
 
 echo "Create aggregated karaf..."
-mvnd -l target/build.log -Dmvnd.threads=4 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e clean install -DskipModelModules -DskipApplicationModules
+mvnd -l target/karaf.log $MVND_OPTS install -DskipModelModules -DskipApplicationModules -DvalidateChecksum=false

@@ -134,6 +134,54 @@ jobs:
               sha: context.sha
             })
 
+      - name: Clean project source codes and models
+        run: |-
+          mvnd --stop
+
+          ./mvnw -Dstyle.color=always \
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DgenerateProject \
+          -DskipTestsDist \
+          -DskipApplicationModules \
+          -DvalidateChecksum \
+          clean
+
+          ./mvnw -Dstyle.color=always \
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFlutter \
+          -DskipReact \
+          -DvalidateChecksum \
+          clean
+          
+          ./mvnw -Dstyle.color=always \          
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 3 \
+          -DskipModel \
+          -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFrontendModel \
+          -DvalidateChecksum \
+          clean
+
+
       - name: Generate project source codes and make model project build
         run: |-
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
@@ -144,7 +192,7 @@ jobs:
           -DgenerateProject \
           -DskipTestsDist \
           -DskipApplicationModules \
-          -DforceClean \
+          -DvalidateChecksum \
           deploy
 
       - name: Execute backend and frontend model transformation and backend custom application compilation
@@ -162,6 +210,7 @@ jobs:
           -DskipDocker \
           -DskipFlutter \
           -DskipReact \
+          -DvalidateChecksum \
           deploy
 
       - name: Execute frontend application compilation
@@ -179,6 +228,7 @@ jobs:
           -DskipSchema \
           -DskipDocker \
           -DskipFrontendModel \
+          -DvalidateChecksum \
           deploy
 
       - name:  Create aggregated karaf
@@ -188,6 +238,7 @@ jobs:
           -Psign-artifacts,release-judong \
           -DskipModelModules \
           -DskipApplicationModules \
+          -DvalidateChecksum \
           deploy
 
       - name: 🏗️ Build Changelog
