@@ -1,12 +1,16 @@
 package hu.blackbelt.judo.tatami.itests.operationfaulttest.operations;
 
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest._default_transferobjecttypes.chaos.Chaos;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.divisionbyzerobythorhammer.DivisionByZeroByThorHammer;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.divisionbyzerobythorhammer.DivisionByZeroByThorHammerException;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.entropy.Entropy;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.genesystype.GenesysType;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.magicwand.MagicWand;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.stackoverflowinbigbang.StackOverflowInBigBang;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.api.operationfaulttest.view.stackoverflowinbigbang.StackOverflowInBigBangException;
+import hu.blackbelt.judo.tatami.itests.operationfaulttest.operation.operationfaulttest._default_transferobjecttypes.chaos.CreateChaosForInstance;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.service.component.annotations.Component;
-
-import operation.operationfaulttest.Chaos.CreateChaosForInstance;
-
-import sdk.operationfaulttest._default_transferobjecttypes.Chaos;
-import sdk.operationfaulttest.view.*;
 
 import java.time.LocalDate;
 
@@ -15,8 +19,8 @@ import java.time.LocalDate;
 public class CreateChaosForInstanceImpl implements CreateChaosForInstance {
 
     public Entropy apply(Chaos _this, MagicWand input) throws
-            StackOverflowInBigBang.Exception,
-            DivisionByZeroByThorHammer.Exception {
+            StackOverflowInBigBangException,
+            DivisionByZeroByThorHammerException {
 
         log.info("Calling op");
 
@@ -31,13 +35,13 @@ public class CreateChaosForInstanceImpl implements CreateChaosForInstance {
                     .withTheDateOfGenesis(LocalDate.now())
                     .build();
 
-            throw new StackOverflowInBigBang.Exception(msg);
+            throw new StackOverflowInBigBangException(msg);
         } else if (input.getPerform() == GenesysType.DivisionByZeroByThorHammer) {
             DivisionByZeroByThorHammer msg = DivisionByZeroByThorHammer.builder()
                     .withKickBack("Test")
                     .build();
 
-            throw new DivisionByZeroByThorHammer.Exception(msg);
+            throw new DivisionByZeroByThorHammerException(msg);
         }
         return null;
     }
