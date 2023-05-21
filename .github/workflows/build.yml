@@ -136,7 +136,7 @@ jobs:
 
       - name: Clean project source codes and models
         run: |-
-          mvnd --stop
+          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
 
           ./mvnw -Dstyle.color=always \
           -B -Dstyle.color=always \
