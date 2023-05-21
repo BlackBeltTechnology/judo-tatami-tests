@@ -33,12 +33,18 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'zulu'
-
 
       - name: 🔢 Get the current PR number
         uses: jwalton/gh-find-current-pr@v1
@@ -100,7 +106,6 @@ jobs:
           echo "Building version: ${VERSION_NUMBER}"
           echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
-
       - name: 📌 Create version tag
         uses: actions/github-script@v6
         with:
@@ -129,24 +134,26 @@ jobs:
               sha: context.sha
             })
 
-      - name: Generate project source codes and make model project build
+      - name: Clean project source codes and models
         run: |-
-          ./mvnw -B -Dstyle.color=always \
+          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
+
+          ./mvnw -Dstyle.color=always \
+          -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 1C \
+          -T 4 \
           -DgenerateProject \
           -DskipTestsDist \
           -DskipApplicationModules \
-          -DforceClean \
-          deploy
+          -DvalidateChecksum \
+          clean
 
-      - name: Execute backend and frontend model transformation and backend custom application compilation
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
+          ./mvnw -Dstyle.color=always \
+          -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 1C \
+          -T 4 \
           -DskipKaraf \
           -DskipModelModules \
           -DskipTestsDist \
@@ -155,14 +162,14 @@ jobs:
           -DskipDocker \
           -DskipFlutter \
           -DskipReact \
-          deploy
-
-      - name: Execute frontend flutter application compilation
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
+          -DvalidateChecksum \
+          clean
+          
+          ./mvnw -Dstyle.color=always \          
+          -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 1C \
+          -T 3 \
           -DskipModel \
           -DskipKaraf \
           -DskipModelModules \
@@ -171,15 +178,67 @@ jobs:
           -DskipSchema \
           -DskipDocker \
           -DskipFrontendModel \
+          -DvalidateChecksum \
+          clean
+
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DgenerateProject \
+          -DskipTestsDist \
+          -DskipApplicationModules \
+          -DvalidateChecksum \
+          deploy
+
+      - name: Execute backend and frontend model transformation and backend custom application compilation
+        run: |-
+          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFlutter \
+          -DskipReact \
+          -DvalidateChecksum \
+          deploy
+
+      - name: Execute frontend application compilation
+        run: |-
+          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
+          -B -Dstyle.color=always \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 3 \
+          -DskipModel \
+          -DskipKaraf \
+          -DskipModelModules \
+          -DskipTestsDist \
+          -DskipKaraf \
+          -DskipSchema \
+          -DskipDocker \
+          -DskipFrontendModel \
+          -DvalidateChecksum \
           deploy
 
       - name:  Create aggregated karaf
         run: |-
-          ./mvnw -B -Dstyle.color=always \
+          ./mvnw -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -DskipModelModules \
           -DskipApplicationModules \
+          -DvalidateChecksum \
           deploy
 
       - name: 🏗️ Build Changelog
