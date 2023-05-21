@@ -149,39 +149,6 @@ jobs:
           -DvalidateChecksum \
           clean
 
-          ./mvnw -Dstyle.color=always \
-          -B -Dstyle.color=always \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          -DskipKaraf \
-          -DskipModelModules \
-          -DskipTestsDist \
-          -DskipKaraf \
-          -DskipSchema \
-          -DskipDocker \
-          -DskipFlutter \
-          -DskipReact \
-          -DvalidateChecksum \
-          clean
-          
-          ./mvnw -Dstyle.color=always \          
-          -B -Dstyle.color=always \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 3 \
-          -DskipModel \
-          -DskipKaraf \
-          -DskipModelModules \
-          -DskipTestsDist \
-          -DskipKaraf \
-          -DskipSchema \
-          -DskipDocker \
-          -DskipFrontendModel \
-          -DvalidateChecksum \
-          clean
-
-
       - name: Generate project source codes and make model project build
         run: |-
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
