@@ -164,13 +164,13 @@ jobs:
           -DskipReact \
           deploy
 
-      - name: Execute frontend flutter application compilation
+      - name: Execute frontend application compilation
         run: |-
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
           -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 4 \
+          -T 3 \
           -DskipModel \
           -DskipKaraf \
           -DskipModelModules \
@@ -183,8 +183,7 @@ jobs:
 
       - name:  Create aggregated karaf
         run: |-
-          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd -Dmvnd.threads=2 -V -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 --no-transfer-progress -e \
-          -B -Dstyle.color=always \
+          ./mvnw -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -DskipModelModules \
