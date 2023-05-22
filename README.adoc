@@ -247,35 +247,10 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
     <packaging>jar</packaging>
     <name>MODEL-NAME</name>
 
-    <properties>
-		<sqlDialects>hsqldb</sqlDialects>
-    </properties>
+
 
 	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.1.0</version>
-				<executions>
-					<execution>
-						<id>copy-model-resources</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>copy-resources</goal>
-						</goals>
-						<configuration>
-							<outputDirectory>${basedir}/target/classes/model</outputDirectory>
-							<resources>
-								<resource>
-									<directory>model</directory>
-									<filtering>false</filtering>
-								</resource>
-							</resources>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
+
 		<pluginManagement>
 			<plugins>
 				<plugin>
@@ -403,7 +378,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 				<plugins>
 					<plugin>
 						<artifactId>maven-clean-plugin</artifactId>
-						<version>3.1.0</version>
+						<version>3.2.0</version>
 						<executions>
 							<execution>
 								<id>clean-generated-application</id>
@@ -491,8 +466,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
 
 
-										<flutterHome>${flutterHome}</flutterHome>
-										<overrideDirectory>${overrideDirectory}</overrideDirectory>
+																				<overrideDirectory>${overrideDirectory}</overrideDirectory>
 										<frontendType>react</frontendType>
 									</templateParameters>
 		                        </configuration>
