@@ -186,7 +186,7 @@ jobs:
           -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
-          -T 3 \
+          -T 4 \
           -DskipModel \
           -DskipKaraf \
           -DskipModelModules \
