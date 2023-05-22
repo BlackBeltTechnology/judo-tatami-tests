@@ -139,7 +139,7 @@ jobs:
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
 
           ./mvnw -Dstyle.color=always \
-          -B
+          -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 4 \
@@ -152,7 +152,7 @@ jobs:
       - name: Generate project source codes and make model project build
         run: |-
           ./mvnw -Dstyle.color=always \
-          -B
+          -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 4 \
@@ -165,7 +165,7 @@ jobs:
       - name: Execute backend and frontend model transformation and backend custom application compilation
         run: |-
           ./mvnw -Dstyle.color=always \
-          -B -Dstyle.color=always \
+          -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 4 \
@@ -183,7 +183,7 @@ jobs:
       - name: Execute frontend application compilation
         run: |-
           ./mvnw -Dstyle.color=always \
-          -B
+          -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -T 3 \
@@ -201,7 +201,7 @@ jobs:
       - name:  Create aggregated karaf
         run: |-
           ./mvnw -Dstyle.color=always \
-          -B
+          -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -DskipModelModules \
