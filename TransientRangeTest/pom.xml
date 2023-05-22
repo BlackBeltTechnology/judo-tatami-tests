@@ -11,78 +11,50 @@
     <artifactId>TransientRangeTest</artifactId>
     <packaging>jar</packaging>
     <name>TransientRangeTest</name>
+    <build>
 
-    <properties>
-		<sqlDialects>hsqldb</sqlDialects>
-    </properties>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>hu.blackbelt.judo.meta</groupId>
+                    <artifactId>judo-esm-generator-maven-plugin</artifactId>
+                    <version>${judo-meta-esm-version}</version>
+                </plugin>
 
-	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.1.0</version>
-				<executions>
-					<execution>
-						<id>copy-model-resources</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>copy-resources</goal>
-						</goals>
-						<configuration>
-							<outputDirectory>${basedir}/target/classes/model</outputDirectory>
-							<resources>
-								<resource>
-									<directory>model</directory>
-									<filtering>false</filtering>
-								</resource>
-							</resources>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-		            <groupId>hu.blackbelt.judo.meta</groupId>
-		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
-					<version>${judo-meta-esm-version}</version>
-				</plugin>
-				
-				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-				<plugin>
-					<groupId>org.eclipse.m2e</groupId>
-					<artifactId>lifecycle-mapping</artifactId>
-					<version>1.0.0</version>
-					<configuration>
-						<lifecycleMappingMetadata>
-							<pluginExecutions>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>
-											hu.blackbelt.judo.tatami
-										</groupId>
-										<artifactId>
-											judo-tatami-workflow-maven-plugin
-										</artifactId>
-										<versionRange>
-											[1.0.0,)
-										</versionRange>
-										<goals>
-											<goal>
-												default-workflow
-											</goal>
-										</goals>
-									</pluginExecutionFilter>
-									<action>
-										<ignore></ignore>
-									</action>
-								</pluginExecution>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>
-											org.codehaus.mojo
-										</groupId>
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            hu.blackbelt.judo.tatami
+                                        </groupId>
+                                        <artifactId>
+                                            judo-tatami-workflow-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [1.0.0,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>
+                                                default-workflow
+                                            </goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            org.codehaus.mojo
+    									</groupId>
 										<artifactId>
 											flatten-maven-plugin
 										</artifactId>
@@ -144,7 +116,6 @@
                                     <ignorePsm2Asm>false</ignorePsm2Asm>
                                     <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
                                     <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
                                     <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
                                     <ignoreAsm2Script>true</ignoreAsm2Script>
                                     <dialectList>${sqlDialects}</dialectList>
@@ -167,7 +138,7 @@
 				<plugins>
 					<plugin>
 						<artifactId>maven-clean-plugin</artifactId>
-						<version>3.1.0</version>
+						<version>3.2.0</version>
 						<executions>
 							<execution>
 								<id>clean-generated-application</id>
@@ -200,8 +171,6 @@
 					<name>generateProject</name>
 				</property>
 			</activation>
-
-
 		    <build>
 		        <plugins>
 		            <plugin>
@@ -225,42 +194,38 @@
 		                                ${basedir}/model/${project.artifactId}.model
 		                            </esm>
 		                            <destination>${basedir}/application</destination>
-		                            <templateParameters>
-		                                <groupId>${project.groupId}</groupId>
-		                                <projectPostfix>-application</projectPostfix>
-		                                <version>${project.version}</version>
-		
-		                                <modelGroupId>${project.groupId}</modelGroupId>
-		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
-		                                <modelVersion>${project.version}</modelVersion>
-		
-		                                <sqlDialects>${sqlDialects}</sqlDialects>
-		                                <ignoreOpenAPI>true</ignoreOpenAPI>
-		                                <validateModels>false</validateModels>
-		
-		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
-		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
-		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
-		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
-		                                <mapperVersion>${mapper-version}</mapperVersion>
-		
-		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
-		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
-		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
-		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
-		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+									<templateParameters>
+										<groupId>${project.groupId}</groupId>
+										<projectPostfix>-application</projectPostfix>
+										<version>${project.version}</version>
 
+										<modelGroupId>${project.groupId}</modelGroupId>
+										<modelArtifactId>${project.artifactId}</modelArtifactId>
+										<modelVersion>${project.version}</modelVersion>
+
+										<sqlDialects>${sqlDialects}</sqlDialects>
+										<ignoreOpenAPI>true</ignoreOpenAPI>
+										<validateModels>false</validateModels>
+
+										<judoMetaPsmVersion>${judo-meta-psm-version}</judoMetaPsmVersion>
 										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
-										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+
+										<structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
+										<judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
+										<judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
+										<judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
+										<mapperVersion>${mapper-version}</mapperVersion>
+
+										<judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
+										<judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
+										<judoServicesVersion>${judo-services-version}</judoServicesVersion>
+										<judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+										<judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
 										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
-
-
-										<flutterHome>${flutterHome}</flutterHome>
-										<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										<frontendType>react</frontendType>
-
+										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+										<judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+										<frontendType>${frontendType}</frontendType>
 									</templateParameters>
 		                        </configuration>
 		                    </execution>
