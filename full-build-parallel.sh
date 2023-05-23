@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
 
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk env
+
 MVND_OPTS=$(cat << EOF
 -Dmvnd.threads=4
 -V
@@ -18,8 +21,8 @@ echo "Stop mvnd..."
 mvnd --stop
 
 mvnd $MVND_OPTS clean -DgenerateProject -DskipTestsDist -DskipApplicationModules -DvalidateChecksum=false
-mvnd $MVND_OPTS clean -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DvalidateChecksum=false
-mvnd $MVND_OPTS clean -DskipModelModules -DskipApplicationModules -DvalidateChecksum=false
+#mvnd $MVND_OPTS clean -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DvalidateChecksum=false
+#mvnd $MVND_OPTS clean -DskipModelModules -DskipApplicationModules -DvalidateChecksum=false
 
 [ -d target ] || mkdir target
 

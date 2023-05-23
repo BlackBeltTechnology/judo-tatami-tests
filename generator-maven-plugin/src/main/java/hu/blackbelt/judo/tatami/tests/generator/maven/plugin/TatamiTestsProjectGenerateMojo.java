@@ -1,29 +1,9 @@
-package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
-
-/*-
- * #%L
- * Judo :: ESM :: Model :: Generator :: Maven :: Plugin
- * %%
- * Copyright (C) 2018 - 2023 BlackBelt Technology
- * %%
- * This program and the accompanying materials are made available under the
- * terms of the Eclipse Public License 2.0 which is available at
- * http://www.eclipse.org/legal/epl-2.0.
- *
- * This Source Code may also be made available under the following Secondary
- * Licenses when the conditions for such availability set forth in the Eclipse
- * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
- * with the GNU Classpath Exception which is
- * available at https://www.gnu.org/software/classpath/license.html.
- *
- * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
- * #L%
- */
+package hu.blackbelt.judo.tatami.tests.generator.maven.plugin;
 
 import hu.blackbelt.judo.generator.commons.ModelGenerator;
 import hu.blackbelt.judo.generator.commons.TemplateHelperFinder;
-import hu.blackbelt.judo.meta.esm.generator.engine.EsmGenerator;
-import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
+import hu.blackbelt.judo.tatami.itests.generator.engine.TatamiTestModelGenerator;
+import hu.blackbelt.judo.tatami.itests.generator.engine.TatamiTestsModelGeneratorParameter;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.*;
 
@@ -36,7 +16,7 @@ import java.util.stream.Collectors;
 @Mojo(name = "generate",
         defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
         requiresDependencyResolution = ResolutionScope.COMPILE)
-public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
+public class TatamiTestsProjectGenerateMojo extends AbstractTatamiTestsProjectMojo {
 
 
     @Parameter(property = "type", required = true)
@@ -58,14 +38,14 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
     @Parameter(property="scanDependencies", defaultValue = "true")
     private Boolean scanDependencies;
 
-    @Parameter(property="validateChecksum", defaultValue = "true")
+    @Parameter(property="validateChecksum", defaultValue = "false")
     private Boolean validateChecksum;
 
     @Parameter(property="scanPackages")
     private List<String> scanPackages;
 
     @Override
-    public void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws Exception {
+    public void performExecutionOnEsmParameters(TatamiTestsModelGeneratorParameter.TatamiTestsModelGeneratorParameterBuilder tatamiTestsModelGeneratorParameterBuilder) throws Exception {
         LinkedHashMap<String, URI> uriMap = new LinkedHashMap<>();
         if (uris != null) {
             for (String uri : uris) {
@@ -127,7 +107,7 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
         extras.putAll(templateParameters);
 
 
-        esmGeneratorParameterBuilder.generatorContext(ModelGenerator.createGeneratorContext(
+        tatamiTestsModelGeneratorParameterBuilder.generatorContext(ModelGenerator.createGeneratorContext(
                         ModelGenerator.CreateGeneratorContextArgument.builder()
                                 .descriptorName(type)
                                 .uris(uriMap)
@@ -137,6 +117,6 @@ public class EsmProjectGenerateMojo extends AbstractEsmProjectMojo {
                 .validateChecksum(validateChecksum)
                 .extraContextVariables(() -> extras);
 
-        EsmGenerator.generateToDirectory(esmGeneratorParameterBuilder);
+        TatamiTestModelGenerator.generateToDirectory(tatamiTestsModelGeneratorParameterBuilder);
     }
 }

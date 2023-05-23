@@ -6,14 +6,13 @@
 >
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
-		<groupId>hu.blackbelt.judo.meta</groupId>
-		<artifactId>hu.blackbelt.judo.meta.esm</artifactId>
+		<groupId>hu.blackbelt.judo.tatami.itests</groupId>
+		<artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
 		<version>${revision}</version>
 	</parent>
 
-	<artifactId>judo-esm-generator-maven-plugin</artifactId>
+	<artifactId>hu.blackbelt.judo.tatami.itests.generator.maven.plugin</artifactId>
 	<packaging>maven-plugin</packaging>
-	<name>Judo :: ESM :: Model :: Generator :: Maven :: Plugin</name>
 
 	<build>
 		<plugins>
@@ -65,11 +64,13 @@
 		<dependency>
 			<groupId>hu.blackbelt.judo.generator</groupId>
 			<artifactId>judo-generator-commons</artifactId>
+			<version>${judo-generator-commons-version}</version>
 		</dependency>
 
 		<dependency>
-			<groupId>hu.blackbelt.judo.meta</groupId>
-			<artifactId>judo-esm-generator-engine</artifactId>
+			<groupId>hu.blackbelt.judo.tatami.itests</groupId>
+			<artifactId>hu.blackbelt.judo.tatami.itests.generator.engine</artifactId>
+			<version>${project.version}</version>
 		</dependency>
 
 		<dependency>
