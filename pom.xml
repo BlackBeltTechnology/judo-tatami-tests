@@ -34,41 +34,11 @@
         <judo-ui-react-template-version>1.0.0.20230522_204428_cc815b57_develop</judo-ui-react-template-version>
         <judo-ui-typescript-rest-template-version>1.0.0.20230520_040705_be3c92ef_develop</judo-ui-typescript-rest-template-version>
         <judo-psm-generator-sdk-core-version>1.0.0.20230522_110648_ba11c441_develop</judo-psm-generator-sdk-core-version>
+        <judo-generator-commons-version>1.0.0.20230516_090341_cd4dbd1a_develop</judo-generator-commons-version>
+        <epsilon-runtime-version>1.5.1.20230310_040746_cc563145_develop</epsilon-runtime-version>
 
         <sqlDialects>hsqldb</sqlDialects>
         <frontendType>react</frontendType>
-
-        <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
-        <ApplicationSelectionTest-version>${project.version}</ApplicationSelectionTest-version>
-        <AttributeNameTest-version>${project.version}</AttributeNameTest-version>
-        <BinaryTypeTest-version>${project.version}</BinaryTypeTest-version>
-        <CardsAndLabelsTest-version>${project.version}</CardsAndLabelsTest-version>
-        <ContainerExpressionTest-version>${project.version}</ContainerExpressionTest-version>
-        <CreatePagesTest-version>${project.version}</CreatePagesTest-version>
-        <ComponentOverrideTest-version>${project.version}</ComponentOverrideTest-version>
-        <CRUDActionsTest-version>${project.version}</CRUDActionsTest-version>
-        <FormsTest-version>${project.version}</FormsTest-version>
-        <OperationParametersTest-version>${project.version}</OperationParametersTest-version>
-        <OptionalTypeTest-version>${project.version}</OptionalTypeTest-version>
-        <ParameterizedQueryTest-version>${project.version}</ParameterizedQueryTest-version>
-        <ReadOnlyTest-version>${project.version}</ReadOnlyTest-version>
-        <RelationTest-version>${project.version}</RelationTest-version>
-        <SetActionTest-version>${project.version}</SetActionTest-version>
-        <TemplateRefactorTest-version>${project.version}</TemplateRefactorTest-version>
-        <TransientFieldsTest-version>${project.version}</TransientFieldsTest-version>
-        <TransientRangeTest-version>${project.version}</TransientRangeTest-version>
-        <UpdateActionTest-version>${project.version}</UpdateActionTest-version>
-        <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
-        <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
-        <OperationInputSelectionTest-version>${project.version}</OperationInputSelectionTest-version>
-        <TutorialTest-version>${project.version}</TutorialTest-version>
-        <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
-        <CRM-version>${project.version}</CRM-version>
-        <AuthenticationTest-version>${project.version}</AuthenticationTest-version>
-        <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
-        <SmallTablesTest-version>${project.version}</SmallTablesTest-version>
-        <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
-        <DebateTest-version>${project.version}</DebateTest-version>
     </properties>
 
     <licenses>
@@ -266,10 +236,13 @@
             </plugin>
         </plugins>
     </build>
+    <modules>
+        <module>models</module>
+    </modules>
 
     <profiles>
         <profile>
-            <id>model-modules</id>
+            <id>generator-modules</id>
             <activation>
                 <property>
                     <name>skipGeneratorCompile</name>
@@ -279,6 +252,7 @@
             <modules>
                 <module>generator-engine</module>
                 <module>generator-maven-plugin</module>
+                <module>generator-template</module>
             </modules>
         </profile>
 
@@ -286,85 +260,52 @@
             <id>model-modules</id>
             <activation>
                 <property>
-                    <name>skipModelModules</name>
+                    <name>skipModulesGeneration</name>
                     <value>!true</value>
                 </property>
             </activation>
-            <modules>
-                <module>models/OperationParametersTest</module>
-                <module>models/SetActionTest</module>
-                <module>models/TransientRangeTest</module>
-                <module>models/CRUDActionsTest</module>
-                <module>models/AttributeNameTest</module>
-                <module>models/CreatePagesTest</module>
-                <module>models/ComponentOverrideTest</module>
-                <module>models/CardsAndLabelsTest</module>
-                <module>models/TemplateRefactorTest</module>
-                <module>models/ApplicationSelectionTest</module>
-                <module>models/ActionGroupTest</module>
-                <module>models/ContainerExpressionTest</module>
-                <module>models/OptionalTypeTest</module>
-                <module>models/ParameterizedQueryTest</module>
-                <module>models/UpdateActionTest</module>
-                <module>models/FormsTest</module>
-                <module>models/ReadOnlyTest</module>
-                <module>models/TransientFieldsTest</module>
-                <module>models/BinaryTypeTest</module>
-                <module>models/UpdateOutputTest</module>
-                <module>models/SimpleOrderManagement</module>
-                <module>models/OperationInputSelectionTest</module>
-                <module>models/TutorialTest</module>
-                <module>models/CRM</module>
-                <module>models/MultiPrincipalTest</module>
-                <module>models/OperationFaultTest</module>
-                <module>models/AuthenticationTest</module>
-                <module>models/SmallTablesTest</module>
-                <module>models/IdentifierAttributeTest</module>
-                <module>models/DebateTest</module>
-                <module>models/RelationTest</module>
-            </modules>
+            <build>
+                <plugins>
+                    <!--
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.meta</groupId>
+                        <artifactId>judo-psm-generator-maven-plugin</artifactId>
+                        <configuration>
+                            <uris>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-common:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-api:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-operation:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-internal-wrapper:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${project.version}</uri>
+                            </uris>
+                            <type>psm-sdk-core</type>
+                            <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</contextAccessor>
+                            <scanPackages>
+                                hu.blackbelt.judo.generator.commons,
+                                hu.blackbelt.judo.psm.generator.sdk.core
+                            </scanPackages>
+                            <templateParameters>
+                                <debugPrint>true</debugPrint>
+                            </templateParameters>
+                        </configuration>
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.meta</groupId>
+                                <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
+                                <version>${judo-meta-psm-version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                    -->
+                </plugins>
+
+            </build>
         </profile>
-        <profile>
-            <id>application-modules</id>
-            <activation>
-                <property>
-                    <name>skipApplicationModules</name>
-                    <value>!true</value>
-                </property>
-            </activation>
-            <modules>
-                <module>models/ApplicationSelectionTest/application</module>
-                <module>models/OperationParametersTest/application</module>
-                <module>models/SetActionTest/application</module>
-                <module>models/TransientRangeTest/application</module>
-                <module>models/CRUDActionsTest/application</module>
-                <module>models/AttributeNameTest/application</module>
-                <module>models/CreatePagesTest/application</module>
-                <module>models/CardsAndLabelsTest/application</module>
-                <module>models/TemplateRefactorTest/application</module>
-                <module>models/ActionGroupTest/application</module>
-                <module>models/ContainerExpressionTest/application</module>
-                <module>models/OptionalTypeTest/application</module>
-                <module>models/ParameterizedQueryTest/application</module>
-                <module>models/UpdateActionTest/application</module>
-                <module>models/FormsTest/application</module>
-                <module>models/ReadOnlyTest/application</module>
-                <module>models/RelationTest/application</module>
-                <module>models/TransientFieldsTest/application</module>
-                <module>models/BinaryTypeTest/application</module>
-                <module>models/UpdateOutputTest/application</module>
-                <module>models/SimpleOrderManagement/application</module>
-                <module>models/OperationInputSelectionTest/application</module>
-                <module>models/TutorialTest/application</module>
-                <module>models/CRM/application</module>
-                <module>models/MultiPrincipalTest/application</module>
-                <module>models/OperationFaultTest/application</module>
-                <module>models/AuthenticationTest/application</module>
-                <module>models/SmallTablesTest/application</module>
-                <module>models/IdentifierAttributeTest/application</module>
-                <module>models/DebateTest/application</module>
-            </modules>
-        </profile>
+
         <profile>
             <id>tests-dist</id>
             <activation>

@@ -1,0 +1,6 @@
+templates:
+- name: models/pom.xml
+  pathExpression: "'/models/pom.xml'"
+  templateName: models/pom.xml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false

@@ -3,15 +3,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>hu.blackbelt.judo.meta</groupId>
-        <artifactId>hu.blackbelt.judo.meta.esm</artifactId>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
         <version>${revision}</version>
     </parent>
 
 
-    <artifactId>judo-esm-generator-engine</artifactId>
+    <artifactId>hu.blackbelt.judo.tatami.itests.generator.engine</artifactId>
     <packaging>bundle</packaging>
-    <name>Judo :: ESM :: Model :: Genetator :: Engine</name>
 
     <build>
         <plugins>
@@ -42,6 +41,12 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <extensions>true</extensions>
             </plugin>
 
             <!--plugin>
@@ -115,21 +120,13 @@
         <dependency>
             <groupId>hu.blackbelt.epsilon</groupId>
             <artifactId>epsilon-runtime-execution</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>hu.blackbelt.judo.meta</groupId>
-            <artifactId>hu.blackbelt.judo.meta.esm.model</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>hu.blackbelt.judo.meta</groupId>
-            <artifactId>hu.blackbelt.judo.meta.esm.model.northwind</artifactId>
+            <version>${epsilon-runtime-version}</version>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
             <artifactId>judo-generator-commons</artifactId>
+            <version>${judo-generator-commons-version}</version>
         </dependency>
 
         <dependency>
@@ -161,6 +158,12 @@
             <artifactId>assertj-core</artifactId>
             <version>3.4.1</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.26</version>
+            <scope>compile</scope>
         </dependency>
 
     </dependencies>

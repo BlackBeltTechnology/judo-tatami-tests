@@ -1,29 +1,8 @@
-package hu.blackbelt.judo.meta.esm.generator.maven.plugin;
-
-/*-
- * #%L
- * Judo :: ESM :: Model :: Generator :: Maven :: Plugin
- * %%
- * Copyright (C) 2018 - 2023 BlackBelt Technology
- * %%
- * This program and the accompanying materials are made available under the
- * terms of the Eclipse Public License 2.0 which is available at
- * http://www.eclipse.org/legal/epl-2.0.
- *
- * This Source Code may also be made available under the following Secondary
- * Licenses when the conditions for such availability set forth in the Eclipse
- * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
- * with the GNU Classpath Exception which is
- * available at https://www.gnu.org/software/classpath/license.html.
- *
- * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
- * #L%
- */
+package hu.blackbelt.judo.tatami.tests.generator.maven.plugin;
 
 import com.google.common.io.Files;
-import hu.blackbelt.judo.meta.esm.generator.engine.EsmGeneratorParameter;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.tatami.itests.generator.engine.TatamiTestsModelGeneratorParameter;
+import hu.blackbelt.judo.tatami.itests.generator.engine.model.TestModels;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.compress.archivers.ArchiveEntry;
@@ -56,12 +35,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
-import static java.util.Optional.of;
-
-public abstract class AbstractEsmProjectMojo extends AbstractMojo {
-
-    public static final String TEMPLATES_BACKEND_PROJECT = "templates/backend-project";
+public abstract class AbstractTatamiTestsProjectMojo extends AbstractMojo {
 
     final int BUFFER_SIZE = 4096;
 
@@ -81,14 +55,11 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
 
     private PluginDescriptor pluginDescriptor;
 
-    @Parameter(property = "esm")
-    private String esm;
+    @Parameter(property = "testModels")
+    private String testModels;
 
-    @Parameter(property = "destination", defaultValue = "${project.basedir}/target/backend-project")
+    @Parameter(property = "destination", defaultValue = "${project.basedir}/target/tatami-tests-project")
     private File destination;
-
-    @Parameter(property = "modelName")
-    private String modelName;
 
     @Parameter(property = "actors")
     private List<String> actors;
@@ -96,39 +67,19 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
     Set<URL> classPathUrls = new HashSet<>();
 
 
-    public abstract void performExecutionOnEsmParameters(EsmGeneratorParameter.EsmGeneratorParameterBuilder builder) throws Exception;
+    public abstract void performExecutionOnEsmParameters(TatamiTestsModelGeneratorParameter.TatamiTestsModelGeneratorParameterBuilder builder) throws Exception;
 
 
-    public EsmGeneratorParameter.EsmGeneratorParameterBuilder addEsmModel(EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder) throws MojoExecutionException {
-        URI esmUri = null;
-        EsmModel esmModel = null;
-        EsmModelResourceSupport esmModelResourceSupport = null;
-
-        if (esm != null && !esm.trim().equals("")) {
-            esmUri = getArtifact(esm).toURI();
-
-            if (modelName == null || modelName.trim().equals("")) {
-                try {
-                    esmModel = EsmModel.loadEsmModel(esmLoadArgumentsBuilder()
-                            .inputStream(
-                                    of(esmUri).orElseThrow(() ->
-                                                    new IllegalArgumentException("esmModel or esmModelSourceUri have to be defined"))
-                                            .toURL().openStream())
-                            .validateModel(false));
-
-                    esmModelResourceSupport = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-                            .resourceSet(esmModel.getResourceSet())
-                            .build();
-
-                    modelName = esmModelResourceSupport.getStreamOfEsmNamespaceModel()
-                            .findFirst().orElseThrow(() -> new IllegalStateException("Cannot find Model element")).getName();
-                } catch (IOException | EsmModel.EsmValidationException e) {
-                    throw new MojoExecutionException("Could not load model: ", e);
-                }
-            }
+    public TatamiTestsModelGeneratorParameter.TatamiTestsModelGeneratorParameterBuilder addTestModels(TatamiTestsModelGeneratorParameter.TatamiTestsModelGeneratorParameterBuilder tatamiTestsModelGeneratorParameterBuilder) throws MojoExecutionException, IOException {
+        URI testModelsUri = null;
+        TestModels testModelsLoaded = null;
+        if (testModels != null && !testModels.trim().equals("")) {
+            testModelsUri = getArtifact(testModels).toURI();
+            TestModels.loadYamlURL(testModelsUri.toURL());
         }
-        esmGeneratorParameterBuilder.esmModel(esmModel);
-        return esmGeneratorParameterBuilder;
+
+        tatamiTestsModelGeneratorParameterBuilder.testModels(testModelsLoaded);
+        return tatamiTestsModelGeneratorParameterBuilder;
     }
 
     @Override
@@ -143,16 +94,19 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         }
 
 
-        EsmGeneratorParameter.EsmGeneratorParameterBuilder esmGeneratorParameterBuilder = EsmGeneratorParameter.esmGeneratorParameter();
-        addEsmModel(esmGeneratorParameterBuilder);
-
-        esmGeneratorParameterBuilder
-                .targetDirectoryResolver(() -> destination)
-                .actorTypeTargetDirectoryResolver(a -> destination)
-                .actorTypePredicate(a -> actors == null || actors.isEmpty() || actors.contains(a.getFQName()));
-
+        TatamiTestsModelGeneratorParameter.TatamiTestsModelGeneratorParameterBuilder tatamiTestsModelGeneratorParameterBuilder =
+                TatamiTestsModelGeneratorParameter.tatamiTestsGeneratorParameter();
         try {
-            performExecutionOnEsmParameters(esmGeneratorParameterBuilder);
+            addTestModels(tatamiTestsModelGeneratorParameterBuilder);
+        } catch (IOException e) {
+            throw new MojoExecutionException("Could not load tests model", e);
+        }
+
+        tatamiTestsModelGeneratorParameterBuilder
+                .targetDirectoryResolver(() -> destination)
+                .actorTypeTargetDirectoryResolver(a -> destination);
+        try {
+            performExecutionOnEsmParameters(tatamiTestsModelGeneratorParameterBuilder);
         } catch (URISyntaxException e) {
             throw new MojoExecutionException("Invalid URL: ", e);
         } catch (IOException e) {
@@ -185,7 +139,7 @@ public abstract class AbstractEsmProjectMojo extends AbstractMojo {
         getLog().debug("Set urls for URLClassLoader: " + Arrays.asList(urlsForClassLoader));
 
         // need to define parent classloader which knows all dependencies of the plugin
-        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, AbstractEsmProjectMojo.class.getClassLoader());
+        ClassLoader classLoader = new URLClassLoader(urlsForClassLoader, AbstractTatamiTestsProjectMojo.class.getClassLoader());
         Thread.currentThread().setContextClassLoader(classLoader);
     }
 
