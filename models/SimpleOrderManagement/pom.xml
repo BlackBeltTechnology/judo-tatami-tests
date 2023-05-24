@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model.models
+ Path expression: '/models/'+#self.name+'/pom.xml'
+ Template name: models/model/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: models/model/pom.xml.hbs
+ Debug: true
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>hu.blackbelt.judo.tatami.itests.models</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>SimpleOrderManagement</artifactId>
+    <packaging>jar</packaging>
+    <name>SimpleOrderManagement</name>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>hu.blackbelt.judo.meta</groupId>
+                    <artifactId>judo-esm-generator-maven-plugin</artifactId>
+                    <version>${judo-meta-esm-version}</version>
+                </plugin>
+
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            hu.blackbelt.judo.tatami
+                                        </groupId>
+                                        <artifactId>
+                                            judo-tatami-workflow-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [1.0.0,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>
+                                                default-workflow
+                                            </goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            org.codehaus.mojo
+                                        </groupId>
+                                        <artifactId>
+                                            flatten-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [1.1.0,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>flatten</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+
+        <profile>
+            <id>create-models</id>
+            <activation>
+                <property>
+                    <name>!skipModels</name>
+                </property>
+            </activation>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.tatami</groupId>
+                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
+                        <version>${judo-tatami-version}</version>
+                        <executions>
+                            <execution>
+                                <id>transform-esm-file</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>default-workflow</goal>
+                                </goals>
+                                <configuration>
+                                    <modelName>${project.artifactId}</modelName>
+                                    <destination>${basedir}/target/classes/model</destination>
+                                    <esm>${basedir}/model/${project.artifactId}.model</esm>
+                                    <ignorePsm2Measure>false</ignorePsm2Measure>
+                                    <ignorePsm2Asm>false</ignorePsm2Asm>
+                                    <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
+                                    <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
+                                    <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
+                                    <ignoreAsm2Script>true</ignoreAsm2Script>
+                                    <dialectList>${sqlDialects}</dialectList>
+                                    <validateModels>true</validateModels>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>force-clean-application</id>
+            <activation>
+                <property>
+                    <name>forceClean</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-clean-plugin</artifactId>
+                        <version>3.2.0</version>
+                        <executions>
+                            <execution>
+                                <id>clean-generated-application</id>
+                                <phase>pre-clean</phase>
+                                <goals>
+                                    <goal>clean</goal>
+                                </goals>
+                                <configuration>
+                                    <filesets>
+                                        <fileset>
+                                            <directory>${basedir}/application</directory>
+                                            <includes>
+                                                <include>**/*</include>
+                                            </includes>
+                                            <followSymlinks>false</followSymlinks>
+                                        </fileset>
+                                    </filesets>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>generate-project</id>
+            <activation>
+                <property>
+                    <name>generateProject</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.meta</groupId>
+                        <artifactId>judo-esm-generator-maven-plugin</artifactId>
+                        <version>${judo-meta-esm-version}</version>
+                        <executions>
+                            <execution>
+                                <id>execute-esm-test-model-from-artifact</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <uris>
+                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
+                                        <uri>${project.parent.basedir}/generator-overrides</uri>
+                                    </uris>
+                                    <type>fullstack-project</type>
+                                    <esm>
+                                        ${basedir}/model/${project.artifactId}.model
+                                    </esm>
+                                    <destination>${basedir}/application</destination>
+                                    <templateParameters>
+                                        <groupId>${project.groupId}</groupId>
+                                        <projectPostfix>-application</projectPostfix>
+                                        <version>${project.version}</version>
+
+                                        <modelGroupId>${project.groupId}</modelGroupId>
+                                        <modelArtifactId>${project.artifactId}</modelArtifactId>
+                                        <modelVersion>${project.version}</modelVersion>
+
+                                        <sqlDialects>${sqlDialects}</sqlDialects>
+                                        <ignoreOpenAPI>true</ignoreOpenAPI>
+                                        <validateModels>false</validateModels>
+
+                                        <judoMetaPsmVersion>${judo-meta-psm-version}</judoMetaPsmVersion>
+                                        <judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
+
+                                        <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
+                                        <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
+                                        <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
+                                        <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
+                                        <mapperVersion>${mapper-version}</mapperVersion>
+
+                                        <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
+                                        <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
+                                        <judoServicesVersion>${judo-services-version}</judoServicesVersion>
+                                        <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+                                        <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+
+                                        <judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
+                                        <judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+                                        <judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+                                        <frontendType>${frontendType}</frontendType>
+                                    </templateParameters>
+                                </configuration>
+                            </execution>
+                        </executions>
+
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.template</groupId>
+                                <artifactId>judo-esm-fullstack-project-template</artifactId>
+                                <version>${judo-esm-fullstack-project-template-version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

@@ -1,0 +1,24 @@
+templates:
+- name: models/pom.xml
+  pathExpression: "'/models/pom.xml'"
+  templateName: models/pom.xml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false
+
+- name: models/model/pom.xml
+  pathExpression: "'/models/' + #self.name + '/pom.xml'"
+  templateName: models/model/pom.xml.hbs
+  factoryExpression: "#model.models"
+  actorTypeBased: false
+
+- name: karaf-features/src/main/feature/feature.xml
+  pathExpression: "'karaf-features/src/main/feature/feature.xml'"
+  templateName: karaf-features/src/main/feature/feature.xml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false
+
+- name: karaf-features/pom.xml
+  pathExpression: "'karaf-features/pom.xml'"
+  templateName: karaf-features/pom.xml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false

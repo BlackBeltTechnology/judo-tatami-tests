@@ -1,0 +1,107 @@
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model
+ Path expression: '/models/pom.xml'
+ Template name: models/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: models/pom.xml.hbs
+ Debug: true
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>hu.blackbelt.judo.tatami.itests.models</artifactId>
+    <packaging>pom</packaging>
+
+    <profiles>
+        <profile>
+            <id>model-modules</id>
+            <activation>
+                <property>
+                    <name>skipModelModules</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>ActionGroupTest</module>
+                <module>ApplicationSelectionTest</module>
+                <module>OperationInputSelectionTest</module>
+                <module>AttributeNameTest</module>
+                <module>BinaryTypeTest</module>
+                <module>CardsAndLabelsTest</module>
+                <module>ContainerExpressionTest</module>
+                <module>CreatePagesTest</module>
+                <module>CRUDActionsTest</module>
+                <module>FormsTest</module>
+                <module>OperationParametersTest</module>
+                <module>OptionalTypeTest</module>
+                <module>ParameterizedQueryTest</module>
+                <module>ReadOnlyTest</module>
+                <module>SetActionTest</module>
+                <module>TemplateRefactorTest</module>
+                <module>TransientFieldsTest</module>
+                <module>TransientRangeTest</module>
+                <module>UpdateActionTest</module>
+                <module>UpdateOutputTest</module>
+                <module>AuthenticationTest</module>
+                <module>SimpleOrderManagement</module>
+                <module>CRM</module>
+                <module>MultiPrincipalTest</module>
+                <module>TutorialTest</module>
+                <module>RelationTest</module>
+                <module>OperationFaultTest</module>
+                <module>SmallTablesTest</module>
+                <module>IdentifierAttributeTest</module>
+                <module>DebateTest</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>application-modules</id>
+            <activation>
+                <property>
+                    <name>skipApplicationModules</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>ActionGroupTest/application</module>
+                <module>ApplicationSelectionTest/application</module>
+                <module>OperationInputSelectionTest/application</module>
+                <module>AttributeNameTest/application</module>
+                <module>BinaryTypeTest/application</module>
+                <module>CardsAndLabelsTest/application</module>
+                <module>ContainerExpressionTest/application</module>
+                <module>CreatePagesTest/application</module>
+                <module>CRUDActionsTest/application</module>
+                <module>FormsTest/application</module>
+                <module>OperationParametersTest/application</module>
+                <module>OptionalTypeTest/application</module>
+                <module>ParameterizedQueryTest/application</module>
+                <module>ReadOnlyTest/application</module>
+                <module>SetActionTest/application</module>
+                <module>TemplateRefactorTest/application</module>
+                <module>TransientFieldsTest/application</module>
+                <module>TransientRangeTest/application</module>
+                <module>UpdateActionTest/application</module>
+                <module>UpdateOutputTest/application</module>
+                <module>AuthenticationTest/application</module>
+                <module>SimpleOrderManagement/application</module>
+                <module>CRM/application</module>
+                <module>MultiPrincipalTest/application</module>
+                <module>TutorialTest/application</module>
+                <module>RelationTest/application</module>
+                <module>OperationFaultTest/application</module>
+                <module>SmallTablesTest/application</module>
+                <module>IdentifierAttributeTest/application</module>
+                <module>DebateTest/application</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>
