@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model.models
+ Path expression: '/models/'+#self.name+'/pom.xml'
+ Template name: models/model/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: models/model/pom.xml.hbs
+ Debug: true
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
@@ -11,13 +21,7 @@
     <artifactId>RelationTest</artifactId>
     <packaging>jar</packaging>
     <name>RelationTest</name>
-
-    <properties>
-        <sqlDialects>hsqldb</sqlDialects>
-    </properties>
-
     <build>
-
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -132,6 +136,7 @@
                 </plugins>
             </build>
         </profile>
+
         <profile>
             <id>force-clean-application</id>
             <activation>
@@ -176,7 +181,6 @@
                     <name>generateProject</name>
                 </property>
             </activation>
-
             <build>
                 <plugins>
                     <plugin>
@@ -224,29 +228,29 @@
 
                                         <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
                                         <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
-    									<judoServicesVersion>${judo-services-version}</judoServicesVersion>
-										<judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
-										<judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
+                                        <judoServicesVersion>${judo-services-version}</judoServicesVersion>
+                                        <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
+                                        <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
 
-										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
-										<judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
-										<frontendType>${frontendType}</frontendType>
-									</templateParameters>
-								</configuration>
-							</execution>
-						</executions>
+                                        <judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
+                                        <judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
+                                        <judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
+                                        <frontendType>${frontendType}</frontendType>
+                                    </templateParameters>
+                                </configuration>
+                            </execution>
+                        </executions>
 
-						<dependencies>
-							<dependency>
-								<groupId>hu.blackbelt.judo.template</groupId>
-								<artifactId>judo-esm-fullstack-project-template</artifactId>
-								<version>${judo-esm-fullstack-project-template-version}</version>
-							</dependency>
-						</dependencies>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
-	</profiles>
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.template</groupId>
+                                <artifactId>judo-esm-fullstack-project-template</artifactId>
+                                <version>${judo-esm-fullstack-project-template-version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
