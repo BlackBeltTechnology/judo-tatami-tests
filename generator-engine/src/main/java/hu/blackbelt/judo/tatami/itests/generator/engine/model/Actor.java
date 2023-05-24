@@ -1,14 +1,12 @@
 package hu.blackbelt.judo.tatami.itests.generator.engine.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @Builder
+@NoArgsConstructor
 public class Actor {
     String name;
 }

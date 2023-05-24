@@ -75,7 +75,9 @@ public abstract class AbstractTatamiTestsProjectMojo extends AbstractMojo {
         TestModels testModelsLoaded = null;
         if (testModels != null && !testModels.trim().equals("")) {
             testModelsUri = getArtifact(testModels).toURI();
-            TestModels.loadYamlURL(testModelsUri.toURL());
+            testModelsLoaded = TestModels.loadYamlURL(testModelsUri.toURL());
+        } else {
+            throw new MojoExecutionException("Please add testModels configuration");
         }
 
         tatamiTestsModelGeneratorParameterBuilder.testModels(testModelsLoaded);
