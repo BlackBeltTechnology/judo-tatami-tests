@@ -137,7 +137,7 @@ jobs:
       - name: Clean project source codes and models
         run: |-
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
-
+          
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
@@ -147,6 +147,8 @@ jobs:
           -DskipTestsDist \
           -DskipApplicationModules \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
           clean
 
       - name: Generate project source codes and make model project build
@@ -163,6 +165,21 @@ jobs:
           -DskipModulesGeneration \
           -DskipGeneratorCompile \
           deploy
+
+      - name: Clean application modules
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DgenerateProject \
+          -DskipTestsDist \
+          -DskipApplicationModules \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
+          -DvalidateChecksum=false \
+          clean
 
       - name: Execute backend and frontend model transformation and backend custom application compilation
         run: |-
