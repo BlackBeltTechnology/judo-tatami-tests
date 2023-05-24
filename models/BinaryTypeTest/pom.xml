@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model.models
+ Path expression: '/models/'+#self.name+'/pom.xml'
+ Template name: models/model/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: models/model/pom.xml.hbs
+ Debug: true
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
@@ -12,7 +22,6 @@
     <packaging>jar</packaging>
     <name>BinaryTypeTest</name>
     <build>
-
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -94,7 +103,7 @@
                     <name>!skipModels</name>
                 </property>
             </activation>
-            
+
             <build>
                 <plugins>
                     <plugin>
@@ -127,6 +136,7 @@
                 </plugins>
             </build>
         </profile>
+
         <profile>
             <id>force-clean-application</id>
             <activation>

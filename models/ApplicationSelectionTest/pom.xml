@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model.models
+ Path expression: '/models/'+#self.name+'/pom.xml'
+ Template name: models/model/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: models/model/pom.xml.hbs
+ Debug: true
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <groupId>hu.blackbelt.judo.tatami.itests</groupId>
@@ -11,36 +21,7 @@
     <artifactId>ApplicationSelectionTest</artifactId>
     <packaging>jar</packaging>
     <name>ApplicationSelectionTest</name>
-
-    <properties>
-        <sqlDialects>hsqldb</sqlDialects>
-    </properties>
-
     <build>
-        <plugins>
-            <plugin>
-                <artifactId>maven-resources-plugin</artifactId>
-                <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>copy-model-resources</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${basedir}/target/classes/model</outputDirectory>
-                            <resources>
-                                <resource>
-                                    <directory>model</directory>
-                                    <filtering>false</filtering>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -155,6 +136,7 @@
                 </plugins>
             </build>
         </profile>
+
         <profile>
             <id>force-clean-application</id>
             <activation>
@@ -166,7 +148,7 @@
                 <plugins>
                     <plugin>
                         <artifactId>maven-clean-plugin</artifactId>
-                        <version>3.1.0</version>
+                        <version>3.2.0</version>
                         <executions>
                             <execution>
                                 <id>clean-generated-application</id>
@@ -198,7 +180,8 @@
                 <property>
                     <name>generateProject</name>
                 </property>
-            </activation>            <build>
+            </activation>
+            <build>
                 <plugins>
                     <plugin>
                         <groupId>hu.blackbelt.judo.meta</groupId>

@@ -13,7 +13,7 @@ models:
 
   - name: OperationInputSelectionTest
     actors:
-      - name: ApplicationSelectionTest::God
+      - name: OperationInputSelectionTest::God
 
   - name: AttributeNameTest
     actors:
@@ -43,7 +43,7 @@ models:
 
   - name: FormsTest
     actors:
-      - name: FormsTest::test::Actor
+      - name: FormsTest::test::TestActor
 
   - name: OperationParametersTest
     actors:
@@ -56,6 +56,10 @@ models:
   - name: ParameterizedQueryTest
     actors:
       - name: ParameterizedQueryTest::Actor
+
+  - name: ReadOnlyTest
+    actors:
+      - name: ReadOnlyTest::Actor
 
   - name: SetActionTest
     actors:
@@ -79,7 +83,7 @@ models:
 
   - name: UpdateOutputTest
     actors:
-      - name: UpdateActionTest::Actor
+      - name: UpdateOutputTest::Actor
 
   - name: AuthenticationTest
     actors:
@@ -114,7 +118,7 @@ models:
 
   - name: SmallTablesTest
     actors:
-      - name: SmallTablesTest::Actor
+      - name: SmallTablesTest::SmallTablesActor
 
   - name: IdentifierAttributeTest
     actors:
