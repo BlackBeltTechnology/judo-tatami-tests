@@ -22,8 +22,6 @@ mvnd --stop
 
 echo "Clean project..."
 mvnd $MVND_OPTS clean -DgenerateProject -DskipTestsDist -DskipApplicationModules -DskipModulesGeneration -DskipGeneratorCompile -DvalidateChecksum=false
-#mvnd $MVND_OPTS clean -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DvalidateChecksum=false
-#mvnd $MVND_OPTS clean -DskipModelModules -DskipApplicationModules -DvalidateChecksum=false
 
 echo "Generate project source codes and make model project build..."
 mvnd $MVND_OPTS install -DgenerateProject -DskipTestsDist -DskipApplicationModules -DskipModulesGeneration -DskipGeneratorCompile -DvalidateChecksum=false
@@ -34,7 +32,7 @@ mvnd $MVND_OPTS clean -DgenerateProject -DskipTestsDist -DskipApplicationModules
 echo "Execute backend and frontend model transformation and backend custom application compilation..."
 mvnd $MVND_OPTS install -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipReact -DskipModulesGeneration -DskipGeneratorCompile -DvalidateChecksum=false
 
-echo "Execute frontend flutter application compilation..."
+echo "Execute frontend application compilation..."
 mvnd $MVND_OPTS install -DskipModel -DskipKaraf -DskipModelModules -DskipTestsDist -DskipSchema -DskipDocker -DskipFrontendModel -DskipModulesGeneration -DskipGeneratorCompile -DvalidateChecksum=false
 
 echo "Create aggregated karaf..."
