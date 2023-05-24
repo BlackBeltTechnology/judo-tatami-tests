@@ -31,44 +31,14 @@
         <judo-tatami-client-version>1.1.0.20230522_123401_25a78069_develop</judo-tatami-client-version>
 
         <judo-esm-fullstack-project-template-version>1.0.0.20230522_133305_6d96ecf4_develop</judo-esm-fullstack-project-template-version>
-        <judo-ui-react-template-version>1.0.0.20230522_204428_cc815b57_develop</judo-ui-react-template-version>
+        <judo-ui-react-template-version>1.0.0.20230524_104021_0354e61e_develop</judo-ui-react-template-version>
         <judo-ui-typescript-rest-template-version>1.0.0.20230520_040705_be3c92ef_develop</judo-ui-typescript-rest-template-version>
         <judo-psm-generator-sdk-core-version>1.0.0.20230522_110648_ba11c441_develop</judo-psm-generator-sdk-core-version>
+        <judo-generator-commons-version>1.0.0.20230516_090341_cd4dbd1a_develop</judo-generator-commons-version>
+        <epsilon-runtime-version>1.5.1.20230310_040746_cc563145_develop</epsilon-runtime-version>
 
         <sqlDialects>hsqldb</sqlDialects>
         <frontendType>react</frontendType>
-
-        <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
-        <ApplicationSelectionTest-version>${project.version}</ApplicationSelectionTest-version>
-        <AttributeNameTest-version>${project.version}</AttributeNameTest-version>
-        <BinaryTypeTest-version>${project.version}</BinaryTypeTest-version>
-        <CardsAndLabelsTest-version>${project.version}</CardsAndLabelsTest-version>
-        <ContainerExpressionTest-version>${project.version}</ContainerExpressionTest-version>
-        <CreatePagesTest-version>${project.version}</CreatePagesTest-version>
-        <ComponentOverrideTest-version>${project.version}</ComponentOverrideTest-version>
-        <CRUDActionsTest-version>${project.version}</CRUDActionsTest-version>
-        <FormsTest-version>${project.version}</FormsTest-version>
-        <OperationParametersTest-version>${project.version}</OperationParametersTest-version>
-        <OptionalTypeTest-version>${project.version}</OptionalTypeTest-version>
-        <ParameterizedQueryTest-version>${project.version}</ParameterizedQueryTest-version>
-        <ReadOnlyTest-version>${project.version}</ReadOnlyTest-version>
-        <RelationTest-version>${project.version}</RelationTest-version>
-        <SetActionTest-version>${project.version}</SetActionTest-version>
-        <TemplateRefactorTest-version>${project.version}</TemplateRefactorTest-version>
-        <TransientFieldsTest-version>${project.version}</TransientFieldsTest-version>
-        <TransientRangeTest-version>${project.version}</TransientRangeTest-version>
-        <UpdateActionTest-version>${project.version}</UpdateActionTest-version>
-        <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
-        <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
-        <OperationInputSelectionTest-version>${project.version}</OperationInputSelectionTest-version>
-        <TutorialTest-version>${project.version}</TutorialTest-version>
-        <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
-        <CRM-version>${project.version}</CRM-version>
-        <AuthenticationTest-version>${project.version}</AuthenticationTest-version>
-        <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
-        <SmallTablesTest-version>${project.version}</SmallTablesTest-version>
-        <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
-        <DebateTest-version>${project.version}</DebateTest-version>
     </properties>
 
     <licenses>
@@ -134,9 +104,9 @@
                 </plugin>
 
                 <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
+                    <groupId>org.apache.felix</groupId>
                     <artifactId>maven-bundle-plugin</artifactId>
-                    <version>5.1.8</version>
+                    <version>5.1.9</version>
                     <extensions>true</extensions>
                     <configuration>
                         <instructions>
@@ -269,88 +239,82 @@
 
     <profiles>
         <profile>
+            <id>generator-modules</id>
+            <activation>
+                <property>
+                    <name>skipGeneratorCompile</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>generator-engine</module>
+                <module>generator-maven-plugin</module>
+                <module>generator-template</module>
+            </modules>
+        </profile>
+
+        <profile>
             <id>model-modules</id>
             <activation>
                 <property>
-                    <name>skipModelModules</name>
+                    <name>skipModulesGeneration</name>
                     <value>!true</value>
                 </property>
             </activation>
-            <modules>
-                <module>OperationParametersTest</module>
-                <module>SetActionTest</module>
-                <module>TransientRangeTest</module>
-                <module>CRUDActionsTest</module>
-                <module>AttributeNameTest</module>
-                <module>CreatePagesTest</module>
-                <module>ComponentOverrideTest</module>
-                <module>CardsAndLabelsTest</module>
-                <module>TemplateRefactorTest</module>
-                <module>ApplicationSelectionTest</module>
-                <module>ActionGroupTest</module>
-                <module>ContainerExpressionTest</module>
-                <module>OptionalTypeTest</module>
-                <module>ParameterizedQueryTest</module>
-                <module>UpdateActionTest</module>
-                <module>FormsTest</module>
-                <module>ReadOnlyTest</module>
-                <module>TransientFieldsTest</module>
-                <module>BinaryTypeTest</module>
-                <module>UpdateOutputTest</module>
-                <module>SimpleOrderManagement</module>
-                <module>OperationInputSelectionTest</module>
-                <module>TutorialTest</module>
-                <module>CRM</module>
-                <module>MultiPrincipalTest</module>
-                <module>OperationFaultTest</module>
-                <module>AuthenticationTest</module>
-                <module>SmallTablesTest</module>
-                <module>IdentifierAttributeTest</module>
-                <module>DebateTest</module>
-                <module>RelationTest</module>
-            </modules>
+            <build>
+                <plugins>
+                    <plugin>
+                		<groupId>hu.blackbelt.judo.tatami.itests</groupId>
+                    	<artifactId>hu.blackbelt.judo.tatami.itests.generator.maven.plugin</artifactId>
+                        <configuration>
+                            <testModels>${basedir}/test-models.yaml</testModels>
+                            <uris>
+                                <uri>mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:${project.version}</uri>
+                            </uris>
+                            <type>tatami-tests</type>
+                            <contextAccessor>hu.blackbelt.judo.tatami.itests.template.StoredVariableHelper</contextAccessor>
+                            <scanPackages>
+                                hu.blackbelt.judo.generator.commons,
+                                hu.blackbelt.judo.tatami.itests.template
+                            </scanPackages>
+                            <templateParameters>
+                                <debugPrint>true</debugPrint>
+                            </templateParameters>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>generate-modules</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+                                <artifactId>hu.blackbelt.judo.tatami.itests.generator.template</artifactId>
+                                <version>${project.version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
+
         <profile>
-            <id>application-modules</id>
+            <id>models</id>
             <activation>
                 <property>
-                    <name>skipApplicationModules</name>
+                    <name>skipModels</name>
                     <value>!true</value>
                 </property>
             </activation>
             <modules>
-                <module>ApplicationSelectionTest/application</module>
-                <module>OperationParametersTest/application</module>
-                <module>SetActionTest/application</module>
-                <module>TransientRangeTest/application</module>
-                <module>CRUDActionsTest/application</module>
-                <module>AttributeNameTest/application</module>
-                <module>CreatePagesTest/application</module>
-                <module>CardsAndLabelsTest/application</module>
-                <module>TemplateRefactorTest/application</module>
-                <module>ActionGroupTest/application</module>
-                <module>ContainerExpressionTest/application</module>
-                <module>OptionalTypeTest/application</module>
-                <module>ParameterizedQueryTest/application</module>
-                <module>UpdateActionTest/application</module>
-                <module>FormsTest/application</module>
-                <module>ReadOnlyTest/application</module>
-                <module>RelationTest/application</module>
-                <module>TransientFieldsTest/application</module>
-                <module>BinaryTypeTest/application</module>
-                <module>UpdateOutputTest/application</module>
-                <module>SimpleOrderManagement/application</module>
-                <module>OperationInputSelectionTest/application</module>
-                <module>TutorialTest/application</module>
-                <module>CRM/application</module>
-                <module>MultiPrincipalTest/application</module>
-                <module>OperationFaultTest/application</module>
-                <module>AuthenticationTest/application</module>
-                <module>SmallTablesTest/application</module>
-                <module>IdentifierAttributeTest/application</module>
-                <module>DebateTest/application</module>
+                <module>models</module>
             </modules>
         </profile>
+
         <profile>
             <id>tests-dist</id>
             <activation>
