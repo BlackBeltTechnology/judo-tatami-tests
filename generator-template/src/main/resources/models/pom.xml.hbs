@@ -1,0 +1,46 @@
+<!--
+{{> fragment.header.hbs }}
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>hu.blackbelt.judo.tatami.itests.models</artifactId>
+    <packaging>pom</packaging>
+
+    <profiles>
+        <profile>
+            <id>model-modules</id>
+            <activation>
+                <property>
+                    <name>skipModelModules</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                {{# each model.models as |model| }}
+                <module>{{ model.name }}</module>
+                {{/ each }}
+            </modules>
+        </profile>
+        <profile>
+            <id>application-modules</id>
+            <activation>
+                <property>
+                    <name>skipApplicationModules</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                {{# each model.models as |model| }}
+                <module>{{ model.name }}/application</module>
+                {{/ each }}
+            </modules>
+        </profile>
+    </profiles>
+</project>
