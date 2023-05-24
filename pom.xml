@@ -104,9 +104,9 @@
                 </plugin>
 
                 <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
+                    <groupId>org.apache.felix</groupId>
                     <artifactId>maven-bundle-plugin</artifactId>
-                    <version>5.1.8</version>
+                    <version>5.1.9</version>
                     <extensions>true</extensions>
                     <configuration>
                         <instructions>
@@ -236,9 +236,6 @@
             </plugin>
         </plugins>
     </build>
-    <modules>
-        <module>models</module>
-    </modules>
 
     <profiles>
         <profile>
@@ -266,44 +263,56 @@
             </activation>
             <build>
                 <plugins>
-                    <!--
                     <plugin>
-                        <groupId>hu.blackbelt.judo.meta</groupId>
-                        <artifactId>judo-psm-generator-maven-plugin</artifactId>
+                		<groupId>hu.blackbelt.judo.tatami.itests</groupId>
+                    	<artifactId>hu.blackbelt.judo.tatami.itests.generator.maven.plugin</artifactId>
                         <configuration>
+                            <testModels>${basedir}/test-models.yaml</testModels>
                             <uris>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-common:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-api:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-operation:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-internal-wrapper:${project.version}</uri>
-                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${project.version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:${project.version}</uri>
                             </uris>
-                            <type>psm-sdk-core</type>
-                            <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</contextAccessor>
+                            <type>tatami-tests</type>
+                            <contextAccessor>hu.blackbelt.judo.tatami.itests.template.StoredVariableHelper</contextAccessor>
                             <scanPackages>
                                 hu.blackbelt.judo.generator.commons,
-                                hu.blackbelt.judo.psm.generator.sdk.core
+                                hu.blackbelt.judo.tatami.itests.template
                             </scanPackages>
                             <templateParameters>
                                 <debugPrint>true</debugPrint>
                             </templateParameters>
                         </configuration>
+                        <executions>
+                            <execution>
+                                <id>generate-modules</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                            </execution>
+                        </executions>
                         <dependencies>
                             <dependency>
-                                <groupId>hu.blackbelt.judo.meta</groupId>
-                                <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
-                                <version>${judo-meta-psm-version}</version>
+                                <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+                                <artifactId>hu.blackbelt.judo.tatami.itests.generator.template</artifactId>
+                                <version>${project.version}</version>
                             </dependency>
                         </dependencies>
                     </plugin>
-                    -->
                 </plugins>
-
             </build>
+        </profile>
+
+        <profile>
+            <id>models</id>
+            <activation>
+                <property>
+                    <name>skipModels</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>models</module>
+            </modules>
         </profile>
 
         <profile>
