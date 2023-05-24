@@ -1,128 +1,125 @@
 models:
-  - name: UpdateOutputTest
+  - name: ActionGroupTest
     actors:
-      - name: UpdateOutputTest::Actor
+      - name: ActionGroupTest::God
 
-  - name: UpdateActionTest
+  - name: ApplicationSelectionTest
     actors:
-      - name: UpdateActionTest::Actor
-
-  - name: TutorialTest
-    actors:
-      - name: TutorialTest::Actor
-
-  - name: TransientRangeTest
-    actors:
-      - name: TransientRangeTest::Actor
-
-  - name: TransientFieldsTest
-    actors:
-      - name: TransientFieldsTest::Actor
-
-  - name: TemplateRefactorTest
-    actors:
-      - name: TemplateRefactorTest::Actor
-
-  - name: SmallTablesTest
-    actors:
-      - name: SmallTablesTest::Actor
-
-  - name: SimpleOrderManagement
-    actors:
-      - name: SimpleOrderManagement::Actor
-
-  - name: SetActionTest
-    actors:
-      - name: SetActionTest::Actor
-
-  - name: Sandbox
-    actors:
-      - name: Sandbox::Actor
-
-  - name: RelationTest
-    actors:
-      - name: RelationTest::Actor
-
-  - name: ReadOnlyTest
-    actors:
-      - name: ReadOnlyTest::Actor
-
-  - name: ParameterizedQueryTest
-    actors:
-      - name: ParameterizedQueryTest::Actor
-
-  - name: OptionalTypeTest
-    actors:
-      - name: OptionalTypeTest::Actor
-
-  - name: OperationParametersTest
-    actors:
-      - name: OperationParametersTest::Actor
+      - name: ApplicationSelectionTest::ActorAnon1
+      - name: ApplicationSelectionTest::ActorAnon2
+      - name: ApplicationSelectionTest::ActorWithOtherRealm
+      - name: ApplicationSelectionTest::ActorWithRealm
+      - name: ApplicationSelectionTest::ActorWithSameRealm
 
   - name: OperationInputSelectionTest
     actors:
-      - name: OperationInputSelectionTest::Actor
-
-  - name: OperationFaultTest
-    actors:
-      - name: OperationFaultTest::Actor
-
-  - name: MultiPrincipalTest
-    actors:
-      - name: MultiPrincipalTest::Actor
-
-  - name: IdentifierAttributeTest
-    actors:
-      - name: IdentifierAttributeTest::Actor
-
-  - name: FormsTest
-    actors:
-      - name: FormsTest::Actor
-
-  - name: DebateTest
-    actors:
-      - name: DebateTest::Actor
-
-  - name: CRUDActionsTest
-    actors:
-      - name: CRUDActionsTest::Actor
-
-  - name: CRM
-    actors:
-      - name: CRM::Actor
-
-  - name: CreatePagesTest
-    actors:
-      - name: CreatePagesTest::Actor
-
-  - name: ContainerExpressionTest
-    actors:
-      - name: ContainerExpressionTest::Actor
-
-  - name: ComponentOverrideTest
-    actors:
-      - name: ComponentOverrideTest::Actor
-
-  - name: CardsAndLabelsTest
-    actors:
-      - name: CardsAndLabelsTest::Actor
-
-  - name: BinaryTypeTest
-    actors:
-      - name: BinaryTypeTest::Actor
-
-  - name: AuthenticationTest
-    actors:
-      - name: AuthenticationTest::Actor
+      - name: ApplicationSelectionTest::God
 
   - name: AttributeNameTest
     actors:
       - name: AttributeNameTest::Actor
 
-  - name: ApplicationSelectionTest
+  - name: BinaryTypeTest
     actors:
-      - name: ApplicationSelectionTest::Actor
+      - name: BinaryTypeTest::User
 
-  - name: ActionGroupTest
+  - name: CardsAndLabelsTest
     actors:
-      - name: ActionGroupTest::Actor
+      - name: CardsAndLabelsTest::SkillManager
+
+  - name: ContainerExpressionTest
+    actors:
+      - name: ContainerExpressionTest::Actor
+
+  - name: CreatePagesTest
+    actors:
+      - name: CreatePagesTest::Actor
+
+  - name: CRUDActionsTest
+    actors:
+      - name: CRUDActionsTest::actors::Actor
+      - name: CRUDActionsTest::actors::collections::CollectionDashboardActor
+      - name: CRUDActionsTest::actors::singles::SingleDashboardActor
+
+  - name: FormsTest
+    actors:
+      - name: FormsTest::test::Actor
+
+  - name: OperationParametersTest
+    actors:
+      - name: OperationParametersTest::Actor
+
+  - name: OptionalTypeTest
+    actors:
+      - name: OptionalTypeTest::Actor
+
+  - name: ParameterizedQueryTest
+    actors:
+      - name: ParameterizedQueryTest::Actor
+
+  - name: SetActionTest
+    actors:
+      - name: SetActionTest::Actor
+
+  - name: TemplateRefactorTest
+    actors:
+      - name: TemplateRefactorTest::Actor
+
+  - name: TransientFieldsTest
+    actors:
+      - name: TransientFieldsTest::Actor
+
+  - name: TransientRangeTest
+    actors:
+      - name: TransientRangeTest::Actor
+
+  - name: UpdateActionTest
+    actors:
+      - name: UpdateActionTest::Employee
+
+  - name: UpdateOutputTest
+    actors:
+      - name: UpdateActionTest::Actor
+
+  - name: AuthenticationTest
+    actors:
+      - name: AuthenticationTest::Actor
+
+  - name: SimpleOrderManagement
+    actors:
+      - name: SimpleOrderManagement::Customer
+      - name: SimpleOrderManagement::Registration
+
+  - name: CRM
+    actors:
+      - name: CRM::service::Manager
+      - name: CRM::service::User
+
+  - name: MultiPrincipalTest
+    actors:
+      - name: MultiPrincipalTest::admin::Admin
+      - name: MultiPrincipalTest::user::User
+
+  - name: TutorialTest
+    actors:
+      - name: TutorialTest::service::Manager
+
+  - name: RelationTest
+    actors:
+      - name: RelationTest::Actor
+
+  - name: OperationFaultTest
+    actors:
+      - name: OperationFaultTest::Actor
+
+  - name: SmallTablesTest
+    actors:
+      - name: SmallTablesTest::Actor
+
+  - name: IdentifierAttributeTest
+    actors:
+      - name: IdentifierAttributeTest::Actor
+
+  - name: DebateTest
+    actors:
+      - name: DebateTest::Actor

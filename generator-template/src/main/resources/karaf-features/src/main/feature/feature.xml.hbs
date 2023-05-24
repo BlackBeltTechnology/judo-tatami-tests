@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<features name="tatami-tests-${project.version}"
+    xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
+
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.judo.platform/judo-platform-sdk-karaf-features/${judo-platform-version}/xml/features</repository>
+
+    <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
+        <feature>pax-cdi-weld</feature>
+        <feature>judo-platform-default-sdk</feature>
+    </feature>
+
+    {{# each model.models as |model| }}
+    <feature name="tatami-tests-{{ model.name }}" version="${project.version}" description="{{ model.name }}" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-model/${{ string '{'}}{{ model.name }}-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-model/${{ string '{'}}{{ model.name }}-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-model/${{ string '{'}}{{ model.name }}-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-sdk/${{ string '{'}}{{ model.name }}-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-internal/${{ string '{'}}{{ model.name }}-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-app/${{ string '{'}}{{ model.name }}-version}</bundle>
+
+        {{# each model.actors as |actor| }}
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-frontend-react-{{ pathName actor.name }}/${{string '{'}}{{ model.name }}-version}</bundle>
+        {{/ each }}
+    </feature>
+    {{/ each }}
+
+
+    <feature name="tatami-tests-all" version="${project.version}" description="JUDO tatami-tests" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        {{# each model.models as |model| }}
+        <feature>tatami-tests-{{ model.name }}</feature>
+        {{/ each }}
+    </feature>
+
+</features>

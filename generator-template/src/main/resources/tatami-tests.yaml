@@ -4,3 +4,9 @@ templates:
   templateName: models/pom.xml.hbs
   factoryExpression: "#model"
   actorTypeBased: false
+
+- name: karaf-features/src/main/feature/feature.xml
+  pathExpression: "'karaf-features/src/main/feature/feature.xml'"
+  templateName: karaf-features/src/main/feature/feature.xml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false
