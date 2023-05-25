@@ -89,7 +89,7 @@ jobs:
       - name: 🔢 Calculate version number
         id: version
         run: |-
-          POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModelModules=true -DskipApplicationModules=true -Dexpression=project.version -q -DforceStdout)
+          POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModelModules=true -DskipApplicationModules=true -DskipModulesGeneration -DskipGeneratorCompile -Dexpression=project.version -q -DforceStdout)
           if [[ "${POM_VERSION}" == *-SNAPSHOT ]]; then
             BASE_VERSION=$(echo "${POM_VERSION}" | cut -d'-' -f 1)
           else
@@ -137,7 +137,7 @@ jobs:
       - name: Clean project source codes and models
         run: |-
           ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
-
+          
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
@@ -147,6 +147,8 @@ jobs:
           -DskipTestsDist \
           -DskipApplicationModules \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
           clean
 
       - name: Generate project source codes and make model project build
@@ -160,7 +162,24 @@ jobs:
           -DskipTestsDist \
           -DskipApplicationModules \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
           deploy
+
+      - name: Clean application modules
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DgenerateProject \
+          -DskipTestsDist \
+          -DskipApplicationModules \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
+          -DvalidateChecksum=false \
+          clean
 
       - name: Execute backend and frontend model transformation and backend custom application compilation
         run: |-
@@ -175,9 +194,10 @@ jobs:
           -DskipKaraf \
           -DskipSchema \
           -DskipDocker \
-          -DskipFlutter \
           -DskipReact \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
           deploy
 
       - name: Execute frontend application compilation
@@ -196,6 +216,8 @@ jobs:
           -DskipDocker \
           -DskipFrontendModel \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \
           deploy
 
       - name:  Create aggregated karaf
@@ -207,6 +229,8 @@ jobs:
           -DskipModelModules \
           -DskipApplicationModules \
           -DvalidateChecksum \
+          -DskipModulesGeneration \
+          -DskipGeneratorCompile \          
           deploy
 
       - name: 🏗️ Build Changelog
