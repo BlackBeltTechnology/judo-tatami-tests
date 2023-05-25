@@ -8,59 +8,7 @@ The goal of this project is to execute small models as a showreel for testing pu
 
 ## Requirement
 
-Java 11 SDK is required to execute the tests.
-
-## How to Execute?
-
-All of the models are compiled by CI. Karaf and docker image are assembled. The frontend and backend tests can be performed in a single running instance of karaf. The project supports the execution of specific versions of the test models.
-
-There are two options you can use when running the test models:
-
-```
-./run.sh [-v target version] [-m <ModelName> ...] [-i] [-a <extra maven arg> ...]
-```
-
-If provided, the `target version`, otherwise the CI/CD tagged `v` prefixed tag version of models are used.
-You can also specify the models you wish to compile and deploy by option `-m`. If no models are provided, all models will be deployed. 
-When `-i` parameter is given, it will deploy the given model, but the maven compile will be ignored. The `-i` parameter is used for the given models with `-m`. So when no models are selected it is ignored. 
-When `-a` argument provided it passes the given parameter as `-D` parameter for maven
-build.
-
-The KARAF runtime always aggregates all models! Whenever we provide the -m parameter we only tell it to explicitly activate those models.
-
-*Example:*
-
-To deploy a specific version of all models use the following command.
-
-```
-./run.sh -v 1.0.0.20211109_185022_c2ed142d_feature_JNG_3152_refactor_test_models
-```
-
-To compile and deploy ActionGroupTest and UpdateActionTest use the following command.
-It will use SNAPSHOT versions for the given models and latest CI/CD versions for other models. (Technically have to embed all models to karaf.)
-
-```
-./run.sh -m ActionGroupTest -m UpdateActionTest
-```
-
-To deploy the  SimpleOrderManagement model only with the corresponding version. (ignore compile, use other modules and give version number), use the following command.
-
-```
- ./run.sh -i -m SimpleOrderManagement -v 1.0.0.20211214_025522_f75c7a0e_feature_JNG_3383_SimpleOrderManagement
-```
-
-To compile and deploy the SimpleOrderManagement model only and skip frontend build, use the following command. It can be useful when no frontend rebuild
-is required.
-
-```
- ./run.sh -a skipFrontend -m SimpleOrderManagement 
-```
-
-To find the corresponding version you have to go Actions (In judo-tatami-tests), and there you have to search in the latest workflows where the workflow was run on the develop. Like in this:
-
-image::findCorrespondingVersion.png[]
-
-There you have to click on the Action (in this case Merge pull request #34 etc.) -> Build, test and deploy artifacts and search for Calculate version number. There the Building version is the Corresponding version.
+Java 17 SDK is required to execute the tests.
 
 ## How to execute in docker
 
@@ -126,44 +74,27 @@ image::deploy06.png[]
 
 - https://tatami-tests.judo.technology/apps
 
-- https://showcase.judo.technology/apps
-
 image::deploy07.png[]
 
 ### Check healthcheck
 
 - https://tatami-tests.judo.technology/system/health?tags=*
 
-- https://showcase.judo.technology/system/health?tags=*
-
 image::deploy08.png[]
 
 ## Compiling models
 
-There are two commands to compile the whole project, or use the `full-build-parallel.sh`.
+Use the `full-build-parallel.sh` or execute commands by hand defined inside.
 
-- First, generate the application's code from models with archetype:
-+
-```
-mvn -clean install -DgenerateProject -DskipTestsDist -DskipApplicationModules
-```
-
-- After normal compilation we can execute all of the application's build
-+
-```
-mvn -clean install -DskipModelModules
-```
-
-The tests project submodule's the model project itself. All models have the same project structure as the one which the
-JUDO Designer creates, except the model's `pom.xml`, where we can add customizations to tests project. This means that
-the `judo-tatami-tests`'s `pom.xml` defines the JUDO version number, and a shared flutter home is used to save disk and
-network (all Flutter dependencies are aggregate in the same single folder). As in Designer the model's application
+The tests project submodule's in the models diretory the model project itself. All models have the same project structure as the one which the
+JUDO Designer creates, except the model's `pom.xml`, which is customized to be part of test project. This means that
+the `judo-tatami-tests`'s `pom.xml` defines the JUDO version numbers. As in Designer the model's application
 projects are loosely coupled to model project itself. They use the model generated artifact only. They are separated
 maven projects - so application projects have no parent project. This results in all model projects can be opened and
 edited in `JUDO Designer` as a modeling project, all the `JUDO Designer` integrated features can be used, except the
-version update function.
+version update function. The `judo.sh` can be used as in any customer project.
 
-The project's build can be split up to 4 phases and the frontend build can be parallelized. There is a script which can
+The project's build can be split up to several phases and the frontend build can be parallelized. There is a script which can
 be run with the number of cores available. It's important to notice, around 1 thread can consume 1Gb RAM, which means
 when 8 cores are used, 8Gb RAM is required also.
 
@@ -187,7 +118,9 @@ project and in the generated application itself. The switches can be added to ma
 - `skipTestsDist` - Do not create karaf and docker from test applications.
 - `skipApplicationModules` - Do not compile generated application modules.
 - `skipModelModules` - Do not compile model projects.
-
+- `skipModelModules`- It ignores the whole `models` project.
+- `skipGeneratorCompile` - Do not execute comilation of test project generator.
+- `skipModulesGeneration` - Do not regenerate model pom's, karaf features and github action script.
 
 2. Model project defined switches
 +
@@ -230,302 +163,9 @@ These switches can be applied only when `skipModelModules` isn't applied.
 
 Any `JUDO Desinger` created model can be added, by copying the project. After that, the following steps have to be made:
 
-1. Overwrite `pom.xml` int the model subproject and replace `MODEL-NAME` with the given model name.
-+
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
-        <artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
-        <version>${revision}</version>
-    </parent>
-
-    <modelVersion>4.0.0</modelVersion>
-
-    <artifactId>MODEL-NAME</artifactId>
-    <packaging>jar</packaging>
-    <name>MODEL-NAME</name>
-
-
-
-	<build>
-
-		<pluginManagement>
-			<plugins>
-				<plugin>
-		            <groupId>hu.blackbelt.judo.meta</groupId>
-		            <artifactId>judo-esm-generator-maven-plugin</artifactId>
-					<version>${judo-meta-esm-version}</version>
-				</plugin>
-
-				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-				<plugin>
-					<groupId>org.eclipse.m2e</groupId>
-					<artifactId>lifecycle-mapping</artifactId>
-					<version>1.0.0</version>
-					<configuration>
-						<lifecycleMappingMetadata>
-							<pluginExecutions>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>
-											hu.blackbelt.judo.tatami
-										</groupId>
-										<artifactId>
-											judo-tatami-workflow-maven-plugin
-										</artifactId>
-										<versionRange>
-											[1.0.0,)
-										</versionRange>
-										<goals>
-											<goal>
-												default-workflow
-											</goal>
-										</goals>
-									</pluginExecutionFilter>
-									<action>
-										<ignore></ignore>
-									</action>
-								</pluginExecution>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>
-											org.codehaus.mojo
-										</groupId>
-										<artifactId>
-											flatten-maven-plugin
-										</artifactId>
-										<versionRange>
-											[1.1.0,)
-										</versionRange>
-										<goals>
-											<goal>flatten</goal>
-										</goals>
-									</pluginExecutionFilter>
-									<action>
-										<ignore></ignore>
-									</action>
-								</pluginExecution>
-							</pluginExecutions>
-						</lifecycleMappingMetadata>
-					</configuration>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-	</build>
-
-	<dependencies>
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
-			<version>1.6.2</version>
-		</dependency>
-	</dependencies>
-
-	<profiles>
-
-        <profile>
-            <id>create-models</id>
-            <activation>
-                <property>
-                    <name>!skipModels</name>
-                </property>
-            </activation>
-
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>hu.blackbelt.judo.tatami</groupId>
-                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
-                        <version>${judo-tatami-version}</version>
-                        <executions>
-                            <execution>
-                                <id>transform-esm-file</id>
-                                <phase>generate-sources</phase>
-                                <goals>
-                                    <goal>default-workflow</goal>
-                                </goals>
-                                <configuration>
-                                    <modelName>${project.artifactId}</modelName>
-                                    <destination>${basedir}/target/classes/model</destination>
-                                    <esm>${basedir}/model/${project.artifactId}.model</esm>
-                                    <ignorePsm2Measure>false</ignorePsm2Measure>
-                                    <ignorePsm2Asm>false</ignorePsm2Asm>
-                                    <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
-                                    <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2sdk>true</ignoreAsm2sdk>
-                                    <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
-                                    <ignoreAsm2Script>true</ignoreAsm2Script>
-                                    <dialectList>${sqlDialects}</dialectList>
-                                    <validateModels>true</validateModels>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-		<profile>
-			<id>force-clean-application</id>
-			<activation>
-				<property>
-					<name>forceClean</name>
-				</property>
-			</activation>
-			<build>
-				<plugins>
-					<plugin>
-						<artifactId>maven-clean-plugin</artifactId>
-						<version>3.2.0</version>
-						<executions>
-							<execution>
-								<id>clean-generated-application</id>
-								<phase>pre-clean</phase>
-								<goals>
-									<goal>clean</goal>
-								</goals>
-								<configuration>
-									<filesets>
-										<fileset>
-											<directory>${basedir}/application</directory>
-											<includes>
-												<include>**/*</include>
-											</includes>
-											<followSymlinks>false</followSymlinks>
-										</fileset>
-									</filesets>
-								</configuration>
-							</execution>
-						</executions>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
-
-		<profile>
-			<id>generate-project</id>
-			<activation>
-				<property>
-					<name>generateProject</name>
-				</property>
-			</activation>
-		    <build>
-		        <plugins>
-		            <plugin>
-		                <groupId>hu.blackbelt.judo.meta</groupId>
-		                <artifactId>judo-esm-generator-maven-plugin</artifactId>
-		                <version>${judo-meta-esm-version}</version>
-		                <executions>
-		                    <execution>
-		                        <id>execute-esm-test-model-from-artifact</id>
-		                        <phase>generate-sources</phase>
-		                        <goals>
-		                            <goal>generate</goal>
-		                        </goals>
-		                        <configuration>
-		                            <uris>
-		                                <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
-										<uri>${project.parent.basedir}/generator-overrides</uri>
-		                            </uris>
-		                            <type>fullstack-project</type>
-		                            <esm>
-		                                ${basedir}/model/${project.artifactId}.model
-		                            </esm>
-		                            <destination>${basedir}/application</destination>
-		                            <templateParameters>
-		                                <groupId>${project.groupId}</groupId>
-		                                <projectPostfix>-application</projectPostfix>
-		                                <version>${project.version}</version>
-
-		                                <modelGroupId>${project.groupId}</modelGroupId>
-		                                <modelArtifactId>${project.artifactId}</modelArtifactId>
-		                                <modelVersion>${project.version}</modelVersion>
-
-		                                <sqlDialects>${sqlDialects}</sqlDialects>
-		                                <ignoreOpenAPI>true</ignoreOpenAPI>
-		                                <validateModels>false</validateModels>
-
-		                                <flutterMavenPluginVersion>${flutter-maven-plugin-version}</flutterMavenPluginVersion>
-		                                <structuredMapProxyVersion>${structured-map-proxy-version}</structuredMapProxyVersion>
-		                                <judoDaoApiVersion>${judo-dao-api-version}</judoDaoApiVersion>
-		                                <judoDispatcherApiVersion>${judo-dispatcher-api-version}</judoDispatcherApiVersion>
-		                                <judoSdkCommonVersion>${judo-sdk-common-version}</judoSdkCommonVersion>
-		                                <mapperVersion>${mapper-version}</mapperVersion>
-
-		                                <judoTatamiVersion>${judo-tatami-version}</judoTatamiVersion>
-		                                <judoPlatformVersion>${judo-platform-version}</judoPlatformVersion>
-		                                <judoServicesVersion>${judo-services-version}</judoServicesVersion>
-		                                <judoRdbmsSchemaVersion>${judo-rdbms-schema-version}</judoRdbmsSchemaVersion>
-		                                <judoTatamiClientVersion>${judo-tatami-client-version}</judoTatamiClientVersion>
-
-										<judoMetaUIVersion>${judo-meta-ui-version}</judoMetaUIVersion>
-										<judoUiFlutterTemplateVersion>${judo-ui-flutter-template-version}</judoUiFlutterTemplateVersion>
-										<judoUiReactTemplateVersion>${judo-ui-react-template-version}</judoUiReactTemplateVersion>
-										<judoUiTypescriptRestTemplateVersion>${judo-ui-typescript-rest-template-version}</judoUiTypescriptRestTemplateVersion>
-
-
-																				<overrideDirectory>${overrideDirectory}</overrideDirectory>
-										<frontendType>react</frontendType>
-									</templateParameters>
-		                        </configuration>
-		                    </execution>
-		                </executions>
-
-		                <dependencies>
-		                    <dependency>
-		                        <groupId>hu.blackbelt.judo.template</groupId>
-		                        <artifactId>judo-esm-fullstack-project-template</artifactId>
-		                        <version>${judo-esm-fullstack-project-template-version}</version>
-		                    </dependency>
-		                </dependencies>
-		            </plugin>
-		        </plugins>
-		    </build>
-		</profile>
-	</profiles>
-</project>
-```
-
-2. Add `MODEL-NAME-version` to properties in `judo-tatami-tests` `pom.xml`
-+
-```
-<MODEL-NAME-version>${project.version}</MODEL-NAME-version>
-```
-
-3. Add `MODEL-NAME` to modules in `model-modules` in `judo-tatami-tests` `pom.xml`
-+
-```
-<module>MODEL-NAME</module>
-```
-
-4. Add `MODEL-NAME` to modules in `application-modules` in `judo-tatami-tests` `pom.xml`
-+
-```
-<module>MODEL-NAME/application</module>
-```
-
-5. Add `MODEL-NAME` to `features.xml` in `karaf-features`
-The `ACTOR_ARTIFACT_ID` is the frontend's actor `artifactId` in `pom.xml`
-+
-```
-    <feature name="tatami-tests-MODEL_NAME" version="${project.version}" description="MODEL-NAME" install="false">
-        <feature>tatami-tests-prototype</feature>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/sdk</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/sdk-internal</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/jaxrsapi</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-model/${MODEL-NAME-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/smalltablestest-application-app/${MODEL-NAME-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/<ACTOR ARTIFACT_ID>/${MODEL-NAME-version}</bundle>
-    </feature>
-
-```
-+
-And add tatami-tests-MODEL_NAME to the `tatami-tests-all` feature.
-
-6. Add documentation of the new model
+1. Add new model and mode's actor to `test-models.yaml`
+2. Execute `regenerate-project.sh`.
+3. Add documentation of the new model
 
 
 ## Test Models
