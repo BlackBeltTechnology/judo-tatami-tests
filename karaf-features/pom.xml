@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+ G E N E R A T E D    C L A S S
+ ==============================
+ Factory expression: #model
+ Path expression: 'karaf-features/pom.xml'
+ Template name: karaf-features/pom.xml
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Template file: karaf-features/pom.xml.hbs
+ Debug: true
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
@@ -12,6 +22,37 @@
 
     <properties>
         <sign.skip>true</sign.skip>
+
+        <ActionGroupTest-version>${project.version}</ActionGroupTest-version>
+        <ApplicationSelectionTest-version>${project.version}</ApplicationSelectionTest-version>
+        <OperationInputSelectionTest-version>${project.version}</OperationInputSelectionTest-version>
+        <AttributeNameTest-version>${project.version}</AttributeNameTest-version>
+        <BinaryTypeTest-version>${project.version}</BinaryTypeTest-version>
+        <CardsAndLabelsTest-version>${project.version}</CardsAndLabelsTest-version>
+        <ContainerExpressionTest-version>${project.version}</ContainerExpressionTest-version>
+        <CreatePagesTest-version>${project.version}</CreatePagesTest-version>
+        <CRUDActionsTest-version>${project.version}</CRUDActionsTest-version>
+        <FormsTest-version>${project.version}</FormsTest-version>
+        <OperationParametersTest-version>${project.version}</OperationParametersTest-version>
+        <OptionalTypeTest-version>${project.version}</OptionalTypeTest-version>
+        <ParameterizedQueryTest-version>${project.version}</ParameterizedQueryTest-version>
+        <ReadOnlyTest-version>${project.version}</ReadOnlyTest-version>
+        <SetActionTest-version>${project.version}</SetActionTest-version>
+        <TemplateRefactorTest-version>${project.version}</TemplateRefactorTest-version>
+        <TransientFieldsTest-version>${project.version}</TransientFieldsTest-version>
+        <TransientRangeTest-version>${project.version}</TransientRangeTest-version>
+        <UpdateActionTest-version>${project.version}</UpdateActionTest-version>
+        <UpdateOutputTest-version>${project.version}</UpdateOutputTest-version>
+        <AuthenticationTest-version>${project.version}</AuthenticationTest-version>
+        <SimpleOrderManagement-version>${project.version}</SimpleOrderManagement-version>
+        <CRM-version>${project.version}</CRM-version>
+        <MultiPrincipalTest-version>${project.version}</MultiPrincipalTest-version>
+        <TutorialTest-version>${project.version}</TutorialTest-version>
+        <RelationTest-version>${project.version}</RelationTest-version>
+        <OperationFaultTest-version>${project.version}</OperationFaultTest-version>
+        <SmallTablesTest-version>${project.version}</SmallTablesTest-version>
+        <IdentifierAttributeTest-version>${project.version}</IdentifierAttributeTest-version>
+        <DebateTest-version>${project.version}</DebateTest-version>
     </properties>
 
     <build>
