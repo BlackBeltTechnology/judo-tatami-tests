@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+{{> fragment.header.hbs }}
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <artifactId>hu.blackbelt.judo.tatami.itests</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>tatami-tests-karaf-features</artifactId>
+    <packaging>feature</packaging>
+
+    <properties>
+        <sign.skip>true</sign.skip>
+
+        {{# each model.models as |model| }}
+        <{{ model.name }}-version>${project.version}</{{ model.name }}-version>
+        {{/ each }}
+    </properties>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/feature</directory>
+                <filtering>true</filtering>
+                <targetPath>${project.build.directory}/feature</targetPath>
+            </resource>
+        </resources>
+            
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.0.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>resources</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.karaf.tooling</groupId>
+                <artifactId>karaf-maven-plugin</artifactId>
+                <version>${karaf-version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <enableGeneration>true</enableGeneration>
+                    <aggregateFeatures>true</aggregateFeatures>
+                </configuration>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            org.apache.karaf.tooling
+                                        </groupId>
+                                        <artifactId>
+                                            karaf-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [4.3.3,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>
+                                                features-generate-descriptor
+                                            </goal>
+                                            <goal>verify</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+    <profiles>
+        <profile>
+            <id>verify-feature</id>
+            <activation>
+                <property>
+                    <name>!skipFeatureVerification</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.karaf.tooling</groupId>
+                        <artifactId>karaf-maven-plugin</artifactId>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <enableGeneration>true</enableGeneration>
+                            <aggregateFeatures>true</aggregateFeatures>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>feature-verify</id>
+                                <phase>process-resources</phase>
+                                <goals>
+                                    <goal>verify</goal>
+                                </goals>
+                                <configuration>
+                                    <descriptors>
+                                        <descriptor>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.judo.platform/judo-platform-sdk-karaf-features/${judo-platform-version}/xml/features</descriptor>
+                                    </descriptors>
+                                    <distribution>org.apache.karaf.features:framework</distribution>
+                                    <javase>17</javase>
+                                    <framework>
+                                        <feature>framework</feature>
+                                        <feature>shell-compat</feature>
+                                    </framework>
+                                    <features>
+                                        <feature>tatami-tests-prototype</feature>
+                                    </features>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+    
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-platform-karaf-features</artifactId>
+            <type>xml</type>
+            <classifier>features</classifier>
+            <scope>runtime</scope>
+            <version>${judo-platform-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-platform-sdk-karaf-features</artifactId>
+            <type>xml</type>
+            <classifier>features</classifier>
+            <scope>runtime</scope>
+            <version>${judo-platform-version}</version>
+        </dependency>
+    </dependencies>
+</project>
