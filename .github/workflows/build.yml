@@ -230,7 +230,7 @@ jobs:
           -DskipApplicationModules \
           -DvalidateChecksum \
           -DskipModulesGeneration \
-          -DskipGeneratorCompile \          
+          -DskipGeneratorCompile \
           deploy
 
       - name: 🏗️ Build Changelog
