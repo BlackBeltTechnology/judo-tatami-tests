@@ -1,3 +1,14 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: {{{ cleanup template.factoryExpression }}}
+# Path expression: {{{ cleanup template.pathExpression }}}
+# Template name: {{ template.name }}
+#{{# if isDebugPrint }}
+# Base URL: {{ template.templateBaseUri }}
+#{{/ if }}
+# Template file: {{ template.templateName }}
+# Debug: {{ isDebugPrint }}
+
 name: Build project
 
 on:
@@ -11,7 +22,7 @@ jobs:
   prepare:
     name: ⏳ Prepare - create version number and tag build
     runs-on: judong
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
       SIGN_KEY_PASS: {{ string '${'}}{{ string '{'}} secrets.GPG_PASSPHRASE {{ string '}'}}{{ string '}'}}
@@ -142,7 +153,7 @@ jobs:
   build_model_{{ model.name }}:
     name: ⏳ Build {{ model.name }}, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
