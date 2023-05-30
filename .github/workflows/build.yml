@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  prepare:
     name: ⏳ Build, test and deploy artifacts
     runs-on: judong
     timeout-minutes: 90
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v3
         with:
           fetch-depth: 2
-        
+
       - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
@@ -39,6 +39,9 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -54,7 +57,7 @@ jobs:
 
       - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
-          
+
       - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
@@ -106,6 +109,17 @@ jobs:
           echo "Building version: ${VERSION_NUMBER}"
           echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
+      - name: Write version to file
+        id: version-to-file
+        run: |-
+          echo "${{ steps.version.outputs.version }}" > /tmp/version.txt
+
+      - name: Upload version
+        uses: actions/upload-artifact@v3
+        with:
+          name: version
+          path: /tmp/version.txt
+
       - name: 📌 Create version tag
         uses: actions/github-script@v6
         with:
@@ -134,148 +148,3037 @@ jobs:
               sha: context.sha
             })
 
-      - name: Clean project source codes and models
+  build_model_ActionGroupTest:
+    name: ⏳ Build ActionGroupTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
         run: |-
-          ${{ steps.install-mvnd.outputs.mvnd-dir }}/mvnd --stop
-          
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          -DgenerateProject \
-          -DskipTestsDist \
-          -DskipApplicationModules \
-          -DvalidateChecksum \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
-          clean
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
           -T 4 \
-          -DgenerateProject \
-          -DskipTestsDist \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
           -DskipApplicationModules \
-          -DvalidateChecksum \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
-          deploy
-
-      - name: Clean application modules
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          -DgenerateProject \
-          -DskipTestsDist \
-          -DskipApplicationModules \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
           -DvalidateChecksum=false \
-          clean
+          compile \
+          -f models/ActionGroupTest
+  build_model_ApplicationSelectionTest:
+    name: ⏳ Build ApplicationSelectionTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
-      - name: Execute backend and frontend model transformation and backend custom application compilation
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
           -T 4 \
-          -DskipKaraf \
-          -DskipModelModules \
-          -DskipTestsDist \
-          -DskipKaraf \
-          -DskipSchema \
-          -DskipDocker \
-          -DskipReact \
-          -DvalidateChecksum \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
-          deploy
-
-      - name: Execute frontend application compilation
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 3 \
-          -DskipModel \
-          -DskipKaraf \
-          -DskipModelModules \
-          -DskipTestsDist \
-          -DskipKaraf \
-          -DskipSchema \
-          -DskipDocker \
-          -DskipFrontendModel \
-          -DvalidateChecksum \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
-          deploy
-
-      - name:  Create aggregated karaf
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -DskipModelModules \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
           -DskipApplicationModules \
-          -DvalidateChecksum \
-          -DskipModulesGeneration \
-          -DskipGeneratorCompile \
-          deploy
+          -DvalidateChecksum=false \
+          compile \
+          -f models/ApplicationSelectionTest
+  build_model_OperationInputSelectionTest:
+    name: ⏳ Build OperationInputSelectionTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
-      - name: 🏗️ Build Changelog
-        id: create_changelog
-        uses: mikepenz/release-changelog-builder-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
         with:
-          toTag: v${{ steps.version.outputs.version }}
+          fetch-depth: 2
 
-      - name: 📖 Create release
-        if: |-
-          ${{ always() && 
-          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') && 
-          job.status == 'success' }}
-        uses: ncipollo/release-action@v1
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          name: v${{ steps.version.outputs.version }}
-          tag: v${{ steps.version.outputs.version }}
-          generateReleaseNotes: false
-          body: ${{steps.create_changelog.outputs.changelog}}
-          draft: false
-          prerelease: true
+          java-version: '17'
+          distribution: 'zulu'
 
-      - name: 🎤 Create message
-        id: message
-        if: ${{ always() }}
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
         run: |-
-          if [ "${{ job.status }}" == "success" ]; then
-            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            message="${message} Version: ${{ steps.version.outputs.version }}"
-          fi
-          if [ "${{ job.status }}" == "failure" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-          fi
-          if [ "${{ job.status }}" == "canceled" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-          fi
-          echo "message=${message}" >> $GITHUB_OUTPUT
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: 📢 Send message to discord
-        uses: sarisia/actions-status-discord@v1
-        if: always()
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/OperationInputSelectionTest
+  build_model_AttributeNameTest:
+    name: ⏳ Build AttributeNameTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
         with:
-          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "Github action"
-          description: "${{ steps.message.outputs.message }}"
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/AttributeNameTest
+  build_model_BinaryTypeTest:
+    name: ⏳ Build BinaryTypeTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/BinaryTypeTest
+  build_model_CardsAndLabelsTest:
+    name: ⏳ Build CardsAndLabelsTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/CardsAndLabelsTest
+  build_model_ContainerExpressionTest:
+    name: ⏳ Build ContainerExpressionTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/ContainerExpressionTest
+  build_model_CreatePagesTest:
+    name: ⏳ Build CreatePagesTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/CreatePagesTest
+  build_model_CRUDActionsTest:
+    name: ⏳ Build CRUDActionsTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/CRUDActionsTest
+  build_model_FormsTest:
+    name: ⏳ Build FormsTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/FormsTest
+  build_model_OperationParametersTest:
+    name: ⏳ Build OperationParametersTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/OperationParametersTest
+  build_model_OptionalTypeTest:
+    name: ⏳ Build OptionalTypeTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/OptionalTypeTest
+  build_model_ParameterizedQueryTest:
+    name: ⏳ Build ParameterizedQueryTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/ParameterizedQueryTest
+  build_model_ReadOnlyTest:
+    name: ⏳ Build ReadOnlyTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/ReadOnlyTest
+  build_model_SetActionTest:
+    name: ⏳ Build SetActionTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/SetActionTest
+  build_model_TemplateRefactorTest:
+    name: ⏳ Build TemplateRefactorTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/TemplateRefactorTest
+  build_model_TransientFieldsTest:
+    name: ⏳ Build TransientFieldsTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/TransientFieldsTest
+  build_model_TransientRangeTest:
+    name: ⏳ Build TransientRangeTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/TransientRangeTest
+  build_model_UpdateActionTest:
+    name: ⏳ Build UpdateActionTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/UpdateActionTest
+  build_model_UpdateOutputTest:
+    name: ⏳ Build UpdateOutputTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/UpdateOutputTest
+  build_model_AuthenticationTest:
+    name: ⏳ Build AuthenticationTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/AuthenticationTest
+  build_model_SimpleOrderManagement:
+    name: ⏳ Build SimpleOrderManagement, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/SimpleOrderManagement
+  build_model_CRM:
+    name: ⏳ Build CRM, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/CRM
+  build_model_MultiPrincipalTest:
+    name: ⏳ Build MultiPrincipalTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/MultiPrincipalTest
+  build_model_TutorialTest:
+    name: ⏳ Build TutorialTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/TutorialTest
+  build_model_RelationTest:
+    name: ⏳ Build RelationTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/RelationTest
+  build_model_OperationFaultTest:
+    name: ⏳ Build OperationFaultTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/OperationFaultTest
+  build_model_SmallTablesTest:
+    name: ⏳ Build SmallTablesTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/SmallTablesTest
+  build_model_IdentifierAttributeTest:
+    name: ⏳ Build IdentifierAttributeTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/IdentifierAttributeTest
+  build_model_DebateTest:
+    name: ⏳ Build DebateTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 90
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🧹 Remove maven mvnd
+        run: rm -rf /tmp/maven-mvn* || true
+
+      - name: 🛠 Install maven daemon
+        id: install-mvnd
+        uses: ./.github/actions/install-mvnd
+
+      - name: Install GH CLI
+        uses: dev-hanz-ops/install-gh-cli-action
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+          path: /tmp/version.txt
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=cat /tmp/version.txt
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate project source codes and make model project build
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -Dmodels=true \
+          -DgenerateProject=true \
+          -DskipModels \
+          -DskipApplicationModules \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/DebateTest
+
+
+
+
