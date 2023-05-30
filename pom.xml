@@ -242,8 +242,8 @@
             <id>generator-modules</id>
             <activation>
                 <property>
-                    <name>skipGeneratorCompile</name>
-                    <value>!true</value>
+                    <name>generatorCompile</name>
+                    <value>true</value>
                 </property>
             </activation>
             <modules>
@@ -257,8 +257,8 @@
             <id>model-modules</id>
             <activation>
                 <property>
-                    <name>skipModulesGeneration</name>
-                    <value>!true</value>
+                    <name>modulesGeneration</name>
+                    <value>true</value>
                 </property>
             </activation>
             <build>
@@ -306,8 +306,8 @@
             <id>models</id>
             <activation>
                 <property>
-                    <name>skipModels</name>
-                    <value>!true</value>
+                    <name>models</name>
+                    <value>true</value>
                 </property>
             </activation>
             <modules>
@@ -316,11 +316,11 @@
         </profile>
 
         <profile>
-            <id>tests-dist</id>
+            <id>dist</id>
             <activation>
                 <property>
-                    <name>skipTestsDist</name>
-                    <value>!true</value>
+                    <name>dists</name>
+                    <value>true</value>
                 </property>
             </activation>
             <modules>
