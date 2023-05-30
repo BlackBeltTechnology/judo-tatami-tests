@@ -9,9 +9,9 @@ on:
 
 jobs:
   prepare:
-    name: ⏳ Build, test and deploy artifacts
+    name: ⏳ Prepare - create version number and tag build
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -32,13 +32,6 @@ jobs:
 
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
-
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -171,13 +164,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -229,19 +215,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate ActionGroupTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/ActionGroupTest
+
+      - name: Compile, deploy - ActionGroupTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/ActionGroupTest
+
+      - name: Compile, deploy - ActionGroupTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/ActionGroupTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ActionGroupTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ActionGroupTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ActionGroupTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_ApplicationSelectionTest:
     name: ⏳ Build ApplicationSelectionTest, test and deploy artifacts
@@ -269,13 +302,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -327,19 +353,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate ApplicationSelectionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/ApplicationSelectionTest
+
+      - name: Compile, deploy - ApplicationSelectionTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/ApplicationSelectionTest
+
+      - name: Compile, deploy - ApplicationSelectionTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/ApplicationSelectionTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ApplicationSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ApplicationSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ApplicationSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_OperationInputSelectionTest:
     name: ⏳ Build OperationInputSelectionTest, test and deploy artifacts
@@ -367,13 +440,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -425,19 +491,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate OperationInputSelectionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationInputSelectionTest
+
+      - name: Compile, deploy - OperationInputSelectionTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/OperationInputSelectionTest
+
+      - name: Compile, deploy - OperationInputSelectionTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/OperationInputSelectionTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: OperationInputSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: OperationInputSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: OperationInputSelectionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_AttributeNameTest:
     name: ⏳ Build AttributeNameTest, test and deploy artifacts
@@ -465,13 +578,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -523,19 +629,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate AttributeNameTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/AttributeNameTest
+
+      - name: Compile, deploy - AttributeNameTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/AttributeNameTest
+
+      - name: Compile, deploy - AttributeNameTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/AttributeNameTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: AttributeNameTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: AttributeNameTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: AttributeNameTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_BinaryTypeTest:
     name: ⏳ Build BinaryTypeTest, test and deploy artifacts
@@ -563,13 +716,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -621,19 +767,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate BinaryTypeTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/BinaryTypeTest
+
+      - name: Compile, deploy - BinaryTypeTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/BinaryTypeTest
+
+      - name: Compile, deploy - BinaryTypeTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/BinaryTypeTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: BinaryTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: BinaryTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: BinaryTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_CardsAndLabelsTest:
     name: ⏳ Build CardsAndLabelsTest, test and deploy artifacts
@@ -661,13 +854,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -719,19 +905,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate CardsAndLabelsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/CardsAndLabelsTest
+
+      - name: Compile, deploy - CardsAndLabelsTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/CardsAndLabelsTest
+
+      - name: Compile, deploy - CardsAndLabelsTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/CardsAndLabelsTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: CardsAndLabelsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: CardsAndLabelsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: CardsAndLabelsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_ContainerExpressionTest:
     name: ⏳ Build ContainerExpressionTest, test and deploy artifacts
@@ -759,13 +992,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -817,19 +1043,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate ContainerExpressionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/ContainerExpressionTest
+
+      - name: Compile, deploy - ContainerExpressionTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/ContainerExpressionTest
+
+      - name: Compile, deploy - ContainerExpressionTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/ContainerExpressionTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ContainerExpressionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ContainerExpressionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ContainerExpressionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_CreatePagesTest:
     name: ⏳ Build CreatePagesTest, test and deploy artifacts
@@ -857,13 +1130,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -915,19 +1181,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate CreatePagesTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/CreatePagesTest
+
+      - name: Compile, deploy - CreatePagesTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/CreatePagesTest
+
+      - name: Compile, deploy - CreatePagesTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/CreatePagesTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: CreatePagesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: CreatePagesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: CreatePagesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_CRUDActionsTest:
     name: ⏳ Build CRUDActionsTest, test and deploy artifacts
@@ -955,13 +1268,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1013,19 +1319,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate CRUDActionsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/CRUDActionsTest
+
+      - name: Compile, deploy - CRUDActionsTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/CRUDActionsTest
+
+      - name: Compile, deploy - CRUDActionsTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/CRUDActionsTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: CRUDActionsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: CRUDActionsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: CRUDActionsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_FormsTest:
     name: ⏳ Build FormsTest, test and deploy artifacts
@@ -1053,13 +1406,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1111,19 +1457,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate FormsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/FormsTest
+
+      - name: Compile, deploy - FormsTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/FormsTest
+
+      - name: Compile, deploy - FormsTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/FormsTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: FormsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: FormsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: FormsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_OperationParametersTest:
     name: ⏳ Build OperationParametersTest, test and deploy artifacts
@@ -1151,13 +1544,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1209,19 +1595,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate OperationParametersTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationParametersTest
+
+      - name: Compile, deploy - OperationParametersTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/OperationParametersTest
+
+      - name: Compile, deploy - OperationParametersTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/OperationParametersTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: OperationParametersTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: OperationParametersTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: OperationParametersTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_OptionalTypeTest:
     name: ⏳ Build OptionalTypeTest, test and deploy artifacts
@@ -1249,13 +1682,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1307,19 +1733,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate OptionalTypeTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/OptionalTypeTest
+
+      - name: Compile, deploy - OptionalTypeTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/OptionalTypeTest
+
+      - name: Compile, deploy - OptionalTypeTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/OptionalTypeTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: OptionalTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: OptionalTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: OptionalTypeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_ParameterizedQueryTest:
     name: ⏳ Build ParameterizedQueryTest, test and deploy artifacts
@@ -1347,13 +1820,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1405,19 +1871,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate ParameterizedQueryTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/ParameterizedQueryTest
+
+      - name: Compile, deploy - ParameterizedQueryTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/ParameterizedQueryTest
+
+      - name: Compile, deploy - ParameterizedQueryTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/ParameterizedQueryTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ParameterizedQueryTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ParameterizedQueryTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ParameterizedQueryTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_ReadOnlyTest:
     name: ⏳ Build ReadOnlyTest, test and deploy artifacts
@@ -1445,13 +1958,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1503,19 +2009,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate ReadOnlyTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/ReadOnlyTest
+
+      - name: Compile, deploy - ReadOnlyTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/ReadOnlyTest
+
+      - name: Compile, deploy - ReadOnlyTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/ReadOnlyTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ReadOnlyTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ReadOnlyTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ReadOnlyTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_SetActionTest:
     name: ⏳ Build SetActionTest, test and deploy artifacts
@@ -1543,13 +2096,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1601,19 +2147,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate SetActionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/SetActionTest
+
+      - name: Compile, deploy - SetActionTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/SetActionTest
+
+      - name: Compile, deploy - SetActionTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/SetActionTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: SetActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: SetActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: SetActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_TemplateRefactorTest:
     name: ⏳ Build TemplateRefactorTest, test and deploy artifacts
@@ -1641,13 +2234,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1699,19 +2285,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate TemplateRefactorTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/TemplateRefactorTest
+
+      - name: Compile, deploy - TemplateRefactorTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/TemplateRefactorTest
+
+      - name: Compile, deploy - TemplateRefactorTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/TemplateRefactorTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: TemplateRefactorTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: TemplateRefactorTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: TemplateRefactorTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_TransientFieldsTest:
     name: ⏳ Build TransientFieldsTest, test and deploy artifacts
@@ -1739,13 +2372,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1797,19 +2423,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate TransientFieldsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/TransientFieldsTest
+
+      - name: Compile, deploy - TransientFieldsTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/TransientFieldsTest
+
+      - name: Compile, deploy - TransientFieldsTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/TransientFieldsTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: TransientFieldsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: TransientFieldsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: TransientFieldsTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_TransientRangeTest:
     name: ⏳ Build TransientRangeTest, test and deploy artifacts
@@ -1837,13 +2510,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1895,19 +2561,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate TransientRangeTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/TransientRangeTest
+
+      - name: Compile, deploy - TransientRangeTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/TransientRangeTest
+
+      - name: Compile, deploy - TransientRangeTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/TransientRangeTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: TransientRangeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: TransientRangeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: TransientRangeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_UpdateActionTest:
     name: ⏳ Build UpdateActionTest, test and deploy artifacts
@@ -1935,13 +2648,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1993,19 +2699,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate UpdateActionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateActionTest
+
+      - name: Compile, deploy - UpdateActionTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/UpdateActionTest
+
+      - name: Compile, deploy - UpdateActionTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/UpdateActionTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: UpdateActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: UpdateActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: UpdateActionTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_UpdateOutputTest:
     name: ⏳ Build UpdateOutputTest, test and deploy artifacts
@@ -2033,13 +2786,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2091,19 +2837,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate UpdateOutputTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateOutputTest
+
+      - name: Compile, deploy - UpdateOutputTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/UpdateOutputTest
+
+      - name: Compile, deploy - UpdateOutputTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/UpdateOutputTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: UpdateOutputTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: UpdateOutputTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: UpdateOutputTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_AuthenticationTest:
     name: ⏳ Build AuthenticationTest, test and deploy artifacts
@@ -2131,13 +2924,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2189,19 +2975,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate AuthenticationTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/AuthenticationTest
+
+      - name: Compile, deploy - AuthenticationTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/AuthenticationTest
+
+      - name: Compile, deploy - AuthenticationTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/AuthenticationTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: AuthenticationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: AuthenticationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: AuthenticationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_SimpleOrderManagement:
     name: ⏳ Build SimpleOrderManagement, test and deploy artifacts
@@ -2229,13 +3062,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2287,19 +3113,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate SimpleOrderManagement project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/SimpleOrderManagement
+
+      - name: Compile, deploy - SimpleOrderManagement model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/SimpleOrderManagement
+
+      - name: Compile, deploy - SimpleOrderManagement application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/SimpleOrderManagement/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: SimpleOrderManagement https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: SimpleOrderManagement https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: SimpleOrderManagement https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_CRM:
     name: ⏳ Build CRM, test and deploy artifacts
@@ -2327,13 +3200,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2385,19 +3251,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate CRM project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/CRM
+
+      - name: Compile, deploy - CRM model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/CRM
+
+      - name: Compile, deploy - CRM application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/CRM/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: CRM https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: CRM https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: CRM https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_MultiPrincipalTest:
     name: ⏳ Build MultiPrincipalTest, test and deploy artifacts
@@ -2425,13 +3338,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2483,19 +3389,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate MultiPrincipalTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/MultiPrincipalTest
+
+      - name: Compile, deploy - MultiPrincipalTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/MultiPrincipalTest
+
+      - name: Compile, deploy - MultiPrincipalTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/MultiPrincipalTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: MultiPrincipalTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: MultiPrincipalTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: MultiPrincipalTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_TutorialTest:
     name: ⏳ Build TutorialTest, test and deploy artifacts
@@ -2523,13 +3476,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2581,19 +3527,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate TutorialTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/TutorialTest
+
+      - name: Compile, deploy - TutorialTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/TutorialTest
+
+      - name: Compile, deploy - TutorialTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/TutorialTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: TutorialTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: TutorialTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: TutorialTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_RelationTest:
     name: ⏳ Build RelationTest, test and deploy artifacts
@@ -2621,13 +3614,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2679,19 +3665,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate RelationTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/RelationTest
+
+      - name: Compile, deploy - RelationTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/RelationTest
+
+      - name: Compile, deploy - RelationTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/RelationTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: RelationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: RelationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: RelationTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_OperationFaultTest:
     name: ⏳ Build OperationFaultTest, test and deploy artifacts
@@ -2719,13 +3752,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2777,19 +3803,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate OperationFaultTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationFaultTest
+
+      - name: Compile, deploy - OperationFaultTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/OperationFaultTest
+
+      - name: Compile, deploy - OperationFaultTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/OperationFaultTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: OperationFaultTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: OperationFaultTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: OperationFaultTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_SmallTablesTest:
     name: ⏳ Build SmallTablesTest, test and deploy artifacts
@@ -2817,13 +3890,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2875,19 +3941,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate SmallTablesTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/SmallTablesTest
+
+      - name: Compile, deploy - SmallTablesTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/SmallTablesTest
+
+      - name: Compile, deploy - SmallTablesTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/SmallTablesTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: SmallTablesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: SmallTablesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: SmallTablesTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_IdentifierAttributeTest:
     name: ⏳ Build IdentifierAttributeTest, test and deploy artifacts
@@ -2915,13 +4028,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2973,19 +4079,66 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate IdentifierAttributeTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/IdentifierAttributeTest
+
+      - name: Compile, deploy - IdentifierAttributeTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/IdentifierAttributeTest
+
+      - name: Compile, deploy - IdentifierAttributeTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/IdentifierAttributeTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: IdentifierAttributeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: IdentifierAttributeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: IdentifierAttributeTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
 
   build_model_DebateTest:
     name: ⏳ Build DebateTest, test and deploy artifacts
@@ -3013,13 +4166,6 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🧹 Remove maven mvnd
-        run: rm -rf /tmp/maven-mvn* || true
-
-      - name: 🛠 Install maven daemon
-        id: install-mvnd
-        uses: ./.github/actions/install-mvnd
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -3071,21 +4217,234 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate project source codes and make model project build
+      - name: Generate DebateTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -Dmodels=true \
           -DgenerateProject=true \
-          -DskipModels \
-          -DskipApplicationModules \
           -DvalidateChecksum=false \
           compile \
           -f models/DebateTest
 
+      - name: Compile, deploy - DebateTest model project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          deploy \
+          -f models/DebateTest
+
+      - name: Compile, deploy - DebateTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker
+          deploy \
+          -f models/DebateTest/application
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: DebateTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: DebateTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: DebateTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
 
 
 
+  dist:
+    name: 🎁 Build karaf and docker image
+    runs-on: judong
+    needs:
+     - build_model_ActionGroupTest
+     - build_model_ApplicationSelectionTest
+     - build_model_OperationInputSelectionTest
+     - build_model_AttributeNameTest
+     - build_model_BinaryTypeTest
+     - build_model_CardsAndLabelsTest
+     - build_model_ContainerExpressionTest
+     - build_model_CreatePagesTest
+     - build_model_CRUDActionsTest
+     - build_model_FormsTest
+     - build_model_OperationParametersTest
+     - build_model_OptionalTypeTest
+     - build_model_ParameterizedQueryTest
+     - build_model_ReadOnlyTest
+     - build_model_SetActionTest
+     - build_model_TemplateRefactorTest
+     - build_model_TransientFieldsTest
+     - build_model_TransientRangeTest
+     - build_model_UpdateActionTest
+     - build_model_UpdateOutputTest
+     - build_model_AuthenticationTest
+     - build_model_SimpleOrderManagement
+     - build_model_CRM
+     - build_model_MultiPrincipalTest
+     - build_model_TutorialTest
+     - build_model_RelationTest
+     - build_model_OperationFaultTest
+     - build_model_SmallTablesTest
+     - build_model_IdentifierAttributeTest
+     - build_model_DebateTest
 
+    timeout-minutes: 30
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🔢 Get the current PR number
+        uses: jwalton/gh-find-current-pr@v1
+        id: current-pr
+        with:
+          state: open
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=$(cat ./version/version.txt)
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name:  Create aggregated karaf
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -Ddist=true \
+          deploy
+
+      - name: 🏗️ Build Changelog
+        id: create_changelog
+        uses: mikepenz/release-changelog-builder-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          toTag: v${{ steps.version.outputs.version }}
+
+      - name: 📖 Create release
+        if: |-
+          ${{ always() &&
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
+          job.status == 'success' }}
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          name: v${{ steps.version.outputs.version }}
+          tag: v${{ steps.version.outputs.version }}
+          generateReleaseNotes: false
+          body: ${{steps.create_changelog.outputs.changelog }}
+          draft: false
+          prerelease: true
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
