@@ -1,3 +1,14 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: #model
+# Path expression: '.github/workflows/build.yml'
+# Template name: .github/workflows/build.yml
+#
+# Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+#
+# Template file: github/workflows/build.yml.hbs
+# Debug: true
+
 name: Build project
 
 on:
@@ -11,7 +22,7 @@ jobs:
   prepare:
     name: ⏳ Prepare - create version number and tag build
     runs-on: judong
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -141,7 +152,7 @@ jobs:
   build_model_ActionGroupTest:
     name: ⏳ Build ActionGroupTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -279,7 +290,7 @@ jobs:
   build_model_ApplicationSelectionTest:
     name: ⏳ Build ApplicationSelectionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -417,7 +428,7 @@ jobs:
   build_model_OperationInputSelectionTest:
     name: ⏳ Build OperationInputSelectionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -555,7 +566,7 @@ jobs:
   build_model_AttributeNameTest:
     name: ⏳ Build AttributeNameTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -693,7 +704,7 @@ jobs:
   build_model_BinaryTypeTest:
     name: ⏳ Build BinaryTypeTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -831,7 +842,7 @@ jobs:
   build_model_CardsAndLabelsTest:
     name: ⏳ Build CardsAndLabelsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -969,7 +980,7 @@ jobs:
   build_model_ContainerExpressionTest:
     name: ⏳ Build ContainerExpressionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1107,7 +1118,7 @@ jobs:
   build_model_CreatePagesTest:
     name: ⏳ Build CreatePagesTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1245,7 +1256,7 @@ jobs:
   build_model_CRUDActionsTest:
     name: ⏳ Build CRUDActionsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1383,7 +1394,7 @@ jobs:
   build_model_FormsTest:
     name: ⏳ Build FormsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1521,7 +1532,7 @@ jobs:
   build_model_OperationParametersTest:
     name: ⏳ Build OperationParametersTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1659,7 +1670,7 @@ jobs:
   build_model_OptionalTypeTest:
     name: ⏳ Build OptionalTypeTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1797,7 +1808,7 @@ jobs:
   build_model_ParameterizedQueryTest:
     name: ⏳ Build ParameterizedQueryTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1935,7 +1946,7 @@ jobs:
   build_model_ReadOnlyTest:
     name: ⏳ Build ReadOnlyTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2073,7 +2084,7 @@ jobs:
   build_model_SetActionTest:
     name: ⏳ Build SetActionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2211,7 +2222,7 @@ jobs:
   build_model_TemplateRefactorTest:
     name: ⏳ Build TemplateRefactorTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2349,7 +2360,7 @@ jobs:
   build_model_TransientFieldsTest:
     name: ⏳ Build TransientFieldsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2487,7 +2498,7 @@ jobs:
   build_model_TransientRangeTest:
     name: ⏳ Build TransientRangeTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2625,7 +2636,7 @@ jobs:
   build_model_UpdateActionTest:
     name: ⏳ Build UpdateActionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2763,7 +2774,7 @@ jobs:
   build_model_UpdateOutputTest:
     name: ⏳ Build UpdateOutputTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -2901,7 +2912,7 @@ jobs:
   build_model_AuthenticationTest:
     name: ⏳ Build AuthenticationTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3039,7 +3050,7 @@ jobs:
   build_model_SimpleOrderManagement:
     name: ⏳ Build SimpleOrderManagement, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3177,7 +3188,7 @@ jobs:
   build_model_CRM:
     name: ⏳ Build CRM, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3315,7 +3326,7 @@ jobs:
   build_model_MultiPrincipalTest:
     name: ⏳ Build MultiPrincipalTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3453,7 +3464,7 @@ jobs:
   build_model_TutorialTest:
     name: ⏳ Build TutorialTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3591,7 +3602,7 @@ jobs:
   build_model_RelationTest:
     name: ⏳ Build RelationTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3729,7 +3740,7 @@ jobs:
   build_model_OperationFaultTest:
     name: ⏳ Build OperationFaultTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -3867,7 +3878,7 @@ jobs:
   build_model_SmallTablesTest:
     name: ⏳ Build SmallTablesTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -4005,7 +4016,7 @@ jobs:
   build_model_IdentifierAttributeTest:
     name: ⏳ Build IdentifierAttributeTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -4143,7 +4154,7 @@ jobs:
   build_model_DebateTest:
     name: ⏳ Build DebateTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 90
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
