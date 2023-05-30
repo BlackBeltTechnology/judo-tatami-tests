@@ -40,9 +40,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -181,9 +178,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -282,9 +276,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -385,9 +376,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -486,9 +474,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -589,9 +574,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -690,9 +672,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -793,9 +772,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -894,9 +870,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -997,9 +970,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1098,9 +1068,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -1201,9 +1168,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1302,9 +1266,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -1405,9 +1366,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1506,9 +1464,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -1609,9 +1564,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1710,9 +1662,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -1813,9 +1762,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -1914,9 +1860,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -2017,9 +1960,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2118,9 +2058,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -2221,9 +2158,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2322,9 +2256,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -2425,9 +2356,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2526,9 +2454,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -2629,9 +2554,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2730,9 +2652,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -2833,9 +2752,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -2934,9 +2850,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -3037,9 +2950,6 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
-
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
@@ -3138,9 +3048,6 @@ jobs:
       - name: 🛠 Install maven daemon
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
-
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action@v0
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
