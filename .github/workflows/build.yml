@@ -40,8 +40,8 @@ jobs:
         id: install-mvnd
         uses: ./.github/actions/install-mvnd
 
-      - name: Install GH CLI
-        uses: dev-hanz-ops/install-gh-cli-action
+#      - name: Install GH CLI
+#        uses: dev-hanz-ops/install-gh-cli-action
 
       - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
@@ -249,6 +249,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/ActionGroupTest
+
   build_model_ApplicationSelectionTest:
     name: ⏳ Build ApplicationSelectionTest, test and deploy artifacts
     runs-on: judong
@@ -350,6 +351,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/ApplicationSelectionTest
+
   build_model_OperationInputSelectionTest:
     name: ⏳ Build OperationInputSelectionTest, test and deploy artifacts
     runs-on: judong
@@ -451,6 +453,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/OperationInputSelectionTest
+
   build_model_AttributeNameTest:
     name: ⏳ Build AttributeNameTest, test and deploy artifacts
     runs-on: judong
@@ -552,6 +555,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/AttributeNameTest
+
   build_model_BinaryTypeTest:
     name: ⏳ Build BinaryTypeTest, test and deploy artifacts
     runs-on: judong
@@ -653,6 +657,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/BinaryTypeTest
+
   build_model_CardsAndLabelsTest:
     name: ⏳ Build CardsAndLabelsTest, test and deploy artifacts
     runs-on: judong
@@ -754,6 +759,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/CardsAndLabelsTest
+
   build_model_ContainerExpressionTest:
     name: ⏳ Build ContainerExpressionTest, test and deploy artifacts
     runs-on: judong
@@ -855,6 +861,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/ContainerExpressionTest
+
   build_model_CreatePagesTest:
     name: ⏳ Build CreatePagesTest, test and deploy artifacts
     runs-on: judong
@@ -956,6 +963,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/CreatePagesTest
+
   build_model_CRUDActionsTest:
     name: ⏳ Build CRUDActionsTest, test and deploy artifacts
     runs-on: judong
@@ -1057,6 +1065,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/CRUDActionsTest
+
   build_model_FormsTest:
     name: ⏳ Build FormsTest, test and deploy artifacts
     runs-on: judong
@@ -1158,6 +1167,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/FormsTest
+
   build_model_OperationParametersTest:
     name: ⏳ Build OperationParametersTest, test and deploy artifacts
     runs-on: judong
@@ -1259,6 +1269,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/OperationParametersTest
+
   build_model_OptionalTypeTest:
     name: ⏳ Build OptionalTypeTest, test and deploy artifacts
     runs-on: judong
@@ -1360,6 +1371,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/OptionalTypeTest
+
   build_model_ParameterizedQueryTest:
     name: ⏳ Build ParameterizedQueryTest, test and deploy artifacts
     runs-on: judong
@@ -1461,6 +1473,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/ParameterizedQueryTest
+
   build_model_ReadOnlyTest:
     name: ⏳ Build ReadOnlyTest, test and deploy artifacts
     runs-on: judong
@@ -1562,6 +1575,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/ReadOnlyTest
+
   build_model_SetActionTest:
     name: ⏳ Build SetActionTest, test and deploy artifacts
     runs-on: judong
@@ -1663,6 +1677,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/SetActionTest
+
   build_model_TemplateRefactorTest:
     name: ⏳ Build TemplateRefactorTest, test and deploy artifacts
     runs-on: judong
@@ -1764,6 +1779,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/TemplateRefactorTest
+
   build_model_TransientFieldsTest:
     name: ⏳ Build TransientFieldsTest, test and deploy artifacts
     runs-on: judong
@@ -1865,6 +1881,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/TransientFieldsTest
+
   build_model_TransientRangeTest:
     name: ⏳ Build TransientRangeTest, test and deploy artifacts
     runs-on: judong
@@ -1966,6 +1983,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/TransientRangeTest
+
   build_model_UpdateActionTest:
     name: ⏳ Build UpdateActionTest, test and deploy artifacts
     runs-on: judong
@@ -2067,6 +2085,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateActionTest
+
   build_model_UpdateOutputTest:
     name: ⏳ Build UpdateOutputTest, test and deploy artifacts
     runs-on: judong
@@ -2168,6 +2187,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateOutputTest
+
   build_model_AuthenticationTest:
     name: ⏳ Build AuthenticationTest, test and deploy artifacts
     runs-on: judong
@@ -2269,6 +2289,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/AuthenticationTest
+
   build_model_SimpleOrderManagement:
     name: ⏳ Build SimpleOrderManagement, test and deploy artifacts
     runs-on: judong
@@ -2370,6 +2391,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/SimpleOrderManagement
+
   build_model_CRM:
     name: ⏳ Build CRM, test and deploy artifacts
     runs-on: judong
@@ -2471,6 +2493,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/CRM
+
   build_model_MultiPrincipalTest:
     name: ⏳ Build MultiPrincipalTest, test and deploy artifacts
     runs-on: judong
@@ -2572,6 +2595,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/MultiPrincipalTest
+
   build_model_TutorialTest:
     name: ⏳ Build TutorialTest, test and deploy artifacts
     runs-on: judong
@@ -2673,6 +2697,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/TutorialTest
+
   build_model_RelationTest:
     name: ⏳ Build RelationTest, test and deploy artifacts
     runs-on: judong
@@ -2774,6 +2799,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/RelationTest
+
   build_model_OperationFaultTest:
     name: ⏳ Build OperationFaultTest, test and deploy artifacts
     runs-on: judong
@@ -2875,6 +2901,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/OperationFaultTest
+
   build_model_SmallTablesTest:
     name: ⏳ Build SmallTablesTest, test and deploy artifacts
     runs-on: judong
@@ -2976,6 +3003,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/SmallTablesTest
+
   build_model_IdentifierAttributeTest:
     name: ⏳ Build IdentifierAttributeTest, test and deploy artifacts
     runs-on: judong
@@ -3077,6 +3105,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/IdentifierAttributeTest
+
   build_model_DebateTest:
     name: ⏳ Build DebateTest, test and deploy artifacts
     runs-on: judong
@@ -3178,6 +3207,7 @@ jobs:
           -DvalidateChecksum=false \
           compile \
           -f models/DebateTest
+
 
 
 
