@@ -25,8 +25,8 @@
             <id>model-modules</id>
             <activation>
                 <property>
-                    <name>skipModelModules</name>
-                    <value>!true</value>
+                    <name>modelModules</name>
+                    <value>true</value>
                 </property>
             </activation>
             <modules>
@@ -66,8 +66,8 @@
             <id>application-modules</id>
             <activation>
                 <property>
-                    <name>skipApplicationModules</name>
-                    <value>!true</value>
+                    <name>applicationModules</name>
+                    <value>true</value>
                 </property>
             </activation>
             <modules>
