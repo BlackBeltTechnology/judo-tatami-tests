@@ -226,7 +226,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -324,7 +324,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -422,7 +422,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -520,7 +520,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -618,7 +618,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -716,7 +716,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -814,7 +814,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -912,7 +912,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1010,7 +1010,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1108,7 +1108,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1206,7 +1206,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1304,7 +1304,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1402,7 +1402,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1500,7 +1500,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1598,7 +1598,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1696,7 +1696,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1794,7 +1794,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1892,7 +1892,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -1990,7 +1990,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2088,7 +2088,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2186,7 +2186,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2284,7 +2284,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2382,7 +2382,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2480,7 +2480,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2578,7 +2578,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2676,7 +2676,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2774,7 +2774,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2872,7 +2872,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -2970,7 +2970,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
@@ -3068,7 +3068,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version.txt)
+          VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Generate project source codes and make model project build
