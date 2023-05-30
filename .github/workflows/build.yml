@@ -247,7 +247,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/ActionGroupTest/application
 
@@ -385,7 +385,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/ApplicationSelectionTest/application
 
@@ -523,7 +523,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/OperationInputSelectionTest/application
 
@@ -661,7 +661,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/AttributeNameTest/application
 
@@ -799,7 +799,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/BinaryTypeTest/application
 
@@ -937,7 +937,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/CardsAndLabelsTest/application
 
@@ -1075,7 +1075,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/ContainerExpressionTest/application
 
@@ -1213,7 +1213,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/CreatePagesTest/application
 
@@ -1351,7 +1351,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/CRUDActionsTest/application
 
@@ -1489,7 +1489,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/FormsTest/application
 
@@ -1627,7 +1627,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/OperationParametersTest/application
 
@@ -1765,7 +1765,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/OptionalTypeTest/application
 
@@ -1903,7 +1903,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/ParameterizedQueryTest/application
 
@@ -2041,7 +2041,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/ReadOnlyTest/application
 
@@ -2179,7 +2179,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/SetActionTest/application
 
@@ -2317,7 +2317,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/TemplateRefactorTest/application
 
@@ -2455,7 +2455,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/TransientFieldsTest/application
 
@@ -2593,7 +2593,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/TransientRangeTest/application
 
@@ -2731,7 +2731,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/UpdateActionTest/application
 
@@ -2869,7 +2869,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/UpdateOutputTest/application
 
@@ -3007,7 +3007,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/AuthenticationTest/application
 
@@ -3145,7 +3145,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/SimpleOrderManagement/application
 
@@ -3283,7 +3283,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/CRM/application
 
@@ -3421,7 +3421,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/MultiPrincipalTest/application
 
@@ -3559,7 +3559,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/TutorialTest/application
 
@@ -3697,7 +3697,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/RelationTest/application
 
@@ -3835,7 +3835,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/OperationFaultTest/application
 
@@ -3973,7 +3973,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/SmallTablesTest/application
 
@@ -4111,7 +4111,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/IdentifierAttributeTest/application
 
@@ -4249,7 +4249,7 @@ jobs:
           -DvalidateChecksum=false \
           -DskipDocker \
           -DskipSchemaCli \
-          -DskipSchemaDocker
+          -DskipSchemaDocker \
           deploy \
           -f models/DebateTest/application
 
