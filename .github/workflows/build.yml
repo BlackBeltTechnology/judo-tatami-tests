@@ -109,13 +109,13 @@ jobs:
       - name: Write version to file
         id: version-to-file
         run: |-
-          echo "${{ steps.version.outputs.version }}" > /tmp/version.txt
+          echo "${{ steps.version.outputs.version }}" > ./version.txt
 
       - name: Upload version
         uses: actions/upload-artifact@v3
         with:
           name: version
-          path: /tmp/version.txt
+          path: version.txt
 
       - name: 📌 Create version tag
         uses: actions/github-script@v6
@@ -222,7 +222,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -321,7 +320,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -420,7 +418,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -519,7 +516,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -618,7 +614,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -717,7 +712,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -816,7 +810,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -915,7 +908,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1014,7 +1006,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1113,7 +1104,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1212,7 +1202,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1311,7 +1300,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1410,7 +1398,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1509,7 +1496,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1608,7 +1594,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1707,7 +1692,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1806,7 +1790,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -1905,7 +1888,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2004,7 +1986,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2103,7 +2084,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2202,7 +2182,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2301,7 +2280,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2400,7 +2378,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2499,7 +2476,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2598,7 +2574,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2697,7 +2672,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2796,7 +2770,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2895,7 +2868,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -2994,7 +2966,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
@@ -3093,7 +3064,6 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: version
-          path: /tmp/version.txt
 
       - name: 🔢 Load version number
         id: version
