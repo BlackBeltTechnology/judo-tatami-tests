@@ -21,10 +21,10 @@ echo "Stop mvnd..."
 mvnd --stop
 
 echo "Build tests project generator..."
-mvnd $MVND_OPTS -DskipApplicationModules -DskipModels -DskipModelModules -DskipModulesGeneration -DskipTestsDist clean install
+mvnd $MVND_OPTS -DgeneratorCompile=true clean install
 
 echo "Regenerate test model configurations..."
-mvnd $MVND_OPTS -DskipApplicationModules -DskipModelModules -DskipTestsDist -DskipGeneratorCompile -DskipModels install
+mvnd $MVND_OPTS -DmodulesGeneration=true install
 
 yes | cp -rf ./target/tatami-tests-project/* ./
 

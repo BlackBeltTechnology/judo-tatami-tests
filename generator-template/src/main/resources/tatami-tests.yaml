@@ -22,3 +22,9 @@ templates:
   templateName: karaf-features/pom.xml.hbs
   factoryExpression: "#model"
   actorTypeBased: false
+
+- name: .github/workflows/build.yml
+  pathExpression: "'.github/workflows/build.yml'"
+  templateName: github/workflows/build.yml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false
