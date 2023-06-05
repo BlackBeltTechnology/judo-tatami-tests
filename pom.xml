@@ -30,15 +30,17 @@
         <judo-rdbms-schema-version>1.0.0.20230522_122539_9d7473d4_develop</judo-rdbms-schema-version>
         <judo-tatami-client-version>1.1.0.20230531_042512_f4982e2c_develop</judo-tatami-client-version>
 
-        <judo-esm-fullstack-project-template-version>1.0.0.20230531_042513_4ae996ab_develop</judo-esm-fullstack-project-template-version>
+        <judo-esm-fullstack-project-template-version>1.0.0-SNAPSHOT</judo-esm-fullstack-project-template-version>
         <judo-ui-react-template-version>1.0.0.20230601_141316_3a82b385_develop</judo-ui-react-template-version>
         <judo-ui-typescript-rest-template-version>1.0.0.20230531_040719_f83734b6_develop</judo-ui-typescript-rest-template-version>
+        <judo-ui-page-object-template-version>1.0.0-SNAPSHOT</judo-ui-page-object-template-version>
         <judo-psm-generator-sdk-core-version>1.0.0.20230601_205123_58308c5a_develop</judo-psm-generator-sdk-core-version>
         <judo-generator-commons-version>1.0.0.20230516_090341_cd4dbd1a_develop</judo-generator-commons-version>
         <epsilon-runtime-version>1.5.1.20230310_040746_cc563145_develop</epsilon-runtime-version>
 
         <sqlDialects>hsqldb</sqlDialects>
         <frontendType>react</frontendType>
+        <generateE2EModule>true</generateE2EModule>
     </properties>
 
     <licenses>
@@ -312,6 +314,19 @@
             </activation>
             <modules>
                 <module>models</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>e2e</id>
+            <activation>
+                <property>
+                    <name>e2e</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>e2e</module>
             </modules>
         </profile>
 
