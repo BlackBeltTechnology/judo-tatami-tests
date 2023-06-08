@@ -246,7 +246,6 @@ jobs:
           -Drevision={{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}} \
           -Psign-artifacts,release-judong \
           -T 4 \
-          -X \
           deploy \
           -f models/{{ model.name }}
 
@@ -257,7 +256,6 @@ jobs:
           -Drevision={{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}} \
           -Psign-artifacts,release-judong \
           -T 4 \
-          -X \
           -DskipKaraf \
           -DvalidateChecksum=false \
           -DskipDocker \
