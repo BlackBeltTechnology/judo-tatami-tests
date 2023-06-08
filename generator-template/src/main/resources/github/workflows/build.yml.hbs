@@ -233,7 +233,6 @@ jobs:
           -B \
           -Drevision={{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}} \
           -T 4 \
-          - X \
           -DgenerateProject=true \
           -DvalidateChecksum=false \
           compile \
