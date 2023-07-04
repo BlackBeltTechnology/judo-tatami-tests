@@ -379,6 +379,18 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-react-identifier_attribute_test__actor/${IdentifierAttributeTest-version}</bundle>
     </feature>
+    <feature name="tatami-tests-Judo_Default_Project" version="${project.version}" description="Judo_Default_Project" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-model/${Judo_Default_Project-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-model/${Judo_Default_Project-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-model/${Judo_Default_Project-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-sdk/${Judo_Default_Project-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-internal/${Judo_Default_Project-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-app/${Judo_Default_Project-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-frontend-react-judo_default_project__actor/${Judo_Default_Project-version}</bundle>
+    </feature>
     <feature name="tatami-tests-DebateTest" version="${project.version}" description="DebateTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -425,6 +437,7 @@
         <feature>tatami-tests-OperationFaultTest</feature>
         <feature>tatami-tests-SmallTablesTest</feature>
         <feature>tatami-tests-IdentifierAttributeTest</feature>
+        <feature>tatami-tests-Judo_Default_Project</feature>
         <feature>tatami-tests-DebateTest</feature>
     </feature>
 
