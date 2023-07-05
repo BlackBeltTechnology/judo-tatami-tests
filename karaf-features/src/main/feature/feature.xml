@@ -403,6 +403,18 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/debatetest-application-frontend-react-debate_test__actor/${DebateTest-version}</bundle>
     </feature>
+    <feature name="tatami-tests-EntitiesOnFrontend" version="${project.version}" description="EntitiesOnFrontend" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-model/${EntitiesOnFrontend-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-model/${EntitiesOnFrontend-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-model/${EntitiesOnFrontend-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-sdk/${EntitiesOnFrontend-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-internal/${EntitiesOnFrontend-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-app/${EntitiesOnFrontend-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-frontend-react-entities_on_frontend__actor/${EntitiesOnFrontend-version}</bundle>
+    </feature>
 
 
     <feature name="tatami-tests-all" version="${project.version}" description="JUDO tatami-tests" install="false">
@@ -439,6 +451,7 @@
         <feature>tatami-tests-IdentifierAttributeTest</feature>
         <feature>tatami-tests-Judo_Default_Project</feature>
         <feature>tatami-tests-DebateTest</feature>
+        <feature>tatami-tests-EntitiesOnFrontend</feature>
     </feature>
 
 </features>
