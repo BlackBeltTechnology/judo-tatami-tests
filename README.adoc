@@ -350,6 +350,11 @@ This test model contains one entity with one identifier attribute of all defined
 
 Tests application generation for packages with underscores in them.
 
+### EntitiesOnFrontend
+
+This model contains only entities with ui features. Intention is to tests whether all related functionality works and
+applications can build properly.
+
 ### http://localhost:8181/DebateTest/debatetest__actor/[DebateTest]
 This model represents a debate tree, where Pro/Cons can be managed as arguments, and all Pro/Con is an argument which
 can contains other Pro/Con arguments recursively.
