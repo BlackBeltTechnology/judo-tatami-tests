@@ -8,8 +8,13 @@ export USER_NAME=$3
 export USER_PASSWORD=$4
 export JUDO_TEST_SIGNER_SECRET=$5
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
+
+if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
+  rm /tmp/judo-$VERSION.tar
+fi
+
 if [[ ! -f "/tmp/judo-$VERSION.tar" ]]; then
-    curl -u $USER_NAME:$USER_PASSWORD https://nexus.judo.technology/repository/maven-judong-snapshots/hu/blackbelt/judo/tatami/itests/tatami-tests-docker/$VERSION/tatami-tests-docker-$VERSION.tar -o /tmp/judo-$VERSION.tar
+    curl -u $USER_NAME:$USER_PASSWORD https://nexus.judo.technology/repository/maven-judong-snapshots/hu/blackbelt/judo/tatami/itests/tatami-tests-docker/$VERSION/tatami-tests-docker-$VERSION-amd64.tar -o /tmp/judo-$VERSION.tar
 fi
 # Test running instance is presented or doesn't
 INSTANCE_RUNNING=$(docker ps | grep $INSTANCE_NAME | sed -e 's/^[[:space:]]*//')
