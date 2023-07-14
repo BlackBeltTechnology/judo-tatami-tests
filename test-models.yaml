@@ -65,6 +65,10 @@ models:
     actors:
       - name: SetActionTest::Actor
 
+  - name: Shop
+    actors:
+      - name: Shop::CustomerActor
+
   - name: TemplateRefactorTest
     actors:
       - name: TemplateRefactorTest::Actor
