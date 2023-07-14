@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_P-U2ICFfEe6qTO_pIGxAJA" name="Shop" metaVersion="1.2.0.20230712_090335_865a04d4_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+  <elements xsi:type="namespace:Package" xmi:id="_P-U2ISFfEe6qTO_pIGxAJA" name="types">
+    <elements xsi:type="type:StringType" xmi:id="_P-U2IiFfEe6qTO_pIGxAJA" name="String" maxLength="255"/>
+    <elements xsi:type="type:NumericType" xmi:id="_P-U2IyFfEe6qTO_pIGxAJA" name="Long" precision="18"/>
+    <elements xsi:type="type:NumericType" xmi:id="_P-U2JCFfEe6qTO_pIGxAJA" name="Integer" precision="9"/>
+    <elements xsi:type="type:NumericType" xmi:id="_P-U2JSFfEe6qTO_pIGxAJA" name="Double" precision="15" scale="4"/>
+    <elements xsi:type="type:NumericType" xmi:id="_P-U2JiFfEe6qTO_pIGxAJA" name="Float" precision="7" scale="4"/>
+    <elements xsi:type="type:BooleanType" xmi:id="_P-U2JyFfEe6qTO_pIGxAJA" name="Boolean"/>
+    <elements xsi:type="type:DateType" xmi:id="_P-U2KCFfEe6qTO_pIGxAJA" name="Date"/>
+    <elements xsi:type="type:TimestampType" xmi:id="_P-U2KSFfEe6qTO_pIGxAJA" name="Timestamp" baseUnit="second"/>
+    <elements xsi:type="type:TimeType" xmi:id="_P-U2KiFfEe6qTO_pIGxAJA" name="Time" baseUnit="second"/>
+    <elements xsi:type="type:StringType" xmi:id="_P-U2KyFfEe6qTO_pIGxAJA" name="Phone" maxLength="20"/>
+    <elements xsi:type="type:StringType" xmi:id="_P-U2LCFfEe6qTO_pIGxAJA" name="Text" maxLength="250"/>
+    <elements xsi:type="type:StringType" xmi:id="_P-U2LSFfEe6qTO_pIGxAJA" name="URL" maxLength="1024"/>
+    <elements xsi:type="type:StringType" xmi:id="_P-U2LiFfEe6qTO_pIGxAJA" name="Email" maxLength="255" regExp="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(\.[A-Za-z]{2,})$"/>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_P-U2LyFfEe6qTO_pIGxAJA" name="measures">
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2MCFfEe6qTO_pIGxAJA" name="Mass">
+      <units xmi:id="_P-U2MSFfEe6qTO_pIGxAJA" name="milligram" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mg"/>
+      <units xmi:id="_P-U2MiFfEe6qTO_pIGxAJA" name="gram" rateDividend="0.001" rateDivisor="1.0" symbol="g"/>
+      <units xmi:id="_P-U2MyFfEe6qTO_pIGxAJA" name="dekagram" rateDividend="0.01" rateDivisor="1.0" symbol="dkg"/>
+      <units xmi:id="_P-U2NCFfEe6qTO_pIGxAJA" name="kilogram" rateDividend="1.0" rateDivisor="1.0" symbol="kg"/>
+      <units xmi:id="_P-U2NSFfEe6qTO_pIGxAJA" name="quintal" rateDividend="100.0" rateDivisor="1.0" symbol="q"/>
+      <units xmi:id="_P-U2NiFfEe6qTO_pIGxAJA" name="tonne" rateDividend="1000.0" rateDivisor="1.0" symbol="t"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2NyFfEe6qTO_pIGxAJA" name="Time">
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2OCFfEe6qTO_pIGxAJA" name="millisecond" rateDividend="0.001" rateDivisor="1.0" symbol="ms" unitType="millisecond"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2OSFfEe6qTO_pIGxAJA" name="second" rateDividend="1.0" rateDivisor="1.0" symbol="s" unitType="second"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2OiFfEe6qTO_pIGxAJA" name="minute" rateDividend="60.0" rateDivisor="1.0" symbol="min" unitType="minute"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2OyFfEe6qTO_pIGxAJA" name="hour" rateDividend="3600.0" rateDivisor="1.0" symbol="h" unitType="hour"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2PCFfEe6qTO_pIGxAJA" name="day" rateDividend="86400.0" rateDivisor="1.0" symbol="" unitType="day"/>
+      <units xsi:type="measure:DurationUnit" xmi:id="_P-U2PSFfEe6qTO_pIGxAJA" name="week" rateDividend="604800.0" rateDivisor="1.0" symbol=""/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2PiFfEe6qTO_pIGxAJA" name="Length">
+      <units xmi:id="_P-U2PyFfEe6qTO_pIGxAJA" name="nanometre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nm"/>
+      <units xmi:id="_P-U2QCFfEe6qTO_pIGxAJA" name="micrometre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μm"/>
+      <units xmi:id="_P-U2QSFfEe6qTO_pIGxAJA" name="millimetre" rateDividend="0.001" rateDivisor="1.0" symbol="mm"/>
+      <units xmi:id="_P-U2QiFfEe6qTO_pIGxAJA" name="centimetre" rateDividend="0.01" rateDivisor="1.0" symbol="cm"/>
+      <units xmi:id="_P-U2QyFfEe6qTO_pIGxAJA" name="decimetre" rateDividend="0.1" rateDivisor="1.0" symbol="dm"/>
+      <units xmi:id="_P-U2RCFfEe6qTO_pIGxAJA" name="metre" rateDividend="1.0" rateDivisor="1.0" symbol="m"/>
+      <units xmi:id="_P-U2RSFfEe6qTO_pIGxAJA" name="kilometre" rateDividend="1000.0" rateDivisor="1.0" symbol="km"/>
+      <units xmi:id="_P-U2RiFfEe6qTO_pIGxAJA" name="inch" rateDividend="0.0254" rateDivisor="1.0" symbol="&quot;"/>
+      <units xmi:id="_P-U2RyFfEe6qTO_pIGxAJA" name="foot" rateDividend="0.3048" rateDivisor="1.0" symbol="ft"/>
+      <units xmi:id="_P-U2SCFfEe6qTO_pIGxAJA" name="mile" rateDividend="1609.344" rateDivisor="1.0" symbol="mi"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2SSFfEe6qTO_pIGxAJA" name="Temperature">
+      <units xmi:id="_P-U2SiFfEe6qTO_pIGxAJA" name="celsius" rateDividend="1.0" rateDivisor="1.0" symbol="°C"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2SyFfEe6qTO_pIGxAJA" name="Area">
+      <units xmi:id="_P-U2TCFfEe6qTO_pIGxAJA" name="squareMillimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="mm²"/>
+      <units xmi:id="_P-U2TSFfEe6qTO_pIGxAJA" name="squareCentimetre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="cm²"/>
+      <units xmi:id="_P-U2TiFfEe6qTO_pIGxAJA" name="squareDecimetre" rateDividend="0.01" rateDivisor="1.0" symbol="dm²"/>
+      <units xmi:id="_P-U2TyFfEe6qTO_pIGxAJA" name="squareMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m²"/>
+      <units xmi:id="_P-U2UCFfEe6qTO_pIGxAJA" name="hectare" rateDividend="10000.0" rateDivisor="1.0" symbol="ha"/>
+      <units xmi:id="_P-U2USFfEe6qTO_pIGxAJA" name="squareKilometre" rateDividend="1000000.0" rateDivisor="1.0" symbol="km²"/>
+      <terms xmi:id="_P-U2UiFfEe6qTO_pIGxAJA" exponent="2" unit="_P-U2RCFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2UyFfEe6qTO_pIGxAJA" name="Volume">
+      <units xmi:id="_P-U2VCFfEe6qTO_pIGxAJA" name="cubicMillimetre" rateDividend="1.0E-9" rateDivisor="1.0" symbol="mm³"/>
+      <units xmi:id="_P-U2VSFfEe6qTO_pIGxAJA" name="cubicCentimetre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="cm³"/>
+      <units xmi:id="_P-U2ViFfEe6qTO_pIGxAJA" name="cubicDecimetre" rateDividend="0.001" rateDivisor="1.0" symbol="dm³"/>
+      <units xmi:id="_P-U2VyFfEe6qTO_pIGxAJA" name="cubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="m³"/>
+      <units xmi:id="_P-U2WCFfEe6qTO_pIGxAJA" name="millilitre" rateDividend="1.0E-6" rateDivisor="1.0" symbol="ml"/>
+      <units xmi:id="_P-U2WSFfEe6qTO_pIGxAJA" name="centilitre" rateDividend="1.0E-5" rateDivisor="1.0" symbol="cl"/>
+      <units xmi:id="_P-U2WiFfEe6qTO_pIGxAJA" name="decilitre" rateDividend="1.0E-4" rateDivisor="1.0" symbol="dl"/>
+      <units xmi:id="_P-U2WyFfEe6qTO_pIGxAJA" name="litre" rateDividend="0.001" rateDivisor="1.0" symbol="l"/>
+      <units xmi:id="_P-U2XCFfEe6qTO_pIGxAJA" name="hectolitre" rateDividend="0.1" rateDivisor="1.0" symbol="hl"/>
+      <terms xmi:id="_P-U2XSFfEe6qTO_pIGxAJA" exponent="3" unit="_P-U2RCFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2XiFfEe6qTO_pIGxAJA" name="Velocity">
+      <units xmi:id="_P-U2XyFfEe6qTO_pIGxAJA" name="kilometrePerHour" rateDividend="1.0" rateDivisor="3.6" symbol="km/h"/>
+      <units xmi:id="_P-U2YCFfEe6qTO_pIGxAJA" name="metrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="m/s"/>
+      <terms xmi:id="_P-U2YSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2RCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2YiFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2YyFfEe6qTO_pIGxAJA" name="Acceleration">
+      <units xmi:id="_P-U2ZCFfEe6qTO_pIGxAJA" name="metrePerSecondSquared" rateDividend="1.0" rateDivisor="1.0" symbol="m/s²"/>
+      <terms xmi:id="_P-U2ZSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2YCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2ZiFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2ZyFfEe6qTO_pIGxAJA" name="Momentum">
+      <units xmi:id="_P-U2aCFfEe6qTO_pIGxAJA" name="kilogramMetrePerSecond" rateDividend="1.0" rateDivisor="1.0" symbol="kg*m/s"/>
+      <terms xmi:id="_P-U2aSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2NCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2aiFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2YCFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2ayFfEe6qTO_pIGxAJA" name="Force">
+      <units xmi:id="_P-U2bCFfEe6qTO_pIGxAJA" name="newton" rateDividend="1.0" rateDivisor="1.0" symbol="N"/>
+      <terms xmi:id="_P-U2bSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2NCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2biFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2ZCFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2byFfEe6qTO_pIGxAJA" name="Work">
+      <units xmi:id="_P-U2cCFfEe6qTO_pIGxAJA" name="joule" rateDividend="1.0" rateDivisor="1.0" symbol="J"/>
+      <units xmi:id="_P-U2cSFfEe6qTO_pIGxAJA" name="kilojoule" rateDividend="1000.0" rateDivisor="1.0" symbol="kJ"/>
+      <units xmi:id="_P-U2ciFfEe6qTO_pIGxAJA" name="megajoule" rateDividend="1000000.0" rateDivisor="1.0" symbol="MJ"/>
+      <units xmi:id="_P-U2cyFfEe6qTO_pIGxAJA" name="watthour" rateDividend="3600.0" rateDivisor="1.0"/>
+      <units xmi:id="_P-U2dCFfEe6qTO_pIGxAJA" name="kilowatthour" rateDividend="3600000.0" rateDivisor="1.0" symbol="kWh"/>
+      <terms xmi:id="_P-U2dSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2bCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2diFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2RCFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2dyFfEe6qTO_pIGxAJA" name="Power">
+      <units xmi:id="_P-U2eCFfEe6qTO_pIGxAJA" name="watt" rateDividend="1.0" rateDivisor="1.0" symbol="W"/>
+      <units xmi:id="_P-U2eSFfEe6qTO_pIGxAJA" name="kilowatt" rateDividend="1000.0" rateDivisor="1.0" symbol="kW"/>
+      <units xmi:id="_P-U2eiFfEe6qTO_pIGxAJA" name="megawatt" rateDividend="1000000.0" rateDivisor="1.0" symbol="MW"/>
+      <terms xmi:id="_P-U2eyFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2cCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2fCFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2fSFfEe6qTO_pIGxAJA" name="Frequency">
+      <units xmi:id="_P-U2fiFfEe6qTO_pIGxAJA" name="hertz" rateDividend="1.0" rateDivisor="1.0" symbol="Hz"/>
+      <units xmi:id="_P-U2fyFfEe6qTO_pIGxAJA" name="kilohertz" rateDividend="1000.0" rateDivisor="1.0" symbol="kHz"/>
+      <units xmi:id="_P-U2gCFfEe6qTO_pIGxAJA" name="megahertz" rateDividend="1000000.0" rateDivisor="1.0" symbol="Mhz"/>
+      <units xmi:id="_P-U2gSFfEe6qTO_pIGxAJA" name="gigahertz" rateDividend="1.0E9" rateDivisor="1.0" symbol="Ghz"/>
+      <terms xmi:id="_P-U2giFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2gyFfEe6qTO_pIGxAJA" name="Pressure">
+      <units xmi:id="_P-U2hCFfEe6qTO_pIGxAJA" name="pascal" rateDividend="1.0" rateDivisor="1.0" symbol="Pa"/>
+      <units xmi:id="_P-U2hSFfEe6qTO_pIGxAJA" name="hectopascal" rateDividend="100.0" rateDivisor="1.0" symbol="hPa"/>
+      <terms xmi:id="_P-U2hiFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2bCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2hyFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2TyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2iCFfEe6qTO_pIGxAJA" name="Density">
+      <units xmi:id="_P-U2iSFfEe6qTO_pIGxAJA" name="kilogramPerCubicMetre" rateDividend="1.0" rateDivisor="1.0" symbol="kg/m³"/>
+      <units xmi:id="_P-U2iiFfEe6qTO_pIGxAJA" name="gramPerCubicCentimetre" rateDividend="1000.0" rateDivisor="1.0" symbol="g/cm³"/>
+      <terms xmi:id="_P-U2iyFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2NCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2jCFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2VyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2jSFfEe6qTO_pIGxAJA" name="ElectricCurrent">
+      <units xmi:id="_P-U2jiFfEe6qTO_pIGxAJA" name="milliampere" rateDividend="0.001" rateDivisor="1.0" symbol="mA"/>
+      <units xmi:id="_P-U2jyFfEe6qTO_pIGxAJA" name="ampere" rateDividend="1.0" rateDivisor="1.0" symbol="A"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2kCFfEe6qTO_pIGxAJA" name="ThermodynamicTemperature">
+      <units xmi:id="_P-U2kSFfEe6qTO_pIGxAJA" name="kelvin" rateDividend="1.0" rateDivisor="1.0" symbol="K"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2kiFfEe6qTO_pIGxAJA" name="AmountOfSubstance">
+      <units xmi:id="_P-U2kyFfEe6qTO_pIGxAJA" name="mol" rateDividend="1.0" rateDivisor="1.0" symbol="mol"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2lCFfEe6qTO_pIGxAJA" name="LuminousIntensity">
+      <units xmi:id="_P-U2lSFfEe6qTO_pIGxAJA" name="candela" rateDividend="1.0" rateDivisor="1.0" symbol="cd"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2liFfEe6qTO_pIGxAJA" name="ElectricCharge">
+      <units xmi:id="_P-U2lyFfEe6qTO_pIGxAJA" name="coulomb" rateDividend="1.0" rateDivisor="1.0" symbol="C"/>
+      <terms xmi:id="_P-U2mCFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2jyFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2mSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2miFfEe6qTO_pIGxAJA" name="ElectricPotential">
+      <units xmi:id="_P-U2myFfEe6qTO_pIGxAJA" name="volt" rateDividend="1.0" rateDivisor="1.0" symbol="V"/>
+      <units xmi:id="_P-U2nCFfEe6qTO_pIGxAJA" name="kilovolt" rateDividend="1000.0" rateDivisor="1.0" symbol="kV"/>
+      <terms xmi:id="_P-U2nSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2cCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2niFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2lyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2nyFfEe6qTO_pIGxAJA" name="Capacitance">
+      <units xmi:id="_P-U2oCFfEe6qTO_pIGxAJA" name="pikofarad" rateDividend="1.0E-12" rateDivisor="1.0" symbol="pF"/>
+      <units xmi:id="_P-U2oSFfEe6qTO_pIGxAJA" name="nanofarad" rateDividend="1.0E-9" rateDivisor="1.0" symbol="nF"/>
+      <units xmi:id="_P-U2oiFfEe6qTO_pIGxAJA" name="microfarad" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μF"/>
+      <units xmi:id="_P-U2oyFfEe6qTO_pIGxAJA" name="farad" rateDividend="1.0" rateDivisor="1.0" symbol="F"/>
+      <terms xmi:id="_P-U2pCFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2lyFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2pSFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2myFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2piFfEe6qTO_pIGxAJA" name="ElectricalResistance">
+      <units xmi:id="_P-U2pyFfEe6qTO_pIGxAJA" name="microohm" rateDividend="1.0E-6" rateDivisor="1.0" symbol="μΩ"/>
+      <units xmi:id="_P-U2qCFfEe6qTO_pIGxAJA" name="milliohm" rateDividend="0.001" rateDivisor="1.0" symbol="mΩ"/>
+      <units xmi:id="_P-U2qSFfEe6qTO_pIGxAJA" name="ohm" rateDividend="1.0" rateDivisor="1.0" symbol="Ω"/>
+      <terms xmi:id="_P-U2qiFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2myFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2qyFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2jyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2rCFfEe6qTO_pIGxAJA" name="ElectricalConductance">
+      <units xmi:id="_P-U2rSFfEe6qTO_pIGxAJA" name="siemens" rateDividend="1.0" rateDivisor="1.0" symbol="S"/>
+      <terms xmi:id="_P-U2riFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2qSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2ryFfEe6qTO_pIGxAJA" name="MagneticFlux">
+      <units xmi:id="_P-U2sCFfEe6qTO_pIGxAJA" name="weber" rateDividend="1.0" rateDivisor="1.0" symbol="Wb"/>
+      <terms xmi:id="_P-U2sSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2myFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2siFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2OSFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2syFfEe6qTO_pIGxAJA" name="MagneticFluxDensity">
+      <units xmi:id="_P-U2tCFfEe6qTO_pIGxAJA" name="tesla" rateDividend="1.0" rateDivisor="1.0" symbol="T"/>
+      <terms xmi:id="_P-U2tSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2sCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2tiFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2TyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2tyFfEe6qTO_pIGxAJA" name="Inductance">
+      <units xmi:id="_P-U2uCFfEe6qTO_pIGxAJA" name="henry" rateDividend="1.0" rateDivisor="1.0" symbol="H"/>
+      <terms xmi:id="_P-U2uSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2sCFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2uiFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2jyFfEe6qTO_pIGxAJA"/>
+    </elements>
+    <elements xsi:type="measure:Measure" xmi:id="_P-U2uyFfEe6qTO_pIGxAJA" name="Illuminance">
+      <units xmi:id="_P-U2vCFfEe6qTO_pIGxAJA" name="lux" rateDividend="1.0" rateDivisor="1.0" symbol="lx"/>
+      <terms xmi:id="_P-U2vSFfEe6qTO_pIGxAJA" exponent="1" unit="_P-U2lSFfEe6qTO_pIGxAJA"/>
+      <terms xmi:id="_P-U2viFfEe6qTO_pIGxAJA" exponent="-1" unit="_P-U2TyFfEe6qTO_pIGxAJA"/>
+    </elements>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_4KrBcCFjEe6qTO_pIGxAJA" name="domain">
+    <elements xsi:type="structure:EntityType" xmi:id="_PJ7IQCFgEe6qTO_pIGxAJA" name="Customer" createable="false" updateable="false" deleteable="false" abstract="true">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_W8r58CFgEe6qTO_pIGxAJA" lower="1" upper="1" target="_u69GYCFfEe6qTO_pIGxAJA" name="address" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_W8r58CFgEe6qTO_pIGxAJA" getterExpression="">
+        <inherited xmi:id="_W8xZgCFgEe6qTO_pIGxAJA"/>
+      </relations>
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_vZr-4CFhEe6qTO_pIGxAJA" lower="0" upper="-1" target="_eWCGECFgEe6qTO_pIGxAJA" name="orders" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_vZo7kCFhEe6qTO_pIGxAJA" primary="false">
+        <inherited xmi:id="_vZtNACFhEe6qTO_pIGxAJA"/>
+      </relations>
+      <mapping xmi:id="_PKS7sCFgEe6qTO_pIGxAJA" target="_PJ7IQCFgEe6qTO_pIGxAJA"/>
+      <form xmi:id="_PJ-LkCFgEe6qTO_pIGxAJA" name="Customer_Form" label="Customer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_PKAAwCFgEe6qTO_pIGxAJA" name="Customer_Table" label="Customer Table" rowsPerPage="10"/>
+      <view xmi:id="_PJ89cCFgEe6qTO_pIGxAJA" name="Customer_View_Edit" label="Customer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="type:EnumerationType" xmi:id="_xKaAgCFfEe6qTO_pIGxAJA" name="OrderStatus">
+      <members xmi:id="_6DKJ4CFfEe6qTO_pIGxAJA" name="OPEN" ordinal="1"/>
+      <members xmi:id="_7RtnsCFfEe6qTO_pIGxAJA" name="ORDERED" ordinal="2"/>
+      <members xmi:id="_8Vh1ICFfEe6qTO_pIGxAJA" name="DELIVERED" ordinal="3"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_SPjKgCFiEe6qTO_pIGxAJA" name="Enterprise" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_WqivICFiEe6qTO_pIGxAJA" name="name" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_WqivICFiEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_WqlLYCFiEe6qTO_pIGxAJA"/>
+      </attributes>
+      <generalizations xmi:id="_TiCGECFiEe6qTO_pIGxAJA" target="_PJ7IQCFgEe6qTO_pIGxAJA"/>
+      <mapping xmi:id="_SPx0ACFiEe6qTO_pIGxAJA" target="_SPjKgCFiEe6qTO_pIGxAJA"/>
+      <form xmi:id="_SPkYoCFiEe6qTO_pIGxAJA" name="Enterprise_Form" label="Enterprise Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_SPkYoSFiEe6qTO_pIGxAJA" name="Enterprise_Table" label="Enterprise Table" rowsPerPage="10"/>
+      <view xmi:id="_SPjxkCFiEe6qTO_pIGxAJA" name="Enterprise_View_Edit" label="Enterprise View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_DJUdICFgEe6qTO_pIGxAJA" name="User" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_Iz4MMCFgEe6qTO_pIGxAJA" name="email" dataType="_P-U2LiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_Iz4MMCFgEe6qTO_pIGxAJA" getterExpression="" identifier="true" memberType="STORED">
+        <inherited xmi:id="_Iz7PgCFgEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_DJjtsCFgEe6qTO_pIGxAJA" target="_DJUdICFgEe6qTO_pIGxAJA"/>
+      <form xmi:id="_DJWSUCFgEe6qTO_pIGxAJA" name="User_Form" label="User Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_DJW5YCFgEe6qTO_pIGxAJA" name="User_Table" label="User Table" rowsPerPage="10"/>
+      <view xmi:id="_DJVrQCFgEe6qTO_pIGxAJA" name="User_View_Edit" label="User View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_eWCGECFgEe6qTO_pIGxAJA" name="Order" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_mlbT8CFhEe6qTO_pIGxAJA" lower="0" upper="-1" target="_nUmjkCFgEe6qTO_pIGxAJA" name="orderItems" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_mlbT8CFhEe6qTO_pIGxAJA" getterExpression="">
+        <inherited xmi:id="_mlgMcCFhEe6qTO_pIGxAJA"/>
+      </relations>
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_vZo7kCFhEe6qTO_pIGxAJA" lower="1" upper="1" target="_PJ7IQCFgEe6qTO_pIGxAJA" name="customer" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_vZr-4CFhEe6qTO_pIGxAJA" primary="true">
+        <inherited xmi:id="_vZrX0CFhEe6qTO_pIGxAJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_hNEkoCFgEe6qTO_pIGxAJA" name="status" dataType="_xKaAgCFfEe6qTO_pIGxAJA" required="true" defaultExpression="Shop::domain::OrderStatus#OPEN" binding="_hNEkoCFgEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_hNHA4CFgEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_IQh8oCFiEe6qTO_pIGxAJA" name="price" dataType="_P-U2JCFfEe6qTO_pIGxAJA" defaultExpression="" binding="_IQh8oCFiEe6qTO_pIGxAJA" getterExpression="self.orderItems!sum(item | item.price)" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_IQkY4CFiEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_eWRWoCFgEe6qTO_pIGxAJA" target="_eWCGECFgEe6qTO_pIGxAJA"/>
+      <operations xmi:id="_gc9jECFwEe6qTO_pIGxAJA" name="order" customImplementation="false" body="this.status = Shop::domain::OrderStatus#ORDERED;&#xA;new Shop::domain::Order(status = Shop::domain::OrderStatus#OPEN, customer = this.customer);&#xA;&#xA;return new Shop::ui::ThankYouView();&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+        <output xmi:id="_sTKVACFwEe6qTO_pIGxAJA" lower="1" upper="1" target="_kUEYgCFlEe6qTO_pIGxAJA" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
+        <inherited xmi:id="_gc-xMCFwEe6qTO_pIGxAJA"/>
+      </operations>
+      <form xmi:id="_eWDUMCFgEe6qTO_pIGxAJA" name="Order_Form" label="Order Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_eWD7QCFgEe6qTO_pIGxAJA" name="Order_Table" label="Order Table" rowsPerPage="10"/>
+      <view xmi:id="_eWCtICFgEe6qTO_pIGxAJA" name="Order_View_Edit" label="Order View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_u69GYCFfEe6qTO_pIGxAJA" name="Address" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_94juICFfEe6qTO_pIGxAJA" name="street" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_94juICFfEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_94n_kCFfEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="__-YyMCFfEe6qTO_pIGxAJA" name="city" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="__-YyMCFfEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="__-cckCFfEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_BYQvMCFgEe6qTO_pIGxAJA" name="country" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" binding="_BYQvMCFgEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_BYTLcCFgEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_u7hHECFfEe6qTO_pIGxAJA" target="_u69GYCFfEe6qTO_pIGxAJA"/>
+      <form xmi:id="_u7EbICFfEe6qTO_pIGxAJA" name="Address_Form" label="Address Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_u7GQUCFfEe6qTO_pIGxAJA" name="Address_Table" label="Address Table" rowsPerPage="10"/>
+      <view xmi:id="_u7DNACFfEe6qTO_pIGxAJA" name="Address_View_Edit" label="Address View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_pFEboCFgEe6qTO_pIGxAJA" name="Product" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_zSQBUCFgEe6qTO_pIGxAJA" lower="0" upper="-1" target="_nUmjkCFgEe6qTO_pIGxAJA" name="orderItems" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_zSM-ACFgEe6qTO_pIGxAJA" primary="false">
+        <inherited xmi:id="_zSR2gCFgEe6qTO_pIGxAJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_q8ZwsCFgEe6qTO_pIGxAJA" name="name" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_q8ZwsCFgEe6qTO_pIGxAJA" getterExpression="" identifier="true" memberType="STORED">
+        <inherited xmi:id="_q8cM8CFgEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_tv_SoCFgEe6qTO_pIGxAJA" name="price" dataType="_P-U2JCFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_tv_SoCFgEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_twBu4CFgEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_pFWvgCFgEe6qTO_pIGxAJA" target="_pFEboCFgEe6qTO_pIGxAJA"/>
+      <operations xmi:id="_OWS_ACF4Ee6qTO_pIGxAJA" name="orderProduct" customImplementation="false" body="var Person user = Shop::domain::Person!filter(u | u.email == Shop::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;))!any();&#xA;&#xA;if (user.cart!isUndefined()) {&#xA;&#x9;var Order cart = new Shop::domain::Order(customer = user);&#xA;}&#xA;&#xA;var Order cart = user.cart;&#xA;&#xA;var OrderItem item = new Shop::domain::OrderItem(amount = 1, product = this);&#xA;&#xA;var OrderItem current = cart.orderItems!filter(o | o.productName == this.name)!any();&#xA;&#xA;if (current!isDefined()) {&#xA;&#x9;current.amount = current.amount + 1;&#xA;&#x9;&#xA;} else {&#xA;&#x9;cart.orderItems += item;&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+        <inherited xmi:id="_OWUNICF4Ee6qTO_pIGxAJA"/>
+      </operations>
+      <form xmi:id="_pFGQ0CFgEe6qTO_pIGxAJA" name="Product_Form" label="Product Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_pFHe8CFgEe6qTO_pIGxAJA" name="Product_Table" label="Product Table" rowsPerPage="10"/>
+      <view xmi:id="_pFFCsCFgEe6qTO_pIGxAJA" name="Product_View_Edit" label="Product View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_nUmjkCFgEe6qTO_pIGxAJA" name="OrderItem" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:TwoWayRelationMember" xmi:id="_zSM-ACFgEe6qTO_pIGxAJA" lower="1" upper="1" target="_pFEboCFgEe6qTO_pIGxAJA" name="product" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" partner="_zSQBUCFgEe6qTO_pIGxAJA" primary="true">
+        <inherited xmi:id="_zSOzMCFgEe6qTO_pIGxAJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_EOL-ACFhEe6qTO_pIGxAJA" name="amount" dataType="_P-U2JCFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_EOL-ACFhEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_EONzMCFhEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_Hm8CgCFhEe6qTO_pIGxAJA" name="productName" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" binding="_Hm8CgCFhEe6qTO_pIGxAJA" getterExpression="self.product.name" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_Hm93sCFhEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_Ltm88CFhEe6qTO_pIGxAJA" name="price" dataType="_P-U2JCFfEe6qTO_pIGxAJA" defaultExpression="" binding="_Ltm88CFhEe6qTO_pIGxAJA" getterExpression="self.amount * self.product.price" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_LtoyICFhEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_nUz-8CFgEe6qTO_pIGxAJA" target="_nUmjkCFgEe6qTO_pIGxAJA"/>
+      <form xmi:id="_nUnxsCFgEe6qTO_pIGxAJA" name="OrderItem_Form" label="OrderItem Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_nUnxsSFgEe6qTO_pIGxAJA" name="OrderItem_Table" label="OrderItem Table" rowsPerPage="10"/>
+      <view xmi:id="_nUnKoCFgEe6qTO_pIGxAJA" name="OrderItem_View_Edit" label="OrderItem View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_ZSAgoCFiEe6qTO_pIGxAJA" name="Person" createable="false" updateable="false" deleteable="false" actorType="_VItdECFvEe6qTO_pIGxAJA">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_CXBWICFjEe6qTO_pIGxAJA" lower="0" upper="1" target="_eWCGECFgEe6qTO_pIGxAJA" name="cart" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" binding="_CXBWICFjEe6qTO_pIGxAJA" getterExpression="self.orders!filter(o | o.status == OrderStatus#OPEN)!any()">
+        <inherited xmi:id="_CXID0CFjEe6qTO_pIGxAJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_x9MA8CFiEe6qTO_pIGxAJA" name="firstName" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_x9MA8CFiEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_x9PEQCFiEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_zsWRcCFiEe6qTO_pIGxAJA" name="lastName" dataType="_P-U2IiFfEe6qTO_pIGxAJA" required="true" defaultExpression="" binding="_zsWRcCFiEe6qTO_pIGxAJA" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_zsXfkCFiEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_1MoYcCFiEe6qTO_pIGxAJA" name="fullName" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" binding="_1MoYcCFiEe6qTO_pIGxAJA" getterExpression="self.firstName + &quot; &quot; + self.lastName" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_1Mo_gCFiEe6qTO_pIGxAJA"/>
+      </attributes>
+      <generalizations xmi:id="_asI8UCFiEe6qTO_pIGxAJA" target="_PJ7IQCFgEe6qTO_pIGxAJA"/>
+      <generalizations xmi:id="_kUbsQCFiEe6qTO_pIGxAJA" target="_DJUdICFgEe6qTO_pIGxAJA"/>
+      <mapping xmi:id="_ZSUCoCFiEe6qTO_pIGxAJA" target="_ZSAgoCFiEe6qTO_pIGxAJA"/>
+      <form xmi:id="_ZSCV0CFiEe6qTO_pIGxAJA" name="Person_Form" label="Person Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_ZSC84CFiEe6qTO_pIGxAJA" name="Person_Table" label="Person Table" rowsPerPage="10"/>
+      <view xmi:id="_ZSBHsCFiEe6qTO_pIGxAJA" name="Person_View_Edit" label="Person View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_BsyTECFzEe6qTO_pIGxAJA" name="Application" createable="false" updateable="false" deleteable="false">
+      <mapping xmi:id="_Bs_ucCFzEe6qTO_pIGxAJA" target="_BsyTECFzEe6qTO_pIGxAJA"/>
+      <operations xmi:id="_EdVIECFzEe6qTO_pIGxAJA" name="initPersons" customImplementation="false" body="if (Shop::domain::Person!count() == 0) {&#xA;    var Person person = new Shop::domain::Person(&#xA;        firstName = &quot;John&quot;,&#xA;        lastName = &quot;Doe&quot;,&#xA;        email = &quot;john@doe.me&quot;,&#xA;        address = new Shop::domain::Address(street = &quot;Ganz utca 16&quot;, city = &quot;Budapest&quot;, country = &quot;Hungary&quot;)&#xA;    );&#xA;&#xA;    new Shop::domain::Order(status = Shop::domain::OrderStatus#OPEN, customer = person);&#xA;&#xA;}&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+        <inherited xmi:id="_EdXkUCFzEe6qTO_pIGxAJA"/>
+      </operations>
+      <operations xmi:id="_Gn-asCFzEe6qTO_pIGxAJA" name="initProducts" customImplementation="false" body="new Shop::domain::Product(&#xA;    name = &quot;iPhone 14 Pro Max 256GB&quot;,&#xA;    price = 520590&#xA;);&#xA;&#xA;new Shop::domain::Product(&#xA;    name = &quot;PlayStation 5&quot;,&#xA;    price = 217990&#xA;);&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
+        <inherited xmi:id="_GoAP4CFzEe6qTO_pIGxAJA"/>
+      </operations>
+      <form xmi:id="_BszhMCFzEe6qTO_pIGxAJA" name="Application_Form" label="Application Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_Bs0vUCFzEe6qTO_pIGxAJA" name="Application_Table" label="Application Table" rowsPerPage="10"/>
+      <view xmi:id="_Bsy6ICFzEe6qTO_pIGxAJA" name="Application_View_Edit" label="Application View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_kqjbUCFkEe6qTO_pIGxAJA" name="ui">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_gWZCACFlEe6qTO_pIGxAJA" name="ProductTransfer" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_rEp7gCFlEe6qTO_pIGxAJA" name="name" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.name" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_rEtl4CFlEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_tY5PACFlEe6qTO_pIGxAJA" name="price" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.price!asString() + &quot; HUF&quot;" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_tY7rQCFlEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_pPrW4CFlEe6qTO_pIGxAJA" target="_pFEboCFgEe6qTO_pIGxAJA"/>
+      <operations xmi:id="_-1DscCF8Ee6qTO_pIGxAJA" name="orderProduct" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="orderProduct" initializer="false">
+        <inherited xmi:id="_-1FhoCF8Ee6qTO_pIGxAJA"/>
+      </operations>
+      <form xmi:id="_gWZpECFlEe6qTO_pIGxAJA" name="ProductTransfer_Form" label="ProductTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_AiLVkCF9Ee6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_AiNKwCF9Ee6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      </form>
+      <table xmi:id="_gWZpESFlEe6qTO_pIGxAJA" name="ProductTransfer_Table" label="ProductTransfer Table" rowsPerPage="10">
+        <columns xsi:type="ui:DataColumn" xmi:id="_jmCYYCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_jmC_cCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" visible="true" sort="NONE" dataFeature="_tY5PACFlEe6qTO_pIGxAJA"/>
+      </table>
+      <view xmi:id="_gWZCASFlEe6qTO_pIGxAJA" name="ProductTransfer_View_Edit" label="ProductTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:Group" xmi:id="_nDsLACFmEe6qTO_pIGxAJA" name="group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="VERTICAL" row="1" fit="LOOSE">
+          <components xsi:type="ui:DataField" xmi:id="_s2tSgCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+          <components xsi:type="ui:DataField" xmi:id="_s2t5kCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        </components>
+        <components xsi:type="ui:OperationForm" xmi:id="_AiOY4CF9Ee6qTO_pIGxAJA" name="orderProduct" label="Order Product" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="orderProduct"/>
+      </view>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_ivb9ACFlEe6qTO_pIGxAJA" name="CartTransfer" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_HBfkYCFnEe6qTO_pIGxAJA" lower="0" upper="-1" target="_lctbkCFlEe6qTO_pIGxAJA" name="items" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.orderItems">
+        <inherited xmi:id="_HBngMCFnEe6qTO_pIGxAJA"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_V4t3UCFnEe6qTO_pIGxAJA" name="price" dataType="_P-U2JCFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.price" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_V4wTkCFnEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="__Br1MCFmEe6qTO_pIGxAJA" target="_eWCGECFgEe6qTO_pIGxAJA"/>
+      <operations xmi:id="_TzkZoCFwEe6qTO_pIGxAJA" name="order" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="order" initializer="false">
+        <output xmi:id="_Tznc8CFwEe6qTO_pIGxAJA" lower="1" upper="1" target="_kUEYgCFlEe6qTO_pIGxAJA" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <inherited xmi:id="_TzsVcCFwEe6qTO_pIGxAJA"/>
+      </operations>
+      <form xmi:id="_ivdLICFlEe6qTO_pIGxAJA" name="CartTransfer_Form" label="CartTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_gDiAUCF5Ee6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V4t3UCFnEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_gDouACF5Ee6qTO_pIGxAJA" name="items" label="Items" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_HBfkYCFnEe6qTO_pIGxAJA" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10">
+          <columns xsi:type="ui:DataColumn" xmi:id="_gDrKQCF5Ee6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_gDrxUCF5Ee6qTO_pIGxAJA" name="amount" label="Amount" iconName="dialpad" visible="true" sort="NONE" dataFeature="_clD-ECFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_gDs_cCF5Ee6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_gAQ5oCFoEe6qTO_pIGxAJA"/>
+        </components>
+      </form>
+      <table xmi:id="_ivdyMCFlEe6qTO_pIGxAJA" name="CartTransfer_Table" label="CartTransfer Table" rowsPerPage="10">
+        <columns xsi:type="ui:DataColumn" xmi:id="_gDmRwCF5Ee6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_V4t3UCFnEe6qTO_pIGxAJA"/>
+      </table>
+      <view xmi:id="_ivckECFlEe6qTO_pIGxAJA" name="CartTransfer_View_Edit" label="CartTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_nMmkgCFoEe6qTO_pIGxAJA" name="items" label="Items" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_HBfkYCFnEe6qTO_pIGxAJA" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10">
+          <columns xsi:type="ui:DataColumn" xmi:id="_nMmkgSFoEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nMnLkCFoEe6qTO_pIGxAJA" name="amount" label="Amount" iconName="dialpad" visible="true" sort="NONE" dataFeature="_clD-ECFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nMnLkSFoEe6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_gAQ5oCFoEe6qTO_pIGxAJA"/>
+        </components>
+        <components xsi:type="ui:DataField" xmi:id="_4UHa4CFvEe6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V4t3UCFnEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_gDvbsCF5Ee6qTO_pIGxAJA" name="order" label="Order" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="order"/>
+      </view>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_kUEYgCFlEe6qTO_pIGxAJA" name="ThankYouView" createable="false" updateable="false" deleteable="false">
+      <form xmi:id="_kUE_kCFlEe6qTO_pIGxAJA" name="ThankYouView_Form" label="ThankYouView Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_kUFmoCFlEe6qTO_pIGxAJA" name="ThankYouView_Table" label="ThankYouView Table" rowsPerPage="10"/>
+      <view xmi:id="_kUEYgSFlEe6qTO_pIGxAJA" name="ThankYouView_View_Edit" label="ThankYouView View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:TextField" xmi:id="_xe-SkCFwEe6qTO_pIGxAJA" name="message" label="Message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="Thank you for your order. Please check other products at"/>
+      </view>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_lctbkCFlEe6qTO_pIGxAJA" name="OrderItemTransfer" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_ZrX0ICFoEe6qTO_pIGxAJA" name="name" dataType="_P-U2IiFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.productName" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_ZraQYCFoEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_clD-ECFoEe6qTO_pIGxAJA" name="amount" dataType="_P-U2JCFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.amount" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_clHBYCFoEe6qTO_pIGxAJA"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_gAQ5oCFoEe6qTO_pIGxAJA" name="price" dataType="_P-U2JCFfEe6qTO_pIGxAJA" defaultExpression="" getterExpression="self.price" identifier="false" memberType="DERIVED">
+        <inherited xmi:id="_gARgsCFoEe6qTO_pIGxAJA"/>
+      </attributes>
+      <mapping xmi:id="_Rz2TsCFnEe6qTO_pIGxAJA" target="_nUmjkCFgEe6qTO_pIGxAJA"/>
+      <form xmi:id="_lcupsCFlEe6qTO_pIGxAJA" name="OrderItemTransfer_Form" label="OrderItemTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_lcupsSFlEe6qTO_pIGxAJA" name="OrderItemTransfer_Table" label="OrderItemTransfer Table" rowsPerPage="10"/>
+      <view xmi:id="_lcuCoCFlEe6qTO_pIGxAJA" name="OrderItemTransfer_View_Edit" label="OrderItemTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+  </elements>
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_VItdECFvEe6qTO_pIGxAJA" name="CustomerActor" realm="SHOP" principal="_ZSAgoCFiEe6qTO_pIGxAJA" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191dff" textSecondaryColor="#434448ff" primaryColor="#e7501dff" subtitleColor="#8c8c8cff" secondaryColor="#3c4166ff" backgroundColor="#fafafaff">
+    <claims xmi:id="_JoY3sCFzEe6qTO_pIGxAJA" claimType="EMAIL" attribute="_Iz4MMCFgEe6qTO_pIGxAJA"/>
+    <accesses xmi:id="_hUEmsCFvEe6qTO_pIGxAJA" lower="0" upper="1" target="_ivb9ACFlEe6qTO_pIGxAJA" name="myCart" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" getterExpression="Shop::domain::Person!filter(u | u.email == Shop::types::String!getVariable(&quot;ACTOR&quot;, &quot;email&quot;)).orders!filter(o | o.status == OrderStatus#OPEN)!any()" accessType="DERIVED"/>
+    <accesses xmi:id="_nwJSQCFvEe6qTO_pIGxAJA" lower="0" upper="-1" target="_gWZCACFlEe6qTO_pIGxAJA" name="products" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" accessType="ALL"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_hUKtUCFvEe6qTO_pIGxAJA" name="Menu" label="My Cart" iconName="cart" hidden="false" access="_hUEmsCFvEe6qTO_pIGxAJA"/>
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_nwScMCFvEe6qTO_pIGxAJA" name="Menu_2" label="Products" iconName="format-list-text" hidden="false" access="_nwJSQCFvEe6qTO_pIGxAJA"/>
+  </elements>
+  <annotations xmi:id="_P-U2vyFfEe6qTO_pIGxAJA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_P-U2wCFfEe6qTO_pIGxAJA" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+</namespace:Model>

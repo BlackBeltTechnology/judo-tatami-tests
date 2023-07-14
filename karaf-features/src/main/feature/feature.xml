@@ -208,6 +208,18 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-frontend-react-set_action_test__actor/${SetActionTest-version}</bundle>
     </feature>
+    <feature name="tatami-tests-Shop" version="${project.version}" description="Shop" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-model/${Shop-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-model/${Shop-version}/jar/jaxrsapi</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-model/${Shop-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-sdk/${Shop-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-internal/${Shop-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-app/${Shop-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-frontend-react-shop__customer_actor/${Shop-version}</bundle>
+    </feature>
     <feature name="tatami-tests-TemplateRefactorTest" version="${project.version}" description="TemplateRefactorTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -435,6 +447,7 @@
         <feature>tatami-tests-ParameterizedQueryTest</feature>
         <feature>tatami-tests-ReadOnlyTest</feature>
         <feature>tatami-tests-SetActionTest</feature>
+        <feature>tatami-tests-Shop</feature>
         <feature>tatami-tests-TemplateRefactorTest</feature>
         <feature>tatami-tests-TransientFieldsTest</feature>
         <feature>tatami-tests-TransientRangeTest</feature>
