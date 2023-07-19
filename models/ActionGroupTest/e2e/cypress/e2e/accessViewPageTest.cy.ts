@@ -1,97 +1,96 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { HeaderPO } from '../support/HeaderPO';
-import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
-import { PlanetPagePO } from '../support/PlanetPagePO';
-import { Galaxy } from '../support/Interfaces';
+import { ApplicationPO } from '../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO';
+import { HeaderPO } from '../../../application/e2e/action_group_test__god/cypress/support/HeaderPO';
+import { ViewGalaxy } from '../../../application/e2e/action_group_test__god/cypress/support/Interfaces';
+import { GodGalaxiesTable } from '../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable';
+import { GodGalaxiesView } from '../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView';
+import { PageCreateGalaxiesForm } from '../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies';
+import { ViewStarPlanetsView } from '../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView';
 
 
 describe('Test GalaxyViewPage values and edited values', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let page: GodGalaxiesTable;
   let pageActions: HeaderPO;
-  let galaxy: GalaxyViewPagePO;
-  let createGalaxyModal: CreateGalaxyModal;
-  let planet: PlanetPagePO;
+  let galaxy: GodGalaxiesView;
+  let pageCreateGalaxyForm: PageCreateGalaxiesForm;
+  let planet: ViewStarPlanetsView;
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
+    page = new GodGalaxiesTable();
     pageActions = new HeaderPO();
-    galaxy = new GalaxyViewPagePO();
-    createGalaxyModal = new CreateGalaxyModal();
-    planet = new PlanetPagePO();
+    galaxy = new GodGalaxiesView();
+    pageCreateGalaxyForm = new PageCreateGalaxiesForm();
+    planet = new ViewStarPlanetsView();
   });
 
   it('Open view galaxy page and values are fine', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.data.getGalaxyName().should('have.value', 'AG-20');
-    galaxy.data.getRealValue().should('have.text', 'No');
-    galaxy.data.getConsteallationValue().should('have.value', 'Maia Borealis');
+    galaxy.data.getName().should('have.value', 'AG-20');
+    galaxy.data.getReal().should('have.text', 'No');
+    galaxy.data.getConstellation().should('have.value', 'Maia Borealis');
     galaxy.data.getNakedEye().should('have.text', 'No');
 
-    galaxy.stars.getStarsRows().then((items) => {
+    galaxy.data.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
     });
 
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     pageActions.openCreateModal();
 
-    const galaxyProps: Galaxy = {
+    const galaxyProps: ViewGalaxy = {
       name: 'AAsD-99',
-      real: 'true',
+      real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: '03/29/2023 03:11',
-      astronomerName: 'Neil deGrasse Tyson',
+      discovered: new Date('03/29/2023 03:11'),
     };
 
     // Set galaxy attributes and click on create
-    createGalaxyModal.createGalaxy(galaxyProps);
+    pageCreateGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
     cy.wait(500);
-    application.visitGodGalaxies();
+    application.visitGalaxies();
     cy.wait(1000);
 
-    page.openGalaxy('AAsD-99');
+    page.openGalaxiesByCellValue('AAsD-99');
 
     // Check values of created galaxy
-    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
-    galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', galaxyProps.constellation);
-    galaxy.data.getMagnitudeValue().should('have.value', galaxyProps.magnitude);
+    galaxy.data.getName().should('have.value', galaxyProps.name);
+    galaxy.data.getReal().should('have.text', 'Yes');
+    galaxy.data.getConstellation().should('have.value', galaxyProps.constellation);
+    galaxy.data.getMagnitude().should('have.value', galaxyProps.magnitude);
     galaxy.data.getNakedEye().should('have.text', 'Unknown');
 
     // Check that editing works for primitives
-    const editProps = {
+    const editProps: ViewGalaxy = {
       name: 'Changed Name',
-      real: 'true',
+      real: true,
       constellation: 'Maia Borealis',
       magnitude: 10,
-      discovered: '03/19/2023 03:11',
+      discovered: new Date('03/19/2023 03:11'),
     };
 
     galaxy.data.editPrimitiveCells(editProps);
     pageActions.save();
 
-    galaxy.data.getGalaxyName().should('have.value', editProps.name);
-    galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', editProps.constellation);
-    galaxy.data.getMagnitudeValue().should('have.value', editProps.magnitude);
+    galaxy.data.getName().should('have.value', editProps.name);
+    galaxy.data.getReal().should('have.text', 'Yes');
+    galaxy.data.getConstellation().should('have.value', editProps.constellation);
+    galaxy.data.getMagnitude().should('have.value', editProps.magnitude);
 
     // Check for validation error
     cy.wait(1000);
-    galaxy.data.triggerValidationError();
+    pageCreateGalaxyForm.createPageCreateGalaxiesForm({} as ViewGalaxy);
     pageActions.save();
-    galaxy.data.getNameValidationError().should('have.text', 'Missing required attribute.');
-    galaxy.data.getConstellationValidationError().should('have.text', 'Missing required attribute.');
-    galaxy.data.resolveValidationError();
+    galaxy.data.getValidationErrorName().should('have.text', 'Missing required attribute.');
+    galaxy.data.getValidationErrorConstellation().should('have.text', 'Missing required attribute.');
+    pageCreateGalaxyForm.createPageCreateGalaxiesForm(editProps);
     pageActions.save();
 
     pageActions.delete();
@@ -99,17 +98,17 @@ describe('Test GalaxyViewPage values and edited values', () => {
   });
 
   it('Check that derived fileds are disabled', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.stars.getStarsRows().then((items) => {
+    galaxy.data.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.getRows().then((items) => {
+    galaxy.stars.getPlanetsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 

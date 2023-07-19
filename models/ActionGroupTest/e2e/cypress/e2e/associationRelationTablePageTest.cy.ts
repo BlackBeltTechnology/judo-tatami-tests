@@ -1,36 +1,35 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { HeaderPO } from '../support/HeaderPO';
-import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
-import { Galaxy } from '../support/Interfaces';
+import { ApplicationPO } from "../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO";
+import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
+import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
+import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
+import { ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies";
+
 
 describe('Test galaxy matters values and actions', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let page: GodGalaxiesTable;
   let pageAction: HeaderPO;
-  let galaxy: GalaxyViewPagePO;
-  let createGalaxyModal: CreateGalaxyModal;
+  let galaxy: GodGalaxiesView;
+  let createGalaxyForm: PageCreateGalaxiesForm;
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
+    page = new GodGalaxiesTable();
     pageAction = new HeaderPO();
-    galaxy = new GalaxyViewPagePO();
-    createGalaxyModal = new CreateGalaxyModal();
+    galaxy = new GodGalaxiesView();
+    createGalaxyForm = new PageCreateGalaxiesForm();
   });
 
   it('Open matters view and loads data', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     // Check a galaxy default values coming form backend
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     cy.wait(500);
-    galaxy.matters.navigateToMatterViewPage();
-    cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
       page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
@@ -39,26 +38,25 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Open matters view and sort', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     cy.wait(500);
-    galaxy.matters.navigateToMatterViewPage();
-    galaxy.matters.sortGalaxyMattersBy('mass').click();
+    galaxy.matterTable.SortBy('mass').click();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
       page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[1], 'mass').should('have.text', 10);
     });
-    galaxy.matters.sortGalaxyMattersBy('mass').click();
+    galaxy.matterTable.SortBy('mass').click();
   });
 
   it('Open matters view and filter', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     cy.wait(500);
     page.getRows().then((items) => {
@@ -67,88 +65,86 @@ describe('Test galaxy matters values and actions', () => {
 
     // numeric types (eq, lt, gt, gte, lte)
     cy.wait(500);
-    galaxy.matters.navigateToMatterViewPage();
     cy.wait(500);
-    galaxy.matters.openMatterFilter();
-    galaxy.matters.filterMass(20, 'equal');
-    galaxy.matters.applyMatterFilter();
+    galaxy.matterTable.openFilterDialog();
+    galaxy.matterTable.filterMass(20, 'equal', 0);
+    galaxy.matterTable.applyFilter();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
     });
-    galaxy.matters.clearAllMatterFilter();
+    galaxy.matterTable.clearAllFilter();
     cy.wait(500);
 
-    galaxy.matters.filterMass(20, 'lessThan');
-    galaxy.matters.applyMatterFilter();
+    galaxy.matterTable.filterMass(20, 'lessThan', 0);
+    galaxy.matterTable.applyFilter();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    galaxy.matters.clearAllMatterFilter();
+    galaxy.matterTable.clearAllFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMass(5, 'greaterThan');
-    galaxy.matters.applyMatterFilter();
+    galaxy.matterTable.filterMass(5, 'greaterThan', 0);
+    galaxy.matterTable.applyFilter();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    galaxy.matters.clearAllMatterFilter();
+    galaxy.matterTable.clearAllFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMass(20, 'lessOrEqual');
-    galaxy.matters.applyMatterFilter();
+    galaxy.matterTable.filterMass(20, 'lessOrEqual', 0);
+    galaxy.matterTable.applyFilter();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 10);
     });
-    galaxy.matters.clearAllMatterFilter();
+    galaxy.matterTable.clearAllFilter();
 
     cy.wait(500);
-    galaxy.matters.filterMass(20, 'greaterOrEqual');
-    galaxy.matters.applyMatterFilter();
+    galaxy.matterTable.filterMass(20, 'greaterOrEqual', 0);
+    galaxy.matterTable.applyFilter();
     cy.wait(500);
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 20);
     });
-    galaxy.matters.clearAllMatterFilter();
+    galaxy.matterTable.clearAllFilter();
   });
 
   it('Test Add and Remove works', () => {
     cy.wait(500);
-    application.visitGodGalaxies();
+    application.visitGalaxies();
     cy.wait(500);
     pageAction.openCreateModal();
 
-    const galaxyProps: Galaxy = {
+    const galaxyProps: ViewGalaxy = {
       name: 'AAsd-99',
-      real: 'true',
+      real: true,
       constellation: 'Maia Borealis',
-      discovered: '03/29/2023 03:11',
+      discovered: new Date('03/29/2023 03:11'),
     };
 
     // Set galaxy attributes and clcik on create
-    createGalaxyModal.createGalaxy(galaxyProps);
+    createGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
     cy.wait(1000);
-    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
-    galaxy.data.getRealValue().should('have.text', 'Yes');
+    galaxy.data.getName().should('have.value', galaxyProps.name);
+    galaxy.data.getReal().should('have.text', 'Yes');
 
-    galaxy.matters.navigateToMatterViewPage();
     cy.wait(500);
     // Check that add and remove works
-    galaxy.matters.addToListOfMatters(3);
+    galaxy.matterTable.addToListOfViewGalaxyMatterTable(3);
 
-    galaxy.matters.getRows().then((items) => {
+    galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
-    galaxy.matters.removeFromListOfMatters(0);
+    galaxy.matterTable.RowRemoveFromListOfViewGalaxyMatterTable(0);
     cy.go('back');
     pageAction.delete();
     application.confirmDelete();

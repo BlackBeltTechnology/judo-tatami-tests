@@ -6,7 +6,7 @@ export default defineConfig({
   viewportHeight: 1080,
   e2e: {
     video: false,
-    baseUrl: process.env.APPLICATION_ROOT || 'https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god',
+    baseUrl: process.env.APPLICATION_ROOT || 'http://localhost:5173',
     setupNodeEvents(on, config) {
       // implement node event listeners here
     },

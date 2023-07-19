@@ -1,47 +1,54 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { HeaderPO } from '../support/HeaderPO';
-import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { PlanetPagePO } from '../support/PlanetPagePO';
+import { ApplicationPO } from "../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO";
+import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
+import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
+import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
+import { ViewGalaxyStarsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewGalaxyStarsView";
+import { ViewStarPlanetsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView";
+import { ViewPlanetCreateCreatureForm } from "../../../application/e2e/action_group_test__god/cypress/support/ViewPlanetCreateCreature";
+
 
 describe('Test create Creature modal', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let page: GodGalaxiesTable;
   let pageActions: HeaderPO;
-  let galaxy: GalaxyViewPagePO;
-  let planet: PlanetPagePO;
+  let galaxy: GodGalaxiesView;
+  let star: ViewGalaxyStarsView;
+  let planet: ViewStarPlanetsView;
+  let createCreatureForm: ViewPlanetCreateCreatureForm;
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
-    galaxy = new GalaxyViewPagePO();
-    planet = new PlanetPagePO();
+    page = new GodGalaxiesTable();
+    galaxy = new GodGalaxiesView();
+    star = new ViewGalaxyStarsView();
     pageActions = new HeaderPO();
+    planet = new ViewStarPlanetsView();
+    createCreatureForm = new ViewPlanetCreateCreatureForm;
   });
 
   it('Create creature modal test', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.stars.getStarsRows().then((items) => {
+    galaxy.data.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.getRows().then((items) => {
+    star.getPlanetsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.clickOnCreateLife();
+    planet.getViewPlanetCreateLifeActionButton();
     planet.creatures.clickOnCreateCreatures();
-    planet.creatures.getDefaultId().should('have.value', 4);
-    planet.creatures.getDefaultName().should('have.value', 'Creature');
-    planet.creatures.cancelCreateCreatureModal();
+    planet.creatures.getId().should('have.value', 4);
+    planet.creatures.getName().should('have.value', 'Creature');
+    createCreatureForm.ButtonCallOperationCancel();
 
     planet.creatures.createCreature({});
-    planet.creatures.getRowsOfCreatures().then((items) => {
+    planet.getCreaturesRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');
       page.getCellContentForRow(items[0], 'id').should('have.text', 4);
       page.getCellContentForRow(items[0], 'name').click();

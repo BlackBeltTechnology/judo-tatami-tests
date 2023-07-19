@@ -1,35 +1,36 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { Galaxy } from '../support/Interfaces';
-import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { HeaderPO } from '../support/HeaderPO';
+import { ApplicationPO } from "../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO";
+import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
+import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
+import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
+import { ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies";
+
 
 describe('Test create galaxy modal', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let page: GodGalaxiesTable;
   let pageActions: HeaderPO;
-  let createGalaxyModal: CreateGalaxyModal;
-  let galaxy: GalaxyViewPagePO;
+  let createGalaxyModal: PageCreateGalaxiesForm;
+  let galaxy: GodGalaxiesView;
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
+    page = new GodGalaxiesTable();
     pageActions = new HeaderPO();
-    createGalaxyModal = new CreateGalaxyModal();
-    galaxy = new GalaxyViewPagePO();
+    createGalaxyModal = new PageCreateGalaxiesForm();
+    galaxy = new GodGalaxiesView();
   });
 
   it('Create a Galaxy', () => {
-    application.visitGodGalaxies();
+    application.visitGalaxies();
 
     // Open create galaxy form
     pageActions.openCreateModal();
 
     // Check default values
-    createGalaxyModal.nameDefaultValue().should('have.value', '');
-    createGalaxyModal.realDefaultValue().should('have.text', 'Unknown');
-    createGalaxyModal.magnitudeDefaultValue().should('have.value', '');
+    createGalaxyModal.getName().should('have.value', '');
+    createGalaxyModal.getReal().should('have.text', 'Unknown');
+    createGalaxyModal.getMagnitude().should('have.value', '');
     let date = new Date().toLocaleString('en-US', {
       year: 'numeric',
       month: '2-digit',
@@ -40,34 +41,33 @@ describe('Test create galaxy modal', () => {
     });
     let splittedDate = date.split(',');
     date = splittedDate[0] + splittedDate[1];
-    createGalaxyModal.discoveredDefaultValue().should('have.value', date);
-    createGalaxyModal.astronomerDefaultValue().should('have.value', '');
+    createGalaxyModal.getDiscovered().should('have.value', date);
+    createGalaxyModal.getastronomerLink().should('have.value', '');
 
     // Click on create and expect validation errors
-    createGalaxyModal.createGalaxy({});
-    createGalaxyModal.getNameFieldError().should('have.text', 'Missing required attribute.');
-    createGalaxyModal.getConstellationFieldError().should('have.text', 'Missing required attribute.');
-    createGalaxyModal.closeErrorsSnackBar();
+    createGalaxyModal.createPageCreateGalaxiesForm({} as ViewGalaxy);
+    createGalaxyModal.getValidationErrorName().should('have.text', 'Missing required attribute.');
+    createGalaxyModal.getValidationErrorConstellation().should('have.text', 'Missing required attribute.');
 
     // Set galaxy attributes and clcik on create
 
-    const galaxyProps: Galaxy = {
+    const galaxyProps: ViewGalaxy = {
       name: 'AsD-99',
-      real: 'true',
+      real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: '03/19/2023 03:11',
+      discovered: new Date('03/19/2023 03:11'),
     };
 
-    createGalaxyModal.createGalaxy(galaxyProps);
+    createGalaxyModal.createPageCreateGalaxiesForm(galaxyProps);
 
     // Check values of created galaxy
     page.getPageTitle().should('have.text', galaxyProps.name);
-    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
-    galaxy.data.getRealValue().should('have.text', 'Yes');
-    galaxy.data.getConsteallationValue().should('have.value', galaxyProps.constellation);
-    galaxy.data.getMagnitudeValue().should('have.value', galaxyProps.magnitude);
-    galaxy.data.getOriginOfNameValue().should('have.value', '');
+    galaxy.data.getName().should('have.value', galaxyProps.name);
+    galaxy.data.getReal().should('have.text', 'Yes');
+    galaxy.data.getConstellation().should('have.value', galaxyProps.constellation);
+    galaxy.data.getMagnitude().should('have.value', galaxyProps.magnitude);
+    galaxy.data.getOriginOfName().should('have.value', '');
 
     // Delete the galaxy
     pageActions.delete();
