@@ -74,8 +74,8 @@ describe('Test sort, filter and add on Creatures', () => {
 
     galaxyStars.planets.getViewPlanetCreateLifeActionButton();
 
-    galaxyStars.planets.creatures.createCreature(creatureProps);
-    galaxyStars.planets.creatures.createCreature(creature2Props);
+    creatureCreator.createViewPlanetCreateCreatureForm(creatureProps);
+    creatureCreator.createViewPlanetCreateCreatureForm(creature2Props);
     cy.wait(500);
   });
 
@@ -99,7 +99,7 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[1], 'name').should('have.text', creature2Props.name);
     });
 
-    planets.getSortCreaturesBy('name');
+    planets.sortCreaturesBy('name');
 
     planets.getCreaturesRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', creature2Props.name);
@@ -114,13 +114,13 @@ describe('Test sort, filter and add on Creatures', () => {
     //planet.creatures.setRowPerPage(25);
     //planet.creatures.pageForward();
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
+    planets.getCreaturesRows().then((items) => {
       expect(items.length).to.equal(2);
     });
 
-    planet.creatures.pageBackward();
+    pageActions.pageBack();
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
+    planets.getCreaturesRows().then((items) => {
       expect(items.length).to.equal(25);
     });
 

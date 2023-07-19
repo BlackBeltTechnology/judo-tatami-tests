@@ -44,7 +44,7 @@ describe('Test galaxy matters values and actions', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     cy.wait(500);
-    galaxy.matterTable.SortBy('mass').click();
+    galaxy.matterTable.sortBy('mass').click();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
@@ -52,7 +52,7 @@ describe('Test galaxy matters values and actions', () => {
       page.getCellContentForRow(items[1], 'type').should('have.text', 'dark');
       page.getCellContentForRow(items[1], 'mass').should('have.text', 10);
     });
-    galaxy.matterTable.SortBy('mass').click();
+    galaxy.matterTable.sortBy('mass').click();
   });
 
   it('Open matters view and filter', () => {
