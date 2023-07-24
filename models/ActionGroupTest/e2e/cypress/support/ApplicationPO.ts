@@ -41,4 +41,8 @@ export class ApplicationPO {
   confirmDelete() {
     cy.get('#row-delete-action-action-confirm').click();
   }
+
+  closeSnackbar() {
+    return cy.get('.mdi-close');
+  }
 }

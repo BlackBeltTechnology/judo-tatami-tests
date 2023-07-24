@@ -22,6 +22,7 @@ describe('Test create galaxy modal', () => {
   });
 
   it('Create a Galaxy', () => {
+    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
     application.visitGalaxies();
 
     // Open create galaxy form
@@ -46,13 +47,12 @@ describe('Test create galaxy modal', () => {
 
     // Click on create and expect validation errors
     createGalaxyModal.createPageCreateGalaxiesForm({} as ViewGalaxy);
-    createGalaxyModal.getValidationErrorName().should('have.text', 'Missing required attribute.');
-    createGalaxyModal.getValidationErrorConstellation().should('have.text', 'Missing required attribute.');
+    application.getErrorMessage().should('have.text', 'Please make sure all fields are filled in correctly.');
 
     // Set galaxy attributes and clcik on create
 
     const galaxyProps: ViewGalaxy = {
-      name: 'AsD-99',
+      name: 'AAsD-99',
       real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
@@ -60,6 +60,7 @@ describe('Test create galaxy modal', () => {
     };
 
     createGalaxyModal.createPageCreateGalaxiesForm(galaxyProps);
+    page.openGalaxiesByCellValue('AAsD-99');
 
     // Check values of created galaxy
     page.getPageTitle().should('have.text', galaxyProps.name);
@@ -71,6 +72,5 @@ describe('Test create galaxy modal', () => {
 
     // Delete the galaxy
     pageActions.delete();
-    application.confirmDelete();
   });
 });

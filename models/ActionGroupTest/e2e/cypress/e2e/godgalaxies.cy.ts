@@ -19,37 +19,40 @@ describe('GodGalaxies', () => {
   });
 
   it('Table has contents', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(10);
+      expect(items.length).to.equal(25);
     });
   });
 
   it('Loads data', () => {
+    application.visitRoot();
     application.visitGalaxies();
     page.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
-      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Maia Borealis');
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Acallaris');
+      page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Eastern Diamond');
       page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
-      page.getCellContentForRow(items[0], 'darkMatter').should('have.text', 30);
-      page.getCellContentForRow(items[0], 'intergalacticDust').should('have.text', '');
-      page.getCellContentForRow(items[0], 'interstellarMedium').should('have.text', '');
-      page.getCellContentForRow(items[0], 'discovered').should('have.text', '04/30/1969, 19:00:00');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
-      page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
+      page.getCellContentForRow(items[0], 'darkMatter').should('have.text', '5,678');
+      page.getCellContentForRow(items[0], 'intergalacticDust').should('have.text', 85);
+      page.getCellContentForRow(items[0], 'interstellarMedium').should('have.text', 123);
+      page.getCellContentForRow(items[0], 'discovered').should('have.text', '');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Adastreia Galaxy');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'AG-20');
     });
   });
 
   it('Default sort and sort descending by name', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getPageTitle().should('have.text', 'Galaxies');
 
     page.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'AG-20');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Acallaris');
-      page.getCellContentForRow(items[2], 'name').should('have.text', 'Adastreia Galaxy');
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Acallaris');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Adastreia Galaxy');
+      page.getCellContentForRow(items[2], 'name').should('have.text', 'AG-20');
     });
 
     page.sortBy('name').click();
@@ -64,21 +67,10 @@ describe('GodGalaxies', () => {
   });
 
   it('sort DESC and sort ASC by magnitude', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.sortBy('magnitude').click();
-    cy.wait(500);
-    page.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'Malin 1');
-      page.getCellContentForRow(items[1], 'name').should('have.text', 'Little Sombrero Galaxy');
-      page.getCellContentForRow(items[2], 'name').should('have.text', `Hoag's Object`);
-      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
-      page.getCellContentForRow(items[1], 'magnitude').should('have.text', '');
-      page.getCellContentForRow(items[2], 'magnitude').should('have.text', '');
-    });
-
-    page.sortBy('magnitude').click();
-
     cy.wait(500);
 
     page.getRows().then((items) => {
@@ -88,10 +80,24 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'magnitude').should('have.text', -6.5);
       page.getCellContentForRow(items[1], 'magnitude').should('have.text', 0.9);
       page.getCellContentForRow(items[2], 'magnitude').should('have.text', 1.1);
+
+    page.sortBy('magnitude').click();
+
+    cy.wait(500);
+
+    page.getRows().then((items) => {
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'Sombrero Galaxy');
+      page.getCellContentForRow(items[1], 'name').should('have.text', 'Zeta Proioxis');
+      page.getCellContentForRow(items[2], 'name').should('have.text', `Icarius Galaxy`);
+      page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
+      page.getCellContentForRow(items[1], 'magnitude').should('have.text', '');
+      page.getCellContentForRow(items[2], 'magnitude').should('have.text', '');
+    });
     });
   });
 
   it('Filter works', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.filter.openFilterDialog();
@@ -207,6 +213,7 @@ describe('GodGalaxies', () => {
   });
 
   it('Has all page actions', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getPageTitle().should('have.text', 'Galaxies');

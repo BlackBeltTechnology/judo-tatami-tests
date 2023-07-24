@@ -5,6 +5,7 @@ import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypres
 import { ViewGalaxyStarsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewGalaxyStarsView";
 import { ViewStarPlanetsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView";
 import { ViewPlanetCreateCreatureForm } from "../../../application/e2e/action_group_test__god/cypress/support/ViewPlanetCreateCreature";
+import { ViewCreatureTemplate } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
 
 
 describe('Test create Creature modal', () => {
@@ -42,12 +43,12 @@ describe('Test create Creature modal', () => {
     });
 
     planet.getViewPlanetCreateLifeActionButton();
-    planet.creatures.clickOnCreateCreatures();
+    pageActions.openCreateModal();
     planet.creatures.getId().should('have.value', 4);
     planet.creatures.getName().should('have.value', 'Creature');
-    createCreatureForm.ButtonCallOperationCancel();
+    createCreatureForm.cancel();
 
-    planet.creatures.createCreature({});
+    createCreatureForm.createViewPlanetCreateCreatureForm({} as ViewCreatureTemplate);
     planet.getCreaturesRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');
       page.getCellContentForRow(items[0], 'id').should('have.text', 4);

@@ -25,19 +25,20 @@ describe('Test GalaxyViewPage values and edited values', () => {
   });
 
   it('Open view galaxy page and values are fine', () => {
+    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
     application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.data.getName().should('have.value', 'AG-20');
+    galaxy.data.getName().should('have.value', 'Acallaris');
     galaxy.data.getReal().should('have.text', 'No');
-    galaxy.data.getConstellation().should('have.value', 'Maia Borealis');
+    galaxy.data.getConstellation().should('have.value', 'Eastern Diamond');
     galaxy.data.getNakedEye().should('have.text', 'No');
 
     galaxy.data.getStarsRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
+      page.getCellContentForRow(items[3], 'name').should('have.text', 'star');
     });
 
     application.visitGalaxies();
@@ -55,6 +56,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     // Set galaxy attributes and click on create
     pageCreateGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
     cy.wait(500);
+    application.closeSnackbar();
     application.visitGalaxies();
     cy.wait(1000);
 
@@ -78,6 +80,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
 
     galaxy.data.editPrimitiveCells(editProps);
     pageActions.save();
+    application.closeSnackbar();
 
     galaxy.data.getName().should('have.value', editProps.name);
     galaxy.data.getReal().should('have.text', 'Yes');
@@ -86,18 +89,21 @@ describe('Test GalaxyViewPage values and edited values', () => {
 
     // Check for validation error
     cy.wait(1000);
-    pageCreateGalaxyForm.createPageCreateGalaxiesForm({} as ViewGalaxy);
+
+    galaxy.data.getName().clear();
+
     pageActions.save();
-    galaxy.data.getValidationErrorName().should('have.text', 'Missing required attribute.');
-    galaxy.data.getValidationErrorConstellation().should('have.text', 'Missing required attribute.');
-    pageCreateGalaxyForm.createPageCreateGalaxiesForm(editProps);
+    application.getErrorMessage().should('have.text', 'Please make sure all fields are filled in correctly.');
+    galaxy.data.editPrimitiveCells(editProps);
     pageActions.save();
 
+    cy.wait(2000);
+
     pageActions.delete();
-    application.confirmDelete();
   });
 
   it('Check that derived fileds are disabled', () => {
+    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
     application.visitGalaxies();
 
     page.getRows().then((items) => {

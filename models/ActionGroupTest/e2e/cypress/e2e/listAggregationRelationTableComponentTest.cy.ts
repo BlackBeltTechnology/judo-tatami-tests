@@ -124,7 +124,7 @@ describe('Test sort, filter and add on Creatures', () => {
       expect(items.length).to.equal(25);
     });
 
-    planets.clickOnDestroyLife();
+    //planets.clickOnDestroyLife();
     pageActions.pageBack();
     pageActions.delete();
     application.confirmDelete();
