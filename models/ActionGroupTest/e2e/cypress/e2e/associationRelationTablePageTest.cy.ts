@@ -3,7 +3,7 @@ import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__go
 import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
 import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
 import { ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
-import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies";
 
 
 describe('Test galaxy matters values and actions', () => {
@@ -48,7 +48,7 @@ describe('Test galaxy matters values and actions', () => {
     });
     cy.wait(500);
     galaxy.data.getButtonNavigateMatterActionButton().click();
-    galaxy.matterTable.sortBy('mass').click();
+    galaxy.matterTable.sortBy('mass');
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
@@ -56,7 +56,7 @@ describe('Test galaxy matters values and actions', () => {
       page.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
       page.getCellContentForRow(items[1], 'mass').should('have.text', 123);
     });
-    galaxy.matterTable.sortBy('mass').click();
+    galaxy.matterTable.sortBy('mass');
   });
 
   it('Open matters view and filter', () => {

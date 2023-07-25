@@ -4,7 +4,7 @@ import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god
 import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
 import { ViewGalaxyStarsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewGalaxyStarsView";
 import { ViewStarPlanetsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView";
-import { ViewPlanetCreateCreatureForm } from "../../../application/e2e/action_group_test__god/cypress/support/ViewPlanetCreateCreature";
+import { ViewPlanetCreateCreatureForm } from "../../../application/e2e/action_group_test__god/cypress/support/viewstarplanetsviewViewPlanetCreateCreature";
 import { ViewCreatureTemplate } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
 
 
@@ -28,6 +28,7 @@ describe('Test create Creature modal', () => {
   });
 
   it('Create creature modal test', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getRows().then((items) => {
@@ -42,11 +43,16 @@ describe('Test create Creature modal', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.getViewPlanetCreateLifeActionButton();
-    pageActions.openCreateModal();
-    planet.creatures.getId().should('have.value', 4);
-    planet.creatures.getName().should('have.value', 'Creature');
+    planet.clickOnViewPlanetCreateLifeActionButton();
+    cy.wait(1000);
+    planet.CreateCreature();
+
+    cy.wait(1000);
+    createCreatureForm.getId().should('have.value', 4);
+    createCreatureForm.getName().should('have.value', 'Creature');
     createCreatureForm.cancel();
+
+    planet.CreateCreature();
 
     createCreatureForm.createViewPlanetCreateCreatureForm({} as ViewCreatureTemplate);
     planet.getCreaturesRows().then((items) => {
@@ -56,6 +62,5 @@ describe('Test create Creature modal', () => {
     });
 
     pageActions.delete();
-    application.confirmDelete();
   });
 });

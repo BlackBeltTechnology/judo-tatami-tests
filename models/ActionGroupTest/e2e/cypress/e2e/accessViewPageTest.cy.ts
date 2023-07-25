@@ -3,7 +3,7 @@ import { HeaderPO } from '../../../application/e2e/action_group_test__god/cypres
 import { ViewGalaxy } from '../../../application/e2e/action_group_test__god/cypress/support/Interfaces';
 import { GodGalaxiesTable } from '../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable';
 import { GodGalaxiesView } from '../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView';
-import { PageCreateGalaxiesForm } from '../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies';
+import { PageCreateGalaxiesForm } from '../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies';
 import { ViewStarPlanetsView } from '../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView';
 
 

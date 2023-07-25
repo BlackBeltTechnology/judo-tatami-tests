@@ -19,7 +19,7 @@ export class ApplicationPO {
   }
 
   getMenuItemIconFor(element: HTMLElement) {
-    return cy.wrap(element).find('div.navigation-item-icon > span');
+    return cy.wrap(element).find('div.navigation-item-icon span');
   }
 
   getMenuItemLabelFor(element: HTMLElement) {

@@ -3,7 +3,7 @@ import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__go
 import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
 import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
 import { ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
-import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies";
 
 
 describe('Test create galaxy modal', () => {

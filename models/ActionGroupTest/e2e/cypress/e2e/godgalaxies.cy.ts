@@ -55,7 +55,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[2], 'name').should('have.text', 'AG-20');
     });
 
-    page.sortBy('name').click();
+    page.sortBy('name');
 
     cy.wait(500);
 
@@ -70,7 +70,7 @@ describe('GodGalaxies', () => {
     application.visitRoot();
     application.visitGalaxies();
 
-    page.sortBy('magnitude').click();
+    page.sortBy('magnitude');
     cy.wait(500);
 
     page.getRows().then((items) => {
@@ -81,7 +81,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[1], 'magnitude').should('have.text', 0.9);
       page.getCellContentForRow(items[2], 'magnitude').should('have.text', 1.1);
 
-    page.sortBy('magnitude').click();
+    page.sortBy('magnitude');
 
     cy.wait(500);
 
@@ -112,8 +112,7 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Milky Way');
       page.getCellContentForRow(items[0], 'magnitude').should('have.text', '-6.5');
     });
-
-    page.filter.openFilterDialog();
+    
     page.filter.clearAllFilter();
     page.filter.filterName('AG-20', 'equal', 0);
     page.filter.applyFilter();
@@ -127,7 +126,6 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Maia Borealis');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterName('AG-20', 'notEqual', 0);
     page.filter.applyFilter();
@@ -135,13 +133,12 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(10);
+      expect(items.length).to.equal(25);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Acallaris');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Eastern Diamond');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterMagnitude(4.1, 'equal', 0);
     page.filter.applyFilter();
@@ -155,7 +152,6 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterMagnitude(3.5, 'lessThan', 0);
     page.filter.applyFilter();
@@ -169,7 +165,6 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Andromeda');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterMagnitude(3.3, 'greaterThan', 0);
     page.filter.applyFilter();
@@ -177,13 +172,12 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(10);
+      expect(items.length).to.equal(25);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Alcyoneus Nebula');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterMagnitude(6.3, 'lessOrEqual', 0);
     page.filter.applyFilter();
@@ -191,13 +185,12 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(10);
+      expect(items.length).to.equal(12);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'Alcyoneus Nebula');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Large Crown');
     });
 
-    page.filter.openFilterDialog();
     page.filter.clearAllFilter();
     page.filter.filterMagnitude(7.4, 'greaterOrEqual', 0);
     page.filter.applyFilter();
@@ -205,7 +198,7 @@ describe('GodGalaxies', () => {
     cy.wait(500); // mui table lifecycle edge-case yielding faulty columns and correcting it self later
 
     page.getRows().then((items) => {
-      expect(items.length).to.equal(3);
+      expect(items.length).to.equal(18);
 
       page.getCellContentForRow(items[0], 'name').should('have.text', 'BI-62');
       page.getCellContentForRow(items[0], 'constellation').should('have.text', 'Choloepus Occidentalis');

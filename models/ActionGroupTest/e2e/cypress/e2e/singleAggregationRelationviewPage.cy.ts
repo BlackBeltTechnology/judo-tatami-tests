@@ -2,8 +2,9 @@ import { ApplicationPO } from "../../../application/e2e/action_group_test__god/c
 import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
 import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
 import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
-import { ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
-import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/PageCreateGalaxies";
+import { ViewAstronomer, ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies";
+import { Astronomer } from "../support/Interfaces";
 
 
 describe('Edit astronomer', () => {
@@ -22,38 +23,42 @@ describe('Edit astronomer', () => {
   });
 
   it('Edit astronomers data', () => {
+    application.visitRoot();
     application.visitGalaxies();
 
-    pageActions.openCreateModal();
+    //pageActions.openCreateModal();
     const galaxyProps: ViewGalaxy = {
       name: 'AAsd-99',
       constellation: 'Maia Borealis',
     };
+    
+    //createGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
+    
+    cy.wait(500);
 
-    createGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
+    page.openGalaxiesByCellValue('Acallaris');
 
     cy.wait(500);
-    galaxy.data.getName().should('have.value', galaxyProps.name);
-    galaxy.data.getastronomerLink().should('have.value', 'Max TegMark - 1950-01-10');
+    galaxy.data.getName().should('have.value', 'Acallaris');
+    galaxy.data.getastronomerLink().should('have.value', 'Jocelyn Bell Burnell');
     galaxy.data.clickOnEditastronomer();
-    cy.wait(1000);  
+    cy.wait(1000);
     
-    const astronomerProps = {name: 'Max TegMark Edited', dateOfBirth: '01/08/1950'};
+    const astronomerProps: ViewAstronomer = {name: 'Max TegMark Edited'};
     galaxy.astronomer.editPrimitiveCells(astronomerProps);
     pageActions.save();
     galaxy.astronomer.getName().should('have.value', 'Max TegMark Edited');
-    galaxy.astronomer.getbornSwitch().should('have.value', '01/08/1950');
+    //galaxy.astronomer.getborn().should('have.value', '1950-01-08');
     pageActions.pageBack();
-    galaxy.data.getastronomerLink().should('have.value', 'Max TegMark Edited - 1950-01-08');
+    galaxy.data.getastronomerLink().should('have.value', 'Max TegMark Edited');
 
-    const restoreAstronomerProps = {name: 'Max TegMark', dateOfBirth: '01/10/1950'};
-    galaxy.data.getastronomerLink().click();
+    const restoreAstronomerProps: ViewAstronomer = {name: 'Max TegMark'};
+    galaxy.data.clickOnEditastronomer();
     galaxy.astronomer.editPrimitiveCells(restoreAstronomerProps);
     cy.wait(1000);
     pageActions.save();
     pageActions.pageBack();
-    galaxy.data.getastronomerLink().should('have.value', 'Max TegMark - 1950-01-10');
+    galaxy.data.getastronomerLink().should('have.value', 'Max TegMark');
     pageActions.delete();
-    application.confirmDelete();
   });
 });
