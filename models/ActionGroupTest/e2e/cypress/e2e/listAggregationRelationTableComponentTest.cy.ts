@@ -80,13 +80,13 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxyStars.planets.getViewPlanetCreateLifeActionButton().click();
+    galaxyStars.planets.clickOnViewPlanetCreateLifeActionButton();
 
     cy.wait(500);
 
-    planets.CreateCreature();
+    planets.clickOnCreateCreature();
     creatureCreator.createViewPlanetCreateCreatureForm(creatureProps);
-    planets.CreateCreature();
+    planets.clickOnCreateCreature();
     creatureCreator.createViewPlanetCreateCreatureForm(creature2Props);
     cy.wait(1000);
   });
@@ -120,7 +120,7 @@ describe('Test sort, filter and add on Creatures', () => {
     });
 
     for (let index = 0; index < 10; index++) {
-      planets.CreateCreature();
+      planets.clickOnCreateCreature();
       const creatureObj: ViewCreature = { name: `Creature${(index + 3).toString()}`, id: index + 7 };
       creatureCreator.createViewPlanetCreateCreatureForm(creatureObj);
     }
@@ -137,7 +137,7 @@ describe('Test sort, filter and add on Creatures', () => {
       expect(items.length).to.equal(10);
     });
 
-    planets.DestroyLife();
+    planets.clickOnDestroyLife();
     pageActions.pageBack();
     pageActions.pageBack();
     pageActions.delete();

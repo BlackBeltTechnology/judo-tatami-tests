@@ -25,7 +25,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
   });
 
   it('Open view galaxy page and values are fine', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getRows().then((items) => {
@@ -103,7 +103,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
   });
 
   it('Check that derived fileds are disabled', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getRows().then((items) => {

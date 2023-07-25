@@ -45,14 +45,14 @@ describe('Test create Creature modal', () => {
 
     planet.clickOnViewPlanetCreateLifeActionButton();
     cy.wait(1000);
-    planet.CreateCreature();
+    planet.clickOnCreateCreature();
 
     cy.wait(1000);
     createCreatureForm.getId().should('have.value', 4);
     createCreatureForm.getName().should('have.value', 'Creature');
     createCreatureForm.cancel();
 
-    planet.CreateCreature();
+    planet.clickOnCreateCreature();
 
     createCreatureForm.createViewPlanetCreateCreatureForm({} as ViewCreatureTemplate);
     planet.getCreaturesRows().then((items) => {

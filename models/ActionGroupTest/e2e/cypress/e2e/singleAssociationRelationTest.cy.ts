@@ -24,7 +24,7 @@ describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
       page.getCellContentForRow(items[2], 'name').click();
     });
 
-    creature.data.getButtonNavigatePlanetActionButton().click();
+    creature.data.clickOnButtonNavigatePlanetActionButton();
     application.url().should('include', '/view/creature/planet/view');
   });
 });

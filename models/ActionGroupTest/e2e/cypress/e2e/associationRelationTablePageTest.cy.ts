@@ -22,7 +22,7 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Open matters view and loads data', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     // Check a galaxy default values coming form backend
@@ -30,7 +30,7 @@ describe('Test galaxy matters values and actions', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     cy.wait(500);
-    galaxy.data.getButtonNavigateMatterActionButton().click();
+    galaxy.data.clickOnButtonNavigateMatterActionButton();
     galaxy.matterTable.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
       page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
@@ -40,14 +40,14 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Open matters view and sort', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
     cy.wait(500);
-    galaxy.data.getButtonNavigateMatterActionButton().click();
+    galaxy.data.clickOnButtonNavigateMatterActionButton();
     galaxy.matterTable.sortBy('mass');
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
@@ -60,7 +60,7 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Open matters view and filter', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     cy.wait(500);
@@ -70,7 +70,7 @@ describe('Test galaxy matters values and actions', () => {
 
     // numeric types (eq, lt, gt, gte, lte)
     cy.wait(500);
-    galaxy.data.getButtonNavigateMatterActionButton().click();
+    galaxy.data.clickOnButtonNavigateMatterActionButton();
     cy.wait(500);
     galaxy.matterTable.openFilterDialog();
     galaxy.matterTable.filterMass(85, 'equal', 0);
@@ -124,10 +124,9 @@ describe('Test galaxy matters values and actions', () => {
   });
 
   it('Test Add and Remove works', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
-    cy.wait(500);
+    application.visitRoot();
     application.visitGalaxies();
-    cy.wait(500);
+
     pageAction.openCreateModal();
 
     const galaxyProps: ViewGalaxy = {
@@ -145,7 +144,7 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.data.getReal().should('have.text', 'Yes');
 
     cy.wait(500);
-    galaxy.data.getButtonNavigateMatterActionButton().click();
+    galaxy.data.clickOnButtonNavigateMatterActionButton();
     // Check that add and remove works
     galaxy.matterTable.addToListOfViewGalaxyMatterTable(1);
 

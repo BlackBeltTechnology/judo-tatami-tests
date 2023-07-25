@@ -22,7 +22,7 @@ describe('Test create galaxy modal', () => {
   });
 
   it('Create a Galaxy', () => {
-    cy.visit('https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god/');
+    application.visitRoot();
     application.visitGalaxies();
 
     // Open create galaxy form
