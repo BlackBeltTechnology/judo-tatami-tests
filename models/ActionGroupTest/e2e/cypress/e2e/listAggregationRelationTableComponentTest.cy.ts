@@ -1,125 +1,145 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { HeaderPO } from '../support/HeaderPO';
-import { CreateGalaxyModal } from '../support/CreateGalaxyModal';
-import { GalaxyViewPagePO } from '../support/GalaxyViewPagePO';
-import { PlanetPagePO } from '../support/PlanetPagePO';
-import { StarsPO } from '../support/StarsPO';
-import { Creature, Galaxy } from '../support/Interfaces';
+import { ApplicationPO } from "../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO";
+import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
+import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
+import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
+import { ViewCreature, ViewGalaxy, ViewPlanet } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
+import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies";
+import { ViewGalaxyStarsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewGalaxyStarsView";
+import { ViewStarPlanetsView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewStarPlanetsView";
+import { TableCreateStarsForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiesviewTableCreateStars";
+import { TableCreatePlanetsForm } from "../../../application/e2e/action_group_test__god/cypress/support/viewgalaxystarsviewTableCreatePlanets";
+import { ViewPlanetCreateCreatureForm } from "../../../application/e2e/action_group_test__god/cypress/support/viewstarplanetsviewViewPlanetCreateCreature";
+
 
 describe('Test sort, filter and add on Creatures', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
+  let page: GodGalaxiesTable;
   let pageActions: HeaderPO;
-  let createGalaxyModal: CreateGalaxyModal;
-  let galaxy: GalaxyViewPagePO;
-  let star: StarsPO;
-  let planet: PlanetPagePO;
-  const creatureProps: Creature = { name: 'Creature1' };
-  const creature2Props: Creature = { name: 'Creature2', id: 6 };
+  let createGalaxyForm: PageCreateGalaxiesForm;
+  let galaxy: GodGalaxiesView;
+  let galaxyStars: ViewGalaxyStarsView;
+  let planets: ViewStarPlanetsView;
+  let starCreator: TableCreateStarsForm;
+  let planetCreator: TableCreatePlanetsForm;
+  let creatureCreator: ViewPlanetCreateCreatureForm;
+  const creatureProps: ViewCreature = { name: 'Creature1', id: 5 };
+  const creature2Props: ViewCreature = { name: 'Creature2', id: 6 };
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
+    page = new GodGalaxiesTable();
     pageActions = new HeaderPO();
-    createGalaxyModal = new CreateGalaxyModal();
-    galaxy = new GalaxyViewPagePO();
-    star = new StarsPO();
-    planet = new PlanetPagePO();
+    createGalaxyForm = new PageCreateGalaxiesForm();
+    galaxy = new GodGalaxiesView();
+    galaxyStars = new ViewGalaxyStarsView();
+    planets = new ViewStarPlanetsView();
+    starCreator = new TableCreateStarsForm();
+    creatureCreator = new ViewPlanetCreateCreatureForm();
+    planetCreator = new TableCreatePlanetsForm();
   });
 
   it('Test add new element', () => {
-    application.visitGodGalaxies();
-    pageActions.openCreateModal();
+    application.visitRoot();
+    application.visitGalaxies();
 
-    const galaxyProps: Galaxy = {
+    const galaxyProps: ViewGalaxy = {
       name: 'AAsd-99',
-      real: 'true',
+      real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: '03/29/2023 03:11',
+      discovered: new Date('03/29/2023 03:11'),
     };
 
-    createGalaxyModal.createGalaxy(galaxyProps);
+    pageActions.openCreateModal();
 
-    galaxy.data.getGalaxyName().should('have.value', galaxyProps.name);
-    galaxy.data.getRealValue().should('have.text', 'Yes');
+    createGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
+
+    cy.wait(500);
+
+    page.openGalaxiesByCellValue('AAsd-99');
+
+    galaxy.data.getName().should('have.value', galaxyProps.name);
+    galaxy.data.getReal().should('have.text', 'Yes');
 
     const starProps = { name: 'star' };
-    galaxy.stars.createStar(starProps);
+    starCreator.openDialog();
+    starCreator.createTableCreateStarsForm(starProps);
 
-    galaxy.stars.getStarsRows().then((items) => {
+    galaxy.data.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'star')
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    star.openCreatePlanetModal();
+    planetCreator.openDialog();
 
-    const planetProps = { name: 'planet' };
-    star.createPlanet(planetProps);
+    const planetProps: ViewPlanet = { name: 'planet' };
+    planetCreator.createTableCreatePlanetsForm(planetProps as ViewPlanet);
 
-    planet.getRows().then((items) => {
+    galaxyStars.getPlanetsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', 'planet');
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.clickOnCreateLife();
+    galaxyStars.planets.clickOnViewPlanetCreateLifeActionButton();
 
-    planet.creatures.createCreature(creatureProps);
-    planet.creatures.createCreature(creature2Props);
     cy.wait(500);
+
+    planets.clickOnCreateCreature();
+    creatureCreator.createViewPlanetCreateCreatureForm(creatureProps);
+    planets.clickOnCreateCreature();
+    creatureCreator.createViewPlanetCreateCreatureForm(creature2Props);
+    cy.wait(1000);
   });
 
   it('Test sort and filter on list aggregations', () => {
-    application.visitGodGalaxies();
+    application.visitRoot();
+    application.visitGalaxies();
 
     page.getRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.stars.getStarsRows().then((items) => {
+    galaxy.data.getStarsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.getRows().then((items) => {
+    galaxyStars.getPlanetsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
+    planets.getCreaturesRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', creatureProps.name);
       page.getCellContentForRow(items[1], 'name').should('have.text', creature2Props.name);
     });
 
-    planet.creatures.sortByName();
+    planets.sortCreaturesBy('name');
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
+    planets.getCreaturesRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').should('have.text', creature2Props.name);
       page.getCellContentForRow(items[1], 'name').should('have.text', creatureProps.name);
     });
 
-    for (let index = 0; index < 25; index++) {
-      const creatureObj: Creature = { name: `Creature${(index + 3).toString()}`, id: index + 7 };
-      planet.creatures.createCreature(creatureObj);
+    for (let index = 0; index < 10; index++) {
+      planets.clickOnCreateCreature();
+      const creatureObj: ViewCreature = { name: `Creature${(index + 3).toString()}`, id: index + 7 };
+      creatureCreator.createViewPlanetCreateCreatureForm(creatureObj);
     }
 
-    planet.creatures.setRowPerPage(25);
-    planet.creatures.pageForward();
+    planets.pageForwardCreaturesTable();
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
-      expect(items.length).to.equal(2);
+    planets.getCreaturesRows().then((items) => {
+      expect(items.length).to.equal(1);
     });
 
-    planet.creatures.pageBackward();
+    planets.pageBackCreaturesTable();
 
-    planet.creatures.getRowsOfCreatures().then((items) => {
-      expect(items.length).to.equal(25);
+    planets.getCreaturesRows().then((items) => {
+      expect(items.length).to.equal(10);
     });
 
-    planet.clickOnDestroyLife();
+    planets.clickOnDestroyLife();
+    pageActions.pageBack();
     pageActions.pageBack();
     pageActions.delete();
-    application.confirmDelete();
-    pageActions.delete();
-    application.confirmDelete();
   });
 });

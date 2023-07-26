@@ -22,7 +22,7 @@ export class GalaxiesPagePO {
     return cy.wrap(element).find(` > div[data-field="${columnName}"] div`);
   }
 
-  getSortBy(columnName: string) {
+  getsortBy(columnName: string) {
     return cy.get(
       `#PageDefinitionActionGroupTestGodActionGroupTestGodGalaxiesTable-data-grid div.data-grid-column-header[data-field="${columnName}"]`,
     );

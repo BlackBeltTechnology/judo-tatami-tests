@@ -5,7 +5,7 @@ services:
     container_name: actiongroup-e2e
     environment:
       - CYPRESS_VIDEO=false
-      - CYPRESS_BASE_URL=https://tatami-tests.judo.technology/ActionGroupTest_react/actiongrouptest__god
+      - CYPRESS_BASE_URL=https://tatami-tests.judo.technology/ActionGroupTest/actiongrouptest__god
     command: npm run test
     volumes:
       - ./cypress:/app/cypress

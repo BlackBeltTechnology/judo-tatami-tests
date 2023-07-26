@@ -1,25 +1,30 @@
-import { ApplicationPO } from '../support/ApplicationPO';
-import { GalaxiesPagePO } from '../support/GalaxiesPagePO';
-import { CreaturePagePO } from '../support/CreaturesPagePO';
+import { ApplicationPO } from "../../../application/e2e/action_group_test__god/cypress/support/ApplicationPO";
+import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesTable";
+import { GodCreaturesTable } from "../../../application/e2e/action_group_test__god/cypress/support/GodCreaturesTable";
+import { GodCreaturesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodCreaturesView";
+
 
 describe('Navigate from a CreatureViewPage to PlanetViewPage', () => {
   let application: ApplicationPO;
-  let page: GalaxiesPagePO;
-  let creatures: CreaturePagePO;
+  let page: GodGalaxiesTable;
+  let creatures: GodCreaturesTable;
+  let creature: GodCreaturesView;
 
   before(() => {
     application = new ApplicationPO();
-    page = new GalaxiesPagePO();
-    creatures = new CreaturePagePO();
+    page = new GodGalaxiesTable();
+    creatures = new GodCreaturesTable();
+    creature = new GodCreaturesView();
   });
 
   it('Naviagte from Creatures view page to planet view page', () => {
-    application.visitGodCreatures();
+    application.visitRoot();
+    application.visitCreatures();
     creatures.getRows().then((items) => {
       page.getCellContentForRow(items[2], 'name').click();
     });
 
-    creatures.clickOnPlanet();
+    creature.data.clickOnButtonNavigatePlanetActionButton();
     application.url().should('include', '/view/creature/planet/view');
   });
 });
