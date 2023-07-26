@@ -38,7 +38,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     galaxy.data.getNakedEye().should('have.text', 'No');
 
     galaxy.data.getStarsRows().then((items) => {
-      page.getCellContentForRow(items[3], 'name').should('have.text', 'star');
+      page.getCellContentForRow(items[0], 'name').should('have.text', 'star');
     });
 
     application.visitGalaxies();

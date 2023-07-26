@@ -3,6 +3,7 @@ import { GodGalaxiesTable } from "../../../application/e2e/action_group_test__go
 import { GodGalaxiesView } from "../../../application/e2e/action_group_test__god/cypress/support/GodGalaxiesView";
 import { HeaderPO } from "../../../application/e2e/action_group_test__god/cypress/support/HeaderPO";
 import { ViewAstronomer, ViewGalaxy } from "../../../application/e2e/action_group_test__god/cypress/support/Interfaces";
+import { ViewGalaxyAstronomerView } from "../../../application/e2e/action_group_test__god/cypress/support/ViewGalaxyAstronomerView";
 import { PageCreateGalaxiesForm } from "../../../application/e2e/action_group_test__god/cypress/support/godgalaxiestablePageCreateGalaxies";
 import { Astronomer } from "../support/Interfaces";
 
@@ -13,6 +14,7 @@ describe('Edit astronomer', () => {
   let pageActions: HeaderPO;
   let galaxy: GodGalaxiesView;
   let createGalaxyForm: PageCreateGalaxiesForm;
+  let astronomer : ViewGalaxyAstronomerView;
 
   before(() => {
     application = new ApplicationPO();
@@ -20,6 +22,7 @@ describe('Edit astronomer', () => {
     pageActions = new HeaderPO();
     galaxy = new GodGalaxiesView();
     createGalaxyForm = new PageCreateGalaxiesForm();
+    astronomer = new ViewGalaxyAstronomerView();
   });
 
   it('Edit astronomers data', () => {
@@ -45,16 +48,16 @@ describe('Edit astronomer', () => {
     cy.wait(1000);
     
     const astronomerProps: ViewAstronomer = {name: 'Max TegMark Edited'};
-    galaxy.astronomer.editPrimitiveCells(astronomerProps);
+    astronomer.editPrimitiveCells(astronomerProps);
     pageActions.save();
-    galaxy.astronomer.getName().should('have.value', 'Max TegMark Edited');
-    //galaxy.astronomer.getborn().should('have.value', '1950-01-08');
+    astronomer.getName().should('have.value', 'Max TegMark Edited');
+    //astronomer.getborn().should('have.value', '1950-01-08');
     pageActions.pageBack();
     galaxy.data.getastronomerLink().should('have.value', 'Max TegMark Edited');
 
     const restoreAstronomerProps: ViewAstronomer = {name: 'Max TegMark'};
     galaxy.data.clickOnEditastronomer();
-    galaxy.astronomer.editPrimitiveCells(restoreAstronomerProps);
+    astronomer.editPrimitiveCells(restoreAstronomerProps);
     cy.wait(1000);
     pageActions.save();
     pageActions.pageBack();
