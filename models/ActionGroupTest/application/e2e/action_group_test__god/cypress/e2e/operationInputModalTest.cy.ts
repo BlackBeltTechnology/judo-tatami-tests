@@ -62,11 +62,12 @@ describe('Test create Creature modal', () => {
 
     createCreatureForm.createViewPlanetCreateCreatureForm({} as ViewCreatureTemplate);
     planet.getCreaturesRows().then((items) => {
-      page.getCellContentForRow(items[0], 'name').should('have.text', 'Creature');
-      page.getCellContentForRow(items[0], 'id').should('have.text', 4);
-      page.getCellContentForRow(items[0], 'name').click();
+      planet.getCellContentForCreaturesRow(items[0], 'name').should('have.text', 'Creature');
+      planet.getCellContentForCreaturesRow(items[0], 'id').should('have.text', 4);
+      planet.getCellContentForCreaturesRow(items[0], 'name').click();
     });
 
     pageActions.delete();
+    application.confirmPageDelete();
   });
 });

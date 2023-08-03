@@ -31,11 +31,14 @@ describe('Test galaxy matters values and actions', () => {
     });
     cy.wait(500);
     galaxy.data.clickOnButtonNavigateMatterActionButton();
+
+    cy.wait(500);
+
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
-      page.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
-      page.getCellContentForRow(items[1], 'mass').should('have.text', 123);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 85);
+      galaxy.matterTable.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
+      galaxy.matterTable.getCellContentForRow(items[1], 'mass').should('have.text', 123);
     });
   });
 
@@ -49,12 +52,13 @@ describe('Test galaxy matters values and actions', () => {
     cy.wait(500);
     galaxy.data.clickOnButtonNavigateMatterActionButton();
     galaxy.matterTable.sortBy('mass');
+    galaxy.matterTable.sortBy('mass');
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', '5,678');
-      page.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
-      page.getCellContentForRow(items[1], 'mass').should('have.text', 123);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'dark');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', '5,678');
+      galaxy.matterTable.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
+      galaxy.matterTable.getCellContentForRow(items[1], 'mass').should('have.text', 123);
     });
     galaxy.matterTable.sortBy('mass');
   });
@@ -77,8 +81,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.applyFilter();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
     galaxy.matterTable.clearAllFilter();
     cy.wait(500);
@@ -87,8 +91,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.applyFilter();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
     galaxy.matterTable.clearAllFilter();
 
@@ -97,8 +101,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.applyFilter();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 123);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'interstellarMedium');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 123);
     });
     galaxy.matterTable.clearAllFilter();
 
@@ -107,8 +111,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.applyFilter();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
-      page.getCellContentForRow(items[1], 'mass').should('have.text', 123);
+      galaxy.matterTable.getCellContentForRow(items[1], 'type').should('have.text', 'interstellarMedium');
+      galaxy.matterTable.getCellContentForRow(items[1], 'mass').should('have.text', 123);
     });
     galaxy.matterTable.clearAllFilter();
 
@@ -117,8 +121,8 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.applyFilter();
     cy.wait(500);
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
     galaxy.matterTable.clearAllFilter();
   });
@@ -133,13 +137,13 @@ describe('Test galaxy matters values and actions', () => {
       name: 'AAsd-99',
       real: true,
       constellation: 'Maia Borealis',
-      discovered: new Date('03/29/2023 03:11'),
+      discovered: '03/29/2023/03:11',
     };
 
     // Set galaxy attributes and clcik on create
     createGalaxyForm.createPageCreateGalaxiesForm(galaxyProps);
     cy.wait(1000);
-    page.openGalaxiesByCellValue('AAsd-99');
+    page.openGalaxies(galaxyProps);
     galaxy.data.getName().should('have.value', galaxyProps.name);
     galaxy.data.getReal().should('have.text', 'Yes');
 
@@ -149,11 +153,12 @@ describe('Test galaxy matters values and actions', () => {
     galaxy.matterTable.addToListOfViewGalaxyMatterTable(1);
 
     galaxy.matterTable.getRows().then((items) => {
-      page.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
-      page.getCellContentForRow(items[0], 'mass').should('have.text', 85);
+      galaxy.matterTable.getCellContentForRow(items[0], 'type').should('have.text', 'intergalacticDust');
+      galaxy.matterTable.getCellContentForRow(items[0], 'mass').should('have.text', 85);
     });
     galaxy.matterTable.RowRemoveFromListOfViewGalaxyMatterTable(0);
     cy.go('back');
     pageAction.delete();
+    application.confirmPageDelete();
   });
 });

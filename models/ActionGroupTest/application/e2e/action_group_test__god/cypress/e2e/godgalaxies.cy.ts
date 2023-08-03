@@ -56,6 +56,7 @@ describe('GodGalaxies', () => {
     });
 
     page.sortBy('name');
+    page.sortBy('name');
 
     cy.wait(500);
 
@@ -81,6 +82,9 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[1], 'magnitude').should('have.text', 0.9);
       page.getCellContentForRow(items[2], 'magnitude').should('have.text', 1.1);
 
+    });
+
+    page.sortBy('magnitude');
     page.sortBy('magnitude');
 
     cy.wait(500);
@@ -92,7 +96,6 @@ describe('GodGalaxies', () => {
       page.getCellContentForRow(items[0], 'magnitude').should('have.text', '');
       page.getCellContentForRow(items[1], 'magnitude').should('have.text', '');
       page.getCellContentForRow(items[2], 'magnitude').should('have.text', '');
-    });
     });
   });
 

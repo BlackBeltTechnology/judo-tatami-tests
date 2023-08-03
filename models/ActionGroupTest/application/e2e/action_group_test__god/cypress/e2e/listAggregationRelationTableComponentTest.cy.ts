@@ -47,7 +47,7 @@ describe('Test sort, filter and add on Creatures', () => {
       real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: new Date('03/29/2023 03:11'),
+      discovered: '03/29/2023/03:11',
     };
 
     pageActions.openCreateModal();
@@ -56,7 +56,7 @@ describe('Test sort, filter and add on Creatures', () => {
 
     cy.wait(500);
 
-    page.openGalaxiesByCellValue('AAsd-99');
+    page.openGalaxies(galaxyProps);
 
     galaxy.data.getName().should('have.value', galaxyProps.name);
     galaxy.data.getReal().should('have.text', 'Yes');
@@ -86,6 +86,7 @@ describe('Test sort, filter and add on Creatures', () => {
 
     planets.clickOnCreateCreature();
     creatureCreator.createViewPlanetCreateCreatureForm(creatureProps);
+    cy.wait(1000);
     planets.clickOnCreateCreature();
     creatureCreator.createViewPlanetCreateCreatureForm(creature2Props);
     cy.wait(1000);
@@ -112,6 +113,7 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[1], 'name').should('have.text', creature2Props.name);
     });
 
+    planets.sortCreaturesBy('name');
     planets.sortCreaturesBy('name');
 
     planets.getCreaturesRows().then((items) => {
@@ -141,5 +143,6 @@ describe('Test sort, filter and add on Creatures', () => {
     pageActions.pageBack();
     pageActions.pageBack();
     pageActions.delete();
+    application.confirmPageDelete();
   });
 });

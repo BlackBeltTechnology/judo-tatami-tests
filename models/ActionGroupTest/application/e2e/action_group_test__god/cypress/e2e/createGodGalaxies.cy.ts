@@ -56,11 +56,12 @@ describe('Test create galaxy modal', () => {
       real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: new Date('03/19/2023 03:11'),
+      discovered: '03/19/2023/03:11',
     };
 
     createGalaxyModal.createPageCreateGalaxiesForm(galaxyProps);
-    page.openGalaxiesByCellValue('AAsD-99');
+    cy.wait(500);
+    page.openGalaxies(galaxyProps);
 
     // Check values of created galaxy
     page.getPageTitle().should('have.text', galaxyProps.name);
@@ -72,5 +73,6 @@ describe('Test create galaxy modal', () => {
 
     // Delete the galaxy
     pageActions.delete();
+    application.confirmPageDelete();
   });
 });

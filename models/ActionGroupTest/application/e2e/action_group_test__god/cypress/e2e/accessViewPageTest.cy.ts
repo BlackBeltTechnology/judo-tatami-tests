@@ -50,7 +50,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
       real: true,
       constellation: 'Maia Borealis',
       magnitude: 5,
-      discovered: new Date('03/29/2023 03:11'),
+      discovered: '03/29/2023/03:11',
     };
 
     // Set galaxy attributes and click on create
@@ -60,7 +60,9 @@ describe('Test GalaxyViewPage values and edited values', () => {
     application.visitGalaxies();
     cy.wait(1000);
 
-    page.openGalaxiesByCellValue('AAsD-99');
+    page.openGalaxies(galaxyProps);
+
+    cy.wait(1000);
 
     // Check values of created galaxy
     galaxy.data.getName().should('have.value', galaxyProps.name);
@@ -75,7 +77,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
       real: true,
       constellation: 'Maia Borealis',
       magnitude: 10,
-      discovered: new Date('03/19/2023 03:11'),
+      discovered: '03/19/2023/03:11',
     };
 
     galaxy.data.editPrimitiveCells(editProps);
@@ -100,6 +102,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     cy.wait(500);
 
     pageActions.delete();
+    application.confirmPageDelete();
   });
 
   it('Check that derived fileds are disabled', () => {
