@@ -5,6 +5,7 @@ import { GodGalaxiesTable } from '../support/GodGalaxiesTable';
 import { GodGalaxiesView } from '../support/GodGalaxiesView';
 import { PageCreateGalaxiesForm } from '../support/godgalaxiestablePageCreateGalaxies';
 import { ViewStarPlanetsView } from '../support/ViewStarPlanetsView';
+import { ViewGalaxyStarsView } from '../support/ViewGalaxyStarsView';
 
 
 describe('Test GalaxyViewPage values and edited values', () => {
@@ -22,6 +23,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
     galaxy = new GodGalaxiesView();
     pageCreateGalaxyForm = new PageCreateGalaxiesForm();
     planet = new ViewStarPlanetsView();
+    galaxy.stars = new ViewGalaxyStarsView();
   });
 
   it('Open view galaxy page and values are fine', () => {
@@ -117,7 +119,7 @@ describe('Test GalaxyViewPage values and edited values', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxy.stars.getPlanetsRows().then((items) => {
+    galaxy.stars?.getPlanetsRows().then((items) => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 

@@ -48,7 +48,7 @@ describe('Test create Creature modal', () => {
     planet.clickOnCreateCreature();
 
     cy.wait(1000);
-    createCreatureForm.getId().should('have.value', 4);
+    createCreatureForm.getId().should('have.value', 5);
     createCreatureForm.getName().should('have.value', 'Creature');
     createCreatureForm.cancel();
 

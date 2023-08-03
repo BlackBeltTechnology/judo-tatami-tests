@@ -80,7 +80,7 @@ describe('Test sort, filter and add on Creatures', () => {
       page.getCellContentForRow(items[0], 'name').click();
     });
 
-    galaxyStars.planets.clickOnViewPlanetCreateLifeActionButton();
+    planets.clickOnViewPlanetCreateLifeActionButton();
 
     cy.wait(500);
 
