@@ -70,7 +70,9 @@ public class TatamiTestModelGenerator {
         } finally {
             if (loggerToBeClosed.get()) {
                 try {
-                    log.close();
+                    if (log instanceof Closeable) {
+                        ((Closeable) log).close();
+                    }
                 } catch (Exception e) {
                     //noinspection ThrowFromFinallyBlock
                     throw new RuntimeException(e);
