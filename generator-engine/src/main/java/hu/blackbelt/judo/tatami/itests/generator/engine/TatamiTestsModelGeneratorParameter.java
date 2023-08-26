@@ -1,7 +1,7 @@
 package hu.blackbelt.judo.tatami.itests.generator.engine;
 
 import com.google.common.collect.ImmutableMap;
-import hu.blackbelt.epsilon.runtime.execution.api.Log;
+import org.slf4j.Logger;
 import hu.blackbelt.judo.generator.commons.ModelGeneratorContext;
 import hu.blackbelt.judo.tatami.itests.generator.engine.model.Actor;
 import hu.blackbelt.judo.tatami.itests.generator.engine.model.TestModels;
@@ -31,7 +31,7 @@ public final class TatamiTestsModelGeneratorParameter {
     @NonNull
     Supplier<File> targetDirectoryResolver;
 
-    Log log;
+    Logger log;
 
     @Builder.Default
     Supplier<Map<String, ?>> extraContextVariables = () -> ImmutableMap.of();
