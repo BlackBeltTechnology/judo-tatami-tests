@@ -10,7 +10,7 @@ export JUDO_TEST_SIGNER_SECRET=$5
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 
 if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
-  rm /tmp/judo-$VERSION.tar
+  rm -rf /tmp/judo-$VERSION.tar
 fi
 
 if [[ ! -f "/tmp/judo-$VERSION.tar" ]]; then
