@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationFaultTest" metaVersion="1.1.0.20220208_205625_7d624d23_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="OperationFaultTest" metaVersion="1.2.0.20230919_202249_0a92918d_feature_JNG_5211_bulk_operations" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -194,7 +194,7 @@
       <terms xmi:id="_nhZ74eOjEeuTFeBuQgBSDg" exponent="-1" unit="_nhZ7cuOjEeuTFeBuQgBSDg"/>
     </elements>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_tQBrEOOjEeuTFeBuQgBSDg" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_tQBrEOOjEeuTFeBuQgBSDg" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <accesses xmi:id="_MbCVkOOkEeuTFeBuQgBSDg" lower="0" upper="-1" target="_YTkpoE7rEeycO-gUAWxcVg" name="fultGenerator" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MbEKwOOkEeuTFeBuQgBSDg" name="Menu" label="CaptainChaos" iconName="octagram-outline" hidden="false" access="_MbCVkOOkEeuTFeBuQgBSDg"/>
   </elements>
@@ -204,30 +204,30 @@
     </attributes>
     <mapping xmi:id="_uTesIOOjEeuTFeBuQgBSDg" target="_uTdeAOOjEeuTFeBuQgBSDg"/>
     <operations xmi:id="_z6IyAIn8EeyPEMBdJwa8mw" name="createChaosForInstance" customImplementation="true" body="// Custom implemetation&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <faults xmi:id="_30ThgIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-      <faults xmi:id="_6DpG4In8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-      <input xmi:id="_LxcI4In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-      <output xmi:id="_8g4lkIohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+      <faults xmi:id="_30ThgIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <faults xmi:id="_6DpG4In8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <input xmi:id="_LxcI4In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <output xmi:id="_8g4lkIohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_z6JZEIn8EeyPEMBdJwa8mw"/>
     </operations>
     <operations xmi:id="_06YeEIqsEeyPEMBdJwa8mw" name="bang" customImplementation="true" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <faults xmi:id="_839_sIqsEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+      <faults xmi:id="_839_sIqsEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_06ZFIIqsEeyPEMBdJwa8mw"/>
     </operations>
     <operations xmi:id="_9c3dQI2xEey4hK1LuEtkNQ" name="init" customImplementation="false" body="var OperationFaultTest::Chaos chaos = new OperationFaultTest::Chaos(name = &quot;Main Reason of Galaxy&quot;)&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_9c4rYI2xEey4hK1LuEtkNQ"/>
     </operations>
     <form xmi:id="_uTsukOOjEeuTFeBuQgBSDg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_uT0qYOOjEeuTFeBuQgBSDg" name="Table">
+    <table xmi:id="_uT0qYOOjEeuTFeBuQgBSDg" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
       <columns xsi:type="ui:DataColumn" xmi:id="_yEp3sOOjEeuTFeBuQgBSDg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg"/>
     </table>
-    <view xmi:id="_uTkywOOjEeuTFeBuQgBSDg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <view xmi:id="_uTkywOOjEeuTFeBuQgBSDg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:Group" xmi:id="_7DfzMORtEeuSU8xLq1yYbw" name="group_2" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
         <components xsi:type="ui:Group" xmi:id="_YbZWwORtEeuSU8xLq1yYbw" name="Stars" label="Stars" iconName="star-shooting" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE"/>
         <components xsi:type="ui:Group" xmi:id="_FG0HsORtEeuSU8xLq1yYbw" name="group" label="About" iconName="flare" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="VERTICAL" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_yEkYIOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_yEkYIOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         </components>
       </components>
       <components xsi:type="ui:Group" xmi:id="_F00AsORuEeuSU8xLq1yYbw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE"/>
@@ -240,40 +240,40 @@
       </attributes>
       <mapping xmi:id="_YT5ZwE7rEeycO-gUAWxcVg" target="_uTdeAOOjEeuTFeBuQgBSDg"/>
       <operations xmi:id="_llXr4In8EeyPEMBdJwa8mw" name="createStaticChaos" customImplementation="true" body="// Custom implementation" stateful="true" operationType="STATIC" binding="" initializer="false">
-        <faults xmi:id="_mxKJkIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <faults xmi:id="_plnOMIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <input xmi:id="_IVZf0In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <output xmi:id="_MNJNoIojEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <faults xmi:id="_mxKJkIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_plnOMIn8EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <input xmi:id="_IVZf0In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <output xmi:id="_MNJNoIojEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_llYS8In8EeyPEMBdJwa8mw"/>
       </operations>
       <operations xmi:id="_BFgAEIn9EeyPEMBdJwa8mw" name="createChaosForInstance" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createChaosForInstance" initializer="false">
-        <faults xmi:id="_BFgnIon9EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <faults xmi:id="_vMe8UItKEeyj3K2TSpMlyw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <input xmi:id="_OpAy8In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
-        <output xmi:id="_4vZQ8IohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true"/>
+        <faults xmi:id="_BFgnIon9EeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_vMe8UItKEeyj3K2TSpMlyw" lower="1" upper="1" target="_nrlFsImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <input xmi:id="_OpAy8In-EeyPEMBdJwa8mw" lower="0" upper="1" target="_oyf5wIn9EeyPEMBdJwa8mw" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <output xmi:id="_4vZQ8IohEeyPEMBdJwa8mw" lower="1" upper="1" target="_TtJGQIohEeyPEMBdJwa8mw" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_BFgnIIn9EeyPEMBdJwa8mw"/>
       </operations>
       <operations xmi:id="_Czx20IqtEeyPEMBdJwa8mw" name="bang" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="bang" initializer="false">
-        <faults xmi:id="_Czx20oqtEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false"/>
+        <faults xmi:id="_Czx20oqtEeyPEMBdJwa8mw" lower="1" upper="1" target="_s8keMImUEey3IKatrYaUsw" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_Czx20YqtEeyPEMBdJwa8mw"/>
       </operations>
       <form xmi:id="_YTwP0E7rEeycO-gUAWxcVg" name="Form" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="atom-variant" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="atom-variant" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:Group" xmi:id="_mZKY8In_EeyPEMBdJwa8mw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionButton" xmi:id="_VppusIn_EeyPEMBdJwa8mw" name="ok" label="OK" iconName="check-bold" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
           <components xsi:type="ui:ActionButton" xmi:id="_cZ0a8In_EeyPEMBdJwa8mw" name="cancel" label="Cancel" iconName="window-close" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table">
+      <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
       </table>
-      <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="BOTH" row="6" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_iLUU8In-EeyPEMBdJwa8mw" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+          <components xsi:type="ui:DataField" xmi:id="_iLUU8In-EeyPEMBdJwa8mw" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
           <components xsi:type="ui:Group" xmi:id="_oduuMIn-EeyPEMBdJwa8mw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:OperationForm" xmi:id="_qCwyUIn-EeyPEMBdJwa8mw" name="createChaosForInstance" label="CreateChaosForInstance" iconName="flash" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createChaosForInstance"/>
             <components xsi:type="ui:OperationForm" xmi:id="_qCyAcIn-EeyPEMBdJwa8mw" name="createStaticChaos" label="CreateStaticChaos" iconName="theme-light-dark" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticChaos"/>
-            <components xsi:type="ui:OperationForm" xmi:id="_oOF1kI21Eey4hK1LuEtkNQ" name="bang" label="Bang" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="bang"/>
+            <components xsi:type="ui:OperationForm" xmi:id="_oOF1kI21Eey4hK1LuEtkNQ" name="bang" label="Bang" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="bang" isBulk="true"/>
           </components>
         </components>
       </view>
@@ -289,31 +289,31 @@
         <inherited xmi:id="_7eUQYImUEey3IKatrYaUsw"/>
       </attributes>
       <form xmi:id="_nrx6AImUEey3IKatrYaUsw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_nr09UImUEey3IKatrYaUsw" name="Table"/>
-      <view xmi:id="_nrtBgImUEey3IKatrYaUsw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_nr09UImUEey3IKatrYaUsw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_nrtBgImUEey3IKatrYaUsw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_s8keMImUEey3IKatrYaUsw" name="DivisionByZeroByThorHammer" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="_Csvl8ImVEey3IKatrYaUsw" name="kickBack" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="_CsxbIImVEey3IKatrYaUsw"/>
       </attributes>
       <form xmi:id="_s8rL4ImUEey3IKatrYaUsw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_s8toIImUEey3IKatrYaUsw" name="Table"/>
-      <view xmi:id="_s8ovoImUEey3IKatrYaUsw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_s8toIImUEey3IKatrYaUsw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_s8ovoImUEey3IKatrYaUsw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_oyf5wIn9EeyPEMBdJwa8mw" name="MagicWand" createable="false" updateable="false" deleteable="false">
       <attributes xsi:type="structure:DataMember" xmi:id="__F0K0In9EeyPEMBdJwa8mw" name="perform" dataType="_0Cau0In9EeyPEMBdJwa8mw" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
         <inherited xmi:id="__F3OIIn9EeyPEMBdJwa8mw"/>
       </attributes>
       <form xmi:id="_oysHAIn9EeyPEMBdJwa8mw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_FWHZUIoAEeyPEMBdJwa8mw" name="perform" label="Perform" iconName="car-traction-control" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__F0K0In9EeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_FWHZUIoAEeyPEMBdJwa8mw" name="perform" label="Perform" iconName="car-traction-control" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__F0K0In9EeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:Group" xmi:id="_ZR3WEIoAEeyPEMBdJwa8mw" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:ActionButton" xmi:id="_MmFnAIoAEeyPEMBdJwa8mw" name="ok" label="OK" iconName="check-bold" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
           <components xsi:type="ui:ActionButton" xmi:id="_WqENYIoAEeyPEMBdJwa8mw" name="cancel" label="Cancel" iconName="window-close" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         </components>
       </form>
-      <table xmi:id="_oyvKUIn9EeyPEMBdJwa8mw" name="Table"/>
-      <view xmi:id="_oyn1kIn9EeyPEMBdJwa8mw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_6MMekIn_EeyPEMBdJwa8mw" name="perform" label="Perform" iconName="car-traction-control" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__F0K0In9EeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <table xmi:id="_oyvKUIn9EeyPEMBdJwa8mw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_oyn1kIn9EeyPEMBdJwa8mw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_6MMekIn_EeyPEMBdJwa8mw" name="perform" label="Perform" iconName="car-traction-control" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__F0K0In9EeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </view>
     </elements>
     <elements xsi:type="type:EnumerationType" xmi:id="_0Cau0In9EeyPEMBdJwa8mw" name="GenesysType">
@@ -325,9 +325,9 @@
         <inherited xmi:id="_w49gMIohEeyPEMBdJwa8mw"/>
       </attributes>
       <form xmi:id="_TtN-wIohEeyPEMBdJwa8mw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-      <table xmi:id="_TtPz8IohEeyPEMBdJwa8mw" name="Table"/>
-      <view xmi:id="_TtMJkIohEeyPEMBdJwa8mw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_VlutoIojEeyPEMBdJwa8mw" name="Ohh" label="Ohh" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_w48SEIohEeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <table xmi:id="_TtPz8IohEeyPEMBdJwa8mw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_TtMJkIohEeyPEMBdJwa8mw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_VlutoIojEeyPEMBdJwa8mw" name="Ohh" label="Ohh" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_w48SEIohEeyPEMBdJwa8mw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </view>
     </elements>
   </elements>
