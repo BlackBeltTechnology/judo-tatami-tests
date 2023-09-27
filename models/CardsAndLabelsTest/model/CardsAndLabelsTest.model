@@ -282,10 +282,10 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_jJV8gK3NEeuqfeC-O3cEFw" name="nickName" dataType="_byeowpg5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_jJV8gK3NEeuqfeC-O3cEFw" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_jJd4UK3NEeuqfeC-O3cEFw"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_dbyiYFxbEe6_DvcGfu1pxg" name="boolHiddenBy" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_dbyiYFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_dbyiYFxbEe6_DvcGfu1pxg" name="isPartnerHidden" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="false" binding="_dbyiYFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_db3a4FxbEe6_DvcGfu1pxg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_oHpoIFxbEe6_DvcGfu1pxg" name="boolEnableBy" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_oHpoIFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="STORED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_oHpoIFxbEe6_DvcGfu1pxg" name="isSkillsEnabled" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="true" binding="_oHpoIFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_oHvHsFxbEe6_DvcGfu1pxg"/>
     </attributes>
     <mapping xmi:id="_HqP88Jg-Eeu7B-sCuQCMSQ" target="_HqKdYJg-Eeu7B-sCuQCMSQ"/>
@@ -644,10 +644,10 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_lSTKsJWIEey7ruJWzy-XpA" name="descriptionAsText" dataType="_byeoy5g5Eeu7B-sCuQCMSQ" defaultExpression="" getterExpression="self.description" identifier="false" memberType="DERIVED">
       <inherited xmi:id="_lSUY0JWIEey7ruJWzy-XpA"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_331jYFxbEe6_DvcGfu1pxg" name="boolHiddenBy" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_dbyiYFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_331jYFxbEe6_DvcGfu1pxg" name="isPartnerHidden" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_dbyiYFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_33500FxbEe6_DvcGfu1pxg"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="__xSy8FxbEe6_DvcGfu1pxg" name="boolEnabledBy" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_oHpoIFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="__xSy8FxbEe6_DvcGfu1pxg" name="isSkillsEnabled" dataType="_byeox5g5Eeu7B-sCuQCMSQ" defaultExpression="" binding="_oHpoIFxbEe6_DvcGfu1pxg" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="__xXEYFxbEe6_DvcGfu1pxg"/>
     </attributes>
     <mapping xmi:id="_vgHDcJhZEeu7B-sCuQCMSQ" target="_HqKdYJg-Eeu7B-sCuQCMSQ"/>
@@ -719,12 +719,12 @@
       <components xsi:type="ui:Group" xmi:id="_jlejgKOIEeuY1OE9CJaPUw" name="group" layout="HORIZONTAL" horizontal="SPACE_AROUND" vertical="CENTER" frame="true" col="12" stretch="NONE" row="2" fit="LOOSE">
         <components xsi:type="ui:DataField" xmi:id="_SCb5wLCdEeuSCv3Ts-am1Q" name="points" label="Points" iconName="dialpad" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_GmFokKNzEeuY1OE9CJaPUw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_UraHILCdEeuSCv3Ts-am1Q" name="rank" label="Rank" iconName="list" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_9cPAEZhZEeu7B-sCuQCMSQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_Xs7ssFxcEe6_DvcGfu1pxg" name="boolEnabledBy" label="BoolEnabledBy" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__xSy8FxbEe6_DvcGfu1pxg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_b8OXoFxcEe6_DvcGfu1pxg" name="boolHiddenBy" label="BoolHiddenBy" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_331jYFxbEe6_DvcGfu1pxg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_Xs7ssFxcEe6_DvcGfu1pxg" name="SkillsEnabled" label="Skills enabled" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="__xSy8FxbEe6_DvcGfu1pxg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_b8OXoFxcEe6_DvcGfu1pxg" name="PartnersHidden" label="Partners hidden" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_331jYFxbEe6_DvcGfu1pxg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </components>
       <components xsi:type="ui:Placeholder" xmi:id="_Ct8w8JzyEeuVZLsVaXYbzA" name="placeholder" label="Placeholder" iconName="fingerprint" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false"/>
       <components xsi:type="ui:TabBar" xmi:id="_m26jMJzyEeuVZLsVaXYbzA" name="tabBar" label="TabBar" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <tabs xmi:id="_nZIfcJzyEeuVZLsVaXYbzA" name="group" label="Skills" iconName="star_rate" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+        <tabs xmi:id="_nZIfcJzyEeuVZLsVaXYbzA" name="group" label="Skills" iconName="star_rate" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE" enabledBy="__xSy8FxbEe6_DvcGfu1pxg">
           <components xsi:type="ui:Group" xmi:id="_JPQsMKQhEeu6GJtdFktp0A" name="group" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:TabularReferenceField" xmi:id="_8Cd68JzyEeuVZLsVaXYbzA" name="skills" col="4" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_NcO48JhaEeu7B-sCuQCMSQ" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
               <columns xsi:type="ui:DataColumn" xmi:id="_8CfJEJzyEeuVZLsVaXYbzA" name="level" label="level" iconName="text_fields" visible="true" sort="NONE" dataFeature="_99pEAJhZEeu7B-sCuQCMSQ"/>
