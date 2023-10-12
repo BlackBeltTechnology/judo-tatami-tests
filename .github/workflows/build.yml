@@ -232,7 +232,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/ActionGroupTest
@@ -370,7 +371,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/ApplicationSelectionTest
@@ -508,7 +510,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationInputSelectionTest
@@ -646,7 +649,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/AttributeNameTest
@@ -784,7 +788,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/BinaryTypeTest
@@ -922,7 +927,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/CardsAndLabelsTest
@@ -1060,7 +1066,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/ContainerExpressionTest
@@ -1198,7 +1205,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/CreatePagesTest
@@ -1336,7 +1344,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/CRUDActionsTest
@@ -1474,7 +1483,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/FormsTest
@@ -1612,7 +1622,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationParametersTest
@@ -1750,7 +1761,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/OptionalTypeTest
@@ -1888,7 +1900,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/ParameterizedQueryTest
@@ -2026,7 +2039,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/ReadOnlyTest
@@ -2164,7 +2178,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/SetActionTest
@@ -2302,7 +2317,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/Shop
@@ -2440,7 +2456,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/TemplateRefactorTest
@@ -2578,7 +2595,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/TransientFieldsTest
@@ -2716,7 +2734,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/TransientRangeTest
@@ -2854,7 +2873,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateActionTest
@@ -2992,7 +3012,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/UpdateOutputTest
@@ -3130,7 +3151,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/AuthenticationTest
@@ -3268,7 +3290,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/SimpleOrderManagement
@@ -3406,7 +3429,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/CRM
@@ -3544,7 +3568,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/MultiPrincipalTest
@@ -3682,7 +3707,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/TutorialTest
@@ -3820,7 +3846,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/RelationTest
@@ -3958,7 +3985,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/OperationFaultTest
@@ -4096,7 +4124,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/SmallTablesTest
@@ -4234,7 +4263,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/IdentifierAttributeTest
@@ -4372,7 +4402,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/Judo_Default_Project
@@ -4510,7 +4541,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/DebateTest
@@ -4648,7 +4680,8 @@ jobs:
           -B \
           -Drevision=${{ steps.version.outputs.version }} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/EntitiesOnFrontend
