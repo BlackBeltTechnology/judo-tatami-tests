@@ -18,123 +18,97 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>CreatePagesTest</artifactId>
-    <packaging>jar</packaging>
+    <artifactId>createpagestest</artifactId>
+    <packaging>pom</packaging>
     <name>CreatePagesTest</name>
+
     <build>
         <pluginManagement>
             <plugins>
                 <plugin>
-                    <groupId>hu.blackbelt.judo.meta</groupId>
-                    <artifactId>judo-esm-generator-maven-plugin</artifactId>
-                    <version>${judo-meta-esm-version}</version>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>3.2.0</version>
                 </plugin>
 
-                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
                 <plugin>
-                    <groupId>org.eclipse.m2e</groupId>
-                    <artifactId>lifecycle-mapping</artifactId>
-                    <version>1.0.0</version>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
                     <configuration>
-                        <lifecycleMappingMetadata>
-                            <pluginExecutions>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            hu.blackbelt.judo.tatami
-                                        </groupId>
-                                        <artifactId>
-                                            judo-tatami-workflow-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1.0.0,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>
-                                                default-workflow
-                                            </goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore></ignore>
-                                    </action>
-                                </pluginExecution>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            org.codehaus.mojo
-                                        </groupId>
-                                        <artifactId>
-                                            flatten-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1.1.0,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>flatten</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore></ignore>
-                                    </action>
-                                </pluginExecution>
-                            </pluginExecutions>
-                        </lifecycleMappingMetadata>
+                        <forceJavacCompilerUse>true</forceJavacCompilerUse>
                     </configuration>
                 </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>3.1.1</version>
+                    <configuration>
+                        <allowIncompleteProjects>true</allowIncompleteProjects>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>2.8.2</version>
+                </plugin>
+
+                <!-- To define create 'pom.xml.extra-plugin-management.fragment.hbs' file -->
+                <!-- End of 'pom.xml.extra-plugin-management.fragment.hbs' -->
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.5.0</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    <pomElements>
+                        <dependencies>flatten</dependencies>
+                        <repositories>flatten</repositories>
+                    </pomElements>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>1.6.2</version>
-        </dependency>
-    </dependencies>
-
     <profiles>
-
         <profile>
-            <id>create-models</id>
+            <id>build-application</id>
             <activation>
                 <property>
-                    <name>!skipModels</name>
+                    <name>!skipApplicationBuild</name>
                 </property>
             </activation>
-
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>hu.blackbelt.judo.tatami</groupId>
-                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
-                        <version>${judo-tatami-version}</version>
-                        <executions>
-                            <execution>
-                                <id>transform-esm-file</id>
-                                <phase>generate-sources</phase>
-                                <goals>
-                                    <goal>default-workflow</goal>
-                                </goals>
-                                <configuration>
-                                    <modelName>${project.artifactId}</modelName>
-                                    <destination>${basedir}/target/classes/model</destination>
-                                    <esm>${basedir}/model/${project.artifactId}.model</esm>
-                                    <ignorePsm2Measure>true</ignorePsm2Measure>
-                                    <ignorePsm2Asm>true</ignorePsm2Asm>
-                                    <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
-                                    <ignoreAsm2Keycloak>true</ignoreAsm2Keycloak>
-                                    <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
-                                    <ignoreAsm2Script>true</ignoreAsm2Script>
-                                    <dialectList>${sqlDialects}</dialectList>
-                                    <validateModels>true</validateModels>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
+            <modules>
+                <module>application</module>
+            </modules>
         </profile>
 
         <profile>
@@ -175,12 +149,13 @@
         </profile>
 
         <profile>
-            <id>generate-project</id>
+            <id>generate-application</id>
             <activation>
                 <property>
-                    <name>generateProject</name>
+                    <name>generateApplication</name>
                 </property>
             </activation>
+
             <build>
                 <plugins>
                     <plugin>
@@ -189,22 +164,26 @@
                         <version>${judo-meta-esm-version}</version>
                         <executions>
                             <execution>
-                                <id>execute-esm-test-model-from-artifact</id>
+                                <id>generate-application</id>
                                 <phase>generate-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
                                 <configuration>
                                     <uris>
-                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template:${judo-esm-fullstack-project-template-version}</uri>
+                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-common:${judo-esm-fullstack-project-template-version}</uri>
+                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-application:${judo-esm-fullstack-project-template-version}</uri>
                                         <uri>${project.parent.parent.basedir}/generator-overrides</uri>
                                     </uris>
                                     <type>fullstack-project</type>
                                     <esm>
-                                        ${basedir}/model/${project.artifactId}.model
+                                        ${basedir}/model/CreatePagesTest.model
                                     </esm>
+                                    <parameterDirectory>${basedir}</parameterDirectory>
                                     <destination>${basedir}/application</destination>
                                     <templateParameters>
+                                        <createdModelName>CreatePagesTest</createdModelName>
+                                        <esmModel>${basedir}/model/CreatePagesTest.model</esmModel>
                                         <groupId>${project.groupId}</groupId>
                                         <projectPostfix>-application</projectPostfix>
                                         <version>${project.version}</version>
@@ -242,14 +221,6 @@
                                 </configuration>
                             </execution>
                         </executions>
-
-                        <dependencies>
-                            <dependency>
-                                <groupId>hu.blackbelt.judo.template</groupId>
-                                <artifactId>judo-esm-fullstack-project-template</artifactId>
-                                <version>${judo-esm-fullstack-project-template-version}</version>
-                            </dependency>
-                        </dependencies>
                     </plugin>
                 </plugins>
             </build>
