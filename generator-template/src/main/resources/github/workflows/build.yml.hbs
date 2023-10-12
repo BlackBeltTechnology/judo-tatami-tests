@@ -239,16 +239,6 @@ jobs:
           compile \
           -f models/{{ model.name }}
 
-      - name: Compile, deploy - {{ model.name }} model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision={{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/{{ model.name }}
-
       - name: Compile, deploy - {{ model.name }} application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -262,7 +252,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/{{ model.name }}/application
+          -f models/{{ model.name }}
 
       - name: 🎤 Create message
         id: message

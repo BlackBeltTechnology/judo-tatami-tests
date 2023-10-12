@@ -238,16 +238,6 @@ jobs:
           compile \
           -f models/ActionGroupTest
 
-      - name: Compile, deploy - ActionGroupTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/ActionGroupTest
-
       - name: Compile, deploy - ActionGroupTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -261,7 +251,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/ActionGroupTest/application
+          -f models/ActionGroupTest
 
       - name: 🎤 Create message
         id: message
@@ -377,16 +367,6 @@ jobs:
           compile \
           -f models/ApplicationSelectionTest
 
-      - name: Compile, deploy - ApplicationSelectionTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/ApplicationSelectionTest
-
       - name: Compile, deploy - ApplicationSelectionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -400,7 +380,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/ApplicationSelectionTest/application
+          -f models/ApplicationSelectionTest
 
       - name: 🎤 Create message
         id: message
@@ -516,16 +496,6 @@ jobs:
           compile \
           -f models/OperationInputSelectionTest
 
-      - name: Compile, deploy - OperationInputSelectionTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/OperationInputSelectionTest
-
       - name: Compile, deploy - OperationInputSelectionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -539,7 +509,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/OperationInputSelectionTest/application
+          -f models/OperationInputSelectionTest
 
       - name: 🎤 Create message
         id: message
@@ -655,16 +625,6 @@ jobs:
           compile \
           -f models/AttributeNameTest
 
-      - name: Compile, deploy - AttributeNameTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/AttributeNameTest
-
       - name: Compile, deploy - AttributeNameTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -678,7 +638,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/AttributeNameTest/application
+          -f models/AttributeNameTest
 
       - name: 🎤 Create message
         id: message
@@ -794,16 +754,6 @@ jobs:
           compile \
           -f models/BinaryTypeTest
 
-      - name: Compile, deploy - BinaryTypeTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/BinaryTypeTest
-
       - name: Compile, deploy - BinaryTypeTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -817,7 +767,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/BinaryTypeTest/application
+          -f models/BinaryTypeTest
 
       - name: 🎤 Create message
         id: message
@@ -933,16 +883,6 @@ jobs:
           compile \
           -f models/CardsAndLabelsTest
 
-      - name: Compile, deploy - CardsAndLabelsTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/CardsAndLabelsTest
-
       - name: Compile, deploy - CardsAndLabelsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -956,7 +896,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/CardsAndLabelsTest/application
+          -f models/CardsAndLabelsTest
 
       - name: 🎤 Create message
         id: message
@@ -1072,16 +1012,6 @@ jobs:
           compile \
           -f models/ContainerExpressionTest
 
-      - name: Compile, deploy - ContainerExpressionTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/ContainerExpressionTest
-
       - name: Compile, deploy - ContainerExpressionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1095,7 +1025,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/ContainerExpressionTest/application
+          -f models/ContainerExpressionTest
 
       - name: 🎤 Create message
         id: message
@@ -1211,16 +1141,6 @@ jobs:
           compile \
           -f models/CreatePagesTest
 
-      - name: Compile, deploy - CreatePagesTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/CreatePagesTest
-
       - name: Compile, deploy - CreatePagesTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1234,7 +1154,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/CreatePagesTest/application
+          -f models/CreatePagesTest
 
       - name: 🎤 Create message
         id: message
@@ -1350,16 +1270,6 @@ jobs:
           compile \
           -f models/CRUDActionsTest
 
-      - name: Compile, deploy - CRUDActionsTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/CRUDActionsTest
-
       - name: Compile, deploy - CRUDActionsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1373,7 +1283,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/CRUDActionsTest/application
+          -f models/CRUDActionsTest
 
       - name: 🎤 Create message
         id: message
@@ -1489,16 +1399,6 @@ jobs:
           compile \
           -f models/FormsTest
 
-      - name: Compile, deploy - FormsTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/FormsTest
-
       - name: Compile, deploy - FormsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1512,7 +1412,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/FormsTest/application
+          -f models/FormsTest
 
       - name: 🎤 Create message
         id: message
@@ -1628,16 +1528,6 @@ jobs:
           compile \
           -f models/OperationParametersTest
 
-      - name: Compile, deploy - OperationParametersTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/OperationParametersTest
-
       - name: Compile, deploy - OperationParametersTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1651,7 +1541,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/OperationParametersTest/application
+          -f models/OperationParametersTest
 
       - name: 🎤 Create message
         id: message
@@ -1767,16 +1657,6 @@ jobs:
           compile \
           -f models/OptionalTypeTest
 
-      - name: Compile, deploy - OptionalTypeTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/OptionalTypeTest
-
       - name: Compile, deploy - OptionalTypeTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1790,7 +1670,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/OptionalTypeTest/application
+          -f models/OptionalTypeTest
 
       - name: 🎤 Create message
         id: message
@@ -1906,16 +1786,6 @@ jobs:
           compile \
           -f models/ParameterizedQueryTest
 
-      - name: Compile, deploy - ParameterizedQueryTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/ParameterizedQueryTest
-
       - name: Compile, deploy - ParameterizedQueryTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -1929,7 +1799,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/ParameterizedQueryTest/application
+          -f models/ParameterizedQueryTest
 
       - name: 🎤 Create message
         id: message
@@ -2045,16 +1915,6 @@ jobs:
           compile \
           -f models/ReadOnlyTest
 
-      - name: Compile, deploy - ReadOnlyTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/ReadOnlyTest
-
       - name: Compile, deploy - ReadOnlyTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2068,7 +1928,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/ReadOnlyTest/application
+          -f models/ReadOnlyTest
 
       - name: 🎤 Create message
         id: message
@@ -2184,16 +2044,6 @@ jobs:
           compile \
           -f models/SetActionTest
 
-      - name: Compile, deploy - SetActionTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/SetActionTest
-
       - name: Compile, deploy - SetActionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2207,7 +2057,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/SetActionTest/application
+          -f models/SetActionTest
 
       - name: 🎤 Create message
         id: message
@@ -2323,16 +2173,6 @@ jobs:
           compile \
           -f models/Shop
 
-      - name: Compile, deploy - Shop model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/Shop
-
       - name: Compile, deploy - Shop application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2346,7 +2186,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/Shop/application
+          -f models/Shop
 
       - name: 🎤 Create message
         id: message
@@ -2462,16 +2302,6 @@ jobs:
           compile \
           -f models/TemplateRefactorTest
 
-      - name: Compile, deploy - TemplateRefactorTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/TemplateRefactorTest
-
       - name: Compile, deploy - TemplateRefactorTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2485,7 +2315,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/TemplateRefactorTest/application
+          -f models/TemplateRefactorTest
 
       - name: 🎤 Create message
         id: message
@@ -2601,16 +2431,6 @@ jobs:
           compile \
           -f models/TransientFieldsTest
 
-      - name: Compile, deploy - TransientFieldsTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/TransientFieldsTest
-
       - name: Compile, deploy - TransientFieldsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2624,7 +2444,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/TransientFieldsTest/application
+          -f models/TransientFieldsTest
 
       - name: 🎤 Create message
         id: message
@@ -2740,16 +2560,6 @@ jobs:
           compile \
           -f models/TransientRangeTest
 
-      - name: Compile, deploy - TransientRangeTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/TransientRangeTest
-
       - name: Compile, deploy - TransientRangeTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2763,7 +2573,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/TransientRangeTest/application
+          -f models/TransientRangeTest
 
       - name: 🎤 Create message
         id: message
@@ -2879,16 +2689,6 @@ jobs:
           compile \
           -f models/UpdateActionTest
 
-      - name: Compile, deploy - UpdateActionTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/UpdateActionTest
-
       - name: Compile, deploy - UpdateActionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -2902,7 +2702,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/UpdateActionTest/application
+          -f models/UpdateActionTest
 
       - name: 🎤 Create message
         id: message
@@ -3018,16 +2818,6 @@ jobs:
           compile \
           -f models/UpdateOutputTest
 
-      - name: Compile, deploy - UpdateOutputTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/UpdateOutputTest
-
       - name: Compile, deploy - UpdateOutputTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3041,7 +2831,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/UpdateOutputTest/application
+          -f models/UpdateOutputTest
 
       - name: 🎤 Create message
         id: message
@@ -3157,16 +2947,6 @@ jobs:
           compile \
           -f models/AuthenticationTest
 
-      - name: Compile, deploy - AuthenticationTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/AuthenticationTest
-
       - name: Compile, deploy - AuthenticationTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3180,7 +2960,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/AuthenticationTest/application
+          -f models/AuthenticationTest
 
       - name: 🎤 Create message
         id: message
@@ -3296,16 +3076,6 @@ jobs:
           compile \
           -f models/SimpleOrderManagement
 
-      - name: Compile, deploy - SimpleOrderManagement model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/SimpleOrderManagement
-
       - name: Compile, deploy - SimpleOrderManagement application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3319,7 +3089,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/SimpleOrderManagement/application
+          -f models/SimpleOrderManagement
 
       - name: 🎤 Create message
         id: message
@@ -3435,16 +3205,6 @@ jobs:
           compile \
           -f models/CRM
 
-      - name: Compile, deploy - CRM model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/CRM
-
       - name: Compile, deploy - CRM application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3458,7 +3218,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/CRM/application
+          -f models/CRM
 
       - name: 🎤 Create message
         id: message
@@ -3574,16 +3334,6 @@ jobs:
           compile \
           -f models/MultiPrincipalTest
 
-      - name: Compile, deploy - MultiPrincipalTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/MultiPrincipalTest
-
       - name: Compile, deploy - MultiPrincipalTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3597,7 +3347,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/MultiPrincipalTest/application
+          -f models/MultiPrincipalTest
 
       - name: 🎤 Create message
         id: message
@@ -3713,16 +3463,6 @@ jobs:
           compile \
           -f models/TutorialTest
 
-      - name: Compile, deploy - TutorialTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/TutorialTest
-
       - name: Compile, deploy - TutorialTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3736,7 +3476,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/TutorialTest/application
+          -f models/TutorialTest
 
       - name: 🎤 Create message
         id: message
@@ -3852,16 +3592,6 @@ jobs:
           compile \
           -f models/RelationTest
 
-      - name: Compile, deploy - RelationTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/RelationTest
-
       - name: Compile, deploy - RelationTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -3875,7 +3605,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/RelationTest/application
+          -f models/RelationTest
 
       - name: 🎤 Create message
         id: message
@@ -3991,16 +3721,6 @@ jobs:
           compile \
           -f models/OperationFaultTest
 
-      - name: Compile, deploy - OperationFaultTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/OperationFaultTest
-
       - name: Compile, deploy - OperationFaultTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4014,7 +3734,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/OperationFaultTest/application
+          -f models/OperationFaultTest
 
       - name: 🎤 Create message
         id: message
@@ -4130,16 +3850,6 @@ jobs:
           compile \
           -f models/SmallTablesTest
 
-      - name: Compile, deploy - SmallTablesTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/SmallTablesTest
-
       - name: Compile, deploy - SmallTablesTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4153,7 +3863,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/SmallTablesTest/application
+          -f models/SmallTablesTest
 
       - name: 🎤 Create message
         id: message
@@ -4269,16 +3979,6 @@ jobs:
           compile \
           -f models/IdentifierAttributeTest
 
-      - name: Compile, deploy - IdentifierAttributeTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/IdentifierAttributeTest
-
       - name: Compile, deploy - IdentifierAttributeTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4292,7 +3992,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/IdentifierAttributeTest/application
+          -f models/IdentifierAttributeTest
 
       - name: 🎤 Create message
         id: message
@@ -4408,16 +4108,6 @@ jobs:
           compile \
           -f models/Judo_Default_Project
 
-      - name: Compile, deploy - Judo_Default_Project model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/Judo_Default_Project
-
       - name: Compile, deploy - Judo_Default_Project application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4431,7 +4121,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/Judo_Default_Project/application
+          -f models/Judo_Default_Project
 
       - name: 🎤 Create message
         id: message
@@ -4547,16 +4237,6 @@ jobs:
           compile \
           -f models/DebateTest
 
-      - name: Compile, deploy - DebateTest model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/DebateTest
-
       - name: Compile, deploy - DebateTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4570,7 +4250,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/DebateTest/application
+          -f models/DebateTest
 
       - name: 🎤 Create message
         id: message
@@ -4686,16 +4366,6 @@ jobs:
           compile \
           -f models/EntitiesOnFrontend
 
-      - name: Compile, deploy - EntitiesOnFrontend model project
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          -B \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -T 4 \
-          deploy \
-          -f models/EntitiesOnFrontend
-
       - name: Compile, deploy - EntitiesOnFrontend application project
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -4709,7 +4379,7 @@ jobs:
           -DskipSchemaCli \
           -DskipSchemaDocker \
           deploy \
-          -f models/EntitiesOnFrontend/application
+          -f models/EntitiesOnFrontend
 
       - name: 🎤 Create message
         id: message
