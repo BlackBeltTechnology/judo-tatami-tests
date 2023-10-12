@@ -233,7 +233,8 @@ jobs:
           -B \
           -Drevision={{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}} \
           -T 4 \
-          -DgenerateProject=true \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
           -DvalidateChecksum=false \
           compile \
           -f models/{{ model.name }}
