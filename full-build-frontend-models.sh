@@ -21,16 +21,19 @@ echo "Stop mvnd..."
 mvnd --stop
 
 echo "Clean project..."
-mvn clean -DvalidateChecksum=false
+mvnd $MVND_OPTS clean -DvalidateChecksum=false -DskipApplicationBuild=true
 
 echo "Generate project source codes..."
-mvn compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false
+mvnd $MVND_OPTS compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
 echo "Make model project build (ESM2PSM)..."
-mvn install -Dmodels=true -DmodelModules=true -DvalidateChecksum=false
+mvnd $MVND_OPTS install -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipApplicationBuild=true
 
 echo "Clean application modules..."
-mvn clean -Dmodels=true -DmodelModules=true -DapplicationModules=true -DvalidateChecksum=false -DskipE2E
+mvnd $MVND_OPTS clean -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipE2E=true
 
 echo "Execute backend and frontend model transformation and backend custom application compilation (ESM2UI, PSM2...)..."
-mvn install -Dmodels=true -DapplicationModules=true -DskipSchema -DskipKaraf -DskipDocker -DskipReact -DvalidateChecksum=false -DskipE2E
+mvnd $MVND_OPTS install -Dmodels=true -DapplicationModules=true -DskipSchema -DskipKaraf -DskipDocker -DskipReact=true -DskipE2E=true -DvalidateChecksum=false
+
+echo "Execute frontend application compilation..."
+mvnd $MVND_OPTS install -Dmodels=true -DapplicationModules=true -DskipModel -DskipBackendModels -DskipKaraf -DskipSchema -DskipSchemaCli -DskipSchemaDocker -DskipDocker -DskipFrontendModel -DskipSDK -DvalidateChecksum=false
