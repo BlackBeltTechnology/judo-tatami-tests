@@ -27,6 +27,11 @@ models:
     actors:
       - name: CardsAndLabelsTest::SkillManager
 
+  - name: ComponentOverrideTest
+    actors:
+      - name: ComponentOverrideTest::ComponentActor
+
+
   - name: ContainerExpressionTest
     actors:
       - name: ContainerExpressionTest::Actor
