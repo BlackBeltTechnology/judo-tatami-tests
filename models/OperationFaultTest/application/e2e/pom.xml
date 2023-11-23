@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- This is generated file. It is composed from template fragment which can be extended -->
+
+    <!-- To define create 'e2e/pom.xml.project-definition.fragment.hbs' file -->
+    <parent>
+        <artifactId>operationfaulttest-application</artifactId>
+        <groupId>hu.blackbelt.judo.tatami.itests</groupId>
+        <version>${revision}</version>
+    </parent>
+    
+    <artifactId>operationfaulttest-application-e2e</artifactId>
+    <name>OperationFaultTest e2e tests</name>
+    <!-- End of 'e2e/pom.xml.project-definition.fragment.hbs' -->
+
+    <packaging>pom</packaging>
+
+    <properties>
+        <judo-meta-ui-version>1.1.0.20231030_135435_74f2ff9b_feature_JNG_4838_SeparatePageContainerAndDefinition</judo-meta-ui-version>
+        <frontend-maven-plugin-version>1.12.1</frontend-maven-plugin-version>
+
+        <judo-ui-react-template-version>1.0.0.20230928_123703_5b01478d_develop</judo-ui-react-template-version>
+        <judo-ui-typescript-rest-template-version>1.0.0.20231020_233253_3788a60f_feature_JNG_4838_SeparatePageContainerAndDefinition</judo-ui-typescript-rest-template-version>
+        <judo-ui-page-object-template-version>1.0.0.20230803_141503_89823af2_feature_JNG_4843_fix_bugs</judo-ui-page-object-template-version>
+
+        <node-version>18.16.0</node-version>
+        <pnpm-version>8.6.1</pnpm-version>
+
+        <node-install-dir>${maven.multiModuleProjectDirectory}/.nodejs</node-install-dir>
+
+        <!-- To define create 'e2e/pom.xml.properties-definition.fragment.hbs' file -->
+        <!-- End of 'e2e/pom.xml.properties-definition.fragment.hbs' -->
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- To define create 'e2e/pom.xml.extra-plugin-management.fragment.hbs' file -->
+                <!-- End of 'e2e/pom.xml.extra-plugin-management.fragment.hbs'  -->
+                
+                
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.meta</groupId>
+            <artifactId>judo-ui-generator-maven-plugin</artifactId>
+            <version>${judo-meta-ui-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-ui-cypress-page-object</artifactId>
+            <version>${judo-ui-page-object-template-version}</version>
+        </dependency>
+
+        <!-- To define create 'e2e/pom.xml.extra-dependencies.fragment.hbs' file -->
+        <!-- End of 'e2e/pom.xml.extra-dependencies.fragment.hbs' -->
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>build-frontend-react-model</id>
+            <activation>
+                <property>
+                    <name>!skipFrontendModel</name>
+                </property>
+            </activation>
+
+            <modules>
+                <module>model</module>
+            </modules>
+        </profile>
+
+        <profile>
+            <id>prepare-nodejs</id>
+            <activation>
+                <property>
+                    <name>!skipPrepareNodeJS</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.eirslett</groupId>
+                        <artifactId>frontend-maven-plugin</artifactId>
+                        <version>${frontend-maven-plugin-version}</version>
+                        <executions>
+                            <execution>
+                                <id>install node and pnpm</id>
+                                <goals>
+                                    <goal>install-node-and-pnpm</goal>
+                                </goals>
+                                <phase>generate-resources</phase>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <nodeVersion>v${node-version}</nodeVersion>
+                            <pnpmVersion>${pnpm-version}</pnpmVersion>
+                            <installDirectory>${node-install-dir}</installDirectory>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>build-e2e</id>
+            <activation>
+                <property>
+                    <name>!skipE2E</name>
+                </property>
+            </activation>
+
+            <modules>
+                    <module>operation_fault_test__actor</module>
+            </modules>
+        </profile>
+    </profiles>
+
+</project>
