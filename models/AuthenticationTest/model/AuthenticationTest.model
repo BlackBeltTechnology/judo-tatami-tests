@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_VvEUIHd9Eey2q_Oq99FTeA" name="AuthenticationTest" metaVersion="1.1.0.20220110_095041_489d0f7d_develop" advanced="true">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_VvEUIHd9Eey2q_Oq99FTeA" name="AuthenticationTest" metaVersion="1.1.0.20220110_095041_489d0f7d_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_VvEUIXd9Eey2q_Oq99FTeA" name="types">
     <elements xsi:type="type:StringType" xmi:id="_VvEUInd9Eey2q_Oq99FTeA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_VvEUI3d9Eey2q_Oq99FTeA" name="Long" precision="18"/>
@@ -188,9 +188,9 @@
       <terms xmi:id="_VvEUvnd9Eey2q_Oq99FTeA" exponent="-1" unit="_VvEUT3d9Eey2q_Oq99FTeA"/>
     </elements>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_NhB6sHeIEey9ZaXs0TCQEQ" name="Actor" realm="AUTHTTEST" principal="_X8lTkHeIEey9ZaXs0TCQEQ" anonymous="true" kind="HUMAN" managed="true">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_NhB6sHeIEey9ZaXs0TCQEQ" name="Actor" realm="AUTHTTEST" principal="_X8lTkHeIEey9ZaXs0TCQEQ" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
     <claims xmi:id="_fosqsHeIEey9ZaXs0TCQEQ" claimType="EMAIL" attribute="_X9Pa4HeIEey9ZaXs0TCQEQ"/>
-    <accesses xmi:id="_adE6YHeIEey9ZaXs0TCQEQ" lower="0" upper="1" target="_X8lTkHeIEey9ZaXs0TCQEQ" name="user" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="AuthenticationTest::User!filter( user | user.emailAddress == AuthenticationTest::types::String!getVariable(&quot;ACTOR&quot;, &quot;emailAdress&quot;))!any()" accessType="DERIVED"/>
+    <accesses xmi:id="_adE6YHeIEey9ZaXs0TCQEQ" lower="0" upper="1" target="_X8lTkHeIEey9ZaXs0TCQEQ" name="user" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="AuthenticationTest::User!filter( user | user.emailAddress == AuthenticationTest::types::String!getVariable(&quot;ACTOR&quot;, &quot;emailAddress&quot;))!any()" accessType="DERIVED"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_adQgkHeIEey9ZaXs0TCQEQ" name="Menu" label="UserDTO" hidden="false" access="_adE6YHeIEey9ZaXs0TCQEQ"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_OVO-0HeIEey9ZaXs0TCQEQ" name="User" createable="true" updateable="true" deleteable="true">
@@ -208,19 +208,19 @@
       <inherited xmi:id="_8vnWgHeIEey9ZaXs0TCQEQ"/>
     </operations>
     <form xmi:id="_OVvVIHeIEey9ZaXs0TCQEQ" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_g0WlgHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Pyp_EHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0cFEHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Q2_w8HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0fvcHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Rx-LcHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0WlgHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Pyp_EHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0cFEHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Q2_w8HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0fvcHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Rx-LcHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_OV3Q8HeIEey9ZaXs0TCQEQ" name="Table">
+    <table xmi:id="_OV3Q8HeIEey9ZaXs0TCQEQ" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
       <columns xsi:type="ui:DataColumn" xmi:id="_g0ZBwHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Pyp_EHeIEey9ZaXs0TCQEQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_g0csIHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Q2_w8HeIEey9ZaXs0TCQEQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_g0g9kHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Rx-LcHeIEey9ZaXs0TCQEQ"/>
     </table>
-    <view xmi:id="_OVh5wHeIEey9ZaXs0TCQEQ" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_g0UwUHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Pyp_EHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0a28HeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Q2_w8HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0ehUHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Rx-LcHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <view xmi:id="_OVh5wHeIEey9ZaXs0TCQEQ" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_g0UwUHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Pyp_EHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0a28HeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Q2_w8HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0ehUHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Rx-LcHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:OperationForm" xmi:id="_HyXSQHeJEey9ZaXs0TCQEQ" name="init" label="Init" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="init"/>
     </view>
   </elements>
@@ -236,19 +236,19 @@
     </attributes>
     <mapping xmi:id="_X9DNoHeIEey9ZaXs0TCQEQ" target="_OVO-0HeIEey9ZaXs0TCQEQ"/>
     <form xmi:id="_X84OgHeIEey9ZaXs0TCQEQ" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_g0kA4HeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9FC0HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0nrQHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9J7UHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0rVoHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9Pa4HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0kA4HeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9FC0HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0nrQHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9J7UHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0rVoHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9Pa4HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
-    <table xmi:id="_X89uEHeIEey9ZaXs0TCQEQ" name="Table">
+    <table xmi:id="_X89uEHeIEey9ZaXs0TCQEQ" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
       <columns xsi:type="ui:DataColumn" xmi:id="_g0lPAHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_X9FC0HeIEey9ZaXs0TCQEQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_g0o5YHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_X9J7UHeIEey9ZaXs0TCQEQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_g0r8sHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" visible="true" sort="NONE" dataFeature="_X9Pa4HeIEey9ZaXs0TCQEQ"/>
     </table>
-    <view xmi:id="_X8vroHeIEey9ZaXs0TCQEQ" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_g0iywHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9FC0HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0mdIHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9J7UHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_g0qHgHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9Pa4HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+    <view xmi:id="_X8vroHeIEey9ZaXs0TCQEQ" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <components xsi:type="ui:DataField" xmi:id="_g0iywHeIEey9ZaXs0TCQEQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9FC0HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0mdIHeIEey9ZaXs0TCQEQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9J7UHeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_g0qHgHeIEey9ZaXs0TCQEQ" name="emailAddress" label="EmailAddress" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_X9Pa4HeIEey9ZaXs0TCQEQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
   <annotations xmi:id="_VvEUv3d9Eey2q_Oq99FTeA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
