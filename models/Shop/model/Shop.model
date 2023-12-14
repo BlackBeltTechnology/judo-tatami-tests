@@ -344,17 +344,17 @@
         <inherited xmi:id="_-1FhoCF8Ee6qTO_pIGxAJA"/>
       </operations>
       <form xmi:id="_gWZpECFlEe6qTO_pIGxAJA" name="ProductTransfer_Form" label="ProductTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_AiLVkCF9Ee6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_AiNKwCF9Ee6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_AiLVkCF9Ee6qTO_pIGxAJA" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_AiNKwCF9Ee6qTO_pIGxAJA" name="price" label="Price" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </form>
       <table xmi:id="_gWZpESFlEe6qTO_pIGxAJA" name="ProductTransfer_Table" label="ProductTransfer Table" rowsPerPage="10">
-        <columns xsi:type="ui:DataColumn" xmi:id="_jmCYYCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_jmC_cCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" visible="true" sort="NONE" dataFeature="_tY5PACFlEe6qTO_pIGxAJA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_jmCYYCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_jmC_cCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="format_size" visible="true" sort="NONE" dataFeature="_tY5PACFlEe6qTO_pIGxAJA"/>
       </table>
       <view xmi:id="_gWZCASFlEe6qTO_pIGxAJA" name="ProductTransfer_View_Edit" label="ProductTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:Group" xmi:id="_nDsLACFmEe6qTO_pIGxAJA" name="group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="VERTICAL" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_s2tSgCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-          <components xsi:type="ui:DataField" xmi:id="_s2t5kCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+          <components xsi:type="ui:DataField" xmi:id="_s2tSgCFmEe6qTO_pIGxAJA" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rEp7gCFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+          <components xsi:type="ui:DataField" xmi:id="_s2t5kCFmEe6qTO_pIGxAJA" name="price" label="Price" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tY5PACFlEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         </components>
         <components xsi:type="ui:OperationForm" xmi:id="_AiOY4CF9Ee6qTO_pIGxAJA" name="orderProduct" label="Order Product" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="orderProduct"/>
       </view>
@@ -374,7 +374,7 @@
       <form xmi:id="_ivdLICFlEe6qTO_pIGxAJA" name="CartTransfer_Form" label="CartTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_gDiAUCF5Ee6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V4t3UCFnEe6qTO_pIGxAJA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_gDouACF5Ee6qTO_pIGxAJA" name="items" label="Items" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_HBfkYCFnEe6qTO_pIGxAJA" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10">
-          <columns xsi:type="ui:DataColumn" xmi:id="_gDrKQCF5Ee6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_gDrKQCF5Ee6qTO_pIGxAJA" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_gDrxUCF5Ee6qTO_pIGxAJA" name="amount" label="Amount" iconName="dialpad" visible="true" sort="NONE" dataFeature="_clD-ECFoEe6qTO_pIGxAJA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_gDs_cCF5Ee6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_gAQ5oCFoEe6qTO_pIGxAJA"/>
         </components>
@@ -384,7 +384,7 @@
       </table>
       <view xmi:id="_ivckECFlEe6qTO_pIGxAJA" name="CartTransfer_View_Edit" label="CartTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:TabularReferenceField" xmi:id="_nMmkgCFoEe6qTO_pIGxAJA" name="items" label="Items" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_HBfkYCFnEe6qTO_pIGxAJA" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10">
-          <columns xsi:type="ui:DataColumn" xmi:id="_nMmkgSFoEe6qTO_pIGxAJA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nMmkgSFoEe6qTO_pIGxAJA" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ZrX0ICFoEe6qTO_pIGxAJA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nMnLkCFoEe6qTO_pIGxAJA" name="amount" label="Amount" iconName="dialpad" visible="true" sort="NONE" dataFeature="_clD-ECFoEe6qTO_pIGxAJA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nMnLkSFoEe6qTO_pIGxAJA" name="price" label="Price" iconName="dialpad" visible="true" sort="NONE" dataFeature="_gAQ5oCFoEe6qTO_pIGxAJA"/>
         </components>

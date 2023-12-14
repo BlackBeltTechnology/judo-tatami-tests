@@ -197,13 +197,13 @@
     </attributes>
     <mapping xmi:id="_HYadcP91Eeus09cQOWzo-A" target="_HYZPUP91Eeus09cQOWzo-A"/>
     <form xmi:id="_HYk1gP91Eeus09cQOWzo-A" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5OeIP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TEiGUP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5OeIP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TEiGUP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_HYpuAP91Eeus09cQOWzo-A" name="Table" label="Table" >
-      <columns xsi:type="ui:DataColumn" xmi:id="_w5QTUP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TEiGUP91Eeus09cQOWzo-A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_w5QTUP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_TEiGUP91Eeus09cQOWzo-A"/>
     </table>
     <view xmi:id="_HYfV8P91Eeus09cQOWzo-A" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5KzwP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TEiGUP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5KzwP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TEiGUP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_LC39AP91Eeus09cQOWzo-A" name="ContractForAction" createable="false" updateable="false" deleteable="false">
@@ -227,36 +227,36 @@
       <inherited xmi:id="_Fyhy0P93Eeus09cQOWzo-A"/>
     </operations>
     <form xmi:id="_LDEKQP91Eeus09cQOWzo-A" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5UkwP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ud5tAP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5UkwP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ud5tAP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_w5bScP91Eeus09cQOWzo-A" name="contractReference" label="ContractReference" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_dCIX4P91Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_w5dHoP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w5dHoP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_w5iAIP91Eeus09cQOWzo-A" name="contractAggregation" label="ContractAggregation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_quW3UP91Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_w5j1UP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w5j1UP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_EDey4P9-Eeus09cQOWzo-A" name="contracts2" label="Contracts2" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_88h-UP99Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_EDgBAP9-Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_EDgBAP9-Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_0lQwYP-IEeus09cQOWzo-A" name="partners" label="Partners" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_vOangP-IEeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_0lSlkP-IEeus09cQOWzo-A" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_0lSlkP-IEeus09cQOWzo-A" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
       </components>
     </form>
     <table xmi:id="_LDJCwP91Eeus09cQOWzo-A" name="Table" label="Table" >
-      <columns xsi:type="ui:DataColumn" xmi:id="_w5XBAP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_Ud5tAP91Eeus09cQOWzo-A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_w5XBAP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_Ud5tAP91Eeus09cQOWzo-A"/>
     </table>
     <view xmi:id="_LC-qsP91Eeus09cQOWzo-A" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5SvkP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ud5tAP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5SvkP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ud5tAP91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_w5YPIP91Eeus09cQOWzo-A" name="contractReference" label="ContractReference" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_dCIX4P91Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_w5aEUP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w5aEUP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_w5eVwP91Eeus09cQOWzo-A" name="contractAggregation" label="ContractAggregation" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_quW3UP91Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_w5gK8P91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_w5gK8P91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_EDZTUP9-Eeus09cQOWzo-A" name="contracts2" label="Contracts2" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_88h-UP99Eeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_EDahcP9-Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_EDahcP9-Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_0lNtEP-IEeus09cQOWzo-A" name="partners" label="Partners" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_vOangP-IEeus09cQOWzo-A" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_0lPiQP-IEeus09cQOWzo-A" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_0lPiQP-IEeus09cQOWzo-A" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
       </components>
       <components xsi:type="ui:OperationForm" xmi:id="_xHwEsCkqEeyJkPigFJQE_g" name="action" label="Action" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="action"/>
     </view>
@@ -267,13 +267,13 @@
     </attributes>
     <mapping xmi:id="_NdnhIP91Eeus09cQOWzo-A" target="_HYZPUP91Eeus09cQOWzo-A"/>
     <form xmi:id="_NdciAP91Eeus09cQOWzo-A" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5m4oP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_UJva4P91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5m4oP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_UJva4P91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_NdiBkP91Eeus09cQOWzo-A" name="Table" label="Table" >
-      <columns xsi:type="ui:DataColumn" xmi:id="_w5oGwP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="text_fields" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_w5oGwP91Eeus09cQOWzo-A" name="topic" label="topic" iconName="format_size" visible="true" sort="NONE" dataFeature="_UJva4P91Eeus09cQOWzo-A"/>
     </table>
     <view xmi:id="_NdUmMP91Eeus09cQOWzo-A" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_w5lDcP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_UJva4P91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_w5lDcP91Eeus09cQOWzo-A" name="topic" label="Topic" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_UJva4P91Eeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_oXqyIP-IEeus09cQOWzo-A" name="Partner" createable="false" updateable="false" deleteable="false">
@@ -282,13 +282,13 @@
     </attributes>
     <mapping xmi:id="_oXvDkP-IEeus09cQOWzo-A" target="_oXqyIP-IEeus09cQOWzo-A"/>
     <form xmi:id="_oX6pwP-IEeus09cQOWzo-A" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0lYFIP-IEeus09cQOWzo-A" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qlGTAP-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0lYFIP-IEeus09cQOWzo-A" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qlGTAP-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_oX-7MP-IEeus09cQOWzo-A" name="Table" label="Table" >
-      <columns xsi:type="ui:DataColumn" xmi:id="_0lZTQP-IEeus09cQOWzo-A" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qlGTAP-IEeus09cQOWzo-A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0lZTQP-IEeus09cQOWzo-A" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_qlGTAP-IEeus09cQOWzo-A"/>
     </table>
     <view xmi:id="_oX1KMP-IEeus09cQOWzo-A" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0lVo4P-IEeus09cQOWzo-A" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qlGTAP-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0lVo4P-IEeus09cQOWzo-A" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qlGTAP-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_tE3hEP-IEeus09cQOWzo-A" name="PartnerInfo" createable="false" updateable="false" deleteable="false">
@@ -297,13 +297,13 @@
     </attributes>
     <mapping xmi:id="_tFbhwP-IEeus09cQOWzo-A" target="_oXqyIP-IEeus09cQOWzo-A"/>
     <form xmi:id="_tFLqIP-IEeus09cQOWzo-A" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0lcWkP-IEeus09cQOWzo-A" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tFdW8P-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0lcWkP-IEeus09cQOWzo-A" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tFdW8P-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_tFWCMP-IEeus09cQOWzo-A" name="Table" label="Table" >
-      <columns xsi:type="ui:DataColumn" xmi:id="_0lc9oP-IEeus09cQOWzo-A" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0lc9oP-IEeus09cQOWzo-A" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_tFdW8P-IEeus09cQOWzo-A"/>
     </table>
     <view xmi:id="_tFGKkP-IEeus09cQOWzo-A" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_0lahYP-IEeus09cQOWzo-A" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tFdW8P-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_0lahYP-IEeus09cQOWzo-A" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_tFdW8P-IEeus09cQOWzo-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <annotations xmi:id="_EL2bU_91Eeus09cQOWzo-A" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>

@@ -212,25 +212,25 @@
       <inherited xmi:id="_2IoEgHLfEeyTo5o8zbIccg"/>
     </operations>
     <form xmi:id="_pcpf0FvjEeysUv9Wn76Z4A" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_QFRGIFy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_zBO0kFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sGzrAFzKEeylCdga_wJIBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_QFRGIFy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_zBO0kFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sGzrAFzKEeylCdga_wJIBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_DcIzAGBKEeyE1s5MreSvMA" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m5ewAGA3EeyE1s5MreSvMA" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_DcKoMGBKEeyE1s5MreSvMA" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DcL2UGBKEeyE1s5MreSvMA" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DcNrgGBKEeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_L45gYF_8EeyE1s5MreSvMA"/>
       </components>
       <components xsi:type="ui:DataField" xmi:id="_reRIsHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_aizp8HLdEeyTo5o8zbIccg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_vxX8gHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_m4f3UHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_vxX8gHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_m4f3UHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_pcvmcFvjEeysUv9Wn76Z4A" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_QFSUQFy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_zBQCsFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_QFSUQFy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_zBQCsFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_reWBMHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_aizp8HLdEeyTo5o8zbIccg"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_vxZxsHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" visible="true" sort="NONE" dataFeature="_m4f3UHbaEey0MPMMtO2oTg"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_vxZxsHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" visible="true" sort="NONE" dataFeature="_m4f3UHbaEey0MPMMtO2oTg"/>
     </table>
     <view xmi:id="_pciyIFvjEeysUv9Wn76Z4A" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_QFPQ8Fy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_zBM_YFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sGzrAFzKEeylCdga_wJIBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_QFPQ8Fy6EeylCdga_wJIBQ" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_zBM_YFzMEeylCdga_wJIBQ" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sGzrAFzKEeylCdga_wJIBQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_Db1RAGBKEeyE1s5MreSvMA" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m5ewAGA3EeyE1s5MreSvMA" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_DcCsYGBKEeyE1s5MreSvMA" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DcGWwGBKEeyE1s5MreSvMA" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
@@ -239,7 +239,7 @@
       <components xsi:type="ui:OperationForm" xmi:id="_DcRV4GBKEeyE1s5MreSvMA" name="init" label="Init" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="init"/>
       <components xsi:type="ui:DataField" xmi:id="_reKbAHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_aizp8HLdEeyTo5o8zbIccg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:OperationForm" xmi:id="_reZrkHLhEeyTo5o8zbIccg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
-      <components xsi:type="ui:DataField" xmi:id="_vxU5MHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_m4f3UHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_vxU5MHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_m4f3UHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_elvIMF52EeyE1s5MreSvMA" name="Service">
@@ -267,8 +267,8 @@
         <inherited xmi:id="_ZnPcwHLhEeyTo5o8zbIccg"/>
       </operations>
       <form xmi:id="_sKZnEF52EeyE1s5MreSvMA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_qUocUF_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKkmMF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_qUvxEF_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKqFwF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_qUocUF_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKkmMF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_qUvxEF_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKqFwF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_Ci5d4G7wEeyE9Pvg7fLUSg" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7O2d8G7uEeyE9Pvg7fLUSg" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_Ci6sAG7wEeyE9Pvg7fLUSg" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_jiwtoF_8EeyE1s5MreSvMA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_Ci76IG7wEeyE9Pvg7fLUSg" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_ji2NMF_8EeyE1s5MreSvMA"/>
@@ -276,18 +276,18 @@
         </components>
         <components xsi:type="ui:DataField" xmi:id="_J1p88HIpEey4k6BwqvXL2A" name="successRate" label="SuccessRate" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Sb6JcHIbEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_red9AHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_NTf6kHLeEeyTo5o8zbIccg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_vxeDIHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_q_dssHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_vxeDIHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_q_dssHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_sKfGoF52EeyE1s5MreSvMA" name="Table">
-        <columns xsi:type="ui:DataColumn" xmi:id="_qUrfoF_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_qUy0YF_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_qUrfoF_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_qUy0YF_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_J1rLEHIpEey4k6BwqvXL2A" name="successRate" label="SuccessRate" iconName="dialpad" visible="true" sort="NONE" dataFeature="_Sb6JcHIbEey4k6BwqvXL2A"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_refyMHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" visible="true" sort="NONE" dataFeature="_NTf6kHLeEeyTo5o8zbIccg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_vxgfYHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" visible="true" sort="NONE" dataFeature="_q_dssHbaEey0MPMMtO2oTg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_vxgfYHbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" visible="true" sort="NONE" dataFeature="_q_dssHbaEey0MPMMtO2oTg"/>
       </table>
       <view xmi:id="_sKUukF52EeyE1s5MreSvMA" name="View" label="SALESPERSON" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_qUkx8F_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKkmMF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_qUt74F_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKqFwF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_qUkx8F_3EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKkmMF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_qUt74F_3EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sKqFwF52EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_Cio_MG7wEeyE9Pvg7fLUSg" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7O2d8G7uEeyE9Pvg7fLUSg" targetDefinedTabular="true">
           <columns xsi:type="ui:DataColumn" xmi:id="_Cit3sG7wEeyE9Pvg7fLUSg" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_jiwtoF_8EeyE1s5MreSvMA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_Ciw7AG7wEeyE9Pvg7fLUSg" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_ji2NMF_8EeyE1s5MreSvMA"/>
@@ -296,7 +296,7 @@
         <components xsi:type="ui:DataField" xmi:id="_J1ngsHIpEey4k6BwqvXL2A" name="successRate" label="ClosedDeals" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Sb6JcHIbEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_rebgwHLhEeyTo5o8zbIccg" name="active" label="Active" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_NTf6kHLeEeyTo5o8zbIccg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:OperationForm" xmi:id="_rehnYHLhEeyTo5o8zbIccg" name="setInactive" label="SetInactive" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="setInactive"/>
-        <components xsi:type="ui:DataField" xmi:id="_vxcN8HbaEey0MPMMtO2oTg" name="email" label="Email" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_q_dssHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_vxcN8HbaEey0MPMMtO2oTg" name="email" label="Email" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_q_dssHbaEey0MPMMtO2oTg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_j_m-gV_4EeyE1s5MreSvMA" name="Customer" createable="false" updateable="false" deleteable="false">
@@ -308,16 +308,16 @@
       </attributes>
       <mapping xmi:id="_j_m-hl_4EeyE1s5MreSvMA" target="_j_fCsF_4EeyE1s5MreSvMA"/>
       <form xmi:id="_j_m-h1_4EeyE1s5MreSvMA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_j_m-iF_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-gl_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_j_m-iV_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-hF_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_j_m-iF_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-gl_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_j_m-iV_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-hF_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_j_m-il_4EeyE1s5MreSvMA" name="Table">
-        <columns xsi:type="ui:DataColumn" xmi:id="_j_m-i1_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_j_m-jF_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_j_m-i1_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_j_m-jF_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
       </table>
       <view xmi:id="_j_m-jV_4EeyE1s5MreSvMA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_j_m-jl_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-gl_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_j_m-j1_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-hF_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_j_m-jl_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-gl_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_j_m-j1_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_m-hF_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_Er5HIF_8EeyE1s5MreSvMA" name="Lead" createable="true" updateable="true" deleteable="true">
@@ -345,12 +345,12 @@
         <components xsi:type="ui:DataField" xmi:id="_C4vckF_-EeyE1s5MreSvMA" name="probability" label="Probability" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ji2NMF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_C4zuAF_-EeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ji7swF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_Urk40GFuEey-O6E-r0e0hQ" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_AMT_UGFuEey-O6E-r0e0hQ" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrmuAGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrojMGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrmuAGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrojMGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_UruCwGFuEey-O6E-r0e0hQ" name="salesPerson" label="SalesPerson" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_AMY30mFuEey-O6E-r0e0hQ" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_Urv38GFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrxGEGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_Urv38GFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrxGEGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
         </components>
         <components xsi:type="ui:DataField" xmi:id="_J1uOYHIpEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ZbeOgHIZEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
@@ -365,12 +365,12 @@
         <components xsi:type="ui:DataField" xmi:id="_C4tAUF_-EeyE1s5MreSvMA" name="probability" label="Probability" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ji2NMF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_C4yf4F_-EeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ji7swF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_UrgnYGFuEey-O6E-r0e0hQ" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_AMT_UGFuEey-O6E-r0e0hQ" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrickGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrjqsGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrickGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-gl_4EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrjqsGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_m-hF_4EeyE1s5MreSvMA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_UrpxUGFuEey-O6E-r0e0hQ" name="salesPerson" label="SalesPerson" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_AMY30mFuEey-O6E-r0e0hQ" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_UrrmgGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_Urs0oGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_UrrmgGFuEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKkmMF52EeyE1s5MreSvMA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_Urs0oGFuEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sKqFwF52EeyE1s5MreSvMA"/>
         </components>
         <components xsi:type="ui:DataField" xmi:id="_J1tAQHIpEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ZbeOgHIZEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
@@ -414,36 +414,36 @@
     </attributes>
     <mapping xmi:id="_EsSvxV_8EeyE1s5MreSvMA" target="_EsSvwF_8EeyE1s5MreSvMA"/>
     <form xmi:id="_EsSvxl_8EeyE1s5MreSvMA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_EsSvx1_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvwV_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_EsSvyF_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvw1_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_EsSvx1_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvwV_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_EsSvyF_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvw1_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_C43YYF_-EeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_L45gYF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_Dc-ggGBKEeyE1s5MreSvMA" name="salesPerson" label="SalesPerson" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m52jcGA3EeyE1s5MreSvMA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_Dc_HkGBKEeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_DdAVsGBKEeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Dc_HkGBKEeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DdAVsGBKEeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_A22KQGGTEey-O6E-r0e0hQ" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7yifsGGOEey-O6E-r0e0hQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_A22xUGGTEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_A23_cGGTEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_A22xUGGTEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_A23_cGGTEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
       </components>
       <components xsi:type="ui:DataField" xmi:id="_J1zt8HIpEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_F1qFgHIZEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </form>
     <table xmi:id="_EsSvyV_8EeyE1s5MreSvMA" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_EsSvyl_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_EsSvy1_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_EsSvyl_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_EsSvy1_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_C44mgF_-EeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_L45gYF_8EeyE1s5MreSvMA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_J11jIHIpEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" visible="true" sort="NONE" dataFeature="_F1qFgHIZEey4k6BwqvXL2A"/>
     </table>
     <view xmi:id="_EsSvzF_8EeyE1s5MreSvMA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_EsSvzV_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvwV_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_EsSvzl_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvw1_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_EsSvzV_8EeyE1s5MreSvMA" name="probability" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvwV_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_EsSvzl_8EeyE1s5MreSvMA" name="value" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_EsSvw1_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_C42KQF_-EeyE1s5MreSvMA" name="date" label="Date" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_L45gYF_8EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_Dc7dMGBKEeyE1s5MreSvMA" name="salesPerson" label="SalesPerson" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m52jcGA3EeyE1s5MreSvMA" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_Dc8rUGBKEeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_Dc9SYGBKEeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Dc8rUGBKEeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_IYaFAFvyEeysUv9Wn76Z4A"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Dc9SYGBKEeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_sGzrAFzKEeylCdga_wJIBQ"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_A2yf4GGTEey-O6E-r0e0hQ" name="customer" label="Customer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7yifsGGOEey-O6E-r0e0hQ" targetDefinedTabular="true">
-        <columns xsi:type="ui:DataColumn" xmi:id="_A2zuAGGTEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_A208IGGTEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_A2zuAGGTEey-O6E-r0e0hQ" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_A208IGGTEey-O6E-r0e0hQ" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
       </components>
       <components xsi:type="ui:DataField" xmi:id="_J1x4wHIpEey4k6BwqvXL2A" name="closed" label="Closed" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_F1qFgHIZEey4k6BwqvXL2A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
@@ -460,8 +460,8 @@
     </attributes>
     <mapping xmi:id="_j_fCtV_4EeyE1s5MreSvMA" target="_j_fCsF_4EeyE1s5MreSvMA"/>
     <form xmi:id="_j_fCtl_4EeyE1s5MreSvMA" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_j_fCt1_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCsV_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_j_fCuF_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCs1_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_j_fCt1_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCsV_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_j_fCuF_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCs1_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_A2uOcGGTEey-O6E-r0e0hQ" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7yk78GGOEey-O6E-r0e0hQ" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_A2vckGGTEey-O6E-r0e0hQ" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_A2wqsGGTEey-O6E-r0e0hQ" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
@@ -469,12 +469,12 @@
       </components>
     </form>
     <table xmi:id="_j_fCuV_4EeyE1s5MreSvMA" name="Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_j_fCul_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_j_fCu1_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_j_fCul_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCsV_4EeyE1s5MreSvMA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_j_fCu1_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" visible="true" sort="NONE" dataFeature="_j_fCs1_4EeyE1s5MreSvMA"/>
     </table>
     <view xmi:id="_j_fCvF_4EeyE1s5MreSvMA" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_j_fCvV_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCsV_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_j_fCvl_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCs1_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_j_fCvV_4EeyE1s5MreSvMA" name="firstName" label="FirstName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCsV_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_j_fCvl_4EeyE1s5MreSvMA" name="lastName" label="LastName" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_j_fCs1_4EeyE1s5MreSvMA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_A2qkEGGTEey-O6E-r0e0hQ" name="leads" label="Leads" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_7yk78GGOEey-O6E-r0e0hQ" targetDefinedTabular="true">
         <columns xsi:type="ui:DataColumn" xmi:id="_A2ryMGGTEey-O6E-r0e0hQ" name="probability" label="Probability" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvwV_8EeyE1s5MreSvMA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_A2sZQGGTEey-O6E-r0e0hQ" name="value" label="Value" iconName="dialpad" visible="true" sort="NONE" dataFeature="_EsSvw1_8EeyE1s5MreSvMA"/>
