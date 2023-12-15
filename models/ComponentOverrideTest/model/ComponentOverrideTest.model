@@ -225,20 +225,20 @@
     <form xmi:id="_joUVsMckEe2PEpskx470FQ" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_giibEMclEe2PEpskx470FQ" name="niceStuff" label="Nice Stuff" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="HORIZONTAL" row="1" fit="LOOSE">
         <components xsi:type="ui:DataField" xmi:id="_LZXo8MclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KS_kMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_LZbTUMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KVb0MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_LZchcMclEe2PEpskx470FQ" name="yayy" label="Custom Yayy" iconName="text_fields" customImplementation="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KWp8MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_LZbTUMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KVb0MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_LZchcMclEe2PEpskx470FQ" name="yayy" label="Custom Yayy" iconName="format_size" customImplementation="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KWp8MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </components>
     </form>
     <table xmi:id="_joXZAMckEe2PEpskx470FQ" name="TransferObject_Table" label="TransferObject Table">
       <columns xsi:type="ui:DataColumn" xmi:id="_LZZeIMclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" visible="true" sort="NONE" dataFeature="_-KS_kMckEe2PEpskx470FQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_LZb6YMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="check_box" visible="true" sort="NONE" dataFeature="_-KVb0MckEe2PEpskx470FQ"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_LZdIgMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="text_fields" visible="true" sort="NONE" dataFeature="_-KWp8MckEe2PEpskx470FQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_LZdIgMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="format_size" visible="true" sort="NONE" dataFeature="_-KWp8MckEe2PEpskx470FQ"/>
     </table>
     <view xmi:id="_joQEQMckEe2PEpskx470FQ" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:DataField" xmi:id="_LZVzwMclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KS_kMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:Group" xmi:id="_OT-Y4MclEe2PEpskx470FQ" name="customStuff" label="Custom Stuff" customImplementation="true" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="HORIZONTAL" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_LZaFMMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KVb0MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_LZb6YcclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KWp8MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_LZaFMMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KVb0MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_LZb6YcclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_-KWp8MckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:OperationForm" xmi:id="_M6P2wMcuEe29vulSyKb6dg" name="action" label="The Action" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="action"/>
       </components>
     </view>
@@ -256,19 +256,19 @@
     <form xmi:id="_vIoXMMckEe2PEpskx470FQ" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_MOvxwMclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_yAyQEMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:Group" xmi:id="_qVZcQMclEe2PEpskx470FQ" name="group" label="Group" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="HORIZONTAL" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_MOsucMclEe2PEpskx470FQ" name="yayy" label="Custom Yayy" iconName="text_fields" customImplementation="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_xCvTcMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_MOyOAMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zwfTIMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_MOsucMclEe2PEpskx470FQ" name="yayy" label="Custom Yayy" iconName="format_size" customImplementation="true" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_xCvTcMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_MOyOAMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zwfTIMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </components>
     </form>
     <table xmi:id="_vIragMckEe2PEpskx470FQ" name="TransferObject_Table" label="TransferObject Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_MOt8kMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="text_fields" visible="true" sort="NONE" dataFeature="_xCvTcMckEe2PEpskx470FQ"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_MOt8kMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="format_size" visible="true" sort="NONE" dataFeature="_xCvTcMckEe2PEpskx470FQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_MOwY0MclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" visible="true" sort="NONE" dataFeature="_yAyQEMckEe2PEpskx470FQ"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_MOy1EMclEe2PEpskx470FQ" name="nay" label="Nay" iconName="check_box" visible="true" sort="NONE" dataFeature="_zwfTIMckEe2PEpskx470FQ"/>
     </table>
     <view xmi:id="_vIkFwMckEe2PEpskx470FQ" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_MOrgUMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_xCvTcMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_MOrgUMclEe2PEpskx470FQ" name="yayy" label="Yayy" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_xCvTcMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:DataField" xmi:id="_MOujoMclEe2PEpskx470FQ" name="hello" label="Hello" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_yAyQEMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-      <components xsi:type="ui:DataField" xmi:id="_MOw_4MclEe2PEpskx470FQ" name="nay" label="Nay" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zwfTIMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+      <components xsi:type="ui:DataField" xmi:id="_MOw_4MclEe2PEpskx470FQ" name="nay" label="Nay" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zwfTIMckEe2PEpskx470FQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </view>
   </elements>
   <annotations xmi:id="_YDb938ckEe2PEpskx470FQ" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
