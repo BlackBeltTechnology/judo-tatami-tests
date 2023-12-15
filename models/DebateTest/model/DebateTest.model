@@ -293,33 +293,33 @@
       <inherited xmi:id="_Umz1IIj5Ee2u0fVmwtP5bA"/>
     </operations>
     <form xmi:id="_PVxgsIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_ofkIQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_ofoZsIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_ofkIQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_ofoZsIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_ofsrIIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_ofw8kIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_of7UoIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-        <columns xsi:type="ui:DataColumn" xmi:id="_of8iwIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_of9w4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_of8iwIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_of9w4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_of_mEIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogA0MIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_ogJXEIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-        <columns xsi:type="ui:DataColumn" xmi:id="_ogKlMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_ogMaYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogKlMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ogMaYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogNogIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogO2oIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
       </components>
     </form>
     <table xmi:id="_PVz88Ij2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_oflWYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_ofpn0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_oflWYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_ofpn0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_ofugUIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_ofyKsIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
     </table>
     <view xmi:id="_PVvEcIj2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:Group" xmi:id="_-g6fkIj5Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_ofiTEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_ofmkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_ofiTEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_ofmkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:OperationForm" xmi:id="_ogQr0Ij5Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
         <components xsi:type="ui:Group" xmi:id="_gFtPcIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:OperationForm" xmi:id="_ogR58Ij5Ee2u0fVmwtP5bA" name="voteUp" label="VoteUp" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteUp"/>
@@ -328,14 +328,14 @@
           <components xsi:type="ui:DataField" xmi:id="_ofvucIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ofz_4Ij5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_of1OAIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_of2cIIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_of1OAIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_of2cIIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_of4RUIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_of5fcIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ogCCUIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_ogD3gIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_ogFFoIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogD3gIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ogFFoIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ogGTwIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ogII8Ij5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
         </components>
@@ -373,33 +373,33 @@
       <inherited xmi:id="_WT2lwIj5Ee2u0fVmwtP5bA"/>
     </operations>
     <form xmi:id="_SSl3IIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_nk6d4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_nk_WYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_nk6d4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_nk_WYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_nlDn0Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:DataField" xmi:id="_nlHSMIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_nlRqQIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-        <columns xsi:type="ui:DataColumn" xmi:id="_nlS4YIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_nlUtkIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlS4YIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlUtkIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlV7sIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlXJ0Ij5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_nlgTwIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-        <columns xsi:type="ui:DataColumn" xmi:id="_nlhh4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_nljXEIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nlhh4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_nljXEIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlklMIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nllzUIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
       </components>
     </form>
     <table xmi:id="_SSoTYIj2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_nk8TEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_nlAkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nk8TEIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_nlAkgIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_nlE18Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_nlJHYIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
     </table>
     <view xmi:id="_SSja4Ij2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:Group" xmi:id="_xHn4UIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_nk4osIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_nk9hMIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_nk4osIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_nk9hMIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:OperationForm" xmi:id="_nlnogIj5Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
         <components xsi:type="ui:Group" xmi:id="_zEi4AIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:OperationForm" xmi:id="_nlpdsIj5Ee2u0fVmwtP5bA" name="voteUp" label="VoteUp" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteUp"/>
@@ -408,14 +408,14 @@
           <components xsi:type="ui:DataField" xmi:id="_nlGrIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_nlY_AIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_nlaNIIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_nlcCUIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlaNIIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlcCUIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nldQcIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nleekIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_nlKVgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_nlMKsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_nlNY0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlMKsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nlNY0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nlOm8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nlQcIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
         </components>
@@ -442,30 +442,30 @@
     </operations>
     <form xmi:id="_VhYuYIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_GVQJIIj7Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_l0OjYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_l0SNwIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0OjYIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0SNwIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_BUdv0Ij7Ee2u0fVmwtP5bA" name="ok" label="OK" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_DrpCkIj7Ee2u0fVmwtP5bA" name="cancel" label="Cancel" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </components>
     </form>
     <table xmi:id="_VhbxsIj2Ee2u0fVmwtP5bA" name="TransferObject_Table" label="TransferObject Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_l0PxgIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_l0Tb4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_l0PxgIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_l0Tb4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA"/>
     </table>
     <view xmi:id="_VhWSIIj2Ee2u0fVmwtP5bA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:Group" xmi:id="_MzWDYIj6Ee2u0fVmwtP5bA" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_l0MuMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_l0Q_oIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0MuMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_l0Q_oIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:OperationForm" xmi:id="_gyocUIj6Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_l0VREIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_iMK-8Ij2Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_l0XGQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_l0YUYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0XGQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0YUYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0ZigIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0awoIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_l0jTgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_reInoIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false">
-          <columns xsi:type="ui:DataColumn" xmi:id="_l0lIsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
-          <columns xsi:type="ui:DataColumn" xmi:id="_l0mW0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0lIsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_l0mW0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0nk8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0paIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
         </components>
@@ -488,9 +488,9 @@
     </attributes>
     <form xmi:id="_V3j9R4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_Form" label="Add argument" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:Group" xmi:id="_V3j9SIj3Ee2u0fVmwtP5bA" name="group" label="Add argument" iconName="account-voice" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
-        <components xsi:type="ui:DataField" xmi:id="_V3j9SYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_V3j9Soj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_V3j9S4j3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="true" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_V3j9SYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_V3j9Soj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_V3j9S4j3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="true" textWidget="INPUT"/>
       </components>
       <components xsi:type="ui:Group" xmi:id="_V3j9TIj3Ee2u0fVmwtP5bA" name="buttons" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
         <components xsi:type="ui:ActionButton" xmi:id="_V3j9TYj3Ee2u0fVmwtP5bA" name="ok" label="Ok" iconName="check" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
@@ -498,14 +498,14 @@
       </components>
     </form>
     <table xmi:id="_V3j9T4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_Table" label="TransferObject Table">
-      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" visible="true" sort="NONE" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" visible="true" sort="NONE" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9Uoj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" visible="true" sort="NONE" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9UYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_V3j9Uoj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA"/>
     </table>
     <view xmi:id="_V3j9U4j3Ee2u0fVmwtP5bA" name="CreateArgumentInput_View" label="CreateArgumentInput View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_V3j9VIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="list" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_V3j9VYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-      <components xsi:type="ui:DataField" xmi:id="_V3j9Voj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_V3j9VIj3Ee2u0fVmwtP5bA" name="type" label="Type" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9QYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_V3j9VYj3Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9Q4j3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+      <components xsi:type="ui:DataField" xmi:id="_V3j9Voj3Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_V3j9RYj3Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
     </view>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_gCcK8Ij5Ee2u0fVmwtP5bA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">

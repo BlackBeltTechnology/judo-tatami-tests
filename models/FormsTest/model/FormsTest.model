@@ -278,25 +278,25 @@
         <components xsi:type="ui:DataField" xmi:id="_n_rGsBVyEey5x6A0RXB3Lw" name="dateAttribute" label="DateAttribute" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8Q5ABVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_n_rtwBVyEey5x6A0RXB3Lw" name="timeStampEnabler" label="TimeStampEnabler" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KWfbUBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_n_rtwRVyEey5x6A0RXB3Lw" name="integerAttribute" label="IntegerAttribute" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8VKcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_n_sU0BVyEey5x6A0RXB3Lw" name="stringAttribute" label="StringAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_n_sU0RVyEey5x6A0RXB3Lw" name="testAttribute" label="TestAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_n_s74BVyEey5x6A0RXB3Lw" name="textAttribute" label="TextAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8bREBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_n_sU0BVyEey5x6A0RXB3Lw" name="stringAttribute" label="StringAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_n_sU0RVyEey5x6A0RXB3Lw" name="testAttribute" label="TestAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_n_s74BVyEey5x6A0RXB3Lw" name="textAttribute" label="TextAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8bREBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_n_ti8BVyEey5x6A0RXB3Lw" name="timestampAttribute" label="TimestampAttribute" iconName="schedule" enabledBy="_KWfbUBVyEey5x6A0RXB3Lw" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8eUYBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_CgsHQBVzEey5x6A0RXB3Lw" name="integerEnabler" label="IntegerEnabler" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zKW2cBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_T3hScChGEeyl8vcsJ5YNZA" name="multipleOthers" label="MultipleOthers" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_u9YpUChCEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_T3h5gChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_T3h5gChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="format_size" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_T3h5gShGEeyl8vcsJ5YNZA" name="attr2" label="attr2" iconName="dialpad" visible="true" sort="NONE" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_T3igkChGEeyl8vcsJ5YNZA" name="oneOther" label="OneOther" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_znC8EChCEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_T3igkShGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_T3igkShGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="format_size" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_T3jHoChGEeyl8vcsJ5YNZA" name="attr2" label="attr2" iconName="dialpad" visible="true" sort="NONE" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_0BYtsChNEeyl8vcsJ5YNZA" name="multipleOtherAssocTO" label="MultipleOtherAssocTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5rzIQChMEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_0BZUwChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_0BZUwChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="format_size" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_0BZ70ChNEeyl8vcsJ5YNZA" name="integeeeeer" label="integeeeeer" iconName="dialpad" visible="true" sort="NONE" dataFeature="_aieVQChLEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_0BZ70ShNEeyl8vcsJ5YNZA" name="oneOtherAssocTO" label="OneOtherAssocTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_noodwChMEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_0Bai4ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_0Bai4ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="format_size" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_0Bai4ShNEeyl8vcsJ5YNZA" name="integeeeeer" label="integeeeeer" iconName="dialpad" visible="true" sort="NONE" dataFeature="_aieVQChLEeyl8vcsJ5YNZA"/>
         </components>
       </form>
@@ -305,9 +305,9 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_h7hL4BVyEey5x6A0RXB3Lw" name="dateAttribute" label="dateAttribute" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_I8Q5ABVyEey5x6A0RXB3Lw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_h7hy8BVyEey5x6A0RXB3Lw" name="timeStampEnabler" label="enabledByTextAttribute" iconName="check_box" visible="true" sort="NONE" dataFeature="_KWfbUBVyEey5x6A0RXB3Lw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_h7iaABVyEey5x6A0RXB3Lw" name="integerAttribute" label="integerAttribute" iconName="dialpad" visible="true" sort="NONE" dataFeature="_I8VKcBVyEey5x6A0RXB3Lw"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_h7jBEBVyEey5x6A0RXB3Lw" name="stringAttribute" label="stringAttribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_h7joIBVyEey5x6A0RXB3Lw" name="testAttribute" label="testAttribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_h7kPMBVyEey5x6A0RXB3Lw" name="textAttribute" label="textAttribute" iconName="text_fields" visible="true" sort="NONE" dataFeature="_I8bREBVyEey5x6A0RXB3Lw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_h7jBEBVyEey5x6A0RXB3Lw" name="stringAttribute" label="stringAttribute" iconName="format_size" visible="true" sort="NONE" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_h7joIBVyEey5x6A0RXB3Lw" name="testAttribute" label="testAttribute" iconName="format_size" visible="true" sort="NONE" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_h7kPMBVyEey5x6A0RXB3Lw" name="textAttribute" label="textAttribute" iconName="format_size" visible="true" sort="NONE" dataFeature="_I8bREBVyEey5x6A0RXB3Lw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_h7k2QBVyEey5x6A0RXB3Lw" name="timestampAttribute" label="timestampAttribute" iconName="schedule" visible="true" sort="NONE" dataFeature="_I8eUYBVyEey5x6A0RXB3Lw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_AQCTQBVzEey5x6A0RXB3Lw" name="integerEnabler" label="integerEnabler" iconName="check_box" visible="true" sort="NONE" dataFeature="_zKW2cBVyEey5x6A0RXB3Lw"/>
       </table>
@@ -316,25 +316,25 @@
         <components xsi:type="ui:DataField" xmi:id="_lvEWABVyEey5x6A0RXB3Lw" name="dateAttribute" label="DateAttribute" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8Q5ABVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_lvE9EBVyEey5x6A0RXB3Lw" name="timeStampEnabler" label="TimeStampEnabler" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_KWfbUBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_lvE9ERVyEey5x6A0RXB3Lw" name="integerAttribute" label="IntegerAttribute" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8VKcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_lvFkIBVyEey5x6A0RXB3Lw" name="stringAttribute" label="StringAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_lvGLMBVyEey5x6A0RXB3Lw" name="testAttribute" label="TestAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
-        <components xsi:type="ui:DataField" xmi:id="_lvGyQBVyEey5x6A0RXB3Lw" name="textAttribute" label="TextAttribute" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8bREBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_lvFkIBVyEey5x6A0RXB3Lw" name="stringAttribute" label="StringAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8YNwBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_lvGLMBVyEey5x6A0RXB3Lw" name="testAttribute" label="TestAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YaKxcBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_lvGyQBVyEey5x6A0RXB3Lw" name="textAttribute" label="TextAttribute" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8bREBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_lvHZUBVyEey5x6A0RXB3Lw" name="timestampAttribute" label="TimestampAttribute" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_I8eUYBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_BWFVUBVzEey5x6A0RXB3Lw" name="integerEnabler" label="IntegerEnabler" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zKW2cBVyEey5x6A0RXB3Lw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_SZrbcChGEeyl8vcsJ5YNZA" name="multipleOthers" label="MultipleOthers" iconName="table_rows" col="12" stretch="NONE" row="5" fit="LOOSE" onBlur="false" relationFeature="_u9YpUChCEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_SZsCgChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_SZsCgChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="format_size" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_SZspkChGEeyl8vcsJ5YNZA" name="attr2" label="attr2" iconName="dialpad" visible="true" sort="NONE" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_SZspkShGEeyl8vcsJ5YNZA" name="oneOther" label="OneOther" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_znC8EChCEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_SZtQoChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_SZtQoChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="format_size" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_SZtQoShGEeyl8vcsJ5YNZA" name="attr2" label="attr2" iconName="dialpad" visible="true" sort="NONE" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_yb_dMChNEeyl8vcsJ5YNZA" name="multipleOtherAssocTO" label="MultipleOtherAssocTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_5rzIQChMEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_ycB5cChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ycB5cChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="format_size" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ycB5cShNEeyl8vcsJ5YNZA" name="integeeeeer" label="integeeeeer" iconName="dialpad" visible="true" sort="NONE" dataFeature="_aieVQChLEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ycCggChNEeyl8vcsJ5YNZA" name="oneOtherAssocTO" label="OneOtherAssocTO" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_noodwChMEeyl8vcsJ5YNZA" targetDefinedTabular="true">
-          <columns xsi:type="ui:DataColumn" xmi:id="_ycCggShNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ycCggShNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="format_size" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ycCggihNEeyl8vcsJ5YNZA" name="integeeeeer" label="integeeeeer" iconName="dialpad" visible="true" sort="NONE" dataFeature="_aieVQChLEeyl8vcsJ5YNZA"/>
         </components>
         <components xsi:type="ui:OperationForm" xmi:id="_EaUZEChQEeyl8vcsJ5YNZA" name="action" label="Toljad neki" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="action"/>
@@ -369,15 +369,15 @@
       </attributes>
       <mapping xmi:id="_nl_lAChCEeyl8vcsJ5YNZA" target="_i9cFgChCEeyl8vcsJ5YNZA"/>
       <form xmi:id="_mPXJQChCEeyl8vcsJ5YNZA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_Pd_tcChGEeyl8vcsJ5YNZA" name="attr1" label="Attr1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_Pd_tcChGEeyl8vcsJ5YNZA" name="attr1" label="Attr1" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_PeAUgChGEeyl8vcsJ5YNZA" name="attr2" label="Attr2" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_mPco0ChCEeyl8vcsJ5YNZA" name="Table" label="Table" >
-        <columns xsi:type="ui:DataColumn" xmi:id="_Qx6MYChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="text_fields" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Qx6MYChGEeyl8vcsJ5YNZA" name="attr1" label="attr1" iconName="format_size" visible="true" sort="NONE" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_Qx7agChGEeyl8vcsJ5YNZA" name="attr2" label="attr2" iconName="dialpad" visible="true" sort="NONE" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA"/>
       </table>
       <view xmi:id="_mPN_UChCEeyl8vcsJ5YNZA" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_ODv9AChGEeyl8vcsJ5YNZA" name="attr1" label="Attr1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_ODv9AChGEeyl8vcsJ5YNZA" name="attr1" label="Attr1" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVSc0ChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_ODxyMChGEeyl8vcsJ5YNZA" name="attr2" label="Attr2" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_qVZxkChCEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
@@ -402,15 +402,15 @@
       </attributes>
       <mapping xmi:id="_SIHYEChLEeyl8vcsJ5YNZA" target="_EHsKQChLEeyl8vcsJ5YNZA"/>
       <form xmi:id="_PgZu8ChLEeyl8vcsJ5YNZA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_tjmx8ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="Attributeeeeee" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_tjmx8ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="Attributeeeeee" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_tjnZAChNEeyl8vcsJ5YNZA" name="integeeeeer" label="Integeeeeer" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_aieVQChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </form>
       <table xmi:id="_PgeAYChLEeyl8vcsJ5YNZA" name="Table" label="Table" >
-        <columns xsi:type="ui:DataColumn" xmi:id="_u3-j4ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="text_fields" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_u3-j4ChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="attributeeeeee" iconName="format_size" visible="true" sort="NONE" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_u4COQChNEeyl8vcsJ5YNZA" name="integeeeeer" label="integeeeeer" iconName="dialpad" visible="true" sort="NONE" dataFeature="_aieVQChLEeyl8vcsJ5YNZA"/>
       </table>
       <view xmi:id="_PgRMEChLEeyl8vcsJ5YNZA" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_sNTtYChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="Attributeeeeee" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_sNTtYChNEeyl8vcsJ5YNZA" name="attributeeeeee" label="Attributeeeeee" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_TZk_8ChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_sNf6oChNEeyl8vcsJ5YNZA" name="integeeeeer" label="Integeeeeer" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_aieVQChLEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
@@ -422,14 +422,14 @@
         <inherited xmi:id="_PUM0EChNEeyl8vcsJ5YNZA"/>
       </attributes>
       <form xmi:id="_Ls4vIChNEeyl8vcsJ5YNZA" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_VD1wEChQEeyl8vcsJ5YNZA" name="a1" label="A1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ne7UgChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_VD1wEChQEeyl8vcsJ5YNZA" name="a1" label="A1" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ne7UgChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_VD2XIChQEeyl8vcsJ5YNZA" name="a2" label="A2" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PUMNAChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_ba4xsChQEeyl8vcsJ5YNZA" name="submit" label="Gyite Paci" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_fLc5QChQEeyl8vcsJ5YNZA" name="cancel" label="Naoszt megse" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
       <table xmi:id="_Ls9AkChNEeyl8vcsJ5YNZA" name="Table" label="Table" />
       <view xmi:id="_LszPkChNEeyl8vcsJ5YNZA" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_TfIcEChQEeyl8vcsJ5YNZA" name="a1" label="A1" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ne7UgChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
+        <components xsi:type="ui:DataField" xmi:id="_TfIcEChQEeyl8vcsJ5YNZA" name="a1" label="A1" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Ne7UgChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
         <components xsi:type="ui:DataField" xmi:id="_TfKRQChQEeyl8vcsJ5YNZA" name="a2" label="A2" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PUMNAChNEeyl8vcsJ5YNZA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT"/>
       </view>
     </elements>
