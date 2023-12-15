@@ -261,16 +261,16 @@
       <components xsi:type="ui:DataField" xmi:id="_yEm0YOOjEeuTFeBuQgBSDg" name="name" label="Name" iconName="atom-variant" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
     <table xmi:id="_uT0qYOOjEeuTFeBuQgBSDg" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-      <columns xsi:type="ui:DataColumn" xmi:id="_yEp3sOOjEeuTFeBuQgBSDg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_yEp3sOOjEeuTFeBuQgBSDg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_vBdzgOOjEeuTFeBuQgBSDg"/>
     </table>
     <view xmi:id="_uTkywOOjEeuTFeBuQgBSDg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:Group" xmi:id="_7DfzMORtEeuSU8xLq1yYbw" name="group_2" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
         <components xsi:type="ui:Group" xmi:id="_YbZWwORtEeuSU8xLq1yYbw" name="Stars" label="Stars" iconName="star-shooting" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:TabularReferenceField" xmi:id="_0v_DMORsEeuSU8xLq1yYbw" name="stars" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" relationFeature="_ZAxcEORqEeuSU8xLq1yYbw" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-            <columns xsi:type="ui:DataColumn" xmi:id="_0v_qQORsEeuSU8xLq1yYbw" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_0v_qQORsEeuSU8xLq1yYbw" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
           </components>
           <components xsi:type="ui:TabularReferenceField" xmi:id="_0wCtkORsEeuSU8xLq1yYbw" name="matter" label="Matter" iconName="chart-bubble" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_pgtZQORqEeuSU8xLq1yYbw" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-            <columns xsi:type="ui:DataColumn" xmi:id="_0wDUoORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_0wDUoORsEeuSU8xLq1yYbw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_0wEiwORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
           </components>
         </components>
@@ -296,12 +296,12 @@
       <components xsi:type="ui:DataField" xmi:id="_0wKpYORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="star-shooting" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
     <table xmi:id="_-LteIORpEeuSU8xLq1yYbw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wL3gORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wL3gORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ljTIgORqEeuSU8xLq1yYbw"/>
     </table>
     <view xmi:id="_-LhQ4ORpEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:DataField" xmi:id="_0wKCUORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="star" col="2" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_ljTIgORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_0wMekORsEeuSU8xLq1yYbw" name="planets" label="Planets" iconName="earth" col="10" stretch="BOTH" row="10" fit="LOOSE" onBlur="false" relationFeature="_j1NPAORqEeuSU8xLq1yYbw" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_0wNssORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_0wNssORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
       </components>
     </view>
   </elements>
@@ -358,7 +358,7 @@
       <components xsi:type="ui:DataField" xmi:id="_0wQwAORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="brightness-1" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
     </form>
     <table xmi:id="_iyX5AORqEeuSU8xLq1yYbw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wR-IORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wR-IORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_mRaywORqEeuSU8xLq1yYbw"/>
     </table>
     <view xmi:id="_iyJ2kORqEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:DataField" xmi:id="_0wQI8ORsEeuSU8xLq1yYbw" name="name" label="Name" iconName="brightness-1" col="4" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_mRaywORqEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
@@ -382,7 +382,7 @@
       <components xsi:type="ui:ActionButton" xmi:id="_oVOOoOueEeuFw4gzldtBeg" name="actionButton" label="create it" iconName="flare" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
     </form>
     <table xmi:id="_nsUDcORqEeuSU8xLq1yYbw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-      <columns xsi:type="ui:DataColumn" xmi:id="_0wUaYORsEeuSU8xLq1yYbw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0wUaYORsEeuSU8xLq1yYbw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_AmTb0ORrEeuSU8xLq1yYbw"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_0wW2oORsEeuSU8xLq1yYbw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_e-lB0ORrEeuSU8xLq1yYbw"/>
     </table>
     <view xmi:id="_nsJrYORqEeuSU8xLq1yYbw" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
@@ -444,7 +444,7 @@
         <components xsi:type="ui:DataField" xmi:id="_uN0FQFENEeyWtMpj61RngA" name="shortNote" label="Short Note" iconName="scatter-plot-outline" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </form>
       <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" label="List of Matters" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
       </table>
       <view xmi:id="_D0qQEOq_EeuMzos2n42msw" name="View" label="Matter" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
@@ -458,15 +458,15 @@
         <inherited xmi:id="_fReL0ORvEeuSU8xLq1yYbw"/>
       </attributes>
       <form xmi:id="_WhnfwORvEeuSU8xLq1yYbw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_FzijcORwEeuSU8xLq1yYbw" name="message" label="Message" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_FzijcORwEeuSU8xLq1yYbw" name="message" label="Message" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:ActionButton" xmi:id="_7-ZxkE7vEeycO-gUAWxcVg" name="actionButton" label="send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_8kRewE7vEeycO-gUAWxcVg" name="actionButton_2" label="do not send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
       <table xmi:id="_WhtmYORvEeuSU8xLq1yYbw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_FzjxkORwEeuSU8xLq1yYbw" name="message" label="message" iconName="text_fields" visible="true" sort="NONE" dataFeature="_fRbIgORvEeuSU8xLq1yYbw"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_FzjxkORwEeuSU8xLq1yYbw" name="message" label="message" iconName="format_size" visible="true" sort="NONE" dataFeature="_fRbIgORvEeuSU8xLq1yYbw"/>
       </table>
       <view xmi:id="_Whe84ORvEeuSU8xLq1yYbw" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-        <components xsi:type="ui:DataField" xmi:id="_FzfgIORwEeuSU8xLq1yYbw" name="message" label="Message" iconName="text_fields" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="true" textWidget="TEXT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_FzfgIORwEeuSU8xLq1yYbw" name="message" label="Message" iconName="format_size" col="12" stretch="BOTH" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="true" textWidget="TEXT" booleanWidget="CHECKBOX"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_ePJ3QE7rEeycO-gUAWxcVg" name="Star" createable="false" updateable="false" deleteable="false">
@@ -481,12 +481,12 @@
         <components xsi:type="ui:DataField" xmi:id="_GupdgE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="star" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </form>
       <table xmi:id="_ePdZQE7rEeycO-gUAWxcVg" name="Table" label="Stars" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_Gur5wE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Gur5wE7vEeycO-gUAWxcVg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
       </table>
       <view xmi:id="_ePRzEE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_ePkuAE7rEeycO-gUAWxcVg" openInDialog="true">
         <components xsi:type="ui:DataField" xmi:id="_GumaME7vEeycO-gUAWxcVg" name="name" label="Name" iconName="star" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_GuuWAE7vEeycO-gUAWxcVg" name="planets" label="Planets" iconName="earth" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Hfxf0E7sEeycO-gUAWxcVg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_GuyAYE7vEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_GuyAYE7vEeycO-gUAWxcVg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3FUFjiEeyV2_3ibolaNQ" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYFjiEeyV2_3ibolaNQ" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYVjiEeyV2_3ibolaNQ" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
@@ -543,10 +543,10 @@
         <inherited xmi:id="_sFJ3gBMcEe2_DOUDKkB20Q"/>
       </operations>
       <form xmi:id="_oUOCwE7rEeycO-gUAWxcVg" name="Form" label="Create a Planet" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_QKK8wE7vEeycO-gUAWxcVg" name="name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_oUXzwE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </form>
       <table xmi:id="_oUSUME7rEeycO-gUAWxcVg" name="Table" label="Planets" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_QKMx8E7vEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_QKMx8E7vEeycO-gUAWxcVg" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_QKbbcE7vEeycO-gUAWxcVg" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_QKWi8E7vEeycO-gUAWxcVg" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_QKSRgE7vEeycO-gUAWxcVg" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
@@ -574,7 +574,7 @@
           </components>
           <components xsi:type="ui:Group" xmi:id="_O4RKEFDeEey-DYXjl_ShsA" name="Right" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="1" fit="LOOSE">
             <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" label="Creatures" iconName="unicorn" col="6" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-              <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+              <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
             </components>
           </components>
         </components>
@@ -613,13 +613,13 @@
         <inherited xmi:id="_TcFg0E7sEeycO-gUAWxcVg"/>
       </operations>
       <form xmi:id="_rJEI8E7rEeycO-gUAWxcVg" name="Form" label="Create Creature" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_HgR2kFDjEey0iLlaD0x8pw" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_HgR2kFDjEey0iLlaD0x8pw" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_SMnhYE8KEeycO-gUAWxcVg" name="id" label="ID" iconName="dialpad" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RCyLgE8KEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:ActionButton" xmi:id="_bvnD8E7xEeycO-gUAWxcVg" name="actionButton" label="create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
         <components xsi:type="ui:ActionButton" xmi:id="_cR8U8E7xEeycO-gUAWxcVg" name="actionButton_2" label="do not create" col="6" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
       <table xmi:id="_rJJBcE7rEeycO-gUAWxcVg" name="Table" label="Creatures" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_ZZ2tgE7xEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_ZZ2tgE7xEeycO-gUAWxcVg" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_SMsZ4E8KEeycO-gUAWxcVg" name="id" label="ID" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
       </table>
       <view xmi:id="_rI_3gE7rEeycO-gUAWxcVg" name="View" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_rJOhAE7rEeycO-gUAWxcVg">
@@ -628,7 +628,7 @@
         <components xsi:type="ui:DataField" xmi:id="_CTm2AFDmEeyjf_w6-3_EHA" name="rewarded" label="Rewarded" iconName="sparkles" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5kJUlDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_CTln4FDmEeyjf_w6-3_EHA" name="punished" label="Punished" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_N5f34FDiEey0iLlaD0x8pw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ZZ4isE7xEeycO-gUAWxcVg" name="planet" label="Planet" iconName="circle-double" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_MWkPoE7sEeycO-gUAWxcVg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ6X4E7xEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_ZZ6X4E7xEeycO-gUAWxcVg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_oUXzwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ8NEE7xEeycO-gUAWxcVg" name="peaceful" label="peaceful" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUcsQE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ9bME7xEeycO-gUAWxcVg" name="inhabited" label="inhabited" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUhkwE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ZZ_QYE7xEeycO-gUAWxcVg" name="habitable" label="habitable" iconName="check_box" visible="true" sort="NONE" dataFeature="_oUmdQE7rEeycO-gUAWxcVg"/>
@@ -705,14 +705,14 @@
         <components xsi:type="ui:DataField" xmi:id="_iqGZwFjJEeyV2_3ibolaNQ" name="originOfName" label="OriginOfName" iconName="weather-night" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_AB0T8VjFEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_28AhMBn_Ee2lYv3NngvLeA" name="discovered" label="Discovered" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ANdmYBMZEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_28BIQBn_Ee2lYv3NngvLeA" name="astronomer" label="Astronomer" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_Jr3IkBMbEe2_DOUDKkB20Q" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_28BvUBn_Ee2lYv3NngvLeA" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_28BvUBn_Ee2lYv3NngvLeA" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_28BvURn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA"/>
         </components>
       </form>
       <table xmi:id="_YT0hQE7rEeycO-gUAWxcVg" name="Table" label="Galaxies" rowsPerPage="25" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_8AiKcE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_YT6n4E7rEeycO-gUAWxcVg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_EIBPIFjXEeyV2_3ibolaNQ" name="real" label="Real" iconName="check_box" visible="true" sort="NONE" dataFeature="_Q3EmkFjVEeyV2_3ibolaNQ"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_Vne4AFjJEeyV2_3ibolaNQ" name="constellation" label="Constellation" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ABgK4FjFEeyV2_3ibolaNQ"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Vne4AFjJEeyV2_3ibolaNQ" name="constellation" label="Constellation" iconName="format_size" visible="true" sort="NONE" dataFeature="_ABgK4FjFEeyV2_3ibolaNQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_Vnh7UFjJEeyV2_3ibolaNQ" name="magnitude" label="Magnitude" iconName="dialpad" visible="true" sort="NONE" dataFeature="_ABu0YFjFEeyV2_3ibolaNQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_Vnh7UVjJEeyV2_3ibolaNQ" name="nakedEye" label="Naked Eye" iconName="check_box" visible="true" sort="NONE" dataFeature="_ABotwFjFEeyV2_3ibolaNQ"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_cE_G8FjJEeyV2_3ibolaNQ" name="darkMatter" label="Dark Matter" iconName="dialpad" visible="true" sort="NONE" dataFeature="_YT-5UE7rEeycO-gUAWxcVg"/>
@@ -724,7 +724,7 @@
         <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
           <components xsi:type="ui:Group" xmi:id="_D4bTwE7uEeycO-gUAWxcVg" name="group" label="Stars" iconName="star-shooting" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:TabularReferenceField" xmi:id="_8AxbAE7tEeycO-gUAWxcVg" name="stars" col="12" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_B7jpUE7sEeycO-gUAWxcVg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-              <columns xsi:type="ui:DataColumn" xmi:id="_8AzQME7tEeycO-gUAWxcVg" name="name" label="name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+              <columns xsi:type="ui:DataColumn" xmi:id="_8AzQME7tEeycO-gUAWxcVg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
             </components>
           </components>
           <components xsi:type="ui:Group" xmi:id="_Emq50E7uEeycO-gUAWxcVg" name="group_2" label="About" iconName="flare" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="true" col="6" stretch="BOTH" row="1" fit="LOOSE">
@@ -740,13 +740,13 @@
           <components xsi:type="ui:Group" xmi:id="_0LmPoBMbEe2_DOUDKkB20Q" name="Discoverer" label="Discoverer" iconName="telescope" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:DataField" xmi:id="_conRABMcEe2_DOUDKkB20Q" name="discovered" label="Discovered" iconName="schedule" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ANdmYBMZEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
             <components xsi:type="ui:TabularReferenceField" xmi:id="_conRARMcEe2_DOUDKkB20Q" name="astronomer" label="Astronomer" iconName="table_rows" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_Jr3IkBMbEe2_DOUDKkB20Q" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-              <columns xsi:type="ui:DataColumn" xmi:id="_con4EBMcEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+              <columns xsi:type="ui:DataColumn" xmi:id="_con4EBMcEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
               <columns xsi:type="ui:DataColumn" xmi:id="_yIZoQBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA"/>
             </components>
           </components>
           <components xsi:type="ui:Group" xmi:id="_KkOiwFjFEeyV2_3ibolaNQ" name="group_3" label="Matter" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="true" col="12" stretch="NONE" row="1" fit="LOOSE">
             <components xsi:type="ui:TabularReferenceField" xmi:id="_8A3hoE7tEeycO-gUAWxcVg" name="matter" label="Matter" iconName="chart-bubble" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_EgV6QE7sEeycO-gUAWxcVg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-              <columns xsi:type="ui:DataColumn" xmi:id="_8A4vwE7tEeycO-gUAWxcVg" name="type" label="type" iconName="list" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
+              <columns xsi:type="ui:DataColumn" xmi:id="_8A4vwE7tEeycO-gUAWxcVg" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw"/>
               <columns xsi:type="ui:DataColumn" xmi:id="_8A594E7tEeycO-gUAWxcVg" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw"/>
             </components>
             <components xsi:type="ui:DataField" xmi:id="_8Aj_oE7tEeycO-gUAWxcVg" name="darkMatter" label="Dark Matter" iconName="chart-bubble" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT-5UE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
@@ -773,9 +773,9 @@
       </attributes>
       <form xmi:id="_NdxA0IpLEey5y6LC5xJDPg" name="Form" label="Create a Creature" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_B7CnwI5tEey-Gcr6waPWDQ" name="id" label="Id" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SQ6mwIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_B7D14I5tEey-Gcr6waPWDQ" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SQmdsIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_B7D14I5tEey-Gcr6waPWDQ" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SQmdsIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_B7FEAI5tEey-Gcr6waPWDQ" name="signs" label="Signs" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_kMF9cIpMEey5y6LC5xJDPg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_B7FrEI5tEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_B7FrEI5tEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="format_size" visible="true" sort="NONE" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_B7G5MI5tEey-Gcr6waPWDQ" name="supernatural" label="Supernatural" iconName="check_box" visible="true" sort="NONE" dataFeature="_c0i9kIpLEey5y6LC5xJDPg"/>
         </components>
         <components xsi:type="ui:ActionButton" xmi:id="_HJN80I5tEey-Gcr6waPWDQ" name="save" label="save" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
@@ -796,10 +796,10 @@
       </attributes>
       <mapping xmi:id="_c0XXYIpLEey5y6LC5xJDPg" target="_WD0QoIpLEey5y6LC5xJDPg"/>
       <form xmi:id="_c0KjEIpLEey5y6LC5xJDPg" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_nHGQsI5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_nHGQsI5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_nHG3wI5XEey-Gcr6waPWDQ" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0i9kIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_nHHe0I5XEey-Gcr6waPWDQ" name="creatures" label="Creatures" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_e17mgIpLEey5y6LC5xJDPg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_nHIs8I5XEey-Gcr6waPWDQ" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_nHIs8I5XEey-Gcr6waPWDQ" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nHJUAI5XEey-Gcr6waPWDQ" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nHKiII5XEey-Gcr6waPWDQ" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nHLJMI5XEey-Gcr6waPWDQ" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
@@ -807,14 +807,14 @@
         </components>
       </form>
       <table xmi:id="_c0R30IpLEey5y6LC5xJDPg" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_jtROII5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="text_fields" visible="true" sort="NONE" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_jtROII5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="format_size" visible="true" sort="NONE" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_jtX70I5XEey-Gcr6waPWDQ" name="supernatural" label="Supernatural" iconName="check_box" visible="true" sort="NONE" dataFeature="_c0i9kIpLEey5y6LC5xJDPg"/>
       </table>
       <view xmi:id="_c0BZIIpLEey5y6LC5xJDPg" name="View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-        <components xsi:type="ui:DataField" xmi:id="_lUFa8I5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_lUFa8I5XEey-Gcr6waPWDQ" name="sign" label="Sign" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0ZMkIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_lUK6gI5XEey-Gcr6waPWDQ" name="supernatural" label="Supernatural" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c0i9kIpLEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_lUMvsI5XEey-Gcr6waPWDQ" name="creatures" label="Creatures" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_e17mgIpLEey5y6LC5xJDPg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-          <columns xsi:type="ui:DataColumn" xmi:id="_lURBII5XEey-Gcr6waPWDQ" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_lURBII5XEey-Gcr6waPWDQ" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_rJOhAE7rEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_lURoMI5XEey-Gcr6waPWDQ" name="id" label="Id" iconName="dialpad" visible="true" sort="NONE" dataFeature="_RCyLgE8KEeycO-gUAWxcVg"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_lUSPQI5XEey-Gcr6waPWDQ" name="punished" label="Punished" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5f34FDiEey0iLlaD0x8pw"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_lUS2UI5XEey-Gcr6waPWDQ" name="rewarded" label="Rewarded" iconName="dialpad" visible="true" sort="NONE" dataFeature="_N5kJUlDiEey0iLlaD0x8pw"/>
@@ -837,11 +837,11 @@
       </form>
       <table xmi:id="_39UPwIpNEey5y6LC5xJDPg" name="Table" label="List of Matters" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_6-LlUI5WEey-Gcr6waPWDQ" name="mass" label="Mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_5tcwoIpNEey5y6LC5xJDPg"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_6-MMYI5WEey-Gcr6waPWDQ" name="shortNote" label="ShortNote" iconName="text_fields" visible="true" sort="NONE" dataFeature="_8XMaEIpNEey5y6LC5xJDPg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_6-MMYI5WEey-Gcr6waPWDQ" name="shortNote" label="ShortNote" iconName="format_size" visible="true" sort="NONE" dataFeature="_8XMaEIpNEey5y6LC5xJDPg"/>
       </table>
       <view xmi:id="_39IpkIpNEey5y6LC5xJDPg" name="View" label="Matter details" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:DataField" xmi:id="_5ckooI5WEey-Gcr6waPWDQ" name="mass" label="Mass" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_5tcwoIpNEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-        <components xsi:type="ui:DataField" xmi:id="_5cl2wI5WEey-Gcr6waPWDQ" name="shortNote" label="ShortNote" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_8XMaEIpNEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_5cl2wI5WEey-Gcr6waPWDQ" name="shortNote" label="ShortNote" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_8XMaEIpNEey5y6LC5xJDPg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_3t5HIBMaEe2_DOUDKkB20Q" name="Astronomer" createable="false" updateable="false" deleteable="false">
@@ -853,15 +853,15 @@
       </attributes>
       <mapping xmi:id="_D-nR4BMbEe2_DOUDKkB20Q" target="_i34hkBMaEe2_DOUDKkB20Q"/>
       <form xmi:id="_3uEGQBMaEe2_DOUDKkB20Q" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-        <components xsi:type="ui:DataField" xmi:id="_WgmmYBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_WgmmYBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_6FjsEBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </form>
       <table xmi:id="_3uHwoBMaEe2_DOUDKkB20Q" name="TransferObject_Table" label="TransferObject Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_WgnNcBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_WgnNcBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_6FmIUBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" visible="true" sort="NONE" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA"/>
       </table>
       <view xmi:id="_3t-msBMaEe2_DOUDKkB20Q" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-        <components xsi:type="ui:DataField" xmi:id="_WglYQBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="text_fields" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
+        <components xsi:type="ui:DataField" xmi:id="_WglYQBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_6FgowBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       </view>
     </elements>
