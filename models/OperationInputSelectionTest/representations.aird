@@ -1,373 +1,373 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/tree/description/1.0.0" xmlns:description_2="http://www.eclipse.org/sirius/table/description/1.1.0" xmlns:description_3="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:filter="http://www.eclipse.org/sirius/diagram/description/filter/1.1.0" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:operation="http://blackbelt.hu/judo/meta/esm/operation" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:table="http://www.eclipse.org/sirius/table/1.1.0" xmlns:tree="http://www.eclipse.org/sirius/tree/1.0.0" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/tree/description/1.0.0 http://www.eclipse.org/sirius/tree/1.0.0#//description http://www.eclipse.org/sirius/table/description/1.1.0 http://www.eclipse.org/sirius/table/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/filter/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/filter http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/operation http://blackbelt.hu/judo/meta/esm#//operation http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui">
-  <viewpoint:DAnalysis uid="_ngi_wOOjEeuTFeBuQgBSDg" selectedViews="_nirGsOOjEeuTFeBuQgBSDg" version="14.6.0.202110251100">
+  <viewpoint:DAnalysis uid="_ngi_wOOjEeuTFeBuQgBSDg" selectedViews="_nirGsOOjEeuTFeBuQgBSDg" version="15.2.0.202303281325">
     <semanticResources>model/OperationInputSelectionTest.model</semanticResources>
     <semanticResources>frontend/operationinputselectiontest__god/OperationInputSelectionTest-esm.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_nirGsOOjEeuTFeBuQgBSDg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njEIQuOjEeuTFeBuQgBSDg" name="Model Tree" repPath="#_njAd4OOjEeuTFeBuQgBSDg" changeId="d880f78e-1599-45ba-bb1a-3711c1d47d2d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njEIQuOjEeuTFeBuQgBSDg" name="Model Tree" repPath="#_njAd4OOjEeuTFeBuQgBSDg" changeId="1704712524322">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/OperationInputSelectionTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nje_AOOjEeuTFeBuQgBSDg" name="Accesspoint Table" repPath="#_njVOAOOjEeuTFeBuQgBSDg" changeId="07d34f00-caa7-4132-b4b1-390d85659e0b">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nje_AOOjEeuTFeBuQgBSDg" name="Accesspoint Table" repPath="#_njVOAOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='Accesspoint%20Table']"/>
         <target xmi:type="namespace:Model" href="model/OperationInputSelectionTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njp-IeOjEeuTFeBuQgBSDg" name="Datatype Table" repPath="#_njhbQOOjEeuTFeBuQgBSDg" changeId="fc408652-a31f-4f21-8462-ba9278126267">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njp-IeOjEeuTFeBuQgBSDg" name="Datatype Table" repPath="#_njhbQOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='DataTypeTable']"/>
         <target xmi:type="namespace:Model" href="model/OperationInputSelectionTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njtohOOjEeuTFeBuQgBSDg" name="Annotation Table" repPath="#_njsaYOOjEeuTFeBuQgBSDg" changeId="cb7befb2-b78f-4f83-946b-a21ef49f81a5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njtohOOjEeuTFeBuQgBSDg" name="Annotation Table" repPath="#_njsaYOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/OperationInputSelectionTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nk8-oOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" repPath="#_nkg5wOOjEeuTFeBuQgBSDg" changeId="cc35d6d0-d68d-432e-9586-8c936d9600fd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nk8-oOOjEeuTFeBuQgBSDg" name="OperationInputSelectionTest" repPath="#_nkg5wOOjEeuTFeBuQgBSDg" changeId="1704712616742">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/OperationInputSelectionTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_tQF8iOOjEeuTFeBuQgBSDg" name="Menu Table" repPath="#_tQFVcOOjEeuTFeBuQgBSDg" changeId="4d9331c5-d233-445f-928d-917a86dfc4a6">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_tQF8iOOjEeuTFeBuQgBSDg" name="Menu Table" repPath="#_tQFVcOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']"/>
         <target xmi:type="accesspoint:ActorType" href="model/OperationInputSelectionTest.model#_tQBrEOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uThIYuOjEeuTFeBuQgBSDg" name="Structure" repPath="#_uTf6QOOjEeuTFeBuQgBSDg" changeId="40d5daa0-0b83-4849-8448-392c0bc2af74">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uThIYuOjEeuTFeBuQgBSDg" name="Structure" repPath="#_uTf6QOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uTpEMOOjEeuTFeBuQgBSDg" name="View" repPath="#_uTmA4OOjEeuTFeBuQgBSDg" changeId="22aa9cca-b546-4aa7-bd4b-aac821390f5f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uTpEMOOjEeuTFeBuQgBSDg" name="View" repPath="#_uTmA4OOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uTxAAOOjEeuTFeBuQgBSDg" name="Form" repPath="#_uTujwOOjEeuTFeBuQgBSDg" changeId="5db8cce0-3ef4-4c18-966e-32eb00359d39">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uTxAAOOjEeuTFeBuQgBSDg" name="Form" repPath="#_uTujwOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uT3tsOOjEeuTFeBuQgBSDg" name="Table" repPath="#_uT2fkOOjEeuTFeBuQgBSDg" changeId="34e26d9b-d21d-4e53-9d14-b43c728458fe">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uT3tsOOjEeuTFeBuQgBSDg" name="Table" repPath="#_uT2fkOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y43i4uOjEeuTFeBuQgBSDg" name="Structure" repPath="#_y42UwOOjEeuTFeBuQgBSDg" changeId="cb957868-2fa3-494e-b982-94fa6aa81ccf">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y43i4uOjEeuTFeBuQgBSDg" name="Structure" repPath="#_y42UwOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y49pgOOjEeuTFeBuQgBSDg" name="View" repPath="#_y49CcOOjEeuTFeBuQgBSDg" changeId="da32c5fd-6dd4-40cb-affb-7ae57319b6fd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y49pgOOjEeuTFeBuQgBSDg" name="View" repPath="#_y49CcOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y5CiAOOjEeuTFeBuQgBSDg" name="Form" repPath="#_y5B68OOjEeuTFeBuQgBSDg" changeId="e734e7bf-4fff-44bc-8def-5dc4dd8c3f05">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y5CiAOOjEeuTFeBuQgBSDg" name="Form" repPath="#_y5B68OOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y5GzdOOjEeuTFeBuQgBSDg" name="Table" repPath="#_y5GzcOOjEeuTFeBuQgBSDg" changeId="949d519b-5b7c-40ea-ba23-7e10181636a6">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_y5GzdOOjEeuTFeBuQgBSDg" name="Table" repPath="#_y5GzcOOjEeuTFeBuQgBSDg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-LZ8IORpEeuSU8xLq1yYbw" name="Structure" repPath="#_-LYG8ORpEeuSU8xLq1yYbw" changeId="7ac5faea-4376-4d4f-ba86-def64006d207">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-LZ8IORpEeuSU8xLq1yYbw" name="Structure" repPath="#_-LYG8ORpEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-Lk7QORpEeuSU8xLq1yYbw" name="View" repPath="#_-LifAORpEeuSU8xLq1yYbw" changeId="6f784e84-3084-419c-af91-f5c3defe3f98">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-Lk7QORpEeuSU8xLq1yYbw" name="View" repPath="#_-LifAORpEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-Lqa0ORpEeuSU8xLq1yYbw" name="Form" repPath="#_-LpMsORpEeuSU8xLq1yYbw" changeId="e501c38f-feb4-4fa9-883a-9677980b94a1">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-Lqa0ORpEeuSU8xLq1yYbw" name="Form" repPath="#_-LpMsORpEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-LvTUORpEeuSU8xLq1yYbw" name="Table" repPath="#_-LusQORpEeuSU8xLq1yYbw" changeId="c14e4870-8d59-4f5e-a5ab-170a54d17fab">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_-LvTUORpEeuSU8xLq1yYbw" name="Table" repPath="#_-LusQORpEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyDv9eRqEeuSU8xLq1yYbw" name="Structure" repPath="#_iyDI4ORqEeuSU8xLq1yYbw" changeId="c8b8eb0b-10f0-4e14-90f8-6c2eb9e6f5bd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyDv9eRqEeuSU8xLq1yYbw" name="Structure" repPath="#_iyDI4ORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:EntityType" href="model/OperationInputSelectionTest.model#_ix-3cORqEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyMS0ORqEeuSU8xLq1yYbw" name="View" repPath="#_iyLrwORqEeuSU8xLq1yYbw" changeId="40bdc024-61aa-4753-a70f-061ea78d79ff">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyMS0ORqEeuSU8xLq1yYbw" name="View" repPath="#_iyLrwORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_iyJ2kORqEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyTnk-RqEeuSU8xLq1yYbw" name="Form" repPath="#_iyTAgORqEeuSU8xLq1yYbw" changeId="57bf4f11-59d1-4b14-96be-951fe7cfdaa6">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyTnk-RqEeuSU8xLq1yYbw" name="Form" repPath="#_iyTAgORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_iyRyYORqEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyZuM-RqEeuSU8xLq1yYbw" name="Table" repPath="#_iyZHIORqEeuSU8xLq1yYbw" changeId="7c4a4d0b-e4fb-4847-9e48-dbd35f0e0880">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_iyZuM-RqEeuSU8xLq1yYbw" name="Table" repPath="#_iyZHIORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_iyX5AORqEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsEy5eRqEeuSU8xLq1yYbw" name="Structure" repPath="#_nsEL0ORqEeuSU8xLq1yYbw" changeId="23be6fa8-09c7-4248-95da-8d395a0147e4">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsEy5eRqEeuSU8xLq1yYbw" name="Structure" repPath="#_nsEL0ORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsK5hORqEeuSU8xLq1yYbw" name="View" repPath="#_nsK5gORqEeuSU8xLq1yYbw" changeId="07b78626-52c9-4a94-b54d-8d360fb5f0cd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsK5hORqEeuSU8xLq1yYbw" name="View" repPath="#_nsK5gORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsQZEORqEeuSU8xLq1yYbw" name="Form" repPath="#_nsPyAORqEeuSU8xLq1yYbw" changeId="3e99a5e1-de7e-42b7-869c-748f2e8177ee">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsQZEORqEeuSU8xLq1yYbw" name="Form" repPath="#_nsPyAORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsVRlORqEeuSU8xLq1yYbw" name="Table" repPath="#_nsVRkORqEeuSU8xLq1yYbw" changeId="21ad9559-4ff1-42e2-acce-7c417045fa33">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nsVRlORqEeuSU8xLq1yYbw" name="Table" repPath="#_nsVRkORqEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WhXoIuRvEeuSU8xLq1yYbw" name="Structure" repPath="#_WhWaAORvEeuSU8xLq1yYbw" changeId="0ed5a17f-de3d-44b6-bb57-b6e6fdd25ffd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WhXoIuRvEeuSU8xLq1yYbw" name="Structure" repPath="#_WhWaAORvEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_WhMpAORvEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WhjOUORvEeuSU8xLq1yYbw" name="View" repPath="#_WhinQORvEeuSU8xLq1yYbw" changeId="b2ae0b20-4c4f-4e6a-bb8b-58a71ee9540d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WhjOUORvEeuSU8xLq1yYbw" name="View" repPath="#_WhinQORvEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_Whe84ORvEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Whot5ORvEeuSU8xLq1yYbw" name="Form" repPath="#_Whot4ORvEeuSU8xLq1yYbw" changeId="d786dce6-c5b7-4215-a344-a60c584cb0eb">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Whot5ORvEeuSU8xLq1yYbw" name="Form" repPath="#_Whot4ORvEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_WhnfwORvEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Whu0hORvEeuSU8xLq1yYbw" name="Table" repPath="#_Whu0gORvEeuSU8xLq1yYbw" changeId="40a6310d-70ba-422d-91f9-13675b05af4f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Whu0hORvEeuSU8xLq1yYbw" name="Table" repPath="#_Whu0gORvEeuSU8xLq1yYbw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_WhtmYORvEeuSU8xLq1yYbw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D0kJcOq_EeuMzos2n42msw" name="Structure" repPath="#_D0iUQOq_EeuMzos2n42msw" changeId="06110264-80ae-43aa-bff2-e52f97ea63ae">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D0kJcOq_EeuMzos2n42msw" name="Structure" repPath="#_D0iUQOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D0uhgOq_EeuMzos2n42msw" name="View" repPath="#_D0sFQOq_EeuMzos2n42msw" changeId="bfa09a5b-7720-4f1b-9454-0d79f892be9d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D0uhgOq_EeuMzos2n42msw" name="View" repPath="#_D0sFQOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D01PMOq_EeuMzos2n42msw" name="Form" repPath="#_D0zaAOq_EeuMzos2n42msw" changeId="c83a9396-79d2-4d6d-84a6-b5aef470832e">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D01PMOq_EeuMzos2n42msw" name="Form" repPath="#_D0zaAOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D06Hs-q_EeuMzos2n42msw" name="Table" repPath="#_D05goOq_EeuMzos2n42msw" changeId="7e4c4f7e-d6f8-46e3-bda2-7579cd99b731">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_D06Hs-q_EeuMzos2n42msw" name="Table" repPath="#_D05goOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0QE0-q_EeuMzos2n42msw" name="Structure" repPath="#_E0O2sOq_EeuMzos2n42msw" changeId="07f9c9e1-5562-46e4-8a04-404d2a65d910">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0QE0-q_EeuMzos2n42msw" name="Structure" repPath="#_E0O2sOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0eHQOq_EeuMzos2n42msw" name="View" repPath="#_E0dgMOq_EeuMzos2n42msw" changeId="2191d43f-cb5e-47be-807d-26e5eaf8151f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0eHQOq_EeuMzos2n42msw" name="View" repPath="#_E0dgMOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0k08Oq_EeuMzos2n42msw" name="Form" repPath="#_E0kN4Oq_EeuMzos2n42msw" changeId="49937e48-5a8c-4d46-a22a-435a34b75a8c">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0k08Oq_EeuMzos2n42msw" name="Form" repPath="#_E0kN4Oq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0sJs-q_EeuMzos2n42msw" name="Table" repPath="#_E0rioOq_EeuMzos2n42msw" changeId="6a4c18a4-663a-452a-846b-887eb7e386d1">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E0sJs-q_EeuMzos2n42msw" name="Table" repPath="#_E0rioOq_EeuMzos2n42msw" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lX1vMP5wEeuguaUmfG1TVg" name="Structure" repPath="#_lXz6AP5wEeuguaUmfG1TVg" changeId="870396f6-af0f-4999-947e-54fdab2de0d5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lX1vMP5wEeuguaUmfG1TVg" name="Structure" repPath="#_lXz6AP5wEeuguaUmfG1TVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lX-5IP5wEeuguaUmfG1TVg" name="View" repPath="#_lX9D8P5wEeuguaUmfG1TVg" changeId="ede8ff53-b6ed-4ffb-9c1c-bf914bcfffb9">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lX-5IP5wEeuguaUmfG1TVg" name="View" repPath="#_lX9D8P5wEeuguaUmfG1TVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lYE_wP5wEeuguaUmfG1TVg" name="Form" repPath="#_lYDxoP5wEeuguaUmfG1TVg" changeId="6f22db2b-017a-4280-8858-151eeb67d96e">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lYE_wP5wEeuguaUmfG1TVg" name="Form" repPath="#_lYDxoP5wEeuguaUmfG1TVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lYJ4QP5wEeuguaUmfG1TVg" name="Table" repPath="#_lYJRMP5wEeuguaUmfG1TVg" changeId="a7785773-7ce9-47a9-a2d9-5c71b123f0e0">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lYJ4QP5wEeuguaUmfG1TVg" name="Table" repPath="#_lYJRMP5wEeuguaUmfG1TVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Wy6E8k7nEeycO-gUAWxcVg" name="Structure" repPath="#_Wy4PwE7nEeycO-gUAWxcVg" changeId="7051b6f1-b26f-4d98-89f1-2b6606d99001">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Wy6E8k7nEeycO-gUAWxcVg" name="Structure" repPath="#_Wy4PwE7nEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzGSME7nEeycO-gUAWxcVg" name="View" repPath="#_WzD18E7nEeycO-gUAWxcVg" changeId="e7f86a8a-6c9a-4dd5-ac63-21ca2b5df52d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzGSME7nEeycO-gUAWxcVg" name="View" repPath="#_WzD18E7nEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzOOAE7nEeycO-gUAWxcVg" name="Form" repPath="#_WzMY0E7nEeycO-gUAWxcVg" changeId="df08ce48-28e4-4e3d-894f-aa4b789fece0">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzOOAE7nEeycO-gUAWxcVg" name="Form" repPath="#_WzMY0E7nEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzUUo07nEeycO-gUAWxcVg" name="Table" repPath="#_WzTtkE7nEeycO-gUAWxcVg" changeId="3418c9a1-e3f4-4e96-99fa-4b13cd954b13">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WzUUo07nEeycO-gUAWxcVg" name="Table" repPath="#_WzTtkE7nEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UaFhU7pEeycO-gUAWxcVg" name="Structure" repPath="#_8UZecE7pEeycO-gUAWxcVg" changeId="b71e67d2-48bf-4c91-94c1-99e3b35caf2f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UaFhU7pEeycO-gUAWxcVg" name="Structure" repPath="#_8UZecE7pEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:EntityType" href="model/OperationInputSelectionTest.model#_8UXCME7pEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UiBU07pEeycO-gUAWxcVg" name="View" repPath="#_8UhaQE7pEeycO-gUAWxcVg" changeId="b3b42ecd-e293-42fb-905a-c1154298bda4">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UiBU07pEeycO-gUAWxcVg" name="View" repPath="#_8UhaQE7pEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_8UgMIE7pEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8Um50E7pEeycO-gUAWxcVg" name="Form" repPath="#_8UmSwE7pEeycO-gUAWxcVg" changeId="324c6ade-b10a-4267-a343-f9e91f70a3df">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8Um50E7pEeycO-gUAWxcVg" name="Form" repPath="#_8UmSwE7pEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_8UlEoE7pEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UrLQE7pEeycO-gUAWxcVg" name="Table" repPath="#_8UqkME7pEeycO-gUAWxcVg" changeId="3bca908e-0dd2-444c-bd3e-b3fb99b05de5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8UrLQE7pEeycO-gUAWxcVg" name="Table" repPath="#_8UqkME7pEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_8Up9IE7pEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTns8k7rEeycO-gUAWxcVg" name="Structure" repPath="#_YTme0E7rEeycO-gUAWxcVg" changeId="980d4f50-1e7d-417a-a87e-e17ecdd6fb8f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTns8k7rEeycO-gUAWxcVg" name="Structure" repPath="#_YTme0E7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTtMhE7rEeycO-gUAWxcVg" name="View" repPath="#_YTtMgE7rEeycO-gUAWxcVg" changeId="c477804f-bfb7-40ac-b0ad-faf18abe97a9">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTtMhE7rEeycO-gUAWxcVg" name="View" repPath="#_YTtMgE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTxd9E7rEeycO-gUAWxcVg" name="Form" repPath="#_YTxd8E7rEeycO-gUAWxcVg" changeId="9bbdbda6-5582-41e3-81e2-1dc44f09ced5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YTxd9E7rEeycO-gUAWxcVg" name="Form" repPath="#_YTxd8E7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YT2WdE7rEeycO-gUAWxcVg" name="Table" repPath="#_YT2WcE7rEeycO-gUAWxcVg" changeId="b7cc4d87-3e35-4797-bec6-4314cc0ffcb3">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YT2WdE7rEeycO-gUAWxcVg" name="Table" repPath="#_YT2WcE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePNhpU7rEeycO-gUAWxcVg" name="Structure" repPath="#_ePM6kE7rEeycO-gUAWxcVg" changeId="f63f2d3e-2b30-476a-b369-52d573f84222">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePNhpU7rEeycO-gUAWxcVg" name="Structure" repPath="#_ePM6kE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePU2Y07rEeycO-gUAWxcVg" name="View" repPath="#_ePUPUE7rEeycO-gUAWxcVg" changeId="daf71830-cf03-42aa-8484-15a543be9fa7">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePU2Y07rEeycO-gUAWxcVg" name="View" repPath="#_ePUPUE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePaV807rEeycO-gUAWxcVg" name="Form" repPath="#_ePZu4E7rEeycO-gUAWxcVg" changeId="9a897576-1236-4c64-9482-ecb99055e641">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePaV807rEeycO-gUAWxcVg" name="Form" repPath="#_ePZu4E7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePf1g07rEeycO-gUAWxcVg" name="Table" repPath="#_ePfOcE7rEeycO-gUAWxcVg" changeId="eb56cf99-8664-43dc-b266-e4fa6dbaf9c1">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePf1g07rEeycO-gUAWxcVg" name="Table" repPath="#_ePfOcE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePwUNk7rEeycO-gUAWxcVg" name="Structure" repPath="#_ePwUME7rEeycO-gUAWxcVg" changeId="9e4519ea-97fe-4fb3-a9aa-c8b2b22c8f08">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ePwUNk7rEeycO-gUAWxcVg" name="Structure" repPath="#_ePwUME7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP1Ms07rEeycO-gUAWxcVg" name="View" repPath="#_eP0loE7rEeycO-gUAWxcVg" changeId="bd8cb1a8-e4a7-4a80-994d-701cb1423963">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP1Ms07rEeycO-gUAWxcVg" name="View" repPath="#_eP0loE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP5eJE7rEeycO-gUAWxcVg" name="Form" repPath="#_eP5eIE7rEeycO-gUAWxcVg" changeId="616aa965-6e14-4dad-a095-5fd54a7a1c4a">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP5eJE7rEeycO-gUAWxcVg" name="Form" repPath="#_eP5eIE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP-Wo07rEeycO-gUAWxcVg" name="Table" repPath="#_eP9vkE7rEeycO-gUAWxcVg" changeId="0b3f2cb2-5406-49f8-ae08-35f66aab3ee3">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_eP-Wo07rEeycO-gUAWxcVg" name="Table" repPath="#_eP9vkE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUFf5U7rEeycO-gUAWxcVg" name="Structure" repPath="#_oUE40E7rEeycO-gUAWxcVg" changeId="8ceb6871-de78-4a84-8b28-303a85206299">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUFf5U7rEeycO-gUAWxcVg" name="Structure" repPath="#_oUE40E7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_oUAnYE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUK_dE7rEeycO-gUAWxcVg" name="View" repPath="#_oUK_cE7rEeycO-gUAWxcVg" changeId="37ce0a27-15c7-4cf2-96b7-2585dbfc29fd">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUK_dE7rEeycO-gUAWxcVg" name="View" repPath="#_oUK_cE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_oUJKQE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUP38U7rEeycO-gUAWxcVg" name="Form" repPath="#_oUPQ4E7rEeycO-gUAWxcVg" changeId="1bd06ee8-b8a1-4cd7-8cf7-2f9dc9957a72">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUP38U7rEeycO-gUAWxcVg" name="Form" repPath="#_oUPQ4E7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_oUOCwE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUUJY07rEeycO-gUAWxcVg" name="Table" repPath="#_oUTiUE7rEeycO-gUAWxcVg" changeId="a7a59dd5-e321-4130-bbe4-69e9e43c6313">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_oUUJY07rEeycO-gUAWxcVg" name="Table" repPath="#_oUTiUE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_oUSUME7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rI8NJU7rEeycO-gUAWxcVg" name="Structure" repPath="#_rI6_AE7rEeycO-gUAWxcVg" changeId="fa16e473-8c46-45ad-8b04-eacd847f6655">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rI8NJU7rEeycO-gUAWxcVg" name="Structure" repPath="#_rI6_AE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_rI5J0E7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJBss07rEeycO-gUAWxcVg" name="View" repPath="#_rJBFoE7rEeycO-gUAWxcVg" changeId="39bcccf3-a566-4955-9236-ed85e0bdea35">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJBss07rEeycO-gUAWxcVg" name="View" repPath="#_rJBFoE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_rI_3gE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJGlME7rEeycO-gUAWxcVg" name="Form" repPath="#_rJF-IE7rEeycO-gUAWxcVg" changeId="103f5a70-095b-409a-8aca-381274995e8b">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJGlME7rEeycO-gUAWxcVg" name="Form" repPath="#_rJF-IE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_rJEI8E7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJK2oE7rEeycO-gUAWxcVg" name="Table" repPath="#_rJKPkE7rEeycO-gUAWxcVg" changeId="de5e1b4c-6f62-4d6d-ac13-adfdffd54978">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rJK2oE7rEeycO-gUAWxcVg" name="Table" repPath="#_rJKPkE7rEeycO-gUAWxcVg" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_rJJBcE7rEeycO-gUAWxcVg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7Dq0pV0GEeylCdga_wJIBQ" name="Structure" repPath="#_7DpmgF0GEeylCdga_wJIBQ" changeId="70c5adf3-8f14-4410-adc5-5828e2bec94c">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7Dq0pV0GEeylCdga_wJIBQ" name="Structure" repPath="#_7DpmgF0GEeylCdga_wJIBQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7D2a010GEeylCdga_wJIBQ" name="View" repPath="#_7D1zwF0GEeylCdga_wJIBQ" changeId="e09c02a2-ce29-4874-9f25-0db94390ce37">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7D2a010GEeylCdga_wJIBQ" name="View" repPath="#_7D1zwF0GEeylCdga_wJIBQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7D_kxF0GEeylCdga_wJIBQ" name="Form" repPath="#_7D_kwF0GEeylCdga_wJIBQ" changeId="f00c27e1-a5cb-480d-9265-e64397160262">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7D_kxF0GEeylCdga_wJIBQ" name="Form" repPath="#_7D_kwF0GEeylCdga_wJIBQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7EJVxF0GEeylCdga_wJIBQ" name="Table" repPath="#_7EJVwF0GEeylCdga_wJIBQ" changeId="25e8785c-7cc4-40ad-8c1d-66a2c45b94df">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_7EJVxF0GEeylCdga_wJIBQ" name="Table" repPath="#_7EJVwF0GEeylCdga_wJIBQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2HJkl2HEeyJpeLlDpxPSQ" name="Structure" repPath="#_t2EGQF2HEeyJpeLlDpxPSQ" changeId="8ed1c05f-bec8-40c7-8472-d993b83da282">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2HJkl2HEeyJpeLlDpxPSQ" name="Structure" repPath="#_t2EGQF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2arkF2HEeyJpeLlDpxPSQ" name="View" repPath="#_t2YPUF2HEeyJpeLlDpxPSQ" changeId="864753fb-0e2f-40d8-9623-1ab5b73af71c">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2arkF2HEeyJpeLlDpxPSQ" name="View" repPath="#_t2YPUF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2iAUF2HEeyJpeLlDpxPSQ" name="Form" repPath="#_t2gyMF2HEeyJpeLlDpxPSQ" changeId="7cd580ad-47e9-485b-9646-9e8d1622f85d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2iAUF2HEeyJpeLlDpxPSQ" name="Form" repPath="#_t2gyMF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2oG8F2HEeyJpeLlDpxPSQ" name="Table" repPath="#_t2nf4F2HEeyJpeLlDpxPSQ" changeId="b0b3962c-3728-4a1b-afa4-bfb1ee7b8a9a">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_t2oG8F2HEeyJpeLlDpxPSQ" name="Table" repPath="#_t2nf4F2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8Xo5Ul2HEeyJpeLlDpxPSQ" name="Structure" repPath="#_8XnrMF2HEeyJpeLlDpxPSQ" changeId="a736696e-d169-4da7-ad0f-41edacc6c9cc">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8Xo5Ul2HEeyJpeLlDpxPSQ" name="Structure" repPath="#_8XnrMF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8XxcMF2HEeyJpeLlDpxPSQ" name="View" repPath="#_8Xw1IF2HEeyJpeLlDpxPSQ" changeId="beb85e14-e5a1-4e95-8907-85af5db48a56">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8XxcMF2HEeyJpeLlDpxPSQ" name="View" repPath="#_8Xw1IF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8X4J5F2HEeyJpeLlDpxPSQ" name="Form" repPath="#_8X4J4F2HEeyJpeLlDpxPSQ" changeId="1ca2e8a7-c744-46cd-8337-a531b516a404">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8X4J5F2HEeyJpeLlDpxPSQ" name="Form" repPath="#_8X4J4F2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8X-3lF2HEeyJpeLlDpxPSQ" name="Table" repPath="#_8X-3kF2HEeyJpeLlDpxPSQ" changeId="ac6c324c-cca9-423a-98a8-db55c04a2d0b">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_8X-3lF2HEeyJpeLlDpxPSQ" name="Table" repPath="#_8X-3kF2HEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Jj8tIl2JEeyJpeLlDpxPSQ" name="Structure" repPath="#_Jj5p0F2JEeyJpeLlDpxPSQ" changeId="89ee51ff-47cf-491a-af5c-fdee781c9a9e">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_Jj8tIl2JEeyJpeLlDpxPSQ" name="Structure" repPath="#_Jj5p0F2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkFQAF2JEeyJpeLlDpxPSQ" name="View" repPath="#_JkEo8F2JEeyJpeLlDpxPSQ" changeId="d82e2367-e9ef-472c-8683-0fe66bebf5f7">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkFQAF2JEeyJpeLlDpxPSQ" name="View" repPath="#_JkEo8F2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkLWo12JEeyJpeLlDpxPSQ" name="Form" repPath="#_JkKvkF2JEeyJpeLlDpxPSQ" changeId="1ca2df2b-a74a-414f-bac5-eff1c484d422">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkLWo12JEeyJpeLlDpxPSQ" name="Form" repPath="#_JkKvkF2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkRdQF2JEeyJpeLlDpxPSQ" name="Table" repPath="#_JkQ2MF2JEeyJpeLlDpxPSQ" changeId="60b85a52-f78a-4d97-82b4-f3d1bc82042f">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JkRdQF2JEeyJpeLlDpxPSQ" name="Table" repPath="#_JkQ2MF2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xvwCsl2JEeyJpeLlDpxPSQ" name="Structure" repPath="#_xvs_YF2JEeyJpeLlDpxPSQ" changeId="939c658a-a82d-4892-9c92-44b860798d57">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xvwCsl2JEeyJpeLlDpxPSQ" name="Structure" repPath="#_xvs_YF2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwCWkF2JEeyJpeLlDpxPSQ" name="View" repPath="#_xwBIcF2JEeyJpeLlDpxPSQ" changeId="34106fa8-3ecf-41a5-8df2-99504bed0c1a">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwCWkF2JEeyJpeLlDpxPSQ" name="View" repPath="#_xwBIcF2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwJrU12JEeyJpeLlDpxPSQ" name="Form" repPath="#_xwJEQF2JEeyJpeLlDpxPSQ" changeId="2f4f0dcc-984c-40eb-b8d6-10f387a14c8e">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwJrU12JEeyJpeLlDpxPSQ" name="Form" repPath="#_xwJEQF2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwPx8F2JEeyJpeLlDpxPSQ" name="Table" repPath="#_xwPK4F2JEeyJpeLlDpxPSQ" changeId="3fcf4a80-043f-4c9e-95be-58a9916ae6e2">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_xwPx8F2JEeyJpeLlDpxPSQ" name="Table" repPath="#_xwPK4F2JEeyJpeLlDpxPSQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ZSmWUF2UEeyx1bJ4lEuNyQ" name="View" repPath="#_ZSlIMF2UEeyx1bJ4lEuNyQ" changeId="dd56a1ba-3690-4770-a9fe-ae203da79378">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ZSmWUF2UEeyx1bJ4lEuNyQ" name="View" repPath="#_ZSlIMF2UEeyx1bJ4lEuNyQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_r9a2sF2UEeyx1bJ4lEuNyQ" name="View" repPath="#_r9ZokF2UEeyx1bJ4lEuNyQ" changeId="efe3f1ef-2fd0-4b73-8675-134d51c1b6e5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_r9a2sF2UEeyx1bJ4lEuNyQ" name="View" repPath="#_r9ZokF2UEeyx1bJ4lEuNyQ" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZoqVXhdEey9csXxVoFLvA" name="Structure" repPath="#_WZoDQHhdEey9csXxVoFLvA" changeId="ced0c3f9-ec77-4053-81b7-e09453b67537">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZoqVXhdEey9csXxVoFLvA" name="Structure" repPath="#_WZoDQHhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:EntityType" href="model/OperationInputSelectionTest.model#_WZmOEHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZv_EHhdEey9csXxVoFLvA" name="View" repPath="#_WZuw8HhdEey9csXxVoFLvA" changeId="53e9e7d3-af72-4300-a60a-86fac42276e5">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZv_EHhdEey9csXxVoFLvA" name="View" repPath="#_WZuw8HhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_WZti0HhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZ03kHhdEey9csXxVoFLvA" name="Form" repPath="#_WZ0QgHhdEey9csXxVoFLvA" changeId="bf40c515-445f-4bb9-802a-772dad742757">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZ03kHhdEey9csXxVoFLvA" name="Form" repPath="#_WZ0QgHhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_WZzCYHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZ5JBHhdEey9csXxVoFLvA" name="Table" repPath="#_WZ5JAHhdEey9csXxVoFLvA" changeId="9804cd68-1bb8-461c-a2af-52c89ffd9c8d">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WZ5JBHhdEey9csXxVoFLvA" name="Table" repPath="#_WZ5JAHhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_WZ364HhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YM8bAnhdEey9csXxVoFLvA" name="Structure" repPath="#_YM7M4HhdEey9csXxVoFLvA" changeId="eff127ed-e8d6-42d1-917a-8c7e3381ec8a">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YM8bAnhdEey9csXxVoFLvA" name="Structure" repPath="#_YM7M4HhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_YM5XsHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNGMAHhdEey9csXxVoFLvA" name="View" repPath="#_YNFk8HhdEey9csXxVoFLvA" changeId="2dd5bc34-2f98-42e1-81f7-f9098433fe53">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNGMAHhdEey9csXxVoFLvA" name="View" repPath="#_YNFk8HhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_YNDvwHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNNgwHhdEey9csXxVoFLvA" name="Form" repPath="#_YNM5sHhdEey9csXxVoFLvA" changeId="7b68e6ae-896d-4bb6-8312-0a9679ee6461">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNNgwHhdEey9csXxVoFLvA" name="Form" repPath="#_YNM5sHhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_YNLrkHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNTnZHhdEey9csXxVoFLvA" name="Table" repPath="#_YNTnYHhdEey9csXxVoFLvA" changeId="4412ac7b-0c83-4cc7-bbe6-f3057a542997">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_YNTnZHhdEey9csXxVoFLvA" name="Table" repPath="#_YNTnYHhdEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_YNSZQHhdEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_F_ujAnhlEey9csXxVoFLvA" name="Structure" repPath="#_F_st0HhlEey9csXxVoFLvA" changeId="4e56de4c-45ba-4896-b081-051258b3b921">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_F_ujAnhlEey9csXxVoFLvA" name="Structure" repPath="#_F_st0HhlEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_F_pqgHhlEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GABd9HhlEey9csXxVoFLvA" name="View" repPath="#_GABd8HhlEey9csXxVoFLvA" changeId="fa1e972c-0c41-4e0e-8fef-a0afd158531b">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GABd9HhlEey9csXxVoFLvA" name="View" repPath="#_GABd8HhlEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_GAAP0HhlEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GAJZxHhlEey9csXxVoFLvA" name="Form" repPath="#_GAJZwHhlEey9csXxVoFLvA" changeId="70cf848c-93f1-4402-aeb1-8e2c918de6aa">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GAJZxHhlEey9csXxVoFLvA" name="Form" repPath="#_GAJZwHhlEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_GAILoHhlEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GAQugHhlEey9csXxVoFLvA" name="Table" repPath="#_GAQHcHhlEey9csXxVoFLvA" changeId="c9099f07-0a32-4433-8420-dc6c5bf343a3">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_GAQugHhlEey9csXxVoFLvA" name="Table" repPath="#_GAQHcHhlEey9csXxVoFLvA" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_GAO5UHhlEey9csXxVoFLvA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ueej4IqnEey6jPmh4cDl3w" name="Structure" repPath="#_uecusIqnEey6jPmh4cDl3w">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ueej4IqnEey6jPmh4cDl3w" name="Structure" repPath="#_uecusIqnEey6jPmh4cDl3w" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/OperationInputSelectionTest.model#_ueZrYIqnEey6jPmh4cDl3w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ueqxIIqnEey6jPmh4cDl3w" name="View/Edit Page" repPath="#_ueo78IqnEey6jPmh4cDl3w" changeId="bf87ccef-fc8e-4bb0-a7e2-184987827db1">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ueqxIIqnEey6jPmh4cDl3w" name="View/Edit Page" repPath="#_ueo78IqnEey6jPmh4cDl3w" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/OperationInputSelectionTest.model#_uent0IqnEey6jPmh4cDl3w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uezUAIqnEey6jPmh4cDl3w" name="Create Page" repPath="#_ueyF4IqnEey6jPmh4cDl3w" changeId="105ae979-ecd2-4744-9b4d-9c1fd8b5d401">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_uezUAIqnEey6jPmh4cDl3w" name="Create Page" repPath="#_ueyF4IqnEey6jPmh4cDl3w" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/OperationInputSelectionTest.model#_uewQsIqnEey6jPmh4cDl3w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ue7P0IqnEey6jPmh4cDl3w" name="Table Page" repPath="#_ue6owIqnEey6jPmh4cDl3w" changeId="dbe87e03-a21b-4a92-a30d-8f917f2c28e6">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_ue7P0IqnEey6jPmh4cDl3w" name="Table Page" repPath="#_ue6owIqnEey6jPmh4cDl3w" changeId="1704712524215">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/OperationInputSelectionTest.model#_ue4MgIqnEey6jPmh4cDl3w"/>
       </ownedRepresentationDescriptors>
@@ -610,7 +610,7 @@
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fjiQTHhsEey9csXxVoFLvA" name="planet : Planet [0..1]">
             <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fjiQTXhsEey9csXxVoFLvA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fjiQTXhsEey9csXxVoFLvA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fjiQT3hsEey9csXxVoFLvA" name="loveGod() : Message[0..1]">
@@ -838,7 +838,7 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_-g2H9XhqEey9csXxVoFLvA" name="creatures : Creature [0..*]">
           <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_9zy0oHhqEey9csXxVoFLvA"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_9zy0oHhqEey9csXxVoFLvA"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_-g2H9nhqEey9csXxVoFLvA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_-g2H9nhqEey9csXxVoFLvA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="structure:EntityType" href="model/OperationInputSelectionTest.model#_WZmOEHhdEey9csXxVoFLvA"/>
@@ -2214,6 +2214,22 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HI3CRosREey6jPmh4cDl3w" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HI3CR4sREey6jPmh4cDl3w" id="(0.5,0.5)"/>
         </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_Wy0kcK4XEe6eyOkFU9J-hA" type="4001" element="_WyyvQK4XEe6eyOkFU9J-hA" source="_LlQHcE7sEeycO-gUAWxcVg" target="_NYRkQE7sEeycO-gUAWxcVg">
+          <children xmi:type="notation:Node" xmi:id="_Wy0kdK4XEe6eyOkFU9J-hA" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Wy0kda4XEe6eyOkFU9J-hA" y="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_Wy0kdq4XEe6eyOkFU9J-hA" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Wy0kd64XEe6eyOkFU9J-hA" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_Wy0keK4XEe6eyOkFU9J-hA" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Wy0kea4XEe6eyOkFU9J-hA" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_Wy0kca4XEe6eyOkFU9J-hA"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_Wy0kcq4XEe6eyOkFU9J-hA" fontName=".AppleSystemUIFont" fontHeight="12"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Wy0kc64XEe6eyOkFU9J-hA" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Wy2ZoK4XEe6eyOkFU9J-hA" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Wy2Zoa4XEe6eyOkFU9J-hA" id="(0.5,0.5)"/>
+        </edges>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_nlnF8OOjEeuTFeBuQgBSDg" source="DANNOTATION_CUSTOMIZATION_KEY">
@@ -2323,6 +2339,12 @@
           </beginLabelStyleDescription>
           <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_O44iko4-EeySWM6C7dfGsQ" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
             <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='RelationFont']"/>
+          </endLabelStyleDescription>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_Y40AmK4XEe6eyOkFU9J-hA" sizeComputationExpression="2" routingStyle="manhattan">
+          <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='Relation']"/>
+          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_Y40Ama4XEe6eyOkFU9J-hA" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
+            <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
           </endLabelStyleDescription>
         </computedStyleDescriptions>
       </data>
@@ -2928,7 +2950,9 @@
           <ownedElements xmi:type="diagram:DNodeListElement" uid="_NX37qk7sEeycO-gUAWxcVg" name="planet : Planet [0..1]" tooltipText=" &#xA; Name: planet &#xA; Target: OperationInputSelectionTest::View::Planet &#xA; Cardinality: [0..1] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="diagram:Square" uid="_O4sVUY4-EeySWM6C7dfGsQ" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_DHq3IU7sEeycO-gUAWxcVg" labelPosition="node"/>
+            <ownedStyle xmi:type="diagram:Square" uid="_Y4vvKq4XEe6eyOkFU9J-hA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
+              <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']/@style"/>
+            </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
         </ownedDiagramElements>
@@ -3124,7 +3148,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_LlA26E7sEeycO-gUAWxcVg" sourceNode="_oUr80E7rEeycO-gUAWxcVg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;{U,D}">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_LlA26E7sEeycO-gUAWxcVg" outgoingEdges="_WyyvQK4XEe6eyOkFU9J-hA" sourceNode="_oUr80E7rEeycO-gUAWxcVg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_rY9wtk7sEeycO-gUAWxcVg" description="_rY9wtE7sEeycO-gUAWxcVg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -3132,11 +3156,11 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_NYAehE7sEeycO-gUAWxcVg" sourceNode="_rJUnoE7rEeycO-gUAWxcVg" targetNode="_oUr80E7rEeycO-gUAWxcVg" endLabel="[0..1]&#xA;planet">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_NYAehE7sEeycO-gUAWxcVg" incomingEdges="_WyyvQK4XEe6eyOkFU9J-hA" sourceNode="_rJUnoE7rEeycO-gUAWxcVg" targetNode="_oUr80E7rEeycO-gUAWxcVg" endLabel="[0..1]&#xA;planet&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_O5HzJI4-EeySWM6C7dfGsQ" description="_2H_Y2XhlEey9csXxVoFLvA" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_O5HzJY4-EeySWM6C7dfGsQ" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Y40noK4XEe6eyOkFU9J-hA" description="_Y40AmK4XEe6eyOkFU9J-hA" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Y40noa4XEe6eyOkFU9J-hA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
@@ -3377,11 +3401,11 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='EntityLayer']/@edgeMappings[name='Relation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Hs_ubHhrEey9csXxVoFLvA" sourceNode="_YNX40HhdEey9csXxVoFLvA" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_Hs_ubHhrEey9csXxVoFLvA" sourceNode="_YNX40HhdEey9csXxVoFLvA" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_HsmFwHhrEey9csXxVoFLvA"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_HsmFwHhrEey9csXxVoFLvA"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_O5IaMo4-EeySWM6C7dfGsQ" description="_2H_Y2XhlEey9csXxVoFLvA" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_O5IaM44-EeySWM6C7dfGsQ" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_byXAnK4XEe6eyOkFU9J-hA" description="_rY9wtE7sEeycO-gUAWxcVg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_byXAna4XEe6eyOkFU9J-hA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
@@ -3467,6 +3491,14 @@
         </endLabelStyle>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@defaultLayer/@edgeMappings[name='OperationRelation']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_WyyvQK4XEe6eyOkFU9J-hA" sourceNode="_LlA26E7sEeycO-gUAWxcVg" targetNode="_NYAehE7sEeycO-gUAWxcVg">
+      <target xmi:type="structure:OneWayRelationMember" href="model/OperationInputSelectionTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_WyyvQa4XEe6eyOkFU9J-hA" lineStyle="dash" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelationPair']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_WyyvQq4XEe6eyOkFU9J-hA" labelSize="12"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelationPair']"/>
     </ownedDiagramElements>
     <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>
