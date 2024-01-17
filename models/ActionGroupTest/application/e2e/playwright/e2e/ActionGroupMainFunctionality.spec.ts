@@ -102,10 +102,9 @@ test.describe('Test the main functions on ActionGroupTest', () => {
         await expect(page.getByLabel('Real')).not.toBeChecked();
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin of');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
-
     });
 
-    test('Astronomer (Single Aggregation Association actions on Acces View page)', async ({ page }) => {
+    test('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
         await page.goto('http://localhost:8181/ActionGroupTest/God/');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
@@ -291,7 +290,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
         await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
         await page.getByRole('menuitem', { name: '󰖓 Punish Creature' }).click();
         await page.getByRole('row', { name: 'Select row CreatureTest1' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱓞 Select Input' }).click();
+        await page.getByRole('button', { name: '󱓞 Submit' }).click();
         await page.getByRole('cell', { name: 'CreatureTest1' }).click();
         await expect(page.getByLabel('Punished')).toHaveValue('1');
         await expect(page.getByLabel('Rewarded')).toHaveValue('0');
@@ -299,14 +298,14 @@ test.describe('Test the main functions on ActionGroupTest', () => {
         await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
         await page.getByRole('menuitem', { name: '󰙴 Reward Creature' }).click();
         await page.getByRole('row', { name: 'Select row CreatureTest2' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱓞 Select Input' }).click();
+        await page.getByRole('button', { name: '󱓞 Submit' }).click();
         await page.getByRole('cell', { name: 'CreatureTest2' }).click();
         await expect(page.getByLabel('Rewarded')).toHaveValue('1');
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
         await page.getByRole('menuitem', { name: '󱜠 Send a Sign' }).click();
         await page.getByRole('row', { name: 'Select row ghost 2 󰗠' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱓞 Select Input' }).click();
+        await page.getByRole('button', { name: '󱓞 Submit' }).click();
         await page.getByRole('row', { name: 'Select row CreatureTest1' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await page.getByRole('button', { name: '󰆓 Save' }).click();
@@ -326,12 +325,14 @@ test.describe('Test the main functions on ActionGroupTest', () => {
         await expect(page.getByLabel('Name')).toHaveValue('CreatureTest11');
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-
-        await page.getByRole('cell', { name: 'CreatureTest11' }).click();
+        await page.getByText('CreatureTest11').click();
         await page.getByRole('button', { name: '󱌹 HateGod' }).click();
+        await expect(page.getByLabel('', { exact: true })).toContainText('I hate you, God!');
+        await page.getByRole('button', { name: '󰁍 Back' }).click();
         await page.getByRole('button', { name: '󱍃 LoveGod' }).click();
+        await expect(page.getByLabel('', { exact: true })).toContainText('I love you, God!');
+        await page.getByRole('button', { name: '󰁍 Back' }).click();
         await page.getByRole('button', { name: '󱍋 TalkToGod' }).click();
-        await page.getByLabel('Message').click();
         await page.getByLabel('Message').fill('Hello');
         await page.getByRole('button', { name: '󱍋 Submit' }).click();
         await page.getByRole('button', { name: '󰁍 Back' }).click();
