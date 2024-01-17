@@ -17,7 +17,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Create TestGalaxy on Galaxies Access Table page', async ({ page }) => {
-      await page.goto('http://localhost:8181/ActionGroupTest/God/');
+      await page.goto('');
       await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
       await page.getByRole('button', { name: '󱪝 Create' }).click();
       await page.getByLabel('Name *').click();
@@ -38,7 +38,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Filter the created TestGalaxy (Access Table page : Filter)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -53,7 +53,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Check the created TestGalaxy attributes and relations (Access View page)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -72,7 +72,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Modify the created TestGalaxy (Access View page : Update)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.locator('div').filter({ hasText: /^Add new filter$/ }).nth(3).click();
@@ -105,7 +105,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -166,7 +166,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Create Matter operations (Operation with unmapped transfer object input)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -228,7 +228,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Create Star, create Planet (Collection Aggregation Composition)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -255,7 +255,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('TestPlanet operations (Collection Aggregation Composition)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -342,7 +342,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
     });
 
     test('Delete the created TestGalaxy (Access Table page : Delete)', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();

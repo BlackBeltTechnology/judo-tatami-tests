@@ -5,7 +5,7 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
     const tableHelper: TableHelper = new TableHelper();
 
     test('Loads data on Acces Table', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(25)
@@ -45,7 +45,7 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
 
 
     test('String filters (eq, neq, like, matches) on Galaxies Access Table Page', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
@@ -183,7 +183,7 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
     });
 
     test('Number filters (eq, lt, gt, le, ge) on Galaxies Access Table Page', async ({ page }) => {
-        await page.goto('http://localhost:8181/ActionGroupTest/God/');
+        await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
