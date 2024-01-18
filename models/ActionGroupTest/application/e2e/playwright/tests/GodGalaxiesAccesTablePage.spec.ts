@@ -190,21 +190,24 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('menu').getByText('Magnitude').click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).fill('4.1');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await page.getByRole('button', { name: 'Add new filter' }).click();
+        await page.getByRole('menuitem', { name: 'Name' }).click();
+        await page.getByLabel('like').click();
+        await page.getByRole('option', { name: 'matches' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).fill('^(?!TestGalaxy).*');
+        await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Alcyoneus Nebula');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toHaveText('4.1');
 
-        await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-        await page.getByRole('button', { name: '󰅖' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('Magnitude').click();
-        await page.getByLabel('equal').click();
+        await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
+        await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'lessThan' }).click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).fill('6.3');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(11);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Alcyoneus Nebula');
@@ -215,10 +218,10 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(page.getByRole('grid')).not.toContainText('6.3');
 
         
-        await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-        await page.getByLabel('Operation').click();
+        await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
+        await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'greaterThan' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('BI-62');
@@ -228,10 +231,10 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(page.getByRole('grid')).not.toContainText('Apus Euthenia');
         await expect(page.getByRole('grid')).not.toContainText('6.3');
 
-        await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-        await page.getByLabel('Operation').click();
+        await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
+        await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'lessOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(12);
         await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
@@ -241,10 +244,10 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(tableHelper.getCell(tableHelper.getRow(page, 12), "name")).toContainText('Zeta Eusebeia');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 12), "magnitude")).toHaveText('5.7');
 
-        await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-        await page.getByLabel('Operation').click();
+        await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
+        await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'greaterOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(6);
         await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
@@ -256,8 +259,6 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
         await expect(page.getByRole('grid')).toContainText('6.3');
     });
-
-    
 
 
 })
