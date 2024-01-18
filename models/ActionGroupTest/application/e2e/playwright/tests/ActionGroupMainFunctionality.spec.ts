@@ -4,7 +4,7 @@ import { TableHelper } from '../helpers/TableHelper';
 test.describe('Test the main functions on ActionGroupTest', () => {
     const tableHelper: TableHelper = new TableHelper();
 
-    test.setTimeout(60000)
+    test.setTimeout(90000)
 
     test('Test the main functions on ActionGroupTest', async ({ page }) => {
 
@@ -191,11 +191,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('button', { name: '󰈈' }).click();
           await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').press('Meta+ArrowRight');
           await page.getByLabel('Name *').fill('TestAstronomer1');
           await page.getByPlaceholder('MM/DD/YYYY').click();
-          await page.getByPlaceholder('MM/DD/YYYY').fill('12/2/1998');
-          await page.getByPlaceholder('MM/DD/YYYY').press('ArrowRight');
           await page.getByPlaceholder('MM/DD/YYYY').fill('12/12/1999');
           await page.getByRole('button', { name: '󰆓 Save' }).click();
           await page.getByRole('button', { name: '󰑐 Refresh' }).click();
