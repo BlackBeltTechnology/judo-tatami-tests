@@ -260,5 +260,40 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(page.getByRole('grid')).toContainText('6.3');
     });
 
+    test('Sort on Galaxies Access Table Page', async ({ page }) => {
+        await page.goto('');
+        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+
+        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByLabel("name").click();
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('AG-20');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Maia Borealis');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Acallaris');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Eastern Diamond');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('Adastreia Galaxy');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Choloepus Occidentalis')
+        await page.getByLabel("name").click();
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Zeta');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Daubentonia');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Zeta Eusebeia');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Gopherus');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('ZC-999');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Eastern Lance')
+        await page.getByLabel('magnitude').click();
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Milky Way');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toContainText('-6.5');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Large Magellanic Cloud');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "magnitude")).toContainText('0.9');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('Omega Eioneus');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "magnitude")).toContainText('1.1');
+        await page.getByLabel("real").click();
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Theta Orithyia');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText("Cat's Ear Cloud");
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('TYU 8K');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
+    });
+
 
 })
