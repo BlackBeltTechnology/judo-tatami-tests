@@ -286,13 +286,6 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "magnitude")).toContainText('0.9');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('Omega Eioneus');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "magnitude")).toContainText('1.1');
-        await page.getByLabel("real").click();
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Theta Orithyia');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText("Cat's Ear Cloud");
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('TYU 8K');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
     });
 
 

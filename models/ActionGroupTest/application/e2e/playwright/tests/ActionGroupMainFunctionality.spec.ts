@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Test the main functions on ActionGroupTest', () => {
-    const tableHelper: TableHelper = new TableHelper();
+    const tableHelper : TableHelper = new TableHelper();
+    const apiHelper : ApiHelper = new ApiHelper();
 
     test.setTimeout(90000)
 
@@ -17,8 +19,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill('TestGalaxy');
-          await page.getByRole('button', { name: 'Apply (1)' }).click();
-          await page.waitForTimeout(2000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
@@ -35,8 +36,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill('Creature');
-          await page.getByRole('button', { name: 'Apply (1)' }).click();
-          await page.waitForTimeout(2000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
@@ -169,12 +169,10 @@ test.describe('Test the main functions on ActionGroupTest', () => {
                await page.getByLabel('Astronomer').click();
                await expect((await page.getByRole('option').allInnerTexts())).toEqual(expect.arrayContaining(['TestAstronomer']))
                await page.getByRole('option', { name: 'TestAstronomer' }).click();
-               await page.getByRole('button', { name: '󰆓 Save' }).click();
-               await page.waitForTimeout(1000);
+               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
                await page.getByRole('button', { name: '󰅀', exact: true }).click();
                await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
-               await page.getByRole('button', { name: 'Yes' }).click();
-               await page.waitForTimeout(1000);
+               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Yes' }));
           }
           catch (error) {
           }
@@ -184,28 +182,23 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill('TestAstronomer');
           await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).click();
           await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).fill('11/11/1998');
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Create' }));
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
           await page.getByLabel('Open', { exact: true }).click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
           await page.getByLabel('Open', { exact: true }).click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
 
           await page.getByRole('button', { name: '󰈈' }).click();
@@ -213,8 +206,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Name *').fill('TestAstronomer1');
           await page.getByPlaceholder('MM/DD/YYYY').click();
           await page.getByPlaceholder('MM/DD/YYYY').fill('12/12/1999');
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByLabel('Name *')).toHaveValue('TestAstronomer1');
           await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('12/12/1999');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
@@ -395,8 +387,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('cell', { name: 'CreatureTest1' }).click();
           await page.getByLabel('Name').click();
           await page.getByLabel('Name').fill('CreatureTest11');
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
-          await page.waitForTimeout(1000);
+          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByLabel('Name')).toHaveValue('CreatureTest11');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
