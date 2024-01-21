@@ -110,6 +110,11 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
     test('Paging Aggregation Table', async ({ page }) => {
         await page.goto('');
 
+        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
+
+        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('cell', { name: 'Adastreia Galaxy' }).click();
+
         // Delete before the test
         try {
             await page.getByLabel('Select all rows').check();
@@ -118,11 +123,6 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch (error) {
         }
-
-        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
-
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-        await page.getByRole('cell', { name: 'Adastreia Galaxy' }).click();
 
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -166,6 +166,11 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
     test('Sorting on Aggregation Table', async ({ page }) => {
         await page.goto('');
 
+        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
+
+        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('cell', { name: 'Alcyoneus Nebula' }).click();
+
         // Delete before the test
         try {
             await page.getByLabel('Select all rows').check();
@@ -174,11 +179,6 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch (error) {
         }
-
-        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
-
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-        await page.getByRole('cell', { name: 'Alcyoneus Nebula' }).click();
 
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
