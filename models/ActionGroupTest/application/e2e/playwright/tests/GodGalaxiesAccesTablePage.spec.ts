@@ -195,7 +195,7 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByLabel('like').click();
         await page.getByRole('option', { name: 'matches' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('^(?!TestGalaxy|GalaxyAcces).*');
+        await page.getByRole('textbox', { name: 'Name' }).fill('^(?!(T[0-9]+_)?TestGalaxy|GalaxyAcces).*');
         await page.getByRole('button', { name: 'Apply (2)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);

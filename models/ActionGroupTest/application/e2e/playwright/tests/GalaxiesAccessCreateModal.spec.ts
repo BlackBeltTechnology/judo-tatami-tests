@@ -98,4 +98,16 @@ test.describe('Galaxies Access Create Modal', () => {
 
     });
 
+    test('Default values are filled correctly on Creatures (rewarded, punished)', async ({ page }) => {
+        await page.goto('');
+
+        await page.getByRole('button', { name: '󰇧 Earth' }).click();
+        await page.getByRole('cell', { name: 'Adam' }).click();
+        await expect(page.getByLabel('Rewarded')).toHaveValue('0');
+        await expect(page.getByLabel('Punished')).toHaveValue('0');
+        await expect(page.getByLabel('Name')).toHaveValue('Adam');
+        await expect(page.getByLabel('ID *')).toHaveValue('1');
+
+    });
+
 });
