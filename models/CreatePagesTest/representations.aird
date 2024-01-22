@@ -212,7 +212,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/CreatePagesTest.model#_knLVwLbWEe6ciJFGX5083w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_w_yt4rb6Ee6RM_vHC46a9A" name="Professional Form Page" repPath="#_w_nHsLb6Ee6RM_vHC46a9A" changeId="1705689869177">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_w_yt4rb6Ee6RM_vHC46a9A" name="Professional Form Page" repPath="#_w_nHsLb6Ee6RM_vHC46a9A" changeId="1705937669880">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/CreatePagesTest.model#_6VTrQJ7DEeuz_-w4v9XP_Q"/>
       </ownedRepresentationDescriptors>
@@ -3381,12 +3381,12 @@
     <target xmi:type="ui:TransferObjectForm" href="model/CreatePagesTest.model#_6VTrQJ7DEeuz_-w4v9XP_Q"/>
     <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w_uccLb6Ee6RM_vHC46a9A" name="Form (V)   ▶   CreatePagesTest::Professional" expanded="true">
       <target xmi:type="ui:TransferObjectForm" href="model/CreatePagesTest.model#_6VTrQJ7DEeuz_-w4v9XP_Q"/>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w_yt4Lb6Ee6RM_vHC46a9A" name="Attributes (H)">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w_yt4Lb6Ee6RM_vHC46a9A" name="Attributes (H)" expanded="true">
         <target xmi:type="ui:Group" href="model/CreatePagesTest.model#_6VTrQZ7DEeuz_-w4v9XP_Q"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9AA7b6Ee6RM_vHC46a9A">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9AA7b6Ee6RM_vHC46a9A" name="Name   ▶   name : String">
           <target xmi:type="ui:DataField" href="model/CreatePagesTest.model#_6VTrQp7DEeuz_-w4v9XP_Q"/>
           <semanticElements xmi:type="ui:DataField" href="model/CreatePagesTest.model#_6VTrQp7DEeuz_-w4v9XP_Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xT9ABLb6Ee6RM_vHC46a9A" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xT9ABLb6Ee6RM_vHC46a9A" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="ui:Group" href="model/CreatePagesTest.model#_6VTrQZ7DEeuz_-w4v9XP_Q"/>
@@ -3397,7 +3397,7 @@
       </ownedTreeItems>
       <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT8Y8Lb6Ee6RM_vHC46a9A" name="Relations (H)" expanded="true">
         <target xmi:type="ui:Group" href="model/CreatePagesTest.model#_6VTrQ57DEeuz_-w4v9XP_Q"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9ABbb6Ee6RM_vHC46a9A" name="Skills   ▶   aggregatedSkills : Skill [0..*] {create, delete}">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9ABbb6Ee6RM_vHC46a9A" name="Aggregated Skills   ▶   aggregatedSkills : Skill [0..*] {create, delete}">
           <target xmi:type="ui:TabularReferenceField" href="model/CreatePagesTest.model#_6VTrRJ7DEeuz_-w4v9XP_Q"/>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xv9mkLb6Ee6RM_vHC46a9A">
             <target xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_6VUSUZ7DEeuz_-w4v9XP_Q"/>
@@ -3421,12 +3421,24 @@
         <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xT8Y9Lb6Ee6RM_vHC46a9A" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
         <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
       </ownedTreeItems>
-      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9AALb6Ee6RM_vHC46a9A" name="SingleMainSkill   ▶   singleMainSkill : Skill [0..1] {create, delete}">
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9AALb6Ee6RM_vHC46a9A" name="SingleMainSkill   ▶   singleMainSkill : Skill [0..1] {create, delete}" expanded="true">
         <target xmi:type="ui:TabularReferenceField" href="model/CreatePagesTest.model#_Wm61ILbYEe6ciJFGX5083w"/>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9nELb6Ee6RM_vHC46a9A">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_xT9nELb6Ee6RM_vHC46a9A" name="Level   ▶   level : SkillLevel">
           <target xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm9RYLbYEe6ciJFGX5083w"/>
           <semanticElements xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm9RYLbYEe6ciJFGX5083w"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xT9nEbb6Ee6RM_vHC46a9A" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_xT9nEbb6Ee6RM_vHC46a9A" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_iM3s8Lk7Ee6RM_vHC46a9A" name="Attribute   ▶   /attribute : String">
+          <target xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm-fgLbYEe6ciJFGX5083w"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm-fgLbYEe6ciJFGX5083w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_iM3s8bk7Ee6RM_vHC46a9A" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_iM3s87k7Ee6RM_vHC46a9A" name="RequiredAttribute   ▶   requiredAttribute : String">
+          <target xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm_toLbYEe6ciJFGX5083w"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/CreatePagesTest.model#_Wm_toLbYEe6ciJFGX5083w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_iM3s9Lk7Ee6RM_vHC46a9A" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="ui:TabularReferenceField" href="model/CreatePagesTest.model#_Wm61ILbYEe6ciJFGX5083w"/>
