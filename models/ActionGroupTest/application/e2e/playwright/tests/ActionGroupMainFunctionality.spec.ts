@@ -437,7 +437,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: 'Apply (1)' }).click();
           await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText(galaxyName + '1');
 
-          await page.getByLabel('Select row').check();
+          await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
           await expect(page.getByRole('paragraph')).toContainText('100%');
