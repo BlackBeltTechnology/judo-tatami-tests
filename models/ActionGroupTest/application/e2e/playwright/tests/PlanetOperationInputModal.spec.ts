@@ -39,10 +39,11 @@ test.describe('Operation Input Modal', async () => {
       await page.getByRole('menu').getByText('Name').click();
       await page.getByRole('textbox', { name: 'Name' }).click();
       await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-      await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+      await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
       await page.getByLabel('Select all rows').check();
       await page.getByRole('button', { name: '󰗨 Delete' }).click();
       await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+      await expect(page.getByRole('paragraph')).toContainText('100%');
       await page.getByRole('button', { name: 'Close', exact: true }).click();
     }
     catch {
@@ -56,10 +57,11 @@ test.describe('Operation Input Modal', async () => {
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+          await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
     }
     catch {   
@@ -76,14 +78,14 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Name *').fill(galaxyName);
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill('Test');
-    await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󰆓 Create' }));
 
     await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText('Name').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-    await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+    await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await page.getByRole('cell', { name: galaxyName }).click();
     await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -102,7 +104,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
     await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󱗃 Submit' }));
+    await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󱗃 Submit' }));
 
     //Clear elements
     await page.goto('');
@@ -117,11 +119,12 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('menu').getByText('Name').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-    await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+    await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await page.getByLabel('Select all rows').check();
     await page.getByRole('button', { name: '󰗨 Delete' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+    await expect(page.getByRole('paragraph')).toContainText('100%');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     await page.goto('');
@@ -136,11 +139,12 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('menu').getByText('Name').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-    await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+    await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await page.getByLabel('Select all rows').check();
     await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+    await expect(page.getByRole('paragraph')).toContainText('100%');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   });

@@ -1,8 +1,11 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
+
 
 test.describe('The Galaxie Access Table Page loads, filters, and sorts data', () => {
     const tableHelper: TableHelper = new TableHelper();
+    const apiHelper : ApiHelper = new ApiHelper();
 
     test('Loads data on Acces Table', async ({ page }) => {
         await page.goto('');
@@ -265,21 +268,21 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
 
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-        await page.getByLabel("name").click();
+        await apiHelper.waitJudoRequest(page, page.getByLabel("name"))
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('AG-20');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Maia Borealis');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Acallaris');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Eastern Diamond');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('Adastreia Galaxy');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Choloepus Occidentalis')
-        await page.getByLabel("name").click();
+        await apiHelper.waitJudoRequest(page, page.getByLabel("name"));
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Zeta');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Daubentonia');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Zeta Eusebeia');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Gopherus');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('ZC-999');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Eastern Lance')
-        await page.getByLabel('magnitude').click();
+        await apiHelper.waitJudoRequest(page, page.getByLabel("magnitude"))
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Milky Way');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toContainText('-6.5');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Large Magellanic Cloud');

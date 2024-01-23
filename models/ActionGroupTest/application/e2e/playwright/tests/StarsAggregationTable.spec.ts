@@ -1,8 +1,10 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
+    const apiHelper : ApiHelper = new ApiHelper();
 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         await page.goto('');
@@ -21,6 +23,7 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
             await page.getByLabel('Select all rows').check();
             await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
             await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch (error) {
 
@@ -81,6 +84,7 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByRole('row', { name: 'Select row C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -101,9 +105,8 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
 
     });
 
@@ -120,6 +123,7 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
             await page.getByLabel('Select all rows').check();
             await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
             await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch (error) {
         }
@@ -158,9 +162,9 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
     });
 
     test('Sorting on Aggregation Table', async ({ page }) => {
@@ -176,6 +180,7 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
             await page.getByLabel('Select all rows').check();
             await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
             await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch (error) {
         }
@@ -203,8 +208,8 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
     });
 })

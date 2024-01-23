@@ -15,7 +15,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Name' }).click();
       await page.getByRole('textbox', { name: 'Name' }).fill('Milky');
       await page.getByRole('textbox', { name: 'Name' }).press('Enter');
-      await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+      await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
 
       await page.getByText('Milky Way').click();
@@ -39,7 +39,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Name' }).click();
       await page.getByRole('textbox', { name: 'Name' }).fill('Milky');
       await page.getByRole('textbox', { name: 'Name' }).press('Enter');
-      await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+      await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
       await page.getByText('Milky Way').click();
       await page.getByRole('button', { name: 'Matter 󰁔' }).click();
       await page.getByRole('columnheader', { name: 'mass' }).click();
@@ -73,7 +73,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Name' }).click();
       await page.getByRole('textbox', { name: 'Name' }).fill('Milky');
       await page.getByRole('textbox', { name: 'Name' }).press('Enter');
-      await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+      await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
       await page.getByText('Milky Way').click();
       await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
@@ -211,11 +211,12 @@ test.describe('Test List Association Relation Table Page', () => {
           await page.getByRole('option', { name: 'lessOrEqual' }).click();
           await page.getByLabel('mass').nth(2).click();
           await page.getByLabel('mass').nth(2).fill('532');
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (2)' }));
+          await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (2)' }));
   
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
         } catch {
 
@@ -264,6 +265,7 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('row', { name: 'Select row dark' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -288,6 +290,7 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -342,11 +345,12 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('option', { name: 'lessOrEqual' }).click();
         await page.getByLabel('mass').nth(2).click();
         await page.getByLabel('mass').nth(2).fill('532');
-        await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (2)' }));
+        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (2)' }));
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);

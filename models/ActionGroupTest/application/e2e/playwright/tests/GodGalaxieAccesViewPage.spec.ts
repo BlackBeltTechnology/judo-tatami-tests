@@ -15,10 +15,11 @@ test.describe('Galaxies Access View Page', () => {
             await page.getByRole('menu').getByText('Name').click();
             await page.getByRole('textbox', { name: 'Name' }).click();
             await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-            await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+            await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
             await page.getByLabel('Select all rows').check();
             await page.getByRole('button', { name: '󰗨 Delete' }).click();
             await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
             await page.getByRole('button', { name: 'Close', exact: true }).click();
         }
         catch {
@@ -58,11 +59,12 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
       
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
@@ -119,10 +121,11 @@ test.describe('Galaxies Access View Page', () => {
             await page.getByRole('menu').getByText('mass').click();
             await page.getByRole('spinbutton', { name: 'mass' }).click();
             await page.getByRole('spinbutton', { name: 'mass' }).fill('34');
-            await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+            await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
             await page.getByLabel('Select all rows').check();
             await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
             await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+            await expect(page.getByRole('paragraph')).toContainText('100%');
             await page.getByRole('button', { name: 'Close', exact: true }).click();
 
             await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();

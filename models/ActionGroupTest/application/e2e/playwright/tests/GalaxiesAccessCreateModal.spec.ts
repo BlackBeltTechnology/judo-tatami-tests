@@ -33,10 +33,11 @@ test.describe('Galaxies Access Create Modal', () => {
                 await page.getByRole('menu').getByText('Name').click();
                 await page.getByRole('textbox', { name: 'Name' }).click();
                 await page.getByRole('textbox', { name: 'Name' }).fill('GalaxyAcces');
-                await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+                await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
                 await page.getByLabel('Select all rows').check();
                 await page.getByRole('button', { name: '󰗨 Delete' }).click();
                 await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+                await expect(page.getByRole('paragraph')).toContainText('100%');
                 await page.getByRole('button', { name: 'Close', exact: true }).click();
         }
         catch {
@@ -69,14 +70,14 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByLabel('OriginOfName')).toHaveValue('Origin');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󰆓 Create' }));
 
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('GalaxyAcces');
-        await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
         await page.getByRole('cell', { name: 'GalaxyAcces', exact: true }).click();
 
@@ -92,6 +93,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);

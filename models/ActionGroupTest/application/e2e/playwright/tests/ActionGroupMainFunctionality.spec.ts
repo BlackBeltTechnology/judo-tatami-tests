@@ -22,11 +22,12 @@ test.describe('Test the main functions on ActionGroupTest', () => {
                await page.getByRole('menuitem', { name: 'Name' }).click();
                await page.getByRole('textbox', { name: 'Name' }).click();
                await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+               await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
                await page.getByLabel('Select all rows').check();
                await page.getByRole('button', { name: '󰗨 Delete' }).click();
                await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+               await expect(page.getByRole('paragraph')).toContainText('100%');
                await page.getByRole('button', { name: 'Close', exact: true }).click();
           }
           catch (error) {
@@ -42,11 +43,12 @@ test.describe('Test the main functions on ActionGroupTest', () => {
                await page.getByRole('option', { name: 'matches' }).click();
                await page.getByRole('textbox', { name: 'Name' }).click();
                await page.getByRole('textbox', { name: 'Name' }).fill('^Creature.*');
-               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Apply (1)' }));
+               await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
 
                await page.getByLabel('Select all rows').check();
                await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
                await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+               await expect(page.getByRole('paragraph')).toContainText('100%');
                await page.getByRole('button', { name: 'Close', exact: true }).click();
           }
           catch (error) {   
@@ -74,7 +76,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
-          await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
+          await page.getByRole('option', { name: 'Max Tegmark' }).click();
           await page.getByRole('button', { name: '󰆓 Create' }).click();
      
 
@@ -166,20 +168,20 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName + '1');
           await page.getByRole('button', { name: 'Apply (1)' }).click();
           await page.getByText(galaxyName + '1').click();
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Jocelyn Bell Burnell');
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Max Tegmark');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
           await page.getByRole('button', { name: '󰆓 Save' }).click();
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
 
           try {
-               await page.getByLabel('Astronomer').click();
-               await expect((await page.getByRole('option').allInnerTexts())).toEqual(expect.arrayContaining(['TestAstronomer']))
+               await apiHelper.waitJudoRequest(page, page.getByLabel('Astronomer'));
+               await expect(await page.getByRole('option').allInnerTexts()).toHaveLength(8);
                await page.getByRole('option', { name: 'TestAstronomer' }).click();
-               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+               await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
                await page.getByRole('button', { name: '󰅀', exact: true }).click();
                await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
-               await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: 'Yes' }));
+               await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Yes' }));
           }
           catch (error) {
           }
@@ -189,31 +191,31 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill('TestAstronomer');
           await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).click();
           await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).fill('11/11/1998');
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Create' }));
+          await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󰆓 Create' }));
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
-          await page.getByLabel('Open', { exact: true }).click();
+          await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
-          await page.getByLabel('Open', { exact: true }).click();
+          await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
 
-          await page.getByRole('button', { name: '󰈈' }).click();
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill('TestAstronomer1');
           await page.getByPlaceholder('MM/DD/YYYY').click();
           await page.getByPlaceholder('MM/DD/YYYY').fill('12/12/1999');
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
           await expect(page.getByLabel('Name *')).toHaveValue('TestAstronomer1');
           await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('12/12/1999');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
@@ -268,6 +270,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
@@ -283,6 +286,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
           await page.getByRole('cell', { name: galaxyName + '1' }).click();
@@ -398,7 +402,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('cell', { name: 'CreatureTest1' }).click();
           await page.getByLabel('Name').click();
           await page.getByLabel('Name').fill('CreatureTest11');
-          await apiHelper.waitJudoRequests(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󰆓 Save' }));
           await expect(page.getByLabel('Name')).toHaveValue('CreatureTest11');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -436,6 +440,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Select row').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
