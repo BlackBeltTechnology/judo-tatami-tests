@@ -13,8 +13,8 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByText('Aristaeus Cloud').click();
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Walter Lewin' }).click();
-        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: '󰆓 Save' }))
-        await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/)
+        await apiHelper.waitJudoRequestWithSpecifixRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/)
+        await page.getByRole('button', { name: '󰈈' }).click();
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('Walter Lewin Edited');
         await page.getByLabel('Choose date').click();
