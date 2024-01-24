@@ -1,13 +1,13 @@
-import { Locator, type Page } from '@playwright/test';
+import { Locator, expect, type Page } from '@playwright/test';
 
 export class ApiHelper {
-    regx : RegExp = new RegExp(".*"+ (process.env.API_URL || "localhost:8181/api/ActionGroupTest/God") + ".*");
+    regex : RegExp = new RegExp(".*"+ (process.env.API_URL || "localhost:8181/api/ActionGroupTest/God") + ".*");
 
     waitJudoRequest(page : Page, locator : Locator) {
-        return Promise.all([page.waitForResponse(this.regx), locator.click()])
+        return Promise.all([page.waitForResponse(this.regex), locator.click()])
     }
 
-    waitJudoRequestWithSpecifixRegex(page : Page, locator : Locator, regx : RegExp) {
-        return Promise.all([page.waitForResponse(regx), locator.click()])
+    waitJudoRequestWithSpecificRegex(page : Page, locator : Locator, regex : RegExp) {
+        return Promise.all([page.waitForResponse(regex), locator.click()])
     }
 }
