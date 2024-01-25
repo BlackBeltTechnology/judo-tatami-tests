@@ -1,6 +1,9 @@
 name: Check tatami test health
 on:
-  workflow_dispatch:
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ develop ]
 jobs:
   printInputs:
     runs-on: judong
