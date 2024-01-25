@@ -30,7 +30,7 @@
                             <goal>default-workflow</goal>
                         </goals>
                         <configuration>
-                            <esm>/Users/noherczeg/projects/judo-ng/runtime/judo-tatami-tests/models/OperationFaultTest/model/OperationFaultTest.model</esm>
+                            <esm>mvn:${model-groupId}:${model-artifactId}:${model-version}!model/${model-name}-esm.model</esm>
                             <destination>${basedir}</destination>
                             <validateModels>false</validateModels>
                             <saveModels>true</saveModels>
