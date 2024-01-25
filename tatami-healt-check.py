@@ -78,7 +78,7 @@ def tatami_health_check():
     done = False
     try_count = 0
     delay_multiplier = 3
-    max_try = (420 if ci else 420) // delay_multiplier
+    max_try = (420 if ci else 180) // delay_multiplier
     loading_time = 10 * delay_multiplier
     model_count = len(models)
     progress_bar = ""
@@ -121,7 +121,7 @@ def tatami_health_check():
             progress_bar += " "
         progress_bar += "]"
         percentage = f"{round((model_count - in_progress_length) / model_count * 100, 2)}%"
-
+        print(in_progress)
         done = in_progress_length == 0
 
     clean_line()
