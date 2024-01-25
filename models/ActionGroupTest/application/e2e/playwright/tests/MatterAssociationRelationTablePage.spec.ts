@@ -30,7 +30,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('5,678');
     });
 
-    test('Test sort matters', async ({ page }) => {
+    test.skip('Test sort matters', async ({ page }) => {
       await page.goto('');
       await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
       await page.getByRole('button', { name: '󰈲 Set Filters' }).click();

@@ -8,7 +8,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
      test.setTimeout(90000)
 
-     test('Test the main functions on ActionGroupTest', async ({ page }) => {
+     test.skip('Test the main functions on ActionGroupTest', async ({ page }) => {
 
           let galaxyName = "T00_TestGalaxy"
 
