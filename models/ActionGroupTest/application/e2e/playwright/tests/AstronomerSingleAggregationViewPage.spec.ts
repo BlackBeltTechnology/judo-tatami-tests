@@ -36,4 +36,4 @@ test.describe('Single Aggregation Relation View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('');
 
     });
-})
+});

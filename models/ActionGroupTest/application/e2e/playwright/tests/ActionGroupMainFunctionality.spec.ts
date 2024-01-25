@@ -450,4 +450,4 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
      });
-})
+});

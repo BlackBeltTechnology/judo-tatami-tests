@@ -357,6 +357,4 @@ test.describe('Test List Association Relation Table Page', () => {
 
       });
     
-})
-
-
+});

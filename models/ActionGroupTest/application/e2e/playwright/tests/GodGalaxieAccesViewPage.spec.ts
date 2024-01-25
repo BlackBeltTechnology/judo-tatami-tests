@@ -246,4 +246,4 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
     });
 
-})
+});

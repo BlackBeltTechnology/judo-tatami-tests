@@ -212,4 +212,4 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     });
-})
+});

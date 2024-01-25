@@ -293,4 +293,4 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
     });
 
 
-})
+});

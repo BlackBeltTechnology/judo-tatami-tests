@@ -15,7 +15,4 @@ test.describe('Test Single Association View Page', () => {
       await expect(tableHelper.getCell(firstRow, "name")).toContainText('Adam');
       await expect(tableHelper.getCell(firstRow, "id")).toContainText('1');
     });
-})
-
-
-
+});
