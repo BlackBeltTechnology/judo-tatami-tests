@@ -1,0 +1,128 @@
+name: Deploy to tatami-tests.judo.technology and run Playwright 2E2 test
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy'
+        required: true
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ develop ]
+jobs:
+  deployTatamiTests:
+    runs-on: judong
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+#    - name: Copy shell config to remote
+#      uses: garygrossgarten/github-action-scp@release
+#      with:
+#        local: "${{ github.workspace }}/.github/workflows/update-image.sh"
+#        remote: "/opt/judo/update-image.sh"
+#        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+#        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+#        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+#    - name: Copy keycloak starter script to remote
+#      uses: garygrossgarten/github-action-scp@release
+#      with:
+#        local: "${{ github.workspace }}/.github/workflows/start-keycloak.sh"
+#        remote: "/opt/judo/start-keycloak.sh"
+#        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+#        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+#        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+#    - run: |
+#        echo "Version to deploy: ${{ github.event.inputs.version }}"
+#    - name: chmod update script
+#      uses: appleboy/ssh-action@master
+#      with:
+#        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+#        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+#        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+#        port: 22
+#        script: sudo chmod ugo+rx /opt/judo/update-image.sh
+#    - name: chmod keycloak starter script
+#      uses: appleboy/ssh-action@master
+#      with:
+#        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+#        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+#        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+#        port: 22
+#        script: sudo chmod ugo+rx /opt/judo/start-keycloak.sh
+#    - name: executing remote ssh commands using password
+#      uses: appleboy/ssh-action@master
+#      with:
+#        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+#        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+#        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+#        port: 22
+#        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.SHOWCASE_NEXUS_USER }} ${{ secrets.SHOWCASE_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }}
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11.2
+
+    - name: Check python
+      run: python3 --version
+
+    - name: Check tatami test health
+      run: python3 ./tatami-health-check.py
+
+  playWrightTest:
+    needs: deployTatamiTests
+    defaults:
+      run:
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm install -g pnpm && pnpm install
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps
+      - name: Run Playwright tests
+        run: pnpm exec playwright test
+      #      - name: Upload reports
+      #        uses: actions/upload-artifact@v3
+      #        if: always()
+      #        with:
+      #          name: playwright-report
+      #          path: playwright-report/
+      #          retention-days: 30
+      - name: Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
+
+
+
+
+
+
+
+
