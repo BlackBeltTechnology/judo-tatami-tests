@@ -1,0 +1,28 @@
+name: Test GH CLI
+on:
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+jobs:
+  deployTatamiTests:
+    runs-on: judong
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+
+    - name: Install the gh cli
+      uses: ksivamuthu/actions-setup-gh-cli@v2
+      with:
+          version: 2.24.3
+
+    - run: |
+        gh workflow run 16477524 -f version="1.0.0.20240126_091915_3eeac47e_feature_JNG_5405_Automated_testing_with_Playwright_on_Tatami_Tests"   
+
+
+
+
+
+
+
+
