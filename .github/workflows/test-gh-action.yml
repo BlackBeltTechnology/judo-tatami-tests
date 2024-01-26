@@ -11,25 +11,15 @@ jobs:
       with:
         fetch-depth: 2
 
-    - name: Import GPG key
-      id: import_gpg
-      uses: crazy-max/ghaction-import-gpg@v4
-      with:
-        gpg_private_key: ${{ secrets.GPG_SECRET_KEYS }}
-        passphrase: ${{ secrets.GPG_PASSPHRASE }}
-
-    - name: Setup git user
-      run: |
-        git config --global user.name "OSS"
-        git config --global user.email "oss@blackbelt.hu"
-
     - name: Install the gh cli
       uses: ksivamuthu/actions-setup-gh-cli@v2
       with:
           version: 2.24.3
 
     - run: |
-        gh workflow run 16477524 -f version="1.0.0.20240126_091915_3eeac47e_feature_JNG_5405_Automated_testing_with_Playwright_on_Tatami_Tests"   
+        gh workflow run 16477524 -f version="1.0.0.20240126_091915_3eeac47e_feature_JNG_5405_Automated_testing_with_Playwright_on_Tatami_Tests"
+      env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 
 
