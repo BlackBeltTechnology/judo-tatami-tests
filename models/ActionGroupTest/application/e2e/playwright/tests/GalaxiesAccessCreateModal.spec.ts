@@ -111,5 +111,4 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByLabel('ID *')).toHaveValue('1');
 
     });
-
-})
+});

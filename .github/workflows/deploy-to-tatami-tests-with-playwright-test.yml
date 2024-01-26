@@ -118,12 +118,3 @@ jobs:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
-
-
-
-
-
-
-
-
-

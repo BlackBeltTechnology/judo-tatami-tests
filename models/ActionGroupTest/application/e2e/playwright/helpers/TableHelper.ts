@@ -16,5 +16,4 @@ export class TableHelper {
     getSortButton(page: Page, cellName: string) {
         return this.getRow(page, 0).locator(` > div[data-field="${cellName}"] button[aria-label="Sort"]`);
     }
-
 }
