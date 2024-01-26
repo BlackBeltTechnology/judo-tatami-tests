@@ -4550,7 +4550,7 @@ jobs:
         run: |
           gh workflow run 16477524 -f version="${{ steps.version.outputs.version }}"
           
-          - name: 🏗️ Build Changelog
+      - name: 🏗️ Build Changelog
         id: create_changelog
         uses: mikepenz/release-changelog-builder-action@v3
         env:
