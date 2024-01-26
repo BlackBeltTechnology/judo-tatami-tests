@@ -4533,21 +4533,6 @@ jobs:
           -Ddist=true \
           deploy
 
-      - name: Install the gh cli
-        if: |-
-          ${{ always() &&
-          job.status == 'success' }}
-        uses: ksivamuthu/actions-setup-gh-cli@v2
-        with:
-          version: 2.24.3
-
-      - name: Call deploy-to-tatami-tests workflow
-        if: |-
-          ${{ always() &&
-          job.status == 'success' }}
-        run: |
-          gh workflow run 16477524 -f version="${{ steps.version.outputs.version }}"
-          
       - name: 🏗️ Build Changelog
         id: create_changelog
         uses: mikepenz/release-changelog-builder-action@v3
@@ -4594,3 +4579,18 @@ jobs:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
+
+#      - name: Install the gh cli
+#        if: |-
+#          ${{ always() &&
+#          job.status == 'success' }}
+#        uses: ksivamuthu/actions-setup-gh-cli@v2
+#        with:
+#          version: 2.24.3
+#
+#      - name: Call deploy-to-tatami-tests workflow
+#        if: |-
+#          ${{ always() &&
+#          job.status == 'success' }}
+#        run: |
+#          gh workflow run 16477524 -f version="${{ steps.version.outputs.version }}"
