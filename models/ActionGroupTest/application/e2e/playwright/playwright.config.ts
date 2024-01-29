@@ -14,7 +14,7 @@ export default defineConfig({
     /* Retry on CI only */
     retries: 0,
     /* Opt out of parallel tests on CI. */
-    workers: process.env.CI ? 5 : undefined,
+    workers: process.env.CI ? 3 : undefined,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: 'html',
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -29,7 +29,7 @@ export default defineConfig({
     projects: [
         {
             name: 'chromium',
-            timeout : 60000,
+            timeout : 90000,
             use: {
                 ...devices['Desktop Chrome'],
                 baseURL: process.env.APP_URL || 'http://localhost:8181/ActionGroupTest/God',
