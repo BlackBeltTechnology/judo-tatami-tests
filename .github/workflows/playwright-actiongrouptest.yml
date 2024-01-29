@@ -1,0 +1,60 @@
+name: Playwright E2E Tests
+on:
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+jobs:
+  test:
+    defaults:
+      run:
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm install -g pnpm && pnpm install
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps
+
+      - name: Set APP_URL env
+        run: echo "APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'" >> $GITHUB_ENV
+
+      - name: Set API_URL env
+        run: echo "API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'" >> $GITHUB_ENV
+
+      - name: Run Playwright tests
+        run: pnpm exec playwright test
+
+#      - name: Upload reports
+#        uses: actions/upload-artifact@v3
+#        if: always()
+#        with:
+#          name: playwright-report
+#          path: playwright-report/
+#          retention-days: 30
+      - name: Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
