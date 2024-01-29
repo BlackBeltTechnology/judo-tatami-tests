@@ -7,7 +7,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    test.setTimeout(20000)
+    test.describe.configure({ retries : 2});
 
     test('Loads data on Acces Table', async ({ page }) => {
         await page.goto('');

@@ -6,8 +6,6 @@ test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
 
-     test.setTimeout(60000)
-
      const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
 
           await page.goto('');
@@ -272,8 +270,9 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('menu').getByText('mass').click();
           await page.getByRole('spinbutton', { name: 'mass' }).click();
           await page.getByRole('spinbutton', { name: 'mass' }).fill('420');
-          await page.getByRole('button', { name: 'Apply (1)' }).click();
+          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
           await expect(tableHelper.getRows(page)).toHaveCount(3);
+          await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText("420");
 
           await page.getByLabel('Select all rows').check();
           await page.getByRole('button', { name: '󰗨 Delete' }).first().click();

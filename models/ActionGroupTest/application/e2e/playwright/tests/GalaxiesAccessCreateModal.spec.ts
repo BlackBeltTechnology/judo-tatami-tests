@@ -32,7 +32,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill('galaxyName');
+        await page.getByLabel('Name *').fill(galaxyName);
         await page.getByRole('checkbox', { name: 'Real' }).check();
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(galaxyName + 'Cons');
@@ -44,7 +44,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
 
-        await expect(page.getByLabel('Name *')).toHaveValue('galaxyName');
+        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName);
         await expect(page.getByLabel('Constellation *')).toHaveValue(galaxyName + 'Cons');
         await expect(page.getByRole('checkbox', { name: 'Real' })).toBeChecked();
         await expect(page.getByRole('textbox', { name: 'Magnitude' })).toHaveValue('3.2');
@@ -58,12 +58,12 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('galaxyName');
+        await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
-        await page.getByRole('cell', { name: 'galaxyName', exact: true }).click();
+        await page.getByRole('cell', { name: galaxyName, exact: true }).click();
 
-        await expect(page.getByLabel('Name *')).toHaveValue('galaxyName');
+        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName);
         await expect(page.getByLabel('Constellation *')).toHaveValue(galaxyName + 'Cons');
         await expect(page.getByLabel('Real')).toBeChecked();
         await expect(page.getByLabel('Magnitude')).toHaveValue('3.2');

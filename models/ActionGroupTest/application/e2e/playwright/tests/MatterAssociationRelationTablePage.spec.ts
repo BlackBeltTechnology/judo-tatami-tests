@@ -321,6 +321,8 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByLabel('mass').nth(2).click();
         await page.getByLabel('mass').nth(2).fill('532');
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        await expect(tableHelper.getRows(page)).toHaveCount(3);
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText("530");
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();

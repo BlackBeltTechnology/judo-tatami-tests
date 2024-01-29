@@ -138,6 +138,8 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('spinbutton', { name: 'mass' }).click();
         await page.getByRole('spinbutton', { name: 'mass' }).fill('34');
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText("34");
+
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
