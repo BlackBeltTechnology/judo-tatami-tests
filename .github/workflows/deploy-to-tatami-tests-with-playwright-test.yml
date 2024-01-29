@@ -89,10 +89,10 @@ jobs:
         run: pnpm exec playwright install --with-deps
 
       - name: Set APP_URL env
-        run: echo "APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'" >> $GITHUB_ENV
+        run: export APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
 
       - name: Set API_URL env
-        run: echo "API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'" >> $GITHUB_ENV
+        run: export API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
 
       - name: Run Playwright tests
         run: pnpm exec playwright test
