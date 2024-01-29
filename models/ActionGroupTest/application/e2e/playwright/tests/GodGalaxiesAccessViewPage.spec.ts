@@ -6,32 +6,11 @@ test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    const prepareTest = async (page, galaxyName) => {
-        try {
-            await page.goto('');
-            await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-            await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
-            await page.getByRole('button', { name: 'Add new filter' }).click();
-            await page.getByRole('menu').getByText('Name').click();
-            await page.getByRole('textbox', { name: 'Name' }).click();
-            await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-            await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
-            await page.getByLabel('Select all rows').check();
-            await page.getByRole('button', { name: '󰗨 Delete' }).click();
-            await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-            await page.getByRole('button', { name: 'Close', exact: true }).click();
-        }
-        catch {
-        }
+    const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
 
         await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         
-        await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-        await page.getByRole('button', { name: 'Clear all' }).click();
-        await page.getByRole('button', { name: 'Apply (0)' }).click();
-
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
@@ -51,7 +30,7 @@ test.describe('Galaxies Access View Page', () => {
 
     };
 
-    const tearDownTest = async (page, galaxyName) => {
+    const tearDownTest = async (page: Page, galaxyName: string): Promise<void> => {
         await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
@@ -59,7 +38,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
       
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).click();
@@ -77,7 +56,7 @@ test.describe('Galaxies Access View Page', () => {
 
 
     test('Primitive types are present, values are fine on Access View page', async ({ page }) => {
-        let galaxyName = 'T01_TestGalaxy';
+        const galaxyName = 'T01_TestGalaxy';
 
         await prepareTest(page, galaxyName);
         
@@ -110,30 +89,8 @@ test.describe('Galaxies Access View Page', () => {
     });
 
     test('Relation types are present on Access View page', async ({ page }) => {
-        let galaxyName = 'T02_TestGalaxy';
+        const galaxyName = 'T02_TestGalaxy';
         await prepareTest(page, galaxyName);
-
-        try {
-            await page.goto('');
-            await page.getByRole('button', { name: '󰻉 Matter' }).click();
-            await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
-            await page.getByRole('button', { name: 'Add new filter' }).click();
-            await page.getByRole('menu').getByText('mass').click();
-            await page.getByRole('spinbutton', { name: 'mass' }).click();
-            await page.getByRole('spinbutton', { name: 'mass' }).fill('34');
-            await apiHelper.waitJudoRequest(page, page.getByRole('button', { name: 'Apply (1)' }));
-            await page.getByLabel('Select all rows').check();
-            await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
-            await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-            await page.getByRole('button', { name: 'Close', exact: true }).click();
-
-            await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
-            await page.getByRole('button', { name: 'Clear all' }).click();
-            await page.getByRole('button', { name: 'Apply (0)' }).click();
-        }
-        catch {
-        }
 
         await page.goto('');
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
@@ -174,11 +131,23 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
 
+        await page.getByRole('button', { name: '󰻉 Matter' }).click();
+        await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+        await page.getByRole('button', { name: 'Add new filter' }).click();
+        await page.getByRole('menu').getByText('mass').click();
+        await page.getByRole('spinbutton', { name: 'mass' }).click();
+        await page.getByRole('spinbutton', { name: 'mass' }).fill('34');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        await page.getByLabel('Select all rows').check();
+        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByRole('button', { name: 'Close', exact: true }).click();
+
         await tearDownTest(page, galaxyName);
     });
 
     test('Edit primitives in Access View page', async ({ page }) => {
-        let galaxyName = 'T03_TestGalaxy';
+        const galaxyName = 'T03_TestGalaxy';
         await prepareTest(page, galaxyName);
 
         await page.goto('');

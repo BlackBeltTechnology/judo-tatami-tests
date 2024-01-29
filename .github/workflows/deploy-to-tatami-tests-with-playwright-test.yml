@@ -89,6 +89,10 @@ jobs:
         run: pnpm exec playwright install --with-deps
       - name: Run Playwright tests
         run: pnpm exec playwright test
+        env:
+          APP_URL: 'https://tatami-tests:judo:technology/ActionGroupTest/God'
+          API_URL: 'https://tatami-tests.judo.technology/api/ActionGroupTest/God'
+
       #      - name: Upload reports
       #        uses: actions/upload-artifact@v3
       #        if: always()

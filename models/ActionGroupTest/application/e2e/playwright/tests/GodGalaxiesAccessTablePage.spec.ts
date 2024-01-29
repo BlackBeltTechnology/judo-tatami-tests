@@ -3,9 +3,11 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 
 
-test.describe('The Galaxie Access Table Page loads, filters, and sorts data', () => {
+test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
+
+    test.setTimeout(20000)
 
     test('Loads data on Acces Table', async ({ page }) => {
         await page.goto('');
@@ -57,7 +59,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('option', { name: 'like' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('Aris');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
@@ -75,7 +79,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('option', { name: 'equal', exact: true }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('AG-20');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -85,7 +91,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByLabel('equal').click();
         await page.getByRole('option', { name: 'notEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(25);
 
@@ -97,7 +105,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('option', { name: 'matches' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('AG-20');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -107,7 +117,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('AG-[20]+');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -117,7 +129,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('AG-[2]+');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
 
@@ -125,7 +139,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByLabel('Operation').click();
         await page.getByRole('option', { name: 'lessThan' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('Adastreia Galaxy');
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -139,7 +155,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByLabel('Operation').click();
         await page.getByRole('option', { name: 'greaterThan' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(25);
 
@@ -155,7 +173,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByLabel('Operation').click();
         await page.getByRole('option', { name: 'lessOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
@@ -171,7 +191,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
         await page.getByLabel('Operation').click();
         await page.getByRole('option', { name: 'greaterOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(25);
 
@@ -198,8 +220,10 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByLabel('like').click();
         await page.getByRole('option', { name: 'matches' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('^(?!(T[0-9]+_)?TestGalaxy|GalaxyAcces).*');
-        await page.getByRole('button', { name: 'Apply (2)' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).fill('^(?!(T[0-9]+_)?TestGalaxy).*');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Alcyoneus Nebula');
@@ -210,7 +234,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('option', { name: 'lessThan' }).click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).click();
         await page.getByRole('spinbutton', { name: 'Magnitude' }).fill('6.3');
-        await page.getByRole('button', { name: 'Apply (2)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(11);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Alcyoneus Nebula');
@@ -224,7 +250,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
         await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'greaterThan' }).click();
-        await page.getByRole('button', { name: 'Apply (2)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('BI-62');
@@ -237,7 +265,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
         await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'lessOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (2)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(12);
         await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
@@ -250,7 +280,9 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await page.getByRole('button', { name: '󰈲 Set Filters (2)' }).click();
         await page.getByLabel('Operation').first().click();
         await page.getByRole('option', { name: 'greaterOrEqual' }).click();
-        await page.getByRole('button', { name: 'Apply (2)' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (2)' }));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451 
+        await page.waitForTimeout(500);
 
         await expect(tableHelper.getRows(page)).toHaveCount(6);
         await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
@@ -263,27 +295,31 @@ test.describe('The Galaxie Access Table Page loads, filters, and sorts data', ()
         await expect(page.getByRole('grid')).toContainText('6.3');
     });
 
-    test.skip('Sort on Galaxies Access Table Page', async ({ page }) => {
+    test('Sort on Galaxies Access Table Page', async ({ page }) => {
         await page.goto('');
 
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-        await apiHelper.waitJudoRequest(page, page.getByLabel("name"));
+        await apiHelper.triggerAndWait(page, page.getByLabel("name"));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451
+        await page.waitForTimeout(500);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('AG-20');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Maia Borealis');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Acallaris');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Eastern Diamond');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('Adastreia Galaxy');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Choloepus Occidentalis')
-        await apiHelper.waitJudoRequest(page, page.getByLabel("name"));
-
-        //the table not load the new data in time 
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Zeta');
+        await apiHelper.triggerAndWait(page, page.getByLabel("name"));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451
+        await page.waitForTimeout(500);
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Zeta Proioxis');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Daubentonia');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Zeta Eusebeia');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "constellation")).toHaveText('Gopherus');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('ZC-999');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "constellation")).toHaveText('Eastern Lance')
-        await apiHelper.waitJudoRequest(page, page.getByLabel("magnitude"));
+        await apiHelper.triggerAndWait(page, page.getByLabel("magnitude"));
+        // TODO https://blackbelt.atlassian.net/browse/JNG-5451
+        await page.waitForTimeout(500);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('Milky Way');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toContainText('-6.5');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('Large Magellanic Cloud');

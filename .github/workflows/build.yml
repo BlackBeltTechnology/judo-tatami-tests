@@ -4595,6 +4595,6 @@ jobs:
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
           job.status == 'success' }}
         run: |
-          gh workflow run 83683787 -f version="${{ steps.version.outputs.version }}"
+          gh workflow run 'Deploy to tatami-tests.judo.technology and run Playwright 2E2 test' -f version='${{ steps.version.outputs.version }}'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 
-test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (Create, Update, Delete)', () => {
+test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
@@ -18,17 +18,6 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByRole('button', { name: 'Apply (1)' }).click();
         await page.getByRole('cell', { name: 'Acallaris' }).click();
 
-        // Delete before the test
-        try {
-            await page.getByLabel('Select all rows').check();
-            await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
-            await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-            await page.getByRole('button', { name: 'Close', exact: true }).click();
-        } catch (error) {
-
-        }
-        
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
         await page.getByRole('button', { name: '󰆓 Create' }).click();
@@ -73,7 +62,7 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
-        await page.getByRole('row', { name: 'Select row A1' }).getByRole('button').click();
+        await page.getByRole('row', { name: 'Select row A1' }).getByRole('button', { name: '󰗨 Delete' }).click();
         await page.getByRole('button', { name: 'Yes' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -118,20 +107,10 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Adastreia Galaxy' }).click();
 
-        // Delete before the test
-        try {
-            await page.getByLabel('Select all rows').check();
-            await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
-            await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-            await page.getByRole('button', { name: 'Close', exact: true }).click();
-        } catch (error) {
-        }
-
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await page.getByRole('button', { name: '󰆓 Create' }).click();
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         }
 
         await page.getByLabel('Go to next page').click();
@@ -175,20 +154,10 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Alcyoneus Nebula' }).click();
 
-        // Delete before the test
-        try {
-            await page.getByLabel('Select all rows').check();
-            await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();
-            await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-            await page.getByRole('button', { name: 'Close', exact: true }).click();
-        } catch (error) {
-        }
-
-        for (let name of nameList) {
+        for (const name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await page.getByRole('button', { name: '󰆓 Create' }).click();
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         }
 
         await page.getByText('Name', { exact: true }).first().click();
@@ -198,7 +167,6 @@ test.describe('Stars Aggregation Composition Table on Galaxie Access View Page (
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('c');
 
         await page.getByText('Name', { exact: true }).first().click();
-
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('m');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('l');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('k');
