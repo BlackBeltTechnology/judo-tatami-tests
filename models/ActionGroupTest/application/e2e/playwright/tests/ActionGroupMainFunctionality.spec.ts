@@ -6,24 +6,6 @@ test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
 
-     test.beforeEach(async ({ page }) => {
-
-          // create a new CDP session (only support Chrominum browser)
-          const client = await page.context().newCDPSession(page);
-          
-          // enable network emulation
-          await client.send("Network.enable");
-          
-          // change network conditions with specific params
-          await client.send("Network.emulateNetworkConditions", {
-          offline: false,
-          downloadThroughput: ((2000 * 1000) / 8) * 0.8,
-          uploadThroughput: ((2000 * 1000) / 8) * 0.8,
-          latency: 40,
-          });
-          
-
-     });
 
      const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
 
