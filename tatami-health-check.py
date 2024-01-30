@@ -14,7 +14,6 @@ cross_mark = f"{red_color}\u292C{reset_color}"
 
 tatami_url = "https://tatami-tests.judo.technology/"
 
-
 def load_yml(_filename="test-models.yaml"):
     if _filename:
         with open(_filename, 'r') as stream:
@@ -37,23 +36,13 @@ def tatami_health_check():
 
     done = False
     try_count = 0
-    delay_multiplier = 3
-    max_try = 199
-    loading_time = 10 * delay_multiplier
+    max_try = 300
     in_progress = list(models)
-
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
-
-
         print(f"starting karaf... {try_remaining}", flush=True)
-        for _ in range(loading_time):
-            sleep(0.1)
-
-        count = 0
-        in_progress_length = len(in_progress)
-
+        sleep(1)
         for model in in_progress:
             try:
                 model_response: HTTPResponse = \
@@ -62,10 +51,8 @@ def tatami_health_check():
                     in_progress.remove(model)
             except:
                 pass
-            count += 1
-
         print(in_progress)
-        done = in_progress_length == 0
+        done = len(in_progress) == 0
 
     if done:
         print(f"{tick_mark} karaf started.", flush=True)
