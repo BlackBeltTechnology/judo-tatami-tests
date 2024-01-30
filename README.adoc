@@ -320,6 +320,13 @@ This model was created to showcase the security integration.
 
 Example user/password: `john@test.auth`
 
+### ComponentOverrideTest
+
+We have a couple of visuel elements marked as "custom component" which results in a `ComponentProxy` wrapper being generated
+around the corresponding React components. This gives us the ability to register a custom implementation of said components.
+
+Not registering a custom component results in the wrapped element being used.
+
 ### ApplicationSelectionTest
 This model was created to showcase the application selector functionality of the frontend app.
 
