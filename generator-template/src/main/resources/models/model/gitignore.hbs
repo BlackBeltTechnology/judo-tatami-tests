@@ -1,0 +1,19 @@
+target
+.idea
+**/*.iml
+**/*.log
+
+launcher/*
+application/**
+
+!application/e2e
+{{# each self.actors as |actor| }}
+!application/e2e/{{actor.name}}
+!application/e2e/{{actor.name}}/cypress
+!application/e2e/{{actor.name}}/cypress/e2e/
+!application/e2e/{{actor.name}}/cypress/e2e/**
+{{/ each }}
+
+!application/e2e/playwright
+!application/e2e/playwright/tests
+!application/e2e/playwright/tests/**
