@@ -39,8 +39,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill('Test');
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
-    await page.getByRole('button', { name: '󰈲 Set Filters' }).isEnabled();
-
+    
     await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText('Name').click();

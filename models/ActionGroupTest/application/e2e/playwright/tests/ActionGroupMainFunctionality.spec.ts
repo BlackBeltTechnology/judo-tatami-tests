@@ -6,6 +6,25 @@ test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
 
+     test.beforeEach(async ({ page }) => {
+
+          // create a new CDP session (only support Chrominum browser)
+          const client = await page.context().newCDPSession(page);
+          
+          // enable network emulation
+          await client.send("Network.enable");
+          
+          // change network conditions with specific params
+          await client.send("Network.emulateNetworkConditions", {
+          offline: false,
+          downloadThroughput: ((2000 * 1000) / 8) * 0.8,
+          uploadThroughput: ((2000 * 1000) / 8) * 0.8,
+          latency: 40,
+          });
+          
+
+     });
+
      const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
 
           await page.goto('');
@@ -367,7 +386,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰖕 Create Life' }).click();
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('End War').click();
-          await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill('CreatureTest1');
           await page.getByLabel('Id *').click();
@@ -377,7 +396,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await page.getByRole('button', { name: '󱗃 Submit' }).click();
           await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill('CreatureTest2');
           await page.getByLabel('Id *').click();
