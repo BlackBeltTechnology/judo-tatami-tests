@@ -423,3 +423,23 @@ jobs:
           webhook: {{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_WEBHOOK {{ string '}'}}{{ string '}'}}
           title: "Github action"
           description: "{{ string '${'}}{{ string '{'}} steps.message.outputs.message {{ string '}'}}{{ string '}'}}"
+
+      - name: Install the gh cli
+        if: |-
+          {{ string '${'}}{{ string '{'}} always() &&
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
+          job.status == 'success' {{ string '}'}}{{ string '}'}}
+        uses: ksivamuthu/actions-setup-gh-cli@v2
+        with:
+          version: 2.24.3
+
+      - name: Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
+        if: |-
+          {{ string '${'}}{{ string '{'}} always() &&
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
+          job.status == 'success' {{ string '}'}}{{ string '}'}}
+        run: |
+          gh workflow run 'Deploy to tatami-tests.judo.technology and run Playwright 2E2 test' -f version='{{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}'
+        env:
+          GH_TOKEN: {{ string '${'}}{{ string '{'}} secrets.GITHUB_TOKEN {{ string '}'}}{{ string '}'}}
+

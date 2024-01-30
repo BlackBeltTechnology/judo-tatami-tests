@@ -923,6 +923,135 @@ jobs:
           description: "${{ steps.message.outputs.message }}"
 
 
+  build_model_ComponentOverrideTest:
+    name: ⏳ Build ComponentOverrideTest, test and deploy artifacts
+    runs-on: judong
+    timeout-minutes: 15
+    needs: prepare
+    env:
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+      SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
+      SIGN_KEY: ${{ secrets.GPG_SECRET_KEYS }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.SONATYPE_USERNAME }}",
+                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: Download version
+        uses: actions/download-artifact@v1
+        with:
+          name: version
+
+      - name: 🔢 Load version number
+        id: version
+        run: |-
+          VERSION=$(cat ./version/version.txt)
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Generate ComponentOverrideTest project source codes
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -T 4 \
+          -DskipApplicationBuild \
+          -DgenerateApplication \
+          -DvalidateChecksum=false \
+          compile \
+          -f models/ComponentOverrideTest
+
+      - name: Compile, deploy - ComponentOverrideTest application project
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          -B \
+          -Drevision=${{ steps.version.outputs.version }} \
+          -Psign-artifacts,release-judong \
+          -T 4 \
+          -DskipKaraf \
+          -DvalidateChecksum=false \
+          -DskipDocker \
+          -DskipSchemaCli \
+          -DskipSchemaDocker \
+          deploy \
+          -f models/ComponentOverrideTest
+
+      - name: 🎤 Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: ComponentOverrideTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: ComponentOverrideTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: ComponentOverrideTest https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: failure()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+
+
   build_model_ContainerExpressionTest:
     name: ⏳ Build ContainerExpressionTest, test and deploy artifacts
     runs-on: judong
@@ -4417,6 +4546,7 @@ jobs:
      - build_model_AttributeNameTest
      - build_model_BinaryTypeTest
      - build_model_CardsAndLabelsTest
+     - build_model_ComponentOverrideTest
      - build_model_ContainerExpressionTest
      - build_model_CreatePagesTest
      - build_model_CRUDActionsTest
@@ -4598,3 +4728,4 @@ jobs:
           gh workflow run 'Deploy to tatami-tests.judo.technology and run Playwright 2E2 test' -f version='${{ steps.version.outputs.version }}'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

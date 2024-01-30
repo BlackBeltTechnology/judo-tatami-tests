@@ -1,3 +1,14 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: #model
+# Path expression: '.github/workflows/playwright-e2e.yml'
+# Template name: .github/workflows/playwright-e2e.yml
+#
+# Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+#
+# Template file: github/workflows/playwright-e2e.yml.hbs
+# Debug: true
+
 name: Playwright E2E Tests
 on:
   pull_request:
@@ -58,3 +69,4 @@ jobs:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
+ 
