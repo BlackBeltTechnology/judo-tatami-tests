@@ -1,0 +1,73 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: #model
+# Path expression: '.github/workflows/playwright-e2e.yml'
+# Template name: .github/workflows/playwright-e2e.yml
+#
+# Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+#
+# Template file: github/workflows/playwright-e2e.yml.hbs
+# Debug: true
+
+name: Playwright E2E Tests
+on:
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies for ActionGroupTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+
+      - name: Install Playwright Browsers for ActionGroupTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+
+      - name: Set ACTIONGROUPTEST_GOD_APP_URL env
+        run: export ACTIONGROUPTEST_GOD_APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
+
+      - name: Set ACTIONGROUPTEST_GOD_API_URL env
+        run: export ACTIONGROUPTEST_GOD_API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
+
+      - name: Run Playwright tests on ActionGroupTest
+        run: pnpm exec playwright test
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+#      - name: Upload reports
+#        uses: actions/upload-artifact@v3
+#        if: always()
+#        with:
+#          name: playwright-report
+#          path: playwright-report/
+#          retention-days: 30
+      - name: Create message
+        id: message
+        if: ${{ always() }}
+        run: |-
+          if [ "${{ job.status }}" == "success" ]; then
+            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            message="${message} Version: ${{ steps.version.outputs.version }}"
+          fi
+          if [ "${{ job.status }}" == "failure" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "${{ job.status }}" == "canceled" ]; then
+            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
+ 

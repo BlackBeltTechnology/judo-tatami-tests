@@ -1,0 +1,79 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: {{{ cleanup template.factoryExpression }}}
+# Path expression: {{{ cleanup template.pathExpression }}}
+# Template name: {{ template.name }}
+#{{# if isDebugPrint }}
+# Base URL: {{ template.templateBaseUri }}
+#{{/ if }}
+# Template file: {{ template.templateName }}
+# Debug: {{ isDebugPrint }}
+
+name: Playwright E2E Tests
+on:
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+{{# each  model.models as | model | }}
+{{# if model.playwrightTest }}
+
+      - name: Install dependencies for {{ model.name }}
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+
+      - name: Install Playwright Browsers for {{ model.name }}
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+
+{{#each model.actors as | actor | }}
+      - name: Set {{ actor.name.envName }}_APP_URL env
+        run: export {{ actor.name.envName }}_APP_URL='https://tatami-tests.judo.technology/{{ actor.name.urlName }}'
+
+      - name: Set {{ actor.name.envName }}_API_URL env
+        run: export {{ actor.name.envName }}_API_URL='https://tatami-tests.judo.technology/api/{{ actor.name.urlName }}'
+
+{{/each }}
+      - name: Run Playwright tests on {{ model.name }}
+        run: pnpm exec playwright test
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+{{/ if }}
+{{/each}}
+#      - name: Upload reports
+#        uses: actions/upload-artifact@v3
+#        if: always()
+#        with:
+#          name: playwright-report
+#          path: playwright-report/
+#          retention-days: 30
+      - name: Create message
+        id: message
+        if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
+        run: |-
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "success" ]; then
+            message=":white_check_mark: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+            message="${message} Version: {{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}"
+          fi
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "failure" ]; then
+            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+          fi
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "canceled" ]; then
+            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: {{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_WEBHOOK {{ string '}'}}{{ string '}'}}
+          title: "Github action"
+          description: "{{ string '${'}}{{ string '{'}} steps.message.outputs.message {{ string '}'}}{{ string '}'}}"
+ 

@@ -1,0 +1,149 @@
+# G E N E R A T E D    C L A S S
+# ==============================
+# Factory expression: {{{ cleanup template.factoryExpression }}}
+# Path expression: {{{ cleanup template.pathExpression }}}
+# Template name: {{ template.name }}
+#{{# if isDebugPrint }}
+# Base URL: {{ template.templateBaseUri }}
+#{{/ if }}
+# Template file: {{ template.templateName }}
+# Debug: {{ isDebugPrint }}
+
+name: Deploy to tatami-tests.judo.technology and run Playwright 2E2 test
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy'
+        required: true
+jobs:
+  deployTatamiTests:
+    runs-on: judong
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+    - name: Copy shell config to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: "{{ string '${'}}{{ string '{'}} github.workspace {{ string '}'}}{{ string '}'}}/.github/workflows/update-image.sh"
+        remote: "/opt/judo/update-image.sh"
+        host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+        username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+        privateKey: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+    - name: Copy keycloak starter script to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: "{{ string '${'}}{{ string '{'}} github.workspace {{ string '}'}}{{ string '}'}}/.github/workflows/start-keycloak.sh"
+        remote: "/opt/judo/start-keycloak.sh"
+        host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+        username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+        privateKey: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+    - run: |
+        echo "Version to deploy: {{ string '${'}}{{ string '{'}} github.event.inputs.version {{ string '}'}}{{ string '}'}}"
+    - name: chmod update script
+      uses: appleboy/ssh-action@master
+      with:
+        host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+        username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+        key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/update-image.sh
+    - name: chmod keycloak starter script
+      uses: appleboy/ssh-action@master
+      with:
+        host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+        username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+        key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/start-keycloak.sh
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+        username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+        key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+        port: 22
+        script: sudo /opt/judo/update-image.sh tatami-tests {{ string '${'}}{{ string '{'}} github.event.inputs.version {{ string '}'}}{{ string '}'}} {{ string '${'}}{{ string '{'}} secrets.SHOWCASE_NEXUS_USER {{ string '}'}}{{ string '}'}} {{ string '${'}}{{ string '{'}} secrets.SHOWCASE_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}} {{ string '${'}}{{ string '{'}} secrets.JUDO_TEST_SIGNER_SECRET {{ string '}'}}{{ string '}'}}
+
+    ## Wait for a healthy state
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11.2
+
+    - name: Install dependencies
+      run: pip3 install pyyaml
+
+    - name: Check python
+      run: python3 --version
+
+    - name: Check tatami test health
+      run: python3 ./tatami-health-check.py
+
+  ## Run e2e after that
+  playWrightTest:
+    needs: deployTatamiTests
+    defaults:
+      run:
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+{{# each  model.models as | model | }}
+{{# if model.playwrightTest }}
+      - name: Install dependencies for {{ model.name }}
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+
+      - name: Install Playwright Browsers for {{ model.name }}
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+
+{{#each model.actors as | actor | }}
+      - name: Set {{ actor.name.envName }}_APP_URL env
+        run: export {{ actor.name.envName }}_APP_URL='https://tatami-tests.judo.technology/{{ actor.name.urlName }}'
+
+      - name: Set {{ actor.name.envName }}_API_URL env
+        run: export {{ actor.name.envName }}_API_URL='https://tatami-tests.judo.technology/api/{{ actor.name.urlName }}'
+
+{{/each }}
+      - name: Run Playwright tests on {{ model.name }}
+        run: pnpm exec playwright test
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+{{/ if }}
+{{/each}}
+      #      - name: Upload reports
+      #        uses: actions/upload-artifact@v3
+      #        if: always()
+      #        with:
+      #          name: playwright-report
+      #          path: playwright-report/
+      #          retention-days: 30
+      - name: Create message
+        id: message
+        if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
+        run: |-
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "success" ]; then
+            message=":white_check_mark: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+            message="${message} Version: {{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}"
+          fi
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "failure" ]; then
+            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+          fi
+          if [ "{{ string '${'}}{{ string '{'}} job.status {{ string '}'}}{{ string '}'}}" == "canceled" ]; then
+            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+          fi
+          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: Send message to discord
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: {{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_WEBHOOK {{ string '}'}}{{ string '}'}}
+          title: "Github action"
+          description: "{{ string '${'}}{{ string '{'}} steps.message.outputs.message {{ string '}'}}{{ string '}'}}"
