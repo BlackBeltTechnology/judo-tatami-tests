@@ -1,0 +1,23 @@
+target
+.idea
+**/*.iml
+**/*.log
+
+launcher/*
+application/**/*
+{{# if self.hasTest }}
+!application/e2e
+{{/ if }}
+{{# if self.cypressTest }}
+{{# each self.actors as |actor| }}
+!application/e2e/{{actor.name.pathName}}
+!application/e2e/{{actor.name.pathName}}/cypress
+!application/e2e/{{actor.name.pathName}}/cypress/e2e/
+!application/e2e/{{actor.name.pathName}}/cypress/e2e/**
+{{/ each }}
+{{/if}}
+{{# if self.playwrightTest }}
+!application/e2e/playwright
+!application/e2e/playwright/tests
+!application/e2e/playwright/tests/**
+{{/if}}
