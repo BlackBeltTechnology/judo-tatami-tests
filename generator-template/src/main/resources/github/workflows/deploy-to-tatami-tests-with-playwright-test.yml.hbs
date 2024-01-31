@@ -94,20 +94,30 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - name: Install dependencies
+
+{{# each  model.models as | model | }}
+{{# if model.playwrightTest }}
+      - name: Install dependencies for {{ model.name }}
         run: npm install -g pnpm && pnpm install
-      - name: Install Playwright Browsers
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+
+      - name: Install Playwright Browsers for {{ model.name }}
         run: pnpm exec playwright install --with-deps
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
 
-      - name: Set APP_URL env
-        run: export APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
+{{#each model.actors as | actor | }}
+      - name: Set {{ actor.name.envName }}_APP_URL env
+        run: export {{ actor.name.envName }}_APP_URL='https://tatami-tests.judo.technology/{{ actor.name.urlName }}'
 
-      - name: Set API_URL env
-        run: export API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
+      - name: Set {{ actor.name.envName }}_API_URL env
+        run: export {{ actor.name.envName }}_API_URL='https://tatami-tests.judo.technology/api/{{ actor.name.urlName }}'
 
-      - name: Run Playwright tests
+{{/each }}
+      - name: Run Playwright tests on {{ model.name }}
         run: pnpm exec playwright test
-
+        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+{{/ if }}
+{{/each}}
       #      - name: Upload reports
       #        uses: actions/upload-artifact@v3
       #        if: always()

@@ -12,4 +12,7 @@ import java.util.List;
 public class Model {
     String name;
     List<Actor> actors;
+    Boolean cypressTest;
+    Boolean playwrightTest;
+    Boolean skipGitIgnore;
 }

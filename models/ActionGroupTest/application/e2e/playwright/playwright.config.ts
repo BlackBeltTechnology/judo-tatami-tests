@@ -32,7 +32,7 @@ export default defineConfig({
             timeout : 90000,
             use: {
                 ...devices['Desktop Chrome'],
-                baseURL: process.env.APP_URL || 'http://localhost:8181/ActionGroupTest/God',
+                baseURL: process.env.ACTIONGROUPTEST_GOD_APP_URL || 'http://localhost:8181/ActionGroupTest/God',
                 actionTimeout : 50000
             },
             expect: {

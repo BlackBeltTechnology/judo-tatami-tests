@@ -16,9 +16,6 @@ on:
   workflow_dispatch:
 jobs:
   test:
-    defaults:
-      run:
-        working-directory: ./models/ActionGroupTest/application/e2e/playwright
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -26,20 +23,24 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - name: Install dependencies
+
+      - name: Install dependencies for ActionGroupTest
         run: npm install -g pnpm && pnpm install
-      - name: Install Playwright Browsers
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+
+      - name: Install Playwright Browsers for ActionGroupTest
         run: pnpm exec playwright install --with-deps
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
 
-      - name: Set APP_URL env
-        run: export APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
+      - name: Set ACTIONGROUPTEST_GOD_APP_URL env
+        run: export ACTIONGROUPTEST_GOD_APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
 
-      - name: Set API_URL env
-        run: export API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
+      - name: Set ACTIONGROUPTEST_GOD_API_URL env
+        run: export ACTIONGROUPTEST_GOD_API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
 
-      - name: Run Playwright tests
+      - name: Run Playwright tests on ActionGroupTest
         run: pnpm exec playwright test
-
+        working-directory: ./models/ActionGroupTest/application/e2e/playwright
 #      - name: Upload reports
 #        uses: actions/upload-artifact@v3
 #        if: always()

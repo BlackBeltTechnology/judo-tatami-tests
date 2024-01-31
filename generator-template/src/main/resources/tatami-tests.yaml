@@ -14,7 +14,7 @@ templates:
 - name: models/model/.gitignore
   pathExpression: "'/models/' + #self.name + '/.gitignore'"
   templateName: models/model/gitignore.hbs
-  factoryExpression: "#model.models"
+  factoryExpression: "#generateGitIgnore(#model.models)"
   actorTypeBased: false
 
 - name: karaf-features/src/main/feature/feature.xml
