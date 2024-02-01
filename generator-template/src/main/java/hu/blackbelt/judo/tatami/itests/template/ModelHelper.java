@@ -32,7 +32,7 @@ public class ModelHelper extends StaticMethodValueResolver {
         return fqName
                 .replaceAll("\\.", "_")
                 .replaceAll("::", "_")
-                .replaceAll("/", "/")
+                .replaceAll("/", "_")
                 .toUpperCase();
     }
 
@@ -40,7 +40,4 @@ public class ModelHelper extends StaticMethodValueResolver {
         return models.stream().filter(model -> model.getSkipGitIgnore() == null || !model.getSkipGitIgnore()).toList();
     }
 
-    public static boolean hasTest(Model model) {
-        return model.getCypressTest() != null && model.getCypressTest() || model.getPlaywrightTest() != null && model.getPlaywrightTest();
-    }
 }
