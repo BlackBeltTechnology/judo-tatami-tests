@@ -160,18 +160,18 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         }
 
-        await page.getByText('Name', { exact: true }).first().click();
+        await page.getByText('name', { exact: true }).click();
 
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('a');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('b');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('c');
 
-        await page.getByText('Name', { exact: true }).first().click();
+        await page.getByText('name', { exact: true }).click();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('m');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('l');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('k');
 
-        await page.getByText('Name', { exact: true }).first().click();
+        await page.getByText('name', { exact: true }).click();
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).nth(1).click();

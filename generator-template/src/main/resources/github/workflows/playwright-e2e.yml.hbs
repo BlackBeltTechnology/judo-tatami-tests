@@ -23,28 +23,25 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
+
+      - name: Set APP_URL env
+        run: export APP_URL='https://tatami-tests.judo.technology'
+
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
-
+{{#each model.actors as | actor | }}
       - name: Install dependencies for {{ model.name }}
         run: npm install -g pnpm && pnpm install
-        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+        working-directory: ./models/{{ model.name }}/application/{{pathName actor.name}}/playwright
 
       - name: Install Playwright Browsers for {{ model.name }}
         run: pnpm exec playwright install --with-deps
-        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+        working-directory: ./models/{{ model.name }}/application/{{pathName actor.name}}/playwright
 
-{{#each model.actors as | actor | }}
-      - name: Set {{ actor.name.envName }}_APP_URL env
-        run: export {{ actor.name.envName }}_APP_URL='https://tatami-tests.judo.technology/{{ actor.name.urlName }}'
-
-      - name: Set {{ actor.name.envName }}_API_URL env
-        run: export {{ actor.name.envName }}_API_URL='https://tatami-tests.judo.technology/api/{{ actor.name.urlName }}'
-
-{{/each }}
       - name: Run Playwright tests on {{ model.name }}
         run: pnpm exec playwright test
-        working-directory: ./models/{{ model.name }}/application/e2e/playwright
+        working-directory: ./models/{{ model.name }}/application/{{pathName actor.name}}/playwright
+{{/each }}
 {{/ if }}
 {{/each}}
 #      - name: Upload reports

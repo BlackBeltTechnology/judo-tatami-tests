@@ -94,24 +94,21 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
+          
+      - name: Set APP_URL env
+        run: export APP_URL='https://tatami-tests.judo.technology'
 
       - name: Install dependencies for ActionGroupTest
         run: npm install -g pnpm && pnpm install
-        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+        working-directory: ./models/ActionGroupTest/application/action_group_test__god/playwright
 
       - name: Install Playwright Browsers for ActionGroupTest
         run: pnpm exec playwright install --with-deps
-        working-directory: ./models/ActionGroupTest/application/e2e/playwright
-
-      - name: Set ACTIONGROUPTEST_GOD_APP_URL env
-        run: export ACTIONGROUPTEST_GOD_APP_URL='https://tatami-tests.judo.technology/ActionGroupTest/God'
-
-      - name: Set ACTIONGROUPTEST_GOD_API_URL env
-        run: export ACTIONGROUPTEST_GOD_API_URL='https://tatami-tests.judo.technology/api/ActionGroupTest/God'
+        working-directory: ./models/ActionGroupTest/application/action_group_test__god/playwright
 
       - name: Run Playwright tests on ActionGroupTest
         run: pnpm exec playwright test
-        working-directory: ./models/ActionGroupTest/application/e2e/playwright
+        working-directory: ./models/ActionGroupTest/application/action_group_test__god/playwright
       #      - name: Upload reports
       #        uses: actions/upload-artifact@v3
       #        if: always()
