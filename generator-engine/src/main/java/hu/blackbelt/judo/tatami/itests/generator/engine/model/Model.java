@@ -12,4 +12,6 @@ import java.util.List;
 public class Model {
     String name;
     List<Actor> actors;
+    Boolean playwrightTest;
+    Boolean skipGitIgnore;
 }
