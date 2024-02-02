@@ -29,7 +29,7 @@ jobs:
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
 
       - name: Echo APP_URL env
-        run: echo '${APP_URL}'
+        run: echo '"${APP_URL}"
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
 
       - name: Install dependencies for ActionGroupTest
