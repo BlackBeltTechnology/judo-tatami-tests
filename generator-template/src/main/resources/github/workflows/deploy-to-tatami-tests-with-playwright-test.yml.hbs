@@ -94,9 +94,6 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-          
-      - name: Set APP_URL env
-        run: export APP_URL='https://tatami-tests.judo.technology'
 
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
@@ -110,7 +107,7 @@ jobs:
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
       - name: Run Playwright tests on {{ model.name }}
-        run: pnpm exec playwright test
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 {{/each }}
 {{/ if }}

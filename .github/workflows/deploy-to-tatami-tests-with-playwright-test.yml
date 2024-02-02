@@ -94,9 +94,6 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-          
-      - name: Set APP_URL env
-        run: export APP_URL='https://tatami-tests.judo.technology'
 
       - name: Install dependencies for ActionGroupTest
         run: npm install -g pnpm && pnpm install
@@ -107,7 +104,7 @@ jobs:
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
 
       - name: Run Playwright tests on ActionGroupTest
-        run: pnpm exec playwright test
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
       #      - name: Upload reports
       #        uses: actions/upload-artifact@v3

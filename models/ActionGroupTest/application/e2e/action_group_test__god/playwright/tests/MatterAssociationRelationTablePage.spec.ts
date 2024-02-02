@@ -22,12 +22,13 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
       await expect(tableHelper.getRows(page)).toHaveCount(3);
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('intergalacticDust');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('85');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('dark');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('5,678');
       await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
       await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('123');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('dark');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('5,678');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toContainText('intergalacticDust');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('85');
+
     });
 
     test('Test sort matters', async ({ page }) => {
@@ -123,10 +124,10 @@ test.describe('Test List Association Relation Table Page', () => {
       await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
       await expect(tableHelper.getRows(page)).toHaveCount(2);
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('intergalacticDust');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('85');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('123');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('123');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toContainText('intergalacticDust');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('85');
 
       await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
       await page.getByText('Clear all').click();
@@ -148,10 +149,10 @@ test.describe('Test List Association Relation Table Page', () => {
 
 
       await expect(tableHelper.getRows(page)).toHaveCount(2);
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('intergalacticDust');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('85');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('dark');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('5,678');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('dark');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('5,678');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toContainText('intergalacticDust');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('85');
 
       await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
       await page.getByLabel('Operation').click();
@@ -177,10 +178,10 @@ test.describe('Test List Association Relation Table Page', () => {
       await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
       await expect(tableHelper.getRows(page)).toHaveCount(2);
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('intergalacticDust');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('85');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('123');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('123');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toContainText('intergalacticDust');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('85');
 
       await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
       await page.getByLabel('Operation').click();
@@ -188,10 +189,10 @@ test.describe('Test List Association Relation Table Page', () => {
       await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
     
       await expect(tableHelper.getRows(page)).toHaveCount(2);
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('123');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('dark');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('5,678');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('dark');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('5,678');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('123');
 
       });
 
@@ -231,10 +232,10 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(3);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('530');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('intergalacticDust');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('531');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('interstellarMedium');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
 
         await page.getByRole('row', { name: 'Select row dark' }).getByLabel('Select row').check();
@@ -244,10 +245,10 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('intergalacticDust');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('531');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('intergalacticDust');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('531');
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('row', { name: 'Select row dark 530' }).getByLabel('Select row').check();
@@ -256,10 +257,10 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(3);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('530');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('intergalacticDust');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('531');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('interstellarMedium');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
         await page.getByRole('row', { name: 'Select row intergalacticDust' }).getByLabel('Select row').check();
         await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
@@ -281,10 +282,10 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(3);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('530');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('intergalacticDust');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('531');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('interstellarMedium');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
 
         await page.getByRole('button', { name: '󰌸 Clear' }).click();
@@ -300,10 +301,10 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(3);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('530');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('intergalacticDust');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('531');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('interstellarMedium');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toHaveText('interstellarMedium');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('532');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
         await page.getByRole('button', { name: '󰻉 Matter' }).click();
         await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
