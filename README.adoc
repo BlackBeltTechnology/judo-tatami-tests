@@ -171,7 +171,7 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 
 In the Tatami-Tests root folder is a `test-models.yaml`
 
-Search for the model name and add a `playwrightTest: true` variable to it. This attribute indicates that a test session for this model will be generated on the CI.
+Search for the model name and add a `playwrightTest: true` variable to it. This attribute indicates that a test for this model will be generated on the CI.
 
 Run the ./regenerate-project.sh in the root folder
 
