@@ -2,6 +2,7 @@ models:
   - name: ActionGroupTest
     actors:
       - name: ActionGroupTest::God
+    playwrightTest: true
 
   - name: ApplicationSelectionTest
     actors:
@@ -30,7 +31,7 @@ models:
   - name: ComponentOverrideTest
     actors:
       - name: ComponentOverrideTest::ComponentActor
-
+    skipGitIgnore: true
 
   - name: ContainerExpressionTest
     actors:
@@ -124,6 +125,7 @@ models:
   - name: OperationFaultTest
     actors:
       - name: OperationFaultTest::Actor
+    skipGitIgnore: true
 
   - name: SmallTablesTest
     actors:
