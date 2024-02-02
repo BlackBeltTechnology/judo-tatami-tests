@@ -26,6 +26,7 @@ jobs:
 
       - name: Set APP_URL env
         run: export APP_URL='https://tatami-tests.judo.technology'
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
 
       - name: Install dependencies for ActionGroupTest
         run: npm install -g pnpm && pnpm install
