@@ -11,6 +11,12 @@ templates:
   factoryExpression: "#model.models"
   actorTypeBased: false
 
+- name: models/model/.gitignore
+  pathExpression: "'/models/' + #self.name + '/.gitignore'"
+  templateName: models/model/gitignore.hbs
+  factoryExpression: "#generateGitIgnore(#model.models)"
+  actorTypeBased: false
+
 - name: karaf-features/src/main/feature/feature.xml
   pathExpression: "'karaf-features/src/main/feature/feature.xml'"
   templateName: karaf-features/src/main/feature/feature.xml.hbs
@@ -28,3 +34,10 @@ templates:
   templateName: github/workflows/build.yml.hbs
   factoryExpression: "#model"
   actorTypeBased: false
+
+- name: .github/workflows/playwright-e2e.yml
+  pathExpression: "'.github/workflows/playwright-e2e.yml'"
+  templateName: github/workflows/playwright-e2e.yml.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false
+
