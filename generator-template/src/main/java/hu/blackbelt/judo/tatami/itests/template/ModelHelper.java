@@ -2,6 +2,9 @@ package hu.blackbelt.judo.tatami.itests.template;
 
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
+import hu.blackbelt.judo.tatami.itests.generator.engine.model.Model;
+
+import java.util.List;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
@@ -18,6 +21,23 @@ public class ModelHelper extends StaticMethodValueResolver {
                 .replaceAll("/", "__")
                 .replaceAll("([a-z])([A-Z]+)", "$1_$2")
                 .toLowerCase();
+    }
+    public static String urlName(String fqName) {
+        return fqName
+                .replaceAll("\\.", "/")
+                .replaceAll("::", "/")
+                .replaceAll("#", "/");
+    }
+    public static String envName(String fqName) {
+        return fqName
+                .replaceAll("\\.", "_")
+                .replaceAll("::", "_")
+                .replaceAll("/", "_")
+                .toUpperCase();
+    }
+
+    public static List<Model> generateGitIgnore(List<Model> models) {
+        return models.stream().filter(model -> model.getSkipGitIgnore() == null || !model.getSkipGitIgnore()).toList();
     }
 
 }
