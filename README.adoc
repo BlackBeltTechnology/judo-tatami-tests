@@ -167,6 +167,27 @@ Any `JUDO Desinger` created model can be added, by copying the project. After th
 2. Execute `regenerate-project.sh`.
 3. Add documentation of the new model
 
+## Add tests for models
+
+In the Tatami-Tests root folder is a `test-models.yaml`
+
+Search for the model name and add a `playwrightTest: true` variable to it. This attribute indicates that a test for this model will be generated on the CI.
+
+Run the ./regenerate-project.sh in the root folder
+
+Go to the model folder and generate the application
+
+After generation, each actor has its own folder with the generated Playwright files.
+
+You can place you tests in the `application/e2e/[actor]/playwright/tests` folder.
+
+Add the Playwright files (excluding `node_modules` and `.env`) to the tracked files in GitHub.
+
+If you want to modify the generated files, add to the `.generator-ignore` :
+```
+playwright/helpers/ApiHelper.ts
+playwright/helpers/TableHelper.ts
+```
 
 ## Test Models
 

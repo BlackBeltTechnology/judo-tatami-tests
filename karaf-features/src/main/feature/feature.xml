@@ -98,6 +98,18 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/cardsandlabelstest-application-frontend-react-cards_and_labels_test__skill_manager/${CardsAndLabelsTest-version}</bundle>
     </feature>
+    <feature name="tatami-tests-ComponentOverrideTest" version="${project.version}" description="ComponentOverrideTest" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-model/${ComponentOverrideTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-rest/${ComponentOverrideTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-model/${ComponentOverrideTest-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-sdk/${ComponentOverrideTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-internal/${ComponentOverrideTest-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-app/${ComponentOverrideTest-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-frontend-react-component_override_test__component_actor/${ComponentOverrideTest-version}</bundle>
+    </feature>
     <feature name="tatami-tests-ContainerExpressionTest" version="${project.version}" description="ContainerExpressionTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -438,6 +450,7 @@
         <feature>tatami-tests-AttributeNameTest</feature>
         <feature>tatami-tests-BinaryTypeTest</feature>
         <feature>tatami-tests-CardsAndLabelsTest</feature>
+        <feature>tatami-tests-ComponentOverrideTest</feature>
         <feature>tatami-tests-ContainerExpressionTest</feature>
         <feature>tatami-tests-CreatePagesTest</feature>
         <feature>tatami-tests-CRUDActionsTest</feature>
