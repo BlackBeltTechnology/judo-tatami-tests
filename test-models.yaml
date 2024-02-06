@@ -134,6 +134,7 @@ models:
   - name: IdentifierAttributeTest
     actors:
       - name: IdentifierAttributeTest::Actor
+    playwrightTest: true
 
   - name: Judo_Default_Project
     actors:
@@ -146,3 +147,7 @@ models:
   - name: EntitiesOnFrontend
     actors:
       - name: EntitiesOnFrontend::Actor
+
+  - name: NumberIdentifierAttribute
+    actors:
+      - name: NumberIdentifierAttribute::Actor
