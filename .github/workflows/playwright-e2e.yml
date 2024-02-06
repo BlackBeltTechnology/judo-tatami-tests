@@ -33,6 +33,17 @@ jobs:
       - name: Run Playwright tests on ActionGroupTest
         run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+      - name: Install dependencies for IdentifierAttributeTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
+
+      - name: Install Playwright Browsers for IdentifierAttributeTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
+
+      - name: Run Playwright tests on IdentifierAttributeTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
 #      - name: Upload reports
 #        uses: actions/upload-artifact@v3
 #        if: always()
