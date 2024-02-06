@@ -33,7 +33,7 @@ export default defineConfig({
             use: {
                 ...devices['Desktop Chrome'],
                 baseURL: (process.env.APP_URL || 'http://localhost:8181') + '/IdentifierAttributeTest/Actor',
-                actionTimeout : 50000
+                actionTimeout : 20000
             },
             expect: {
                 timeout : 20000
