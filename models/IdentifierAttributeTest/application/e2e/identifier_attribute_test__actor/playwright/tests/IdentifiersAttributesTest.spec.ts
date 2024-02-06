@@ -37,8 +37,9 @@ test.describe('Identifier Attributes Test', () => {
         await page.getByLabel('UniqueURL').click();
         await page.getByLabel('UniqueURL').fill('https://blackbelt.hu');
 
-        
         await page.getByRole('button', { name: '󰆓 Create' }).click();
+
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'uniqueString')).toContainText("str");
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'UniqueString' }).click();
         await page.getByRole('textbox', { name: 'UniqueString' }).fill('str');
@@ -73,7 +74,6 @@ test.describe('Identifier Attributes Test', () => {
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
         await expect(page.getByText('Identifier attribute is not')).toHaveCount(13);
-
 
         await page.getByText('BackCreate').click();
         await page.getByRole('button', { name: '󰁍 Back' }).click();
