@@ -136,5 +136,20 @@ test.describe('Identifier Attributes Test', () => {
         await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/)
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/)
+
+        await expect(tableHelper.getRows(page)).toHaveCount(2);
+
+        await page.getByLabel('Select all rows').check();
+        await page.getByRole('button', { name: '󰗨 Delete' }).click();
+        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await expect(page.getByRole('paragraph')).toContainText('100%');
+        await page.getByRole('button', { name: 'Close', exact: true }).click();
+
     });
 });
