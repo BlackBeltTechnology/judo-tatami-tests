@@ -439,6 +439,18 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/entitiesonfrontend-application-frontend-react-entities_on_frontend__actor/${EntitiesOnFrontend-version}</bundle>
     </feature>
+    <feature name="tatami-tests-NumberIdentifierAttribute" version="${project.version}" description="NumberIdentifierAttribute" install="false">
+        <feature>tatami-tests-prototype</feature>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-model/${NumberIdentifierAttribute-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-rest/${NumberIdentifierAttribute-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-model/${NumberIdentifierAttribute-version}/jar/script2operation</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-sdk/${NumberIdentifierAttribute-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-internal/${NumberIdentifierAttribute-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-app/${NumberIdentifierAttribute-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/numberidentifierattribute-application-frontend-react-number_identifier_attribute__actor/${NumberIdentifierAttribute-version}</bundle>
+    </feature>
 
 
     <feature name="tatami-tests-all" version="${project.version}" description="JUDO tatami-tests" install="false">
@@ -478,6 +490,7 @@
         <feature>tatami-tests-Judo_Default_Project</feature>
         <feature>tatami-tests-DebateTest</feature>
         <feature>tatami-tests-EntitiesOnFrontend</feature>
+        <feature>tatami-tests-NumberIdentifierAttribute</feature>
     </feature>
 
 </features>
