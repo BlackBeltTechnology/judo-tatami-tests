@@ -11,8 +11,6 @@
 
 name: Playwright E2E Tests
 on:
-  pull_request:
-    branches: [ develop ]
   workflow_dispatch:
 jobs:
   test:
@@ -24,17 +22,17 @@ jobs:
         with:
           node-version: 18
 
-#      - name: Install dependencies for ActionGroupTest
-#        run: npm install -g pnpm && pnpm install
-#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
-#
-#      - name: Install Playwright Browsers for ActionGroupTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
-#
-#      - name: Run Playwright tests on ActionGroupTest
-#        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
-#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+      - name: Install dependencies for ActionGroupTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+
+      - name: Install Playwright Browsers for ActionGroupTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+
+      - name: Run Playwright tests on ActionGroupTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
 
       - name: Install dependencies for IdentifierAttributeTest
         run: npm install -g pnpm && pnpm install
