@@ -389,6 +389,10 @@ Test model ported from JSL.
 
 User / pwd: john@doe.me
 
+### NumberIdentifierAttribute
+
+This model was created to reproduce the error mentioned in the bug ticket https://blackbelt.atlassian.net/browse/JNG-5495[JNG-5495]. If you want to reproduce it, create an element twice with a value of 1.234.
+
 ### http://localhost:8181/DebateTest/debatetest__actor/[DebateTest]
 This model represents a debate tree, where Pro/Cons can be managed as arguments, and all Pro/Con is an argument which
 can contains other Pro/Con arguments recursively.
