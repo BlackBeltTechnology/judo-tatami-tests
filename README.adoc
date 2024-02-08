@@ -204,23 +204,6 @@ IMPORTANT: changes made in this model shall not be pushed to repository!
 This model was created to test in memory SET, ADD and REMOVE actions on CREATE pages. The related issue is https://blackbelt.atlassian.net/browse/JNG-2571[JNG-2571].
 Run the application. Navigate to the VIEW page of a "Professional" and on the "Skills" table chose the CREATE action.
 On the CREATE page of the new "Skill" you should be able to select and add "Projects" to the "Projects" table.
- 
-### http://localhost:8181/OptionalTypeTest/optionaltypetest__actor/[OptionalTypeTest]
-This test model was created to reproduce the bug https://blackbelt.atlassian.net/browse/JNG-2975[JNG-2975].
-
-Run the application and select the 'Companies' menu item, the select a 'Company'. On its view page there is a table of 'Bank Accounts'. Order the table by 'balance' which is a derived attribute, and check if the paging keeps the order.
-For backend testing a postman collection is included in the folder `postman`.
-
-### http://localhost:8181/TemplateRefactorTest/templaterefactortest__actor/[TemplateRefactorTest]
-This test model was created to test the refactored folder structure of generated clients.
-Related issues include https://blackbelt.atlassian.net/browse/JNG-2713[JNG-2713] and https://blackbelt.atlassian.net/browse/JNG-2694[JNG-2694]
-Run the application and check the folder structure of the application.
-
-### http://localhost:8181/SetActionTest/setactiontest__actor/[SetActionTest]
-This test model was created to reproduce the bug https://blackbelt.atlassian.net/browse/JNG-2419[JNG-2419]
-
-### http://localhost:8181/FormsTest/formstest\__test__testactor/[FormsTest]
-Test model was created to test custom onBlur handler, the related issue is https://blackbelt.atlassian.net/browse/JNG-3043[JNG-3043].
 
 ### http://localhost:8181/ActionGroupTest/actiongrouptest__god/[ActionGroupTest]
 This test model was created to test the new button widget that groups certain actions as described in the issue https://blackbelt.atlassian.net/browse/JNG-2594[JNG-2594].
@@ -244,21 +227,12 @@ This test model was created to test whether ~range operation is generated for a 
 Run the application, select the only menu item available, select one 'Window' from the list, and call the operation Decorate.
 The operation has an input parameter, which has a transient relation 'fruits'. If you can select fruits on the input page, ~range operation was created.
 
-### http://localhost:8181/ContainerExpressionTest/containerexpressiontest__actor/[ContainerExpressionTest]
-This test model was created to reproduce bug https://blackbelt.atlassian.net/browse/JNG-2978[JNG-2978].
-
 ### http://localhost:8181/TransientFieldsTest/transientfieldstest__actor/[TransientFieldsTest]
 This test model was created to test the appearance and behaviour of all kinds of transient fields.
 The test model includes transient relations and attributes, together with unmapped transfer objects as input and output parameters.
 Related issues include https://blackbelt.atlassian.net/browse/JNG-2895[JNG-2895] and https://blackbelt.atlassian.net/browse/JNG-2329[JNG-2329]
 Run the application, select 'Campaigns' menu item. Create a new 'Campaign', then check the view page of your newly created campaign.
 Try to call the operations 'Submit Request' (unmapped input) and 'Calculate Message' (unmapped output).
-
-### http://localhost:8181/UpdateOutputTest/updateoutputtest__actor/[UpdateOutputTest]
-This test model was created to test the changes related to https://blackbelt.atlassian.net/browse/JNG-3169[JNG-3169].
-It can also be used to test https://blackbelt.atlassian.net/browse/JNG-2329[JNG-2329].
-Run the application. There are three menu items, each represent a behaviour (update, delete, readOnly).
-Go through each menu items, and test the possible actions.
 
 ### http://localhost:8181/ReadOnlyTest/readonlytest__actor/[ReadOnlyTest]
 This test model was created to test the appearance and behaviour of read only and disabled fields.
@@ -276,20 +250,12 @@ nested tables, links, and CRUD operations.
 The purpose of this test model is to test design features, especially card groups and group labels.
 The related issue is https://blackbelt.atlassian.net/browse/JNG-2668[JNG-2668]
 
-### http://localhost:8181/UpdateActionTest/updateactiontest__employee/[UpdateActionTest]
-This test model was created to reproduce the bug https://blackbelt.atlassian.net/browse/JNG-3032[JNG-3032]
-Frontend was automatically generated and not relevant for frontend testing.
-For backend testing a postman collection is included in the folder `postman`.
-
 ### http://localhost:8181/OperationParametersTest/operationparameterstest__actor/[OperationParametersTest]
 This test model was created to test operation input and output pages. This test model includes operations with mapped and unmapped inputs and outputs, along with mandatory and conditional confirmations.
 It also includes an operation that has both input and output.
 Run the application. Select "Gardeners" menu item to test operation inputs. Select a "Gardener" and try all operations on its VIEW page. These operations create "Garden" objects. The menu item "Gardens" is created to review the "Garden" objects created by the mentioned operations.
 There is also an operation here that has both input and output.
 Select "Florists" menu item to test operation outputs. Select a "Florist" andn try all operations on its VIEW page.
-
-### http://localhost:8181/AttributeNameTest/attributenametest__actor/[AttributeNameTest]
-The purpose of this test model was to recreate the bug https://blackbelt.atlassian.net/browse/JNG-2568[JNG-2568].
 
 ### http://localhost:8181/BinaryTypeTest/binarytypetest__user/[BinaryTypeTest]
 This test model was created to test upload and download buttons that represent binary type inputs. It was also used for testing Designer features that allow creating Binary Types and Mime Types.
@@ -314,32 +280,6 @@ Two user created by default `test1@bb.hu` and `test2@bb.hu`.
 
 :registration: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__registration
 :customer: http://localhost:8181/SimpleOrderManagement/simpleordermanagement__customer
-
-### ParameterizedQueryTest
-This test model contains entities, their mapped transferobjects and unmapped transferobjects with both primitive- and complex queries that can be be tested.
-
-Testing workflow: create a `Tester` instance and call `testOp` operation on it. On the result page all string attributes must be filled with the `Tester` instance's original name or an other string containing it.
-
-### TutorialTest
-Just a plain test model.
-
-### CRM
-Just a plain test model.
-
-### MultiPrincipalTest
-This model was created to showcase an application with multiple actors, both with principals. Don't search for any other
-functionality. If you can log in, and the app works, then that's it.
-
-Admin actor user/password: `admin@bb.hu`
-User actor user/password: `user@bb.hu`
-
-### OperationInputSelectionTest
-Tests what the title suggest.
-
-### AuthenticationTest
-This model was created to showcase the security integration.
-
-Example user/password: `john@test.auth`
 
 ### ComponentOverrideTest
 
@@ -374,20 +314,10 @@ paged display to an infinite scroll solution.
 ### IdentifierAttributeTest
 This test model contains one entity with one identifier attribute of all defined default datatypes. It can be used to test unique value vilolations for data types.
 
-### Judo_Default_Project
-
-Tests application generation for packages with underscores in them.
-
 ### EntitiesOnFrontend
 
 This model contains only entities with ui features. Intention is to tests whether all related functionality works and
 applications can build properly.
-
-### Shop
-
-Test model ported from JSL.
-
-User / pwd: john@doe.me
 
 ### NumberIdentifierAttribute
 
