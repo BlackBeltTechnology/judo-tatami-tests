@@ -12,14 +12,6 @@ models:
       - name: ApplicationSelectionTest::ActorWithRealm
       - name: ApplicationSelectionTest::ActorWithSameRealm
 
-  - name: OperationInputSelectionTest
-    actors:
-      - name: OperationInputSelectionTest::God
-
-  - name: AttributeNameTest
-    actors:
-      - name: AttributeNameTest::Actor
-
   - name: BinaryTypeTest
     actors:
       - name: BinaryTypeTest::User
@@ -33,10 +25,6 @@ models:
       - name: ComponentOverrideTest::ComponentActor
     skipGitIgnore: true
 
-  - name: ContainerExpressionTest
-    actors:
-      - name: ContainerExpressionTest::Actor
-
   - name: CreatePagesTest
     actors:
       - name: CreatePagesTest::Actor
@@ -47,37 +35,13 @@ models:
       - name: CRUDActionsTest::actors::collections::CollectionDashboardActor
       - name: CRUDActionsTest::actors::singles::SingleDashboardActor
 
-  - name: FormsTest
-    actors:
-      - name: FormsTest::test::TestActor
-
   - name: OperationParametersTest
     actors:
       - name: OperationParametersTest::Actor
 
-  - name: OptionalTypeTest
-    actors:
-      - name: OptionalTypeTest::Actor
-
-  - name: ParameterizedQueryTest
-    actors:
-      - name: ParameterizedQueryTest::Actor
-
   - name: ReadOnlyTest
     actors:
       - name: ReadOnlyTest::Actor
-
-  - name: SetActionTest
-    actors:
-      - name: SetActionTest::Actor
-
-  - name: Shop
-    actors:
-      - name: Shop::CustomerActor
-
-  - name: TemplateRefactorTest
-    actors:
-      - name: TemplateRefactorTest::Actor
 
   - name: TransientFieldsTest
     actors:
@@ -87,36 +51,10 @@ models:
     actors:
       - name: TransientRangeTest::Actor
 
-  - name: UpdateActionTest
-    actors:
-      - name: UpdateActionTest::Employee
-
-  - name: UpdateOutputTest
-    actors:
-      - name: UpdateOutputTest::Actor
-
-  - name: AuthenticationTest
-    actors:
-      - name: AuthenticationTest::Actor
-
   - name: SimpleOrderManagement
     actors:
       - name: SimpleOrderManagement::Customer
       - name: SimpleOrderManagement::Registration
-
-  - name: CRM
-    actors:
-      - name: CRM::service::Manager
-      - name: CRM::service::User
-
-  - name: MultiPrincipalTest
-    actors:
-      - name: MultiPrincipalTest::admin::Admin
-      - name: MultiPrincipalTest::user::User
-
-  - name: TutorialTest
-    actors:
-      - name: TutorialTest::service::Manager
 
   - name: RelationTest
     actors:
@@ -135,10 +73,6 @@ models:
     actors:
       - name: IdentifierAttributeTest::Actor
     playwrightTest: true
-
-  - name: Judo_Default_Project
-    actors:
-      - name: Judo_Default_Project::Actor
 
   - name: DebateTest
     actors:

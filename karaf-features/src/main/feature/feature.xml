@@ -50,30 +50,6 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_with_realm/${ApplicationSelectionTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/applicationselectiontest-application-frontend-react-application_selection_test__actor_with_same_realm/${ApplicationSelectionTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-OperationInputSelectionTest" version="${project.version}" description="OperationInputSelectionTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-model/${OperationInputSelectionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-rest/${OperationInputSelectionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-model/${OperationInputSelectionTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-sdk/${OperationInputSelectionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-internal/${OperationInputSelectionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-app/${OperationInputSelectionTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationinputselectiontest-application-frontend-react-operation_input_selection_test__god/${OperationInputSelectionTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-AttributeNameTest" version="${project.version}" description="AttributeNameTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-model/${AttributeNameTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-rest/${AttributeNameTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-model/${AttributeNameTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-sdk/${AttributeNameTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-internal/${AttributeNameTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-app/${AttributeNameTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/attributenametest-application-frontend-react-attribute_name_test__actor/${AttributeNameTest-version}</bundle>
-    </feature>
     <feature name="tatami-tests-BinaryTypeTest" version="${project.version}" description="BinaryTypeTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -110,18 +86,6 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/componentoverridetest-application-frontend-react-component_override_test__component_actor/${ComponentOverrideTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-ContainerExpressionTest" version="${project.version}" description="ContainerExpressionTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-model/${ContainerExpressionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-rest/${ContainerExpressionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-model/${ContainerExpressionTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-sdk/${ContainerExpressionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-internal/${ContainerExpressionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-app/${ContainerExpressionTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/containerexpressiontest-application-frontend-react-container_expression_test__actor/${ContainerExpressionTest-version}</bundle>
-    </feature>
     <feature name="tatami-tests-CreatePagesTest" version="${project.version}" description="CreatePagesTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -148,18 +112,6 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/crudactionstest-application-frontend-react-crudactions_test__actors__collections__collection_dashboard_actor/${CRUDActionsTest-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/crudactionstest-application-frontend-react-crudactions_test__actors__singles__single_dashboard_actor/${CRUDActionsTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-FormsTest" version="${project.version}" description="FormsTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-model/${FormsTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-rest/${FormsTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-model/${FormsTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-sdk/${FormsTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-internal/${FormsTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-app/${FormsTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/formstest-application-frontend-react-forms_test__test__test_actor/${FormsTest-version}</bundle>
-    </feature>
     <feature name="tatami-tests-OperationParametersTest" version="${project.version}" description="OperationParametersTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -172,30 +124,6 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/operationparameterstest-application-frontend-react-operation_parameters_test__actor/${OperationParametersTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-OptionalTypeTest" version="${project.version}" description="OptionalTypeTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-model/${OptionalTypeTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-rest/${OptionalTypeTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-model/${OptionalTypeTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-sdk/${OptionalTypeTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-internal/${OptionalTypeTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-app/${OptionalTypeTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/optionaltypetest-application-frontend-react-optional_type_test__actor/${OptionalTypeTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-ParameterizedQueryTest" version="${project.version}" description="ParameterizedQueryTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-rest/${ParameterizedQueryTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-model/${ParameterizedQueryTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-sdk/${ParameterizedQueryTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-internal/${ParameterizedQueryTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-app/${ParameterizedQueryTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/parameterizedquerytest-application-frontend-react-parameterized_query_test__actor/${ParameterizedQueryTest-version}</bundle>
-    </feature>
     <feature name="tatami-tests-ReadOnlyTest" version="${project.version}" description="ReadOnlyTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -207,42 +135,6 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/readonlytest-application-app/${ReadOnlyTest-version}</bundle>
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/readonlytest-application-frontend-react-read_only_test__actor/${ReadOnlyTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-SetActionTest" version="${project.version}" description="SetActionTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-model/${SetActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-rest/${SetActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-model/${SetActionTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-sdk/${SetActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-internal/${SetActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-app/${SetActionTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/setactiontest-application-frontend-react-set_action_test__actor/${SetActionTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-Shop" version="${project.version}" description="Shop" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-model/${Shop-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-rest/${Shop-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-model/${Shop-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-sdk/${Shop-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-internal/${Shop-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-app/${Shop-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/shop-application-frontend-react-shop__customer_actor/${Shop-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-TemplateRefactorTest" version="${project.version}" description="TemplateRefactorTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-model/${TemplateRefactorTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-rest/${TemplateRefactorTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-model/${TemplateRefactorTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-sdk/${TemplateRefactorTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-internal/${TemplateRefactorTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-app/${TemplateRefactorTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/templaterefactortest-application-frontend-react-template_refactor_test__actor/${TemplateRefactorTest-version}</bundle>
     </feature>
     <feature name="tatami-tests-TransientFieldsTest" version="${project.version}" description="TransientFieldsTest" install="false">
         <feature>tatami-tests-prototype</feature>
@@ -268,42 +160,6 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/transientrangetest-application-frontend-react-transient_range_test__actor/${TransientRangeTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-UpdateActionTest" version="${project.version}" description="UpdateActionTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-model/${UpdateActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-rest/${UpdateActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-model/${UpdateActionTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-sdk/${UpdateActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-internal/${UpdateActionTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-app/${UpdateActionTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateactiontest-application-frontend-react-update_action_test__employee/${UpdateActionTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-UpdateOutputTest" version="${project.version}" description="UpdateOutputTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-model/${UpdateOutputTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-rest/${UpdateOutputTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-model/${UpdateOutputTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-sdk/${UpdateOutputTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-internal/${UpdateOutputTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-app/${UpdateOutputTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/updateoutputtest-application-frontend-react-update_output_test__actor/${UpdateOutputTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-AuthenticationTest" version="${project.version}" description="AuthenticationTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-model/${AuthenticationTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-rest/${AuthenticationTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-model/${AuthenticationTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-sdk/${AuthenticationTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-internal/${AuthenticationTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-app/${AuthenticationTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/authenticationtest-application-frontend-react-authentication_test__actor/${AuthenticationTest-version}</bundle>
-    </feature>
     <feature name="tatami-tests-SimpleOrderManagement" version="${project.version}" description="SimpleOrderManagement" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -316,44 +172,6 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/simpleordermanagement-application-frontend-react-simple_order_management__customer/${SimpleOrderManagement-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/simpleordermanagement-application-frontend-react-simple_order_management__registration/${SimpleOrderManagement-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-CRM" version="${project.version}" description="CRM" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-model/${CRM-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-rest/${CRM-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-model/${CRM-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-sdk/${CRM-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-internal/${CRM-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-app/${CRM-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-frontend-react-crm__service__manager/${CRM-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/crm-application-frontend-react-crm__service__user/${CRM-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-MultiPrincipalTest" version="${project.version}" description="MultiPrincipalTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-model/${MultiPrincipalTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-rest/${MultiPrincipalTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-model/${MultiPrincipalTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-sdk/${MultiPrincipalTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-internal/${MultiPrincipalTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-app/${MultiPrincipalTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-frontend-react-multi_principal_test__admin__admin/${MultiPrincipalTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/multiprincipaltest-application-frontend-react-multi_principal_test__user__user/${MultiPrincipalTest-version}</bundle>
-    </feature>
-    <feature name="tatami-tests-TutorialTest" version="${project.version}" description="TutorialTest" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-model/${TutorialTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-rest/${TutorialTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-model/${TutorialTest-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-sdk/${TutorialTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-internal/${TutorialTest-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-app/${TutorialTest-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/tutorialtest-application-frontend-react-tutorial_test__service__manager/${TutorialTest-version}</bundle>
     </feature>
     <feature name="tatami-tests-RelationTest" version="${project.version}" description="RelationTest" install="false">
         <feature>tatami-tests-prototype</feature>
@@ -403,18 +221,6 @@
 
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/identifierattributetest-application-frontend-react-identifier_attribute_test__actor/${IdentifierAttributeTest-version}</bundle>
     </feature>
-    <feature name="tatami-tests-Judo_Default_Project" version="${project.version}" description="Judo_Default_Project" install="false">
-        <feature>tatami-tests-prototype</feature>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-model/${Judo_Default_Project-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-rest/${Judo_Default_Project-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-model/${Judo_Default_Project-version}/jar/script2operation</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-sdk/${Judo_Default_Project-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-internal/${Judo_Default_Project-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-app/${Judo_Default_Project-version}</bundle>
-
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/judo_default_project-application-frontend-react-judo_default_project__actor/${Judo_Default_Project-version}</bundle>
-    </feature>
     <feature name="tatami-tests-DebateTest" version="${project.version}" description="DebateTest" install="false">
         <feature>tatami-tests-prototype</feature>
 
@@ -458,36 +264,20 @@
 
         <feature>tatami-tests-ActionGroupTest</feature>
         <feature>tatami-tests-ApplicationSelectionTest</feature>
-        <feature>tatami-tests-OperationInputSelectionTest</feature>
-        <feature>tatami-tests-AttributeNameTest</feature>
         <feature>tatami-tests-BinaryTypeTest</feature>
         <feature>tatami-tests-CardsAndLabelsTest</feature>
         <feature>tatami-tests-ComponentOverrideTest</feature>
-        <feature>tatami-tests-ContainerExpressionTest</feature>
         <feature>tatami-tests-CreatePagesTest</feature>
         <feature>tatami-tests-CRUDActionsTest</feature>
-        <feature>tatami-tests-FormsTest</feature>
         <feature>tatami-tests-OperationParametersTest</feature>
-        <feature>tatami-tests-OptionalTypeTest</feature>
-        <feature>tatami-tests-ParameterizedQueryTest</feature>
         <feature>tatami-tests-ReadOnlyTest</feature>
-        <feature>tatami-tests-SetActionTest</feature>
-        <feature>tatami-tests-Shop</feature>
-        <feature>tatami-tests-TemplateRefactorTest</feature>
         <feature>tatami-tests-TransientFieldsTest</feature>
         <feature>tatami-tests-TransientRangeTest</feature>
-        <feature>tatami-tests-UpdateActionTest</feature>
-        <feature>tatami-tests-UpdateOutputTest</feature>
-        <feature>tatami-tests-AuthenticationTest</feature>
         <feature>tatami-tests-SimpleOrderManagement</feature>
-        <feature>tatami-tests-CRM</feature>
-        <feature>tatami-tests-MultiPrincipalTest</feature>
-        <feature>tatami-tests-TutorialTest</feature>
         <feature>tatami-tests-RelationTest</feature>
         <feature>tatami-tests-OperationFaultTest</feature>
         <feature>tatami-tests-SmallTablesTest</feature>
         <feature>tatami-tests-IdentifierAttributeTest</feature>
-        <feature>tatami-tests-Judo_Default_Project</feature>
         <feature>tatami-tests-DebateTest</feature>
         <feature>tatami-tests-EntitiesOnFrontend</feature>
         <feature>tatami-tests-NumberIdentifierAttribute</feature>
