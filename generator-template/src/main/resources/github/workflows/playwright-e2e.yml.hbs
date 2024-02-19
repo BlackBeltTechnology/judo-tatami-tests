@@ -21,10 +21,10 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
 {{#each model.actors as | actor | }}
+
       - name: Install dependencies for {{ model.name }}
         run: npm install -g pnpm && pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
@@ -39,6 +39,7 @@ jobs:
 {{/each }}
 {{/ if }}
 {{/each}}
+
 #      - name: Upload reports
 #        uses: actions/upload-artifact@v3
 #        if: always()
@@ -46,6 +47,7 @@ jobs:
 #          name: playwright-report
 #          path: playwright-report/
 #          retention-days: 30
+
       - name: Create message
         id: message
         if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
