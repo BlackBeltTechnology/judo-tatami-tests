@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0.20240123_082355_dc8f7b53_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0.20240126_072422_fbc05a10_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -20,6 +20,17 @@
       <members xmi:id="_17vWkORqEeuSU8xLq1yYbw" name="intergalacticDust" ordinal="3"/>
     </elements>
     <elements xsi:type="type:StringType" xmi:id="_bGJQ0FENEeyWtMpj61RngA" name="LowerCaseString" maxLength="127" regExp="^[a-z]*$"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_A_z84M8NEe6B5cRt1U3gDw" name="BinaryType" mimeTypes="_zI47QM8KEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_MJni4M8NEe6B5cRt1U3gDw" name="ImageJPG" mimeTypes="_Bm414M8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_nKV-QM8NEe6B5cRt1U3gDw" name="ImagePNG" mimeTypes="_VLMjAM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_tHcO0M8NEe6B5cRt1U3gDw" name="ImageAndMP4" mimeTypes="_aTxmYM8LEe6B5cRt1U3gDw _w6xBYM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_1ryOcM8NEe6B5cRt1U3gDw" name="VideoMP4" mimeTypes="_aTxmYM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_6MVBcM8NEe6B5cRt1U3gDw" name="VideoAll" mimeTypes="_cY7VAM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_-peiMM8NEe6B5cRt1U3gDw" name="TextXML" mimeTypes="_gHyMYM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_dShvIM8OEe6B5cRt1U3gDw" name="AppMsWord" mimeTypes="_m1rnwM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_jJSuMM8OEe6B5cRt1U3gDw" name="AppDeb" mimeTypes="_rOyWAM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_tDAlUM8OEe6B5cRt1U3gDw" name="AppAll" mimeTypes="_u-5xoM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
+    <elements xsi:type="type:BinaryType" xmi:id="_0RIY4M8OEe6B5cRt1U3gDw" name="JPGAndWord" mimeTypes="_Bm414M8LEe6B5cRt1U3gDw _m1rnwM8LEe6B5cRt1U3gDw" maxFileSize="0"/>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_nhZUXuOjEeuTFeBuQgBSDg" name="measures">
     <elements xsi:type="measure:Measure" xmi:id="_nhZUX-OjEeuTFeBuQgBSDg" name="Mass">
@@ -193,16 +204,6 @@
       <terms xmi:id="_nhZ74OOjEeuTFeBuQgBSDg" exponent="1" unit="_nhZ7uOOjEeuTFeBuQgBSDg"/>
       <terms xmi:id="_nhZ74eOjEeuTFeBuQgBSDg" exponent="-1" unit="_nhZ7cuOjEeuTFeBuQgBSDg"/>
     </elements>
-  </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_tQBrEOOjEeuTFeBuQgBSDg" name="God" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" applicationLogo="judo-color-logo.png" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
-    <accesses xmi:id="_MbCVkOOkEeuTFeBuQgBSDg" lower="0" upper="-1" target="_YTkpoE7rEeycO-gUAWxcVg" name="galaxies" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" exportable="true" accessType="ALL"/>
-    <accesses xmi:id="_ax3bkE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <accesses xmi:id="_C3WYQFESEey9FsAGkTPQRw" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
-    <accesses xmi:id="_MuBBIF2kEeyQjYf9d33o_w" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="earth" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="ActionGroupTest::Planet!filter(p | p.name == &quot;Earth&quot;)!any()" accessType="DERIVED"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MbEKwOOkEeuTFeBuQgBSDg" name="Menu" label="Galaxies" iconName="octagram-outline" hidden="false" access="_MbCVkOOkEeuTFeBuQgBSDg"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_ax530E7sEeycO-gUAWxcVg" name="Menu_2" label="Creatures" iconName="unicorn-variant" hidden="false" access="_ax3bkE7sEeycO-gUAWxcVg"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_C3eUEFESEey9FsAGkTPQRw" name="Menu_3" label="Matter" iconName="scatter-plot" hidden="false" access="_C3WYQFESEey9FsAGkTPQRw"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_MuFSkF2kEeyQjYf9d33o_w" name="Menu_4" label="Earth" iconName="earth" hidden="false" access="_MuBBIF2kEeyQjYf9d33o_w"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_uTdeAOOjEeuTFeBuQgBSDg" name="Galaxy" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ZAxcEORqEeuSU8xLq1yYbw" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
@@ -581,7 +582,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -641,10 +642,10 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_YTkpoE7rEeycO-gUAWxcVg" name="Galaxy" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" exportable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" exportable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_B7pI4E7sEeycO-gUAWxcVg"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_pgtZQORqEeuSU8xLq1yYbw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
         <inherited xmi:id="_EgXvcE7sEeycO-gUAWxcVg"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Jr3IkBMbEe2_DOUDKkB20Q" lower="0" upper="1" target="_3t5HIBMaEe2_DOUDKkB20Q" name="astronomer" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ptfHcBMaEe2_DOUDKkB20Q" getterExpression="">
@@ -785,7 +786,7 @@
       <view xmi:id="_Ndod8IpLEey5y6LC5xJDPg" name="View" label="Creature details" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_czqz0IpLEey5y6LC5xJDPg" name="Sign" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
         <inherited xmi:id="_e180oIpLEey5y6LC5xJDPg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_c0ZMkIpLEey5y6LC5xJDPg" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_ZnE8AIpLEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -867,7 +868,7 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_WD0QoIpLEey5y6LC5xJDPg" name="Sign" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Ys2vcIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Ys2vcIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_8UXCME7pEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
       <inherited xmi:id="_YtIcQIpLEey5y6LC5xJDPg"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_ZnE8AIpLEey5y6LC5xJDPg" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_ZnE8AIpLEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="STORED">
@@ -893,6 +894,257 @@
     <table xmi:id="_i4Q8EBMaEe2_DOUDKkB20Q" name="Entity_Table" label="Entity Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
     <view xmi:id="_i4HLEBMaEe2_DOUDKkB20Q" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
   </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_WyGnsM8REe6B5cRt1U3gDw" name="BinaryTypeTest">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_DpoUcM8xEe6U3KSieLrWmg" name="StorageInfo" createable="false" updateable="false" deleteable="false">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUcc8xEe6U3KSieLrWmg" lower="0" upper="-1" target="_DpoUcM8xEe6U3KSieLrWmg" name="storages" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_qxauYM_YEe6fibzd7gNETg" getterExpression="">
+        <inherited xmi:id="_DpoUcs8xEe6U3KSieLrWmg"/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUc88xEe6U3KSieLrWmg" lower="0" upper="1" target="_Dqda5s8xEe6U3KSieLrWmg" name="pictureInfo" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_DqDLM88xEe6U3KSieLrWmg" getterExpression="">
+        <inherited xmi:id="_DpoUdM8xEe6U3KSieLrWmg"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUdc8xEe6U3KSieLrWmg" name="allTypes" dataType="_A_z84M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLNc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUds8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUd88xEe6U3KSieLrWmg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_DqDLN88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUeM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUec8xEe6U3KSieLrWmg" name="imageJPG" dataType="_MJni4M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLOc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUes8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUe88xEe6U3KSieLrWmg" name="imagePNG" dataType="_nKV-QM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLO88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUfM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUfc8xEe6U3KSieLrWmg" name="ImageAndMP4" dataType="_tHcO0M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLPc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUfs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUf88xEe6U3KSieLrWmg" name="videoMP4" dataType="_1ryOcM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLP88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUgM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUgc8xEe6U3KSieLrWmg" name="videoAll" dataType="_6MVBcM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLQc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUgs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUg88xEe6U3KSieLrWmg" name="textXML" dataType="_-peiMM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLQ88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUhM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUhc8xEe6U3KSieLrWmg" name="appMsWord" dataType="_dShvIM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLRc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUhs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUh88xEe6U3KSieLrWmg" name="appDeb" dataType="_jJSuMM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLR88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUiM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUic8xEe6U3KSieLrWmg" name="appAll" dataType="_tDAlUM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLSc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUis8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUi88xEe6U3KSieLrWmg" name="jpgAndWord" dataType="_0RIY4M8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLS88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUjM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DpoUjc8xEe6U3KSieLrWmg" name="switch" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_DqDLTc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_DpoUjs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <mapping xmi:id="_DpoUj88xEe6U3KSieLrWmg" target="_DqDLMM8xEe6U3KSieLrWmg"/>
+      <form xmi:id="_DpoUkM8xEe6U3KSieLrWmg" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_DpoUkc8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUd88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DpoUks8xEe6U3KSieLrWmg" name="switch" label="Allow Upload" iconName="check_box" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUjc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:Group" xmi:id="_DpoUk88xEe6U3KSieLrWmg" name="group" label="Group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:DataField" xmi:id="_DpoUlM8xEe6U3KSieLrWmg" name="jpgAndWord" label="JpgAndWord" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUi88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUlc8xEe6U3KSieLrWmg" name="appAll" label="AppAll" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUic8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUls8xEe6U3KSieLrWmg" name="appDeb" label="AppDeb" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUh88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUl88xEe6U3KSieLrWmg" name="appMsWord" label="AppMsWord" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUhc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUmM8xEe6U3KSieLrWmg" name="textXML" label="TextXML" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUg88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUmc8xEe6U3KSieLrWmg" name="videoAll" label="VideoAll" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUgc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUms8xEe6U3KSieLrWmg" name="videoMP4" label="VideoMP4" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUf88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUm88xEe6U3KSieLrWmg" name="ImageAndMP4" label="ImageAndMP4" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUfc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUnM8xEe6U3KSieLrWmg" name="imagePNG" label="ImagePNG" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUe88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUnc8xEe6U3KSieLrWmg" name="imageJPG" label="ImageJPG" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUec8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUns8xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUdc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_DpoUn88xEe6U3KSieLrWmg" name="storages" label="Storages" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_DpoUcc8xEe6U3KSieLrWmg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUoM8xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DpoUeM8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUoc8xEe6U3KSieLrWmg" name="switch" label="switch" iconName="check_box" visible="true" sort="NONE" dataFeature="_DpoUjs8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUos8xEe6U3KSieLrWmg" name="allTypes" label="allTypes" visible="true" sort="NONE" dataFeature="_DpoUds8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUo88xEe6U3KSieLrWmg" name="imageJPG" label="imageJPG" visible="true" sort="NONE" dataFeature="_DpoUes8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUpM8xEe6U3KSieLrWmg" name="imagePNG" label="imagePNG" visible="true" sort="NONE" dataFeature="_DpoUfM8xEe6U3KSieLrWmg"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_DpoUpc8xEe6U3KSieLrWmg" name="pictureInfo" label="PictureInfo" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_DpoUc88xEe6U3KSieLrWmg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUps8xEe6U3KSieLrWmg" name="picture" label="picture" visible="true" sort="NONE" dataFeature="_Dqda6M8xEe6U3KSieLrWmg"/>
+        </components>
+      </form>
+      <table xmi:id="_DpoUp88xEe6U3KSieLrWmg" name="Table" label="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqM8xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DpoUd88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqc8xEe6U3KSieLrWmg" name="switch" label="switch" iconName="check_box" visible="true" sort="NONE" dataFeature="_DpoUjc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqs8xEe6U3KSieLrWmg" name="allTypes" label="allTypes" visible="true" sort="NONE" dataFeature="_DpoUdc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUq88xEe6U3KSieLrWmg" name="imageJPG" label="imageJPG" visible="true" sort="NONE" dataFeature="_DpoUec8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUrM8xEe6U3KSieLrWmg" name="imagePNG" label="imagePNG" visible="true" sort="NONE" dataFeature="_DpoUe88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUrc8xEe6U3KSieLrWmg" name="ImageAndMP4" label="ImageAndMP4" visible="true" sort="NONE" dataFeature="_DpoUfc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUrs8xEe6U3KSieLrWmg" name="videoMP4" label="videoMP4" visible="true" sort="NONE" dataFeature="_DpoUf88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUr88xEe6U3KSieLrWmg" name="videoAll" label="videoAll" visible="true" sort="NONE" dataFeature="_DpoUgc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUsM8xEe6U3KSieLrWmg" name="textXML" label="textXML" visible="true" sort="NONE" dataFeature="_DpoUg88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUsc8xEe6U3KSieLrWmg" name="appMsWord" label="appMsWord" visible="true" sort="NONE" dataFeature="_DpoUhc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUss8xEe6U3KSieLrWmg" name="appDeb" label="appDeb" visible="true" sort="NONE" dataFeature="_DpoUh88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUs88xEe6U3KSieLrWmg" name="appAll" label="appAll" visible="true" sort="NONE" dataFeature="_DpoUic8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DpoUtM8xEe6U3KSieLrWmg" name="jpgAndWord" label="jpgAndWord" visible="true" sort="NONE" dataFeature="_DpoUi88xEe6U3KSieLrWmg"/>
+      </table>
+      <view xmi:id="_DpoUtc8xEe6U3KSieLrWmg" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_DpoUts8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUd88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DpoUt88xEe6U3KSieLrWmg" name="switch" label="Allow Download" iconName="check_box" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUjc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:Group" xmi:id="_DpoUuM8xEe6U3KSieLrWmg" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
+          <components xsi:type="ui:DataField" xmi:id="_DpoUuc8xEe6U3KSieLrWmg" name="jpgAndWord" label="JpgAndWord" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUi88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUus8xEe6U3KSieLrWmg" name="appAll" label="AppAll" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUic8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUu88xEe6U3KSieLrWmg" name="appDeb" label="AppDeb" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUh88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUvM8xEe6U3KSieLrWmg" name="appMsWord" label="AppMsWord" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUhc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUvc8xEe6U3KSieLrWmg" name="textXML" label="TextXML" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUg88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUvs8xEe6U3KSieLrWmg" name="videoAll" label="VideoAll" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUgc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUv88xEe6U3KSieLrWmg" name="videoMP4" label="VideoMP4" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUf88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUwM8xEe6U3KSieLrWmg" name="ImageAndMP4" label="ImageAndMP4" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUfc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUwc8xEe6U3KSieLrWmg" name="imagePNG" label="ImagePNG" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUe88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUws8xEe6U3KSieLrWmg" name="imageJPG" label="ImageJPG" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUec8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_DpoUw88xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="file-document-outline" col="3" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DpoUjc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DpoUdc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_DpoUxM8xEe6U3KSieLrWmg" name="storages" label="STORAGE" iconName="spider" col="12" stretch="NONE" row="6" fit="LOOSE" onBlur="false" relationFeature="_DpoUcc8xEe6U3KSieLrWmg" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUxc8xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DpoUeM8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUxs8xEe6U3KSieLrWmg" name="switch" label="switch" iconName="check_box" visible="true" sort="NONE" dataFeature="_DpoUjs8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUx88xEe6U3KSieLrWmg" name="allTypes" label="ANYTHING" iconName="fish" visible="true" sort="NONE" dataFeature="_DpoUds8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUyM8xEe6U3KSieLrWmg" name="imageJPG" label="JPG pics" iconName="fishbowl_outline" visible="true" sort="NONE" dataFeature="_DpoUes8xEe6U3KSieLrWmg"/>
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUyc8xEe6U3KSieLrWmg" name="imagePNG" label="PNG pics" iconName="jellyfish_outline" visible="true" sort="NONE" dataFeature="_DpoUfM8xEe6U3KSieLrWmg"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_DpoUys8xEe6U3KSieLrWmg" name="pictureInfo" label="pic" iconName="cow" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_DpoUc88xEe6U3KSieLrWmg" targetDefinedTabular="true" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_DpoUy88xEe6U3KSieLrWmg" name="picture" label="picture" visible="true" sort="NONE" dataFeature="_Dqda6M8xEe6U3KSieLrWmg"/>
+        </components>
+      </view>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_DqDLMM8xEe6U3KSieLrWmg" name="Storage" createable="true" updateable="true" deleteable="true">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DqDLM88xEe6U3KSieLrWmg" lower="0" upper="1" target="_Dqcz0c8xEe6U3KSieLrWmg" name="picture" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_DqDLM88xEe6U3KSieLrWmg" getterExpression="">
+        <inherited xmi:id="_DqDLNM8xEe6U3KSieLrWmg"/>
+      </relations>
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_qxauYM_YEe6fibzd7gNETg" lower="0" upper="-1" target="_DqDLMM8xEe6U3KSieLrWmg" name="storage" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_qxauYM_YEe6fibzd7gNETg" getterExpression="">
+        <inherited xmi:id="_qxdxsM_YEe6fibzd7gNETg"/>
+      </relations>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLNc8xEe6U3KSieLrWmg" name="allTypes" dataType="_A_z84M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLNc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLNs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLN88xEe6U3KSieLrWmg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_DqDLN88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLOM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLOc8xEe6U3KSieLrWmg" name="imageJPG" dataType="_MJni4M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLOc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLOs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLO88xEe6U3KSieLrWmg" name="imagePNG" dataType="_nKV-QM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLO88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLPM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLPc8xEe6U3KSieLrWmg" name="ImageAndMP4" dataType="_tHcO0M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLPc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLPs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLP88xEe6U3KSieLrWmg" name="videoMP4" dataType="_1ryOcM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLP88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLQM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLQc8xEe6U3KSieLrWmg" name="videoAll" dataType="_6MVBcM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLQc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLQs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLQ88xEe6U3KSieLrWmg" name="textXML" dataType="_-peiMM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLQ88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLRM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLRc8xEe6U3KSieLrWmg" name="appMsWord" dataType="_dShvIM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLRc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLRs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLR88xEe6U3KSieLrWmg" name="appDeb" dataType="_jJSuMM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLR88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLSM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLSc8xEe6U3KSieLrWmg" name="appAll" dataType="_tDAlUM8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLSc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLSs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLS88xEe6U3KSieLrWmg" name="jpgAndWord" dataType="_0RIY4M8OEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLS88xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLTM8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_DqDLTc8xEe6U3KSieLrWmg" name="switch" dataType="_nhZUV-OjEeuTFeBuQgBSDg" defaultExpression="" binding="_DqDLTc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_DqDLTs8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <mapping xmi:id="_DqDLT88xEe6U3KSieLrWmg" target="_DqDLMM8xEe6U3KSieLrWmg"/>
+      <form xmi:id="_DqDLUM8xEe6U3KSieLrWmg" name="Form" label="Form" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_DqDLUc8xEe6U3KSieLrWmg" name="switch" label="Allow Upload" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLTc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLUs8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLN88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLU88xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLNc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLVM8xEe6U3KSieLrWmg" name="imageJPG" label="ImageJPG" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLOc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLVc8xEe6U3KSieLrWmg" name="imagePNG" label="ImagePNG" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLO88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLVs8xEe6U3KSieLrWmg" name="ImageAndMP4" label="ImageAndMP4" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLPc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLV88xEe6U3KSieLrWmg" name="videoMP4" label="VideoMP4" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLP88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLWM8xEe6U3KSieLrWmg" name="videoAll" label="VideoAll" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLQc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLWc8xEe6U3KSieLrWmg" name="textXML" label="TextXML" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLQ88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLWs8xEe6U3KSieLrWmg" name="appMsWord" label="AppMsWord" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLRc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLW88xEe6U3KSieLrWmg" name="appDeb" label="AppDeb" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLR88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLXM8xEe6U3KSieLrWmg" name="appAll" label="AppAll" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLSc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLXc8xEe6U3KSieLrWmg" name="jpgAndWord" label="JpgAndWord" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLS88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+      </form>
+      <table xmi:id="_DqDLXs8xEe6U3KSieLrWmg" name="Table" label="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <columns xsi:type="ui:DataColumn" xmi:id="_DqDLX88xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DqDLN88xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYM8xEe6U3KSieLrWmg" name="appAll" label="appAll" visible="true" sort="NONE" dataFeature="_DqDLSc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYc8xEe6U3KSieLrWmg" name="imageJPG" label="imageJPG" visible="true" sort="NONE" dataFeature="_DqDLOc8xEe6U3KSieLrWmg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYs8xEe6U3KSieLrWmg" name="imagePNG" label="imagePNG" visible="true" sort="NONE" dataFeature="_DqDLO88xEe6U3KSieLrWmg"/>
+      </table>
+      <view xmi:id="_DqDLY88xEe6U3KSieLrWmg" name="View" label="View" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_DqDLZM8xEe6U3KSieLrWmg" name="switch" label="Allow Download" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLTc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLZc8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLN88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLZs8xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLNc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLZ88xEe6U3KSieLrWmg" name="imageJPG" label="ImageJPG" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLOc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLaM8xEe6U3KSieLrWmg" name="imagePNG" label="ImagePNG" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLO88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLac8xEe6U3KSieLrWmg" name="ImageAndMP4" label="ImageAndMP4" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLPc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLas8xEe6U3KSieLrWmg" name="videoMP4" label="VideoMP4" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLP88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLa88xEe6U3KSieLrWmg" name="videoAll" label="VideoAll" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLQc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLbM8xEe6U3KSieLrWmg" name="textXML" label="TextXML" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLQ88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLbc8xEe6U3KSieLrWmg" name="appMsWord" label="AppMsWord" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLRc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLbs8xEe6U3KSieLrWmg" name="appDeb" label="AppDeb" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLR88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLb88xEe6U3KSieLrWmg" name="appAll" label="AppAll" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLSc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+        <components xsi:type="ui:DataField" xmi:id="_DqDLcM8xEe6U3KSieLrWmg" name="jpgAndWord" label="JpgAndWord" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLS88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+      </view>
+    </elements>
+    <elements xsi:type="structure:EntityType" xmi:id="_Dqcz0c8xEe6U3KSieLrWmg" name="Picture" createable="true" updateable="true" deleteable="true">
+      <attributes xsi:type="structure:DataMember" xmi:id="_Dqcz0s8xEe6U3KSieLrWmg" name="picture" dataType="_nKV-QM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_Dqcz0s8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
+        <inherited xmi:id="_Dqcz088xEe6U3KSieLrWmg"/>
+      </attributes>
+      <mapping xmi:id="_Dqcz1M8xEe6U3KSieLrWmg" target="_Dqcz0c8xEe6U3KSieLrWmg"/>
+      <form xmi:id="_Dqcz1c8xEe6U3KSieLrWmg" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false"/>
+      <table xmi:id="_Dqcz1s8xEe6U3KSieLrWmg" name="Table" label="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
+      <view xmi:id="_Dqcz188xEe6U3KSieLrWmg" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    </elements>
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_Dqda5s8xEe6U3KSieLrWmg" name="PictureInfo" createable="false" updateable="false" deleteable="false">
+      <attributes xsi:type="structure:DataMember" xmi:id="_Dqda588xEe6U3KSieLrWmg" name="picture" dataType="_nKV-QM8NEe6B5cRt1U3gDw" defaultExpression="" binding="_Dqcz0s8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_Dqda6M8xEe6U3KSieLrWmg"/>
+      </attributes>
+      <mapping xmi:id="_Dqda6c8xEe6U3KSieLrWmg" target="_Dqcz0c8xEe6U3KSieLrWmg"/>
+      <form xmi:id="_Dqda6s8xEe6U3KSieLrWmg" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+        <components xsi:type="ui:DataField" xmi:id="_Dqda688xEe6U3KSieLrWmg" name="picture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Dqda588xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+      </form>
+      <table xmi:id="_Dqda7M8xEe6U3KSieLrWmg" name="Table" label="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <columns xsi:type="ui:DataColumn" xmi:id="_Dqda7c8xEe6U3KSieLrWmg" name="picture" label="picture" visible="true" sort="NONE" dataFeature="_Dqda588xEe6U3KSieLrWmg"/>
+      </table>
+      <view xmi:id="_Dqda7s8xEe6U3KSieLrWmg" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+        <components xsi:type="ui:DataField" xmi:id="_Dqda788xEe6U3KSieLrWmg" name="picture" label="Picture" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Dqda588xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+      </view>
+    </elements>
+  </elements>
+  <elements xsi:type="namespace:Package" xmi:id="_eMc3YM8nEe6U3KSieLrWmg" name="God">
+    <elements xsi:type="accesspoint:ActorType" xmi:id="_l2GwYM8nEe6U3KSieLrWmg" name="God" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191dff" textSecondaryColor="#434448ff" primaryColor="#3c4166ff" subtitleColor="#8c8c8cff" secondaryColor="#e7501dff" backgroundColor="#fafafaff">
+      <accesses xmi:id="_Ty6AsM_XEe6fibzd7gNETg" lower="0" upper="-1" target="_DpoUcM8xEe6U3KSieLrWmg" name="storage" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+      <accesses xmi:id="_4pyPkM_cEe6fibzd7gNETg" lower="0" upper="-1" target="_YTkpoE7rEeycO-gUAWxcVg" name="galaxies" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+      <accesses xmi:id="_bydpgM_dEe6fibzd7gNETg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+      <accesses xmi:id="_oaE_YM_fEe6fibzd7gNETg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="earth" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" getterExpression="ActionGroupTest::Planet!filter(p | p.name == &quot;Earth&quot;)!any()" accessType="DERIVED"/>
+      <accesses xmi:id="_yGqZcM_fEe6fibzd7gNETg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_TzKfYM_XEe6fibzd7gNETg" name="StorageInfo" label="StorageInfo" hidden="false" access="_Ty6AsM_XEe6fibzd7gNETg"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_4p_D4M_cEe6fibzd7gNETg" name="Galaxy" label="Galaxy" hidden="false" access="_4pyPkM_cEe6fibzd7gNETg"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_bypPsM_dEe6fibzd7gNETg" name="Menu_2" label="Matter" hidden="false" access="_bydpgM_dEe6fibzd7gNETg"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_oaNiQM_fEe6fibzd7gNETg" name="Planet" label="Planet" hidden="false" access="_oaE_YM_fEe6fibzd7gNETg"/>
+      <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_yG0xgM_fEe6fibzd7gNETg" name="Creature" label="Creature" hidden="false" access="_yGqZcM_fEe6fibzd7gNETg"/>
+    </elements>
+  </elements>
   <annotations xmi:id="_nhZ74uOjEeuTFeBuQgBSDg" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_nhZ74-OjEeuTFeBuQgBSDg" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <mimeTypes xmi:id="_zI47QM8KEe6B5cRt1U3gDw" type="*" subType="*"/>
+  <mimeTypes xmi:id="_Bm414M8LEe6B5cRt1U3gDw" type="image" subType="jpeg"/>
+  <mimeTypes xmi:id="_VLMjAM8LEe6B5cRt1U3gDw" type="image" subType="png"/>
+  <mimeTypes xmi:id="_aTxmYM8LEe6B5cRt1U3gDw" type="video" subType="mp4"/>
+  <mimeTypes xmi:id="_cY7VAM8LEe6B5cRt1U3gDw" type="video" subType="*"/>
+  <mimeTypes xmi:id="_gHyMYM8LEe6B5cRt1U3gDw" type="text" subType="xml"/>
+  <mimeTypes xmi:id="_m1rnwM8LEe6B5cRt1U3gDw" type="application" subType="msword"/>
+  <mimeTypes xmi:id="_rOyWAM8LEe6B5cRt1U3gDw" type="application" subType="vnd.debian.binary-package"/>
+  <mimeTypes xmi:id="_u-5xoM8LEe6B5cRt1U3gDw" type="application" subType="*"/>
+  <mimeTypes xmi:id="_w6xBYM8LEe6B5cRt1U3gDw" type="image" subType="*"/>
 </namespace:Model>
