@@ -33,7 +33,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
      const tearDownTest = async (page: Page, galaxyName: string): Promise<void> => {
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -41,7 +41,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
         
           await page.getByLabel('Select all rows').check();
-          await page.getByRole('button', { name: '󰗨 Delete' }).click();
+          await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
           await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
@@ -49,7 +49,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getRows(page)).toHaveCount(0);
   
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
      }
@@ -62,7 +62,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -74,7 +74,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getCell(firstRow, "name")).toContainText(galaxyName);
           //add more line
 
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
@@ -88,7 +88,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -104,7 +104,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
@@ -118,7 +118,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -137,7 +137,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Origin Of Name').fill('Origin of');
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/04/2024 11:11:11');
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
+          await page.getByRole('button', { name: '󰆓 Update' }).click();
           await page.getByLabel('Constellation *').click();
           await expect(page.getByLabel('Constellation *')).toHaveValue('Aries1');
           await expect(page.getByLabel('Magnitude')).toHaveValue('');
@@ -147,7 +147,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
 
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
@@ -160,7 +160,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -170,7 +170,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Max Tegmark');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
+          await page.getByRole('button', { name: '󰆓 Update' }).click();
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
 
           await page.getByRole('button', { name: '󱪝', exact: true }).click();
@@ -181,26 +181,26 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'TestAstronomer' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill('TestAstronomer1');
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Save' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByLabel('Name *')).toHaveValue('TestAstronomer1');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -210,7 +210,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
 
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
@@ -223,7 +223,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -266,7 +266,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
           await page.getByRole('button', { name: '󰻉 Matter' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('mass').click();
           await page.getByRole('spinbutton', { name: 'mass' }).click();
@@ -276,7 +276,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText("420");
 
           await page.getByLabel('Select all rows').check();
-          await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+          await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
           await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
           await expect(page.getByRole('paragraph')).toContainText('100%');
           await page.getByRole('button', { name: 'Close', exact: true }).click();
@@ -287,7 +287,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
 
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
@@ -300,7 +300,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -325,13 +325,14 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
           await tearDownTest(page, galaxyName);
      });
 
+     // TODO JNG-5548
      test('TestPlanet operations', async ({ page }) => {
 
           const galaxyName = "T11_TestGalaxy"
@@ -339,7 +340,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.goto('');
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter' }).click();
           await page.getByRole('button', { name: 'Add new filter' }).click();
           await page.getByRole('menu').getByText('Name').click();
           await page.getByRole('textbox', { name: 'Name' }).click();
@@ -363,8 +364,6 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getCell(firstRowPlanet, "name")).toContainText('TestPlanet');
 
           await page.getByRole('cell', { name: 'TestPlanet' }).click();
-          await page.getByRole('button', { name: '󰖕 Create Life' }).click();
-          await page.getByRole('button', { name: '󰼱 Destroy Life' }).click();
           await page.getByRole('button', { name: '󰖕 Create Life' }).click();
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('End War').click();
@@ -409,18 +408,18 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱓞 Submit' }).click();
           await page.getByRole('row', { name: 'Select row CreatureTest1' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
+          await page.getByRole('button', { name: '󰆓 Update' }).click();
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('CreatureTest2');
 
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await page.getByRole('row', { name: 'Select row CreatureTest1' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await page.getByRole('button', { name: '󰆓 Save' }).click();
+          await page.getByRole('button', { name: '󰆓 Update' }).click();
           await page.getByRole('cell', { name: 'CreatureTest1' }).click();
           await page.getByLabel('Name').click();
           await page.getByLabel('Name').fill('CreatureTest11');
-          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Save' }));
+          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Update' }));
           await expect(page.getByLabel('Name')).toHaveValue('CreatureTest11');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -440,7 +439,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
           await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
-          await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+          await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
           await page.getByRole('button', { name: 'Clear all' }).click();
           await page.getByRole('button', { name: 'Apply (0)' }).click();
 
