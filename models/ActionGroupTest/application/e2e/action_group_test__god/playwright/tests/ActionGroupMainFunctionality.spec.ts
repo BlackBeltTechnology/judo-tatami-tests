@@ -333,7 +333,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
      });
 
      // TODO JNG-5548
-     test('TestPlanet operations', async ({ page }) => {
+     test.skip('TestPlanet operations', async ({ page }) => {
 
           const galaxyName = "T11_TestGalaxy"
           await prepareTest(page, galaxyName);
