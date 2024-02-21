@@ -54,7 +54,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
-        await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+        await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
@@ -73,7 +73,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
 
         await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete' }).click();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
         await expect(page.getByRole('paragraph')).toContainText('100%');
         await page.getByRole('button', { name: 'Close', exact: true }).click();
