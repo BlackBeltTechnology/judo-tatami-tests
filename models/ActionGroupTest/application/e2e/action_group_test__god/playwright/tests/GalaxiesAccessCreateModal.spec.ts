@@ -82,6 +82,31 @@ test.describe('Galaxies Access Create Modal', () => {
 
     });
 
+    test('Test name of Galaxy is unique', async ({ page }) => {
+        await page.goto('');
+        await page.getByRole('button', { name: 'Galaxy' }).click();
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByLabel('Name *').fill('AAA');
+        await page.locator('label').filter({ hasText: 'Constellation *' }).locator('span').click();
+        await page.getByLabel('Constellation *').fill('Cons');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByLabel('Name *').fill('AAA');
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill('Cons2');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill('AAAA');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await expect(page.getByRole('grid')).toContainText('AAA');
+        await expect(page.getByRole('grid')).toContainText('AAAA');
+        await page.getByRole('row', { name: 'Select row AAAA 󰍴 Cons2 󰍴' }).getByLabel('Select row').check();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByRole('button', { name: 'Close', exact: true }).click();
+    });
+
     test('Default values are filled correctly on Creatures (rewarded, punished)', async ({ page }) => {
         await page.goto('');
 

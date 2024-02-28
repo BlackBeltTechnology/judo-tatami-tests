@@ -171,6 +171,7 @@
                                 </goals>
                                 <configuration>
                                     <uris>
+                                        <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-root:${judo-esm-fullstack-project-template-version}</uri>
                                         <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-common:${judo-esm-fullstack-project-template-version}</uri>
                                         <uri>mvn:hu.blackbelt.judo.template:judo-esm-fullstack-project-template-application:${judo-esm-fullstack-project-template-version}</uri>
                                         <uri>${project.parent.parent.basedir}/generator-overrides</uri>
