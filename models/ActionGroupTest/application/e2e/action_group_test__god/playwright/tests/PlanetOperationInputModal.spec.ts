@@ -40,7 +40,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Constellation *').fill('Test');
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
     
-    await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+    await page.getByRole('button', { name: '󰈲 Filter' }).click();
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText('Name').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
@@ -70,13 +70,13 @@ test.describe('Operation Input Modal', async () => {
     await page.goto('');
     await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
 
-    await page.getByRole('button', { name: '󰈲 Set Filters (1)' }).click();
+    await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await page.getByLabel('Select all rows').check();
-    await page.getByRole('button', { name: '󰗨 Delete' }).click();
+    await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
     await expect(page.getByRole('paragraph')).toContainText('100%');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
@@ -84,7 +84,7 @@ test.describe('Operation Input Modal', async () => {
     await page.goto('');
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
-    await page.getByRole('button', { name: '󰈲 Set Filters' }).click();
+    await page.getByRole('button', { name: '󰈲 Filter' }).click();
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText('Name').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
@@ -92,7 +92,7 @@ test.describe('Operation Input Modal', async () => {
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await page.getByLabel('Select all rows').check();
-    await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+    await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
     await expect(page.getByRole('paragraph')).toContainText('100%');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
