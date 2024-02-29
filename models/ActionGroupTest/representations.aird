@@ -462,11 +462,11 @@
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_kuMLQM8VEe6B5cRt1U3gDw" name="TransferObject Table Page" repPath="#_kuLkMM8VEe6B5cRt1U3gDw">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_kKY1cM8nEe6U3KSieLrWmg" name="God" repPath="#_kKYOYM8nEe6U3KSieLrWmg" changeId="1709197868703">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_kKY1cM8nEe6U3KSieLrWmg" name="God" repPath="#_kKYOYM8nEe6U3KSieLrWmg" changeId="1709199357487">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Package" href="model/ActionGroupTest.model#_eMc3YM8nEe6U3KSieLrWmg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_l2LB2M8nEe6U3KSieLrWmg" name="Menu Table" repPath="#_l2KawM8nEe6U3KSieLrWmg" changeId="1709198237726">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_l2LB2M8nEe6U3KSieLrWmg" name="Menu Table" repPath="#_l2KawM8nEe6U3KSieLrWmg" changeId="1709199357487">
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']"/>
         <target xmi:type="accesspoint:ActorType" href="model/ActionGroupTest.model#_l2GwYM8nEe6U3KSieLrWmg"/>
       </ownedRepresentationDescriptors>
@@ -13428,10 +13428,6 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_nU2mUc8nEe6U3KSieLrWmg" fontColor="8947848" fontName=".AppleSystemUIFont" bold="true"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_nU2mUs8nEe6U3KSieLrWmg"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_UyeAQM_XEe6fibzd7gNETg" type="3010" element="_Uxkobs_XEe6fibzd7gNETg">
-              <styles xmi:type="notation:FontStyle" xmi:id="_UyeAQc_XEe6fibzd7gNETg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_UyeAQs_XEe6fibzd7gNETg"/>
-            </children>
             <children xmi:type="notation:Node" xmi:id="_5Y-Q0M_cEe6fibzd7gNETg" type="3010" element="_5XqCSs_cEe6fibzd7gNETg">
               <styles xmi:type="notation:FontStyle" xmi:id="_5Y-Q0c_cEe6fibzd7gNETg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_5Y-Q0s_cEe6fibzd7gNETg"/>
@@ -13447,6 +13443,10 @@
             <children xmi:type="notation:Node" xmi:id="_yjlmAM_fEe6fibzd7gNETg" type="3010" element="_yitcS8_fEe6fibzd7gNETg">
               <styles xmi:type="notation:FontStyle" xmi:id="_yjlmAc_fEe6fibzd7gNETg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_yjlmAs_fEe6fibzd7gNETg"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_UyeAQM_XEe6fibzd7gNETg" type="3010" element="_Uxkobs_XEe6fibzd7gNETg">
+              <styles xmi:type="notation:FontStyle" xmi:id="_UyeAQc_XEe6fibzd7gNETg" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_UyeAQs_XEe6fibzd7gNETg"/>
             </children>
             <children xmi:type="notation:Node" xmi:id="_m9IQQNCPEe65Ld16OAb1kw" visible="false" type="3010" element="_m8BdE9CPEe65Ld16OAb1kw">
               <styles xmi:type="notation:FontStyle" xmi:id="_m9IQQdCPEe65Ld16OAb1kw" fontColor="4539717" fontName=".AppleSystemUIFont" fontHeight="8"/>
@@ -14803,14 +14803,6 @@
         </ownedStyle>
         <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='Label']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_Uxkobs_XEe6fibzd7gNETg" name="Documents of Galaxies">
-        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <ownedStyle xmi:type="diagram:Square" uid="_UxlPcM_XEe6fibzd7gNETg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
-          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
-      </ownedElements>
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_5XqCSs_cEe6fibzd7gNETg" name="Galaxy">
         <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_4p_D4M_cEe6fibzd7gNETg"/>
         <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_4p_D4M_cEe6fibzd7gNETg"/>
@@ -14839,6 +14831,14 @@
         <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_yG0xgM_fEe6fibzd7gNETg"/>
         <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_yG0xgM_fEe6fibzd7gNETg"/>
         <ownedStyle xmi:type="diagram:Square" uid="_yitcTM_fEe6fibzd7gNETg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
+          <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_Uxkobs_XEe6fibzd7gNETg" name="Documents of Galaxies">
+        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_UxlPcM_XEe6fibzd7gNETg" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/menu_item.gif" labelColor="69,69,69" labelAlignment="LEFT" labelPosition="node">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@containerMappings[name='Actor']/@subNodeMappings[name='MenuItem']"/>
@@ -16387,28 +16387,6 @@
   </diagram:DSemanticDiagram>
   <table:DTable uid="_l2KawM8nEe6U3KSieLrWmg" headerColumnWidth="150">
     <target xmi:type="accesspoint:ActorType" href="model/ActionGroupTest.model#_l2GwYM8nEe6U3KSieLrWmg"/>
-    <lines xmi:type="table:DLine" uid="_GrX44NF7Ee6VerkxrKTO4w" label="Documents of Galaxies">
-      <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      <originMapping xmi:type="description_2:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']/@ownedLineMappings[name='MenuItem']"/>
-      <cells xmi:type="table:DCell" uid="_GrYgB9F7Ee6VerkxrKTO4w" label="ActionGroupTest::God::God.GalaxyDocuments" column="_l2LB0M8nEe6U3KSieLrWmg">
-        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      </cells>
-      <cells xmi:type="table:DCell" uid="_GrcxYdF7Ee6VerkxrKTO4w" label="ActionGroupTest::BinaryTypeTest::GalaxyDocumentTransfer" column="_l2LB0s8nEe6U3KSieLrWmg">
-        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      </cells>
-      <cells xmi:type="table:DCell" uid="_GrcxY9F7Ee6VerkxrKTO4w" label="false" column="_l2LB1M8nEe6U3KSieLrWmg">
-        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      </cells>
-      <cells xmi:type="table:DCell" uid="_GrcxZdF7Ee6VerkxrKTO4w" label="" column="_l2LB1s8nEe6U3KSieLrWmg">
-        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
-      </cells>
-      <currentStyle xmi:type="table:DTableElementStyle" uid="_GrX44dF7Ee6VerkxrKTO4w" labelSize="10" defaultForegroundStyle="true"/>
-    </lines>
     <lines xmi:type="table:DLine" uid="_GrX44tF7Ee6VerkxrKTO4w" label="Galaxy">
       <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_4p_D4M_cEe6fibzd7gNETg"/>
       <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_4p_D4M_cEe6fibzd7gNETg"/>
@@ -16496,6 +16474,28 @@
         <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_yG0xgM_fEe6fibzd7gNETg"/>
       </cells>
       <currentStyle xmi:type="table:DTableElementStyle" uid="_GrYf9tF7Ee6VerkxrKTO4w" labelSize="10" defaultForegroundStyle="true"/>
+    </lines>
+    <lines xmi:type="table:DLine" uid="_GrX44NF7Ee6VerkxrKTO4w" label="Documents of Galaxies">
+      <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      <originMapping xmi:type="description_2:LineMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='MenuTable']/@ownedLineMappings[name='MenuItem']"/>
+      <cells xmi:type="table:DCell" uid="_GrYgB9F7Ee6VerkxrKTO4w" label="ActionGroupTest::God::God.GalaxyDocuments" column="_l2LB0M8nEe6U3KSieLrWmg">
+        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      </cells>
+      <cells xmi:type="table:DCell" uid="_GrcxYdF7Ee6VerkxrKTO4w" label="ActionGroupTest::BinaryTypeTest::GalaxyDocumentTransfer" column="_l2LB0s8nEe6U3KSieLrWmg">
+        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      </cells>
+      <cells xmi:type="table:DCell" uid="_GrcxY9F7Ee6VerkxrKTO4w" label="false" column="_l2LB1M8nEe6U3KSieLrWmg">
+        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      </cells>
+      <cells xmi:type="table:DCell" uid="_GrcxZdF7Ee6VerkxrKTO4w" label="" column="_l2LB1s8nEe6U3KSieLrWmg">
+        <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+        <semanticElements xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_TzKfYM_XEe6fibzd7gNETg"/>
+      </cells>
+      <currentStyle xmi:type="table:DTableElementStyle" uid="_GrX44dF7Ee6VerkxrKTO4w" labelSize="10" defaultForegroundStyle="true"/>
     </lines>
     <lines xmi:type="table:DLine" uid="_GrYf99F7Ee6VerkxrKTO4w" label="Color Info">
       <target xmi:type="ui:MenuItemAccess" href="model/ActionGroupTest.model#_la6PkNCPEe65Ld16OAb1kw"/>
