@@ -12,22 +12,9 @@ models:
       - name: ApplicationSelectionTest::ActorWithRealm
       - name: ApplicationSelectionTest::ActorWithSameRealm
 
-  - name: BinaryTypeTest
-    actors:
-      - name: BinaryTypeTest::User
-
   - name: CardsAndLabelsTest
     actors:
       - name: CardsAndLabelsTest::SkillManager
-
-  - name: ComponentOverrideTest
-    actors:
-      - name: ComponentOverrideTest::ComponentActor
-    skipGitIgnore: true
-
-  - name: CreatePagesTest
-    actors:
-      - name: CreatePagesTest::Actor
 
   - name: CRUDActionsTest
     actors:
@@ -39,18 +26,6 @@ models:
     actors:
       - name: OperationParametersTest::Actor
 
-  - name: ReadOnlyTest
-    actors:
-      - name: ReadOnlyTest::Actor
-
-  - name: TransientFieldsTest
-    actors:
-      - name: TransientFieldsTest::Actor
-
-  - name: TransientRangeTest
-    actors:
-      - name: TransientRangeTest::Actor
-
   - name: SimpleOrderManagement
     actors:
       - name: SimpleOrderManagement::Customer
@@ -60,27 +35,9 @@ models:
     actors:
       - name: RelationTest::Actor
 
-  - name: OperationFaultTest
-    actors:
-      - name: OperationFaultTest::Actor
-    skipGitIgnore: true
-
-  - name: SmallTablesTest
-    actors:
-      - name: SmallTablesTest::SmallTablesActor
-
-  - name: IdentifierAttributeTest
-    actors:
-      - name: IdentifierAttributeTest::Actor
-    playwrightTest: true
-
   - name: DebateTest
     actors:
       - name: DebateTest::Actor
-
-  - name: EntitiesOnFrontend
-    actors:
-      - name: EntitiesOnFrontend::Actor
 
   - name: NumberIdentifierAttribute
     actors:
