@@ -18,9 +18,7 @@ import java.time.LocalDate;
 @Slf4j
 public class CreateChaosForInstanceImpl implements CreateChaosForInstance {
 
-    public Entropy apply(Planet _this, MagicWand input) throws
-            StackOverflowInBigBangException,
-            DivisionByZeroByThorHammerException {
+    public Entropy apply(Planet _this, MagicWand input) throws StackOverflowInBigBangException, DivisionByZeroByThorHammerException {
 
         log.info("Calling op");
 

@@ -362,14 +362,14 @@
       <inherited xmi:id="_yIU64BMcEe2_DOUDKkB20Q"/>
     </operations>
     <operations xmi:id="_N6YWAM_2Ee6fibzd7gNETg" name="createChaosForInstance" customImplementation="true" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <faults xmi:id="_YeT4sM__Ee6fibzd7gNETg" lower="1" upper="1" target="_YsGooM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
-      <faults xmi:id="_kR2YMM__Ee6fibzd7gNETg" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <faults xmi:id="_r9nOoNbREe61sPEiAs6Ysw" lower="1" upper="1" target="_YsGooM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <faults xmi:id="_meVGANbSEe61sPEiAs6Ysw" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <input xmi:id="_fv_FoM_2Ee6fibzd7gNETg" lower="0" upper="1" target="_wjq6sM_1Ee6fibzd7gNETg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
       <output xmi:id="_rlLyAM_2Ee6fibzd7gNETg" lower="1" upper="1" target="_BU4OEM_2Ee6fibzd7gNETg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
       <inherited xmi:id="_N6mYcM_2Ee6fibzd7gNETg"/>
     </operations>
     <operations xmi:id="_zcvkIM_2Ee6fibzd7gNETg" name="bang" customImplementation="true" body="" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <faults xmi:id="_qXpRwM__Ee6fibzd7gNETg" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+      <faults xmi:id="_tFiqkNbSEe61sPEiAs6Ysw" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
       <inherited xmi:id="_zcxZUM_2Ee6fibzd7gNETg"/>
     </operations>
     <form xmi:id="_iyRyYORqEeuSU8xLq1yYbw" name="Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -478,8 +478,6 @@
       <mapping xmi:id="_8adF4NF-Ee6VerkxrKTO4w" target="_xzj_sNF-Ee6VerkxrKTO4w"/>
       <form xmi:id="_WhnfwORvEeuSU8xLq1yYbw" name="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_FzijcORwEeuSU8xLq1yYbw" name="message" label="Message" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_7-ZxkE7vEeycO-gUAWxcVg" name="actionButton" label="send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="SUBMIT"/>
-        <components xsi:type="ui:ActionButton" xmi:id="_8kRewE7vEeycO-gUAWxcVg" name="actionButton_2" label="do not send message" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" action="CANCEL"/>
       </form>
       <table xmi:id="_WhtmYORvEeuSU8xLq1yYbw" name="Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_FzjxkORwEeuSU8xLq1yYbw" name="message" label="message" iconName="format_size" visible="true" sort="NONE" dataFeature="_fRbIgORvEeuSU8xLq1yYbw"/>
@@ -563,7 +561,7 @@
         <inherited xmi:id="_VK5MAE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_VK7BME7sEeycO-gUAWxcVg" name="createCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createCreature" initializer="false">
-        <input xmi:id="_85-JUE7sEeycO-gUAWxcVg" lower="1" upper="1" target="_NdO1UIpLEey5y6LC5xJDPg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <input xmi:id="_85-JUE7sEeycO-gUAWxcVg" lower="1" upper="1" target="_NdO1UIpLEey5y6LC5xJDPg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
         <inherited xmi:id="_VK8PUE7sEeycO-gUAWxcVg"/>
       </operations>
       <operations xmi:id="_VK9dck7sEeycO-gUAWxcVg" name="punishCreature" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="punishCreature" initializer="false">
@@ -586,12 +584,12 @@
         <inherited xmi:id="_sFJ3gBMcEe2_DOUDKkB20Q"/>
       </operations>
       <operations xmi:id="_WLqaQM_3Ee6fibzd7gNETg" name="bang" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="bang" initializer="false">
-        <faults xmi:id="_zNVgEM__Ee6fibzd7gNETg" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_wQ1h4NbSEe61sPEiAs6Ysw" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <inherited xmi:id="_WLwg4M_3Ee6fibzd7gNETg"/>
       </operations>
       <operations xmi:id="_eVN7UM_3Ee6fibzd7gNETg" name="createChaosForInstance" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createChaosForInstance" initializer="false">
-        <faults xmi:id="_t-bLMM__Ee6fibzd7gNETg" lower="1" upper="1" target="_YsGooM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
-        <faults xmi:id="_wlUU8M__Ee6fibzd7gNETg" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_zhYsoNbSEe61sPEiAs6Ysw" lower="1" upper="1" target="_YsGooM_1Ee6fibzd7gNETg" name="fault" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
+        <faults xmi:id="_0_jTwNbSEe61sPEiAs6Ysw" lower="1" upper="1" target="_btJXwM_1Ee6fibzd7gNETg" name="fault_2" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY"/>
         <input xmi:id="_eVbWsM_3Ee6fibzd7gNETg" lower="0" upper="1" target="_wjq6sM_1Ee6fibzd7gNETg" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
         <output xmi:id="_eVck0M_3Ee6fibzd7gNETg" lower="1" upper="1" target="_BU4OEM_2Ee6fibzd7gNETg" name="output" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" rangeType="ANY"/>
         <inherited xmi:id="_eVV3IM_3Ee6fibzd7gNETg"/>
@@ -645,7 +643,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">

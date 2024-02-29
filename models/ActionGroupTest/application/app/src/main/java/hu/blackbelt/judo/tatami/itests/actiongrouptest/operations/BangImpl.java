@@ -11,8 +11,7 @@ import org.osgi.service.component.annotations.Component;
 @Slf4j
 public class BangImpl implements Bang {
     @Override
-    public void accept(Planet _this)
-            throws DivisionByZeroByThorHammerException {
+    public void accept(Planet _this) throws DivisionByZeroByThorHammerException {
 
         DivisionByZeroByThorHammer msg = DivisionByZeroByThorHammer.builder()
                 .withKickBack("Hit it hard")
