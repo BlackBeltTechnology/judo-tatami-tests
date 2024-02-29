@@ -514,7 +514,7 @@
         </components>
       </form>
       <table xmi:id="_ePdZQE7rEeycO-gUAWxcVg" name="Table" label="Stars" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
-        <columns xsi:type="ui:DataColumn" xmi:id="_Gur5wE7vEeycO-gUAWxcVg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_3ExrINbjEe61sPEiAs6Ysw" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
       </table>
       <view xmi:id="_ePRzEE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_ePkuAE7rEeycO-gUAWxcVg" openInDialog="true">
         <components xsi:type="ui:DataField" xmi:id="_GumaME7vEeycO-gUAWxcVg" name="name" label="Name" iconName="star" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ePkuAE7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
@@ -1033,7 +1033,7 @@
     <view xmi:id="_i4HLEBMaEe2_DOUDKkB20Q" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_WyGnsM8REe6B5cRt1U3gDw" name="BinaryTypeTest">
-    <elements xsi:type="structure:TransferObjectType" xmi:id="_DpoUcM8xEe6U3KSieLrWmg" name="GalaxyDocumentsTransfer" createable="false" updateable="false" deleteable="false">
+    <elements xsi:type="structure:TransferObjectType" xmi:id="_DpoUcM8xEe6U3KSieLrWmg" name="GalaxyDocumentTransfer" createable="false" updateable="false" deleteable="false">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUcc8xEe6U3KSieLrWmg" lower="0" upper="-1" target="_DpoUcM8xEe6U3KSieLrWmg" name="documents" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JwvF8NYeEe61sPEiAs6Ysw" getterExpression="">
         <inherited xmi:id="_DpoUcs8xEe6U3KSieLrWmg"/>
       </relations>
@@ -1080,7 +1080,7 @@
         <inherited xmi:id="_DpoUjs8xEe6U3KSieLrWmg"/>
       </attributes>
       <mapping xmi:id="_DpoUj88xEe6U3KSieLrWmg" target="_DqDLMM8xEe6U3KSieLrWmg"/>
-      <form xmi:id="_DpoUkM8xEe6U3KSieLrWmg" name="GalaxyDocumentsTransfer_Form" label="GalaxyDocumentsTransfer Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
+      <form xmi:id="_DpoUkM8xEe6U3KSieLrWmg" name="GalaxyDocumentTransfer_Form" label="GalaxyDocumentTransfer Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_DpoUkc8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUd88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DpoUks8xEe6U3KSieLrWmg" name="switch" label="Allow Upload" iconName="check_box" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUjc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:Group" xmi:id="_DpoUk88xEe6U3KSieLrWmg" name="group" label="Group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -1107,7 +1107,7 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_DpoUps8xEe6U3KSieLrWmg" name="picture" label="picture" visible="true" sort="NONE" dataFeature="_Dqda6M8xEe6U3KSieLrWmg"/>
         </components>
       </form>
-      <table xmi:id="_DpoUp88xEe6U3KSieLrWmg" name="GalaxyDocumentsTransfer_Table" label="GalaxyDocumentsTransfer Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <table xmi:id="_DpoUp88xEe6U3KSieLrWmg" name="GalaxyDocumentTransfer_Table" label="GalaxyDocumentTransfer Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqM8xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DpoUd88xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqc8xEe6U3KSieLrWmg" name="switch" label="switch" iconName="check_box" visible="true" sort="NONE" dataFeature="_DpoUjc8xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DpoUqs8xEe6U3KSieLrWmg" name="allTypes" label="allTypes" visible="true" sort="NONE" dataFeature="_DpoUdc8xEe6U3KSieLrWmg"/>
@@ -1122,7 +1122,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_DpoUs88xEe6U3KSieLrWmg" name="appAll" label="appAll" visible="true" sort="NONE" dataFeature="_DpoUic8xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DpoUtM8xEe6U3KSieLrWmg" name="jpgAndWord" label="jpgAndWord" visible="true" sort="NONE" dataFeature="_DpoUi88xEe6U3KSieLrWmg"/>
       </table>
-      <view xmi:id="_DpoUtc8xEe6U3KSieLrWmg" name="GalaxyDocumentsTransfer_View_Edit" label="GalaxyDocumentsTransfer View / Edit" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+      <view xmi:id="_DpoUtc8xEe6U3KSieLrWmg" name="GalaxyDocumentTransfer_View_Edit" label="GalaxyDocumentTransfer View / Edit" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:DataField" xmi:id="_DpoUts8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUd88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DpoUt88xEe6U3KSieLrWmg" name="switch" label="Allow Download" iconName="check_box" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DpoUjc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:Group" xmi:id="_DpoUuM8xEe6U3KSieLrWmg" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
@@ -1150,7 +1150,7 @@
         </components>
       </view>
     </elements>
-    <elements xsi:type="structure:EntityType" xmi:id="_DqDLMM8xEe6U3KSieLrWmg" name="GalaxyDocuments" createable="true" updateable="true" deleteable="true">
+    <elements xsi:type="structure:EntityType" xmi:id="_DqDLMM8xEe6U3KSieLrWmg" name="GalaxyDocument" createable="true" updateable="true" deleteable="true">
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DqDLM88xEe6U3KSieLrWmg" lower="0" upper="1" target="_Dqcz0c8xEe6U3KSieLrWmg" name="picture" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_DqDLM88xEe6U3KSieLrWmg" getterExpression="">
         <inherited xmi:id="_DqDLNM8xEe6U3KSieLrWmg"/>
       </relations>
@@ -1197,7 +1197,7 @@
         <inherited xmi:id="_DqDLTs8xEe6U3KSieLrWmg"/>
       </attributes>
       <mapping xmi:id="_DqDLT88xEe6U3KSieLrWmg" target="_DqDLMM8xEe6U3KSieLrWmg"/>
-      <form xmi:id="_DqDLUM8xEe6U3KSieLrWmg" name="GalaxyDocuments_Form" label="GalaxyDocuments Form" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
+      <form xmi:id="_DqDLUM8xEe6U3KSieLrWmg" name="GalaxyDocument_Form" label="GalaxyDocument Form" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false">
         <components xsi:type="ui:DataField" xmi:id="_DqDLUc8xEe6U3KSieLrWmg" name="switch" label="Allow Upload" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLTc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DqDLUs8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLN88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DqDLU88xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLNc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
@@ -1212,13 +1212,13 @@
         <components xsi:type="ui:DataField" xmi:id="_DqDLXM8xEe6U3KSieLrWmg" name="appAll" label="AppAll" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLSc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DqDLXc8xEe6U3KSieLrWmg" name="jpgAndWord" label="JpgAndWord" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLS88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
       </form>
-      <table xmi:id="_DqDLXs8xEe6U3KSieLrWmg" name="GalaxyDocuments_Table" label="GalaxyDocuments Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <table xmi:id="_DqDLXs8xEe6U3KSieLrWmg" name="GalaxyDocument_Table" label="GalaxyDocument Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_DqDLX88xEe6U3KSieLrWmg" name="name" label="name" iconName="format_size" visible="true" sort="NONE" dataFeature="_DqDLN88xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYM8xEe6U3KSieLrWmg" name="appAll" label="appAll" visible="true" sort="NONE" dataFeature="_DqDLSc8xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYc8xEe6U3KSieLrWmg" name="imageJPG" label="imageJPG" visible="true" sort="NONE" dataFeature="_DqDLOc8xEe6U3KSieLrWmg"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_DqDLYs8xEe6U3KSieLrWmg" name="imagePNG" label="imagePNG" visible="true" sort="NONE" dataFeature="_DqDLO88xEe6U3KSieLrWmg"/>
       </table>
-      <view xmi:id="_DqDLY88xEe6U3KSieLrWmg" name="GalaxyDocuments_View_Edit" label="GalaxyDocuments View / Edit" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false" titleFrom="LABEL">
+      <view xmi:id="_DqDLY88xEe6U3KSieLrWmg" name="GalaxyDocument_View_Edit" label="GalaxyDocument View / Edit" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false" titleFrom="LABEL">
         <components xsi:type="ui:DataField" xmi:id="_DqDLZM8xEe6U3KSieLrWmg" name="switch" label="Allow Download" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLTc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DqDLZc8xEe6U3KSieLrWmg" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_DqDLN88xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         <components xsi:type="ui:DataField" xmi:id="_DqDLZs8xEe6U3KSieLrWmg" name="allTypes" label="AllTypes" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_DqDLTc8xEe6U3KSieLrWmg" onBlur="false" dataFeature="_DqDLNc8xEe6U3KSieLrWmg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
@@ -1349,9 +1349,11 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_MyTAYNFmEe634_7DMLLBWQ" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
           </components>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_Rucm0NChEe6s2MvrQlzFKQ" name="stars" label="Stars" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_tkPl0NCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_SphH8NChEe6s2MvrQlzFKQ" name="singleBiggestStar" label="BiggestStar" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_667TENCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_OB_GoNFmEe634_7DMLLBWQ" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_w92wMNbjEe61sPEiAs6Ysw" name="stars" label="Stars" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_tkPl0NCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_w93XQNbjEe61sPEiAs6Ysw" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
         </components>
       </form>
       <table xmi:id="__wFgoNCcEe6s2MvrQlzFKQ" name="StarSystemTransfer_Table" label="StarSystemTransfer Table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
@@ -1366,9 +1368,11 @@
             <columns xsi:type="ui:DataColumn" xmi:id="_Iud-kNFmEe634_7DMLLBWQ" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
           </components>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_zyV_cNCgEe6s2MvrQlzFKQ" name="stars" label="Stars" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_tkPl0NCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_RHTcYNCjEe6s2MvrQlzFKQ" name="singleBiggestStar" label="BiggestStar" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_667TENCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_KIUtcNFmEe634_7DMLLBWQ" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
+        </components>
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_s9HeoNbjEe61sPEiAs6Ysw" name="stars" label="Stars" iconName="table_rows" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_tkPl0NCdEe6s2MvrQlzFKQ" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+          <columns xsi:type="ui:DataColumn" xmi:id="_s9IswNbjEe61sPEiAs6Ysw" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_ePkuAE7rEeycO-gUAWxcVg"/>
         </components>
       </view>
     </elements>
@@ -1525,7 +1529,7 @@
           <components xsi:type="ui:DataField" xmi:id="_IvbdgNGKEe6VerkxrKTO4w" name="mass" label="Mass" iconName="numeric" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3OfTINGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_IvJwsNGKEe6VerkxrKTO4w" name="firstTrip" label="FirstTrip" iconName="calendar-clock" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3OUUANGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_IuzycNGKEe6VerkxrKTO4w" name="name" label="Name" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3OHfsNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
-          <components xsi:type="ui:DataField" xmi:id="_IwUOUNGKEe6VerkxrKTO4w" name="update Crew" label="Allow Update Crew" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3PKokNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
+          <components xsi:type="ui:DataField" xmi:id="_IwUOUNGKEe6VerkxrKTO4w" name="updateCrew" label="Allow Update Crew" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3PKokNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
           <components xsi:type="ui:DataField" xmi:id="_cnNh4NYMEe61sPEiAs6Ysw" name="updateEngine" label="Allow Update Engine" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_zAYyENYGEe61sPEiAs6Ysw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT"/>
         </components>
         <components xsi:type="ui:Group" xmi:id="_rBhNsNGKEe6VerkxrKTO4w" name="relations" label="Relations" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
