@@ -20,8 +20,6 @@ public class CreateStaticChaos implements hu.blackbelt.judo.tatami.itests.action
             StackOverflowInBigBangException,
             DivisionByZeroByThorHammerException {
 
-        log.info("Calling op");
-
         if (input.getPerform() == null) {
             return Entropy.builder()
                     .withOhh("Test")

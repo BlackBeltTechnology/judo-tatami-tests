@@ -20,8 +20,6 @@ public class CreateChaosForInstanceImpl implements CreateChaosForInstance {
 
     public Entropy apply(Planet _this, MagicWand input) throws StackOverflowInBigBangException, DivisionByZeroByThorHammerException {
 
-        log.info("Calling op");
-
         if (input.getPerform() == null) {
             return Entropy.builder()
                     .withOhh("Test")
