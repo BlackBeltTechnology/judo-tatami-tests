@@ -1,0 +1,31 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest.view.planet;
+
+/**
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from BangCustomImplementation.java.default to BangCustomImplementation.java
+ *  2. Implement method
+ *  3. To ignore the generation of BangCustomImplementation.java.default file, put it to .generator-ignore file
+ *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.Bang.class)
+public class BangCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.Bang {
+
+    @Override
+    public void accept(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.planet.Planet _this) throws hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.divisionbyzerobythorhammer.DivisionByZeroByThorHammerException {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest.view.planet.BangExchangeFunctionsComponent");
+    }
+
+}

@@ -1,0 +1,43 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest._default_transferobjecttypes.planet;
+
+/**
+ * 
+ * 
+ * if (this.habitable) {
+ * 	var ActionGroupTest::Creature newCreature = 
+ * 		new ActionGroupTest::Creature(name = input.name, id = input.id, planet = this, punished = 0, rewarded = 0, signs = 0);
+ * 	this.creatures += newCreature;
+ * 	var ActionGroupTest::types::Integer signs = 0;
+ * 	for (sign in input.signs) {
+ * 		(mutable sign).creatures += newCreature;
+ * 	}
+ * 	newCreature.signs = signs;
+ * }
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from CreateCreatureCustomImplementation.java.default to CreateCreatureCustomImplementation.java
+ *  2. Implement method
+ *  3. To ignore the generation of CreateCreatureCustomImplementation.java.default file, put it to .generator-ignore file
+ *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.planet.CreateCreature.class)
+public class CreateCreatureCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.planet.CreateCreature {
+
+    @Override
+    public void accept(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest._default_transferobjecttypes.planet.Planet _this, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.creaturetemplate.CreatureTemplate input)  {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest._default_transferobjecttypes.planet.CreateCreatureExchangeFunctionsComponent");
+    }
+
+}
