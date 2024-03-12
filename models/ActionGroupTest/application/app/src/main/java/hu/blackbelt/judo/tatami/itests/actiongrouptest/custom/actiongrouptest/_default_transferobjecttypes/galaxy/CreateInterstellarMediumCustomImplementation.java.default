@@ -1,0 +1,35 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest._default_transferobjecttypes.galaxy;
+
+/**
+ * 
+ * 
+ * var ActionGroupTest::Matter matter = new ActionGroupTest::Matter(mass = input.mass, type = ActionGroupTest::types::MatterType#interstellarMedium, shortNote = input.shortNote);
+ * this.matter += matter;
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from CreateInterstellarMediumCustomImplementation.java.default to CreateInterstellarMediumCustomImplementation.java
+ *  2. Implement method
+ *  3. To ignore the generation of CreateInterstellarMediumCustomImplementation.java.default file, put it to .generator-ignore file
+ *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.galaxy.CreateInterstellarMedium.class)
+public class CreateInterstellarMediumCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.galaxy.CreateInterstellarMedium {
+
+    @Override
+    public void accept(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest._default_transferobjecttypes.galaxy.Galaxy _this, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.mattercreator.MatterCreator input)  {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest._default_transferobjecttypes.galaxy.CreateInterstellarMediumExchangeFunctionsComponent");
+    }
+
+}
