@@ -31,7 +31,7 @@ docker load --input /tmp/judo-$VERSION.tar
 docker run --restart=always \
         -d --name $INSTANCE_NAME \
         -p 8181:8181 \
-        -e "EXTRA_JAVA_OPTS=-Xms2048m -Xmx2048m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -javaagent:/opt/elastic-apm-agent-1.46.0.jar"
+        -e "EXTRA_JAVA_OPTS=-Xms2048m -Xmx2048m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -javaagent:/opt/elastic-apm-agent-1.46.0.jar" \
         -e JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=$AUTH_SERVER \
         -e JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY=SAME_EMAIL \
         -e JUDO_PLATFORM_FILESTORE=filesystem \
