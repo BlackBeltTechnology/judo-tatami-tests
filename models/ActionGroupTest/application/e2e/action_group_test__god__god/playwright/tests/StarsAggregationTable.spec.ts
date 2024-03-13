@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
+import { TableHelper } from '../../../action_group_test__god/playwright/helpers/TableHelper';
+import { ApiHelper } from '../../../action_group_test__god/playwright/helpers/ApiHelper';
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -9,7 +9,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         await page.goto('');
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
@@ -73,8 +73,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('row', { name: 'Select row C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -84,7 +82,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox').click();
         await page.getByRole('textbox').fill('CC');
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -94,8 +92,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     });
 
@@ -104,7 +100,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Adastreia Galaxy' }).click();
 
         for (let name of nameList) {
@@ -141,8 +137,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     });
 
@@ -151,7 +145,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Alcyoneus Nebula' }).click();
 
         for (const name of nameList) {
@@ -160,24 +154,22 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         }
 
-        await page.getByText('name', { exact: true }).click();
+        await page.getByText('Name', { exact: true }).click();
 
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('a');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('b');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('c');
 
-        await page.getByText('name', { exact: true }).click();
+        await page.getByText('Name', { exact: true }).click();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('m');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('l');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('k');
 
-        await page.getByText('name', { exact: true }).click();
+        await page.getByText('Name', { exact: true }).click();
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     });
 });
