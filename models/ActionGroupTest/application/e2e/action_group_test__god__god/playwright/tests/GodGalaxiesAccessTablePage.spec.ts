@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
+import { TableHelper } from '../../../action_group_test__god/playwright/helpers/TableHelper';
+import { ApiHelper } from '../../../action_group_test__god/playwright/helpers/ApiHelper';
 
 
 test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
@@ -11,7 +11,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
     test('Loads data on Acces Table', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(25)
 
@@ -51,7 +51,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
     test('String filters (eq, neq, like, matches) on Galaxies Access Table Page', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menuitem', { name: 'Name' }).click();
@@ -209,7 +209,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
     test('Number filters (eq, lt, gt, le, ge) on Galaxies Access Table Page', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Magnitude').click();
@@ -298,7 +298,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     test('Sort on Galaxies Access Table Page', async ({ page }) => {
         await page.goto('');
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await apiHelper.triggerAndWait(page, page.getByLabel("name"));
         // TODO https://blackbelt.atlassian.net/browse/JNG-5451
         await page.waitForTimeout(500);
