@@ -302,7 +302,6 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
-        //await page.getByRole('button', { name: '󰻉 Matter' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('mass').click();

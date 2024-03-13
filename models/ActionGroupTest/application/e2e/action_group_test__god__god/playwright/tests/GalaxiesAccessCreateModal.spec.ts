@@ -96,7 +96,6 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('AAAA');
-        //await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
         await expect(page.getByRole('grid')).toContainText('AAA');
         await expect(page.getByRole('grid')).toContainText('AAAA');
