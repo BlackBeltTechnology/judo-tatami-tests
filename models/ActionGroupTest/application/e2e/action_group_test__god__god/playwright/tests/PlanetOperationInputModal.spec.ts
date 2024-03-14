@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { TableHelper } from '..//helpers/TableHelper';
+import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Operation Input Modal', async () => {

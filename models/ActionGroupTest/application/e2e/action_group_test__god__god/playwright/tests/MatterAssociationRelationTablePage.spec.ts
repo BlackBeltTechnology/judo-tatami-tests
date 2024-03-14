@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { TableHelper } from '..//helpers/TableHelper';
+import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Test List Association Relation Table Page', () => {
