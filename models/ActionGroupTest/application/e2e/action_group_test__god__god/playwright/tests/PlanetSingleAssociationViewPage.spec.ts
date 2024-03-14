@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
+import { TableHelper } from '..//helpers/TableHelper';
 
 test.describe('Test Single Association View Page', () => {
     const tableHelper: TableHelper = new TableHelper();

@@ -8,9 +8,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
     const apiHelper : ApiHelper = new ApiHelper();
     test.describe.configure({ mode: 'serial' });
 
-    test('Create an instance (BoxManyRelations)', async ({ page }) => {
-        await page.goto('http://localhost:8181/DebateTest/Actor/');
-        await page.goto('http://localhost:8181/DebateTest/Actor/');
+    test('Test Create, Update, Delete on recursive derived aggregation relations', async ({ page }) => {
+        await page.goto('');
         await page.getByRole('button', { name: 'DebateTO' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Title *').fill('Debate');
@@ -20,7 +19,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('cell', { name: 'Debate' }).click();
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill('Pro');
-        await page.locator('[id="Actor\\/\\(esm\\/_V3j9SIj3Ee2u0fVmwtP5bA\\)\\/GroupVisualElement"] > div:nth-child(2) > .MuiFormControl-root > .MuiInputBase-root').click();
+        await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill('Pro');
@@ -28,7 +27,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('textbox', { name: 'Description' }).fill('Test');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.locator('[id="Actor\\/\\(esm\\/_V3j9SIj3Ee2u0fVmwtP5bA\\)\\/GroupVisualElement"] > div:nth-child(2) > .MuiFormControl-root > .MuiInputBase-root').click();
+        await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Title' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill('Con');
@@ -60,7 +59,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill('Con2');
-        await page.locator('[id="Actor\\/\\(esm\\/_V3j9SIj3Ee2u0fVmwtP5bA\\)\\/GroupVisualElement"] > div:nth-child(2) > .MuiFormControl-root > .MuiInputBase-root').click();
+        await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill('Test Con2');
