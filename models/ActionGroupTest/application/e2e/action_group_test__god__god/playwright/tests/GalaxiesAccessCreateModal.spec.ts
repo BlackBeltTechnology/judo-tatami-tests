@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
-import { Galaxy } from '../../../frontend-react/action_group_test__god/src/services/data-api/model/Galaxy';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
