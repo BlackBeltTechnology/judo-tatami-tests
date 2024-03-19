@@ -7,6 +7,7 @@ export VERSION=$2
 export USER_NAME=$3
 export USER_PASSWORD=$4
 export JUDO_TEST_SIGNER_SECRET=$5
+export JUDO_TEST_APM_SECRET_TOKEN=$6
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 
 if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
