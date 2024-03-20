@@ -42,7 +42,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Name' }).press('Enter');
       await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
       await page.getByText('Milky Way').click();
-      await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+      await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Matter 󰁔' }), /.*list$/);
       await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'mass' }));
       // TODO https://blackbelt.atlassian.net/browse/JNG-5451
       await page.waitForTimeout(500);
