@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
+import { TableHelper } from '../../../action_group_test__god/playwright/helpers/TableHelper';
+import { ApiHelper } from '../../../action_group_test__god/playwright/helpers/ApiHelper';
 
 
 test.describe('Single Aggregation Relation View Page', () => {
@@ -9,7 +9,7 @@ test.describe('Single Aggregation Relation View Page', () => {
 
     test('Editing primitive values update the values on the screen after saving them', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByText('Aristaeus Cloud').click();
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Walter Lewin' }).click();
