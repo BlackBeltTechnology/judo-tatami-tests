@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
-import { TableHelper } from '../../../action_group_test__god/playwright/helpers/TableHelper';
-import { ApiHelper } from '../../../action_group_test__god/playwright/helpers/ApiHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
