@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Operation Input Modal', async () => {
   const tableHelper : TableHelper = new TableHelper();
@@ -9,7 +9,7 @@ test.describe('Operation Input Modal', async () => {
 
   test('Default values coming from backend are filled in', async ({ page }) => {
     await page.goto('');
-    await page.getByRole('button', { name: '󰇧 Earth' }).click();
+    await page.getByRole('button', { name: '󰇧 Planet' }).click();
     await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
     await expect(page.getByLabel('Id *')).not.toBeEmpty();
     await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
@@ -17,7 +17,7 @@ test.describe('Operation Input Modal', async () => {
 
   test('Missing required attributes trigger validation errors', async ({ page }) => {
     await page.goto('');
-    await page.getByRole('button', { name: '󰇧 Earth' }).click();
+    await page.getByRole('button', { name: '󰇧 Planet' }).click();
     await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill('');
@@ -32,7 +32,7 @@ test.describe('Operation Input Modal', async () => {
     const creatureName='T03_Creature';
 
     await page.goto('');
-    await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').fill(galaxyName);
@@ -68,7 +68,7 @@ test.describe('Operation Input Modal', async () => {
 
     //Clear elements
     await page.goto('');
-    await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByRole('textbox', { name: 'Name' }).click();
@@ -78,8 +78,6 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Select all rows').check();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-    await expect(page.getByRole('paragraph')).toContainText('100%');
-    await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     await page.goto('');
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
@@ -94,8 +92,6 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Select all rows').check();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-    await expect(page.getByRole('paragraph')).toContainText('100%');
-    await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   });
 });

@@ -9,7 +9,7 @@ test.describe('Single Aggregation Relation View Page', () => {
 
     test('Editing primitive values update the values on the screen after saving them', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByText('Aristaeus Cloud').click();
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Walter Lewin' }).click();
