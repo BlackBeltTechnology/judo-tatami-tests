@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
-import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -9,7 +9,7 @@ test.describe('Galaxies Access View Page', () => {
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
 
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name *').click();
@@ -32,7 +32,7 @@ test.describe('Galaxies Access View Page', () => {
 
     const tearDownTest = async (page: Page, galaxyName: string): Promise<void> => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
@@ -43,12 +43,10 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
@@ -61,7 +59,7 @@ test.describe('Galaxies Access View Page', () => {
         await prepareTest(page, galaxyName);
         
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
@@ -79,7 +77,7 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin...');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
@@ -93,7 +91,7 @@ test.describe('Galaxies Access View Page', () => {
         await prepareTest(page, galaxyName);
 
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
@@ -126,12 +124,12 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin...');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
 
-        await page.getByRole('button', { name: '󰻉 Matter' }).click();
+        await page.getByRole('button', { name: '󰗣 Matters' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('mass').click();
@@ -143,7 +141,6 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await tearDownTest(page, galaxyName);
     });
@@ -153,7 +150,7 @@ test.describe('Galaxies Access View Page', () => {
         await prepareTest(page, galaxyName);
 
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
@@ -183,7 +180,7 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin of');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
 
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
@@ -194,7 +191,7 @@ test.describe('Galaxies Access View Page', () => {
 
     test('Derived primitives cannot be set', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰇧 Earth' }).click();
+        await page.getByRole('button', { name: '󰇧 Planet' }).click();
         await expect(page.locator('label').filter({ hasText: 'Habitable' })).toBeVisible();
         await expect(page.locator('label').filter({ hasText: 'Inhabited' })).toBeVisible();
         await expect(page.locator('label').filter({ hasText: 'Peaceful' })).toBeVisible();
@@ -206,7 +203,7 @@ test.describe('Galaxies Access View Page', () => {
 
     test('Removing required primitive value in edit mode triggers validation error when submitting the form', async ({ page }) => {
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Antennae Galaxies' }).click();
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('');
