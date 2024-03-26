@@ -7,6 +7,7 @@ export VERSION=$2
 export USER_NAME=$3
 export USER_PASSWORD=$4
 export JUDO_TEST_SIGNER_SECRET=$5
+export JUDO_TEST_APM_SECRET_TOKEN=$6
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 
 if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
@@ -31,9 +32,17 @@ docker load --input /tmp/judo-$VERSION.tar
 docker run --restart=always \
         -d --name $INSTANCE_NAME \
         -p 8181:8181 \
+        -v /opt/apm:/apm \
+        -e "EXTRA_JAVA_OPTS=-Xms2048m -Xmx2048m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -javaagent:/apm/elastic-apm-agent-1.46.0.jar" \
         -e JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=$AUTH_SERVER \
         -e JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY=SAME_EMAIL \
         -e JUDO_PLATFORM_FILESTORE=filesystem \
         -e JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET=$JUDO_TEST_SIGNER_SECRET \
+        -e ELASTIC_APM_SERVICE_NAME=judo-tatami-tests \
+        -e ELASTIC_APM_SERVER_URL=https://apm.elk.elastic.judo.technology \
+        -e ELASTIC_APM_SECRET_TOKEN=$JUDO_TEST_APM_SECRET_TOKEN \
+        -e ELASTIC_APM_ENVIRONMENT=development \
+        -e ELASTIC_APM_LOG_SENDING=true \
+        -e ELASTIC_APM_APPLICATION_PACKAGES=hu.blackbelt \
         hu.blackbelt.judo.tatami.itests \
         --entrypoint "/tatami-tests/bin/karaf run clean"

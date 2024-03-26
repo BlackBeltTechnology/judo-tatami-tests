@@ -1,7 +1,7 @@
 models:
   - name: ActionGroupTest
     actors:
-      - name: ActionGroupTest::God
+      - name: ActionGroupTest::God::God
     playwrightTest: true
 
   - name: ApplicationSelectionTest
@@ -21,6 +21,7 @@ models:
       - name: CRUDActionsTest::actors::Actor
       - name: CRUDActionsTest::actors::collections::CollectionDashboardActor
       - name: CRUDActionsTest::actors::singles::SingleDashboardActor
+    playwrightTest: true
 
   - name: OperationParametersTest
     actors:
@@ -34,10 +35,12 @@ models:
   - name: RelationTest
     actors:
       - name: RelationTest::Actor
+    playwrightTest: true
 
   - name: DebateTest
     actors:
       - name: DebateTest::Actor
+    playwrightTest: true
 
   - name: NumberIdentifierAttribute
     actors:

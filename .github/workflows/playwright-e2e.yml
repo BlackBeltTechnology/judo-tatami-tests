@@ -24,15 +24,75 @@ jobs:
 
       - name: Install dependencies for ActionGroupTest
         run: npm install -g pnpm && pnpm install
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: Install Playwright Browsers for ActionGroupTest
         run: pnpm exec playwright install --with-deps
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: Run Playwright tests on ActionGroupTest
         run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god/playwright
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+
+      - name: Install dependencies for CRUDActionsTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+
+      - name: Install Playwright Browsers for CRUDActionsTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+
+      - name: Run Playwright tests on CRUDActionsTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+
+      - name: Install dependencies for RelationTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+
+      - name: Install Playwright Browsers for RelationTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+
+      - name: Run Playwright tests on RelationTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+
+      - name: Install dependencies for OperationFaultTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/OperationFaultTest/application/e2e/operation_fault_test__actor/playwright
+
+      - name: Install Playwright Browsers for OperationFaultTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/OperationFaultTest/application/e2e/operation_fault_test__actor/playwright
+
+      - name: Run Playwright tests on OperationFaultTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/OperationFaultTest/application/e2e/operation_fault_test__actor/playwright
+
+      - name: Install dependencies for DebateTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+
+      - name: Install Playwright Browsers for DebateTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+
+      - name: Run Playwright tests on DebateTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+        
+      - name: Install dependencies for IdentifierAttributeTest
+        run: npm install -g pnpm && pnpm install
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
+
+      - name: Install Playwright Browsers for IdentifierAttributeTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
+
+      - name: Run Playwright tests on IdentifierAttributeTest
+        run: export APP_URL='https://tatami-tests.judo.technology' && pnpm exec playwright test
+        working-directory: ./models/IdentifierAttributeTest/application/e2e/identifier_attribute_test__actor/playwright
 
 #      - name: Upload reports
 #        uses: actions/upload-artifact@v3

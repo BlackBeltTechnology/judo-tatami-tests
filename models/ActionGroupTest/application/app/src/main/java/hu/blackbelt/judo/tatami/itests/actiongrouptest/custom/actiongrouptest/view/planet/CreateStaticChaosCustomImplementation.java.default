@@ -1,0 +1,31 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest.view.planet;
+
+/**
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from CreateStaticChaosCustomImplementation.java.default to CreateStaticChaosCustomImplementation.java
+ *  2. Implement method
+ *  3. To ignore the generation of CreateStaticChaosCustomImplementation.java.default file, put it to .generator-ignore file
+ *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.CreateStaticChaos.class)
+public class CreateStaticChaosCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.CreateStaticChaos {
+
+    @Override
+    public hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.entropy.Entropy apply(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.magicwand.MagicWand input) throws hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.stackoverflowinbigbang.StackOverflowInBigBangException, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.divisionbyzerobythorhammer.DivisionByZeroByThorHammerException {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest.view.planet.CreateStaticChaosExchangeFunctionsComponent");
+    }
+
+}
