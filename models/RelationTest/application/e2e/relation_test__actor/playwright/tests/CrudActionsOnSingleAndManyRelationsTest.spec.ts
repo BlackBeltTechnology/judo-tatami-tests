@@ -421,8 +421,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue('TransferESingleUpdate');
         await page.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰆴 Delete element' }), /.*get$/);
+        await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByLabel('SingleAggregationComposition')).toBeEmpty();
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Field' }).fill('TransferESingle');
