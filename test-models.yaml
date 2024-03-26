@@ -34,6 +34,7 @@ models:
       - name: CRUDActionsTest::actors::Actor
       - name: CRUDActionsTest::actors::collections::CollectionDashboardActor
       - name: CRUDActionsTest::actors::singles::SingleDashboardActor
+    playwrightTest: true
 
   - name: OperationParametersTest
     actors:
@@ -59,11 +60,13 @@ models:
   - name: RelationTest
     actors:
       - name: RelationTest::Actor
+    playwrightTest: true
 
   - name: OperationFaultTest
     actors:
       - name: OperationFaultTest::Actor
     skipGitIgnore: true
+    playwrightTest: true
 
   - name: SmallTablesTest
     actors:
@@ -77,6 +80,7 @@ models:
   - name: DebateTest
     actors:
       - name: DebateTest::Actor
+    playwrightTest: true
 
   - name: EntitiesOnFrontend
     actors:

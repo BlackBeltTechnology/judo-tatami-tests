@@ -1,0 +1,76 @@
+import { test, expect } from '@playwright/test';
+import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
+
+test.describe('Operation Input Modal', async () => {
+  const tableHelper : TableHelper = new TableHelper();
+  const apiHelper : ApiHelper = new ApiHelper();
+
+  test('Test operation faults', async ({ page }) => {
+    await page.goto('');
+
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰵲 Galaxies' }), /.*list$/);
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await page.getByLabel('Name *').fill('AAA');
+    await page.getByLabel('Constellation *').click();
+    await page.getByLabel('Constellation *').fill('asd');
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'AAA' }), /.*get$/);
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await page.getByRole('textbox', { name: 'Name' }).fill('star');
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'star' }), /.*get$/);
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await page.getByRole('textbox').fill('planet');
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'planet' }), /.*get$/);
+    await page.getByRole('button', { name: '󰖕 Create Life' }).click();
+    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
+    await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
+    await page.getByText('Bang').click();
+    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('listitem')).toContainText('kickBack: Hit it hard');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByText('CreateChaosForInstance'), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰉁 Submit' }), /.*createChaosForInstance$/);
+    await expect(page.getByRole('paragraph')).toContainText('Missing required attribute.');
+    await page.getByLabel('Perform *').click();
+    await page.getByRole('option', { name: 'StackOverflowInBingBang' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰉁 Submit' }), /.*createChaosForInstance$/);
+    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('list')).toContainText('gameOfLifeMessage: Test');
+    await expect(page.getByRole('list')).toContainText('godExists: false');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByLabel('Perform *').click();
+    await page.getByRole('option', { name: 'DivisionByZeroByThorHammer' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰉁 Submit' }), /.*createChaosForInstance$/);
+    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('listitem')).toContainText('kickBack: Test');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByRole('button', { name: '󰁍 Back' }).click();
+    await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByText('CreateStaticChaos'), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰔎 Submit' }), /.*createStaticChaos$/);
+    await expect(page.getByRole('paragraph')).toContainText('Missing required attribute.');
+    await page.getByLabel('Perform *').click();
+    await page.getByRole('option', { name: 'StackOverflowInBingBang' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰔎 Submit' }), /.*createStaticChaos$/);
+    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('list')).toContainText('gameOfLifeMessage: Test');
+    await expect(page.getByRole('list')).toContainText('godExists: false');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByLabel('Perform *').click();
+    await page.getByRole('option', { name: 'DivisionByZeroByThorHammer' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰔎 Submit' }), /.*createStaticChaos$/);
+    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('listitem')).toContainText('kickBack: Test');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByRole('button', { name: '󰁍 Back' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+    await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+    await page.getByRole('button', { name: 'Yes' }).click();
+  });
+
+});
