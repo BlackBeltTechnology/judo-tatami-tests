@@ -7,6 +7,7 @@ export VERSION=$2
 export USER_NAME=$3
 export USER_PASSWORD=$4
 export JUDO_TEST_SIGNER_SECRET=$5
+export JUDO_TEST_APM_SECRET_TOKEN=$6
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 
 if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
@@ -38,7 +39,8 @@ docker run --restart=always \
         -e JUDO_PLATFORM_FILESTORE=filesystem \
         -e JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET=$JUDO_TEST_SIGNER_SECRET \
         -e ELASTIC_APM_SERVICE_NAME=judo-tatami-tests \
-        -e ELASTIC_APM_SERVER_URL=https://1da48833704b4a0ca237ceda70644081.apm.europe-west3.gcp.cloud.es.io/ \
+        -e ELASTIC_APM_SERVER_URL=https://apm.elk.elastic.judo.technology \
+        -e ELASTIC_APM_SECRET_TOKEN=$JUDO_TEST_APM_SECRET_TOKEN \
         -e ELASTIC_APM_ENVIRONMENT=development \
         -e ELASTIC_APM_LOG_SENDING=true \
         -e ELASTIC_APM_APPLICATION_PACKAGES=hu.blackbelt \

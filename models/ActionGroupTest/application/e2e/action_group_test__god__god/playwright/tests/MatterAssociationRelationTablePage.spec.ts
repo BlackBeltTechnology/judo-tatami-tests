@@ -8,7 +8,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     test('Open matters view and loads data', async ({ page }) => {
       await page.goto('');
-      await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+      await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
       await page.getByRole('button', { name: '󰈲 Filter' }).click();
       await page.getByRole('button', { name: 'Add new filter' }).click();
       await page.getByRole('menu').getByText('Name').click();
@@ -33,7 +33,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     test('Test sort matters', async ({ page }) => {
       await page.goto('');
-      await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+      await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
       await page.getByRole('button', { name: '󰈲 Filter' }).click();
       await page.getByRole('button', { name: 'Add new filter' }).click();
       await page.getByRole('menu').getByText('Name').click();
@@ -42,7 +42,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Name' }).press('Enter');
       await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
       await page.getByText('Milky Way').click();
-      await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+      await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Matter 󰁔' }), /.*list$/);
       await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'mass' }));
       // TODO https://blackbelt.atlassian.net/browse/JNG-5451
       await page.waitForTimeout(500);
@@ -71,7 +71,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     test('Filter matters', async ({ page }) => {
       await page.goto('');
-      await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+      await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
       await page.getByRole('button', { name: '󰈲 Filter' }).click();
       await page.getByRole('button', { name: 'Add new filter' }).click();
       await page.getByRole('menu').getByText('Name').click();
@@ -125,7 +125,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
       await expect(tableHelper.getRows(page)).toHaveCount(2);
       await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
-      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('123');
+      await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toHaveText('123')
       await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "type")).toContainText('intergalacticDust');
       await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "mass")).toHaveText('85');
 
@@ -200,11 +200,11 @@ test.describe('Test List Association Relation Table Page', () => {
 
 
         await page.goto('');
-        await page.getByRole('button', { name: '󰻉 Matter' }).click();
+        await page.getByRole('button', { name: '󰗣 Matters' }).click();
         
 
         await page.goto('');
-        await page.getByRole('button', { name: '󰝵 Galaxies' }).click();
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('cell', { name: 'Apus Euthenia' }).click();
 
         await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
@@ -241,8 +241,6 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('row', { name: 'Select row dark' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toHaveText('interstellarMedium');
@@ -266,8 +264,6 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
@@ -306,7 +302,6 @@ test.describe('Test List Association Relation Table Page', () => {
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "type")).toHaveText('intergalacticDust');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "mass")).toHaveText('531');
 
-        await page.getByRole('button', { name: '󰻉 Matter' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('mass').click();
@@ -328,8 +323,6 @@ test.describe('Test List Association Relation Table Page', () => {
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-            await expect(page.getByRole('paragraph')).toContainText('100%');
-        await page.getByRole('button', { name: 'Close', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
 
