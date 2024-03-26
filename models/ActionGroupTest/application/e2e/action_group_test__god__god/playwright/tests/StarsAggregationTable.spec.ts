@@ -1,4 +1,5 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 
@@ -6,17 +7,37 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
+    const GALAXY_NAME_0 = '0_TEST_' + faker.string.alpha(10);
+    const GALAXY_NAME_1 = '0_TEST_' + faker.string.alpha(10);
+    const GALAXY_NAME_2 = '0_TEST_' + faker.string.alpha(10);
+
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         await page.goto('');
+
+        // Create test galaxy
+
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(GALAXY_NAME_0);
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill(GALAXY_NAME_0 + '-Cons');
+        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
+
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+
+        // Work with galaxy
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         await page.getByRole('button', { name: '󰈲 Filter' }).click();
         await page.getByRole('button', { name: 'Add new filter' }).click();
         await page.getByRole('menu').getByText('Name').click();
         await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('Acallaris');
+        await page.getByRole('textbox', { name: 'Name' }).fill(GALAXY_NAME_0);
         await page.getByRole('button', { name: 'Apply (1)' }).click();
-        await page.getByRole('cell', { name: 'Acallaris' }).click();
+        await page.getByRole('cell', { name: GALAXY_NAME_0, exact: true }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
@@ -86,7 +107,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('CC');
+        await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText('CC');
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         await page.getByLabel('Select all rows').check();
@@ -98,10 +119,26 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     test('Paging Aggregation Table', async ({ page }) => {
         await page.goto('');
 
+        // Create test galaxy
+
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(GALAXY_NAME_1);
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill(GALAXY_NAME_1 + '-Cons');
+        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
+
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+
+        // Work with galaxy
+
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('cell', { name: 'Adastreia Galaxy' }).click();
+        await page.getByRole('cell', { name: GALAXY_NAME_1, exact: true }).click();
 
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -143,10 +180,26 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     test('Sorting on Aggregation Table', async ({ page }) => {
         await page.goto('');
 
+        // Create test galaxy
+
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(GALAXY_NAME_2);
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill(GALAXY_NAME_2 + '-Cons');
+        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
+
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+
+        // Work with galaxy
+
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('cell', { name: 'Alcyoneus Nebula' }).click();
+        await page.getByRole('cell', { name: GALAXY_NAME_2, exact: true }).click();
 
         for (const name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
