@@ -21,9 +21,9 @@ export async function clearFilters(page: Page) {
     }
 }
 
-export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper, filtersPresent: number) {
+export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper, filtersPresent: number, doWait?: boolean) {
     await openFilter(page, true, filtersPresent);
-    await applyFilters(page, apiHelper, 0);
+    await applyFilters(page, apiHelper, 0, doWait);
 }
 
 export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric', nth?: number) {
@@ -57,17 +57,20 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
     }
 }
 
-export async function applyFilters(page: Page, apiHelper: ApiHelper, count: number) {
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: `Apply (${count})` }), /.*(list|range)$/);
-    // await page.getByRole('button', { name: `Apply (${count})` }).click();
+export async function applyFilters(page: Page, apiHelper: ApiHelper, count: number, doWait = true) {
+    if (doWait) {
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: `Apply (${count})` }), /.*(list|range)$/);
+    } else {
+        await page.getByRole('button', { name: `Apply (${count})` }).click();
+    }
 }
 
-export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[]) {
+export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[], doWait?: boolean) {
     await openFilter(page, true);
     for (const filter of filters) {
         await addFilter(page, filter.attributeName, filter.startOption, filter.option, filter.value, filter.type, filter.nth);
     }
-    await applyFilters(page, apiHelper, filters.length);
+    await applyFilters(page, apiHelper, filters.length, doWait);
 }
 
 export async function assertRows(tableHelper: TableHelper, page: Page, rows: Array<CellAssertData[]>) {

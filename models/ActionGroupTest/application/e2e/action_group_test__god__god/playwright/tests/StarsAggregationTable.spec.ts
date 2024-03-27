@@ -34,7 +34,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_0, type: 'text' },
-        ]);
+        ], false);
 
         await page.getByRole('cell', { name: GALAXY_NAME_0, exact: true }).click();
 
@@ -70,16 +70,18 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
         ]);
 
+        // do not wait a backend call, table is eager
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'A1', type: 'text' },
-        ]);
+        ], false);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
         ]);
 
-        await openClearAndApplyFilters(page, apiHelper, 1);
+        // do not wait a backend call, table is eager
+        await openClearAndApplyFilters(page, apiHelper, 1, false);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
