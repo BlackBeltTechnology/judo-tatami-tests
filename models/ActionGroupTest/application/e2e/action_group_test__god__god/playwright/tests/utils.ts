@@ -2,13 +2,13 @@ import { expect, Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
 
-export const TEST_DATA_PREFIX = '0_TEST_';
+export const TEST_DATA_PREFIX = 'X_TEST_';
 export function formatNumber(input: number | string): string {
     return new Intl.NumberFormat('en-US').format(typeof input === 'string' ? Number(input) : input);
 }
 
-export async function openFilter(page: Page, clear?: boolean) {
-    await page.getByRole('button', { name: '󰈲 Filter' }).click();
+export async function openFilter(page: Page, clear?: boolean, number?: number) {
+    await page.getByRole('button', { name: number ? `󰈲 Filter (${number})` : '󰈲 Filter' }).click();
     if (clear) {
         await clearFilters(page);
     }
@@ -22,7 +22,7 @@ export async function clearFilters(page: Page) {
 }
 
 export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper, filtersPresent: number) {
-    await openFilter(page, true);
+    await openFilter(page, true, filtersPresent);
     await applyFilters(page, apiHelper, 0);
 }
 

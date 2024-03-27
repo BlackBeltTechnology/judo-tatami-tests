@@ -2,14 +2,15 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { TEST_DATA_PREFIX } from './utils';
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    const GALAXY_NAME_0 = '0_TEST_' + faker.string.alpha(10);
-    const GALAXY_NAME_1 = '0_TEST_' + faker.string.alpha(10);
-    const GALAXY_NAME_2 = '0_TEST_' + faker.string.alpha(10);
+    const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         await page.goto('');

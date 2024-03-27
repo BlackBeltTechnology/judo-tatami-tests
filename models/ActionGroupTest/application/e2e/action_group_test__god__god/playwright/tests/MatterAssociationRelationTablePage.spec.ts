@@ -2,13 +2,13 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, formatNumber, openAddAndApplyFilters } from './utils';
+import { assertRows, formatNumber, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
   const apiHelper : ApiHelper = new ApiHelper();
 
-  const GALAXY_NAME_0 = '0_TEST_' + faker.string.alpha(10);
+  const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
   const GALAXY_MAGNITUDE_0 = faker.number.int({ min: 1, max: 500 });
   const MASS_0 = faker.number.int({ min: 10, max: 15000 });
   const MASS_1 = MASS_0 + 1;
