@@ -1,4 +1,4 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
@@ -23,6 +23,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
 
     await page.getByText('Milky Way').click();
+
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -43,12 +44,10 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await page.getByText('Milky Way').click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Matter 󰁔' }), /.*list$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Matter 󰁔' }), /.*list$/);
 
     // Sort by mass ascending
     await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'mass' }));
-    // TODO https://blackbelt.atlassian.net/browse/JNG-5451
-    await page.waitForTimeout(500);
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
@@ -59,8 +58,6 @@ test.describe('Test List Association Relation Table Page', () => {
 
     // Sort by mass descending
     await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'mass' }));
-    // TODO https://blackbelt.atlassian.net/browse/JNG-5451
-    await page.waitForTimeout(500);
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
@@ -211,19 +208,22 @@ test.describe('Test List Association Relation Table Page', () => {
 
     // Create test galaxy
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
 
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').click();
     await page.getByLabel('Name *').fill(GALAXY_NAME_0);
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill(GALAXY_NAME_0 + '-Cons');
     await page.getByRole('textbox', { name: 'Magnitude' }).click();
     await page.getByRole('textbox', { name: 'Magnitude' }).fill(GALAXY_MAGNITUDE_0.toString());
-
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
     // Navigate to Galaxy
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_0, type: 'text' },
+    ]);
+
     await page.getByRole('cell', { name: GALAXY_NAME_0, exact: true }).click();
 
     // Create 3 different types of matter

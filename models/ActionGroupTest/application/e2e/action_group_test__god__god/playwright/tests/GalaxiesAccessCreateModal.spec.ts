@@ -107,7 +107,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByLabel('Name *').fill(galaxy1Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },

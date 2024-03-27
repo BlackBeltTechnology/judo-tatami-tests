@@ -302,7 +302,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox').fill(planetName);
-          await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText(planetName);

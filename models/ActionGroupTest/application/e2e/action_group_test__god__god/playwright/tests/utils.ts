@@ -58,7 +58,8 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
 }
 
 export async function applyFilters(page: Page, apiHelper: ApiHelper, count: number) {
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: `Apply (${count})` }));
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: `Apply (${count})` }), /.*(list|range)$/);
+    // await page.getByRole('button', { name: `Apply (${count})` }).click();
 }
 
 export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[]) {

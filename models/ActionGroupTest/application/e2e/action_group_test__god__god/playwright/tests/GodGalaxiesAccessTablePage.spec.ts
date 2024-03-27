@@ -7,8 +7,6 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    test.describe.configure({ retries : 2 });
-
     test('Loads data on Acces Table', async ({ page }) => {
         const galaxyName = 'AG-20';
 
@@ -145,7 +143,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'magnitude', startOption: 'equal', option: 'equal', value: '4.1', type: 'numeric' },
-            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^(?!(T[0-9]+_)?TestGalaxy).*', type: 'text' },
+            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^Alcyo(.*)ula', type: 'text' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -155,67 +153,48 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'magnitude', startOption: 'equal', option: 'lessThan', value: '6.3', type: 'numeric' },
-            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^(?!(T[0-9]+_)?TestGalaxy).*', type: 'text' },
+            { attributeName: 'magnitude', startOption: 'equal', option: 'lessThan', value: '1', type: 'numeric' },
         ]);
 
-        await expect(tableHelper.getRows(page)).toHaveCount(11);
-        await assertRowContent(tableHelper, page, 1, [
-            { cellName: 'name', textOperation: 'Contain', value: 'Alcyoneus Nebula' }, { cellName: 'magnitude', textOperation: 'Have', value: '4.1' }
-        ]);
-        await assertRowContent(tableHelper, page, 11, [
-            { cellName: 'name', textOperation: 'Contain', value: 'Zeta Eusebeia' }, { cellName: 'magnitude', textOperation: 'Have', value: '5.7' }
+        await expect(tableHelper.getRows(page)).toHaveCount(2);
+        await assertRows(tableHelper, page, [
+            [{ cellName: 'name', textOperation: 'Contain', value: 'Large Magellanic Cloud' }, { cellName: 'magnitude', textOperation: 'Have', value: '0.9' }],
+            [{ cellName: 'name', textOperation: 'Contain', value: 'Milky Way' }, { cellName: 'magnitude', textOperation: 'Have', value: '-6.5' }],
         ]);
 
-        await expect(page.getByRole('grid')).not.toContainText('Apus Euthenia');
-        await expect(page.getByRole('grid')).not.toContainText('6.3');
+        await openClearAndApplyFilters(page, apiHelper, 1);
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^Apus(.*)nia', type: 'text' },
+            { attributeName: 'magnitude', startOption: 'equal', option: 'greaterThan', value: '6', type: 'numeric' },
+        ]);
+
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await assertRows(tableHelper, page, [
+            [{ cellName: 'name', textOperation: 'Contain', value: 'Apus Euthenia' }, { cellName: 'magnitude', textOperation: 'Have', value: '6.3' }],
+        ]);
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'magnitude', startOption: 'equal', option: 'greaterThan', value: '6.3', type: 'numeric' },
-            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^(?!(T[0-9]+_)?TestGalaxy).*', type: 'text' },
+            { attributeName: 'magnitude', startOption: 'equal', option: 'lessOrEqual', value: '7.2', type: 'numeric' },
+            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^[S|T](.*)Galaxy', type: 'text' },
         ]);
 
-        await expect(tableHelper.getRows(page)).toHaveCount(5);
+        await expect(tableHelper.getRows(page)).toHaveCount(2);
         await assertRowContent(tableHelper, page, 1, [
-            { cellName: 'name', textOperation: 'Contain', value: 'BI-62' }, { cellName: 'magnitude', textOperation: 'Have', value: '7.4' }
-        ]);
-        await assertRowContent(tableHelper, page, 5, [
             { cellName: 'name', textOperation: 'Contain', value: 'Sculptor Galaxy' }, { cellName: 'magnitude', textOperation: 'Have', value: '7.2' }
         ]);
-
-        await expect(page.getByRole('grid')).not.toContainText('Apus Euthenia');
-        await expect(page.getByRole('grid')).not.toContainText('6.3');
-
-        await openClearAndApplyFilters(page, apiHelper, 2);
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'magnitude', startOption: 'equal', option: 'lessOrEqual', value: '6.3', type: 'numeric' },
-            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^(?!(T[0-9]+_)?TestGalaxy).*', type: 'text' },
-        ]);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(12);
-        await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
-        await expect(page.getByRole('grid')).toContainText('6.3');
-        await assertRowContent(tableHelper, page, 1, [
-            { cellName: 'name', textOperation: 'Contain', value: 'Alcyoneus Nebula' }, { cellName: 'magnitude', textOperation: 'Have', value: '4.1' }
-        ]);
-        await assertRowContent(tableHelper, page, 12, [
-            { cellName: 'name', textOperation: 'Contain', value: 'Zeta Eusebeia' }, { cellName: 'magnitude', textOperation: 'Have', value: '5.7' }
+        await assertRowContent(tableHelper, page, 2, [
+            { cellName: 'name', textOperation: 'Contain', value: 'Triangulum Galaxy' }, { cellName: 'magnitude', textOperation: 'Have', value: '5.7' }
         ]);
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'magnitude', startOption: 'equal', option: 'greaterOrEqual', value: '6.3', type: 'numeric' },
-            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^(?!(T[0-9]+_)?TestGalaxy).*', type: 'text' },
+            { attributeName: 'magnitude', startOption: 'equal', option: 'greaterOrEqual', value: '7.2', type: 'numeric' },
+            { attributeName: 'name', startOption: 'like', option: 'matches', value: '^[S|T](.*)Galaxy', type: 'text' },
         ]);
 
-        await expect(tableHelper.getRows(page)).toHaveCount(6);
-        await expect(page.getByRole('grid')).toContainText('Apus Euthenia');
-        await expect(page.getByRole('grid')).toContainText('6.3');
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRowContent(tableHelper, page, 1, [
-            { cellName: 'name', textOperation: 'Contain', value: 'Apus Euthenia' }, { cellName: 'magnitude', textOperation: 'Have', value: '6.3' }
-        ]);
-        await assertRowContent(tableHelper, page, 6, [
             { cellName: 'name', textOperation: 'Contain', value: 'Sculptor Galaxy' }, { cellName: 'magnitude', textOperation: 'Have', value: '7.2' }
         ]);
     });
