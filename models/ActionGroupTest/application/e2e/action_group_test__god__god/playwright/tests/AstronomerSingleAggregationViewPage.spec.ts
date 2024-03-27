@@ -1,6 +1,7 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { openAddAndApplyFilters } from './utils';
 
 
 test.describe('Single Aggregation Relation View Page', () => {
@@ -8,9 +9,16 @@ test.describe('Single Aggregation Relation View Page', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     test('Editing primitive values update the values on the screen after saving them', async ({ page }) => {
+        const galaxyName = 'Aristaeus Cloud';
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByText('Aristaeus Cloud').click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
+        await page.getByText(galaxyName).click();
+
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Walter Lewin' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/)
