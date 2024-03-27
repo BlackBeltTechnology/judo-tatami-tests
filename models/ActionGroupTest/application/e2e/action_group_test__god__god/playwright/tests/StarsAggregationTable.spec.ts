@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import {test, expect, Page} from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
@@ -12,21 +12,26 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
     const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
+    const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
+        await page.goto('');
+        await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(galaxyName);
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill(galaxyName + '-Cons');
+        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    };
+
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         await page.goto('');
 
         // Create test galaxy
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(GALAXY_NAME_0);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(GALAXY_NAME_0 + '-Cons');
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await prepareTest(page, GALAXY_NAME_0);
 
         // Work with galaxy
 
@@ -70,7 +75,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
         ]);
 
-        // do not wait a backend call, table is eager
+        // do not wait for backend call, table is eager
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'A1', type: 'text' },
         ], false);
@@ -80,7 +85,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
         ]);
 
-        // do not wait a backend call, table is eager
+        // do not wait for backend call, table is eager
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -125,17 +130,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         // Create test galaxy
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(GALAXY_NAME_1);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(GALAXY_NAME_1 + '-Cons');
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
-
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await prepareTest(page, GALAXY_NAME_1);
 
         // Work with galaxy
 
@@ -189,17 +184,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         // Create test galaxy
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(GALAXY_NAME_2);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(GALAXY_NAME_2 + '-Cons');
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
-
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await prepareTest(page, GALAXY_NAME_2);
 
         // Work with galaxy
 
@@ -225,10 +210,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'b' }],
             [{ cellName: 'name', textOperation: 'Contain', value: 'c' }],
         ]);
-
-        // await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText('a');
-        // await expect(tableHelper.getCell(tableHelper.getRow(page, 2), "name")).toContainText('b');
-        // await expect(tableHelper.getCell(tableHelper.getRow(page, 3), "name")).toContainText('c');
 
         await page.getByText('Name', { exact: true }).click();
 
