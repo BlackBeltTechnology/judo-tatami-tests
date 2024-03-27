@@ -1,13 +1,14 @@
 import { test, expect, Page } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         
@@ -27,47 +28,22 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-
     };
 
-    const tearDownTest = async (page: Page, galaxyName: string): Promise<void> => {
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('Name').click();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
-      
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
-
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-        await page.getByRole('button', { name: 'Clear all' }).click();
-        await page.getByRole('button', { name: 'Apply (0)' }).click();
-   }
-
-
     test('Primitive types are present, values are fine on Access View page', async ({ page }) => {
-        const galaxyName = 'T01_TestGalaxy';
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await prepareTest(page, galaxyName);
         
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('Name').click();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
+
         await page.getByRole('cell', { name: galaxyName }).click();
 
         await expect(page.getByLabel('Constellation *')).toHaveValue('Aries');
@@ -78,43 +54,41 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-        await page.getByRole('button', { name: 'Clear all' }).click();
-        await page.getByRole('button', { name: 'Apply (0)' }).click();
-
-        await tearDownTest(page, galaxyName);
-
+        await openClearAndApplyFilters(page, apiHelper, 1);
     });
 
     test('Relation types are present on Access View page', async ({ page }) => {
-        const galaxyName = 'T02_TestGalaxy';
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const mass0 = faker.number.int({ min: 10, max: 15000 });
         await prepareTest(page, galaxyName);
 
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('Name').click();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
+
         await page.getByRole('cell', { name: galaxyName }).click();
 
         await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Jocelyn Bell Burnell');
 
         await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
         await page.getByText('Create Dark Matter').click();
-        await page.getByLabel('Mass').fill('34');
+        await page.getByLabel('Mass').fill(mass0.toString());
         await page.getByLabel('ShortNote').click();
         await page.getByLabel('ShortNote').fill('dark');
         await page.getByRole('button', { name: '󰅂 Submit' }).click();
 
         await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+
         await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "type")).toContainText('dark');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "mass")).toContainText('34');
+        await assertRows(tableHelper, page, [
+            [{ cellName: 'type', textOperation: 'Contain', value: 'dark' }, { cellName: 'mass', textOperation: 'Contain', value: formatNumber(mass0) }],
+        ]);
+
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
         await expect(page.getByLabel('Constellation *')).toHaveValue('Aries');
@@ -125,41 +99,35 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-        await page.getByRole('button', { name: 'Clear all' }).click();
-        await page.getByRole('button', { name: 'Apply (0)' }).click();
+        await openClearAndApplyFilters(page, apiHelper, 1);
 
         await page.getByRole('button', { name: '󰗣 Matters' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('mass').click();
-        await page.getByRole('spinbutton', { name: 'mass' }).click();
-        await page.getByRole('spinbutton', { name: 'mass' }).fill('34');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText("34");
 
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'mass', startOption: 'equal', option: 'equal', value: mass0.toString(), type: 'numeric' },
+        ]);
 
-        await tearDownTest(page, galaxyName);
+        await assertRows(tableHelper, page, [
+            [{ cellName: 'mass', textOperation: 'Have', value: formatNumber(mass0) }],
+        ]);
     });
 
     test('Edit primitives in Access View page', async ({ page }) => {
-        const galaxyName = 'T03_TestGalaxy';
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const galaxyName1 = galaxyName + '1';
         await prepareTest(page, galaxyName);
 
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter' }).click();
-        await page.getByRole('button', { name: 'Add new filter' }).click();
-        await page.getByRole('menu').getByText('Name').click();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(galaxyName);
-        await page.getByRole('button', { name: 'Apply (1)' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
         await page.getByRole('cell', { name: galaxyName }).click();
+
         await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(galaxyName + "1");
+        await page.getByLabel('Name *').fill(galaxyName1);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill('Aries1');
         await page.getByLabel('Magnitude').click();
@@ -172,7 +140,8 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/04/2024 11:11:11');
         await page.getByRole('button', { name: '󰆓 Update' }).click();
         await page.getByLabel('Constellation *').click();
-        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName + "1");
+
+        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName1);
         await expect(page.getByLabel('Constellation *')).toHaveValue('Aries1');
         await expect(page.getByLabel('Magnitude')).toHaveValue('');
         await expect(page.getByLabel('Naked Eye')).not.toBeChecked();
@@ -181,17 +150,14 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-        await page.getByRole('button', { name: 'Clear all' }).click();
-        await page.getByRole('button', { name: 'Apply (0)' }).click();
-
-        await tearDownTest(page, galaxyName);
+        await openClearAndApplyFilters(page, apiHelper, 1);
     });
 
 
     test('Derived primitives cannot be set', async ({ page }) => {
         await page.goto('');
         await page.getByRole('button', { name: '󰇧 Planet' }).click();
+
         await expect(page.locator('label').filter({ hasText: 'Habitable' })).toBeVisible();
         await expect(page.locator('label').filter({ hasText: 'Inhabited' })).toBeVisible();
         await expect(page.locator('label').filter({ hasText: 'Peaceful' })).toBeVisible();
@@ -204,7 +170,13 @@ test.describe('Galaxies Access View Page', () => {
     test('Removing required primitive value in edit mode triggers validation error when submitting the form', async ({ page }) => {
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: 'Antennae Galaxies', type: 'text' },
+        ]);
+
         await page.getByRole('cell', { name: 'Antennae Galaxies' }).click();
+
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('');
         await page.getByLabel('Constellation *').click();
@@ -213,5 +185,4 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
         await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
     });
-
 });
