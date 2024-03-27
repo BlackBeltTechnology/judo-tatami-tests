@@ -2,6 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { assertRows, formatNumber, openAddAndApplyFilters } from './utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -344,101 +345,3 @@ test.describe('Test List Association Relation Table Page', () => {
     await expect(tableHelper.getRows(page)).toHaveCount(0);
   });
 });
-
-function formatNumber(input: number | string): string {
-  return new Intl.NumberFormat('en-US').format(typeof input === 'string' ? Number(input) : input);
-}
-
-async function openFilter(page: Page, clear?: boolean) {
-  await page.getByRole('button', { name: '󰈲 Filter' }).click();
-  if (clear) {
-    await clearFilters(page);
-  }
-}
-
-async function clearFilters(page: Page) {
-  const clearButton = page.getByRole('button', { name: 'Clear all' });
-  if (clearButton && await clearButton.isVisible()) {
-    await clearButton.click();
-  }
-}
-
-async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric', nth?: number) {
-  await page.getByRole('button', { name: 'Add new filter' }).click();
-  await page.getByRole('menu').getByText(attributeName).click();
-  if (nth !== undefined) {
-    await page.getByLabel(startOption, { exact: true }).click();
-    await page.getByRole('option', { name: option }).click();
-    if (type === 'text') {
-      await page.getByRole('textbox', { name: attributeName }).nth(nth).click();
-      await page.getByRole('textbox', { name: attributeName }).nth(nth).fill(value);
-    } else if (type === 'numeric') {
-      await page.getByLabel(attributeName).nth(nth).click();
-      await page.getByLabel(attributeName).nth(nth).fill(value);
-    } else {
-      throw new Error(`Unsupported filter type: ${type}!`);
-    }
-
-  } else {
-    await page.getByLabel(startOption).click();
-    await page.getByRole('option', { name: option, exact: true }).click();
-    if (type === 'text') {
-      await page.getByRole('textbox', { name: attributeName }).click();
-      await page.getByRole('textbox', { name: attributeName }).fill(value);
-    } else if (type === 'numeric') {
-      await page.getByRole('spinbutton', { name: attributeName }).click();
-      await page.getByRole('spinbutton', { name: attributeName }).fill(value);
-    } else {
-      throw new Error(`Unsupported filter type: ${type}!`);
-    }
-  }
-}
-
-async function applyFilters(page: Page, apiHelper: ApiHelper, count: number) {
-  await apiHelper.triggerAndWait(page, page.getByRole('button', { name: `Apply (${count})` }));
-}
-
-async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[]) {
-  await openFilter(page, true);
-  for (const filter of filters) {
-    await addFilter(page, filter.attributeName, filter.startOption, filter.option, filter.value, filter.type, filter.nth);
-  }
-  await applyFilters(page, apiHelper, filters.length);
-}
-
-interface AddFilterSpec {
-  attributeName: string;
-  startOption: string;
-  option: string;
-  value: string;
-  type?: 'text' | 'numeric';
-  nth?: number;
-}
-
-async function assertRows(tableHelper: TableHelper, page: Page, rows: Array<CellAssertData[]>) {
-  for (let idxR = 0; idxR < rows.length; idxR++) {
-    await assertRowContent(tableHelper, page, idxR + 1, rows[idxR]);
-  }
-}
-
-async function assertRowContent(tableHelper: TableHelper, page: Page, rowNum: number, data: CellAssertData[]) {
-  for (const cell of data) {
-    await assertCellContent(tableHelper, page, rowNum, cell);
-  }
-}
-
-async function assertCellContent(tableHelper: TableHelper, page: Page, rowNum: number, data: CellAssertData) {
-  if (data.textOperation === 'Have') {
-    await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName)).toHaveText(data.value);
-  } else if (data.textOperation === 'Contain') {
-    await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName)).toContainText(data.value);
-  } else {
-    throw new Error(`Unsupported textOperation: ${data.textOperation}!`);
-  }
-}
-
-interface CellAssertData {
-  cellName: string;
-  textOperation: 'Contain' | 'Have';
-  value: string;
-}
