@@ -117,7 +117,7 @@ jobs:
         run: pnpm run test
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: Upload reports
+      - name: Upload reports of {{ model.name }} - {{pathName actor.name}}
         uses: actions/upload-artifact@v3
         if: always()
         with:
