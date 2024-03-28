@@ -103,12 +103,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
         if: always()
         with:
           name: playwright-report-ActionGroupTest-action_group_test__god__god
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
+          retention-days: 10
 
       - name: Run setup for CRUDActionsTest
         run: |-
@@ -130,12 +129,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
         if: always()
         with:
           name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
+          retention-days: 10
 
       - name: Install dependencies for CRUDActionsTest
         run: pnpm install
@@ -151,12 +149,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__collections__collection_dashboard_actor/playwright
         if: always()
         with:
           name: playwright-report-CRUDActionsTest-crudactions_test__actors__collections__collection_dashboard_actor
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__collections__collection_dashboard_actor/playwright/playwright-report/
+          retention-days: 10
 
       - name: Install dependencies for CRUDActionsTest
         run: pnpm install
@@ -172,12 +169,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright
         if: always()
         with:
           name: playwright-report-CRUDActionsTest-crudactions_test__actors__singles__single_dashboard_actor
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright/playwright-report/
+          retention-days: 10
 
       - name: Run setup for RelationTest
         run: |-
@@ -199,12 +195,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
         if: always()
         with:
           name: playwright-report-RelationTest-relation_test__actor
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
+          retention-days: 10
 
       - name: Run setup for DebateTest
         run: |-
@@ -226,12 +221,11 @@ jobs:
 
       - name: Upload reports
         uses: actions/upload-artifact@v3
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
         if: always()
         with:
           name: playwright-report-DebateTest-debate_test__actor
-          path: playwright-report/
-          retention-days: 30
+          path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
+          retention-days: 10
 
 
       - name: Create message
