@@ -72,16 +72,30 @@ jobs:
                  }
             ]
 
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 8
+          run_install: false
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v4
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
       - name: Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Install PNPM
-        run: npm install -g pnpm
-
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
 
       - name: Run setup for ActionGroupTest
         run: |-
@@ -93,9 +107,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-#      - name: Install Playwright Browsers for ActionGroupTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+      - name: Install Playwright Browsers for ActionGroupTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: Run Playwright tests on ActionGroupTest
         run: pnpm run test
@@ -109,6 +123,9 @@ jobs:
           path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
           retention-days: 10
 
+
+
+
       - name: Run setup for CRUDActionsTest
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -119,9 +136,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-#      - name: Install Playwright Browsers for CRUDActionsTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+      - name: Install Playwright Browsers for CRUDActionsTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
       - name: Run Playwright tests on CRUDActionsTest
         run: pnpm run test
@@ -139,9 +156,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__collections__collection_dashboard_actor/playwright
 
-#      - name: Install Playwright Browsers for CRUDActionsTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__collections__collection_dashboard_actor/playwright
+      - name: Install Playwright Browsers for CRUDActionsTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__collections__collection_dashboard_actor/playwright
 
       - name: Run Playwright tests on CRUDActionsTest
         run: pnpm run test
@@ -159,9 +176,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright
 
-#      - name: Install Playwright Browsers for CRUDActionsTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright
+      - name: Install Playwright Browsers for CRUDActionsTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright
 
       - name: Run Playwright tests on CRUDActionsTest
         run: pnpm run test
@@ -175,6 +192,9 @@ jobs:
           path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__singles__single_dashboard_actor/playwright/playwright-report/
           retention-days: 10
 
+
+
+
       - name: Run setup for RelationTest
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -185,9 +205,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-#      - name: Install Playwright Browsers for RelationTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+      - name: Install Playwright Browsers for RelationTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
       - name: Run Playwright tests on RelationTest
         run: pnpm run test
@@ -201,6 +221,7 @@ jobs:
           path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
           retention-days: 10
 
+
       - name: Run setup for DebateTest
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -211,9 +232,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-#      - name: Install Playwright Browsers for DebateTest
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+      - name: Install Playwright Browsers for DebateTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
       - name: Run Playwright tests on DebateTest
         run: pnpm run test
@@ -226,6 +247,7 @@ jobs:
           name: playwright-report-DebateTest-debate_test__actor
           path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
           retention-days: 10
+
 
 
       - name: Create message

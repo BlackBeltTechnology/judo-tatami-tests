@@ -72,16 +72,29 @@ jobs:
                  }
             ]
 
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 8
+          run_install: false
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v4
+        name: Setup pnpm cache
+        with:
+          path: $\{{ env.STORE_PATH }}
+          key: $\{{ runner.os }}-pnpm-store-$\{{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            $\{{ runner.os }}-pnpm-store-
+
       - name: Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: Install PNPM
-        run: npm install -g pnpm
-
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
 
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
@@ -96,9 +109,9 @@ jobs:
         run: pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-#      - name: Install Playwright Browsers for {{ model.name }}
-#        run: pnpm exec playwright install --with-deps
-#        working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
+      - name: Install Playwright Browsers for {{ model.name }}
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
       - name: Run Playwright tests on {{ model.name }}
         run: pnpm run test
