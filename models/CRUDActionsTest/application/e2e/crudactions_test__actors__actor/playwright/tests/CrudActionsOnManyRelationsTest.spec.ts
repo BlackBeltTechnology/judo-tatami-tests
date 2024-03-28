@@ -1,44 +1,78 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-
+import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test CRUD actions on many relations', () => {
+    const SIZE_OPTIONS = ['big', 'medium', 'small', 'tiny', 'huge'];
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
+
+    const color = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
+    const size1 = faker.helpers.arrayElement(SIZE_OPTIONS);
+    const name = TEST_DATA_PREFIX + faker.string.alpha(10);
+
     test.describe.configure({ mode: 'serial' });
 
     test('Create an instance (BoxManyRelations)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill('Blue');
+        await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'medium' }).click();
+        await page.getByRole('option', { name: size0 }).click();
+
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
-        await page.getByLabel('Name', { exact: true }).fill('Orange');
+        await page.getByLabel('Name', { exact: true }).fill(name);
         await page.getByLabel('​', { exact: true }).click();
-        await page.getByRole('option', { name: 'tiny' }).click();
+        await page.getByRole('option', { name: size1 }).click();
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
+
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: 'pillow', type: 'text' },
+        ]);
         await page.getByRole('row', { name: 'Select row pillow huge' }).getByLabel('Select row').check();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+
+        // need to wait for the table to update, lol
+        await page.waitForTimeout(500);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: 'pen', type: 'text' },
+        ]);
         await page.getByRole('row', { name: 'Select row pen tiny' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+
         await expect(page.getByLabel('Form')).toContainText('pen');
         await expect(page.getByLabel('Form')).toContainText('pillow');
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
 
+        await page.getByRole('button', { name: '󰆓 Create' }).click();
     });
 
     test('Check values after create', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
+        ]);
+
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await expect(page.getByRole('main')).toContainText('book');
         await expect(page.getByRole('main')).toContainText('small');
-        await expect(page.getByRole('main')).toContainText('Orange');
-        await expect(page.getByRole('main')).toContainText('tiny');
+        await expect(page.getByRole('main')).toContainText(name);
+        await expect(page.getByRole('main')).toContainText(size0);
+        await expect(page.getByRole('main')).toContainText(size1);
         await expect(page.getByRole('main')).toContainText('pen');
         await expect(page.getByRole('main')).toContainText('tiny');
         await expect(page.getByRole('main')).toContainText('pillow');
@@ -50,7 +84,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Check values of derived association and test update (BigThings)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.getByRole('button', { name: 'BigThings 󰁔' }).click();
         await expect(page.getByRole('grid')).toContainText('fork');
         await expect(page.getByRole('grid')).toContainText('big');
@@ -74,8 +110,11 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Check values of derived association and test update and delete (SmallItems)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'book' }), /.*get$/);
+
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
         await page.getByLabel('Name').fill('boo');
@@ -103,7 +142,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Test Create, Update, Delete on Composition/Association (Things)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.getByRole('button', { name: 'Things 󰁔', exact: true }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name', { exact: true }).fill('Shirt');
@@ -159,7 +200,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Test Create, Update, Delete on Composition/Aggregation (Items)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.locator('[id="Actor\\/\\(esm\\/_wLQJmp6sEeuCNrhfBwojJQ\\)\\/TabularReferenceTableCreateButton"]').click();
         await page.getByLabel('Name', { exact: true }).fill('Yelow');
         await page.getByLabel('​', { exact: true }).click();
@@ -179,7 +222,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('row', { name: 'Select row YYelow tiny' }), /.*get$/)
         await page.getByRole('button').getByText('Delete').click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*get$/); 
-        await page.getByRole('row', { name: 'Select row Orange tiny' }).getByRole('button').click();
+        await page.getByRole('row', { name: `Select row ${color} ${size0}` }).getByRole('button').click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*get$/);
         await expect(page.getByRole('main')).toContainText('No rows');
 
@@ -188,7 +231,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.getByRole('button', { name: '󰌸 Clear' }).click();
         await expect(page.getByRole('main')).toContainText('No rows');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -288,7 +333,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.getByRole('button', { name: 'RecycledThings 󰁔' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name', { exact: true }).fill('Shirt');
@@ -384,7 +431,9 @@ test.describe('Test CRUD actions on many relations', () => {
     test('Test Create, Update, Delete, Add, Remove on Association/Association (CreateSmallItems)', async ({ page }) => {
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'Blue' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+
         await page.getByRole('button', { name: 'CreateSmallItems 󰁔' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await expect(page.getByRole('grid')).toContainText('book');
