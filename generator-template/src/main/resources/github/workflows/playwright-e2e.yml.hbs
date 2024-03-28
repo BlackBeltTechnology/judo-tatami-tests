@@ -69,6 +69,11 @@ jobs:
                  }
             ]
 
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
       - name: Run setup for {{ model.name }}
