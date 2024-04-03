@@ -177,7 +177,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
+          await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await expect(page.getByLabel('Astronomer')).toBeEmpty();

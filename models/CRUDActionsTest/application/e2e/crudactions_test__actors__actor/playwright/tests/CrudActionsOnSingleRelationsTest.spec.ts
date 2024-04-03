@@ -110,13 +110,13 @@ test.describe('Test CRUD actions on single relations', () => {
           await page.goto('');
           await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: 'Black' }), /.*get$/);
-          await page.getByRole('button', { name: '󰍉' }).click();
+          await page.getByRole('button', { name: '󰌷' }).click();
           await page.getByRole('row', { name: 'Select row Gray tiny' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Set' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
           await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gray');
           await page.getByRole('button', { name: '󰅀' }).nth(2).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰍉 Open selector dialog' }), /.*range$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
           await page.getByRole('row', { name: 'Select row Gold small' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Set' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -148,7 +148,7 @@ test.describe('Test CRUD actions on single relations', () => {
           await expect(page.getByLabel('small')).toContainText('small');
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await page.getByRole('button', { name: '󰅀' }).nth(2).click();
-          await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
+          await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
           await page.getByRole('button', { name: 'Yes' }).click();
           await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
           await page.getByLabel('Lid', { exact: true }).click();
