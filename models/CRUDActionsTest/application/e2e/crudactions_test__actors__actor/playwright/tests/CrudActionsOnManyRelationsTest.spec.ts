@@ -326,6 +326,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText(nameInternal3);
         await page.getByRole('button', { name: '󰌸 Remove' }).nth(2).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        // wait for derived table to surely update
+        await page.waitForTimeout(300);
         await expect(page.getByRole('main')).not.toContainText(nameInternal3);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openClearAndApplyFilters(page, apiHelper, 1, false);
@@ -505,6 +507,9 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: 'CreateSmallItems 󰁔' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: 'book', type: 'text' },
+        ]);
         await expect(page.getByRole('grid')).toContainText('book');
         await expect(page.getByRole('grid')).toContainText('small');
         await page.getByLabel('Select row').check();
@@ -585,15 +590,27 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: 'Yes' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: 'Shirt', type: 'text' },
+        ]);
         await page.getByRole('row', { name: 'Select row Shirt big' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󰍝' }).nth(2).click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
-
-        // Delete the instance (BoxManyRelations)
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
-        await page.getByRole('button', { name: 'Yes' }).click();
     });
+
+    test('Delete created item', async ({ page }) => {
+        await page.goto('');
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
+        ]);
+
+        await page.getByLabel('Select all rows').check();
+        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+    })
 });
