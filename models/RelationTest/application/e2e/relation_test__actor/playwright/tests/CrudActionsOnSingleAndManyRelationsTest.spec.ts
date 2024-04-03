@@ -172,7 +172,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
-          await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
@@ -249,7 +249,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('tabpanel')).not.toContainText(transferE4);
         await page.getByRole('row', { name: `Select row ${transferE3}` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transferE2}` }).getByLabel('Select row').check();
-          await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
         await expect(page.getByRole('tabpanel')).not.toContainText(transferE2);
@@ -437,7 +437,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferFUpdate);
         await page.getByRole('row', { name: `Select row ${transferFUpdate}` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
-          await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
     });

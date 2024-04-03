@@ -314,7 +314,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByLabel('​', { exact: true }).click();
         await page.getByRole('option', { name: sizeInternal2 }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-        await page.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button').nth(1).click();
+        await page.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByRole('main')).not.toContainText(nameInternal2);
@@ -441,7 +441,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('needle');
         await expect(page.getByRole('grid')).toContainText('tiny');
-        await page.getByRole('button', { name: '󰌸 Remove' }).nth(2).click();
+        // we need to wait for the remove to update before we delete afterwards :D
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰌸 Remove' }).nth(2), /.*list$/);
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
