@@ -46,7 +46,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: '󱪝' }).nth(3).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-        await page.getByRole('button', { name: '󰍉' }).click();
+        await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
@@ -532,7 +532,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue(transferESingleUpdate);
         await page.getByRole('button', { name: '󰅀' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰆴 Delete element' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰗨 Delete element' }), /.*get$/);
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByLabel('SingleAggregationComposition')).toBeEmpty();
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
@@ -540,7 +540,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue(transferESingle);
         await page.getByRole('button', { name: '󰅀' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰆴 Delete element' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰗨 Delete element' }), /.*get$/);
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByLabel('SingleAggregationComposition')).toBeEmpty();
     });
