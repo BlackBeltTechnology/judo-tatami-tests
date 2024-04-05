@@ -116,6 +116,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
      test('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const astro = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
+          const astroUpdate = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
 
           await prepareTest(page, galaxyName);
 
@@ -138,10 +140,10 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('button', { name: '󱪝', exact: true }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill('TestAstronomer');
+          await page.getByRole('textbox', { name: 'Name' }).fill(astro);
           await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
 
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
@@ -150,10 +152,10 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
 
           await page.getByLabel('Astronomer').click();
-          await page.getByRole('option', { name: 'TestAstronomer' }).click();
+          await page.getByRole('option', { name: astro }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
 
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
@@ -162,22 +164,22 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
 
           await page.getByLabel('Astronomer').click();
-          await page.getByRole('option', { name: 'TestAstronomer' }).click();
+          await page.getByRole('option', { name: astro }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('TestAstronomer');
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
           await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill('TestAstronomer1');
+          await page.getByLabel('Name *').fill(astroUpdate);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-          await expect(page.getByLabel('Name *')).toHaveValue('TestAstronomer1');
+          await expect(page.getByLabel('Name *')).toHaveValue(astroUpdate);
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
           await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
+          await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
