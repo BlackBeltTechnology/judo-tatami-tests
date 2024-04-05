@@ -9,4 +9,5 @@ import lombok.*;
 @NoArgsConstructor
 public class Actor {
     String name;
+    Boolean testActor;
 }

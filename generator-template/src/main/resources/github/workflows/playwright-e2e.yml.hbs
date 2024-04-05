@@ -104,7 +104,8 @@ jobs:
           clean install \
           -f models/{{ model.name }}/application/e2e
 
-{{#each model.actors as | actor | }}
+{{# each model.actors as | actor | }}
+{{# if actor.testActor }}
       - name: Install dependencies for {{ model.name }}
         run: pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
@@ -124,10 +125,10 @@ jobs:
           name: playwright-report-{{ model.name }}-{{pathName actor.name}}
           path: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
           retention-days: 10
-
-{{/each }}
 {{/ if }}
-{{/each}}
+{{/ each }}
+{{/ if }}
+{{/ each }}
 
       - name: Create message
         id: message
