@@ -540,7 +540,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'picture', type: 'text' },
         ]);
@@ -562,7 +562,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
 
-        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await openClearAndApplyFilters(page, apiHelper, 1);
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
@@ -608,7 +608,7 @@ test.describe('Test CRUD actions on many relations', () => {
         // we need to wait for the remove to update before we delete afterwards :D
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌸 Remove' }).first(), /.*list$/);
 
-        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await openClearAndApplyFilters(page, apiHelper, 1);
         await page.waitForTimeout(300);
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
@@ -627,7 +627,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'needle', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row needle tiny' }).getByLabel('Select row').check();
-        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'picture', type: 'text' },
         ]);
