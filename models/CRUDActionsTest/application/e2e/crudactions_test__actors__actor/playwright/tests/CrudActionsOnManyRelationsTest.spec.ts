@@ -502,85 +502,126 @@ test.describe('Test CRUD actions on many relations', () => {
     });
 
     test('Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings)', async ({ page }) => {
+        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
+        const name0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const name0_update = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const name1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByLabel('Colour', { exact: true }).click();
+        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByRole('option', { name: size0 }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'colour', startOption: 'like', option: 'equal', value: color0, type: 'text' },
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color0 }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'RecycledThings 󰁔' }).click();
+
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Name', { exact: true }).fill('Shirt');
+        await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'medium' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
+
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'needle', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row needle tiny' }).getByLabel('Select row').check();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openClearAndApplyFilters(page, apiHelper, 1, false);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'picture', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row picture medium' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await expect(page.getByRole('grid')).toContainText('Shirt');
+
+        await expect(page.getByRole('grid')).toContainText(name0);
         await expect(page.getByRole('grid')).toContainText('medium');
         await expect(page.getByRole('grid')).toContainText('needle');
         await expect(page.getByRole('grid')).toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('picture');
         await expect(page.getByRole('grid')).toContainText('medium');
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: name0, type: 'text' },
+        ]);
+
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
+
+        await openClearAndApplyFilters(page, apiHelper, 1, false);
+
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*remove$/);
-        await expect(page.getByRole('grid')).not.toContainText('Shirt');
+
+        await expect(page.getByRole('grid')).not.toContainText(name0);
         await expect(page.getByRole('grid')).not.toContainText('medium');
         await expect(page.getByRole('grid')).not.toContainText('needle');
         await expect(page.getByRole('grid')).not.toContainText('tiny');
         await expect(page.getByRole('grid')).not.toContainText('picture');
         await expect(page.getByRole('grid')).not.toContainText('medium');
         await expect(page.getByRole('grid')).toContainText('No results found.');
+
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Name', { exact: true }).fill('Shirt');
+        await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
+
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Name', { exact: true }).fill('Shirt2');
+        await page.getByLabel('Name', { exact: true }).fill(name1);
         await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
+
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'needle', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row needle tiny' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await expect(page.getByRole('grid')).toContainText('Shirt');
+
+        await expect(page.getByRole('grid')).toContainText(name0);
         await expect(page.getByRole('grid')).toContainText('big');
-        await expect(page.getByRole('grid')).toContainText('Shirt2');
+        await expect(page.getByRole('grid')).toContainText(name1);
         await expect(page.getByRole('grid')).toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('needle');
         await expect(page.getByRole('grid')).toContainText('tiny');
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'equal', value: 'needle', type: 'text' },
+        ]);
         // we need to wait for the remove to update before we delete afterwards :D
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰌸 Remove' }).nth(2), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌸 Remove' }).first(), /.*list$/);
+
+        await openClearAndApplyFilters(page, apiHelper, 1, false);
+        await page.waitForTimeout(300);
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
-        await expect(page.getByRole('grid')).not.toContainText('Shirt');
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
+
+        await expect(page.getByRole('grid')).not.toContainText(name0);
         await expect(page.getByRole('grid')).not.toContainText('big');
-        await expect(page.getByRole('grid')).not.toContainText('Shirt2');
+        await expect(page.getByRole('grid')).not.toContainText(name1);
         await expect(page.getByRole('grid')).not.toContainText('tiny');
         await expect(page.getByRole('grid')).not.toContainText('needle');
         await expect(page.getByRole('grid')).not.toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('No results found.');
+
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'equal', value: 'needle', type: 'text' },
@@ -592,32 +633,39 @@ test.describe('Test CRUD actions on many relations', () => {
         ]);
         await page.getByRole('row', { name: 'Select row picture medium' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+
         await expect(page.getByRole('grid')).toContainText('needle');
         await expect(page.getByRole('grid')).toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('picture');
         await expect(page.getByRole('grid')).toContainText('medium');
+
         await page.getByRole('button', { name: '󰌸 Clear' }).click();
+
         await expect(page.getByRole('grid')).not.toContainText('needle');
         await expect(page.getByRole('grid')).not.toContainText('tiny');
         await expect(page.getByRole('grid')).not.toContainText('picture');
         await expect(page.getByRole('grid')).not.toContainText('medium');
+
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Name', { exact: true }).fill('Shirt');
+        await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-        await page.getByRole('cell', { name: 'Shirt' }).click();
+
+        await page.getByRole('cell', { name: name0 }).click();
+
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
-        await page.getByLabel('Name').fill('Shirtt');
+        await page.getByLabel('Name').fill(name0_update);
         await page.getByLabel('Size').click();
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await expect(page.getByLabel('Name')).toHaveValue('Shirtt');
+
+        await expect(page.getByLabel('Name')).toHaveValue(name0_update);
         await expect(page.getByLabel('medium')).toContainText('medium');
+
         await page.getByRole('button').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
-
     });
 
 
