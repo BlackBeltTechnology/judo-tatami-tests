@@ -473,7 +473,7 @@ test.describe('Test CRUD actions on many relations', () => {
         ]);
         await page.getByRole('cell', { name: transferA }).click();
         await page.getByRole('tab', { name: 'Single' }).click();
-        await page.getByRole('button', { name: '󰍉' }).click();
+        await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -487,7 +487,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: '󰆓 Create' }).click();
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
         await page.getByRole('button', { name: '󰅀' }).first().click();
-        await page.getByRole('menuitem', { name: '󰍉 Open selector dialog' }).click();
+          await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
         await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -507,7 +507,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferCUpdate);
         await page.getByRole('button', { name: '󰅀' }).first().click();
-        await page.getByRole('menuitem', { name: '󰆴 Delete element' }).click();
+        await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toBeEmpty();
     });
