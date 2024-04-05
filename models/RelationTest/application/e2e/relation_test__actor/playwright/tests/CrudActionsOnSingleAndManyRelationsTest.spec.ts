@@ -458,7 +458,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('SingleAssociationComposition');
         await page.getByRole('tabpanel').getByRole('button', { name: 'SingleAssociationComposition' }).isDisabled();
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue(transferESingle);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toBeEmpty();
+        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).not.toBeEmpty();
     });
 
     // FIXME make this work
