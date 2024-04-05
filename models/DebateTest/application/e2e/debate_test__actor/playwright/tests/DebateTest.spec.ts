@@ -1,152 +1,211 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-
+import { TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test CRUD on recursive Aggregation', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
-    test.describe.configure({ mode: 'serial' });
 
     test('Test Create, Update, Delete on recursive derived aggregation relations', async ({ page }) => {
+        const title0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description3 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description4 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description5 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description6 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description7 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description8 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const description9 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle3 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle4 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle5 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle6 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle7 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle8 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const argumentTitle9 = TEST_DATA_PREFIX + faker.string.alpha(10);
+
         await page.goto('');
         await page.getByRole('button', { name: 'DebateTO' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Title *').fill('Debate');
+        await page.getByLabel('Title *').fill(title0);
         await page.getByLabel('Description *').click();
-        await page.getByLabel('Description *').fill('Test');
+        await page.getByLabel('Description *').fill(description0);
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-        await page.getByRole('cell', { name: 'Debate' }).click();
+        await page.getByRole('cell', { name: title0 }).click();
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Pro');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle0);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Pro');
+        await page.getByRole('textbox', { name: 'Description' }).fill(argumentTitle0);
         await page.getByRole('textbox', { name: 'Description' }).press('Alt+Shift+ArrowLeft');
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description0);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Title' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Con');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle1);
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Con');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description1);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.getByRole('cell', { name: 'Pro' }).click();
+
+        await page.getByRole('cell', { name: argumentTitle0 }).click();
+
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
+
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
+
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('3');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Pro2');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle2);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Pro2');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description2);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Pro3');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle3);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Pro3');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description3);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Con2');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle4);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Con2');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description4);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Con3');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle5);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Con3');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description5);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.getByRole('cell', { name: 'Pro2', exact: true }).click();
+
+        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-        await expect(page.getByRole('main')).toContainText('Pro2');
-        await expect(page.getByRole('main')).toContainText('Pro3');
-        await expect(page.getByRole('main')).toContainText('Con2');
-        await expect(page.getByRole('main')).toContainText('Con3');
-        await page.getByRole('cell', { name: 'Pro2', exact: true }).click();
+
+        await expect(page.getByRole('main')).toContainText(argumentTitle2);
+        await expect(page.getByRole('main')).toContainText(argumentTitle3);
+        await expect(page.getByRole('main')).toContainText(argumentTitle4);
+        await expect(page.getByRole('main')).toContainText(argumentTitle5);
+
+        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
+
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('2');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('3');
-        await expect(page.getByLabel('Title *')).toHaveValue('Pro2');
-        await expect(page.getByLabel('Description *')).toHaveValue('Test Pro2');
+        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle2);
+        await expect(page.getByLabel('Description *')).toHaveValue(description2);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-        await page.getByRole('cell', { name: 'Pro3', exact: true }).click();
-        await expect(page.getByLabel('Title *')).toHaveValue('Pro3');
-        await expect(page.getByLabel('Description *')).toHaveValue('Test Pro3');
+
+        await page.getByRole('cell', { name: argumentTitle3, exact: true }).click();
+
+        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle3);
+        await expect(page.getByLabel('Description *')).toHaveValue(description3);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-        await page.getByRole('cell', { name: 'Con2', exact: true }).click();
-        await expect(page.getByLabel('Title *')).toHaveValue('Con2');
-        await expect(page.getByLabel('Description *')).toHaveValue('Test Con2');
+
+        await page.getByRole('cell', { name: argumentTitle4, exact: true }).click();
+
+        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle4);
+        await expect(page.getByLabel('Description *')).toHaveValue(description4);
+
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
+
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('5');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Pro4');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle6);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Pro4');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description6);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Con4');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle7);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Con4');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description7);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await expect(page.getByRole('main')).toContainText('Pro4');
-        await expect(page.getByRole('main')).toContainText('Con4');
-        await page.getByRole('cell', { name: 'Pro4', exact: true }).click();
-        await expect(page.getByLabel('Title *')).toHaveValue('Pro4');
-        await expect(page.getByLabel('Description *')).toHaveValue('Test Pro4');
+
+        await expect(page.getByRole('main')).toContainText(argumentTitle6);
+        await expect(page.getByRole('main')).toContainText(argumentTitle7);
+
+        await page.getByRole('cell', { name: argumentTitle6, exact: true }).click();
+
+        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle6);
+        await expect(page.getByLabel('Description *')).toHaveValue(description6);
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-        await page.getByRole('cell', { name: 'Pro2', exact: true }).click();
+
+        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Pro5');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle8);
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Pro5');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description8);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill('Con5');
+        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle9);
         await page.getByLabel('Type').click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill('Test Con5');
+        await page.getByRole('textbox', { name: 'Description' }).fill(description9);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await expect(page.getByRole('main')).toContainText('Pro5');
-        await expect(page.getByRole('main')).toContainText('Con5');
+
+        await expect(page.getByRole('main')).toContainText(argumentTitle8);
+        await expect(page.getByRole('main')).toContainText(argumentTitle9);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+
         await page.getByRole('button', { name: '󰗨 Delete' }).click();
         await page.getByRole('button', { name: 'Yes' }).click();
-
     });
 });
