@@ -523,7 +523,7 @@ test.describe('Test CRUD actions on many relations', () => {
         ]);
         await page.getByRole('cell', { name: transferA }).click();
         await page.getByRole('tab', { name: 'Single' }).click();
-        await page.getByRole('button', { name: '󰈈' }).click();
+        await page.getByRole('button', { name: '󰈈' }).nth(1).click();
         await page.getByLabel('Field').click();
         await page.getByLabel('Field').press('Alt+ArrowRight');
         await page.getByLabel('Field').fill(transferESingleUpdate);
@@ -531,15 +531,15 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByLabel('Field')).toHaveValue(transferESingleUpdate);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue(transferESingleUpdate);
-        await page.getByRole('button', { name: '󰅀' }).click();
+        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰗨 Delete element' }), /.*get$/);
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByLabel('SingleAggregationComposition')).toBeEmpty();
-        await page.getByRole('button', { name: '󱪝' }).nth(1).click();
+        await page.getByRole('button', { name: '󱪝' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
         await expect(page.getByLabel('SingleAggregationComposition')).toHaveValue(transferESingle);
-        await page.getByRole('button', { name: '󰅀' }).click();
+        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('menuitem', { name: '󰗨 Delete element' }), /.*get$/);
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByLabel('SingleAggregationComposition')).toBeEmpty();
