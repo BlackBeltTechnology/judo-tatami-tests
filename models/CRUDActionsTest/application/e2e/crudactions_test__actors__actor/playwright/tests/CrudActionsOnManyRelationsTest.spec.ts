@@ -66,7 +66,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await expect(page.getByRole('main')).toContainText('book');
         await expect(page.getByRole('main')).toContainText('small');
@@ -98,14 +98,14 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'BigThings 󰁔' }).click();
 
         await expect(page.getByRole('grid')).toContainText('fork');
         await expect(page.getByRole('grid')).toContainText('big');
 
-        await page.getByRole('cell', { name: 'fork' }).click();
+        await page.getByRole('gridcell', { name: 'fork' }).click();
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
         await page.getByLabel('Name').fill('for');
@@ -141,9 +141,9 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: 'book' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: 'book' }), /.*get$/);
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
@@ -198,7 +198,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'Things 󰁔', exact: true }).click();
 
@@ -243,7 +243,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'big' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('cell', { name: thingName, exact: true }).click();
+        await page.getByRole('gridcell', { name: thingName, exact: true }).click();
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').fill(thingName_update);
@@ -289,7 +289,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.waitForTimeout(500);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.locator('[id="Actor\\/\\(esm\\/_wLQJmp6sEeuCNrhfBwojJQ\\)\\/TabularReferenceTableCreateButton"]').click();
 
@@ -300,7 +300,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(page.getByRole('main')).toContainText(name0);
         await expect(page.getByRole('main')).toContainText('huge');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: name0 }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: name0 }), /.*get$/);
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').fill(name0_update);
@@ -313,10 +313,12 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText(name0_update);
         await expect(page.getByRole('main')).toContainText('tiny');
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('row', { name: `Select row ${name0_update} tiny` }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('row', { name: `Select row ${name0_update} tiny` }), /.*get$/);
 
+        
         await page.getByRole('button').getByText('Delete').click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
     });
 
     test('Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)', async ({ page }) => {
@@ -349,7 +351,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
@@ -477,7 +479,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.locator('[id="Actor\\/\\(esm\\/_wLQJnJ6sEeuCNrhfBwojJQ\\)\\/TabularReferenceFieldTargetDefinedTable"]').getByRole('cell', { name: nameInternal3 }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator('[id="Actor\\/\\(esm\\/_wLQJnJ6sEeuCNrhfBwojJQ\\)\\/TabularReferenceFieldTargetDefinedTable"]').getByRole('gridcell', { name: nameInternal3 }), /.*get$/);
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
@@ -522,7 +524,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'RecycledThings 󰁔' }).click();
 
@@ -652,7 +654,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
-        await page.getByRole('cell', { name: name0 }).click();
+        await page.getByRole('gridcell', { name: name0 }).click();
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
@@ -690,7 +692,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'CreateSmallItems 󰁔' }).click();
 
@@ -791,7 +793,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'medium' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
-        await page.getByRole('cell', { name: name0 }).click();
+        await page.getByRole('gridcell', { name: name0 }).click();
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
