@@ -60,7 +60,7 @@ test.describe('Galaxies Access Create Modal', () => {
             { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
         ]);
 
-        await page.getByRole('cell', { name: galaxyName, exact: true }).click();
+        await page.getByRole('gridcell', { name: galaxyName, exact: true }).click();
 
         await expect(page.getByLabel('Name *')).toHaveValue(galaxyName);
         await expect(page.getByLabel('Constellation *')).toHaveValue(galaxyName + 'Cons');
@@ -121,7 +121,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.goto('');
 
         await page.getByRole('button', { name: '󰇧 Planet' }).click();
-        await page.getByRole('cell', { name: 'Adam' }).click();
+        await page.getByRole('gridcell', { name: 'Adam' }).click();
 
         await expect(page.getByLabel('Rewarded')).toHaveValue('0');
         await expect(page.getByLabel('Punished')).toHaveValue('0');
