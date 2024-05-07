@@ -58,8 +58,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
-        await tableHelper.getCell(tableHelper.getRow(page, 0), "name").hover(); 
-        await tableHelper.getSortButton(page, "name").click();       
+        await tableHelper.getCell(tableHelper.getRow(page, 0), "name").click();
     
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'A' }],
