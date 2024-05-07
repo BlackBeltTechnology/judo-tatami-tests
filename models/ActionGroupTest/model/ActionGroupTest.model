@@ -643,7 +643,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_rI5J0E7rEeycO-gUAWxcVg" name="Creature" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MWkPoE7sEeycO-gUAWxcVg" lower="0" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="planet" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="__2fFIE7pEeycO-gUAWxcVg" getterExpression="">
         <inherited xmi:id="_MWpvME7sEeycO-gUAWxcVg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_rJOhAE7rEeycO-gUAWxcVg" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="&quot;Creature&quot;" binding="_JO0tgE7qEeycO-gUAWxcVg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -703,10 +703,10 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_YTkpoE7rEeycO-gUAWxcVg" name="Galaxy" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" exportable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_B7jpUE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" exportable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ZAxcEORqEeuSU8xLq1yYbw" getterExpression="">
         <inherited xmi:id="_B7pI4E7sEeycO-gUAWxcVg"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_EgV6QE7sEeycO-gUAWxcVg" lower="0" upper="-1" target="_D0eC0Oq_EeuMzos2n42msw" name="matter" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_pgtZQORqEeuSU8xLq1yYbw" getterExpression="">
         <inherited xmi:id="_EgXvcE7sEeycO-gUAWxcVg"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Jr3IkBMbEe2_DOUDKkB20Q" lower="0" upper="1" target="_3t5HIBMaEe2_DOUDKkB20Q" name="astronomer" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_ptfHcBMaEe2_DOUDKkB20Q" getterExpression="">
@@ -847,7 +847,7 @@
       <view xmi:id="_Ndod8IpLEey5y6LC5xJDPg" name="View" label="Creature details" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_czqz0IpLEey5y6LC5xJDPg" name="Sign" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_e17mgIpLEey5y6LC5xJDPg" lower="0" upper="-1" target="_rI5J0E7rEeycO-gUAWxcVg" name="creatures" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_Ys2vcIpLEey5y6LC5xJDPg" getterExpression="">
         <inherited xmi:id="_e180oIpLEey5y6LC5xJDPg"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_c0ZMkIpLEey5y6LC5xJDPg" name="sign" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_ZnE8AIpLEey5y6LC5xJDPg" getterExpression="" identifier="false" memberType="MAPPED">
@@ -1034,7 +1034,7 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_WyGnsM8REe6B5cRt1U3gDw" name="BinaryTypeTest">
     <elements xsi:type="structure:TransferObjectType" xmi:id="_DpoUcM8xEe6U3KSieLrWmg" name="GalaxyDocumentTransfer" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUcc8xEe6U3KSieLrWmg" lower="0" upper="-1" target="_DpoUcM8xEe6U3KSieLrWmg" name="documents" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" binding="_JwvF8NYeEe61sPEiAs6Ysw" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUcc8xEe6U3KSieLrWmg" lower="0" upper="-1" target="_DpoUcM8xEe6U3KSieLrWmg" name="documents" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_JwvF8NYeEe61sPEiAs6Ysw" getterExpression="">
         <inherited xmi:id="_DpoUcs8xEe6U3KSieLrWmg"/>
       </relations>
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DpoUc88xEe6U3KSieLrWmg" lower="0" upper="1" target="_Dqda5s8xEe6U3KSieLrWmg" name="pictureInfo" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_DqDLM88xEe6U3KSieLrWmg" getterExpression="">
@@ -1154,7 +1154,7 @@
       <relations xsi:type="structure:OneWayRelationMember" xmi:id="_DqDLM88xEe6U3KSieLrWmg" lower="0" upper="1" target="_Dqcz0c8xEe6U3KSieLrWmg" name="picture" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_DqDLM88xEe6U3KSieLrWmg" getterExpression="">
         <inherited xmi:id="_DqDLNM8xEe6U3KSieLrWmg"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JwvF8NYeEe61sPEiAs6Ysw" lower="0" upper="-1" target="_DqDLMM8xEe6U3KSieLrWmg" name="documents" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_JwvF8NYeEe61sPEiAs6Ysw" lower="0" upper="-1" target="_DqDLMM8xEe6U3KSieLrWmg" name="documents" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_JwvF8NYeEe61sPEiAs6Ysw" getterExpression="">
         <inherited xmi:id="_Jw0lgNYeEe61sPEiAs6Ysw"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_DqDLNc8xEe6U3KSieLrWmg" name="allTypes" dataType="_A_z84M8NEe6B5cRt1U3gDw" defaultExpression="" binding="_DqDLNc8xEe6U3KSieLrWmg" getterExpression="" identifier="false" memberType="STORED">
@@ -1293,13 +1293,13 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_IdBtgNCbEe65Ld16OAb1kw" name="CreatePageTest">
     <elements xsi:type="structure:EntityType" xmi:id="_H7nNENCcEe6s2MvrQlzFKQ" name="StarSystem" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_n2ZHoNCcEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="stars" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_n2ZHoNCcEe6s2MvrQlzFKQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_n2ZHoNCcEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="stars" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_n2ZHoNCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_n2cK8NCcEe6s2MvrQlzFKQ"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_vYdK4NCcEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="compositionStars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_vYdK4NCcEe6s2MvrQlzFKQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_vYdK4NCcEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="compositionStars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_vYdK4NCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_vYm74NCcEe6s2MvrQlzFKQ"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3faD4NCcEe6s2MvrQlzFKQ" lower="0" upper="1" target="_-LVDoORpEeuSU8xLq1yYbw" name="biggestStar" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_3faD4NCcEe6s2MvrQlzFKQ" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_3faD4NCcEe6s2MvrQlzFKQ" lower="0" upper="1" target="_-LVDoORpEeuSU8xLq1yYbw" name="biggestStar" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_3faD4NCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_3fjN0NCcEe6s2MvrQlzFKQ"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_JxmeUNCcEe6s2MvrQlzFKQ" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_JxmeUNCcEe6s2MvrQlzFKQ" getterExpression="" identifier="false" memberType="STORED">
@@ -1327,13 +1327,13 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="__wBPMNCcEe6s2MvrQlzFKQ" name="StarSystemTransfer" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_tkPl0NCdEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_tkPl0NCdEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="stars" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_vYdK4NCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_tkWTgNCdEe6s2MvrQlzFKQ"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_03piANCdEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="aggregatedStars" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_03piANCdEe6s2MvrQlzFKQ" lower="0" upper="-1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="aggregatedStars" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_n2ZHoNCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_03vooNCdEe6s2MvrQlzFKQ"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_667TENCdEe6s2MvrQlzFKQ" lower="0" upper="1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="biggestStar" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="TRANSIENT" rangeType="ANY" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_667TENCdEe6s2MvrQlzFKQ" lower="0" upper="1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="biggestStar" createable="true" updateable="false" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="MAPPED" rangeType="ANY" binding="_3faD4NCcEe6s2MvrQlzFKQ" getterExpression="">
         <inherited xmi:id="_67BZsNCdEe6s2MvrQlzFKQ"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="__wSU8dCcEe6s2MvrQlzFKQ" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_JxmeUNCcEe6s2MvrQlzFKQ" getterExpression="" identifier="false" memberType="MAPPED">
@@ -1688,13 +1688,13 @@
   </elements>
   <elements xsi:type="namespace:Package" xmi:id="_kAhKwNF3Ee6VerkxrKTO4w" name="EntitiesOnFrontend">
     <elements xsi:type="structure:EntityType" xmi:id="__DdzsNF3Ee6VerkxrKTO4w" name="SpaceProbe" createable="false" updateable="false" deleteable="false">
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MzU18NF4Ee6VerkxrKTO4w" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="observedStarsComposition" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_MzU18NF4Ee6VerkxrKTO4w" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_MzU18NF4Ee6VerkxrKTO4w" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="observedStarsComposition" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_MzU18NF4Ee6VerkxrKTO4w" getterExpression="">
         <inherited xmi:id="_Mzf1ENF4Ee6VerkxrKTO4w"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Sj1cANF4Ee6VerkxrKTO4w" lower="0" upper="1" target="_-LVDoORpEeuSU8xLq1yYbw" name="lastObservedStar" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_Sj1cANF4Ee6VerkxrKTO4w" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Sj1cANF4Ee6VerkxrKTO4w" lower="0" upper="1" target="_-LVDoORpEeuSU8xLq1yYbw" name="lastObservedStar" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_Sj1cANF4Ee6VerkxrKTO4w" getterExpression="">
         <inherited xmi:id="_Sj9-4NF4Ee6VerkxrKTO4w"/>
       </relations>
-      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_YlfccNF4Ee6VerkxrKTO4w" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="observedStars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="STORED" rangeType="ANY" binding="_YlfccNF4Ee6VerkxrKTO4w" getterExpression="">
+      <relations xsi:type="structure:OneWayRelationMember" xmi:id="_YlfccNF4Ee6VerkxrKTO4w" lower="0" upper="-1" target="_-LVDoORpEeuSU8xLq1yYbw" name="observedStars" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_YlfccNF4Ee6VerkxrKTO4w" getterExpression="">
         <inherited xmi:id="_YlyXYNF4Ee6VerkxrKTO4w"/>
       </relations>
       <attributes xsi:type="structure:DataMember" xmi:id="_AxVDsNF4Ee6VerkxrKTO4w" name="name" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_AxVDsNF4Ee6VerkxrKTO4w" getterExpression="" identifier="false" memberType="STORED">
