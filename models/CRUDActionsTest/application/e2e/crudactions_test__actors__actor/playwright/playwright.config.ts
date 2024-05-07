@@ -33,7 +33,9 @@ export default defineConfig({
             use: {
                 ...devices['Desktop Chrome'],
                 baseURL: (process.env.APP_URL || 'http://localhost:8181') + '/CRUDActionsTest/Actor',
-                actionTimeout : 50000
+                actionTimeout : 50000,
+                viewport:{width:1920,height:1080} // if a table has many columns the last ones not rendered correctly.
+
             },
             expect: {
                 timeout : 20000

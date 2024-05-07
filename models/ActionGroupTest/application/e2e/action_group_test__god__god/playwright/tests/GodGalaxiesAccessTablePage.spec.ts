@@ -19,14 +19,15 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText(galaxyName);
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Maia Borealis');
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "real").locator('> span')).toHaveClass('mdi mdi-close-circle false');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "real").locator('> div span')).toHaveClass('mdi mdi-close-circle false');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toBeEmpty();
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "nakedEye").locator('> span')).toHaveClass('mdi mdi-close-circle false');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "nakedEye").locator('> div span')).toHaveClass('mdi mdi-close-circle false');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "darkMatter")).toBeEmpty();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "intergalacticDust")).toBeEmpty();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "interstellarMedium")).toBeEmpty();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "discovered")).toBeEmpty();
     });
+    
 
     test('String filters (eq, neq, like, matches) on Galaxies Access Table Page', async ({ page }) => {
         const galaxyName = 'Aris';
