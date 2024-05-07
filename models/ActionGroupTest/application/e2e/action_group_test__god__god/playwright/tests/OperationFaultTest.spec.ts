@@ -28,19 +28,19 @@ test.describe('Operation Input Modal', async () => {
       { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByRole('cell', { name: galaxyName }).click();
+    await page.getByRole('gridcell', { name: galaxyName }).click();
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(starName);
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
-    await apiHelper.triggerAndWait(page, page.getByRole('cell', { name: starName }));
+    await apiHelper.triggerAndWait(page, page.getByRole('gridcell', { name: starName }));
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox').fill(planetName);
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
-    await apiHelper.triggerAndWait(page, page.getByRole('cell', { name: planetName }));
+    await apiHelper.triggerAndWait(page, page.getByRole('gridcell', { name: planetName }));
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 

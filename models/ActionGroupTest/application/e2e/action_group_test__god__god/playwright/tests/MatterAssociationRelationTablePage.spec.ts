@@ -224,7 +224,7 @@ test.describe('Test List Association Relation Table Page', () => {
       { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_0, type: 'text' },
     ]);
 
-    await page.getByRole('cell', { name: GALAXY_NAME_0, exact: true }).click();
+    await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
     // Create 3 different types of matter
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
