@@ -205,7 +205,6 @@ jobs:
           path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
           retention-days: 10
 
-
       - name: Create message
         id: message
         if: ${{ always() }}
