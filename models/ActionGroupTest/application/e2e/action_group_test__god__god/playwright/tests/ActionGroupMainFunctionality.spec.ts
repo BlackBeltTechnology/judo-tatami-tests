@@ -43,7 +43,6 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
-
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Have', value: galaxyName }],
           ]);

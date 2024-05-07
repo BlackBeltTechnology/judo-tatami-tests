@@ -433,7 +433,6 @@ test.describe('Test CRUD actions on many relations', () => {
         await addFilter(page, 'name', 'like', 'equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-
         await page.getByRole('button', { name: '󰌸 Remove' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         // wait for derived table to surely update
