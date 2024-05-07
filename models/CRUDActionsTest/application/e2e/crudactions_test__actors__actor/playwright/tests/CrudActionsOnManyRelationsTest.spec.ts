@@ -313,8 +313,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText(name0_update);
         await expect(page.getByRole('main')).toContainText('tiny');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('row', { name: `Select row ${name0_update} tiny` }), /.*get$/);
-
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: name0_update }), /.*get$/);
         
         await page.getByRole('button').getByText('Delete').click();
 
@@ -429,6 +428,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
 
         await expect(page.getByRole('main')).toContainText(nameInternal3);
+
+        await page.locator('[id="Actor\\/\\(esm\\/_wLQJnJ6sEeuCNrhfBwojJQ\\)\\/TabularReferenceFieldTargetDefinedTable"]').first().getByText('NAME').click();
 
         await page.getByRole('button', { name: '󰌸 Remove' }).nth(2).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
