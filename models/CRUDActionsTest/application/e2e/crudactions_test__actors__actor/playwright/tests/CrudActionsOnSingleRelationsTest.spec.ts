@@ -26,7 +26,7 @@ test.describe('Test CRUD actions on single relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: color }), /.*get$/)
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/)
 
         await expect(page.getByLabel('Colour')).toHaveValue(color);
         await expect(page.getByLabel('huge')).toContainText('huge');
@@ -49,7 +49,7 @@ test.describe('Test CRUD actions on single relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await expect(page.getByLabel('Colour')).toHaveValue(color);
         await expect(page.getByLabel('huge')).toContainText('huge');
@@ -97,7 +97,7 @@ test.describe('Test CRUD actions on single relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: 'RedLining 󰁔' }).click();
 
@@ -141,7 +141,7 @@ test.describe('Test CRUD actions on single relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󱪝' }).first().click();
 
@@ -193,7 +193,7 @@ test.describe('Test CRUD actions on single relations', () => {
             { attributeName: 'colour', startOption: 'like', option: 'equal', value: color, type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('cell', { name: color }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByRole('row', { name: 'Select row Gray tiny' }).getByLabel('Select row').check();

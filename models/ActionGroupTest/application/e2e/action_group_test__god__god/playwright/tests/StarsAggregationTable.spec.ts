@@ -41,7 +41,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
 
-        await page.getByRole('cell', { name: GALAXY_NAME_0, exact: true }).click();
+        await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
@@ -57,13 +57,16 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
+
+        await tableHelper.getCell(tableHelper.getRow(page, 0), "name").click();
+    
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'A' }],
             [{ cellName: 'name', textOperation: 'Contain', value: 'B' }],
             [{ cellName: 'name', textOperation: 'Contain', value: 'C' }],
         ]);
 
-        await page.getByRole('cell', { name: 'A' }).click();
+        await page.getByRole('gridcell', { name: 'A' }).click();
 
         await page.getByRole('textbox', { name: 'name' }).click();
         await page.getByRole('textbox', { name: 'name' }).fill('A1');
@@ -108,7 +111,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'B' }],
         ]);
 
-        await page.getByRole('cell', { name: 'B' }).click();
+        await page.getByRole('gridcell', { name: 'B' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox').click();
         await page.getByRole('textbox').fill('CC');
@@ -141,7 +144,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_1, type: 'text' },
         ]);
 
-        await page.getByRole('cell', { name: GALAXY_NAME_1, exact: true }).click();
+        await page.getByRole('gridcell', { name: GALAXY_NAME_1, exact: true }).click();
 
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -195,7 +198,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_2, type: 'text' },
         ]);
 
-        await page.getByRole('cell', { name: GALAXY_NAME_2, exact: true }).click();
+        await page.getByRole('gridcell', { name: GALAXY_NAME_2, exact: true }).click();
 
         for (const name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();

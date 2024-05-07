@@ -44,7 +44,7 @@ test.describe('Galaxies Access View Page', () => {
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-        await page.getByRole('cell', { name: galaxyName }).click();
+        await page.getByRole('gridcell', { name: galaxyName }).click();
 
         await expect(page.getByLabel('Constellation *')).toHaveValue('Aries');
         await expect(page.getByLabel('Magnitude')).toHaveValue('2.34');
@@ -71,7 +71,7 @@ test.describe('Galaxies Access View Page', () => {
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-        await page.getByRole('cell', { name: galaxyName }).click();
+        await page.getByRole('gridcell', { name: galaxyName }).click();
 
         await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Jocelyn Bell Burnell');
 
@@ -124,7 +124,7 @@ test.describe('Galaxies Access View Page', () => {
             { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
         ]);
 
-        await page.getByRole('cell', { name: galaxyName }).click();
+        await page.getByRole('gridcell', { name: galaxyName }).click();
 
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName1);
@@ -175,7 +175,7 @@ test.describe('Galaxies Access View Page', () => {
             { attributeName: 'name', startOption: 'like', option: 'like', value: 'Antennae Galaxies', type: 'text' },
         ]);
 
-        await page.getByRole('cell', { name: 'Antennae Galaxies' }).click();
+        await page.getByRole('gridcell', { name: 'Antennae Galaxies' }).click();
 
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('');

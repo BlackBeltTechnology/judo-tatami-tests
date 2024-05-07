@@ -38,7 +38,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByLabel('Description *').click();
         await page.getByLabel('Description *').fill(description0);
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-        await page.getByRole('cell', { name: title0 }).click();
+        await page.getByRole('gridcell', { name: title0 }).click();
 
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle0);
@@ -59,7 +59,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('textbox', { name: 'Description' }).fill(description1);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
-        await page.getByRole('cell', { name: argumentTitle0 }).click();
+        await page.getByRole('gridcell', { name: argumentTitle0 }).click();
 
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
@@ -104,7 +104,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('textbox', { name: 'Description' }).fill(description5);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
-        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle2, exact: true }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
 
@@ -113,7 +113,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await expect(page.getByRole('main')).toContainText(argumentTitle4);
         await expect(page.getByRole('main')).toContainText(argumentTitle5);
 
-        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle2, exact: true }).click();
 
         await page.getByRole('button', { name: '󰅂 voteUp' }).click();
         await page.getByRole('button', { name: '󰅂 voteDown' }).click();
@@ -128,14 +128,14 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
 
-        await page.getByRole('cell', { name: argumentTitle3, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle3, exact: true }).click();
 
         await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle3);
         await expect(page.getByLabel('Description *')).toHaveValue(description3);
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
 
-        await page.getByRole('cell', { name: argumentTitle4, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle4, exact: true }).click();
 
         await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle4);
         await expect(page.getByLabel('Description *')).toHaveValue(description4);
@@ -169,7 +169,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await expect(page.getByRole('main')).toContainText(argumentTitle6);
         await expect(page.getByRole('main')).toContainText(argumentTitle7);
 
-        await page.getByRole('cell', { name: argumentTitle6, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle6, exact: true }).click();
 
         await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle6);
         await expect(page.getByLabel('Description *')).toHaveValue(description6);
@@ -180,7 +180,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
 
-        await page.getByRole('cell', { name: argumentTitle2, exact: true }).click();
+        await page.getByRole('gridcell', { name: argumentTitle2, exact: true }).click();
 
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle8);

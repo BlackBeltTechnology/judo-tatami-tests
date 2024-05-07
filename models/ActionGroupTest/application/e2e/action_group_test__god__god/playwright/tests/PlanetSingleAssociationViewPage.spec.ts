@@ -19,9 +19,13 @@ test.describe('Test Single Association View Page', () => {
             [{ cellName: 'name', textOperation: 'Contain', value: 'Adam' }, { cellName: 'id', textOperation: 'Contain', value: '1' }],
         ]);
 
-        await page.getByRole('cell', { name: 'Adam' }).click();
+        await page.getByRole('gridcell', { name: 'Adam' }).click();
 
         await page.getByRole('button', { name: 'Planet 󰁔' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: 'Adam', type: 'text' },
+        ], false);
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'Adam' }, { cellName: 'id', textOperation: 'Contain', value: '1' }],
