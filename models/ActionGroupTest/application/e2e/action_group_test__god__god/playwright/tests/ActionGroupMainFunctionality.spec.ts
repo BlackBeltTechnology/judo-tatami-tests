@@ -314,14 +314,15 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
-     // TODO JNG-5548
-     test.skip('TestPlanet operations', async ({ page }) => {
+     test('TestPlanet operations', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0NameUpdated = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const creatureID = faker.string.numeric(6);
+
           await prepareTest(page, galaxyName);
 
           await page.goto('');
@@ -367,11 +368,11 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill('100');
+          await page.getByLabel('Id *').fill(creatureID);
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await page.getByRole('button', { name: '󱗃 Submit' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -379,11 +380,11 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature1Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill('101');
+          await page.getByLabel('Id *').fill(creatureID + '1');
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await page.getByRole('row', { name: 'Select row shooting star 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await page.getByRole('button', { name: '󱗃 Submit' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(2);
 
@@ -432,20 +433,29 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByText(creature0NameUpdated).click();
           await page.getByRole('button', { name: '󱌹 HateGod' }).click();
-
-          await expect(page.getByLabel('', { exact: true })).toContainText('I hate you, God!');
+          
+          await page.getByText('I hate you, God!').click();
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await page.getByRole('button', { name: '󱍃 LoveGod' }).click();
 
-          await expect(page.getByLabel('', { exact: true })).toContainText('I love you, God!');
+          await page.getByText('I love you, God!').click();
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();
+
           await page.getByRole('button', { name: '󱍋 TalkToGod' }).click();
-          await page.getByLabel('Message').fill('Hello');
-          await page.getByRole('button', { name: '󱍋 Submit' }).click();
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'message', startOption: 'like', option: 'like', value: "message1", type: 'text' },
+          ]);
+
+          await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
+          await page.getByRole('button', { name: '󱓞 Submit' }).click();
+
           await page.getByRole('button', { name: '󰁍 Back' }).click();
           await page.getByRole('button', { name: '󰼱 Destroy Life' }).click();
+
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
 
