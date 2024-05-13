@@ -124,7 +124,7 @@ jobs:
   build_model_ActionGroupTest:
     name: ⏳ Build ActionGroupTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -253,7 +253,7 @@ jobs:
   build_model_ApplicationSelectionTest:
     name: ⏳ Build ApplicationSelectionTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -382,7 +382,7 @@ jobs:
   build_model_CardsAndLabelsTest:
     name: ⏳ Build CardsAndLabelsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -511,7 +511,7 @@ jobs:
   build_model_CRUDActionsTest:
     name: ⏳ Build CRUDActionsTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -640,7 +640,7 @@ jobs:
   build_model_OperationParametersTest:
     name: ⏳ Build OperationParametersTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -769,7 +769,7 @@ jobs:
   build_model_SimpleOrderManagement:
     name: ⏳ Build SimpleOrderManagement, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -898,7 +898,7 @@ jobs:
   build_model_RelationTest:
     name: ⏳ Build RelationTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -1027,7 +1027,7 @@ jobs:
   build_model_DebateTest:
     name: ⏳ Build DebateTest, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
