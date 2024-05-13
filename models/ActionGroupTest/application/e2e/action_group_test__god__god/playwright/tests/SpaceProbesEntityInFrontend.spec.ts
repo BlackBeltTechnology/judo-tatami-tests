@@ -40,7 +40,6 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByText(probeName).click();
 
-     
    };
 
    test('Space Probe Access Table {C, U, D}', async ({ page }) => {
