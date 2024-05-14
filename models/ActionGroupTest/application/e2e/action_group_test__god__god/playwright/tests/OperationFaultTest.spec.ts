@@ -18,7 +18,8 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+    await page.getByLabel('Name *').click();
     await page.getByLabel('Name *').fill(galaxyName);
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill(constellationName);

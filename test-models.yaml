@@ -28,6 +28,8 @@ models:
   - name: OperationParametersTest
     actors:
       - name: OperationParametersTest::Actor
+        testActor: true
+    playwrightTest: true
 
   - name: SimpleOrderManagement
     actors:
