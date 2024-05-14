@@ -76,7 +76,7 @@ test.describe('Test Florists operations ()', () => {
         await prepareTest(page, floristsName);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰎏 DecorateGarden' }), /.*get$/);
-
+ 
         await expect(page.getByLabel('Address')).toHaveValue('52 Silk Road, Rainbow City');
         await expect(page.getByLabel('Pretty')).toBeChecked();
         await expect(page.getByLabel('Gnome', { exact : true })).toHaveValue('red');
