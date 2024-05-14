@@ -107,7 +107,12 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
 
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
+    ]);
+    
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
 
@@ -118,6 +123,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('button', { name: '󰌸 Remove' }).click();
 
     apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -141,7 +147,6 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
 
     apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
-    
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
 
