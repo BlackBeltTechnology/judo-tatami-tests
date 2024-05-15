@@ -461,7 +461,7 @@
         <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" label="Mass" iconName="blur" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
         <components xsi:type="ui:DataField" xmi:id="_uN0FQFENEeyWtMpj61RngA" name="shortNote" label="Short Note" iconName="scatter-plot-outline" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       </form>
-      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" label="List of Matters" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" label="List of Matters" countRows="true" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw" formatValue="true"/>
       </table>
