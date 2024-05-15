@@ -212,7 +212,7 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeDisabled();
         await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
         await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
 
         await page.getByRole('button', { name: '󰆓 Update' }).click();
 

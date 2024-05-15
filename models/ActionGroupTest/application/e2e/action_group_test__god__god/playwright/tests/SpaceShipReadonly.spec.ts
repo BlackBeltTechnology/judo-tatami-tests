@@ -138,4 +138,38 @@ test.describe('Test the read-only relations', () => {
 
     });
 
+
+    test.skip('The table action are not available when the view is in edit mode (association aggregations)', async ({ page }) => {
+     const spaceShipName = TEST_DATA_PREFIX + faker.string.alpha(10);
+     const crewName = TEST_DATA_PREFIX + faker.string.alpha(10);
+     const engineName = TEST_DATA_PREFIX + faker.string.alpha(10);
+     const missionName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+     await prepareTest(page, spaceShipName, crewName, engineName);
+
+     await page.getByRole('gridcell', { name: spaceShipName, exact:true }).click(); 
+
+     await page.getByRole('button', { name: '󱪝 Create' }).click();
+     await page.getByRole('textbox', { name: 'Name' }).fill(missionName);
+     await page.getByRole('button', { name: '󰆓 Create' }).click();
+
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('4123');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('1234');
+
+     await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeDisabled();
+     await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
+     await expect(page.getByRole('button', { name: '󱫄 Add' })).toBeEnabled();
+     await expect(page.getByRole('button', { name: '󰌸 Clear' })).toBeEnabled();
+
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+
+     await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+     await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
+     await expect(page.getByRole('button', { name: '󱫄 Add' })).toBeEnabled();
+     await expect(page.getByRole('button', { name: '󰌸 Clear' })).toBeEnabled();
+     
+ });
+
 });
