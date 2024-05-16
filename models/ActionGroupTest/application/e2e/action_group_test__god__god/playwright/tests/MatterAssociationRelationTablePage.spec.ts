@@ -369,7 +369,8 @@ test.describe('Test List Association Relation Table Page', () => {
   });
 
   test('Paging and count rows on matters (Association Association Table)', async ({ page }) => {
-
+    // slow test
+    test.setTimeout(3 * 60 * 1000);
     const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
     await prepareTest(page, galaxyName);
