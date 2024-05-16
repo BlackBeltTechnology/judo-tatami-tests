@@ -161,7 +161,18 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByText('Send a Sign'), /.*range$/);
 
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'talking animals', type: 'text' },
+          ]);
+
           await page.getByRole('gridcell', { name: 'talking animals' }).click();
+
+          await openClearAndApplyFilters(page, apiHelper, 1);
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'ghost', type: 'text' },
+          ]);
+
           await page.getByRole('gridcell', { name: 'ghost' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
 
