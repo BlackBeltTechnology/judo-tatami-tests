@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
@@ -10,9 +10,32 @@ test.describe('Test List Association Relation Table Page', () => {
 
   const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
   const GALAXY_MAGNITUDE_0 = faker.number.int({ min: 1, max: 500 });
-  const MASS_0 = faker.number.int({ min: 10, max: 15000 });
+  const MASS_0 = faker.number.int({ min: 1000, max: 100000 });
   const MASS_1 = MASS_0 + 1;
   const MASS_2 = MASS_1 + 1;
+
+    const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
+      await page.goto('');
+      await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+      
+      await page.getByRole('button', { name: '󱪝 Create' }).click();
+      await page.getByLabel('Name *').click();
+      await page.getByLabel('Name *').fill(galaxyName);
+      await page.getByRole('checkbox', { name: 'Real' }).check();
+      await page.getByLabel('Constellation *').click();
+      await page.getByLabel('Constellation *').fill('Aries');
+      await page.getByLabel('OriginOfName').click();
+      await page.getByLabel('OriginOfName').fill('Origin...');
+      await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
+      await page.getByRole('textbox', { name: 'Magnitude' }).click();
+      await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
+      await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
+      await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
+      await page.getByLabel('Astronomer').click();
+      await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+  };
+
 
   test('Open matters view and loads data', async ({ page }) => {
     await page.goto('');
@@ -344,4 +367,71 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await expect(tableHelper.getRows(page)).toHaveCount(0);
   });
+
+  test('Paging and count rows on matters (Association Association Table)', async ({ page }) => {
+    // slow test
+    test.setTimeout(3 * 60 * 1000);
+    const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+    await prepareTest(page, galaxyName);
+
+    await page.goto('');
+    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+    await openAddAndApplyFilters(page, apiHelper, [
+        { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+    ]);
+    await expect(tableHelper.getRows(page)).toHaveCount(1);
+
+    await page.getByRole('gridcell', { name: galaxyName }).click();
+
+    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+
+    for (let i = 1; i < 51; i++) {
+      const num = faker.number.int({min: 1000, max:10000});
+
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+      await page.getByLabel('Type *').click();
+      await page.getByRole('option', { name: 'dark' }).click();
+      await page.getByLabel('Mass', { exact: true }).click();
+      await page.getByLabel('Mass', { exact: true }).fill(num.toString());
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    }
+
+    await page.getByLabel('10').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '5', exact: true }), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('1–5 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('6–10 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('11–15 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('16–20 / 50');
+    await page.getByLabel('5').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '10', exact: true }), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('1–10 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('11–20 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('21–30 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('31–40 / 50');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('41–50 / 50');
+    await page.getByLabel('10').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '25', exact: true }), /.*list$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('26–50 / 50');
+
+    await page.getByLabel('25').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '50', exact: true }), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('1–50 / 50');
+    await expect(page.getByLabel('Go to next page')).toBeDisabled();
+    
+    await page.getByLabel('Select all rows').check();
+    await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+    await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+
+  });
+
 });
