@@ -69,7 +69,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.string.numeric(6);
+          const creatureID = faker.number.int({min: 1000, max: 100000});
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -79,7 +79,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID);
+          await page.getByLabel('Id *').fill(creatureID.toString());
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
@@ -112,7 +112,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.string.numeric(6);
+          const creatureID = faker.number.int({min: 1000, max: 100000});
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -122,7 +122,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID);
+          await page.getByLabel('Id *').fill(creatureID.toString());
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
@@ -176,7 +176,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.string.numeric(6);
+          const creatureID = faker.number.int({min: 1000, max: 100000});
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -186,7 +186,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID);
+          await page.getByLabel('Id *').fill(creatureID.toString());
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
@@ -211,7 +211,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.string.numeric(6);
+          const creatureID = faker.number.int({min: 1000, max: 100000});
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -221,7 +221,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
           await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID);
+          await page.getByLabel('Id *').fill(creatureID.toString());
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },

@@ -94,7 +94,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int({ min: 1000, max: 5000 });
+    const id = faker.number.int({ min: 1000, max: 100000 });
 
     await page.goto('');
 
@@ -172,7 +172,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int({ min: 1000, max: 5000 });
+    const id = faker.number.int({ min: 1000, max: 100000 });
 
     await page.goto('');
 

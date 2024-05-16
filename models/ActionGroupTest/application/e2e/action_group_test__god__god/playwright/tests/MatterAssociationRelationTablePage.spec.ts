@@ -380,7 +380,6 @@ test.describe('Test List Association Relation Table Page', () => {
     await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
     ]);
-
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 
     await page.getByRole('gridcell', { name: galaxyName }).click();

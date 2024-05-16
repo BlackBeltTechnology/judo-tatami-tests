@@ -23,7 +23,9 @@ test.describe('Operation Input Modal', async () => {
     await page.getByLabel('Name *').fill(galaxyName);
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill(constellationName);
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await page.getByLabel('OriginOfName').click();
+    await page.getByLabel('OriginOfName').fill('Origin...');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
