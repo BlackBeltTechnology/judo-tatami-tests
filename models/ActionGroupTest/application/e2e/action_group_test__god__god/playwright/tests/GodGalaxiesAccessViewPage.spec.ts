@@ -59,7 +59,7 @@ test.describe('Galaxies Access View Page', () => {
 
     test('Relation types are present on Access View page', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const mass0 = faker.number.int({ min: 10, max: 15000 });
+        const mass0 = faker.number.int({ min: 1000, max: 100000 });
         await prepareTest(page, galaxyName);
 
         await page.goto('');
@@ -80,7 +80,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Mass').fill(mass0.toString());
         await page.getByLabel('ShortNote').click();
         await page.getByLabel('ShortNote').fill('dark');
-        await page.getByRole('button', { name: '󰅂 Submit' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
         await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 

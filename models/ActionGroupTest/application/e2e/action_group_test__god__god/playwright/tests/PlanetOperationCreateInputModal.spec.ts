@@ -69,7 +69,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
 
     await expect(page.getByLabel('Id *')).not.toBeEmpty();
     await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
@@ -80,7 +80,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill('');
     await page.getByRole('button', { name: '󱗃 Submit' }).click();
@@ -102,7 +102,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
@@ -180,7 +180,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();

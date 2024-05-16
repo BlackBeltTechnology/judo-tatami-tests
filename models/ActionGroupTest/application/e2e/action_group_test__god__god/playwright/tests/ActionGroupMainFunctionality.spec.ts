@@ -190,7 +190,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
      test('Create Matter operations (Operation with unmapped transfer object input)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const mass_0 = faker.number.int({ min: 10, max: 15000 });
+          const mass_0 = faker.number.int({ min: 1000, max: 100000 });
           await prepareTest(page, galaxyName);
 
           await page.goto('');
@@ -208,7 +208,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Mass').fill(mass_0.toString());
           await page.getByLabel('ShortNote').click();
           await page.getByLabel('ShortNote').fill('dark');
-          await page.getByRole('button', { name: '󰅂 Submit' }).click();
+          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
           await expect(page.getByLabel('Dark Matter')).toHaveValue(formatNumber(mass_0));
 
@@ -219,7 +219,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Mass').fill(mass_0.toString());
           await page.getByLabel('ShortNote').click();
           await page.getByLabel('ShortNote').fill('interGal');
-          await page.getByRole('button', { name: '󰅂 Submit' }).click();
+          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
           await expect(page.getByLabel('Intergalactic Dust')).toHaveValue(formatNumber(mass_0));
 
@@ -230,7 +230,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByLabel('Mass').fill(mass_0.toString());
           await page.getByLabel('ShortNote').click();
           await page.getByLabel('ShortNote').fill('interStel');
-          await page.getByRole('button', { name: '󰅂 Submit' }).click();
+          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
           await expect(page.getByLabel('Interstellar Medium')).toHaveValue(formatNumber(mass_0));
 
