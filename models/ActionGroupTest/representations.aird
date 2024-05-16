@@ -21,7 +21,7 @@
         <description xmi:type="description_2:EditionTableDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='AnnotationTable']"/>
         <target xmi:type="namespace:Model" href="model/ActionGroupTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nk8-oOOjEeuTFeBuQgBSDg" name="ActionGroupTest" repPath="#_nkg5wOOjEeuTFeBuQgBSDg" changeId="1715857953811">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_nk8-oOOjEeuTFeBuQgBSDg" name="ActionGroupTest" repPath="#_nkg5wOOjEeuTFeBuQgBSDg" changeId="1715859051141">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/ActionGroupTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
@@ -5005,6 +5005,22 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_8fyR0NF-Ee6VerkxrKTO4w" id="(0.5,0.35)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_8fyR0dF-Ee6VerkxrKTO4w" id="(0.5,0.5)"/>
         </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_v8XFIBN3Ee-eFrzoTQxxtA" type="4001" element="_v8SMoBN3Ee-eFrzoTQxxtA" source="_LlQHcE7sEeycO-gUAWxcVg" target="_NYRkQE7sEeycO-gUAWxcVg">
+          <children xmi:type="notation:Node" xmi:id="_v8dLwBN3Ee-eFrzoTQxxtA" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_v8dLwRN3Ee-eFrzoTQxxtA" y="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_v8dy0BN3Ee-eFrzoTQxxtA" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_v8dy0RN3Ee-eFrzoTQxxtA" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_v8dy0hN3Ee-eFrzoTQxxtA" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_v8dy0xN3Ee-eFrzoTQxxtA" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_v8XFIRN3Ee-eFrzoTQxxtA"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_v8XFIhN3Ee-eFrzoTQxxtA" fontName=".AppleSystemUIFont" fontHeight="12"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_v8XFIxN3Ee-eFrzoTQxxtA" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_v8iEQBN3Ee-eFrzoTQxxtA" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_v8iEQRN3Ee-eFrzoTQxxtA" id="(0.5,0.5)"/>
+        </edges>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_nlnF8OOjEeuTFeBuQgBSDg" source="DANNOTATION_CUSTOMIZATION_KEY">
@@ -5150,6 +5166,12 @@
         <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_8b8TzNF-Ee6VerkxrKTO4w" lineStyle="dash" sourceArrow="Diamond" sizeComputationExpression="2" routingStyle="manhattan">
           <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelation']"/>
           <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_8b8TzdF-Ee6VerkxrKTO4w" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
+            <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
+          </endLabelStyleDescription>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_v7ydYBN3Ee-eFrzoTQxxtA" sizeComputationExpression="2" routingStyle="manhattan">
+          <strokeColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='Relation']"/>
+          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_v7ydYRN3Ee-eFrzoTQxxtA" showIcon="false" labelExpression="aql:self.getMember().getLineDisplayLabel()">
             <labelColor xmi:type="description:UserFixedColor" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@userColorsPalettes[name='Palette1']/@entries[name='TransferRelationFont']"/>
           </endLabelStyleDescription>
         </computedStyleDescriptions>
@@ -6367,7 +6389,9 @@
           <ownedElements xmi:type="diagram:DNodeListElement" uid="_NX37qk7sEeycO-gUAWxcVg" name="planet : Planet [0..1]" tooltipText=" &#xA; Name: planet &#xA; Target: ActionGroupTest::View::Planet &#xA; Cardinality: [0..1] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="diagram:Square" uid="_MajEZxN1Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_DHq3IU7sEeycO-gUAWxcVg" labelPosition="node"/>
+            <ownedStyle xmi:type="diagram:Square" uid="_v7b4GBN3Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
+              <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']/@style"/>
+            </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
         </ownedDiagramElements>
@@ -6517,16 +6541,18 @@
             <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@style"/>
           </ownedStyle>
           <actualMapping xmi:type="description_3:ContainerMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']"/>
-          <ownedElements xmi:type="diagram:DNodeListElement" uid="_DHq3IE7sEeycO-gUAWxcVg" name="stars : Star [0..*]" tooltipText=" &#xA; Name: stars &#xA; Target: ActionGroupTest::View::Star &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: false &#xA; Update is allowed: false &#xA; Delete is allowed: false &#xA;">
+          <ownedElements xmi:type="diagram:DNodeListElement" uid="_DHq3IE7sEeycO-gUAWxcVg" name="stars : Star [0..*]" tooltipText=" &#xA; Name: stars &#xA; Target: ActionGroupTest::View::Star &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="diagram:Square" uid="_MakSiBN1Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_DHq3IU7sEeycO-gUAWxcVg" labelPosition="node"/>
+            <ownedStyle xmi:type="diagram:Square" uid="_v7cfLRN3Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png" labelAlignment="LEFT" description="_iWdOY07sEeycO-gUAWxcVg" labelPosition="node"/>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
           <ownedElements xmi:type="diagram:DNodeListElement" uid="_GNc8U07sEeycO-gUAWxcVg" name="matter : Matter [0..*]" tooltipText=" &#xA; Name: matter &#xA; Target: ActionGroupTest::View::Matter &#xA; Cardinality: [0..*] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="diagram:Square" uid="_MakSihN1Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png" labelAlignment="LEFT" description="_DHq3IU7sEeycO-gUAWxcVg" labelPosition="node"/>
+            <ownedStyle xmi:type="diagram:Square" uid="_v7cfLxN3Ee-eFrzoTQxxtA" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png" labelAlignment="LEFT" labelPosition="node">
+              <description xmi:type="style:SquareDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']/@style"/>
+            </ownedStyle>
             <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferRelationCompartment']/@subNodeMappings[name='TransferRelation']"/>
           </ownedElements>
           <ownedElements xmi:type="diagram:DNodeListElement" uid="_LrgFKhMbEe2_DOUDKkB20Q" name="astronomer : Astronomer [0..1]" tooltipText=" &#xA; Name: astronomer &#xA; Target: ActionGroupTest::View::Astronomer &#xA; Cardinality: [0..1] &#xA; Default value:  &#xA; Read-only: false &#xA; Create is allowed: true &#xA; Update is allowed: true &#xA; Delete is allowed: true &#xA;">
@@ -7114,19 +7140,19 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_DHvvoE7sEeycO-gUAWxcVg" sourceNode="_YUNi0E7rEeycO-gUAWxcVg" targetNode="_ePtQ4E7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;stars">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_DHvvoE7sEeycO-gUAWxcVg" sourceNode="_YUNi0E7rEeycO-gUAWxcVg" targetNode="_ePtQ4E7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;stars&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Ma-iMBN1Ee-eFrzoTQxxtA" description="_lHvtYIpMEey5y6LC5xJDPg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Ma-iMRN1Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_v7ydZhN3Ee-eFrzoTQxxtA" description="_iWkjKE7sEeycO-gUAWxcVg" sourceArrow="FillDiamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_v7ydZxN3Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_GNib5E7sEeycO-gUAWxcVg" sourceNode="_YUNi0E7rEeycO-gUAWxcVg" targetNode="_D1O30Oq_EeuMzos2n42msw" endLabel="[0..*]&#xA;matter">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_GNib5E7sEeycO-gUAWxcVg" sourceNode="_YUNi0E7rEeycO-gUAWxcVg" targetNode="_D1O30Oq_EeuMzos2n42msw" endLabel="[0..*]&#xA;matter&#xA;{C,U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Ma-iNBN1Ee-eFrzoTQxxtA" description="_lHvtYIpMEey5y6LC5xJDPg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Ma-iNRN1Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_v7ydahN3Ee-eFrzoTQxxtA" description="_v7ydYBN3Ee-eFrzoTQxxtA" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_v7ydaxN3Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
@@ -7138,7 +7164,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_LlA26E7sEeycO-gUAWxcVg" sourceNode="_oUr80E7rEeycO-gUAWxcVg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;{U,D}">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_LlA26E7sEeycO-gUAWxcVg" outgoingEdges="_v8SMoBN3Ee-eFrzoTQxxtA" sourceNode="_oUr80E7rEeycO-gUAWxcVg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;{U,D}">
       <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_rY9wtk7sEeycO-gUAWxcVg" description="_rY9wtE7sEeycO-gUAWxcVg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
@@ -7146,11 +7172,11 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_NYAehE7sEeycO-gUAWxcVg" sourceNode="_rJUnoE7rEeycO-gUAWxcVg" targetNode="_oUr80E7rEeycO-gUAWxcVg" endLabel="[0..1]&#xA;planet">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_NYAehE7sEeycO-gUAWxcVg" incomingEdges="_v8SMoBN3Ee-eFrzoTQxxtA" sourceNode="_rJUnoE7rEeycO-gUAWxcVg" targetNode="_oUr80E7rEeycO-gUAWxcVg" endLabel="[0..1]&#xA;planet&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Ma97KBN1Ee-eFrzoTQxxtA" description="_lHvtYIpMEey5y6LC5xJDPg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Ma97KRN1Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_v7ydYhN3Ee-eFrzoTQxxtA" description="_v7ydYBN3Ee-eFrzoTQxxtA" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_v7ydYxN3Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
@@ -7303,11 +7329,11 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_e2UBEIpLEey5y6LC5xJDPg" sourceNode="_c0sukIpLEey5y6LC5xJDPg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_e2UBEIpLEey5y6LC5xJDPg" sourceNode="_c0sukIpLEey5y6LC5xJDPg" targetNode="_rJUnoE7rEeycO-gUAWxcVg" endLabel="[0..*]&#xA;creatures&#xA;">
       <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_e17mgIpLEey5y6LC5xJDPg"/>
       <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_e17mgIpLEey5y6LC5xJDPg"/>
-      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_Ma-iQBN1Ee-eFrzoTQxxtA" description="_lHvtYIpMEey5y6LC5xJDPg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="238,201,142">
-        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_Ma-iQRN1Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_v7zEcBN3Ee-eFrzoTQxxtA" description="_rY9wtE7sEeycO-gUAWxcVg" sourceArrow="Diamond" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_v7zEcRN3Ee-eFrzoTQxxtA" showIcon="false" labelColor="69,70,67"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelation']"/>
     </ownedDiagramElements>
@@ -7613,6 +7639,14 @@
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_8b7sktF-Ee6VerkxrKTO4w" showIcon="false" labelColor="136,138,133"/>
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferObjectMapping']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_v8SMoBN3Ee-eFrzoTQxxtA" sourceNode="_LlA26E7sEeycO-gUAWxcVg" targetNode="_NYAehE7sEeycO-gUAWxcVg">
+      <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_KoNQYE7sEeycO-gUAWxcVg"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_v8SMoRN3Ee-eFrzoTQxxtA" lineStyle="dash" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelationPair']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_v8SMohN3Ee-eFrzoTQxxtA" labelSize="12"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@edgeMappings[name='TransferRelationPair']"/>
     </ownedDiagramElements>
     <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
     <activatedFilters xmi:type="filter:CompositeFilterDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@filters[name='HideInheritedOperationLines']"/>

@@ -20,8 +20,8 @@ test.describe('Test Single Association View Page', () => {
         ]);
 
         await page.getByRole('gridcell', { name: 'Adam' }).click();
-
-        await page.getByRole('button', { name: 'Planet 󰁔' }).click();
+        
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);  
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'like', option: 'like', value: 'Adam', type: 'text' },
