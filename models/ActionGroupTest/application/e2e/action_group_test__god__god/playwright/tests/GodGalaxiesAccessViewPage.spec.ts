@@ -185,4 +185,42 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
         await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
     });
+
+    test.skip('The table action are not available when the view is in edit mode (composition aggregations)', async ({ page }) => {
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await prepareTest(page, galaxyName);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: galaxyName }), /.*get$/);
+        
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).fill(starName);
+        await page.getByRole('button', { name: '󰆓 Create' }).click();
+
+        await page.getByRole('textbox', { name: 'Name' }).first().click();
+        await page.getByRole('textbox', { name: 'Name' }).first().fill(galaxyName + '_Diff');
+        await page.getByRole('textbox', { name: 'Constellation' }).first().click();
+        await page.getByRole('textbox', { name: 'Constellation' }).first().fill('Aries_Diff');
+        await page.waitForTimeout(200);
+
+        await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+
+        await page.getByRole('button', { name: '󰆓 Update' }).click();
+
+        await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        
+    });
+
 });
