@@ -18,11 +18,14 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+    await page.getByLabel('Name *').click();
     await page.getByLabel('Name *').fill(galaxyName);
     await page.getByLabel('Constellation *').click();
     await page.getByLabel('Constellation *').fill(constellationName);
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await page.getByLabel('OriginOfName').click();
+    await page.getByLabel('OriginOfName').fill('Origin...');
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
@@ -44,7 +47,7 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await page.getByRole('button', { name: '󱗃 Create Creature' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󱗃 Submit' }));
 
     await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
