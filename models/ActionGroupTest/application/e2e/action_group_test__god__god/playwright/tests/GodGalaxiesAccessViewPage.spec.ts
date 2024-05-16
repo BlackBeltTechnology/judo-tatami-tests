@@ -27,7 +27,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
     };
 
     test('Primitive types are present, values are fine on Access View page', async ({ page }) => {
@@ -201,7 +201,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await page.getByRole('textbox', { name: 'Name' }).first().click();
         await page.getByRole('textbox', { name: 'Name' }).first().fill(galaxyName + '_Diff');

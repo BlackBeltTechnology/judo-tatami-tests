@@ -15,14 +15,14 @@ test.describe('Test the read-only relations', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'CrewName' }).click();
           await page.getByRole('textbox', { name: 'CrewName' }).fill(crewName);
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await page.getByRole('button', { name: '󱓞 Engines' }).click();
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(engineName);
           await page.getByRole('textbox', { name: 'EnginePerformance' }).click();
           await page.getByRole('textbox', { name: 'EnginePerformance' }).fill('242');
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
 
           await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
@@ -75,7 +75,7 @@ test.describe('Test the read-only relations', () => {
           await page.getByLabel('Allow Update Engine').uncheck();
 
 
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
 
           await openAddAndApplyFilters(page, apiHelper, [
@@ -151,7 +151,7 @@ test.describe('Test the read-only relations', () => {
 
      await page.getByRole('button', { name: '󱪝 Create' }).click();
      await page.getByRole('textbox', { name: 'Name' }).fill(missionName);
-     await page.getByRole('button', { name: '󰆓 Create' }).click();
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
      await page.getByLabel('Diameter').click();
      await page.getByLabel('Diameter').fill('4123');

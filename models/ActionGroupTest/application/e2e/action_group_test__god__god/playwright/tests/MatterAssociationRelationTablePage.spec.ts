@@ -33,7 +33,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
       await page.getByLabel('Astronomer').click();
       await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
-      await page.getByRole('button', { name: '󰆓 Create' }).click();
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
   };
 
 

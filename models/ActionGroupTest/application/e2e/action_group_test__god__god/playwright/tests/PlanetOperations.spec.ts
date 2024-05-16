@@ -27,11 +27,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-          await page.goto('');
-
-          await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
@@ -42,7 +38,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
@@ -53,7 +49,7 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox').fill(planetName);
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [

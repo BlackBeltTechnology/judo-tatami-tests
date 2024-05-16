@@ -45,7 +45,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
 
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'Name', startOption: 'like', option: 'like', value: systemName, type: 'text' },
@@ -66,7 +66,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(page.getByRole('grid')).toContainText(starName3);
@@ -87,7 +87,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(page.getByRole('grid')).toContainText(starName4);
@@ -106,7 +106,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(page.getByRole('grid')).toContainText(starName5);

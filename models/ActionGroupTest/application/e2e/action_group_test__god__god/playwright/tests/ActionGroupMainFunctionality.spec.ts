@@ -27,7 +27,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
      };
 
      test('Filter the created TestGalaxy (Access Table page : Filter)', async ({ page }) => {
@@ -293,7 +293,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [

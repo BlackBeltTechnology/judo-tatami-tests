@@ -88,7 +88,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(starName01);
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName01);
