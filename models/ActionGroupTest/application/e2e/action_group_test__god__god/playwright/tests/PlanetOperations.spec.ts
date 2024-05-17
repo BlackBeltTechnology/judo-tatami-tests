@@ -65,7 +65,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.number.int({min: 1000, max: 100000});
+          const creatureID = faker.number.int(7);;
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -108,7 +108,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.number.int({min: 1000, max: 100000});
+          const creatureID = faker.number.int(7);;
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -183,7 +183,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.number.int({min: 1000, max: 100000});
+          const creatureID = faker.number.int(7);;
 
           await prepareTest(page, galaxyName, starName, planetName);
 
@@ -218,7 +218,7 @@ test.describe('Test the operations on Planet', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const creatureID = faker.number.int({min: 1000, max: 100000});
+          const creatureID = faker.number.int(7);;
 
           await prepareTest(page, galaxyName, starName, planetName);
 

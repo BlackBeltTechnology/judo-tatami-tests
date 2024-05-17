@@ -59,7 +59,7 @@ test.describe('Galaxies Access View Page', () => {
 
     test('Relation types are present on Access View page', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const mass0 = faker.number.int({ min: 1000, max: 100000 });
+        const mass0 = faker.number.int(7);
         await prepareTest(page, galaxyName);
 
         await page.goto('');

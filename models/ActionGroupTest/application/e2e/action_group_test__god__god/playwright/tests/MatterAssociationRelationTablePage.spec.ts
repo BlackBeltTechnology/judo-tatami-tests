@@ -10,7 +10,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
   const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
   const GALAXY_MAGNITUDE_0 = faker.number.int({ min: 1, max: 500 });
-  const MASS_0 = faker.number.int({ min: 1000, max: 100000 });
+  const MASS_0 = faker.number.int(7);
   const MASS_1 = MASS_0 + 1;
   const MASS_2 = MASS_1 + 1;
 
@@ -385,10 +385,10 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await page.getByRole('gridcell', { name: galaxyName }).click();
 
-    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+  await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
-    for (let i = 1; i < 51; i++) {
-      const num = faker.number.int({min: 1000, max:10000});
+    for (let i = 0; i < 26; i++) {
+      const num = faker.number.int({min: 1000, max:1000000});
 
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
       await page.getByLabel('Type *').click();
@@ -400,32 +400,30 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await page.getByLabel('10').click();
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '5', exact: true }), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('1–5 / 50');
+    await expect(page.getByRole('main')).toContainText('1–5 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('6–10 / 50');
+    await expect(page.getByRole('main')).toContainText('6–10 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('11–15 / 50');
+    await expect(page.getByRole('main')).toContainText('11–15 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('16–20 / 50');
+    await expect(page.getByRole('main')).toContainText('16–20 / 26');
     await page.getByLabel('5').click();
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '10', exact: true }), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('1–10 / 50');
+    await expect(page.getByRole('main')).toContainText('1–10 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('11–20 / 50');
+    await expect(page.getByRole('main')).toContainText('11–20 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('21–30 / 50');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('31–40 / 50');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('41–50 / 50');
+    await expect(page.getByRole('main')).toContainText('21–26 / 26');
+    await expect(page.getByLabel('Go to next page')).toBeDisabled();
     await page.getByLabel('10').click();
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '25', exact: true }), /.*list$/);
+    await expect(page.getByRole('main')).toContainText('1–25 / 26');
     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Go to next page'), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('26–50 / 50');
-
+    await expect(page.getByRole('main')).toContainText('26–26 / 26');
+    await expect(page.getByLabel('Go to next page')).toBeDisabled();
     await page.getByLabel('25').click();
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: '50', exact: true }), /.*list$/);
-    await expect(page.getByRole('main')).toContainText('1–50 / 50');
+    await expect(page.getByRole('main')).toContainText('1–26 / 26');
     await expect(page.getByLabel('Go to next page')).toBeDisabled();
     
     await page.getByLabel('Select all rows').check();

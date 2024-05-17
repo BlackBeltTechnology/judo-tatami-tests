@@ -99,7 +99,7 @@ test.describe('Test Single Association View Page', () => {
         const planet1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const planet2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const creatureName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const id = faker.number.int({ min: 1000, max: 100000 });
+        const id = faker.number.int(7);
 
         await prepareTest(page, galaxyName, starName, planet1Name, planet2Name);
 
