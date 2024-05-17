@@ -1,0 +1,152 @@
+import { test, expect, Page } from '@playwright/test';
+import { TableHelper } from '../helpers/TableHelper';
+import { ApiHelper } from '../helpers/ApiHelper';
+import { faker, HelpersModule, pl } from '@faker-js/faker';
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+
+test.describe('Test Gardeners operations ()', () => {
+    const tableHelper : TableHelper = new TableHelper();
+    const apiHelper : ApiHelper = new ApiHelper();
+
+    const prepareTest = async (page: Page, gardnerName: string, lawnName: string): Promise<void> => {
+
+        await page.goto('');
+        await page.getByRole('button', { name: 'Gardeners' }).click();
+
+        // Gardner
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
+        await page.getByLabel('Name', { exact: true }).click();
+        await page.getByLabel('Name', { exact: true }).fill(gardnerName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
+
+        await page.getByRole('button', { name: '󰎏 CreateGarden' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*template$/);
+
+        await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+        await page.getByLabel('Address').click();
+        await page.getByLabel('Address').fill(gardnerName);
+        await page.getByPlaceholder('MM/DD/YYYY').click();
+        await page.getByPlaceholder('MM/DD/YYYY').fill('05/12/2024');
+        await page.getByLabel('Type', { exact: true }).click();
+        await page.getByRole('option', { name: 'japanese' }).click();
+        await page.getByLabel('Desired Type').click();
+        await page.getByRole('option', { name: 'japanese' }).click();
+        await page.getByLabel('Pretty').check();
+        await page.getByRole('button', { name: '󰎏 Submit' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*get$/);
+
+    }
+
+
+   test('Create Garden operation (unmapped to input 0..1)', async ({ page }) => {
+        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const lawnName = gardnerName + '_Lawn';
+
+        await prepareTest(page, gardnerName, lawnName);
+
+        await page.getByRole('button', { name: 'Gardens' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+        { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+        ]);
+
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'address')).toHaveText(gardnerName);
+
+    });
+
+    test('Mown the Lawn operation (entity type input 0..1)', async ({ page }) => {
+        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const lawnName = gardnerName + '_Lawn';
+
+        await prepareTest(page, gardnerName, lawnName);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 mownTheLawn'}), /.*range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'string', startOption: 'like', option: 'like', value: lawnName, type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name: lawnName }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit'}), /.*get$/);
+
+        await page.getByRole('button', { name: 'Gardens' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            ]);
+
+        await apiHelper.triggerAndWaitWithRegex(page,  page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
+        await page.getByRole('button', { name: '󰈈' }).first().click();
+        await expect(page.getByText('Freshly Mowed')).toBeVisible();
+        await expect(page.getByText('Freshly Mowed')).toBeChecked();
+        await expect(page.getByLabel('Address')).toHaveValue(lawnName);
+
+    });
+
+    test('Grow Flowers operation (mapped to input 0..1)', async ({ page }) => {
+        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const lawnName = gardnerName + '_Lawn';
+
+        await prepareTest(page, gardnerName, lawnName);
+
+        await page.getByRole('button', { name: 'GrowFlowers' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*range$/);
+
+        
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name: gardnerName }).click();
+
+
+        await page.getByRole('button', { name: '󱓞 Submit' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*get$/);
+
+        await page.getByRole('button', { name: 'Gardens' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
+        await page.getByLabel('10').nth(4).click();
+        await page.getByRole('option', { name: '50' }).click();
+
+        await page.waitForTimeout(300);
+
+        await expect(page.getByRole('grid').nth(4).getByRole('row')).toHaveCount(17);
+
+    });
+
+    test('Pick Some Flowers operation (operation with mapped to as input and entity as output)', async ({ page }) => {
+        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const lawnName = gardnerName + '_Lawn';
+
+        await prepareTest(page, gardnerName, lawnName);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Pick Some Flowers' }), /.*range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name: gardnerName }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit'}), /.*get$/);
+
+        await expect(page.getByLabel('Decoration')).toBeEmpty();
+        await expect(page.getByLabel('Pretty')).toBeChecked();
+
+        await expect(tableHelper.getRows(page)).toHaveCount(8);
+
+        await page.getByRole('button', { name: 'Origin 󰁔' }).click();
+
+        await expect(page.getByRole('grid')).toContainText(gardnerName);
+
+    });
+
+});

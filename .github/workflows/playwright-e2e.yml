@@ -151,6 +151,31 @@ jobs:
           path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
           retention-days: 10
 
+      - name: Run setup for OperationParametersTest
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          clean install \
+          -f models/OperationParametersTest/application/e2e
+
+      - name: Install dependencies for OperationParametersTest
+        run: pnpm install
+        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+
+      - name: Install Playwright Browsers for OperationParametersTest
+        run: pnpm exec playwright install --with-deps
+        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+
+      - name: Run Playwright tests on OperationParametersTest
+        run: pnpm run test
+        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+
+      - name: Upload reports of OperationParametersTest - operation_parameters_test__actor
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report-OperationParametersTest-operation_parameters_test__actor
+          path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
+          retention-days: 10
 
 
       - name: Run setup for RelationTest
