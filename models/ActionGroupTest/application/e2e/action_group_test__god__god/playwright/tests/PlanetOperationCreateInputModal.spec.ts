@@ -69,7 +69,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
 
     await expect(page.getByLabel('Id *')).not.toBeEmpty();
     await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
@@ -80,7 +80,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill('');
     await page.getByRole('button', { name: '󱗃 Submit' }).click();
@@ -94,7 +94,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int(7);
+    const id = faker.number.int({min: 1000, max: 1000000})
 
     await page.goto('');
 
@@ -102,7 +102,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
@@ -172,7 +172,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int(7);
+    const id = faker.number.int({min: 1000, max: 1000000})
 
     await page.goto('');
 
@@ -180,7 +180,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();

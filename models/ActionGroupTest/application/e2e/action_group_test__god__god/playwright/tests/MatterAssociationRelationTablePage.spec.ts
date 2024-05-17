@@ -10,7 +10,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
   const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
   const GALAXY_MAGNITUDE_0 = faker.number.int({ min: 1, max: 500 });
-  const MASS_0 = faker.number.int(7);
+  const MASS_0 = faker.number.int({min: 1000, max: 1000000})
   const MASS_1 = MASS_0 + 1;
   const MASS_2 = MASS_1 + 1;
 

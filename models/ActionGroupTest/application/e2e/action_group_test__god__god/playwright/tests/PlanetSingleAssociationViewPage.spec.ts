@@ -99,13 +99,13 @@ test.describe('Test Single Association View Page', () => {
         const planet1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const planet2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const creatureName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const id = faker.number.int(7);
+        const id = faker.number.int({min: 1000, max: 1000000})
 
         await prepareTest(page, galaxyName, starName, planet1Name, planet2Name);
 
         await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
         await page.getByLabel('Id *').click();
         await page.getByLabel('Id *').fill(id.toString());
         await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);

@@ -190,7 +190,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
      test('Create Matter operations (Operation with unmapped transfer object input)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const mass_0 = faker.number.int(7);
+          const mass_0 = faker.number.int({min: 1000, max: 1000000})
           await prepareTest(page, galaxyName);
 
           await page.goto('');

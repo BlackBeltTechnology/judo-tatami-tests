@@ -47,7 +47,7 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);;
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󱗃 Submit' }));
 
     await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
