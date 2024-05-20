@@ -44,4 +44,27 @@ test.describe('Single Aggregation Relation View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('');
 
     });
+
+    // https://blackbelt.atlassian.net/browse/JNG-5722
+    test.skip('Check range of transient collections', async ({ page }) => {
+        const galaxyName = 'Antennae Galaxies';
+        await page.goto('');
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name: galaxyName }).click();
+        await page.getByLabel('Astronomer').click();
+        await page.getByRole('option', { name: 'Walter Lewin' }).click();
+        await page.getByRole('button', { name: '󰆓 Update' }).click();
+
+        await page.getByRole('button', { name: '󰈈' }).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await page.getByRole('button', { name: '󰌷' }).click();
+        await page.getByRole('button', { name: '󰁍 Back' }).click();
+
+    });
 });

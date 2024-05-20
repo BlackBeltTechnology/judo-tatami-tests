@@ -27,7 +27,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
         await page.getByLabel('Astronomer').click();
         await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
     };
 
     test('Primitive types are present, values are fine on Access View page', async ({ page }) => {
@@ -59,7 +59,7 @@ test.describe('Galaxies Access View Page', () => {
 
     test('Relation types are present on Access View page', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const mass0 = faker.number.int({ min: 10, max: 15000 });
+        const mass0 = faker.number.int({min: 1000, max: 1000000})
         await prepareTest(page, galaxyName);
 
         await page.goto('');
@@ -80,7 +80,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Mass').fill(mass0.toString());
         await page.getByLabel('ShortNote').click();
         await page.getByLabel('ShortNote').fill('dark');
-        await page.getByRole('button', { name: '󰅂 Submit' }).click();
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
         await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
@@ -185,4 +185,42 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
         await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
     });
+
+    test.skip('The table action are not available when the view is in edit mode (composition aggregations)', async ({ page }) => {
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await prepareTest(page, galaxyName);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: galaxyName }), /.*get$/);
+        
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).fill(starName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+
+        await page.getByRole('textbox', { name: 'Name' }).first().click();
+        await page.getByRole('textbox', { name: 'Name' }).first().fill(galaxyName + '_Diff');
+        await page.getByRole('textbox', { name: 'Constellation' }).first().click();
+        await page.getByRole('textbox', { name: 'Constellation' }).first().fill('Aries_Diff');
+        await page.waitForTimeout(200);
+
+        await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeDisabled();
+        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+
+        await page.getByRole('button', { name: '󰆓 Update' }).click();
+
+        await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeEnabled();
+        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        
+    });
+
 });

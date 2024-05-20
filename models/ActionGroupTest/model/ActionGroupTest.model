@@ -461,7 +461,7 @@
         <components xsi:type="ui:DataField" xmi:id="_T4dq4Oq_EeuMzos2n42msw" name="mass" label="Mass" iconName="blur" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_D1GU8Oq_EeuMzos2n42msw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
         <components xsi:type="ui:DataField" xmi:id="_uN0FQFENEeyWtMpj61RngA" name="shortNote" label="Short Note" iconName="scatter-plot-outline" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_n6hiQFENEeyWtMpj61RngA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       </form>
-      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" label="List of Matters" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <table xmi:id="_D04SgOq_EeuMzos2n42msw" name="Table" label="List of Matters" countRows="true" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_T4VIAOq_EeuMzos2n42msw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" dataFeature="_D0_AMOq_EeuMzos2n42msw" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_T4guMOq_EeuMzos2n42msw" name="mass" label="mass" iconName="dialpad" visible="true" sort="NONE" dataFeature="_D1GU8Oq_EeuMzos2n42msw" formatValue="true"/>
       </table>
@@ -472,7 +472,7 @@
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_WhMpAORvEeuSU8xLq1yYbw" name="Message" createable="true" updateable="true" deleteable="true">
-      <attributes xsi:type="structure:DataMember" xmi:id="_fRbIgORvEeuSU8xLq1yYbw" name="message" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <attributes xsi:type="structure:DataMember" xmi:id="_fRbIgORvEeuSU8xLq1yYbw" name="message" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_1wUJINF-Ee6VerkxrKTO4w" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_fReL0ORvEeuSU8xLq1yYbw"/>
       </attributes>
       <mapping xmi:id="_8adF4NF-Ee6VerkxrKTO4w" target="_xzj_sNF-Ee6VerkxrKTO4w"/>
@@ -1472,7 +1472,7 @@
           <components xsi:type="ui:TabularReferenceField" xmi:id="_lncxsNGKEe6VerkxrKTO4w" name="missions" label="Missions" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_vjk5ENGJEe6VerkxrKTO4w" targetDefinedTabular="false" smallTable="false" representationComponent="button" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
             <columns xsi:type="ui:DataColumn" xmi:id="_lndYwNGKEe6VerkxrKTO4w" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" dataFeature="_qEI04NGJEe6VerkxrKTO4w" formatValue="true"/>
             <columns xsi:type="ui:DataColumn" xmi:id="_lnd_0NGKEe6VerkxrKTO4w" name="startDate" label="StartDate" iconName="calendar-blank" visible="true" sort="NONE" dataFeature="_rDuCkNGJEe6VerkxrKTO4w" formatValue="true"/>
-            <columns xsi:type="ui:DataColumn" xmi:id="_lnd_0dGKEe6VerkxrKTO4w" name="endDate" label="EndDate" iconName="format-size" visible="true" sort="NONE" dataFeature="_uANo4NGJEe6VerkxrKTO4w" formatValue="true"/>
+            <columns xsi:type="ui:DataColumn" xmi:id="_lnd_0dGKEe6VerkxrKTO4w" name="endDate" label="EndDate" iconName="format-size" visible="true" sort="NONE" dataFeature="_uAQsMNGJEe6VerkxrKTO4w" formatValue="true"/>
           </components>
         </components>
       </form>
@@ -1519,7 +1519,6 @@
       <mapping xmi:id="_3OGRkNGFEe6VerkxrKTO4w" target="_5PBSYNGDEe6VerkxrKTO4w"/>
       <form xmi:id="_3NnJYNGFEe6VerkxrKTO4w" name="SpaceShipTransfer_Form" label="SpaceShipTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
         <components xsi:type="ui:Group" xmi:id="_o68iwNGKEe6VerkxrKTO4w" name="attributes" label="Attribuets" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="4" stretch="NONE" row="1" fit="LOOSE">
-          <components xsi:type="ui:DataField" xmi:id="_IwhpsNGKEe6VerkxrKTO4w" name="welcomeMessage" label="WelcomeMessage" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_51DswNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
           <components xsi:type="ui:DataField" xmi:id="_IwGL4NGKEe6VerkxrKTO4w" name="pictureOfStarShip" label="PictureOfStarShip" iconName="file-document-outline" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3O_pcNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
           <components xsi:type="ui:DataField" xmi:id="_Iv4JcNGKEe6VerkxrKTO4w" name="diameter" label="Diameter" iconName="numeric" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3O0qUNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
           <components xsi:type="ui:DataField" xmi:id="_IvqHANGKEe6VerkxrKTO4w" name="lenght" label="Lenght" iconName="numeric" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_3OqSQNGFEe6VerkxrKTO4w" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
@@ -1647,7 +1646,7 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_rDuCkNGJEe6VerkxrKTO4w" name="startDate" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_rDuCkNGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="STORED">
         <inherited xmi:id="_rDv3wNGJEe6VerkxrKTO4w"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_uANo4NGJEe6VerkxrKTO4w" name="endDate" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_uANo4NGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="STORED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_uANo4NGJEe6VerkxrKTO4w" name="endDate" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_uANo4NGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="STORED">
         <inherited xmi:id="_uAQsMNGJEe6VerkxrKTO4w"/>
       </attributes>
       <mapping xmi:id="_mCWacNGJEe6VerkxrKTO4w" target="_mBrFANGJEe6VerkxrKTO4w"/>
@@ -1662,7 +1661,7 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_yvHoANGJEe6VerkxrKTO4w" name="startDate" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_rDuCkNGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_yvOVsNGJEe6VerkxrKTO4w"/>
       </attributes>
-      <attributes xsi:type="structure:DataMember" xmi:id="_yvYtwNGJEe6VerkxrKTO4w" name="endDate" dataType="_nhZUUuOjEeuTFeBuQgBSDg" defaultExpression="" binding="_uANo4NGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="MAPPED">
+      <attributes xsi:type="structure:DataMember" xmi:id="_yvYtwNGJEe6VerkxrKTO4w" name="endDate" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_uANo4NGJEe6VerkxrKTO4w" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_yvfbcNGJEe6VerkxrKTO4w"/>
       </attributes>
       <mapping xmi:id="_yu3wYNGJEe6VerkxrKTO4w" target="_mBrFANGJEe6VerkxrKTO4w"/>
