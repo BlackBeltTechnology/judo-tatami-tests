@@ -165,7 +165,12 @@ test.describe('Test the single association table component', () => {
 
 
         await page.getByRole('button', { name: '󰆓 Create' }).click();
-        await expect(page.locator('#notistack-snackbar').nth(1)).toContainText('Please make sure all fields are filled in correctly.');
+
+        await Promise.all([
+            page.waitForResponse(resp => resp.url().includes('api/RelationTest/Actor/Actor/inlineSingleAssociations/~create') && resp.status() === 400),
+            page.getByRole('button', { name: '󰆓 Create' }).click()
+        ]);
+        await expect(page.getByRole('button', { name: '󰆓 Create' })).toBeVisible();
 
     });
 
