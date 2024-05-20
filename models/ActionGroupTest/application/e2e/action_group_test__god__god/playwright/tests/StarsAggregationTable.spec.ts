@@ -45,16 +45,16 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
@@ -162,17 +162,17 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByLabel('Go to next page').click();
 
-        await page.getByLabel('10').click();
+        await page.getByLabel('10').first().click();
         await page.getByRole('option', { name: '25' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(13);
 
-        await page.getByLabel('25').click();
+        await page.getByLabel('25').first().click();
         await page.getByRole('option', { name: '50' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(13);
 
-        await page.getByLabel('50').click();
+        await page.getByLabel('50').first().click();
         await page.getByRole('option', { name: '5', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
