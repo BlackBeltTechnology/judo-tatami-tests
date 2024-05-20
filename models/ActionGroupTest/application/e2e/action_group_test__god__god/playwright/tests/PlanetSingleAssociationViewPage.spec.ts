@@ -93,7 +93,7 @@ test.describe('Test Single Association View Page', () => {
         ]);
     });
 
-    test('Single Association Associaiton Table Actions', async ({ page }) => {
+    test('Single Association Association Table Actions', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const planet1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
