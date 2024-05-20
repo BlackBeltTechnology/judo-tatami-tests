@@ -105,6 +105,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
+    await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
