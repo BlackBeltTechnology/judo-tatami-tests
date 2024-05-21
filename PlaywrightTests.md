@@ -16,7 +16,7 @@
 * Default values are filled correctly on Creatures (rewarded, punished)
 ### Test Single Association View Page
 * Can navigate from creature view page to planet view page
-* Single Association Associaton Table Actions
+* Single Association Association Table Actions
 ### Test the space probe entity on Frontend
 * Space Probe Access Table {C, U, D}
 ### Test the Star Systems Access View Page
