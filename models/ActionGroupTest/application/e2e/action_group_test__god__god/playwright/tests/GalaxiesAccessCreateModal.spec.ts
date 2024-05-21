@@ -15,7 +15,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(page.getByText('Missing required attribute.').nth(0)).toBeDefined();
         await expect(page.getByText('Missing required attribute.').nth(1)).toBeDefined();
@@ -91,14 +91,16 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name *').fill(galaxyName);
-        await page.locator('label').filter({ hasText: 'Constellation *' }).locator('span').click();
+        await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellationName);
+        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellation1Name);
+        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
