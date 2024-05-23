@@ -112,6 +112,8 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('option', { name: 'dark' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
+    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
+
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
@@ -175,10 +177,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('option', { name: 'notEqual' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
-
     await expect(tableHelper.getRows(page)).toHaveCount(2);
-
-    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
 
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
