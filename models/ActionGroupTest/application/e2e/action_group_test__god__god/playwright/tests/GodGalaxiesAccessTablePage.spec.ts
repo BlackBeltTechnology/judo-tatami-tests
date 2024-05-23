@@ -203,7 +203,6 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await page.goto('');
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
-        await apiHelper.triggerAndWait(page, page.getByLabel("name"));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'AG-20' }, { cellName: 'constellation', textOperation: 'Have', value: 'Maia Borealis' }],
