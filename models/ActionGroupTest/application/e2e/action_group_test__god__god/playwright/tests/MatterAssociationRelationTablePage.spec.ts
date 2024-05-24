@@ -50,6 +50,9 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
+
+    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
+  
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
       [{ cellName: 'type', textOperation: 'Have', value: 'interstellarMedium' }, { cellName: 'mass', textOperation: 'Have', value: '123' }],
@@ -108,6 +111,8 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByLabel('​', { exact: true }).click();
     await page.getByRole('option', { name: 'dark' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
+
+    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await assertRows(tableHelper, page, [
@@ -172,8 +177,8 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('option', { name: 'notEqual' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
-
     await expect(tableHelper.getRows(page)).toHaveCount(2);
+
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
       [{ cellName: 'type', textOperation: 'Have', value: 'intergalacticDust' }, { cellName: 'mass', textOperation: 'Have', value: '85' }],
@@ -270,6 +275,8 @@ test.describe('Test List Association Relation Table Page', () => {
 
     // Navigate to matters table page
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+
+    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
