@@ -23,8 +23,10 @@
 * Test Stars Compostion Association Table {C,D}
 ### Single Aggregation Relation View Page
 * Editing primitive values update the values on the screen after saving them
+* Check range of transient collections (skipped)
 ### Test the read-only relations
 * Space Ship (Read-only relations (field and actions are disabled))
+* The table action are not available when the view is in edit mode (association aggregations) (skipped)
 ### Test List Association Relation Table Page
 * Open matters view and loads data
 * Test sort matters
@@ -37,6 +39,7 @@
 * Edit primitives in Access View page
 * Derived primitives cannot be set
 * Removing required primitive value in edit mode triggers validation error when submitting the form
+* The table action are not available when the view is in edit mode (composition aggregations) (skipped)
 ### Test the main functions on ActionGroupTest
 * Filter the created TestGalaxy (Access Table page : Filter)
 * Check the created TestGalaxy attributes and relations (Access View page)
@@ -49,6 +52,9 @@
 * Operation with mapped input (punishCreature, rewardCreature (required input 1..1), sendASign (optional input 0..1))
 * Operation with mapped output (chooseTheMessiah (optional 0..1))
 * Creatures operations (mapped input 1..1)
+### Test the row operations on Planet
+* Row operation with mapped input (talkToGod 1..1)
+* Row operation with mapped output (hateGod, loveGod 1..1)) (skipped)
 ### Operation Create Input Modal (Transient Input)
 * Default values coming from backend are filled in
 * Missing required attributes trigger validation errors
@@ -61,6 +67,7 @@
 * Test Many Association/Composition (TransferD)
 * Test Many Association/Association inline (TransferF)
 * Check values of Single Relations
+* Test Single aggregation/Association (skipped)
 * Test Single Aggregation/Composition
 ### Test the single association table component
 * Test Single Optional Association/Association Table Component (TransferB)
