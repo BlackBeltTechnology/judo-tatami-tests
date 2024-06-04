@@ -109,8 +109,8 @@
 * Decorate Garden operation (output type is mapped transfer object 0..1)
 ### Test Gardeners row operations
 * Create Garden row operation (unmapped to input 0..1)
-* Mown the Lawn operation (entity type input 0..1) (skipped)
+* Mown the Lawn row operation (entity type input 0..1) (skipped)
 * Grow Flowers row operation (mapped to input 0..1) (skipped)
-* Pick Some Flowers operation (operation with mapped to as input and entity as output) (skipped)
+* Pick Some Flowers row operation (operation with mapped to as input and entity as output) (skipped)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations

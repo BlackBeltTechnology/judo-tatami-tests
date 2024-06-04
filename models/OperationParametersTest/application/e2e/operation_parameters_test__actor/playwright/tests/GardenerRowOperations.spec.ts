@@ -69,7 +69,7 @@ test.describe('Test Gardeners row operations', () => {
     });
 
     //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Mown the Lawn operation (entity type input 0..1)', async ({ page }) => {
+    test.skip('Mown the Lawn row operation (entity type input 0..1)', async ({ page }) => {
         const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const gardenName = gardnerName + '_Garden';
         const lawnName = gardenName + '_Lawn';
@@ -137,7 +137,7 @@ test.describe('Test Gardeners row operations', () => {
     });
 
     //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Pick Some Flowers operation (operation with mapped to as input and entity as output)', async ({ page }) => {
+    test.skip('Pick Some Flowers row operation (operation with mapped to as input and entity as output)', async ({ page }) => {
         const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const gardenName = gardnerName + '_Garden';
 
