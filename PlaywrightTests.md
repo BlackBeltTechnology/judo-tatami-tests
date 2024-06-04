@@ -94,6 +94,10 @@
 * Test Update on Derived Derived/Association (RedLid)
 * Test Update on Derived Composition/Aggregation (Lining)
 * Test Update on Derived Association/Aggregation (Lid)
+### Test Florists row operations
+* Create Bouquet Plan row operation (output type is unmapped transfer object 0..1)
+* Create Bouquet row operation (output type is entity type 0..1)
+* Decorate Garden row operation (output type is mapped transfer object 0..1)
 ### Test Gardeners operations
 * Create Garden operation (unmapped to input 0..1)
 * Mown the Lawn operation (entity type input 0..1)
@@ -103,5 +107,10 @@
 * Create Bouquet Plan operation (output type is unmapped transfer object 0..1)
 * Create Bouquet operation (output type is entity type 0..1)
 * Decorate Garden operation (output type is mapped transfer object 0..1)
+### Test Gardeners row operations
+* Create Garden row operation (unmapped to input 0..1)
+* Mown the Lawn operation (entity type input 0..1) (skipped)
+* Grow Flowers row operation (mapped to input 0..1) (skipped)
+* Pick Some Flowers operation (operation with mapped to as input and entity as output) (skipped)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
