@@ -1,8 +1,8 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { faker, HelpersModule, pl } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { faker } from '@faker-js/faker';
+import { openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test Florists operations', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -13,7 +13,7 @@ test.describe('Test Florists operations', () => {
         await page.goto('');
         await page.getByRole('button', { name: 'Florists' }).click();
 
-        // Gardner
+        // Florist
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
         await page.getByLabel('Name', { exact: true }).click();
         await page.getByLabel('Name', { exact: true }).fill(floristsName);

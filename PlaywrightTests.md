@@ -23,8 +23,10 @@
 * Test Stars Compostion Association Table {C,D}
 ### Single Aggregation Relation View Page
 * Editing primitive values update the values on the screen after saving them
+* Check range of transient collections (skipped)
 ### Test the read-only relations
 * Space Ship (Read-only relations (field and actions are disabled))
+* The table action are not available when the view is in edit mode (association aggregations) (skipped)
 ### Test List Association Relation Table Page
 * Open matters view and loads data
 * Test sort matters
@@ -37,6 +39,7 @@
 * Edit primitives in Access View page
 * Derived primitives cannot be set
 * Removing required primitive value in edit mode triggers validation error when submitting the form
+* The table action are not available when the view is in edit mode (composition aggregations) (skipped)
 ### Test the main functions on ActionGroupTest
 * Filter the created TestGalaxy (Access Table page : Filter)
 * Check the created TestGalaxy attributes and relations (Access View page)
@@ -49,6 +52,11 @@
 * Operation with mapped input (punishCreature, rewardCreature (required input 1..1), sendASign (optional input 0..1))
 * Operation with mapped output (chooseTheMessiah (optional 0..1))
 * Creatures operations (mapped input 1..1)
+### Test the row operations on Planet
+* Row operation with mapped output in View Page (hateGod, loveGod 1..1)
+* Row operation with mapped input in View Page (talkToGod 1..1)
+* Row operation with mapped output Table Page (hateGod, loveGod 1..1))
+* Row operation with mapped input in Table Page (talkToGod 1..1) (skipped)
 ### Operation Create Input Modal (Transient Input)
 * Default values coming from backend are filled in
 * Missing required attributes trigger validation errors
@@ -61,6 +69,7 @@
 * Test Many Association/Composition (TransferD)
 * Test Many Association/Association inline (TransferF)
 * Check values of Single Relations
+* Test Single aggregation/Association (skipped)
 * Test Single Aggregation/Composition
 ### Test the single association table component
 * Test Single Optional Association/Association Table Component (TransferB)
@@ -85,6 +94,10 @@
 * Test Update on Derived Derived/Association (RedLid)
 * Test Update on Derived Composition/Aggregation (Lining)
 * Test Update on Derived Association/Aggregation (Lid)
+### Test Florists row operations
+* Create Bouquet Plan row operation (output type is unmapped transfer object 0..1)
+* Create Bouquet row operation (output type is entity type 0..1)
+* Decorate Garden row operation (output type is mapped transfer object 0..1)
 ### Test Gardeners operations
 * Create Garden operation (unmapped to input 0..1)
 * Mown the Lawn operation (entity type input 0..1)
@@ -94,5 +107,10 @@
 * Create Bouquet Plan operation (output type is unmapped transfer object 0..1)
 * Create Bouquet operation (output type is entity type 0..1)
 * Decorate Garden operation (output type is mapped transfer object 0..1)
+### Test Gardeners row operations
+* Create Garden row operation (unmapped to input 0..1)
+* Mown the Lawn row operation (entity type input 0..1) (skipped)
+* Grow Flowers row operation (mapped to input 0..1) (skipped)
+* Pick Some Flowers row operation (operation with mapped to as input and entity as output) (skipped)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
