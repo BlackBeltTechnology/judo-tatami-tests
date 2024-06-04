@@ -53,8 +53,10 @@
 * Operation with mapped output (chooseTheMessiah (optional 0..1))
 * Creatures operations (mapped input 1..1)
 ### Test the row operations on Planet
-* Row operation with mapped input (talkToGod 1..1)
-* Row operation with mapped output (hateGod, loveGod 1..1)) (skipped)
+* Row operation with mapped output in View Page (hateGod, loveGod 1..1)
+* Row operation with mapped input in View Page (talkToGod 1..1)
+* Row operation with mapped output Table Page (hateGod, loveGod 1..1))
+* Row operation with mapped input in Table Page (talkToGod 1..1) (skipped)
 ### Operation Create Input Modal (Transient Input)
 * Default values coming from backend are filled in
 * Missing required attributes trigger validation errors

@@ -75,7 +75,56 @@ test.describe('Test the row operations on Planet', () => {
 
      };
 
-    test('Row operation with mapped input (talkToGod 1..1)', async ({ page }) => {
+     test('Row operation with mapped output in View Page (hateGod, loveGod 1..1)', async ({ page }) => {
+          await page.goto('');
+          
+          await page.getByRole('button', { name: '󰇧 Planet' }).click();
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: 'Eve', type: 'text' },
+          ], false);
+          await page.waitForTimeout(300);
+
+          await page.getByRole('button', { name: '󰍝' }).click();
+          await page.getByText('hateGod').click();
+          
+          await expect(page.getByText('I hate you, God!')).toBeVisible();
+          await page.getByRole('button', { name: '󰁍 Back' }).click();
+
+          await page.getByRole('button', { name: '󰍝' }).click();
+          await page.getByText('loveGod').click();
+
+          await expect(page.getByText('I love you, God!')).toBeVisible();
+          await page.getByRole('button', { name: '󰁍 Back' }).click();
+     
+    });
+
+     test('Row operation with mapped input in View Page (talkToGod 1..1)', async ({ page }) => {
+          await page.goto('');
+          
+          await page.getByRole('button', { name: '󰇧 Planet' }).click();
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: 'Eve', type: 'text' },
+          ], false);
+          await page.waitForTimeout(300);
+
+          await page.getByRole('button', { name: '󰍝' }).click();
+          await page.getByText('talkToGod').click();
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'message', startOption: 'like', option: 'like', value: "message1", type: 'text' },
+          ]);
+
+          await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
+          await Promise.all([
+               page.waitForResponse(resp => resp.url().includes('api/ActionGroupTest/God/God/View/Creature/talkToGod') && resp.status() !== 400),
+               page.getByRole('button', { name: '󱓞 Submit' }).click()
+           ]);
+     
+    });
+     
+    test('Row operation with mapped output Table Page (hateGod, loveGod 1..1))', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -93,11 +142,20 @@ test.describe('Test the row operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰍝' }).click();
           await page.getByText('hateGod').click();
-     
+          
+          await expect(page.getByText('I hate you, God!')).toBeVisible();
+          await page.getByRole('button', { name: '󰁍 Back' }).click();
+
+          await page.getByRole('button', { name: '󰍝' }).click();
+          await page.getByText('loveGod').click();
+
+          await expect(page.getByText('I love you, God!')).toBeVisible();
+          await page.getByRole('button', { name: '󰁍 Back' }).click();
+
     });
 
     //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Row operation with mapped output (hateGod, loveGod 1..1))', async ({ page }) => {
+    test.skip('Row operation with mapped input in Table Page (talkToGod 1..1)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
