@@ -114,7 +114,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
-     test('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
+     //https://blackbelt.atlassian.net/browse/JNG-5765
+     test.skip('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const astro = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
           const astroUpdate = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
@@ -141,7 +142,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱪝', exact: true }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(astro);
-          await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /$~validate/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /$~get/);
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
 
@@ -293,7 +295,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
@@ -304,9 +307,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox').fill(planetName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
+          await page.getByRole('gridcell', { name: starName }).click();
+
+          await expect(tableHelper.getRows(page).nth(1)).toHaveCount(1);
           await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText(planetName);
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();

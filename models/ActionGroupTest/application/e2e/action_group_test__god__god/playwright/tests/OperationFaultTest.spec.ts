@@ -35,15 +35,19 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
-    await apiHelper.triggerAndWait(page, page.getByRole('gridcell', { name: starName }));
+    await page.getByRole('gridcell', { name: starName }).click();
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox').fill(planetName);
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-    await apiHelper.triggerAndWait(page, page.getByRole('gridcell', { name: planetName }));
+    await page, page.getByRole('gridcell', { name: starName }).click();
+    await page, page.getByRole('gridcell', { name: planetName }).click();
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 

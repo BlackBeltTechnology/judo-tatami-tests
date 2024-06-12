@@ -45,16 +45,22 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+
+        await page.waitForTimeout(300);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+
+        await page.waitForTimeout(300);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+
+        await page.waitForTimeout(300);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
@@ -70,9 +76,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('textbox', { name: 'name' }).click();
         await page.getByRole('textbox', { name: 'name' }).fill('A1');
-        await page.getByRole('button', { name: '󰆓 Update' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
 
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
@@ -104,7 +109,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('row', { name: 'Select row C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRows(tableHelper, page, [
@@ -115,17 +121,18 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox').click();
         await page.getByRole('textbox').fill('CC');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
         await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText('CC');
 
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
 
     test('Paging Aggregation Table', async ({ page }) => {
