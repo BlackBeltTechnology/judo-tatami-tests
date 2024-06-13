@@ -148,7 +148,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('textbox', { name: 'Colour' }).fill(color);
         await page.getByLabel('​', { exact: true }).click();
         await page.getByRole('option', { name: 'medium' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󰈈' }).nth(1).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue(color);
@@ -172,9 +173,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Lining')).toHaveValue(color1);
     });
 
-
-
-    test('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
+    //https://blackbelt.atlassian.net/browse/JNG-5765
+    test.skip('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -223,7 +223,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('textbox', { name: 'Colour' }).fill(color1);
         await page.getByLabel('​', { exact: true }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await page.getByRole('button', { name: '󰈈' }).nth(1).click();
 

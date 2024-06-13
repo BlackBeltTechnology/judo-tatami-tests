@@ -81,6 +81,8 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('row', { name: 'Select row' }).getByRole('button').click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starNameUpdated);
 
