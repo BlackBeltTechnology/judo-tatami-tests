@@ -156,7 +156,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         for (let name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         }
 
         await page.getByLabel('Go to next page').click();
@@ -186,7 +187,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
     });
 
     test('Sorting on Aggregation Table', async ({ page }) => {
@@ -210,7 +212,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         for (const name of nameList) {
             await page.getByRole('button', { name: '󱪝 Create' }).click();
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         }
 
         await page.getByText('Name', { exact: true }).click();
@@ -233,6 +236,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
 });
