@@ -134,8 +134,7 @@ test.describe('Test Gardeners row operations', () => {
 
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Pick Some Flowers row operation (operation with mapped to as input and entity as output)', async ({ page }) => {
+    test('Pick Some Flowers row operation (operation with mapped to as input and entity as output)', async ({ page }) => {
         const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const gardenName = gardnerName + '_Garden';
 
