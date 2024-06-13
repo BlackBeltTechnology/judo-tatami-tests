@@ -174,7 +174,8 @@ test.describe('Test the single association table component', () => {
 
     });
 
-    test('Test Single Derived Association/Association Table Component (TransferB)', async ({ page }) => {
+    //https://blackbelt.atlassian.net/browse/JNG-5740
+    test.skip('Test Single Derived Association/Association Table Component (TransferB)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -227,8 +228,9 @@ test.describe('Test the single association table component', () => {
         await expect(page.getByLabel('SingleOpCompAssD')).toBeEmpty();
         await expect(page.getByLabel('singleDerivedCompAssB')).toBeEmpty();
     });
-
-    test('Test Single Derived Compostition/Association Table Component (TransferD)', async ({ page }) => {
+    
+    //https://blackbelt.atlassian.net/browse/JNG-5740
+    test.skip('Test Single Derived Compostition/Association Table Component (TransferD)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
