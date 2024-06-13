@@ -160,8 +160,7 @@ test.describe('Test the row operations on Planet', () => {
 
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Row operation with mapped input in Table Page (talkToGod 1..1)', async ({ page }) => {
+    test('Row operation with mapped input in Table Page (talkToGod 1..1)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);

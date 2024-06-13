@@ -109,8 +109,7 @@ test.describe('Test the operations on Planet', () => {
     });
 
 
-    //https://blackbelt.atlassian.net/browse/JNG-5768
-    test.skip('Operation with mapped input (punishCreature, rewardCreature (required input 1..1), sendASign (optional input 0..1))', async ({ page }) => {
+    test('Operation with mapped input (punishCreature, rewardCreature (required input 1..1), sendASign (optional input 0..1))', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -139,8 +138,7 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('Punish Creature').click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*punishCreature$/);
-          await expect(page.getByText('Please make sure all fields are filled in correctly.').first()).toBeVisible();
+          await expect(page.getByRole('button', { name: '󱓞 Submit' })).toBeDisabled();
 
           await page.getByRole('gridcell', { name: creature0Name }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
@@ -151,8 +149,7 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('Reward Creature').click();
-          await page.getByRole('button', { name: '󱓞 Submit' }).click();
-          await expect(page.getByText('Please make sure all fields are filled in correctly.').first()).toBeVisible();
+          await expect(page.getByRole('button', { name: '󱓞 Submit' })).toBeDisabled();
 
           await page.getByRole('gridcell', { name: creature0Name }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);

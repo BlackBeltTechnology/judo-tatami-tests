@@ -44,7 +44,7 @@
 * Filter the created TestGalaxy (Access Table page : Filter)
 * Check the created TestGalaxy attributes and relations (Access View page)
 * Modify the created TestGalaxy (Access View page : Update)
-* Astronomer (Single Aggregation Association actions on Access View page)
+* Astronomer (Single Aggregation Association actions on Access View page) (skipped)
 * Create Matter operations (Operation with unmapped transfer object input)
 * Create Star, create Planet (Collection Aggregation Composition)
 ### Test the operations on Planet
@@ -56,7 +56,7 @@
 * Row operation with mapped output in View Page (hateGod, loveGod 1..1)
 * Row operation with mapped input in View Page (talkToGod 1..1)
 * Row operation with mapped output Table Page (hateGod, loveGod 1..1))
-* Row operation with mapped input in Table Page (talkToGod 1..1) (skipped)
+* Row operation with mapped input in Table Page (talkToGod 1..1)
 ### Operation Create Input Modal (Transient Input)
 * Default values coming from backend are filled in
 * Missing required attributes trigger validation errors
@@ -64,8 +64,8 @@
 * After the create operation, the created item appeared
 ### Test CRUD actions on single and many relations
 * Test Many Association/Association (TransferB)
-* Test Many Aggregation/Association (TransferC)
-* Test Many Aggregation/Composition (TransferE)
+* Test Many Aggregation/Association (TransferC) (skipped)
+* Test Many Aggregation/Composition (TransferE) (skipped)
 * Test Many Association/Composition (TransferD)
 * Test Many Association/Association inline (TransferF)
 * Check values of Single Relations
@@ -75,16 +75,16 @@
 * Test Single Optional Association/Association Table Component (TransferB)
 * Test Single Required Association/Association Table Component (TransferB)
 * Test Single Required Association/Association Table Component (TransferB) Form throw error if not set
-* Test Single Derived Association/Association Table Component (TransferB)
+* Test Single Derived Association/Association Table Component (TransferB) (skipped)
 * Test Single Optional Compostition/Association Table Component (TransferD)
-* Test Single Derived Compostition/Association Table Component (TransferD)
+* Test Single Derived Compostition/Association Table Component (TransferD) (skipped)
 ### Test CRUD actions on many relations
 * Create an instance (BoxManyRelations)
 * Check values of derived association and test update (BigThings)
 * Check values of derived association and test update and delete (SmallItems)
 * Test Create, Update, Delete on Composition/Association (Things)
 * Test Create, Update, Delete on Composition/Aggregation (Items)
-* Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)
+* Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems) (skipped)
 * Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings)
 * Test Create, Update, Delete, Add, Remove on Association/Association (CreateSmallItems)
 * Delete created item
@@ -93,7 +93,7 @@
 * Test Update on Derived Derived/Aggregation (RedLid)
 * Test Update on Derived Derived/Association (RedLid)
 * Test Update on Derived Composition/Aggregation (Lining)
-* Test Update on Derived Association/Aggregation (Lid)
+* Test Update on Derived Association/Aggregation (Lid) (skipped)
 ### Test Florists row operations
 * Create Bouquet Plan row operation (output type is unmapped transfer object 0..1)
 * Create Bouquet row operation (output type is entity type 0..1)
@@ -109,8 +109,8 @@
 * Decorate Garden operation (output type is mapped transfer object 0..1)
 ### Test Gardeners row operations
 * Create Garden row operation (unmapped to input 0..1)
-* Mown the Lawn row operation (entity type input 0..1) (skipped)
-* Grow Flowers row operation (mapped to input 0..1) (skipped)
-* Pick Some Flowers row operation (operation with mapped to as input and entity as output) (skipped)
+* Mown the Lawn row operation (entity type input 0..1)
+* Grow Flowers row operation (mapped to input 0..1)
+* Pick Some Flowers row operation (operation with mapped to as input and entity as output)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
