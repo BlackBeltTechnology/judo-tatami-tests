@@ -42,7 +42,9 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await assertRows(tableHelper, page, [
@@ -53,13 +55,17 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox').fill(planetName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
-
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+    
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await assertRows(tableHelper, page, [
          [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
     ]);
+    
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
+    await page.getByRole('gridcell', { name: starName }).click();
     await page.getByRole('gridcell', { name: planetName }).click();
 
   };

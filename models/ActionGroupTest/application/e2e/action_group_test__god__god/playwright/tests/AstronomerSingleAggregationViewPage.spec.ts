@@ -25,8 +25,6 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByRole('button', { name: '󰈈' }).click();
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill('Walter Lewin Edited');
-        await page.getByLabel('Choose date').click();
-        await page.getByRole('gridcell', { name: '22' }).click();
         await page.getByPlaceholder('MM/DD/YYYY').click();
         await page.getByPlaceholder('MM/DD/YYYY').fill('01/22/1995');
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Update' }))

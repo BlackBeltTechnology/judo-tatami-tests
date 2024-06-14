@@ -38,7 +38,9 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
@@ -49,13 +51,17 @@ test.describe('Test the row operations on Planet', () => {
 
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox').fill(planetName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
           ]);
 
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+          await page.getByRole('gridcell', { name: starName }).click();
           await page.getByRole('gridcell', { name: planetName }).click();
 
           await page.getByRole('button', { name: '󰖕 Create Life' }).click();
@@ -154,8 +160,7 @@ test.describe('Test the row operations on Planet', () => {
 
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5745
-    test.skip('Row operation with mapped input in Table Page (talkToGod 1..1)', async ({ page }) => {
+    test('Row operation with mapped input in Table Page (talkToGod 1..1)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);

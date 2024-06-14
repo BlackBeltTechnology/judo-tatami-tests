@@ -38,7 +38,8 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
@@ -49,13 +50,17 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󱪝 Create' }).click();
           await page.getByRole('textbox').fill(planetName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
           ]);
 
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+          await page.getByText(starName).click();
           await page.getByRole('gridcell', { name: planetName }).click();
 
      };
@@ -103,6 +108,7 @@ test.describe('Test the operations on Planet', () => {
 
     });
 
+
     test('Operation with mapped input (punishCreature, rewardCreature (required input 1..1), sendASign (optional input 0..1))', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -132,8 +138,7 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('Punish Creature').click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*punishCreature$/);
-          await expect(page.getByText('Please make sure all fields are filled in correctly.').first()).toBeVisible();
+          await expect(page.getByRole('button', { name: '󱓞 Submit' })).toBeDisabled();
 
           await page.getByRole('gridcell', { name: creature0Name }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
@@ -144,8 +149,7 @@ test.describe('Test the operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
           await page.getByText('Reward Creature').click();
-          await page.getByRole('button', { name: '󱓞 Submit' }).click();
-          await expect(page.getByText('Please make sure all fields are filled in correctly.').first()).toBeVisible();
+          await expect(page.getByRole('button', { name: '󱓞 Submit' })).toBeDisabled();
 
           await page.getByRole('gridcell', { name: creature0Name }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
