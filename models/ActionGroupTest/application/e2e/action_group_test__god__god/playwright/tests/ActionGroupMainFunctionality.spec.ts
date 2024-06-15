@@ -114,8 +114,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
-     //https://blackbelt.atlassian.net/browse/JNG-5765
-     test.skip('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
+     test('Astronomer (Single Aggregation Association actions on Access View page)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const astro = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
           const astroUpdate = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
@@ -142,8 +141,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󱪝', exact: true }).click();
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(astro);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /$~validate/);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /$~get/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
 
@@ -185,6 +184,8 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
+
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
           await openClearAndApplyFilters(page, apiHelper, 1);
