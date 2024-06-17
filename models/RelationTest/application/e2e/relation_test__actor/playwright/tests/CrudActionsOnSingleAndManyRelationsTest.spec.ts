@@ -169,7 +169,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5765
+    https://blackbelt.atlassian.net/browse/JNG-5777
     test.skip('Test Many Aggregation/Association (TransferC)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA);
@@ -199,7 +199,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await page.locator('ul').click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*get$/);
+        await page.getByRole('button', { name: 'Yes' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
         await page.getByRole('row', { name: 'Select row Giga C' }).click();
@@ -216,7 +217,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
         await page.getByRole('row', { name: 'Select row Giga C' }).click();
@@ -226,10 +227,18 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.getByRole('button', { name: '󰌸 Clear' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await expect(page.getByRole('tabpanel')).toContainText('No rows');
+
+        // await page.getByRole('button', { name: '󰌸 Clear' }).click();
+        // await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        // await expect(page.getByRole('tabpanel')).toContainText('No rows');
+
+
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'like', option: 'like', value: transferC, type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -270,8 +279,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('Giga C');
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5765
-    test.skip('Test Many Aggregation/Composition (TransferE)', async ({ page }) => {
+    test('Test Many Aggregation/Composition (TransferE)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA);
 
@@ -298,7 +306,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferE3);
         await expect(page.getByRole('tabpanel')).toContainText(transferE4);
         await page.getByRole('row', { name: `Select row ${transferE4}` }).getByRole('button').click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*get$/);
+        await page.getByRole('button', { name: 'Yes' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
         await expect(page.getByRole('tabpanel')).toContainText(transferE2);
         await expect(page.getByRole('tabpanel')).toContainText(transferE3);
@@ -306,7 +315,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('row', { name: `Select row ${transferE3}` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transferE2}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
         await expect(page.getByRole('tabpanel')).not.toContainText(transferE2);
         await expect(page.getByRole('tabpanel')).not.toContainText(transferE3);
@@ -518,8 +527,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).not.toBeEmpty();
     });
 
-    //https://blackbelt.atlassian.net/browse/JNG-5765
-    test.skip('Test Single aggregation/Association', async ({ page }) => {
+    test('Test Single aggregation/Association', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA);
 
@@ -543,13 +551,26 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
         await page.getByRole('button', { name: '󰅀' }).first().click();
-          await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
+        await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
+
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'like', option: 'like', value: 'Giga C', type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue('Giga C');
         await page.getByRole('button', { name: '󰅀' }).first().click();
-        await page.getByRole('menuitem', { name: '󰍉 Open selector dialog' }).click();
+        await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
+
+        await openClearAndApplyFilters(page, apiHelper, 1);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'like', option: 'like', value: transferC, type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -566,6 +587,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toBeEmpty();
+
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
 
     test('Test Single Aggregation/Composition', async ({ page }) => {
