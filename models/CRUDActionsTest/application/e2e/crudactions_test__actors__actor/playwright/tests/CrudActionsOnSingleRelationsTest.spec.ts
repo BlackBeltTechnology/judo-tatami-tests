@@ -173,8 +173,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Lining')).toHaveValue(color1);
     });
 
-    https://blackbelt.atlassian.net/browse/JNG-5776
-    test.skip('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
+    test('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
