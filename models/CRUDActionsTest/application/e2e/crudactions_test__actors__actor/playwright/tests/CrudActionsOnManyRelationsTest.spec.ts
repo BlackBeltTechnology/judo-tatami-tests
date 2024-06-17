@@ -324,7 +324,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
     });
 
-    https://blackbelt.atlassian.net/browse/JNG-5765
+    https://blackbelt.atlassian.net/browse/JNG-5776
     test.skip('Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
