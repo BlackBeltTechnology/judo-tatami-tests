@@ -186,6 +186,36 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
     });
 
+    test('Removing required primitive value in edit mode not cause validation error in nested validation', async ({ page }) => {
+        await page.goto('');
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: 'Antennae Galaxies', type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name: 'Antennae Galaxies' }).click();
+
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill('');
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill('');
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+
+        await expect(page.getByText('Missing required attribute.')).toBeVisible();
+        await page.getByRole('textbox', { name: 'Name' }).click();
+        await page.getByRole('textbox', { name: 'Name' }).fill('A');
+        await page.waitForTimeout(200);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await page.waitForTimeout(200);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~update$/);
+
+        await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
+        await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
+    });
+
     test.skip('The table action are not available when the view is in edit mode (composition aggregations)', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
