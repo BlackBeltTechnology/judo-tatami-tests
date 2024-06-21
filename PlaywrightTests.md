@@ -1,5 +1,6 @@
 ### Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)
 * Aggregation Table {C,U,D}
+* Aggregation Compositon Table missing required elements
 * Paging Aggregation Table
 * Sorting on Aggregation Table
 ### Operation Input Modal
@@ -23,6 +24,7 @@
 * Test Stars Compostion Association Table {C,D}
 ### Single Aggregation Relation View Page
 * Editing primitive values update the values on the screen after saving them
+* Validate Single Association Aggregation (missing attributes)
 * Check range of transient collections (skipped)
 ### Test the read-only relations
 * Space Ship (Read-only relations (field and actions are disabled))
@@ -39,12 +41,13 @@
 * Edit primitives in Access View page
 * Derived primitives cannot be set
 * Removing required primitive value in edit mode triggers validation error when submitting the form
+* Removing required primitive value in edit mode not cause validation error in nested validation
 * The table action are not available when the view is in edit mode (composition aggregations) (skipped)
 ### Test the main functions on ActionGroupTest
 * Filter the created TestGalaxy (Access Table page : Filter)
 * Check the created TestGalaxy attributes and relations (Access View page)
 * Modify the created TestGalaxy (Access View page : Update)
-* Astronomer (Single Aggregation Association actions on Access View page) (skipped)
+* Astronomer (Single Aggregation Association actions on Access View page)
 * Create Matter operations (Operation with unmapped transfer object input)
 * Create Star, create Planet (Collection Aggregation Composition)
 ### Test the operations on Planet
@@ -65,11 +68,11 @@
 ### Test CRUD actions on single and many relations
 * Test Many Association/Association (TransferB)
 * Test Many Aggregation/Association (TransferC) (skipped)
-* Test Many Aggregation/Composition (TransferE) (skipped)
+* Test Many Aggregation/Composition (TransferE)
 * Test Many Association/Composition (TransferD)
 * Test Many Association/Association inline (TransferF)
 * Check values of Single Relations
-* Test Single aggregation/Association (skipped)
+* Test Single aggregation/Association
 * Test Single Aggregation/Composition
 ### Test the single association table component
 * Test Single Optional Association/Association Table Component (TransferB)
@@ -81,10 +84,10 @@
 ### Test CRUD actions on many relations
 * Create an instance (BoxManyRelations)
 * Check values of derived association and test update (BigThings)
-* Check values of derived association and test update and delete (SmallItems)
+* Check values of derived association aggregation and test update and delete (SmallItems) (skipped)
 * Test Create, Update, Delete on Composition/Association (Things)
 * Test Create, Update, Delete on Composition/Aggregation (Items)
-* Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems) (skipped)
+* Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)
 * Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings)
 * Test Create, Update, Delete, Add, Remove on Association/Association (CreateSmallItems)
 * Delete created item
@@ -93,7 +96,7 @@
 * Test Update on Derived Derived/Aggregation (RedLid)
 * Test Update on Derived Derived/Association (RedLid)
 * Test Update on Derived Composition/Aggregation (Lining)
-* Test Update on Derived Association/Aggregation (Lid) (skipped)
+* Test Update on Derived Association/Aggregation (Lid)
 ### Test Florists row operations
 * Create Bouquet Plan row operation (output type is unmapped transfer object 0..1)
 * Create Bouquet row operation (output type is entity type 0..1)
