@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters } from './utils';
+import { openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { faker } from '@faker-js/faker';
 
 
 test.describe('Single Aggregation Relation View Page', () => {
@@ -42,6 +43,38 @@ test.describe('Single Aggregation Relation View Page', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('');
 
     });
+
+    test('Validate Single Association Aggregation (missing attributes)', async ({ page }) => {
+        
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await page.goto('');
+        await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(galaxyName);
+        await page.getByLabel('Constellation *').click();
+        await page.getByLabel('Constellation *').fill(galaxyName + '-Cons');
+        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
+        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+
+        await page.goto('');
+        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        ]);
+
+        await page.getByRole('gridcell', { name :galaxyName , exact: true }).click();
+
+        await page.getByRole('button', { name: '󱪝', exact: true }).click();
+        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await expect(page.getByText('Missing required attribute.')).toBeVisible();
+
+    });
+
 
     // https://blackbelt.atlassian.net/browse/JNG-5722
     test.skip('Check range of transient collections', async ({ page }) => {
