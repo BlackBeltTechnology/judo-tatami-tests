@@ -204,6 +204,10 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Name', startOption: 'like', option: 'matches', value: '^(?!X_TEST.*).*', type: 'text' },
+        ]);
+
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'AG-20' }, { cellName: 'constellation', textOperation: 'Have', value: 'Maia Borealis' }],
             [{ cellName: 'name', textOperation: 'Contain', value: 'Acallaris' }, { cellName: 'constellation', textOperation: 'Have', value: 'Eastern Diamond' }],
