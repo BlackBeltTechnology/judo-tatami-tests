@@ -523,6 +523,12 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3FUFjiEeyV2_3ibolaNQ" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYFjiEeyV2_3ibolaNQ" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYVjiEeyV2_3ibolaNQ" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" formatValue="true"/>
+          <tableOperations xmi:id="_t6gn8DevEe-RzNZWc1rc5w" name="endWar() (BULK)" isBulk="true" operation="_VK_5sE7sEeycO-gUAWxcVg">
+            <operationForm xmi:id="_t6gn8TevEe-RzNZWc1rc5w" name="endWar" label="EndWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="endWar"/>
+          </tableOperations>
+          <tableOperations xmi:id="_t6hPADevEe-RzNZWc1rc5w" name="startWar() (BULK)" isBulk="true" operation="_VK1hoE7sEeycO-gUAWxcVg">
+            <operationForm xmi:id="_t6hPATevEe-RzNZWc1rc5w" name="startWar" label="StartWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="startWar"/>
+          </tableOperations>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_mNkDMNYvEe61sPEiAs6Ysw" name="lastObservation" label="LastObservation" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m0e2ENYrEe61sPEiAs6Ysw" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_mNlRUNYvEe61sPEiAs6Ysw" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_eox_8NYrEe61sPEiAs6Ysw" formatValue="true"/>
