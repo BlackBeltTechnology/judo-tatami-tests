@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0.20240522_113810_b1b9d125_feature_JNG_5716_remove_unsort" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0-SNAPSHOT" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -523,6 +523,12 @@
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3FUFjiEeyV2_3ibolaNQ" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYFjiEeyV2_3ibolaNQ" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_KT3sYVjiEeyV2_3ibolaNQ" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" formatValue="true"/>
+          <tableOperations xmi:id="_t6gn8DevEe-RzNZWc1rc5w" name="endWar() (BULK)" isBulk="true" operation="_VK_5sE7sEeycO-gUAWxcVg">
+            <operationForm xmi:id="_t6gn8TevEe-RzNZWc1rc5w" name="endWar" label="EndWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="endWar"/>
+          </tableOperations>
+          <tableOperations xmi:id="_t6hPADevEe-RzNZWc1rc5w" name="startWar() (BULK)" isBulk="true" operation="_VK1hoE7sEeycO-gUAWxcVg">
+            <operationForm xmi:id="_t6hPATevEe-RzNZWc1rc5w" name="startWar" label="StartWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="startWar"/>
+          </tableOperations>
         </components>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_mNkDMNYvEe61sPEiAs6Ysw" name="lastObservation" label="LastObservation" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_m0e2ENYrEe61sPEiAs6Ysw" targetDefinedTabular="false" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_mNlRUNYvEe61sPEiAs6Ysw" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_eox_8NYrEe61sPEiAs6Ysw" formatValue="true"/>
@@ -609,19 +615,30 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_QKbbcE7vEeycO-gUAWxcVg" name="habitable" label="Habitable" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUmdQE7rEeycO-gUAWxcVg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_QKWi8E7vEeycO-gUAWxcVg" name="inhabited" label="Inhabited" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUhkwE7rEeycO-gUAWxcVg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_QKSRgE7vEeycO-gUAWxcVg" name="peaceful" label="Peaceful" iconName="check_box" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_oUcsQE7rEeycO-gUAWxcVg" formatValue="true"/>
+        <tableOperations xmi:id="_ASvaUDV9Ee-rMcMaep1uNQ" name="bang() (BULK)" isBulk="true" operation="_WLqaQM_3Ee6fibzd7gNETg">
+          <operationForm xmi:id="_ASvaUTV9Ee-rMcMaep1uNQ" name="bang" label="Bang" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="bang"/>
+        </tableOperations>
+        <tableOperations xmi:id="_ASwBYDV9Ee-rMcMaep1uNQ" name="createLife() (BULK)" isBulk="true" operation="_VK394k7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_ASwBYTV9Ee-rMcMaep1uNQ" name="createLife" label="CreateLife" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createLife"/>
+        </tableOperations>
+        <tableOperations xmi:id="_ASwBYjV9Ee-rMcMaep1uNQ" name="destroyLife() (BULK)" isBulk="true" operation="_VKyeUE7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_ASwBYzV9Ee-rMcMaep1uNQ" name="destroyLife" label="DestroyLife" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="destroyLife"/>
+        </tableOperations>
+        <tableOperations xmi:id="_ASwBZDV9Ee-rMcMaep1uNQ" name="endWar() (BULK)" isBulk="true" operation="_VK_5sE7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_ASwBZTV9Ee-rMcMaep1uNQ" name="endWar" label="EndWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="endWar"/>
+        </tableOperations>
+        <tableOperations xmi:id="_ASwBZjV9Ee-rMcMaep1uNQ" name="startWar() (BULK)" isBulk="true" operation="_VK1hoE7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_ASwBZzV9Ee-rMcMaep1uNQ" name="startWar" label="StartWar" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="startWar"/>
+        </tableOperations>
       </table>
       <view xmi:id="_oUJKQE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" performableActions="_a1m3EFDkEeyjf_w6-3_EHA _a1m3EVDkEeyjf_w6-3_EHA" titleFrom="ATTRIBUTE" titleAttribute="_oUXzwE7rEeycO-gUAWxcVg">
         <components xsi:type="ui:Group" xmi:id="_GPc6IFDeEey-DYXjl_ShsA" name="group" layout="HORIZONTAL" horizontal="CENTER" vertical="CENTER" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:OperationForm" xmi:id="_a1m3EFDkEeyjf_w6-3_EHA" name="createLife" label="Create Life" iconName="weather-partly-cloudy" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" actionContainer="_oUJKQE7rEeycO-gUAWxcVg" operation="createLife"/>
           <components xsi:type="ui:OperationForm" xmi:id="_a1m3EVDkEeyjf_w6-3_EHA" name="destroyLife" label="Destroy Life" iconName="weather-night-partly-cloudy" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" actionContainer="_oUJKQE7rEeycO-gUAWxcVg" operation="destroyLife" confirmationMessage="Are you sure about that?" confirmationType="MANDATORY"/>
           <components xsi:type="ui:ActionGroup" xmi:id="_TfC5MFDkEeyjf_w6-3_EHA" name="actionGroup" label="Play God" iconName="weather-sunset" col="6" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" onBlur="false" featuredActions="2">
-            <actions xmi:id="_a1lo8FDkEeyjf_w6-3_EHA" name="createCreature" label="Create Creature" iconName="unicorn-variant" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUmdQE7rEeycO-gUAWxcVg" onBlur="false" operation="createCreature"/>
-            <actions xmi:id="_a1pTUFDkEeyjf_w6-3_EHA" name="startWar" label="Start War" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="startWar" isBulk="true"/>
-            <actions xmi:id="_a1neIFDkEeyjf_w6-3_EHA" name="endWar" label="End War" iconName="peace" col="4" stretch="NONE" row="1" fit="LOOSE" hiddenBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="endWar" isBulk="true"/>
-            <actions xmi:id="_a1oFMFDkEeyjf_w6-3_EHA" name="punishCreature" label="Punish Creature" iconName="weather-lightning" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="punishCreature"/>
-            <actions xmi:id="_a1osQFDkEeyjf_w6-3_EHA" name="rewardCreature" label="Reward Creature" iconName="creation" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="rewardCreature"/>
+            <actions xmi:id="_a1pTUFDkEeyjf_w6-3_EHA" name="startWar" label="Start War" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="startWar"/>
+            <actions xmi:id="_a1neIFDkEeyjf_w6-3_EHA" name="endWar" label="End War" iconName="peace" col="4" stretch="NONE" row="1" fit="LOOSE" hiddenBy="_oUcsQE7rEeycO-gUAWxcVg" onBlur="false" operation="endWar"/>
             <actions xmi:id="_a1osQVDkEeyjf_w6-3_EHA" name="sendASign" label="Send a Sign" iconName="broadcast" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="sendASign"/>
-            <actions xmi:id="_WOqaAB1cEe2lYv3NngvLeA" name="chooseTheMessiah" label="Choose The Messiah" iconName="account" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="chooseTheMessiah" confirmationMessage="Are you sure?" postCallAccessNavigation="_yGqZcM_fEe6fibzd7gNETg"/>
             <actions xmi:id="_bkGTMNAmEe65Ld16OAb1kw" name="bang" label="Bang" iconName="pistol" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="bang"/>
             <actions xmi:id="_sbMMINAmEe65Ld16OAb1kw" name="createChaosForInstance" label="CreateChaosForInstance" iconName="flash" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="createChaosForInstance"/>
             <actions xmi:id="_j_0QYNAoEe65Ld16OAb1kw" name="createStaticChaos" label="CreateStaticChaos" iconName="theme-light-dark" col="4" stretch="NONE" row="1" fit="LOOSE" enabledBy="_oUhkwE7rEeycO-gUAWxcVg" onBlur="false" operation="createStaticChaos"/>
@@ -637,6 +654,27 @@
           <components xsi:type="ui:Group" xmi:id="_O4RKEFDeEey-DYXjl_ShsA" name="Right" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" col="6" stretch="BOTH" row="1" fit="LOOSE">
             <components xsi:type="ui:TabularReferenceField" xmi:id="_QKcpkE7vEeycO-gUAWxcVg" name="creatures" label="Creatures" iconName="unicorn" checkboxSelection="ENABLED" col="6" stretch="NONE" row="12" fit="LOOSE" onBlur="false" relationFeature="_KoNQYE7sEeycO-gUAWxcVg" targetDefinedTabular="true" smallTable="true" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
               <columns xsi:type="ui:DataColumn" xmi:id="_QKd3sE7vEeycO-gUAWxcVg" name="name" label="Name" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_rJOhAE7rEeycO-gUAWxcVg" formatValue="true"/>
+              <rowOperations xmi:id="_3_lGwDV7Ee-rMcMaep1uNQ" name="hateGod() : Message[1..1]" operation="_TcDroE7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_3_lGwTV7Ee-rMcMaep1uNQ" name="hateGod" label="HateGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="hateGod"/>
+              </rowOperations>
+              <rowOperations xmi:id="_3_lGwjV7Ee-rMcMaep1uNQ" name="loveGod() : Message[1..1]" operation="_TcB2cE7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_3_lGwzV7Ee-rMcMaep1uNQ" name="loveGod" label="LoveGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="loveGod"/>
+              </rowOperations>
+              <rowOperations xmi:id="_3_lGxDV7Ee-rMcMaep1uNQ" name="talkToGod(Message[1..1])" operation="_TcE5wk7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_3_lGxTV7Ee-rMcMaep1uNQ" name="talkToGod" label="TalkToGod" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="talkToGod"/>
+              </rowOperations>
+              <tableOperations xmi:id="_6l6P0DV7Ee-rMcMaep1uNQ" name="chooseTheMessiah() : Creature[0..1]" operation="_sFIpYBMcEe2_DOUDKkB20Q">
+                <operationForm xmi:id="_6l6P0TV7Ee-rMcMaep1uNQ" name="chooseTheMessiah" label="Choose The Messiah" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="chooseTheMessiah" confirmationMessage="Are you sure?" confirmationType="MANDATORY"/>
+              </tableOperations>
+              <tableOperations xmi:id="_ASgmQDV8Ee-rMcMaep1uNQ" name="punishCreature(Creature[1..1])" operation="_VK9dck7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_ASgmQTV8Ee-rMcMaep1uNQ" name="punishCreature" label="Punish Creature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="punishCreature"/>
+              </tableOperations>
+              <tableOperations xmi:id="_AShNUDV8Ee-rMcMaep1uNQ" name="rewardCreature(Creature[1..1])" operation="_VLBu4k7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_AShNUTV8Ee-rMcMaep1uNQ" name="rewardCreature" label="Reward Creature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="rewardCreature"/>
+              </tableOperations>
+              <tableOperations xmi:id="_R_BrUDV8Ee-rMcMaep1uNQ" name="createCreature(CreatureTemplate[1..1])" operation="_VK7BME7sEeycO-gUAWxcVg">
+                <operationForm xmi:id="_R_BrUTV8Ee-rMcMaep1uNQ" name="createCreature" label="Create Creature" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createCreature"/>
+              </tableOperations>
             </components>
           </components>
         </components>
@@ -778,6 +816,15 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_cFAVEFjJEeyV2_3ibolaNQ" name="intergalacticDust" label="Intergalactic Dust" iconName="dialpad" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_YUDx0E7rEeycO-gUAWxcVg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_cFA8IFjJEeyV2_3ibolaNQ" name="interstellarMedium" label="Interstellar Medium" iconName="dialpad" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_YUIDQE7rEeycO-gUAWxcVg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ihOqMBMcEe2_DOUDKkB20Q" name="discovered" label="Discovered" iconName="schedule" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ANdmYBMZEe2_DOUDKkB20Q" formatValue="true"/>
+        <rowOperations xmi:id="_uqpUgDV3Ee-rMcMaep1uNQ" name="createDarkMatter(MatterCreator[1..1])" operation="_PaXX0E7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_uqp7kDV3Ee-rMcMaep1uNQ" name="createDarkMatter" label="CreateDarkMatter" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createDarkMatter"/>
+        </rowOperations>
+        <rowOperations xmi:id="_uqqioDV3Ee-rMcMaep1uNQ" name="createIntergalacticDust(MatterCreator[1..1])" operation="_PabpQU7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_uqqioTV3Ee-rMcMaep1uNQ" name="createIntergalacticDust" label="CreateIntergalacticDust" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createIntergalacticDust"/>
+        </rowOperations>
+        <rowOperations xmi:id="_uqqiojV3Ee-rMcMaep1uNQ" name="createInterstellarMedium(MatterCreator[1..1])" operation="_PaLKkE7sEeycO-gUAWxcVg">
+          <operationForm xmi:id="_uqqiozV3Ee-rMcMaep1uNQ" name="createInterstellarMedium" label="CreateInterstellarMedium" iconName="chevron_right" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createInterstellarMedium"/>
+        </rowOperations>
       </table>
       <view xmi:id="_YTr-YE7rEeycO-gUAWxcVg" name="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_YT6n4E7rEeycO-gUAWxcVg">
         <components xsi:type="ui:Group" xmi:id="_CtcuYE7uEeycO-gUAWxcVg" name="group" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="6" fit="LOOSE">
