@@ -6,7 +6,7 @@
     <semanticResources>target/classes/model/RelationTest.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_AON7gM7uEe27c5LD4UmIwA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AOclAs7uEe27c5LD4UmIwA" name="Model Tree" repPath="#_AOav0M7uEe27c5LD4UmIwA" changeId="1715946830605">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AOclAs7uEe27c5LD4UmIwA" name="Model Tree" repPath="#_AOav0M7uEe27c5LD4UmIwA" changeId="1720195230676">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/RelationTest.model#_ANossM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
@@ -66,7 +66,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/RelationTest.model#_WfVNIM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WfYQc87uEe27c5LD4UmIwA" name="TransferObject View/Edit Page" repPath="#_WfXpYM7uEe27c5LD4UmIwA" changeId="1710335082048">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_WfYQc87uEe27c5LD4UmIwA" name="TransferObject View/Edit Page" repPath="#_WfXpYM7uEe27c5LD4UmIwA" changeId="1720197327914">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_WfXCUM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
@@ -214,7 +214,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ClassTree']"/>
         <target xmi:type="structure:TransferObjectType" href="model/RelationTest.model#_fETvwOW0Ee2fyNZAmtRpSw"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_fEeH0-W0Ee2fyNZAmtRpSw" name="TransferObject View/Edit Page" repPath="#_fEdgwOW0Ee2fyNZAmtRpSw" changeId="1710335082048">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_fEeH0-W0Ee2fyNZAmtRpSw" name="TransferObject View/Edit Page" repPath="#_fEdgwOW0Ee2fyNZAmtRpSw" changeId="1720197366110">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
         <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_fEc5sOW0Ee2fyNZAmtRpSw"/>
       </ownedRepresentationDescriptors>
@@ -572,6 +572,30 @@
         </ownedTreeItems>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/RelationTest.model#_fETvwOW0Ee2fyNZAmtRpSw"/>
         <ownedStyle xmi:type="tree:TreeItemStyle" uid="_AIf3ouW3Ee2A1uwxRqGdLQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mappedtransferobject.png"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tDD7IDrnEe-8qZBL1QdDEA" name="EntityG">
+        <target xmi:type="structure:EntityType" href="model/RelationTest.model#_OYbsUBREEe-4Zs34hN9s0A"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tDFJSjrnEe-8qZBL1QdDEA">
+          <target xmi:type="structure:DataMember" href="model/RelationTest.model#_6-KvMBRHEe-4Zs34hN9s0A"/>
+          <semanticElements xmi:type="structure:DataMember" href="model/RelationTest.model#_6-KvMBRHEe-4Zs34hN9s0A"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tDFJSzrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="structure:EntityType" href="model/RelationTest.model#_OYbsUBREEe-4Zs34hN9s0A"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tDD7ITrnEe-8qZBL1QdDEA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/entity.png"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tDEiMDrnEe-8qZBL1QdDEA" name="InlineSingleAssociations">
+        <target xmi:type="structure:TransferObjectType" href="model/RelationTest.model#_MrqzEBRFEe-4Zs34hN9s0A"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_tDFJTDrnEe-8qZBL1QdDEA">
+          <target xmi:type="structure:DataMember" href="model/RelationTest.model#_4vt6oBRHEe-4Zs34hN9s0A"/>
+          <semanticElements xmi:type="structure:DataMember" href="model/RelationTest.model#_4vt6oBRHEe-4Zs34hN9s0A"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tDFJTTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="structure:TransferObjectType" href="model/RelationTest.model#_MrqzEBRFEe-4Zs34hN9s0A"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_tDEiMTrnEe-8qZBL1QdDEA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/mappedtransferobject.png"/>
         <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']"/>
       </ownedTreeItems>
       <semanticElements xmi:type="namespace:Model" href="model/RelationTest.model#_ANossM7uEe27c5LD4UmIwA"/>
@@ -4228,7 +4252,7 @@
   </tree:DTree>
   <tree:DTree uid="_WfXpYM7uEe27c5LD4UmIwA">
     <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_WfXCUM7uEe27c5LD4UmIwA"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_WfYQcM7uEe27c5LD4UmIwA" name="View / Edit Page (V)   ▶   RelationTest::TransferObjectA" expanded="true">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_WfYQcM7uEe27c5LD4UmIwA" name="TransferObject View (V)   ▶   RelationTest::TransferObjectA" expanded="true">
       <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_WfXCUM7uEe27c5LD4UmIwA"/>
       <ownedTreeItems xmi:type="tree:DTreeItem" uid="_PC1CgM7yEe27c5LD4UmIwA" name="Field   ▶   field : String">
         <target xmi:type="ui:DataField" href="model/RelationTest.model#_Nic04M7yEe27c5LD4UmIwA"/>
@@ -4242,6 +4266,12 @@
           <target xmi:type="ui:Group" href="model/RelationTest.model#_YTB58M-fEe27c5LD4UmIwA"/>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_cN6bKc-fEe27c5LD4UmIwA" name="ManyAssociationAssociation   ▶   manyAssociationAssociation : TransferObjectB [0..*]">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NifRIM7yEe27c5LD4UmIwA"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj1KUDrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NifRIM7yEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NifRIM7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj1KUTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NifRIM7yEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bKs-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
@@ -4254,23 +4284,59 @@
               <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bMM-fEe27c5LD4UmIwA" labelSize="10"/>
               <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
             </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj2YcDrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NihGUM7yEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NihGUM7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj2YcTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NihGUM7yEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bJ8-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_cN6bI8-fEe27c5LD4UmIwA" name="ManyAssociationComposition   ▶   manyAssociationComposition : TransferObjectD [0..*]">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NiiUcM7yEe27c5LD4UmIwA"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj2YcjrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NiiUcM7yEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NiiUcM7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj2YczrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_NiiUcM7yEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bJM-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_cN6bIM-fEe27c5LD4UmIwA" name="ManyAggregationComposition   ▶   manyAggregationComposition : TransferObjectE [0..*]" expanded="true">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
-            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_cN6bLM-fEe27c5LD4UmIwA" name="Field   ▶   field : String">
-              <target xmi:type="ui:DataColumn" href="model/RelationTest.model#_NijikM7yEe27c5LD4UmIwA"/>
-              <semanticElements xmi:type="ui:DataColumn" href="model/RelationTest.model#_NijikM7yEe27c5LD4UmIwA"/>
-              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bLc-fEe27c5LD4UmIwA" labelSize="10"/>
-              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj2_gDrnEe-8qZBL1QdDEA" name="Columns">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj3mljrnEe-8qZBL1QdDEA">
+                <target xmi:type="ui:DataColumn" href="model/RelationTest.model#_NijikM7yEe27c5LD4UmIwA"/>
+                <semanticElements xmi:type="ui:DataColumn" href="model/RelationTest.model#_NijikM7yEe27c5LD4UmIwA"/>
+                <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj3mlzrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+                <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']/@subItemMappings[name='Column']"/>
+              </ownedTreeItems>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj2_gTrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj3mkDrnEe-8qZBL1QdDEA" name="Table actions">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj3mkTrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ATableActions']"/>
+            </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj3mkzrnEe-8qZBL1QdDEA" name="Row actions">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj3mlDrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ARowActions']"/>
             </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Nii7gc7yEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_cN6bIc-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
@@ -4278,11 +4344,35 @@
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_EzQBUOW1Ee2fyNZAmtRpSw" name="ManyAssociationAssociationInline   ▶   manyAssociationAssociationInline : TransferObjectF [0..*]" expanded="true">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
-            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_rHxaQOW3Ee2A1uwxRqGdLQ" name="Field   ▶   field : String">
-              <target xmi:type="ui:DataColumn" href="model/RelationTest.model#_EzOMIOW1Ee2fyNZAmtRpSw"/>
-              <semanticElements xmi:type="ui:DataColumn" href="model/RelationTest.model#_EzOMIOW1Ee2fyNZAmtRpSw"/>
-              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_rHxaQeW3Ee2A1uwxRqGdLQ" labelSize="10"/>
-              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj4NoDrnEe-8qZBL1QdDEA" name="Columns">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj4NqTrnEe-8qZBL1QdDEA">
+                <target xmi:type="ui:DataColumn" href="model/RelationTest.model#_EzOMIOW1Ee2fyNZAmtRpSw"/>
+                <semanticElements xmi:type="ui:DataColumn" href="model/RelationTest.model#_EzOMIOW1Ee2fyNZAmtRpSw"/>
+                <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj4NqjrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+                <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']/@subItemMappings[name='Column']"/>
+              </ownedTreeItems>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj4NoTrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj4NozrnEe-8qZBL1QdDEA" name="Table actions">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj4NpDrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ATableActions']"/>
+            </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj4NpjrnEe-8qZBL1QdDEA" name="Row actions">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj4NpzrnEe-8qZBL1QdDEA" labelSize="10" showIcon="false">
+                <labelFormat>bold</labelFormat>
+              </ownedStyle>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ARowActions']"/>
             </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_EzNlEOW1Ee2fyNZAmtRpSw"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_EzQBUeW1Ee2fyNZAmtRpSw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
@@ -4298,6 +4388,12 @@
           <target xmi:type="ui:Group" href="model/RelationTest.model#_Z9uhMM-fEe27c5LD4UmIwA"/>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_dO9Bac-fEe27c5LD4UmIwA" name="SingleAssociationAssociation   ▶   singleAssociationAssociation : TransferObjectB [0..1]">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Up4B8M-fEe27c5LD4UmIwA"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj40sDrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Up4B8M-fEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Up4B8M-fEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj40sTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_Up4B8M-fEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9Bas-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
@@ -4310,12 +4406,24 @@
               <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9BcM-fEe27c5LD4UmIwA" labelSize="10"/>
               <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
             </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj40sjrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqGEYM-fEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqGEYM-fEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj40szrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqGEYM-fEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9BZ8-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_dO9BY8-fEe27c5LD4UmIwA" name="SingleAssociationComposition   ▶   singleAssociationComposition : TransferObjectD [0..1]">
             <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqIgoM-fEe27c5LD4UmIwA"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj40tDrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqIgoM-fEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqIgoM-fEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj40tTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+            </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqIgoM-fEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9BZM-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/button.gif"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
@@ -4327,6 +4435,12 @@
               <semanticElements xmi:type="ui:DataColumn" href="model/RelationTest.model#_UqLj8M-fEe27c5LD4UmIwA"/>
               <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9Bbc-fEe27c5LD4UmIwA" labelSize="10"/>
               <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='Column']"/>
+            </ownedTreeItems>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uj5bwDrnEe-8qZBL1QdDEA">
+              <target xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqK84M-fEe27c5LD4UmIwA"/>
+              <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqK84M-fEe27c5LD4UmIwA"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uj5bwTrnEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
             </ownedTreeItems>
             <semanticElements xmi:type="ui:TabularReferenceField" href="model/RelationTest.model#_UqK84M-fEe27c5LD4UmIwA"/>
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_dO9BYc-fEe27c5LD4UmIwA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
@@ -5154,8 +5268,14 @@
   </tree:DTree>
   <tree:DTree uid="_fEdgwOW0Ee2fyNZAmtRpSw">
     <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_fEc5sOW0Ee2fyNZAmtRpSw"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fEeH0OW0Ee2fyNZAmtRpSw" name="View / Edit Page (V)   ▶   RelationTest::TransferObject">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_fEeH0OW0Ee2fyNZAmtRpSw" name="TransferObject View (V)   ▶   RelationTest::TransferObjectF">
       <target xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_fEc5sOW0Ee2fyNZAmtRpSw"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_rPy0cDrsEe-8qZBL1QdDEA">
+        <target xmi:type="ui:DataField" href="model/RelationTest.model#_tH178OW0Ee2fyNZAmtRpSw"/>
+        <semanticElements xmi:type="ui:DataField" href="model/RelationTest.model#_tH178OW0Ee2fyNZAmtRpSw"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_rPy0cTrsEe-8qZBL1QdDEA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectView" href="model/RelationTest.model#_fEc5sOW0Ee2fyNZAmtRpSw"/>
       <ownedStyle xmi:type="tree:TreeItemStyle" uid="_fEeH0eW0Ee2fyNZAmtRpSw" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
