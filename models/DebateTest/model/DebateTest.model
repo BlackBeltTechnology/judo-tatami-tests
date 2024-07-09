@@ -189,7 +189,7 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_cd44YIj0Ee2u0fVmwtP5bA" name="Debate" createable="true" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_cd44Y4j0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_cd44Y4j0Ee2u0fVmwtP5bA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_cd44Y4j0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="STORED" rangeType="ANY" binding="_cd44Y4j0Ee2u0fVmwtP5bA" getterExpression="">
       <inherited xmi:id="_cd44ZIj0Ee2u0fVmwtP5bA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_cd44a4j0Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44a4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
@@ -200,7 +200,7 @@
     </attributes>
     <mapping xmi:id="_cd44c4j0Ee2u0fVmwtP5bA" target="_cd44YIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_ZKoQgIj3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = input.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = input.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_chamIIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_chamIIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_ZKo3kIj3Ee2u0fVmwtP5bA"/>
     </operations>
     <form xmi:id="_cd44eoj0Ee2u0fVmwtP5bA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
@@ -211,7 +211,7 @@
     <generalizations xmi:id="_cd_mEYj0Ee2u0fVmwtP5bA" target="_ceBbQIj0Ee2u0fVmwtP5bA"/>
     <mapping xmi:id="_cd_mEoj0Ee2u0fVmwtP5bA" target="_cd_mEIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_d6B-4Ij3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = input.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = input.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_ja9Q0Ij3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_ja9Q0Ij3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_d6Cl8Ij3Ee2u0fVmwtP5bA"/>
     </operations>
     <operations xmi:id="_8vDyUIj3Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="this.voteUpCount = this.voteUpCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
@@ -225,7 +225,7 @@
     <view xmi:id="_cd_mHYj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_ceBbQIj0Ee2u0fVmwtP5bA" name="Argument" createable="false" updateable="true" deleteable="true">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ceBbQYj0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_ceBbQYj0Ee2u0fVmwtP5bA" getterExpression="">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_ceBbQYj0Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_ceBbQIj0Ee2u0fVmwtP5bA" name="arguments" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_ceBbQYj0Ee2u0fVmwtP5bA" getterExpression="">
       <inherited xmi:id="_ceBbQoj0Ee2u0fVmwtP5bA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_ceBbSYj0Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="STORED">
@@ -249,7 +249,7 @@
     <generalizations xmi:id="_ceEekYj0Ee2u0fVmwtP5bA" target="_ceBbQIj0Ee2u0fVmwtP5bA"/>
     <mapping xmi:id="_ceEekoj0Ee2u0fVmwtP5bA" target="_ceEekIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_g228YIj3Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="if (input.type == DebateTest::CreateArgumentInputType#CON) {&#xA;&#x9;this.arguments += new DebateTest::Con(title = input.title, description = input.description);&#xA;}&#xA;if (input.type == DebateTest::CreateArgumentInputType#PRO) {&#xA;&#x9;this.arguments += new DebateTest::Pro(title = input.title, description = input.description);&#xA;}&#xA;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
-      <input xmi:id="_kzz6IIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_kzz6IIj3Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_g23jcIj3Ee2u0fVmwtP5bA"/>
     </operations>
     <operations xmi:id="__Sy6YIj3Ee2u0fVmwtP5bA" name="voteUp" customImplementation="false" body="this.voteUpCount = this.voteUpCount + 1;" stateful="true" operationType="INSTANCE" binding="" initializer="false">
@@ -263,10 +263,10 @@
     <view xmi:id="_ceEenYj0Ee2u0fVmwtP5bA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_PVqzAIj2Ee2u0fVmwtP5bA" name="ProTO" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_yy4AkIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_yy4AkIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
       <inherited xmi:id="_yy4noIj4Ee2u0fVmwtP5bA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Mjoo4Ij5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_Mjoo4Ij5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
       <inherited xmi:id="_MjpP8Ij5Ee2u0fVmwtP5bA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_PV3nUIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
@@ -283,7 +283,7 @@
     </attributes>
     <mapping xmi:id="_PV2ZMIj2Ee2u0fVmwtP5bA" target="_cd_mEIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_UmwKwIj5Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
-      <input xmi:id="_Umx_8Ij5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_Umx_8Ij5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_UmxY4Ij5Ee2u0fVmwtP5bA"/>
     </operations>
     <operations xmi:id="_UmynAIj5Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteDown" initializer="false">
@@ -297,13 +297,13 @@
       <components xsi:type="ui:DataField" xmi:id="_ofoZsIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:DataField" xmi:id="_ofsrIIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:DataField" xmi:id="_ofw8kIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_of7UoIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_of7UoIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_of8iwIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_of9w4Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_of_mEIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogA0MIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_ogJXEIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_ogJXEIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_ogKlMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogMaYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_ogNogIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
@@ -327,13 +327,13 @@
           <components xsi:type="ui:OperationForm" xmi:id="_ogRS4Ij5Ee2u0fVmwtP5bA" name="voteDown" label="VoteDown" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteDown"/>
           <components xsi:type="ui:DataField" xmi:id="_ofvucIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_ofz_4Ij5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ofz_4Ij5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_yy4AkIj4Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_of1OAIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_of2cIIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_of4RUIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_of5fcIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_ogCCUIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_ogCCUIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Mjoo4Ij5Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_ogD3gIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ogFFoIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_ogGTwIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
@@ -343,10 +343,10 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_SSfJcIj2Ee2u0fVmwtP5bA" name="ConTO" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_48GooIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_48GooIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
       <inherited xmi:id="_48H2wIj4Ee2u0fVmwtP5bA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GVUFcIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_GVUFcIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
       <inherited xmi:id="_GVUsgIj5Ee2u0fVmwtP5bA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_SSrWsIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_ceBbSYj0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
@@ -363,7 +363,7 @@
     </attributes>
     <mapping xmi:id="_SSqvoIj2Ee2u0fVmwtP5bA" target="_ceEekIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_WTy7YIj5Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
-      <input xmi:id="_WT0JgIj5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_WT0JgIj5Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_WTzicIj5Ee2u0fVmwtP5bA"/>
     </operations>
     <operations xmi:id="_WT0wkIj5Ee2u0fVmwtP5bA" name="voteDown" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="voteDown" initializer="false">
@@ -377,13 +377,13 @@
       <components xsi:type="ui:DataField" xmi:id="_nk_WYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:DataField" xmi:id="_nlDn0Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
       <components xsi:type="ui:DataField" xmi:id="_nlHSMIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlRqQIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlRqQIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_nlS4YIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlUtkIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlV7sIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlXJ0Ij5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA"/>
       </components>
-      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlgTwIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+      <components xsi:type="ui:TabularReferenceField" xmi:id="_nlgTwIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
         <columns xsi:type="ui:DataColumn" xmi:id="_nlhh4Ij5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nljXEIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_nlklMIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
@@ -407,13 +407,13 @@
           <components xsi:type="ui:OperationForm" xmi:id="_nlo2oIj5Ee2u0fVmwtP5bA" name="voteDown" label="VoteDown" iconName="chevron_right" col="2" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="voteDown"/>
           <components xsi:type="ui:DataField" xmi:id="_nlGrIIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="" iconName="" col="1" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_SSz5kIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlY_AIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlY_AIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_GVUFcIj5Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_nlaNIIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nlcCUIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nldQcIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nleekIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlKVgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_nlKVgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_48GooIj4Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_nlMKsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nlNY0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_nlOm8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
@@ -423,10 +423,10 @@
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_VhRZoIj2Ee2u0fVmwtP5bA" name="DebateTO" createable="false" updateable="false" deleteable="false">
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_iMK-8Ij2Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_iMK-8Ij2Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_PVqzAIj2Ee2u0fVmwtP5bA" name="pros" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Pro)">
       <inherited xmi:id="_iMNbMIj2Ee2u0fVmwtP5bA"/>
     </relations>
-    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_reInoIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
+    <relations xsi:type="structure:OneWayRelationMember" xmi:id="_reInoIj4Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_SSfJcIj2Ee2u0fVmwtP5bA" name="cons" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="AGGREGATION" memberType="DERIVED" rangeType="ANY" getterExpression="self.arguments!asCollection(DebateTest::Con)">
       <inherited xmi:id="_reJ1wIj4Ee2u0fVmwtP5bA"/>
     </relations>
     <attributes xsi:type="structure:DataMember" xmi:id="_VhfcEIj2Ee2u0fVmwtP5bA" name="title" dataType="_Tsf7Qoj0Ee2u0fVmwtP5bA" required="true" defaultExpression="" binding="_cd44a4j0Ee2u0fVmwtP5bA" getterExpression="" identifier="false" memberType="MAPPED">
@@ -437,7 +437,7 @@
     </attributes>
     <mapping xmi:id="_VheN8Ij2Ee2u0fVmwtP5bA" target="_cd44YIj0Ee2u0fVmwtP5bA"/>
     <operations xmi:id="_cJj_cIj6Ee2u0fVmwtP5bA" name="createArgument" customImplementation="false" body="" stateful="true" operationType="MAPPED" binding="createArgument" initializer="false">
-      <input xmi:id="_cJlNkIj6Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" targetDefinedCRUD="false" rangeType="ANY" rangeExpression=""/>
+      <input xmi:id="_cJlNkIj6Ee2u0fVmwtP5bA" lower="1" upper="1" target="_V3j9QIj3Ee2u0fVmwtP5bA" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression=""/>
       <inherited xmi:id="_cJkmgIj6Ee2u0fVmwtP5bA"/>
     </operations>
     <form xmi:id="_VhYuYIj2Ee2u0fVmwtP5bA" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
@@ -457,13 +457,13 @@
         <components xsi:type="ui:DataField" xmi:id="_l0MuMIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhfcEIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:DataField" xmi:id="_l0Q_oIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" col="8" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_VhifYIj2Ee2u0fVmwtP5bA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX"/>
         <components xsi:type="ui:OperationForm" xmi:id="_gyocUIj6Ee2u0fVmwtP5bA" name="createArgument" label="CreateArgument" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createArgument"/>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0VREIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_iMK-8Ij2Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0VREIj5Ee2u0fVmwtP5bA" name="pros" label="Pros" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_iMK-8Ij2Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_l0XGQIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV3nUIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0YUYIj5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_PV6qoIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0ZigIj5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV9G4Ij2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0awoIj5Ee2u0fVmwtP5bA" name="voteDownCount" label="VoteDown" iconName="dialpad" visible="true" sort="NONE" dataFeature="_PV-8EIj2Ee2u0fVmwtP5bA"/>
         </components>
-        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0jTgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_reInoIj4Ee2u0fVmwtP5bA" targetDefinedTabular="false" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+        <components xsi:type="ui:TabularReferenceField" xmi:id="_l0jTgIj5Ee2u0fVmwtP5bA" name="cons" label="Cons" iconName="table_rows" col="6" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_reInoIj4Ee2u0fVmwtP5bA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
           <columns xsi:type="ui:DataColumn" xmi:id="_l0lIsIj5Ee2u0fVmwtP5bA" name="title" label="Title" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSrWsIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0mW0Ij5Ee2u0fVmwtP5bA" name="description" label="Description" iconName="format_size" visible="true" sort="NONE" dataFeature="_SSuaAIj2Ee2u0fVmwtP5bA"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_l0nk8Ij5Ee2u0fVmwtP5bA" name="voteUpCount" label="VoteUp" iconName="dialpad" visible="true" sort="NONE" dataFeature="_SSxdUIj2Ee2u0fVmwtP5bA"/>
@@ -509,7 +509,7 @@
     </view>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_gCcK8Ij5Ee2u0fVmwtP5bA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191DFF" textSecondaryColor="#434448FF" primaryColor="#3C4166FF" subtitleColor="#8C8C8C" secondaryColor="#E7501DFF" backgroundColor="#FAFAFAFF">
-    <accesses xmi:id="_hjSSoIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_VhRZoIj2Ee2u0fVmwtP5bA" name="debates" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_hjSSoIj5Ee2u0fVmwtP5bA" lower="0" upper="-1" target="_VhRZoIj2Ee2u0fVmwtP5bA" name="debates" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_hjUH0Ij5Ee2u0fVmwtP5bA" name="Menu" label="DebateTO" hidden="false" access="_hjSSoIj5Ee2u0fVmwtP5bA"/>
   </elements>
   <annotations xmi:id="_Tsgi4Ij0Ee2u0fVmwtP5bA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
