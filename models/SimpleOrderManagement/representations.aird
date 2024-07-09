@@ -4,7 +4,7 @@
     <semanticResources>model/SimpleOrderManagement.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_lVR2oFnGEeyAeNnEI42Omw">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lVYkUlnGEeyAeNnEI42Omw" name="Model Tree" repPath="#_lVXWMFnGEeyAeNnEI42Omw" changeId="1706613384019">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_lVYkUlnGEeyAeNnEI42Omw" name="Model Tree" repPath="#_lVXWMFnGEeyAeNnEI42Omw" changeId="1720558508926">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/SimpleOrderManagement.model#_lU4OAFnGEeyAeNnEI42Omw"/>
       </ownedRepresentationDescriptors>
@@ -347,6 +347,14 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_nQ-dzFx4EeyMVNwM9F5b5Q"/>
       </ownedRepresentationDescriptors>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_rTUSYD41Ee-rwsnIJdewiA" name="Home View / Edit Page" repPath="#_rTTEQD41Ee-rwsnIJdewiA" changeId="1720558584598">
+        <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
+        <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_0ewWgFrfEeyvnsN64-l89Q"/>
+      </ownedRepresentationDescriptors>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vRvPwj41Ee-rwsnIJdewiA" name="Home Form Page" repPath="#_vRuosD41Ee-rwsnIJdewiA" changeId="1720558610270">
+        <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
+        <target xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_0eyywFrfEeyvnsN64-l89Q"/>
+      </ownedRepresentationDescriptors>
     </ownedViews>
   </viewpoint:DAnalysis>
   <tree:DTree uid="_lVXWMFnGEeyAeNnEI42Omw">
@@ -398,19 +406,25 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_l-y4QFnHEeyr1rjBvgyGCg" name="customer : User [1..1]">
           <target xmi:type="structure:TwoWayRelationMember" href="model/SimpleOrderManagement.model#_kbVhcFnHEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:TwoWayRelationMember" href="model/SimpleOrderManagement.model#_kbVhcFnHEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_l-y4QVnHEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_l-y4QVnHEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-2-dir.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_1-Sa0FnHEeyr1rjBvgyGCg" name="shippingAddress : Address [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_1HmqcFnHEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_1HmqcFnHEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_1-Sa0VnHEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_1-Sa0VnHEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_FnPFoFnIEeyr1rjBvgyGCg" name="billingAddress : Address [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_CWPO8FnIEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_CWPO8FnIEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_FnPFoVnIEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_FnPFoVnIEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ZQ8F4FrVEeyvnsN64-l89Q" name="items : OrderItem [0..*]">
@@ -434,7 +448,9 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_Vq7dlFqKEeyr1rjBvgyGCg" name="email : String">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_UokBoFqKEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_UokBoFqKEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Vq7dlVqKEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_Vq7dlVqKEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_5aEg9FqSEeyr1rjBvgyGCg" name="gender : Gender">
@@ -506,43 +522,57 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_6sU7Ko5oEey-Gcr6waPWDQ" name="/name : String">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_SOuHwFx_EeyMVNwM9F5b5Q"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_SOuHwFx_EeyMVNwM9F5b5Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6sU7K45oEey-Gcr6waPWDQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_6sU7K45oEey-Gcr6waPWDQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+            <labelFormat>italic</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_WoveL1rhEeyvnsN64-l89Q" name="/orderNumber : Integer">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_WoQV8FrhEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_WoQV8FrhEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_WoveMFrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_WoveMFrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+            <labelFormat>italic</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_WoveLFrhEeyvnsN64-l89Q" name="/orderDate : Date">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_WoNSoFrhEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_WoNSoFrhEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_WoveLVrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_WoveLVrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+            <labelFormat>italic</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ENBUTFriEeyvnsN64-l89Q" name="/netValue : Double">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_CexCsFriEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_CexCsFriEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ENBUTVriEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ENBUTVriEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+            <labelFormat>italic</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ALzMEL9hEe6pDoN1hrMksg" name="customer : CustomerDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_iBkm8FqGEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_iBkm8FqGEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ALzMEb9hEe6pDoN1hrMksg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ALzMEb9hEe6pDoN1hrMksg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_0M2dRVrWEeyvnsN64-l89Q" name="shippingAddress : AddressDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_yNvsQFrWEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_yNvsQFrWEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_0M2dRlrWEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_0M2dRlrWEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_89mhNVrWEeyvnsN64-l89Q" name="billingAddress : AddressDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_6Z4nQFrWEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_6Z4nQFrWEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_89mhNlrWEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_89mhNlrWEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uRQPS1rbEeyvnsN64-l89Q" name="items : OrderItemDTO [0..*]">
@@ -596,7 +626,9 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_mA1zsVqYEeyr1rjBvgyGCg" name="country : CountryDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_kJWGkFqYEeyr1rjBvgyGCg"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_kJWGkFqYEeyr1rjBvgyGCg"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_mA1zslqYEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_mA1zslqYEeyr1rjBvgyGCg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/SimpleOrderManagement.model#_hS4GQFnIEeyr1rjBvgyGCg"/>
@@ -768,13 +800,17 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_8Hs-kFrXEeyvnsN64-l89Q" name="shippingAddress : AddressSelectorDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_5dKq4FrXEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_5dKq4FrXEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_8Hs-kVrXEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_8Hs-kVrXEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_HqyKxVrZEeyvnsN64-l89Q" name="billingAddress : AddressSelectorDTO [1..1]">
           <target xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_EmBZMFrZEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:OneWayRelationMember" href="model/SimpleOrderManagement.model#_EmBZMFrZEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_HqyKxlrZEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_HqyKxlrZEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png">
+            <labelFormat>bold</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/SimpleOrderManagement.model#_H_5xAFrXEeyvnsN64-l89Q"/>
@@ -804,7 +840,9 @@
         <ownedTreeItems xmi:type="tree:DTreeItem" uid="_lM32AFrhEeyvnsN64-l89Q" name="/netValue : Double">
           <target xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_hJoqAFrhEeyvnsN64-l89Q"/>
           <semanticElements xmi:type="structure:DataMember" href="model/SimpleOrderManagement.model#_hJoqAFrhEeyvnsN64-l89Q"/>
-          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_lM32AVrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_lM32AVrhEeyvnsN64-l89Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute_ro.png">
+            <labelFormat>italic</labelFormat>
+          </ownedStyle>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
         <semanticElements xmi:type="structure:TransferObjectType" href="model/SimpleOrderManagement.model#_S6ThsFraEeyvnsN64-l89Q"/>
@@ -6825,6 +6863,162 @@
       </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_nQ-dzFx4EeyMVNwM9F5b5Q"/>
       <ownedStyle xmi:type="tree:TreeItemStyle" uid="_MHFeUVyDEeyMVNwM9F5b5Q" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
+        <labelFormat>bold</labelFormat>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
+    </ownedTreeItems>
+    <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
+  </tree:DTree>
+  <tree:DTree uid="_rTTEQD41Ee-rwsnIJdewiA">
+    <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_0ewWgFrfEeyvnsN64-l89Q"/>
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_rTTEQT41Ee-rwsnIJdewiA" name="Order (H)   ▶   SimpleOrderManagement::Home" expanded="true">
+      <target xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_0ewWgFrfEeyvnsN64-l89Q"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_rTTrUD41Ee-rwsnIJdewiA" name="Personal (H)" expanded="true">
+        <target xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_kVyLYFstEeyvnsN64-l89Q"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_r4mwxj41Ee-rwsnIJdewiA" name="Name   ▶   /name : String">
+          <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBbesFstEeyvnsN64-l89Q"/>
+          <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBbesFstEeyvnsN64-l89Q"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_r4mwxz41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_sJcCED41Ee-rwsnIJdewiA" name="Gender   ▶   /gender : Gender">
+          <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBZCcFstEeyvnsN64-l89Q"/>
+          <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBZCcFstEeyvnsN64-l89Q"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_sJcpID41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_sJcpIj41Ee-rwsnIJdewiA" name="Email   ▶   /email : String">
+          <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBV_IFstEeyvnsN64-l89Q"/>
+          <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBV_IFstEeyvnsN64-l89Q"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_sJcpIz41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_kVyLYFstEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_rTTrUT41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/group.gif">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_r4mwwD41Ee-rwsnIJdewiA" name="AddressGroup (H)" expanded="true">
+        <target xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_qUe-cFstEeyvnsN64-l89Q"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_r4mwyD41Ee-rwsnIJdewiA" name="Addresses   ▶   addresses : AddressDTO [0..*]" expanded="true">
+          <target xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_scQ3cD41Ee-rwsnIJdewiA" name="Columns">
+            <target xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <ownedTreeItems xmi:type="tree:DTreeItem" uid="_sqgu0D41Ee-rwsnIJdewiA">
+              <target xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_O8QXIlsvEeyvnsN64-l89Q"/>
+              <semanticElements xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_O8QXIlsvEeyvnsN64-l89Q"/>
+              <ownedStyle xmi:type="tree:TreeItemStyle" uid="_sqgu0T41Ee-rwsnIJdewiA" labelColor="209,209,209" backgroundColor="209,209,209"/>
+              <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']/@subItemMappings[name='Column']"/>
+            </ownedTreeItems>
+            <semanticElements xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_scQ3cT41Ee-rwsnIJdewiA" labelSize="10" showIcon="false">
+              <labelFormat>bold</labelFormat>
+            </ownedStyle>
+            <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3AColumns']"/>
+          </ownedTreeItems>
+          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_sqgHwD41Ee-rwsnIJdewiA" name="Table actions">
+            <target xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <semanticElements xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_sqgHwT41Ee-rwsnIJdewiA" labelSize="10" showIcon="false">
+              <labelFormat>bold</labelFormat>
+            </ownedStyle>
+            <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ATableActions']"/>
+          </ownedTreeItems>
+          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_sqgHwz41Ee-rwsnIJdewiA" name="Row actions">
+            <target xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <semanticElements xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_sqgHxD41Ee-rwsnIJdewiA" labelSize="10" showIcon="false">
+              <labelFormat>bold</labelFormat>
+            </ownedStyle>
+            <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']/@subItemMappings[name='TransferObjectViewTreeTable%3A%3ARowActions']"/>
+          </ownedTreeItems>
+          <semanticElements xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebh8QFrgEeyvnsN64-l89Q"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_r4mwyT41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_qUe-cFstEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_r4mwwT41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/group.gif">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_r4mwwz41Ee-rwsnIJdewiA" name="ActionGroup (V)" expanded="true">
+        <target xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_AJGhUFsuEeyvnsN64-l89Q"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_r4mwyj41Ee-rwsnIJdewiA" name="Create New Order   ▶   createNewOrder(CreateOrderDTO[1..1])">
+          <target xmi:type="ui:OperationForm" href="model/SimpleOrderManagement.model#_hBeiAFstEeyvnsN64-l89Q"/>
+          <semanticElements xmi:type="ui:OperationForm" href="model/SimpleOrderManagement.model#_hBeiAFstEeyvnsN64-l89Q"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_r4mwyz41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/operationform.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:Group" href="model/SimpleOrderManagement.model#_AJGhUFsuEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_r4mwxD41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/group.gif">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+      </ownedTreeItems>
+      <semanticElements xmi:type="ui:TransferObjectView" href="model/SimpleOrderManagement.model#_0ewWgFrfEeyvnsN64-l89Q"/>
+      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_rTTEQj41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
+        <labelFormat>bold</labelFormat>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']/@subItemMappings[name='TransferObjectViewTree%3AComponent']"/>
+    </ownedTreeItems>
+    <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectViewTree']"/>
+  </tree:DTree>
+  <tree:DTree uid="_vRuosD41Ee-rwsnIJdewiA">
+    <target xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_0eyywFrfEeyvnsN64-l89Q"/>
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vRuosT41Ee-rwsnIJdewiA" name="Form (H)   ▶   SimpleOrderManagement::Home" expanded="true">
+      <target xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_0eyywFrfEeyvnsN64-l89Q"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_vRvPwD41Ee-rwsnIJdewiA" name="Addresses   ▶   addresses : AddressDTO [0..*] {create, delete}" expanded="true">
+        <target xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebk_kFrgEeyvnsN64-l89Q"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w09WAz41Ee-rwsnIJdewiA" name="AddressLine1   ▶   addressLine1 : String">
+          <target xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4D41Ee-rwsnIJdewiA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4D41Ee-rwsnIJdewiA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_w09WBD41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w09WBj41Ee-rwsnIJdewiA" name="AddressLine2   ▶   addressLine2 : String">
+          <target xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4T41Ee-rwsnIJdewiA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4T41Ee-rwsnIJdewiA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_w09WBz41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w09WCT41Ee-rwsnIJdewiA" name="City   ▶   city : String">
+          <target xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4j41Ee-rwsnIJdewiA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4j41Ee-rwsnIJdewiA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_w09WCj41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_w09WDD41Ee-rwsnIJdewiA" name="PostalCode   ▶   postalCode : String">
+          <target xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4z41Ee-rwsnIJdewiA"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/SimpleOrderManagement.model#_w08H4z41Ee-rwsnIJdewiA"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_w09WDT41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/column.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:TabularReferenceField" href="model/SimpleOrderManagement.model#_Ebk_kFrgEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vRvPwT41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/referencefield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_v_aOED41Ee-rwsnIJdewiA" name="Email   ▶   /email : String {read-only}">
+        <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBXNQFstEeyvnsN64-l89Q"/>
+        <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBXNQFstEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_v_aOET41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_v_aOEz41Ee-rwsnIJdewiA" name="Gender   ▶   /gender : Gender {read-only}">
+        <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBZpgFstEeyvnsN64-l89Q"/>
+        <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBZpgFstEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_v_aOFD41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_v_aOFj41Ee-rwsnIJdewiA" name="Name   ▶   /name : String {read-only}">
+        <target xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBcs0FstEeyvnsN64-l89Q"/>
+        <semanticElements xmi:type="ui:DataField" href="model/SimpleOrderManagement.model#_hBcs0FstEeyvnsN64-l89Q"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_v_aOFz41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
+      </ownedTreeItems>
+      <semanticElements xmi:type="ui:TransferObjectForm" href="model/SimpleOrderManagement.model#_0eyywFrfEeyvnsN64-l89Q"/>
+      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_vRuosj41Ee-rwsnIJdewiA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/view.gif">
         <labelFormat>bold</labelFormat>
       </ownedStyle>
       <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']/@subItemMappings[name='TransferObjectFormTree%3AComponent']"/>
