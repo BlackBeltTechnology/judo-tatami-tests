@@ -225,26 +225,26 @@
     </view>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_LU9XUKx8Ee2XsqVDv-93sA" name="ActorAnon1" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
-    <accesses xmi:id="_IBxS0Kx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_3P-woKx8Ee2XsqVDv-93sA" name="userForAnon1" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_IBxS0Kx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_3P-woKx8Ee2XsqVDv-93sA" name="userForAnon1" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_IB09MKx9Ee2XsqVDv-93sA" name="Menu" label="UserForAnon1" hidden="false" access="_IBxS0Kx9Ee2XsqVDv-93sA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_NwwrYKx8Ee2XsqVDv-93sA" name="ActorAnon2" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true">
-    <accesses xmi:id="_IqaAIKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="__CJscKx8Ee2XsqVDv-93sA" name="userForAnon2" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_IqaAIKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="__CJscKx8Ee2XsqVDv-93sA" name="userForAnon2" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_IqdqgKx9Ee2XsqVDv-93sA" name="Menu" label="UserForAnon2" hidden="false" access="_IqaAIKx9Ee2XsqVDv-93sA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_Pt34UKx8Ee2XsqVDv-93sA" name="ActorWithRealm" realm="COOL_STORY" principal="_FzONEKx8Ee2XsqVDv-93sA" anonymous="true" kind="HUMAN" managed="true">
     <claims xmi:id="_GosXUKyOEe2XsqVDv-93sA" claimType="EMAIL" attribute="_BjexAKyOEe2XsqVDv-93sA"/>
-    <accesses xmi:id="_JZtWIKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_FzONEKx8Ee2XsqVDv-93sA" name="userForActorWithRealm" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_JZtWIKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_FzONEKx8Ee2XsqVDv-93sA" name="userForActorWithRealm" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_JZukQKx9Ee2XsqVDv-93sA" name="Menu" label="UserForActorWithRealm" hidden="false" access="_JZtWIKx9Ee2XsqVDv-93sA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_SQKO4Kx8Ee2XsqVDv-93sA" name="ActorWithSameRealm" realm="COOL_STORY" principal="_o8bLcKx8Ee2XsqVDv-93sA" anonymous="true" kind="HUMAN" managed="true">
     <claims xmi:id="_HszfsKyOEe2XsqVDv-93sA" claimType="EMAIL" attribute="_CZ3mcKyOEe2XsqVDv-93sA"/>
-    <accesses xmi:id="_NpeiMKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_o8bLcKx8Ee2XsqVDv-93sA" name="userForActorWithSameRealm" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_NpeiMKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_o8bLcKx8Ee2XsqVDv-93sA" name="userForActorWithSameRealm" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_NpgXYKx9Ee2XsqVDv-93sA" name="Menu" label="UserForActorWithSameRealm" hidden="false" access="_NpeiMKx9Ee2XsqVDv-93sA"/>
   </elements>
   <elements xsi:type="accesspoint:ActorType" xmi:id="_TxL8wKx8Ee2XsqVDv-93sA" name="ActorWithOtherRealm" realm="OTHER_STORY" principal="_uKADkKx8Ee2XsqVDv-93sA" anonymous="true" kind="HUMAN" managed="true">
     <claims xmi:id="_Ifm1oKyOEe2XsqVDv-93sA" claimType="EMAIL" attribute="_C_LS8KyOEe2XsqVDv-93sA"/>
-    <accesses xmi:id="_PACFcKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_uKADkKx8Ee2XsqVDv-93sA" name="userForActorWithOtherRealm" createable="true" updateable="true" deleteable="true" targetDefinedCRUD="false" accessType="ALL"/>
+    <accesses xmi:id="_PACFcKx9Ee2XsqVDv-93sA" lower="0" upper="-1" target="_uKADkKx8Ee2XsqVDv-93sA" name="userForActorWithOtherRealm" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_PACsgKx9Ee2XsqVDv-93sA" name="Menu" label="UserForActorWithOtherRealm" hidden="false" access="_PACFcKx9Ee2XsqVDv-93sA"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_o8bLcKx8Ee2XsqVDv-93sA" name="UserForActorWithSameRealm" createable="false" updateable="false" deleteable="false" actorType="_SQKO4Kx8Ee2XsqVDv-93sA">
