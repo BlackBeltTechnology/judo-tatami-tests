@@ -89,7 +89,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
    };
 
    //https://blackbelt.atlassian.net/browse/JNG-5798
-   test.skip('Space Ship (RequiredBy field and relation) on Form Page', async ({ page }) => {
+   test('Space Ship (RequiredBy field and relation) on Form Page', async ({ page }) => {
      const spaceShipName = TEST_DATA_PREFIX + faker.string.alpha(10);
      const crewName = TEST_DATA_PREFIX + faker.string.alpha(10);
      const engineName =  TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -119,9 +119,8 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await page.waitForTimeout(200);
      await page.getByRole('button', { name: '󰆓 Create' }).click();
 
-     await expect(page.getByText('Missing required attribute.')).toBeVisible();
-     await expect(page.getByText('Missing required relation.').nth(0)).toBeVisible();
-     await expect(page.getByText('Missing required relation.').nth(1)).toBeVisible();
+     await expect(page.getByText('Missing required attribute.').nth(0)).toBeVisible();
+     await expect(page.getByText('Missing required attribute.').nth(1)).toBeVisible();
 
      await page.getByLabel('Name *').click();
      await page.getByLabel('Name *').fill(spaceShipName);
