@@ -113,13 +113,13 @@ test.describe('Test Single Association View Page', () => {
 
         await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
         await page.getByLabel('Id *').click();
         await page.getByLabel('Id *').fill(id.toString());
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
 
-        apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
+        apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
         await page.getByRole('gridcell', { name: creatureName }).click();
 

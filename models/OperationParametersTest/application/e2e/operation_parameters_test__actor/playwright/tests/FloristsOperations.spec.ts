@@ -15,12 +15,12 @@ test.describe('Test Florists operations', () => {
 
         // Florist
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).click();
-        await page.getByLabel('Name', { exact: true }).fill(floristsName);
+        await page.getByLabel('Name', { exact: true }).nth(1).click();
+        await page.getByLabel('Name', { exact: true }).nth(1).fill(floristsName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'like', option: 'like', value: floristsName, type: 'text' },
+            { attributeName: 'Name', startOption: 'like', option: 'like', value: floristsName, type: 'text' },
             ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: floristsName }), /.*get$/);
