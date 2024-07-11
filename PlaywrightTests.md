@@ -26,8 +26,10 @@
 * Editing primitive values update the values on the screen after saving them
 * Validate Single Association Aggregation (missing attributes)
 * Check range of transient collections (skipped)
-### Test the read-only relations
-* Space Ship (Read-only relations (field and actions are disabled))
+### Test the requiredBy, enabledBy features
+* Space Ship (RequiredBy field and relation) on Form Page
+* Space Ship (RequiredBy field and relation) on View Page
+* Space Ship (Read-only relations (relations and relation-actions are disabled))
 * The table action are not available when the view is in edit mode (association aggregations) (skipped)
 ### Test List Association Relation Table Page
 * Open matters view and loads data
@@ -104,7 +106,8 @@
 ### Test Gardeners operations
 * Create Garden operation (unmapped to input 0..1)
 * Mown the Lawn operation (entity type input 0..1)
-* Grow Flowers operation (mapped to input 0..1)
+* Grow Flowers operation (mapped to input 0..1) Conditional dialog (Condition false)
+* Grow Flowers operation (mapped to input 0..1) Conditional dialog (Condition true)
 * Pick Some Flowers operation (operation with mapped to as input and entity as output)
 ### Test Florists operations
 * Create Bouquet Plan operation (output type is unmapped transfer object 0..1)
@@ -113,7 +116,8 @@
 ### Test Gardeners row operations
 * Create Garden row operation (unmapped to input 0..1)
 * Mown the Lawn row operation (entity type input 0..1)
-* Grow Flowers row operation (mapped to input 0..1)
+* Grow Flowers row operation (mapped to input 0..1) Conditional dialog (Condition false)
+* Grow Flowers row operation (mapped to input 0..1) Conditional dialog (Condition true)
 * Pick Some Flowers row operation (operation with mapped to as input and entity as output)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
