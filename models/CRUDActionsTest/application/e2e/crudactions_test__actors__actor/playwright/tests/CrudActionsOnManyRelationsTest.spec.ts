@@ -345,6 +345,8 @@ test.describe('Test CRUD actions on many relations', () => {
         const nameInternal4 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const sizeInternal4 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
+        const tabularReferenceTable = 'Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable';
+
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
@@ -410,10 +412,10 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText(nameInternal1);
         await expect(page.getByRole('main')).toContainText(sizeInternal1);
 
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
         await page.waitForTimeout(500);
-        await page.locator('[id="Actor\\/\\(esm\\/_wLQJnJ6sEeuCNrhfBwojJQ\\)\\/TabularReferenceTableBulkDeleteButton"]').click();
+        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/)
 
@@ -444,7 +446,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(page.getByRole('main')).toContainText(nameInternal3);
 
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'name', 'like', 'equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
@@ -453,7 +455,7 @@ test.describe('Test CRUD actions on many relations', () => {
         // wait for derived table to surely update
         await page.waitForTimeout(300);
 
-        await expect(page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').first()).not.toContainText(nameInternal3);
+        await expect(page.locator(`[id="${tabularReferenceTable}"]`).first()).not.toContainText(nameInternal3);
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
@@ -467,14 +469,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'name', 'like', 'equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
         await page.getByRole('button', { name: '󰌸 Remove' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').first()).not.toContainText(nameInternal3);
+        await expect(page.locator(`[id="${tabularReferenceTable}"]`).first()).not.toContainText(nameInternal3);
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
@@ -488,11 +490,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText(nameInternal4);
         await expect(page.getByRole('main')).toContainText(sizeInternal4);
 
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'name', 'like', 'equal', nameInternal4, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.locator('[id="Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable"]').getByRole('button', { name: '󰍝' }).first().click();
+        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -507,7 +509,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.locator('[id="Actor\\/\\(esm\\/_wLQJnJ6sEeuCNrhfBwojJQ\\)\\/TabularReferenceFieldTargetDefinedTable"]').getByRole('gridcell', { name: nameInternal3 }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[id="${tabularReferenceTable}"]`).getByRole('gridcell', { name: nameInternal3 }), /.*get$/);
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
