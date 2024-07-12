@@ -5,7 +5,7 @@
     <semanticResources>application/frontend-react/model/ActionGroupTest-esm.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_nirGsOOjEeuTFeBuQgBSDg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njEIQuOjEeuTFeBuQgBSDg" name="Model Tree" repPath="#_njAd4OOjEeuTFeBuQgBSDg" changeId="1720446199843">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_njEIQuOjEeuTFeBuQgBSDg" name="Model Tree" repPath="#_njAd4OOjEeuTFeBuQgBSDg" changeId="1720768453289">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/ActionGroupTest.model#_nhZUUOOjEeuTFeBuQgBSDg"/>
       </ownedRepresentationDescriptors>
@@ -1282,7 +1282,7 @@
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_4wX52YpMEey5y6LC5xJDPg" name="planet : Planet [0..1]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_MWkPoE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_4wX52opMEey5y6LC5xJDPg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_4wX52opMEey5y6LC5xJDPg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_4wX53IpMEey5y6LC5xJDPg" name="loveGod() : Message[1..1]">
@@ -1382,13 +1382,13 @@
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="__-KL9VjYEeyV2_3ibolaNQ" name="stars : Star [0..*]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_B7jpUE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="__-KL9ljYEeyV2_3ibolaNQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="__-KL9ljYEeyV2_3ibolaNQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="__-KL-FjYEeyV2_3ibolaNQ" name="matter : Matter [0..*]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_EgV6QE7sEeycO-gUAWxcVg"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="__-KL-VjYEeyV2_3ibolaNQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="__-KL-VjYEeyV2_3ibolaNQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_LrZ-chMbEe2_DOUDKkB20Q" name="astronomer : Astronomer [0..1]">
@@ -1687,10 +1687,10 @@
             <ownedStyle xmi:type="tree:TreeItemStyle" uid="_IJQnkc_YEe6fibzd7gNETg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
-          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_CXhT-D0wEe-oxNmZsPxMmA" name="documents : GalaxyDocument [0..*]">
-            <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_BVOwcD0wEe-oxNmZsPxMmA"/>
-            <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_BVOwcD0wEe-oxNmZsPxMmA"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_CXhT-T0wEe-oxNmZsPxMmA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
+          <ownedTreeItems xmi:type="tree:DTreeItem" uid="_V3yGsEAeEe-xduAeCNV4Vg" name="documents : GalaxyDocument [0..*]">
+            <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_JwvF8NYeEe61sPEiAs6Ysw"/>
+            <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_JwvF8NYeEe61sPEiAs6Ysw"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_V3yGsUAeEe-xduAeCNV4Vg" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/one-to-one-1-dir.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <semanticElements xmi:type="structure:EntityType" href="model/ActionGroupTest.model#_DqDLMM8xEe6U3KSieLrWmg"/>
@@ -1784,19 +1784,19 @@
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uTTdudC9Ee634_7DMLLBWQ" name="stars : Star [0..*]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_tkPl0NCdEe6s2MvrQlzFKQ"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_tkPl0NCdEe6s2MvrQlzFKQ"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdutC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdutC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uTTdvNC9Ee634_7DMLLBWQ" name="aggregatedStars : Star [0..*]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_03piANCdEe6s2MvrQlzFKQ"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_03piANCdEe6s2MvrQlzFKQ"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdvdC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdvdC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <ownedTreeItems xmi:type="tree:DTreeItem" uid="_uTTdv9C9Ee634_7DMLLBWQ" name="biggestStar : Star [0..1]">
             <target xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_667TENCdEe6s2MvrQlzFKQ"/>
             <semanticElements xmi:type="structure:OneWayRelationMember" href="model/ActionGroupTest.model#_667TENCdEe6s2MvrQlzFKQ"/>
-            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdwNC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/aggregation.png"/>
+            <ownedStyle xmi:type="tree:TreeItemStyle" uid="_uTTdwNC9Ee634_7DMLLBWQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/containment.png"/>
             <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3ARelation']"/>
           </ownedTreeItems>
           <semanticElements xmi:type="structure:TransferObjectType" href="model/ActionGroupTest.model#__wBPMNCcEe6s2MvrQlzFKQ"/>

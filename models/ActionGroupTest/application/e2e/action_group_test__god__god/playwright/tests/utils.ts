@@ -90,6 +90,17 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
         await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName)).toHaveText(data.value);
     } else if (data.textOperation === 'Contain') {
         await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName)).toContainText(data.value);
+    } else if (data.textOperation === 'BooleanValue') {
+        if (data.value.toLowerCase() === 'true') {
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        } else if (data.value.toLowerCase() === 'false') {
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-close-circle false');
+        } else if (data.value.toLowerCase() === 'undefined') {
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-minus undefined');
+        } else {
+            throw new Error(`Unsupported BooleanValue: ${data.value}!`);
+
+        }
     } else {
         throw new Error(`Unsupported textOperation: ${data.textOperation}!`);
     }
@@ -106,6 +117,6 @@ export interface AddFilterSpec {
 
 export interface CellAssertData {
     cellName: string;
-    textOperation: 'Contain' | 'Have';
+    textOperation: 'Contain' | 'Have' | 'BooleanValue';
     value: string;
 }
