@@ -37,6 +37,8 @@
 * Filter matters
 * Add and clear works on matters
 * Paging and count rows on matters (Association Association Table)
+### Test the BULK operations on Stars
+* Table BULK Operation (startWar, endWar) (Composition Aggregation)
 ### Galaxies Access View Page
 * Primitive types are present, values are fine on Access View page
 * Relation types are present on Access View page
