@@ -15,12 +15,12 @@ test.describe('Test Florists row operations', () => {
 
         // Florist
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).click();
-        await page.getByLabel('Name', { exact: true }).fill(floristsName);
+        await page.getByLabel('Name', { exact: true }).nth(1).click();
+        await page.getByLabel('Name', { exact: true }).nth(1).fill(floristsName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'like', option: 'like', value: floristsName, type: 'text' },
+            { attributeName: 'Name', startOption: 'like', option: 'like', value: floristsName, type: 'text' },
             ]);
     }
 
@@ -32,7 +32,7 @@ test.describe('Test Florists row operations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: 'createBouquetPlan' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 createBouquetPlan' }), /.*list$/);
 
         await expect(page.getByRole('grid').nth(0)).toContainText('Rose');
 
@@ -53,7 +53,7 @@ test.describe('Test Florists row operations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: 'createBouquet', exact : true }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 createBouquet', exact : true }), /.*get$/);
 
        await expect(page.getByLabel('Pretty')).toBeChecked();
        await expect(page.getByLabel('Decoration')).toHaveValue('ribbon');
@@ -78,7 +78,7 @@ test.describe('Test Florists row operations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰎏 decorateGarden', exact : true }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 decorateGarden', exact : true }), /.*get$/);
  
         await expect(page.getByLabel('Address')).toHaveValue('52 Silk Road, Rainbow City');
         await expect(page.getByLabel('Pretty')).toBeChecked();

@@ -479,7 +479,11 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󰆓 Create' }).click();
         await expect(page.getByRole('tabpanel')).toContainText(transferF);
         await expect(page.getByRole('tabpanel')).toContainText(transferF2);
-        await page.getByRole('button', { name: '󰌸 Clear' }).click();
+
+        await page.getByLabel('Select all rows').nth(2).check();
+        await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*get$/);
+
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [

@@ -66,7 +66,7 @@ test.describe('Test the row operations on Planet', () => {
 
           await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
           await page.getByLabel('Id *').click();
@@ -77,17 +77,21 @@ test.describe('Test the row operations on Planet', () => {
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
      };
 
      test('Row operation with mapped output in View Page (hateGod, loveGod 1..1)', async ({ page }) => {
-          await page.goto('');
-          
-          await page.getByRole('button', { name: '󰇧 Planet' }).click();
+          const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const creatureID = faker.number.int({min: 1000, max: 1000000})
+
+          await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: 'Eve', type: 'text' },
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
@@ -106,12 +110,16 @@ test.describe('Test the row operations on Planet', () => {
     });
 
      test('Row operation with mapped input in View Page (talkToGod 1..1)', async ({ page }) => {
-          await page.goto('');
-          
-          await page.getByRole('button', { name: '󰇧 Planet' }).click();
+          const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const creature0Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const creatureID = faker.number.int({min: 1000, max: 1000000})
+
+          await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: 'Eve', type: 'text' },
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
