@@ -75,7 +75,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
 
     await expect(page.getByLabel('Id *')).not.toBeEmpty();
     await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
@@ -86,10 +86,10 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill('');
-    await page.getByRole('button', { name: '󱗃 Submit' }).click();
+    await page.getByRole('button', { name: '󰅂 Submit' }).click();
 
     await expect(page.getByLabel('Create a Creature')).toContainText('Missing required attribute.');
   });
@@ -108,7 +108,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();
@@ -161,7 +161,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await expect(page.getByRole('grid')).toContainText('burning bush');
     await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
 
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Submit' }), /.*get$/);
+    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     await page.getByRole('gridcell', { name: creatureName }).click();
 
@@ -187,13 +187,13 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱗃 Create Creature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
     await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󱗃 Submit' }));
+    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
 
     //Clear elements
     await page.goto('');
