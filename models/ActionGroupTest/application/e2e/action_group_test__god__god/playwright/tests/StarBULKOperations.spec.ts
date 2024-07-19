@@ -37,8 +37,6 @@ test.describe('Test the BULK operations on Stars', () => {
 
      };
 
-     // TODO https://blackbelt.atlassian.net/browse/JNG-5841
-     // TODO After bulk operation calls remove the refresh steps 
      test('Table BULK Operation (startWar, endWar) (Composition Aggregation)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const starName = TEST_DATA_PREFIX + + faker.string.alpha(10);
@@ -78,12 +76,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.getByRole('row', { name: `Select row ${planetName2}` }).getByLabel('Select row').check();
 
           await page.getByRole('button', { name: '󰅂 startWar' }).click();
-          await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-          await page.getByRole('button', { name: '󰑐 Refresh' }).click();
-          await page.getByRole('gridcell', { name: starName }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/)
 
           await expect(tableHelper.getRows(page)).toHaveCount(3);
           await assertRows(tableHelper, page, [
@@ -94,11 +87,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.getByRole('row', { name: `Select row ${planetName1}` }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󰅂 startWar' }).click();
 
-          await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-          await page.getByRole('button', { name: '󰑐 Refresh' }).click();
-
-          await page.getByRole('gridcell', { name: starName }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(3);
           await assertRows(tableHelper, page, [
@@ -111,11 +100,7 @@ test.describe('Test the BULK operations on Stars', () => {
 
      
           await page.getByRole('button', { name: '󰅂 endWar' }).click();
-          await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-          await page.getByRole('button', { name: '󰑐 Refresh' }).click();
-          await page.getByRole('gridcell', { name: starName }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(3);
           await assertRows(tableHelper, page, [
