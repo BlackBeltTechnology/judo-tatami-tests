@@ -260,4 +260,36 @@ test.describe('Test the single association table component', () => {
     });
 
 
+    test('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
+        const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferB3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
+
+        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*~get$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }).nth(1), /.*~get$/);
+        await expect(page.getByLabel('Field')).toHaveValue(transferB3Name);
+        await page.getByRole('button', { name: '󰁍 Back' }).click();
+
+        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB2Name, type: 'text' },
+        ], true);
+
+        await page.getByRole('gridcell', { name: transferB2Name }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Set' }), /.*~get$/);
+        await expect(page.getByRole('combobox', { name: 'SingleReqAssAssB' })).toHaveValue(transferB2Name);
+
+    });
+
 });

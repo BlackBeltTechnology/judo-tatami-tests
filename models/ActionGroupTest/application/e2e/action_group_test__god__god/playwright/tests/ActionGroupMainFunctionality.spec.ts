@@ -191,6 +191,66 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
+     test('Astronomer overwrite create (Single Aggregation Association on Access View page)', async ({ page }) => {
+          const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+          const astro = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
+
+          const astro2 = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
+          const astro2Update = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
+
+          await prepareTest(page, galaxyName);
+
+          await page.goto('');
+          await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+          ]);
+
+          await page.getByText(galaxyName).click();
+
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).not.toBeEmpty();
+
+          await page.getByRole('button', { name: '󰅀', exact: true }).click();
+          await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+          await page.getByRole('button', { name: '󱪝', exact: true }).click();
+          await page.getByRole('textbox', { name: 'Name' }).click();
+          await page.getByRole('textbox', { name: 'Name' }).fill(astro);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
+
+          await page.getByRole('button', { name: '󰅀', exact: true }).click();
+          await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+
+          await page.getByRole('textbox', { name: 'Name' }).fill(astro2);
+          await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).click();
+          await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).fill('11/11/2024');
+          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
+
+          await expect(page.getByLabel('Name *')).toHaveValue(astro2);
+          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/2024');
+
+          await page.getByRole('button', { name: '󰁍 Back' }).click();
+
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro2);
+
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
+          await page.getByRole('button', { name: '󰗨 Delete' }).click();
+          await page.getByRole('button', { name: 'Yes' }).click();
+
+          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
+
+     });
+
+
      test('Create Matter operations (Operation with unmapped transfer object input)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const mass_0 = faker.number.int({min: 1000, max: 1000000})

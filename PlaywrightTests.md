@@ -52,6 +52,7 @@
 * Check the created TestGalaxy attributes and relations (Access View page)
 * Modify the created TestGalaxy (Access View page : Update)
 * Astronomer (Single Aggregation Association actions on Access View page)
+* Astronomer overwrite create (Single Aggregation Association on Access View page)
 * Create Matter operations (Operation with unmapped transfer object input)
 * Create Star, create Planet (Collection Aggregation Composition)
 ### Test the operations on Planet
@@ -85,6 +86,7 @@
 * Test Single Derived Association/Association Table Component (TransferB) (skipped)
 * Test Single Optional Compostition/Association Table Component (TransferD)
 * Test Single Derived Compostition/Association Table Component (TransferD) (skipped)
+* Test Single Required Association/Association create overwrite in Table Component (TransferB)
 ### Test CRUD actions on many relations
 * Create an instance (BoxManyRelations)
 * Check values of derived association and test update (BigThings)
