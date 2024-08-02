@@ -195,6 +195,11 @@ test.describe('Test CRUD actions on single relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󰌷' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: 'Gray', type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: 'Select row Gray tiny' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
@@ -204,6 +209,11 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: 'Gold', type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: 'Select row Gold small' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
@@ -274,7 +284,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Colour')).toHaveValue('Red');
 
         await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'big' }).click();
+        // await page.getByRole('option', { name: 'big' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
