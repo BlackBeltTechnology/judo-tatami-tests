@@ -7,8 +7,12 @@ export function formatNumber(input: number | string): string {
     return new Intl.NumberFormat('en-US').format(typeof input === 'string' ? Number(input) : input);
 }
 
-export async function openFilter(page: Page, clear?: boolean, number?: number) {
-    await page.getByRole('button', { name: number ? `󰈲 Filter (${number})` : '󰈲 Filter' }).click();
+export async function openFilter(page: Page, clear?: boolean, number?: number, nth?: number) {
+    if (nth !== undefined) {
+        await page.getByRole('button', { name: number ? `󰈲 Filter (${number})` : '󰈲 Filter' }).nth(nth).click();
+    } else {
+        await page.getByRole('button', { name: number ? `󰈲 Filter (${number})` : '󰈲 Filter' }).click();
+    }
     if (clear) {
         await clearFilters(page);
     }
@@ -21,8 +25,8 @@ export async function clearFilters(page: Page) {
     }
 }
 
-export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper, filtersPresent: number, doWait?: boolean) {
-    await openFilter(page, true, filtersPresent);
+export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper, filtersPresent: number, doWait?: boolean, whichFilter?: number) {
+    await openFilter(page, true, filtersPresent, whichFilter);
     await applyFilters(page, apiHelper, 0, doWait);
 }
 
@@ -65,8 +69,8 @@ export async function applyFilters(page: Page, apiHelper: ApiHelper, count: numb
     }
 }
 
-export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[], doWait?: boolean) {
-    await openFilter(page, true);
+export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[], doWait?: boolean, whichFilter?: number) {
+    await openFilter(page, true, undefined, whichFilter);
     for (const filter of filters) {
         await addFilter(page, filter.attributeName, filter.startOption, filter.option, filter.value, filter.type, filter.nth);
     }
