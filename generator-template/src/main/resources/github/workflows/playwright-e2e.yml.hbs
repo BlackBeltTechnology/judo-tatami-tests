@@ -38,7 +38,7 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: Set up JDK 17
+      - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
@@ -122,7 +122,7 @@ jobs:
         run: pnpm run test
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: Upload reports of {{ model.name }} - {{pathName actor.name}}
+      - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}}
         uses: actions/upload-artifact@v3
         if: always()
         with:
@@ -164,7 +164,7 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: Set up JDK 17
+      - name: 🛠️ Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'

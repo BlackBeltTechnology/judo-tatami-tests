@@ -14,8 +14,8 @@ name: Build project
 on:
   push:
     branches: [ develop ]
-#  pull_request:
-#    branches: [ develop, master, increment/*, release/* ]
+  pull_request:
+    branches: [ develop, master, increment/*, release/* ]
   workflow_dispatch:
 
 jobs:
@@ -110,12 +110,12 @@ jobs:
           echo "Building version: ${VERSION_NUMBER}"
           echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
-      - name: Write version to file
+      - name: ✏️ Write version to file
         id: version-to-file
         run: |-
           echo "${{ steps.version.outputs.version }}" > ./version.txt
 
-      - name: Upload version
+      - name: ⬆️ Upload version
         uses: actions/upload-artifact@v3
         with:
           name: version
@@ -187,7 +187,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -198,7 +198,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate ActionGroupTest project source codes
+      - name: ⌛️ Generate ActionGroupTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -210,7 +210,7 @@ jobs:
           compile \
           -f models/ActionGroupTest
 
-      - name: Compile, deploy - ActionGroupTest application project
+      - name: ⌛️ Compile, deploy - ActionGroupTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -316,7 +316,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -327,7 +327,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate ApplicationSelectionTest project source codes
+      - name: ⌛️ Generate ApplicationSelectionTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -339,7 +339,7 @@ jobs:
           compile \
           -f models/ApplicationSelectionTest
 
-      - name: Compile, deploy - ApplicationSelectionTest application project
+      - name: ⌛️ Compile, deploy - ApplicationSelectionTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -445,7 +445,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -456,7 +456,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate CardsAndLabelsTest project source codes
+      - name: ⌛️ Generate CardsAndLabelsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -468,7 +468,7 @@ jobs:
           compile \
           -f models/CardsAndLabelsTest
 
-      - name: Compile, deploy - CardsAndLabelsTest application project
+      - name: ⌛️ Compile, deploy - CardsAndLabelsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -574,7 +574,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -585,7 +585,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate CRUDActionsTest project source codes
+      - name: ⌛️ Generate CRUDActionsTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -597,7 +597,7 @@ jobs:
           compile \
           -f models/CRUDActionsTest
 
-      - name: Compile, deploy - CRUDActionsTest application project
+      - name: ⌛️ Compile, deploy - CRUDActionsTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -703,7 +703,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -714,7 +714,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate OperationParametersTest project source codes
+      - name: ⌛️ Generate OperationParametersTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -726,7 +726,7 @@ jobs:
           compile \
           -f models/OperationParametersTest
 
-      - name: Compile, deploy - OperationParametersTest application project
+      - name: ⌛️ Compile, deploy - OperationParametersTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -832,7 +832,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -843,7 +843,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate SimpleOrderManagement project source codes
+      - name: ⌛️ Generate SimpleOrderManagement project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -855,7 +855,7 @@ jobs:
           compile \
           -f models/SimpleOrderManagement
 
-      - name: Compile, deploy - SimpleOrderManagement application project
+      - name: ⌛️ Compile, deploy - SimpleOrderManagement application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -961,7 +961,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -972,7 +972,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate RelationTest project source codes
+      - name: ⌛️ Generate RelationTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -984,7 +984,7 @@ jobs:
           compile \
           -f models/RelationTest
 
-      - name: Compile, deploy - RelationTest application project
+      - name: ⌛️ Compile, deploy - RelationTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -1090,7 +1090,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -1101,7 +1101,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate DebateTest project source codes
+      - name: ⌛️ Generate DebateTest project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -1113,7 +1113,7 @@ jobs:
           compile \
           -f models/DebateTest
 
-      - name: Compile, deploy - DebateTest application project
+      - name: ⌛️ Compile, deploy - DebateTest application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -1235,7 +1235,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -1246,7 +1246,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Create aggregated karaf
+      - name: ⌛️ Create aggregated karaf
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -1330,7 +1330,7 @@ jobs:
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
 
-      - name: Install the gh cli
+      - name: ⌛️ Install the gh cli
         if: |-
           ${{ always() &&
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
@@ -1339,7 +1339,7 @@ jobs:
         with:
           version: 2.24.3
 
-      - name: Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
+      - name: 📞 Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
         if: |-
           ${{ always() &&
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
