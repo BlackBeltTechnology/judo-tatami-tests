@@ -110,12 +110,12 @@ jobs:
           echo "Building version: ${VERSION_NUMBER}"
           echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
-      - name: Write version to file
+      - name: ✏️ Write version to file
         id: version-to-file
         run: |-
           echo "{{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}" > ./version.txt
 
-      - name: Upload version
+      - name: ⬆️ Upload version
         uses: actions/upload-artifact@v3
         with:
           name: version
@@ -188,7 +188,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -199,7 +199,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Generate {{ model.name }} project source codes
+      - name: ⌛️ Generate {{ model.name }} project source codes
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -211,7 +211,7 @@ jobs:
           compile \
           -f models/{{ model.name }}
 
-      - name: Compile, deploy - {{ model.name }} application project
+      - name: ⌛️ Compile, deploy - {{ model.name }} application project
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -329,7 +329,7 @@ jobs:
                  }
             ]
 
-      - name: Download version
+      - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
           name: version
@@ -340,7 +340,7 @@ jobs:
           VERSION=$(cat ./version/version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Create aggregated karaf
+      - name: ⌛️ Create aggregated karaf
         run: |-
           ./mvnw -Dstyle.color=always \
           -B \
@@ -424,7 +424,7 @@ jobs:
           title: "Github action"
           description: "{{ string '${'}}{{ string '{'}} steps.message.outputs.message {{ string '}'}}{{ string '}'}}"
 
-      - name: Install the gh cli
+      - name: ⌛️ Install the gh cli
         if: |-
           {{ string '${'}}{{ string '{'}} always() &&
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
@@ -433,7 +433,7 @@ jobs:
         with:
           version: 2.24.3
 
-      - name: Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
+      - name: 📞 Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
         if: |-
           {{ string '${'}}{{ string '{'}} always() &&
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
