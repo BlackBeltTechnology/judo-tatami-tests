@@ -94,12 +94,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-
   ActionGroupTest:
     name: ⌛Run ActionGroupTest E2E Test
     timeout-minutes: 20
@@ -161,6 +155,12 @@ jobs:
                     "url": "https://nexus.judo.technology/repository/maven-judong/"
                  }
             ]
+            
+
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
       - name: Run setup for ActionGroupTest
         run: |-
@@ -252,6 +252,11 @@ jobs:
                  }
             ]
 
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+
       - name: Run setup for CRUDActionsTest
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -339,6 +344,11 @@ jobs:
                     "url": "https://nexus.judo.technology/repository/maven-judong/"
                  }
             ]
+
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
       - name: Run setup for OperationParametersTest
         run: |-
@@ -428,6 +438,11 @@ jobs:
                  }
             ]
 
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+
       - name: Run setup for RelationTest
         run: |-
           ./mvnw -Dstyle.color=always \
@@ -515,6 +530,11 @@ jobs:
                     "url": "https://nexus.judo.technology/repository/maven-judong/"
                  }
             ]
+
+      - name: Generate project sources
+        run: |-
+          ./mvnw -Dstyle.color=always \
+          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
       - name: Run setup for DebateTest
         run: |-
