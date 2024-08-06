@@ -18,7 +18,7 @@ jobs:
   prepare-test:
     name: ⏳ Prepare Test
     timeout-minutes: 10
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -105,7 +105,7 @@ jobs:
     timeout-minutes: 20
     needs:
       - prepare-test
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -193,7 +193,7 @@ jobs:
   CRUDActionsTest:
     name: ⌛Run CRUDActionsTest E2E Test
     timeout-minutes: 20
-    runs-on: judo-ng
+    runs-on: judong
     needs:
       - prepare-test
     env:
@@ -283,7 +283,7 @@ jobs:
     timeout-minutes: 20
     needs:
       - prepare-test
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -371,7 +371,7 @@ jobs:
     timeout-minutes: 20
     needs:
       - prepare-test
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -459,7 +459,7 @@ jobs:
     timeout-minutes: 20
     needs:
       - prepare-test
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -553,7 +553,7 @@ jobs:
       - OperationParametersTest
       - RelationTest
       - DebateTest
-    runs-on: judo-ng
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
