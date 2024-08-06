@@ -12,27 +12,30 @@
 name: Playwright E2E Tests
 on:
   workflow_dispatch:
-#  pull_request:
-#    branches: [ develop, master, increment/*, release/* ]
+  pull_request:
+      branches: [ develop, master, increment/*, release/* ]
 jobs:
   ActionGroupTest:
-    name: ⌛Run ActionGroupTest E2E Test
+    name: ⌛ Run ActionGroupTest E2E Test
     timeout-minutes: 20
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -41,10 +44,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -74,46 +77,46 @@ jobs:
                     "url": "https://nexus.judo.technology/repository/maven-judong/"
                  }
             ]
-            
+
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Run setup for ActionGroupTest
+      - name: ⌛️ Run setup for ActionGroupTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
           -f models/ActionGroupTest/application/e2e
 
-      - name: Install dependencies for ActionGroupTest
+      - name: 🛠 Install dependencies for ActionGroupTest
         run: pnpm install
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: Install Playwright Browsers for ActionGroupTest
+      - name: 🛠 Install Playwright Browsers for ActionGroupTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: Run Playwright tests on ActionGroupTest
+      - name: ⌛ Run Playwright tests on ActionGroupTest
         run: pnpm run test
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
@@ -125,27 +128,27 @@ jobs:
           path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
           retention-days: 10
 
-
-
   CRUDActionsTest:
-    name: ⌛Run CRUDActionsTest E2E Test
+    name: ⌛ Run CRUDActionsTest E2E Test
     timeout-minutes: 20
     runs-on: judong
-
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -154,10 +157,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -189,44 +192,44 @@ jobs:
             ]
 
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Run setup for CRUDActionsTest
+      - name: ⌛️ Run setup for CRUDActionsTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
           -f models/CRUDActionsTest/application/e2e
 
-      - name: Install dependencies for CRUDActionsTest
+      - name: 🛠 Install dependencies for CRUDActionsTest
         run: pnpm install
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: Install Playwright Browsers for CRUDActionsTest
+      - name: 🛠 Install Playwright Browsers for CRUDActionsTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: Run Playwright tests on CRUDActionsTest
+      - name: ⌛ Run Playwright tests on CRUDActionsTest
         run: pnpm run test
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
@@ -239,23 +242,26 @@ jobs:
           retention-days: 10
 
   OperationParametersTest:
-    name: ⌛Run OperationParametersTest E2E Test
+    name: ⌛ Run OperationParametersTest E2E Test
     timeout-minutes: 20
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -264,10 +270,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -299,44 +305,44 @@ jobs:
             ]
 
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Run setup for OperationParametersTest
+      - name: ⌛️ Run setup for OperationParametersTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
           -f models/OperationParametersTest/application/e2e
 
-      - name: Install dependencies for OperationParametersTest
+      - name: 🛠 Install dependencies for OperationParametersTest
         run: pnpm install
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: Install Playwright Browsers for OperationParametersTest
+      - name: 🛠 Install Playwright Browsers for OperationParametersTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: Run Playwright tests on OperationParametersTest
+      - name: ⌛ Run Playwright tests on OperationParametersTest
         run: pnpm run test
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
@@ -349,23 +355,26 @@ jobs:
           retention-days: 10
 
   RelationTest:
-    name: ⌛Run RelationTest E2E Test
+    name: ⌛ Run RelationTest E2E Test
     timeout-minutes: 20
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -374,10 +383,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -409,44 +418,44 @@ jobs:
             ]
 
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Run setup for RelationTest
+      - name: ⌛️ Run setup for RelationTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
           -f models/RelationTest/application/e2e
 
-      - name: Install dependencies for RelationTest
+      - name: 🛠 Install dependencies for RelationTest
         run: pnpm install
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: Install Playwright Browsers for RelationTest
+      - name: 🛠 Install Playwright Browsers for RelationTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: Run Playwright tests on RelationTest
+      - name: ⌛ Run Playwright tests on RelationTest
         run: pnpm run test
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
@@ -459,23 +468,26 @@ jobs:
           retention-days: 10
 
   DebateTest:
-    name: ⌛Run DebateTest E2E Test
+    name: ⌛ Run DebateTest E2E Test
     timeout-minutes: 20
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -484,10 +496,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -519,44 +531,44 @@ jobs:
             ]
 
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: Run setup for DebateTest
+      - name: ⌛️ Run setup for DebateTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
           -f models/DebateTest/application/e2e
 
-      - name: Install dependencies for DebateTest
+      - name: 🛠 Install dependencies for DebateTest
         run: pnpm install
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: Install Playwright Browsers for DebateTest
+      - name: 🛠 Install Playwright Browsers for DebateTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: Run Playwright tests on DebateTest
+      - name: ⌛ Run Playwright tests on DebateTest
         run: pnpm run test
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
@@ -572,13 +584,13 @@ jobs:
   send_message:
     name: 📢 Send message to discord
     timeout-minutes: 5
+    runs-on: judong
     needs:
       - ActionGroupTest
       - CRUDActionsTest
       - OperationParametersTest
       - RelationTest
       - DebateTest
-    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}

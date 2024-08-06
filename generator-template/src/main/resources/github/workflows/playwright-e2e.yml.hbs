@@ -13,23 +13,29 @@ name: Playwright E2E Tests
 on:
   workflow_dispatch:
 jobs:
-  test:
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
+{{# each  model.models as | model | }}
+{{# if model.playwrightTest }}
+  {{ model.name }}:
+    name: ⌛ Run {{ model.name }} E2E Test
+    timeout-minutes: 20
+    runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Project context
+      - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: Remove toolchains.xml
+      - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
       - name: Set up JDK 17
@@ -38,10 +44,10 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
-      - name: Remove settings.xml
+      - name: 🧹 Remove settings.xml
         run: rm $HOME/.m2/settings.xml || true
 
-      - name: Setup maven settings.xml
+      - name: 🛠️ Setup maven settings.xml
         uses: whelk-io/maven-settings-xml-action@v21
         with:
           servers: >
@@ -73,32 +79,30 @@ jobs:
             ]
 
       - uses: pnpm/action-setup@v3
-        name: Install pnpm
+        name: 🛠 Install pnpm
         with:
           version: 8
           run_install: false
 
-      - name: Get pnpm store directory
+      - name: 🔢 Get pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - uses: actions/cache@v4
-        name: Setup pnpm cache
+        name: 🛠 Setup pnpm cache
         with:
           path: $\{{ env.STORE_PATH }}
           key: $\{{ runner.os }}-pnpm-store-$\{{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             $\{{ runner.os }}-pnpm-store-
 
-      - name: Generate project sources
+      - name: ⌛️ Generate project sources
         run: |-
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-{{# each  model.models as | model | }}
-{{# if model.playwrightTest }}
-      - name: Run setup for {{ model.name }}
+      - name: ⌛️ Run setup for {{ model.name }}
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
@@ -106,15 +110,15 @@ jobs:
 
 {{# each model.actors as | actor | }}
 {{# if actor.testActor }}
-      - name: Install dependencies for {{ model.name }}
+      - name: 🛠 Install dependencies for {{ model.name }}
         run: pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: Install Playwright Browsers for {{ model.name }}
+      - name: 🛠 Install Playwright Browsers for {{ model.name }}
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: Run Playwright tests on {{ model.name }}
+      - name: ⌛ Run Playwright tests on {{ model.name }}
         run: pnpm run test
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
@@ -125,12 +129,82 @@ jobs:
           name: playwright-report-{{ model.name }}-{{pathName actor.name}}
           path: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
           retention-days: 10
+
 {{/ if }}
 {{/ each }}
 {{/ if }}
 {{/ each }}
 
-      - name: Create message
+  send_message:
+    name: 📢 Send message to discord
+    timeout-minutes: 5
+    runs-on: judong
+    needs:
+    {{# each  model.models as | model | }}
+    {{# if model.playwrightTest }}
+      - {{ model.name }}
+    {{/ if }}
+    {{/ each }}
+    env:
+      APP_URL: https://tatami-tests.judo.technology
+      SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - name: 🎤 Create message
         id: message
         if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
         run: |-
@@ -145,7 +219,8 @@ jobs:
             message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
-      - name: Send message to discord
+
+      - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
         if: always()
         with:
