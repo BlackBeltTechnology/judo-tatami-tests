@@ -48,18 +48,18 @@ jobs:
             [
                 {
                     "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
                 },
                 {
                     "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
                 },
                 {
                     "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
+                    "username": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_USERNAME {{ string '}'}}{{ string '}'}}",
+                    "password": "{{ string '${'}}{{ string '{'}} secrets.JUDONG_NEXUS_PASSWORD {{ string '}'}}{{ string '}'}}"
                 }
             ]
 
