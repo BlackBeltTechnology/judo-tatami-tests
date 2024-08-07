@@ -80,7 +80,7 @@ test.describe('Test CRUD actions on single relations', () => {
     });
     
 
-    test('Test Update on Derived Derived/Association (RedLid)', async ({ page }) => {
+    test('Test Update on Derived Derived/Association (RedLining)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.goto('');
@@ -177,6 +177,7 @@ test.describe('Test CRUD actions on single relations', () => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const color2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
@@ -195,6 +196,11 @@ test.describe('Test CRUD actions on single relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󰌷' }).click();
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: 'Gray', type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: 'Select row Gray tiny' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
@@ -204,6 +210,11 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: 'Gold', type: 'text' },
+        ]);
+
         await page.getByRole('row', { name: 'Select row Gold small' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
@@ -217,6 +228,18 @@ test.describe('Test CRUD actions on single relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
+
+        await page.getByRole('button', { name: '󱪝' }).nth(1).click();
+        await page.getByRole('textbox', { name: 'Colour' }).fill(color2);
+        await page.getByLabel('​', { exact: true }).click();
+        await page.getByRole('option', { name: 'tiny' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();        
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Colour' }).fill(color1);
@@ -239,14 +262,13 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('big')).toContainText('big');
 
         await page.getByLabel('Colour').click();
-        await page.getByLabel('Colour').press('Alt+ArrowRight');
         await page.getByLabel('Colour').fill(color1_update);
         await page.getByLabel('Size').click();
         await page.getByRole('option', { name: 'small' }).click();
         await page.getByRole('button', { name: '󰆓 Update' }).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue(color1_update);
-        await expect(page.getByLabel('small')).toContainText('small');
+        await expect(page.getByLabel('Size')).toContainText('small');
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -256,32 +278,28 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
 
-        await page.getByLabel('Lid', { exact: true }).click();
-        await page.getByRole('option', { name: 'Red' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'colour', startOption: 'like', option: 'equal', value: color2, type: 'text' },
+        ]);
+        await page.getByRole('gridcell', { name: color2 }).click();
+
+        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await page.getByRole('button', { name: '󰈈' }).nth(1).click();
         await page.getByLabel('Size').click();
         await page.getByRole('option', { name: 'medium' }).click();
 
-        await page.getByRole('button', { name: '󰆓 Update' }).click();
-
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-        await page.getByRole('button', { name: '󰈈' }).first().click();
-
-        await expect(page.getByLabel('medium')).toContainText('medium');
-        await expect(page.getByLabel('Colour')).toHaveValue('Red');
-
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'big' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByLabel('Size')).toContainText('medium');
+        await expect(page.getByLabel('Colour')).toHaveValue(color2);
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-        await page.getByRole('row', { name: `Select row ${color} huge` }).getByRole('button').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+
     });
 });

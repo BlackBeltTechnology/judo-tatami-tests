@@ -25,8 +25,7 @@ test.describe('Test Gardeners row operations', () => {
         await page.waitForTimeout(300);
 
         await page.getByRole('button', { name: '󰍝' }).click();
-        await page.getByRole('menuitem', { name: '󰅂 createGarden' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*template$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 createGarden' }), /.*template$/);
 
         await createGarden(page, gardenName);
     
@@ -139,8 +138,7 @@ test.describe('Test Gardeners row operations', () => {
         await prepareTest(page, gardnerName, gardenName);
 
         await page.getByRole('button', { name: '󰍝' }).click();
-        await page.getByRole('menuitem', { name: '󰅂 growFLowers'}).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 growFLowers'}), /.*range$/);
 
         
         await openAddAndApplyFilters(page, apiHelper, [

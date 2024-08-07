@@ -152,8 +152,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
 
-          await page.getByLabel('Astronomer').click();
-          await page.getByRole('option', { name: astro }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: astro, type: 'text' },
+          ]);
+          await page.getByRole('gridcell', { name: astro }).click();
+          await page.getByRole('button', { name: '󱫄 Set' }).click();
+  
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
@@ -164,8 +169,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await expect(page.getByLabel('Astronomer')).toBeEmpty();
 
-          await page.getByLabel('Astronomer').click();
-          await page.getByRole('option', { name: astro }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
+          await openAddAndApplyFilters(page, apiHelper, [
+               { attributeName: 'Name', startOption: 'like', option: 'like', value: astro, type: 'text' },
+          ]);
+          await page.getByRole('gridcell', { name: astro }).click();
+          await page.getByRole('button', { name: '󱫄 Set' }).click();
+
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
