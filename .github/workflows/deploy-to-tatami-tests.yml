@@ -46,6 +46,7 @@ jobs:
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
         script: sudo chmod ugo+rx /opt/judo/update-image.sh
+
     - name: chmod keycloak starter script
       uses: appleboy/ssh-action@master
       with:
@@ -54,6 +55,15 @@ jobs:
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
         script: sudo chmod ugo+rx /opt/judo/start-keycloak.sh
+
+    - name: executing keycloak starter script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/start-keycloak.sh
 
     - name: executing remote ssh commands using password
       uses: appleboy/ssh-action@master
