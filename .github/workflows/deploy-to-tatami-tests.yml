@@ -91,6 +91,15 @@ jobs:
         job.status == 'success' }}
       run: python3 ./tatami-health-check.py
 
+    - name: Print keycloak log
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo docker logs keycloak
+
     - name: Install the gh cli
       if: |-
         ${{ always() &&
