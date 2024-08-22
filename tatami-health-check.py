@@ -36,7 +36,7 @@ def tatami_health_check():
 
     done = False
     try_count = 0
-    max_try = 150
+    max_try = 200
     in_progress = list(models)
     while not done and try_count < max_try:
         try_count += 1
