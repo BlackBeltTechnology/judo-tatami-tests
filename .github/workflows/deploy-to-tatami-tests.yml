@@ -74,17 +74,6 @@ jobs:
         port: 22
         script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.SHOWCASE_NEXUS_USER }} ${{ secrets.SHOWCASE_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }} ${{ secrets.JUDO_TEST_APM_SECRET_TOKEN }}
 
-    - name: Print keycloak log
-      uses: appleboy/ssh-action@master
-      if: |-
-        ${{ always() }}
-      with:
-        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
-        port: 22
-        script: sudo docker container ls -a
-
     ## Wait for a healthy state
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -115,17 +104,6 @@ jobs:
         github.event.inputs.runTest == 'yes'  &&
         job.status == 'success' }}
       run: python3 ./tatami-health-check.py
-
-    - name: Print keycloak log
-      uses: appleboy/ssh-action@master
-      if: |-
-        ${{ always() }}
-      with:
-        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
-        port: 22
-        script: sudo docker logs keycloak
 
     - name: Install the gh cli
       if: |-
