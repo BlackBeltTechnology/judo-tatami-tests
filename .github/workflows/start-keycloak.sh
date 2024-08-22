@@ -2,7 +2,7 @@
 
 INSTANCE_NAME=keycloak
 KEYCLOAK_PORT=8080
-keycloak_image=quay.io/keycloak/keycloak:21.1.0
+keycloak_image=quay.io/keycloak/keycloak:23.0
 
 # Test running instance is presented or doesn't
 INSTANCE_RUNNING=$(docker ps | grep $INSTANCE_NAME | sed -e 's/^[[:space:]]*//')

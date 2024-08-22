@@ -216,6 +216,8 @@
                                         <judoPsmGeneratorSdkCoreVersion>${judo-psm-generator-sdk-core-version}</judoPsmGeneratorSdkCoreVersion>
                                         <frontendType>${frontendType}</frontendType>
                                         <generateE2eModule>${generateE2EModule}</generateE2eModule>
+
+                                        <dockerKeycloakTag>${keycloakVersion}</dockerKeycloakTag>
                                     </templateParameters>
                                 </configuration>
                             </execution>
