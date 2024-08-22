@@ -93,6 +93,8 @@ jobs:
 
     - name: Print keycloak log
       uses: appleboy/ssh-action@master
+      if: |-
+        ${{ always()
       with:
         host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
