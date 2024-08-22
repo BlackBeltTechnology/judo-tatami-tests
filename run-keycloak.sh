@@ -26,7 +26,7 @@ if [ $(netstat -anv | grep LISTEN | grep -e "[:.]$KEYCLOAK_PORT "  | wc -l) -ge 
   exit 1
 fi
 
-keycloak_image=quay.io/keycloak/keycloak:latest
+keycloak_image=quay.io/keycloak/keycloak:23.0
 
 docker run -d \
      --name ${INSTANCE_NAME} \
