@@ -73,7 +73,7 @@ jobs:
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo docker ps
+        script: sudo docker container ls -a
 
     ## Wait for a healthy state
     - name: Set up Python
