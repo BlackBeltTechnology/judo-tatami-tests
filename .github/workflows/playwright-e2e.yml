@@ -598,19 +598,19 @@ jobs:
         id: message
         if: ${{ always() }}
         run: |-
- 
+          all_job_status="success" 
           [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || [ ${{ needs.DebateTest.result }} == "canceled" ] && all_job_status="canceled"
           [ ${{ needs.ActionGroupTest.result }} == "failure" ] || [ ${{ needs.DebateTest.result }} == "failure" ] && all_job_status="failure"
 
           echo "all_job_status=${all_job_status}" >> $GITHUB_OUTPUT
-          if [ "${{ all_job_status }}" == "success" ]; then
+          if [ "${all_job_status}" == "success" ]; then
             message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             message="${message} Version: ${{ steps.version.outputs.version }}"
           fi
-          if [ "${{ all_job_status }}" == "failure" ]; then
+          if [ "${all_job_status}" == "failure" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
-          if [ "${{ all_job_status }}" == "canceled" ]; then
+          if [ "${all_job_status}" == "canceled" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
