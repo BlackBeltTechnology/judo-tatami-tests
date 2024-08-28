@@ -196,12 +196,12 @@ jobs:
           {{ string '${'}}{{ string '{'}} always() &&
           steps.values.outputs.needed_job_status == 'failure' {{ string '}'}}{{ string '}'}}
         with:
-          webhook-url: "{{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK "{{ string '}'}}{{ string '}'}}
+          webhook-url: "{{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK {{ string '}'}}{{ string '}'}}
           username: Playwright E2E test
           avatar-url: https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
           embed-title: "Playwright E2E test"
-          embed-url: "https://github.com/"{{ string '${'}}{{ string '{'}} github.repository "{{ string '}'}}{{ string '}'}}/actions/runs/"{{ string '${'}}{{ string '{'}} github.run_id "{{ string '}'}}{{ string '}'}}"
-          embed-description: ":x: FAILURE [Github Action](https://github.com/"{{ string '${'}}{{ string '{'}} github.repository "{{ string '}'}}{{ string '}'}}/actions/runs/"{{ string '${'}}{{ string '{'}} github.run_id "{{ string '}'}}{{ string '}'}})"
+          embed-url: "https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+          embed-description: ":x: FAILURE [Github Action](https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}})"
           embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
 
 
