@@ -638,6 +638,7 @@ jobs:
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
           ${{ always() &&
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
           steps.values.outputs.needed_job_status == 'failure' }}
         with:
           webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}"
