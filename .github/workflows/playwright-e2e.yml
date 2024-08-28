@@ -82,19 +82,19 @@ jobs:
           version: 8
           run_install: false
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
+#      - name: 🔢 Get pnpm store directory
+#        shell: bash
+#        run: |
+#          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+#
+#      - uses: actions/cache@v4
+#        name: 🛠 Setup pnpm cache
+#        with:
+#          path: ${{ env.STORE_PATH }}
+#          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+#          restore-keys: |
+#            ${{ runner.os }}-pnpm-store-
+#
 #      - name: ⌛️ Generate project sources
 #        run: |-
 #          ./mvnw -Dstyle.color=always \
@@ -126,75 +126,75 @@ jobs:
           path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
           retention-days: 10
 
-#  CRUDActionsTest:
-#    name: ⌛ Run CRUDActionsTest E2E Test
-#    timeout-minutes: 20
-#    runs-on: judong
-#    env:
-#      APP_URL: https://tatami-tests.judo.technology
-#      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
-#    steps:
-#      - name: ⬇️ Checkout repository
-#        uses: actions/checkout@v3
-#
-#      - name: 🛠️ setup Node 18
-#        uses: actions/setup-node@v3
-#        with:
-#          node-version: 18
-#
-#      - name: 🛠 Project context
-#        id: context
-#        uses: zero88/gh-project-context@v1.2
-#
-#      - name: 🧹 Remove toolchains.xml
-#        run: rm $HOME/.m2/toolchains.xml || true
-#
-#      - name: 🛠️ Set up JDK 17
-#        uses: actions/setup-java@v3
-#        with:
-#          java-version: '17'
-#          distribution: 'zulu'
-#
-#      - name: 🧹 Remove settings.xml
-#        run: rm $HOME/.m2/settings.xml || true
-#
-#      - name: 🛠️ Setup maven settings.xml
-#        uses: whelk-io/maven-settings-xml-action@v21
-#        with:
-#          servers: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "judong-nexus-distribution",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "ossrh",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                }
-#            ]
-#
-#          mirrors: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "mirrorOf": "*",
-#                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-#                 }
-#            ]
-#
-#      - uses: pnpm/action-setup@v3
-#        name: 🛠 Install pnpm
-#        with:
-#          version: 8
-#          run_install: false
-#
+  CRUDActionsTest:
+    name: ⌛ Run CRUDActionsTest E2E Test
+    timeout-minutes: 20
+    runs-on: judong
+    env:
+      APP_URL: https://tatami-tests.judo.technology
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - uses: pnpm/action-setup@v3
+        name: 🛠 Install pnpm
+        with:
+          version: 8
+          run_install: false
+
 #      - name: 🔢 Get pnpm store directory
 #        shell: bash
 #        run: |
@@ -230,78 +230,78 @@ jobs:
 #      - name: ⌛ Run Playwright tests on CRUDActionsTest
 #        run: pnpm run test
 #        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
-#
-#      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
-#        uses: actions/upload-artifact@v3
-#        if: always()
-#        with:
-#          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
-#          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
-#          retention-days: 10
-#
-#  OperationParametersTest:
-#    name: ⌛ Run OperationParametersTest E2E Test
-#    timeout-minutes: 20
-#    runs-on: judong
-#    env:
-#      APP_URL: https://tatami-tests.judo.technology
-#      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
-#    steps:
-#      - name: ⬇️ Checkout repository
-#        uses: actions/checkout@v3
-#
-#      - name: 🛠️ setup Node 18
-#        uses: actions/setup-node@v3
-#        with:
-#          node-version: 18
-#
-#      - name: 🛠 Project context
-#        id: context
-#        uses: zero88/gh-project-context@v1.2
-#
-#      - name: 🧹 Remove toolchains.xml
-#        run: rm $HOME/.m2/toolchains.xml || true
-#
-#      - name: 🛠️ Set up JDK 17
-#        uses: actions/setup-java@v3
-#        with:
-#          java-version: '17'
-#          distribution: 'zulu'
-#
-#      - name: 🧹 Remove settings.xml
-#        run: rm $HOME/.m2/settings.xml || true
-#
-#      - name: 🛠️ Setup maven settings.xml
-#        uses: whelk-io/maven-settings-xml-action@v21
-#        with:
-#          servers: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "judong-nexus-distribution",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "ossrh",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                }
-#            ]
-#
-#          mirrors: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "mirrorOf": "*",
-#                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-#                 }
-#            ]
-#
+
+      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
+          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
+          retention-days: 10
+
+  OperationParametersTest:
+    name: ⌛ Run OperationParametersTest E2E Test
+    timeout-minutes: 20
+    runs-on: judong
+    env:
+      APP_URL: https://tatami-tests.judo.technology
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
 #      - uses: pnpm/action-setup@v3
 #        name: 🛠 Install pnpm
 #        with:
@@ -343,84 +343,84 @@ jobs:
 #      - name: ⌛ Run Playwright tests on OperationParametersTest
 #        run: pnpm run test
 #        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
-#
-#      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
-#        uses: actions/upload-artifact@v3
-#        if: always()
-#        with:
-#          name: playwright-report-OperationParametersTest-operation_parameters_test__actor
-#          path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
-#          retention-days: 10
-#
-#  RelationTest:
-#    name: ⌛ Run RelationTest E2E Test
-#    timeout-minutes: 20
-#    runs-on: judong
-#    env:
-#      APP_URL: https://tatami-tests.judo.technology
-#      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
-#    steps:
-#      - name: ⬇️ Checkout repository
-#        uses: actions/checkout@v3
-#
-#      - name: 🛠️ setup Node 18
-#        uses: actions/setup-node@v3
-#        with:
-#          node-version: 18
-#
-#      - name: 🛠 Project context
-#        id: context
-#        uses: zero88/gh-project-context@v1.2
-#
-#      - name: 🧹 Remove toolchains.xml
-#        run: rm $HOME/.m2/toolchains.xml || true
-#
-#      - name: 🛠️ Set up JDK 17
-#        uses: actions/setup-java@v3
-#        with:
-#          java-version: '17'
-#          distribution: 'zulu'
-#
-#      - name: 🧹 Remove settings.xml
-#        run: rm $HOME/.m2/settings.xml || true
-#
-#      - name: 🛠️ Setup maven settings.xml
-#        uses: whelk-io/maven-settings-xml-action@v21
-#        with:
-#          servers: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "judong-nexus-distribution",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                },
-#                {
-#                    "id": "ossrh",
-#                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-#                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-#                }
-#            ]
-#
-#          mirrors: >
-#            [
-#                {
-#                    "id": "judong-nexus-mirror",
-#                    "mirrorOf": "*",
-#                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-#                 }
-#            ]
-#
-#      - uses: pnpm/action-setup@v3
-#        name: 🛠 Install pnpm
-#        with:
-#          version: 8
-#          run_install: false
-#
+
+      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report-OperationParametersTest-operation_parameters_test__actor
+          path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
+          retention-days: 10
+
+  RelationTest:
+    name: ⌛ Run RelationTest E2E Test
+    timeout-minutes: 20
+    runs-on: judong
+    env:
+      APP_URL: https://tatami-tests.judo.technology
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠️ setup Node 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "judong-nexus-distribution",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                },
+                {
+                    "id": "ossrh",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      - uses: pnpm/action-setup@v3
+        name: 🛠 Install pnpm
+        with:
+          version: 8
+          run_install: false
+
 #      - name: 🔢 Get pnpm store directory
 #        shell: bash
 #        run: |
@@ -456,14 +456,14 @@ jobs:
 #      - name: ⌛ Run Playwright tests on RelationTest
 #        run: pnpm run test
 #        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
-#
-#      - name: ⬆️ Upload reports of RelationTest - relation_test__actor
-#        uses: actions/upload-artifact@v3
-#        if: always()
-#        with:
-#          name: playwright-report-RelationTest-relation_test__actor
-#          path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
-#          retention-days: 10
+
+      - name: ⬆️ Upload reports of RelationTest - relation_test__actor
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report-RelationTest-relation_test__actor
+          path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
+          retention-days: 10
 
   DebateTest:
     name: ⌛ Run DebateTest E2E Test
@@ -565,10 +565,10 @@ jobs:
       - name: 🛠 Install Playwright Browsers for DebateTest
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
-#
-#      - name: ⌛ Run Playwright tests on DebateTest
-#        run: pnpm run test
-#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+
+      - name: ⌛ Run Playwright tests on DebateTest
+        run: pnpm run test
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
       - name: ⬆️ Upload reports of DebateTest - debate_test__actor
         uses: actions/upload-artifact@v3
@@ -586,31 +586,50 @@ jobs:
     runs-on: judong
     needs:
       - ActionGroupTest
-#      - CRUDActionsTest
-#      - OperationParametersTest
-#      - RelationTest
+      - CRUDActionsTest
+      - OperationParametersTest
+      - RelationTest
       - DebateTest
+    env:
+      APP_URL: https://tatami-tests.judo.technology
+      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
 
       - name: 🔠 Calculate values
         id: values
         if: ${{ always() }}
         run: |-
-          all_job_status="success" 
-          [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || [ ${{ needs.DebateTest.result }} == "canceled" ] && all_job_status="canceled"
-          [ ${{ needs.ActionGroupTest.result }} == "failure" ] || [ ${{ needs.DebateTest.result }} == "failure" ] && all_job_status="failure"
+          needed_job_status="success"
+          [ ${{ needs.ActionGroupTest.result }} == "canceled" || \
+          [ ${{ needs.CRUDActionsTest.result }} == "canceled" || \
+          [ ${{ needs.OperationParametersTest.result }} == "canceled" || \
+          [ ${{ needs.RelationTest.result }} == "canceled" || \
+          [ ${{ needs.DebateTest.result }} == "canceled" && \
+          needed_job_status="canceled"
 
-          echo "all_job_status=${all_job_status}" >> $GITHUB_OUTPUT
-          if [ "${all_job_status}" == "success" ]; then
+          [ ${{ needs.ActionGroupTest.result }} == "failure" || \
+          [ ${{ needs.CRUDActionsTest.result }} == "failure" || \
+          [ ${{ needs.OperationParametersTest.result }} == "failure" || \
+          [ ${{ needs.RelationTest.result }} == "failure" || \
+          [ ${{ needs.DebateTest.result }} == "failure" && \
+          needed_job_status="failure"
+
+          echo "needed_job_status=${needed_job_status}" >> $GITHUB_OUTPUT
+
+          if [ ${needed_job_status} == "success" ]; then
             message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             message="${message} Version: ${{ steps.version.outputs.version }}"
           fi
-          if [ "${all_job_status}" == "failure" ]; then
+          if [ ${needed_job_status} == "failure" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
-          if [ "${all_job_status}" == "canceled" ]; then
+          if [ ${needed_job_status} == "canceled" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
@@ -618,16 +637,17 @@ jobs:
       - name: Discord Webhook Action With Embed
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
-          ${{ always() &&
-          steps.values.outputs.all_job_status == 'failure' }}
+          "${{ always() &&
+          steps.values.outputs.needed_job_status == 'failure' "}}
         with:
-          webhook-url: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
+          webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK "}}
           username: Playwright E2E test
           avatar-url: https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
           embed-title: "Playwright E2E test"
-          embed-url: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          embed-description: "${{steps.values.outputs.message }} [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          embed-url: "https://github.com/"${{ github.repository "}}/actions/runs/"${{ github.run_id "}}"
+          embed-description: ":x: FAILURE [Github Action](https://github.com/"${{ github.repository "}}/actions/runs/"${{ github.run_id "}})"
           embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
+
 
       - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
@@ -636,3 +656,4 @@ jobs:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
+ 
