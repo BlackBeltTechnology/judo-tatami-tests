@@ -558,10 +558,10 @@ jobs:
 #          clean install \
 #          -f models/DebateTest/application/e2e
 
-#      - name: 🛠 Install dependencies for DebateTest
-#        run: pnpm install
-#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
-#
+      - name: 🛠 Install dependencies for DebateTest
+        run: pnpm install
+        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+
 #      - name: 🛠 Install Playwright Browsers for DebateTest
 #        run: pnpm exec playwright install --with-deps
 #        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
@@ -646,7 +646,7 @@ jobs:
           embed-title: "Playwright E2E test"
           embed-url: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           embed-description: ":x: FAILURE [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
-          embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
+          embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.gif"
 
 
       - name: 📢 Send message to discord
