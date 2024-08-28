@@ -599,8 +599,8 @@ jobs:
         if: ${{ always() }}
         run: |-
           status="success"
-          [ ${{ needs.ActionGroupTest.status }} == "canceled" ] || [ ${{ needs.DebateTest.status }} == "canceled" ] && status="canceled"
-          [ ${{ needs.ActionGroupTest.status }} == "failure" ] || [ ${{ needs.DebateTest.status }} == "failure" ] && status="failure"
+          [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || [ ${{ needs.DebateTest.result }} == "canceled" ] && status="canceled"
+          [ ${{ needs.ActionGroupTest.result }} == "failure" ] || [ ${{ needs.DebateTest.result }} == "failure" ] && status="failure"
        
           if [ "${{ status }}" == "success" ]; then
             message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
