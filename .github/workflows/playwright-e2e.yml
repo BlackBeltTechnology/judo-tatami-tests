@@ -606,18 +606,18 @@ jobs:
         if: ${{ always() }}
         run: |-
           needed_job_status="success"
-          [ ${{ needs.ActionGroupTest.result }} == "canceled" || \
-          [ ${{ needs.CRUDActionsTest.result }} == "canceled" || \
-          [ ${{ needs.OperationParametersTest.result }} == "canceled" || \
-          [ ${{ needs.RelationTest.result }} == "canceled" || \
-          [ ${{ needs.DebateTest.result }} == "canceled" && \
+          [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || \
+          [ ${{ needs.CRUDActionsTest.result }} == "canceled" ] || \
+          [ ${{ needs.OperationParametersTest.result }} == "canceled" ] || \
+          [ ${{ needs.RelationTest.result }} == "canceled" ] || \
+          [ ${{ needs.DebateTest.result }} == "canceled" ] && \
           needed_job_status="canceled"
 
-          [ ${{ needs.ActionGroupTest.result }} == "failure" || \
-          [ ${{ needs.CRUDActionsTest.result }} == "failure" || \
-          [ ${{ needs.OperationParametersTest.result }} == "failure" || \
-          [ ${{ needs.RelationTest.result }} == "failure" || \
-          [ ${{ needs.DebateTest.result }} == "failure" && \
+          [ ${{ needs.ActionGroupTest.result }} == "failure" ] || \
+          [ ${{ needs.CRUDActionsTest.result }} == "failure" ] || \
+          [ ${{ needs.OperationParametersTest.result }} == "failure" ] || \
+          [ ${{ needs.RelationTest.result }} == "failure" ] || \
+          [ ${{ needs.DebateTest.result }} == "failure" ] && \
           needed_job_status="failure"
 
           echo "needed_job_status=${needed_job_status}" >> $GITHUB_OUTPUT
