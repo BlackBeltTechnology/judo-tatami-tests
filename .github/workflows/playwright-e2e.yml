@@ -579,10 +579,10 @@ jobs:
           retention-days: 10
 
 
-  send_message_to_build_channel:
+  send_message:
     name: 📢 Send message to discord
     timeout-minutes: 5
-    if: success() || failure()
+    if: always()
     runs-on: judong
     needs:
       - ActionGroupTest
@@ -598,14 +598,18 @@ jobs:
         id: message
         if: ${{ always() }}
         run: |-
-          if [ "${{ job.status }}" == "success" ]; then
+          status="success"
+          [ ${{ needs.ActionGroupTest.status }} == "canceled" ] || [ ${{ needs.DebateTest.status }} == "canceled" ] && status="canceled"
+          [ ${{ needs.ActionGroupTest.status }} == "failure" ] || [ ${{ needs.DebateTest.status }} == "failure" ] && status="failure"
+       
+          if [ "${{ status }}" == "success" ]; then
             message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             message="${message} Version: ${{ steps.version.outputs.version }}"
           fi
-          if [ "${{ job.status }}" == "failure" ]; then
+          if [ "${{ status }}" == "failure" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
-          if [ "${{ job.status }}" == "canceled" ]; then
+          if [ "${{ status }}" == "canceled" ]; then
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
@@ -627,28 +631,3 @@ jobs:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
           description: "${{ steps.message.outputs.message }}"
-
-  send_message_to_team_general_channel:
-    name: 📢 Send message to discord
-    timeout-minutes: 5
-    if: failure()
-    runs-on: judong
-    needs:
-      - ActionGroupTest
-#      - CRUDActionsTest
-#      - OperationParametersTest
-#      - RelationTest
-      - DebateTest
-    steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-
-      - name: 📢 Send message to discord main channel
-        uses: sarisia/actions-status-discord@v1
-        if: |-
-          ${{ always() }}
-        with:
-          webhook: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
-          title: "Github action"
-          description: ":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-
