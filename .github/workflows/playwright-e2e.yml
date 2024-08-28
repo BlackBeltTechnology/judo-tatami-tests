@@ -627,7 +627,7 @@ jobs:
           embed-title: "Playwright E2E test"
           embed-url: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           embed-description: "${{steps.values.outputs.message }} [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
-          embed-image-url: "https://giphy.com/embed/W0c3xcZ3F1d0EYYb0f"
+          embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
 
       - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
