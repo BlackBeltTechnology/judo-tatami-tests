@@ -667,7 +667,8 @@ jobs:
 
       - name: 📢 Send message to discord main channel
         uses: sarisia/actions-status-discord@v1
-        if: always() &&
+        if: |-
+          ${{ always() &&
           {{ job.status == 'failure' }}
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
