@@ -637,8 +637,8 @@ jobs:
       - name: Discord Webhook Action With Embed
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
-          "${{ always() &&
-          steps.values.outputs.needed_job_status == 'failure' }}"
+          ${{ always() &&
+          steps.values.outputs.needed_job_status == 'failure' }}
         with:
           webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK "}}
           username: Playwright E2E test
