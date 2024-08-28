@@ -618,8 +618,8 @@ jobs:
       - name: 📢 Send message to discord main channel
         uses: sarisia/actions-status-discord@v1
         if: |-
-          ${{ always() }} &&
-          {{ steps.values.outputs.all_job_status == 'failure' }}
+          ${{ always() &&
+          steps.values.outputs.all_job_status == 'failure' }}
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
           title: "Github action"
