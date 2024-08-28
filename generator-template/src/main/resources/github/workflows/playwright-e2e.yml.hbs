@@ -196,7 +196,7 @@ jobs:
           {{ string '${'}}{{ string '{'}} always() &&
           steps.values.outputs.needed_job_status == 'failure' {{ string '}'}}{{ string '}'}}
         with:
-          webhook-url: "{{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK {{ string '}'}}{{ string '}'}}
+          webhook-url: "{{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK {{ string '}'}}{{ string '}'}}"
           username: Playwright E2E test
           avatar-url: https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
           embed-title: "Playwright E2E test"
