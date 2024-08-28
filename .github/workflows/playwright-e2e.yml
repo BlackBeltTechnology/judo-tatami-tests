@@ -582,6 +582,7 @@ jobs:
   send_message:
     name: 📢 Send message to discord
     timeout-minutes: 5
+    when: always
     runs-on: judong
     needs:
       - ActionGroupTest
@@ -663,6 +664,15 @@ jobs:
             message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
+
+      - name: 📢 Send message to discord main channel
+        uses: sarisia/actions-status-discord@v1
+        if: always() &&
+          job.status == 'failure' }}
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
+          title: "Github action"
+          description: "${{ steps.message.outputs.message }}"
 
       - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
