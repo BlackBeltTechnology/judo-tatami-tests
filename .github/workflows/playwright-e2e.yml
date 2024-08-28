@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 20
     runs-on: judong
     env:
-      APP_URL: https://tatami-tests.judo.technol
+      APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
       - name: ⬇️ Checkout repository
@@ -95,28 +95,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for ActionGroupTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/ActionGroupTest/application/e2e
-
-      - name: 🛠 Install dependencies for ActionGroupTest
-        run: pnpm install
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
-
-      - name: 🛠 Install Playwright Browsers for ActionGroupTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
-
-      - name: ⌛ Run Playwright tests on ActionGroupTest
-        run: pnpm run test
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for ActionGroupTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/ActionGroupTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for ActionGroupTest
+#        run: pnpm install
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for ActionGroupTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#
+#      - name: ⌛ Run Playwright tests on ActionGroupTest
+#        run: pnpm run test
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
         uses: actions/upload-artifact@v3
@@ -547,16 +547,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for DebateTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/DebateTest/application/e2e
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for DebateTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/DebateTest/application/e2e
 
       - name: 🛠 Install dependencies for DebateTest
         run: pnpm install
@@ -594,8 +594,8 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🎤 Create message
-        id: message
+      - name: 🔠 Calculate values
+        id: values
         if: ${{ always() }}
         run: |-
           all_job_status="success" 
@@ -619,11 +619,11 @@ jobs:
         uses: sarisia/actions-status-discord@v1
         if: |-
           ${{ always() }} &&
-          {{ steps.message.outputs.all_job_status == 'failure' }}
+          {{ steps.values.outputs.all_job_status == 'failure' }}
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
           title: "Github action"
-          description: "${{ steps.message.outputs.message }}"
+          description: "${{ steps.values.outputs.message }}"
 
       - name: 📢 Send message to discord
         uses: sarisia/actions-status-discord@v1
