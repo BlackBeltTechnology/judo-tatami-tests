@@ -598,7 +598,7 @@ jobs:
         id: message
         if: ${{ always() }}
         run: |-
-          all_job_status="success"
+          all_job_status=${ echo "success" }
           [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || [ ${{ needs.DebateTest.result }} == "canceled" ] && all_job_status="canceled"
           [ ${{ needs.ActionGroupTest.result }} == "failure" ] || [ ${{ needs.DebateTest.result }} == "failure" ] && all_job_status="failure"
 
