@@ -582,7 +582,7 @@ jobs:
   send_message:
     name: 📢 Send message to discord
     timeout-minutes: 5
-    when: always
+    if: always()
     runs-on: judong
     needs:
       - ActionGroupTest
