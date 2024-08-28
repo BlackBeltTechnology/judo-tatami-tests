@@ -14,9 +14,12 @@ package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest._
 /**
  * 
  * 
+ * 
  * var ActionGroupTest::ReadOnlyTest::Crew crew = new ActionGroupTest::ReadOnlyTest::Crew(crewName = "Crew1")
- * var ActionGroupTest::ReadOnlyTest::Mission mission = new ActionGroupTest::ReadOnlyTest::Mission(name = "Mission1", startDate = ActionGroupTest::types::Timestamp!now())
- * var ActionGroupTest::ReadOnlyTest::Engine engine = new ActionGroupTest::ReadOnlyTest::Engine(name = "Engine")
+ * var ActionGroupTest::ReadOnlyTest::Engine engine = new ActionGroupTest::ReadOnlyTest::Engine(name = "Engine");
+ * var ActionGroupTest::ReadOnlyTest::SpaceShip spaceship= new ActionGroupTest::ReadOnlyTest::SpaceShip(engine = engine);
+ * var ActionGroupTest::ReadOnlyTest::Mission mission = new ActionGroupTest::ReadOnlyTest::Mission(name = "Mission1", startDate = ActionGroupTest::types::Timestamp!now(), spaceShip= spaceship)
+ * 
  * 
  * Usage:
  *  1. Rename this file from InitCustomImplementation.java.default to InitCustomImplementation.java
