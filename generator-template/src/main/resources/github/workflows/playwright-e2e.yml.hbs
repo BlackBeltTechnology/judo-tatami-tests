@@ -157,7 +157,7 @@ jobs:
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: 🔠 Calculate values
+      - name: 🔠 Calculate message and needed_job_status values
         id: values
         if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
         run: |-
@@ -190,7 +190,7 @@ jobs:
           fi
           echo "message=${message}" >> $GITHUB_OUTPUT
 
-      - name: Discord Webhook Action With Embed
+      - name: 📢 Send a message to discord team general channel
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
           {{ string '${'}}{{ string '{'}} always() &&
@@ -205,8 +205,7 @@ jobs:
           embed-description: ":x: FAILURE [Github Action](https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}})"
           embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
 
-
-      - name: 📢 Send message to discord
+      - name: 📢 Send a message to discord build channel
         uses: sarisia/actions-status-discord@v1
         if: always()
         with:
