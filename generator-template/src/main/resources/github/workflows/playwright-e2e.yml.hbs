@@ -135,10 +135,10 @@ jobs:
 {{/ if }}
 {{/ each }}
 
-  send_message:
-    name: 📢 Send message to discord
+  send_message_on_succes:
+    name: 📢 Send message to discord build channel
     timeout-minutes: 5
-    if: always()
+    if: success()
     runs-on: judong
     needs:
     {{# each  model.models as | model | }}
@@ -146,9 +146,6 @@ jobs:
       - {{ model.name }}
     {{/ if }}
     {{/ each }}
-    env:
-      APP_URL: https://tatami-tests.judo.technology
-      SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
@@ -157,45 +154,37 @@ jobs:
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: 🔠 Calculate message and needed_job_status values
-        id: values
-        if: {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
-        run: |-
-          needed_job_status="success"
-          {{# each  model.models as | model | }}
-          {{# if model.playwrightTest }}
-          [ {{ string '${'}}{{ string '{'}} needs.{{ model.name }}.result {{ string '}'}}{{ string '}'}} == "canceled" ] {{# if @last }}&& {{ else}}|| {{/ if }}\
-          {{/ if }}
-          {{/ each }}
-          needed_job_status="canceled"
+      - name: 📢 Send a message to discord build channel
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: {{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_WEBHOOK {{ string '}'}}{{ string '}'}}
+          title: "Github action"
+          description: ":white_check_mark: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
+ 
+  send_message_on_failure:
+    name: 📢 Send message to discord team general
+    timeout-minutes: 5
+    if: failure()
+    runs-on: judong
+    needs:
+    {{# each  model.models as | model | }}
+    {{# if model.playwrightTest }}
+      - {{ model.name }}
+    {{/ if }}
+    {{/ each }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
 
-          {{# each  model.models as | model | }}
-          {{# if model.playwrightTest }}
-          [ {{ string '${'}}{{ string '{'}} needs.{{ model.name }}.result {{ string '}'}}{{ string '}'}} == "failure" ] {{# if @last }}&& {{ else }}|| {{/ if }}\
-          {{/ if }}
-          {{/ each }}
-          needed_job_status="failure"
-
-          echo "needed_job_status=${needed_job_status}" >> $GITHUB_OUTPUT
-
-          if [ ${needed_job_status} == "success" ]; then
-            message=":white_check_mark: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
-            message="${message} Version: {{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}"
-          fi
-          if [ ${needed_job_status} == "failure" ]; then
-            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
-          fi
-          if [ ${needed_job_status} == "canceled" ]; then
-            message=":x: https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}}"
-          fi
-          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
 
       - name: 📢 Send a message to discord team general channel
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
-          {{ string '${'}}{{ string '{'}} always() &&
-          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
-          steps.values.outputs.needed_job_status == 'failure' {{ string '}'}}{{ string '}'}}
+          {{ string '${'}}{{ string '{'}} always() {{ string '}'}}{{ string '}'}}
         with:
           webhook-url: "{{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK {{ string '}'}}{{ string '}'}}"
           username: Playwright E2E test
@@ -205,11 +194,3 @@ jobs:
           embed-description: ":x: FAILURE [Github Action](https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}})"
           embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
 
-      - name: 📢 Send a message to discord build channel
-        uses: sarisia/actions-status-discord@v1
-        if: always()
-        with:
-          webhook: {{ string '${'}}{{ string '{'}} secrets.JUDONG_DISCORD_WEBHOOK {{ string '}'}}{{ string '}'}}
-          title: "Github action"
-          description: "{{ string '${'}}{{ string '{'}} steps.message.outputs.message {{ string '}'}}{{ string '}'}}"
- 

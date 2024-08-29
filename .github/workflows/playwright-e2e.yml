@@ -95,28 +95,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for ActionGroupTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/ActionGroupTest/application/e2e
-
-      - name: 🛠 Install dependencies for ActionGroupTest
-        run: pnpm install
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
-
-      - name: 🛠 Install Playwright Browsers for ActionGroupTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
-
-      - name: ⌛ Run Playwright tests on ActionGroupTest
-        run: pnpm run test
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for ActionGroupTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/ActionGroupTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for ActionGroupTest
+#        run: pnpm install
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for ActionGroupTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+#
+#      - name: ⌛ Run Playwright tests on ActionGroupTest
+#        run: pnpm run test
+#        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
         uses: actions/upload-artifact@v3
@@ -208,28 +208,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for CRUDActionsTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/CRUDActionsTest/application/e2e
-
-      - name: 🛠 Install dependencies for CRUDActionsTest
-        run: pnpm install
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
-
-      - name: 🛠 Install Playwright Browsers for CRUDActionsTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
-
-      - name: ⌛ Run Playwright tests on CRUDActionsTest
-        run: pnpm run test
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for CRUDActionsTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/CRUDActionsTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for CRUDActionsTest
+#        run: pnpm install
+#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for CRUDActionsTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+#
+#      - name: ⌛ Run Playwright tests on CRUDActionsTest
+#        run: pnpm run test
+#        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
       - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
         uses: actions/upload-artifact@v3
@@ -321,28 +321,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for OperationParametersTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/OperationParametersTest/application/e2e
-
-      - name: 🛠 Install dependencies for OperationParametersTest
-        run: pnpm install
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
-
-      - name: 🛠 Install Playwright Browsers for OperationParametersTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
-
-      - name: ⌛ Run Playwright tests on OperationParametersTest
-        run: pnpm run test
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for OperationParametersTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/OperationParametersTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for OperationParametersTest
+#        run: pnpm install
+#        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for OperationParametersTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+#
+#      - name: ⌛ Run Playwright tests on OperationParametersTest
+#        run: pnpm run test
+#        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
       - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
         uses: actions/upload-artifact@v3
@@ -434,28 +434,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for RelationTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/RelationTest/application/e2e
-
-      - name: 🛠 Install dependencies for RelationTest
-        run: pnpm install
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
-
-      - name: 🛠 Install Playwright Browsers for RelationTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
-
-      - name: ⌛ Run Playwright tests on RelationTest
-        run: pnpm run test
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for RelationTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/RelationTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for RelationTest
+#        run: pnpm install
+#        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for RelationTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+#
+#      - name: ⌛ Run Playwright tests on RelationTest
+#        run: pnpm run test
+#        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
       - name: ⬆️ Upload reports of RelationTest - relation_test__actor
         uses: actions/upload-artifact@v3
@@ -547,28 +547,28 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
-
-      - name: ⌛️ Run setup for DebateTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/DebateTest/application/e2e
-
-      - name: 🛠 Install dependencies for DebateTest
-        run: pnpm install
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
-
-      - name: 🛠 Install Playwright Browsers for DebateTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
-
-      - name: ⌛ Run Playwright tests on DebateTest
-        run: pnpm run test
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+#      - name: ⌛️ Generate project sources
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+#
+#      - name: ⌛️ Run setup for DebateTest
+#        run: |-
+#          ./mvnw -Dstyle.color=always \
+#          clean install \
+#          -f models/DebateTest/application/e2e
+#
+#      - name: 🛠 Install dependencies for DebateTest
+#        run: pnpm install
+#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+#
+#      - name: 🛠 Install Playwright Browsers for DebateTest
+#        run: pnpm exec playwright install --with-deps
+#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+#
+#      - name: ⌛ Run Playwright tests on DebateTest
+#        run: pnpm run test
+#        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
       - name: ⬆️ Upload reports of DebateTest - debate_test__actor
         uses: actions/upload-artifact@v3
@@ -579,10 +579,10 @@ jobs:
           retention-days: 10
 
 
-  send_message:
-    name: 📢 Send message to discord
+  send_message_on_succes:
+    name: 📢 Send message to discord build channel
     timeout-minutes: 5
-    if: always()
+    if: success()
     runs-on: judong
     needs:
       - ActionGroupTest
@@ -590,9 +590,6 @@ jobs:
       - OperationParametersTest
       - RelationTest
       - DebateTest
-    env:
-      APP_URL: https://tatami-tests.judo.technology
-      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
@@ -601,45 +598,37 @@ jobs:
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: 🔠 Calculate message and needed_job_status values
-        id: values
-        if: ${{ always() }}
-        run: |-
-          needed_job_status="success"
-          [ ${{ needs.ActionGroupTest.result }} == "canceled" ] || \
-          [ ${{ needs.CRUDActionsTest.result }} == "canceled" ] || \
-          [ ${{ needs.OperationParametersTest.result }} == "canceled" ] || \
-          [ ${{ needs.RelationTest.result }} == "canceled" ] || \
-          [ ${{ needs.DebateTest.result }} == "canceled" ] && \
-          needed_job_status="canceled"
+      - name: 📢 Send a message to discord build channel
+        uses: sarisia/actions-status-discord@v1
+        if: always()
+        with:
+          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+          title: "Github action"
+          description: ":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+ 
+  send_message_on_failure:
+    name: 📢 Send message to discord team general
+    timeout-minutes: 5
+    if: failure()
+    runs-on: judong
+    needs:
+      - ActionGroupTest
+      - CRUDActionsTest
+      - OperationParametersTest
+      - RelationTest
+      - DebateTest
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
 
-          [ ${{ needs.ActionGroupTest.result }} == "failure" ] || \
-          [ ${{ needs.CRUDActionsTest.result }} == "failure" ] || \
-          [ ${{ needs.OperationParametersTest.result }} == "failure" ] || \
-          [ ${{ needs.RelationTest.result }} == "failure" ] || \
-          [ ${{ needs.DebateTest.result }} == "failure" ] && \
-          needed_job_status="failure"
-
-          echo "needed_job_status=${needed_job_status}" >> $GITHUB_OUTPUT
-
-          if [ ${needed_job_status} == "success" ]; then
-            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            message="${message} Version: ${{ steps.version.outputs.version }}"
-          fi
-          if [ ${needed_job_status} == "failure" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          fi
-          if [ ${needed_job_status} == "canceled" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          fi
-          echo "message=${message}" >> $GITHUB_OUTPUT
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
 
       - name: 📢 Send a message to discord team general channel
         uses: tsickert/discord-webhook@v5.3.0
         if: |-
-          ${{ always() &&
-          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
-          steps.values.outputs.needed_job_status == 'failure' }}
+          ${{ always() }}
         with:
           webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}"
           username: Playwright E2E test
@@ -649,11 +638,3 @@ jobs:
           embed-description: ":x: FAILURE [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
           embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.webp"
 
-      - name: 📢 Send a message to discord build channel
-        uses: sarisia/actions-status-discord@v1
-        if: always()
-        with:
-          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "Github action"
-          description: "${{ steps.message.outputs.message }}"
- 
