@@ -579,8 +579,8 @@ jobs:
           retention-days: 10
 
 
-  send_message_on_succes:
-    name: 📢 Send message to discord build channel
+  send_message_on_success:
+    name: 📢✅ Discord Build Success Notifier
     timeout-minutes: 5
     if: success()
     runs-on: judong
@@ -607,7 +607,7 @@ jobs:
           description: ":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
  
   send_message_on_failure:
-    name: 📢 Send message to discord team general
+    name: 📢❌ Discord Build Failure Notifier
     timeout-minutes: 5
     if: failure()
     runs-on: judong
