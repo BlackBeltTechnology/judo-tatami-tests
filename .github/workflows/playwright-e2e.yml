@@ -579,9 +579,10 @@ jobs:
           retention-days: 10
 
 
-  send_message:
-    name: 📢 Send message to discord
+  send_message_on_success:
+    name: 📢✅ Discord Build Success Notifier
     timeout-minutes: 5
+    if: success()
     runs-on: judong
     needs:
       - ActionGroupTest
@@ -589,86 +590,51 @@ jobs:
       - OperationParametersTest
       - RelationTest
       - DebateTest
-    env:
-      APP_URL: https://tatami-tests.judo.technology
-      SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
-
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
 
       - name: 🛠 Project context
         id: context
         uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
-
-      - name: 🛠️ Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'zulu'
-
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
-
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: 🎤 Create message
-        id: message
-        if: ${{ always() }}
-        run: |-
-          if [ "${{ job.status }}" == "success" ]; then
-            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            message="${message} Version: ${{ steps.version.outputs.version }}"
-          fi
-          if [ "${{ job.status }}" == "failure" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          fi
-          if [ "${{ job.status }}" == "canceled" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          fi
-          echo "message=${message}" >> $GITHUB_OUTPUT
-
-      - name: 📢 Send message to discord
+      - name: 📢 Send a message to discord build channel
         uses: sarisia/actions-status-discord@v1
         if: always()
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
           title: "Github action"
-          description: "${{ steps.message.outputs.message }}"
+          description: ":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
  
+  send_message_on_failure:
+    name: 📢❌ Discord Build Failure Notifier
+    timeout-minutes: 5
+    if: failure()
+    runs-on: judong
+    needs:
+      - ActionGroupTest
+      - CRUDActionsTest
+      - OperationParametersTest
+      - RelationTest
+      - DebateTest
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🛠 Project context
+        id: context
+        uses: zero88/gh-project-context@v1.2
+
+      - name: 📢 Send a message to discord team general channel
+        uses: tsickert/discord-webhook@v5.3.0
+        if: |-
+          ${{ always() }}
+        with:
+          webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}"
+          username: Playwright E2E test
+          avatar-url: https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
+          embed-title: "Playwright E2E test"
+          embed-url: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          embed-description: ":x: FAILURE [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          embed-image-url: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3V5cGdrOWhqcnFqZ2VtZHZpNnIxaTFveGN3b2lra3owdmhqaHNlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W0c3xcZ3F1d0EYYb0f/giphy.gif"
+
