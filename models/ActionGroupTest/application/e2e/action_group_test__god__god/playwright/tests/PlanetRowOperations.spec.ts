@@ -30,7 +30,7 @@ test.describe('Test the row operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByText(galaxyName).click();
@@ -73,7 +73,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByLabel('Id *').fill(creatureID.toString());
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
+               { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -91,7 +91,7 @@ test.describe('Test the row operations on Planet', () => {
           await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
@@ -119,7 +119,7 @@ test.describe('Test the row operations on Planet', () => {
           await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
@@ -127,7 +127,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByText('talkToGod').click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'message', startOption: 'like', option: 'like', value: "message1", type: 'text' },
+               { attributeName: 'message', startOption: 'Like', option: 'Like', value: "message1", type: 'text' },
           ]);
 
           await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
@@ -150,7 +150,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
           ]);
           await page.waitForTimeout(300);
 
@@ -180,7 +180,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
           ]);
           await page.waitForTimeout(300);
 
@@ -188,7 +188,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByText('talkToGod').click();
           
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'message', startOption: 'like', option: 'like', value: "message1", type: 'text' },
+               { attributeName: 'message', startOption: 'Like', option: 'Like', value: "message1", type: 'text' },
           ]);
 
           await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();

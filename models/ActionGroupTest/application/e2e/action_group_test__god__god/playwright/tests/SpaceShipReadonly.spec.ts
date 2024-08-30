@@ -53,7 +53,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await page.getByRole('button', { name: '󰌷' }).first().click();
           
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: engineName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: engineName, type: 'text' },
           ]);
           
           await page.getByRole('gridcell', { name: engineName }).click();
@@ -64,7 +64,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'CrewName', startOption: 'like', option: 'like', value: crewName, type: 'text' },
+               { attributeName: 'CrewName', startOption: 'Like', option: 'Like', value: crewName, type: 'text' },
           ]);
           
           await page.getByRole('gridcell', { name: crewName }).click();
@@ -79,7 +79,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: spaceShipName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: spaceShipName, type: 'text' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -128,7 +128,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await page.getByRole('button', { name: '󰌷' }).first().click();
           
      await openAddAndApplyFilters(page, apiHelper, [
-          { attributeName: 'Name', startOption: 'like', option: 'like', value: engineName, type: 'text' },
+          { attributeName: 'Name', startOption: 'Like', option: 'Like', value: engineName, type: 'text' },
      ]);
      
      await page.getByRole('gridcell', { name: engineName }).click();
@@ -139,7 +139,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
 
      await openAddAndApplyFilters(page, apiHelper, [
-          { attributeName: 'CrewName', startOption: 'like', option: 'like', value: crewName, type: 'text' },
+          { attributeName: 'CrewName', startOption: 'Like', option: 'Like', value: crewName, type: 'text' },
      ]);
      
      await page.getByRole('gridcell', { name: crewName }).click();
@@ -202,7 +202,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await page.getByRole('button', { name: '󰌷' }).click();
      
      await openAddAndApplyFilters(page, apiHelper, [
-          { attributeName: 'Name', startOption: 'like', option: 'like', value: crewName, type: 'text' },
+          { attributeName: 'Name', startOption: 'Like', option: 'Like', value: crewName, type: 'text' },
      ]);
 
      await page.getByRole('gridcell', { name: crewName }).click();
