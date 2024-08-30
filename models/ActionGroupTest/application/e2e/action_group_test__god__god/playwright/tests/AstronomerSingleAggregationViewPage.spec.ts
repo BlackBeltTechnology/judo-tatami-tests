@@ -15,7 +15,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByText(galaxyName).click();
@@ -64,7 +64,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name :galaxyName , exact: true }).click();
@@ -83,7 +83,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: galaxyName }).click();

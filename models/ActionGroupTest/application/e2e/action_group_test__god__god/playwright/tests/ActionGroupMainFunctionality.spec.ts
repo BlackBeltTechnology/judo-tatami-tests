@@ -39,7 +39,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -59,7 +59,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByRole('gridcell', { name: galaxyName }).click();
@@ -84,7 +84,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByRole('gridcell', { name: galaxyName }).click();
@@ -125,7 +125,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByText(galaxyName).click();
@@ -154,7 +154,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: astro, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: astro, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: astro }).click();
           await page.getByRole('button', { name: '󱫄 Set' }).click();
@@ -171,7 +171,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: astro, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: astro, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: astro }).click();
           await page.getByRole('button', { name: '󱫄 Set' }).click();
@@ -214,7 +214,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByText(galaxyName).click();
@@ -270,7 +270,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByText(galaxyName).click();
@@ -324,7 +324,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'mass', startOption: 'equal', option: 'equal', value: mass_0.toString(), type: 'numeric' },
+               { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass_0.toString(), type: 'numeric' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -356,7 +356,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);

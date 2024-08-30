@@ -42,7 +42,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'like', value: 'Milky', type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -65,7 +65,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'like', value: 'Milky', type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -98,7 +98,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'like', value: 'Milky', type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -145,8 +145,8 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: 'Clear all' }).click();
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText('type').click();
-    await page.getByLabel('equals').click();
-    await page.getByRole('option', { name: 'notEquals' }).click();
+    await page.getByLabel('Equals').click();
+    await page.getByRole('option', { name: 'Not equals' }).click();
     await page.getByLabel('​', { exact: true }).click();
     await page.getByRole('option', { name: 'dark' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
@@ -173,8 +173,8 @@ test.describe('Test List Association Relation Table Page', () => {
 
     // Filter mass not equal
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-    await page.getByLabel('equal').click();
-    await page.getByRole('option', { name: 'notEqual' }).click();
+    await page.getByLabel('Equal').click();
+    await page.getByRole('option', { name: 'Not equal' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -184,10 +184,10 @@ test.describe('Test List Association Relation Table Page', () => {
       [{ cellName: 'type', textOperation: 'Have', value: 'intergalacticDust' }, { cellName: 'mass', textOperation: 'Have', value: '85' }],
     ]);
 
-    // Filter mass lessThan
+    // Filter mass Less than
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByLabel('Operation').click();
-    await page.getByRole('option', { name: 'lessThan' }).click();
+    await page.getByRole('option', { name: 'Less than' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -195,10 +195,10 @@ test.describe('Test List Association Relation Table Page', () => {
       [{ cellName: 'type', textOperation: 'Have', value: 'intergalacticDust' }, { cellName: 'mass', textOperation: 'Have', value: '85' }],
     ]);
 
-    // Filter mass greaterThan
+    // Filter mass Greater than
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByLabel('Operation').click();
-    await page.getByRole('option', { name: 'greaterThan' }).click();
+    await page.getByRole('option', { name: 'Greater than' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -206,10 +206,10 @@ test.describe('Test List Association Relation Table Page', () => {
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
     ]);
 
-    // Filter mass lessOrEqual
+    // Filter mass Less or equal
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByLabel('Operation').click();
-    await page.getByRole('option', { name: 'lessOrEqual' }).click();
+    await page.getByRole('option', { name: 'Less or equal' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -218,10 +218,10 @@ test.describe('Test List Association Relation Table Page', () => {
       [{ cellName: 'type', textOperation: 'Have', value: 'intergalacticDust' }, { cellName: 'mass', textOperation: 'Have', value: '85' }],
     ]);
 
-    // Filter mass greaterOrEqual
+    // Filter mass Greater or equal
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
     await page.getByLabel('Operation').click();
-    await page.getByRole('option', { name: 'greaterOrEqual' }).click();
+    await page.getByRole('option', { name: 'Greater or equal' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -249,7 +249,7 @@ test.describe('Test List Association Relation Table Page', () => {
     // Navigate to Galaxy
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'like', value: GALAXY_NAME_0, type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
     ]);
 
     await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
@@ -299,7 +299,7 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add "dark" matter
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'equal', option: 'equal', value: MASS_0.toString(), type: 'numeric' },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_0.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -325,14 +325,14 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add intergalacticDust and interstellarMedium
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'equal', option: 'equal', value: MASS_1.toString(), type: 'numeric' },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_1.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
 
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'equal', option: 'equal', value: MASS_2.toString(), type: 'numeric' },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_2.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row interstellarMedium ${formatNumber(MASS_2)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -352,8 +352,8 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add all by selecting via range
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'equal', option: 'greaterOrEqual', value: MASS_0.toString(), type: 'numeric' },
-      { attributeName: 'mass', startOption: 'equal', option: 'lessOrEqual', value: MASS_2.toString(), type: 'numeric', nth: 3 },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Greater or equal', value: MASS_0.toString(), type: 'numeric' },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Less or equal', value: MASS_2.toString(), type: 'numeric', nth: 3 },
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();
@@ -386,7 +386,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+        { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 

@@ -32,7 +32,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: probeName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: probeName, type: 'text' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -103,7 +103,7 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: starName01, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: starName01 }).click();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -118,7 +118,7 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'like', option: 'like', value: starName01, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: starName01 }).click();
           await page.getByRole('button', { name: '󱫄 Add' }).click();

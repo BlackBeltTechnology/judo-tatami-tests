@@ -20,7 +20,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
         await page.waitForTimeout(300);
 
@@ -59,7 +59,7 @@ test.describe('Test Gardeners row operations', () => {
         await page.getByRole('button', { name: 'Gardens' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'address', startOption: 'like', option: 'like', value: gardenName, type: 'text' },
+        { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -78,7 +78,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 mownTheLawn'}), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'string', startOption: 'like', option: 'like', value: gardenName, type: 'text' },
+            { attributeName: 'string', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: gardenName }).click();
@@ -87,7 +87,7 @@ test.describe('Test Gardeners row operations', () => {
         await page.getByRole('button', { name: 'Gardens' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardenName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
             ]);
 
         await apiHelper.triggerAndWaitWithRegex(page,  page.getByRole('gridcell', { name: gardenName }), /.*get$/);
@@ -110,7 +110,7 @@ test.describe('Test Gardeners row operations', () => {
 
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: gardnerName }).click();
@@ -119,7 +119,7 @@ test.describe('Test Gardeners row operations', () => {
 
         await page.getByRole('button', { name: 'Gardens' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
         await page.getByLabel('10').nth(4).click();
@@ -142,7 +142,7 @@ test.describe('Test Gardeners row operations', () => {
 
         
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: gardnerName }).click();
@@ -152,7 +152,7 @@ test.describe('Test Gardeners row operations', () => {
 
         await page.getByRole('button', { name: 'Gardens' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
         await page.getByLabel('10').nth(4).click();
@@ -174,7 +174,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: 'pickFlowers' }), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'like', option: 'like', value: gardnerName, type: 'text' },
+            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: gardnerName }).click();
