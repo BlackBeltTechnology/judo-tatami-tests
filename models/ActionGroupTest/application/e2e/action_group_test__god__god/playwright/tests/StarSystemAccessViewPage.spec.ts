@@ -48,7 +48,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: 'like', option: 'like', value: systemName, type: 'text' },
+        { attributeName: 'Name', startOption: 'Like', option: 'Like', value: systemName, type: 'text' },
         ]);
         
         await page.getByRole('gridcell', { name: systemName }).click();

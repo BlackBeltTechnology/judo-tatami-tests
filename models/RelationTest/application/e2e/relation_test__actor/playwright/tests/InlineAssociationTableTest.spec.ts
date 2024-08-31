@@ -28,7 +28,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB1Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
@@ -36,7 +36,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰌷' }).nth(1).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB2Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
@@ -46,7 +46,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'like', option: 'like', value: transferAName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferAName }).click();
@@ -91,7 +91,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰌷' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB1Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
@@ -131,7 +131,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB3Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB3Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB3Name }).click();
@@ -157,7 +157,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB1Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
@@ -283,7 +283,7 @@ test.describe('Test the single association table component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'like', option: 'like', value: transferB2Name, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2Name, type: 'text' },
         ], true);
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();

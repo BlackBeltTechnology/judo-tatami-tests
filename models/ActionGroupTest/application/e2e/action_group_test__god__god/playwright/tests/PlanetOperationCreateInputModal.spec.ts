@@ -34,7 +34,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-         { attributeName: 'name', startOption: 'like', option: 'like', value: galaxyName, type: 'text' },
+         { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
     await page.getByText(galaxyName).click();
@@ -117,7 +117,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Sign', startOption: 'like', option: 'like', value: 'burning bush', type: 'text' },
+      { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
     ]);
     
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
@@ -201,7 +201,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await openClearAndApplyFilters(page, apiHelper, 1);
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'matches', value: galaxyName, type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
     ]);
 
     await page.getByLabel('Select all rows').check();
@@ -212,7 +212,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'like', option: 'matches', value: creatureName, type: 'text' },
+      { attributeName: 'name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
     ]);
 
     await page.getByLabel('Select all rows').check();

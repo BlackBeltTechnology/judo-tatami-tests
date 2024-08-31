@@ -20,7 +20,7 @@ test.describe('Test Florists operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'like', option: 'like', value: floristsName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: floristsName, type: 'text' },
             ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: floristsName }), /.*get$/);
