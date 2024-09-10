@@ -116,7 +116,7 @@ jobs:
           echo "${{ steps.version.outputs.version }}" > ./version.txt
 
       - name: ⬆️ Upload version
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         with:
           name: version
           path: version.txt
@@ -188,14 +188,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate ActionGroupTest project source codes
@@ -317,14 +317,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate ApplicationSelectionTest project source codes
@@ -446,14 +446,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate CardsAndLabelsTest project source codes
@@ -575,14 +575,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate CRUDActionsTest project source codes
@@ -704,14 +704,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate OperationParametersTest project source codes
@@ -833,14 +833,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate SimpleOrderManagement project source codes
@@ -962,14 +962,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate RelationTest project source codes
@@ -1091,14 +1091,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate DebateTest project source codes
@@ -1236,14 +1236,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Create aggregated karaf
