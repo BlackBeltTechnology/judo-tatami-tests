@@ -1243,7 +1243,7 @@ jobs:
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Create aggregated karaf
