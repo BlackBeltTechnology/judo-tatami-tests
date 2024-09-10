@@ -123,7 +123,7 @@ jobs:
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
       - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-{{ model.name }}-{{pathName actor.name}}

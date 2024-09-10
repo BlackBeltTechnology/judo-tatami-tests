@@ -119,7 +119,7 @@ jobs:
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
       - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-ActionGroupTest-action_group_test__god__god
@@ -232,7 +232,7 @@ jobs:
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
       - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
@@ -345,7 +345,7 @@ jobs:
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
       - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-OperationParametersTest-operation_parameters_test__actor
@@ -458,7 +458,7 @@ jobs:
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
       - name: ⬆️ Upload reports of RelationTest - relation_test__actor
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-RelationTest-relation_test__actor
@@ -571,7 +571,7 @@ jobs:
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
       - name: ⬆️ Upload reports of DebateTest - debate_test__actor
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         if: always()
         with:
           name: playwright-report-DebateTest-debate_test__actor
