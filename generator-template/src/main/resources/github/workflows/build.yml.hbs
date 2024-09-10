@@ -116,7 +116,7 @@ jobs:
           echo "{{ string '${'}}{{ string '{'}} steps.version.outputs.version {{ string '}'}}{{ string '}'}}" > ./version.txt
 
       - name: ⬆️ Upload version
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4.4.0
         with:
           name: version
           path: version.txt
@@ -189,14 +189,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Generate {{ model.name }} project source codes
@@ -330,14 +330,14 @@ jobs:
             ]
 
       - name: ⬇️ Download version
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v4.1.8
         with:
           name: version
 
       - name: 🔢 Load version number
         id: version
         run: |-
-          VERSION=$(cat ./version/version.txt)
+          VERSION=$(cat ./version.txt)
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: ⌛️ Create aggregated karaf

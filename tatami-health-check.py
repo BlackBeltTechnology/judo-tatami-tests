@@ -24,7 +24,7 @@ def load_yml(_filename="test-models.yaml"):
                 print(exc)
                 raise exc
     else:
-        raise SystemExit(f"filename have to be defined")
+        raise SystemExit(f"filename has to be defined")
 
 def model_names() :
     data = load_yml()
