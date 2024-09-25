@@ -38,29 +38,67 @@
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-psm-generator-maven-plugin</artifactId>
                 <version>${judo-meta-psm-version}</version>
-                <configuration>
-                    <psm>mvn:${project.groupId}:actiongrouptest-application-model:${project.version}!model/${model-name}-psm.model</psm>
-                    <destination>${basedir}/src/main/java</destination>
-                    <uris>
-                        <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-common:${judo-psm-generator-sdk-core-version}</uri>
-                        <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${judo-psm-generator-sdk-core-version}</uri>
-                    </uris>
-                    <type>psm-sdk-core</type>
-                    <templateParameters>
-                        <apiPrefix>${project.groupId}.actiongrouptest.api</apiPrefix>
-                        <operationPrefix>${project.groupId}.actiongrouptest.operation</operationPrefix>
-                        <osgiPrefix>${project.groupId}.actiongrouptest.osgi</osgiPrefix>
-                        <emptyCustomOperationOsgiPrefix>${project.groupId}.actiongrouptest.custom</emptyCustomOperationOsgiPrefix>
-                    </templateParameters>
-                </configuration>
                 <executions>
                     <execution>
-                        <id>execute-psm-sdk-generation</id>
+                        <id>execute-psm-app-generation</id>
                         <phase>generate-sources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
+                        <configuration>
+                            <psm>mvn:${project.groupId}:actiongrouptest-application-model:${project.version}!model/${model-name}-psm.model</psm>
+                            <destination>${basedir}/src/main/java</destination>
+                            <uris>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-common:${judo-psm-generator-sdk-core-version}</uri>
+                                <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${judo-psm-generator-sdk-core-version}</uri>
+                            </uris>
+                            <type>psm-sdk-core</type>
+                            <templateParameters>
+                                <apiPrefix>${project.groupId}.actiongrouptest.api</apiPrefix>
+                                <operationPrefix>${project.groupId}.actiongrouptest.operation</operationPrefix>
+                                <osgiPrefix>${project.groupId}.actiongrouptest.osgi</osgiPrefix>
+                                <emptyCustomOperationOsgiPrefix>${project.groupId}.actiongrouptest.custom</emptyCustomOperationOsgiPrefix>
+                            </templateParameters>
+                            <validateChecksum>${validateChecksum}</validateChecksum>
+                        </configuration>
                     </execution>
+
+                    <execution>
+                        <id>synchronize-psm-app-gitignore</id>
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>synchronizeGitignore</goal>
+                        </goals>
+                        <configuration>
+                            <psm>mvn:${project.groupId}:actiongrouptest-application-model:${project.version}!model/${model-name}-psm.model</psm>
+                            <destination>${basedir}/src/main/java</destination>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>reset-psm-app-checksums</id>
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>resetChecksum</goal>
+                        </goals>
+                        <configuration>
+                            <psm>mvn:${project.groupId}:actiongrouptest-application-model:${project.version}!model/${model-name}-psm.model</psm>
+                            <destination>${basedir}/src/main/java</destination>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>generate-psm-app-checksum</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>checksum</goal>
+                        </goals>
+                        <configuration>
+                            <psm>mvn:${project.groupId}:actiongrouptest-application-model:${project.version}!model/${model-name}-psm.model</psm>
+                            <destination>${basedir}/src/main/java</destination>
+                        </configuration>
+                    </execution>
+
                 </executions>
             </plugin>
 

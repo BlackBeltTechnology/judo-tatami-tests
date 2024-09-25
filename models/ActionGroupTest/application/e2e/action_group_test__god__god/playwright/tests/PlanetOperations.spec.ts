@@ -103,7 +103,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: '󰼱 Destroy Life' }).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
-          await expect(page.getByRole('button', { name: '󰅂 createCreature' })).toBeDisabled();
+          await expect(page.getByRole('button', { name: '󰅂 createCreature' })).toBeHidden();
           await expect(page.getByRole('button', { name: '󰖚 Play God 󰅀' })).toBeDisabled();
 
     });
