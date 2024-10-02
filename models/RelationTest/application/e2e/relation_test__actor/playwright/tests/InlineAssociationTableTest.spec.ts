@@ -49,7 +49,7 @@ test.describe('Test the single association table component', () => {
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
         ], true);
 
-        await page.getByRole('gridcell', { name: transferAName }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
     };
 
     test('Test Single Optional Association/Association Table Component (TransferB)', async ({ page }) => {
