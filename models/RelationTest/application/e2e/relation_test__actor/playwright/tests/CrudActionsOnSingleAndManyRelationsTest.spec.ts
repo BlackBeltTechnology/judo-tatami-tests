@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from './utils';
-import { pseudoRandomBytes } from 'crypto';
+
 
 test.describe('Test CRUD actions on single and many relations', () => {
     const tableHelper: TableHelper = new TableHelper();
