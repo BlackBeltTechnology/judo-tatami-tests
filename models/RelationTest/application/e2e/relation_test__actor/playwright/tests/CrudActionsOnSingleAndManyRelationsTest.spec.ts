@@ -48,6 +48,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰌷' }), /.*range$/);
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: 'Giga C', type: 'text' },
+        ], true);
         await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await page.waitForTimeout(300);
@@ -203,6 +206,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
+
         await page.getByRole('row', { name: 'Select row Giga C' }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
