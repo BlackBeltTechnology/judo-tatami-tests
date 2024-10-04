@@ -484,7 +484,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferE1Name);
         await expect(compontenLocator).toContainText(transferE2Name);
         await expect(derivedCompontenLocator).toContainText(transferE1Name);
@@ -497,7 +497,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferE1Name);
         await expect(compontenLocator).toContainText(transferE2Name);
         await expect(compontenLocator).toContainText(transferE3Name);
@@ -593,7 +593,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferC1Name);
         await expect(compontenLocator).toContainText(transferC2Name);
         await expect(derivedCompontenLocator).toContainText(transferC1Name);
@@ -603,7 +603,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferC1Name);
         await expect(compontenLocator).toContainText(transferC2Name);
         await expect(compontenLocator).toContainText(transferC3Name);
@@ -688,7 +688,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferB1Name);
         await expect(compontenLocator).toContainText(transferB2Name);
         await expect(derivedCompontenLocator).toContainText(transferB1Name);
@@ -701,7 +701,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        // // check
+        // check
         await expect(compontenLocator).toContainText(transferB1Name);
         await expect(compontenLocator).toContainText(transferB2Name);
         await expect(compontenLocator).toContainText(transferB3Name);
