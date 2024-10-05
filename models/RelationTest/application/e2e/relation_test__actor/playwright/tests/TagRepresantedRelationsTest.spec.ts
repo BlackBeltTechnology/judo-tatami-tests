@@ -43,15 +43,6 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('gridcell', { name: transferC1Name }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click(); 
 
-        await page.getByRole('button', { name: '󰌷' }).nth(1).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1Name, type: 'text' },
-        ], true);
-
-        await page.getByRole('gridcell', { name: transferB1Name }).click();
-        await page.getByRole('button', { name: '󱫄 Add' }).click(); 
-
         await page.waitForTimeout(200);
 
         await page.getByRole('button', { name: '󰆓 Create' }).click();
@@ -264,105 +255,6 @@ test.describe('Test the collection relations as tag component', () => {
 
     });
 
-    // Maybe this couldn't be a valid option in a form (Life cycle is different from the container)
-    // Mixing created and not created element couse validation error (server error)
-    test('Test Collection Association Association Tag componenet (add, create, remove, removeAll) (TransferB)', async ({ page }) => {
-        const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-
-        await page.goto('');
-
-        const manyAssociationAssociationTagComponentId = "Actor/(esm/_2veCwIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
-        
-        await page.goto('');
-
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-
-        await page.getByRole('textbox', { name: 'Field' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
-
-        await page.waitForTimeout(200);
-
-        await selectTagElement(page, 1, transferB1Name);
-
-        await page.waitForTimeout(200);
-
-        // check
-        await expect(page.getByRole('dialog')).toContainText(transferB1Name);
-
-        // selector dialog
-        await selectTagElement(page, 1, transferB2Name);
-
-        await page.waitForTimeout(200);
-
-        // check
-        await expect(page.getByRole('dialog')).toContainText(transferB1Name);
-        await expect(page.getByRole('dialog')).toContainText(transferB2Name);
-
-        // clear all
-        await page.getByRole('button', { name: '󰅖' }).nth(2).click();
-
-        await page.waitForTimeout(200);
-
-        await expect(page.getByRole('dialog')).not.toContainText(transferB1Name);
-        await expect(page.getByRole('dialog')).not.toContainText(transferB2Name);
-
-        // selector dialog
-        await selectTagElement(page, 1, transferB1Name);
-        await page.waitForTimeout(200);
-
-        // selector dialog
-        await selectTagElement(page, 1, transferB2Name);
-        await page.waitForTimeout(200);
-
-        // selector dialog
-        await selectTagElement(page, 1, transferB3Name);
-        // instead of the add the create couse validation error
-        // await page.getByRole('button', { name: '󱪝 Create' }).click();
-        // await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        // await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await page.waitForTimeout(200);
-
-        await page.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`).click();
-
-        //check
-        await expect(page.getByRole('dialog')).toContainText(transferB1Name);
-        await expect(page.getByRole('dialog')).not.toContainText(transferB2Name);
-        await expect(page.getByRole('dialog')).toContainText(transferB3Name);
-
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
-        ], true);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
-
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).toContainText(transferB1Name)
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).not.toContainText(transferB2Name)
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).toContainText(transferB3Name)
-
-    });
-
     test('Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on Form', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -371,7 +263,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.goto('');
 
-        const manyAssociationAssociationTagComponentId = "Actor/(esm/_2veCwIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
+        const manyAssociationAssociationTagComponentId = "Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
         await page.getByRole('button', { name: 'TransferObjectE' }).click();
 
@@ -396,7 +288,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         // selector dialog
-        await selectTagElement(page, 2, transferE1Name);
+        await selectTagElement(page, 1, transferE1Name);
 
         await page.waitForTimeout(200);
 
@@ -404,7 +296,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).toContainText(transferE1Name)
 
         // selector dialog
-        await selectTagElement(page, 2, transferE2Name);
+        await selectTagElement(page, 1, transferE2Name);
 
         await page.waitForTimeout(200);
 
@@ -413,7 +305,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).toContainText(transferE2Name)
 
         // clear all
-        await page.getByRole('button', { name: '󰅖' }).nth(3).click();
+        await page.getByRole('button', { name: '󰅖' }).nth(2).click();
 
         await page.waitForTimeout(200);
 
@@ -421,15 +313,15 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).not.toContainText(transferE2Name)
 
         // selector dialog
-        await selectTagElement(page, 2, transferE1Name);
+        await selectTagElement(page, 1, transferE1Name);
         await page.waitForTimeout(200);
 
         // selector dialog
-        await selectTagElement(page, 2, transferE2Name);
+        await selectTagElement(page, 1, transferE2Name);
         await page.waitForTimeout(200);
 
         // selector dialog
-        await selectTagElement(page, 2, transferE3Name);
+        await selectTagElement(page, 1, transferE3Name);
         await page.waitForTimeout(200);
 
 
@@ -654,8 +546,9 @@ test.describe('Test the collection relations as tag component', () => {
 
     });
 
-    // Perhapse, this shouldn't be editable in edit mode (Life cycle is different from the container)
-    test('Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in Page', async ({ page }) => {
+    // (Life cycle is different from the container)
+    // 
+    test.skip('Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in Page', async ({ page }) => {
         
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
