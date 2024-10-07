@@ -6,7 +6,7 @@
     <semanticResources>target/classes/model/RelationTest.model</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_AON7gM7uEe27c5LD4UmIwA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AOclAs7uEe27c5LD4UmIwA" name="Model Tree" repPath="#_AOav0M7uEe27c5LD4UmIwA" changeId="1728301259275">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_AOclAs7uEe27c5LD4UmIwA" name="Model Tree" repPath="#_AOav0M7uEe27c5LD4UmIwA" changeId="1728325899901">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']"/>
         <target xmi:type="namespace:Model" href="model/RelationTest.model#_ANossM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
@@ -345,7 +345,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/RelationTest.model#_DMs-QISTEe-3StqmnLiKDQ"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_S_Uo0ISbEe-FwPSSWSnNlQ" name="Inline Edit Collection Relations" repPath="#_S_TasISbEe-FwPSSWSnNlQ" changeId="1728305324957">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_S_Uo0ISbEe-FwPSSWSnNlQ" name="Inline Edit Collection Relations" repPath="#_S_TasISbEe-FwPSSWSnNlQ" changeId="1728325899901">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/RelationTest.model#_ANossM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
@@ -895,7 +895,7 @@
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ifhAWoSbEe-FwPSSWSnNlQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png"/>
           <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='ModelTree']/@subItemMappings[name='ModelTree%3A%3AModel']/@subItemMappings[name='ModelTree%3A%3AClass']/@subItemMappings[name='ModelTree%3A%3AAttribute']"/>
         </ownedTreeItems>
-        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ifhAXISbEe-FwPSSWSnNlQ" name="timeStamp : Timestamp = `2024-11-03T13:31:00`">
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_ifhAXISbEe-FwPSSWSnNlQ" name="timestampAttr : Timestamp = `2024-11-03T13:31:00`">
           <target xmi:type="structure:DataMember" href="model/RelationTest.model#_ifaSkISbEe-FwPSSWSnNlQ"/>
           <semanticElements xmi:type="structure:DataMember" href="model/RelationTest.model#_ifaSkISbEe-FwPSSWSnNlQ"/>
           <ownedStyle xmi:type="tree:TreeItemStyle" uid="_ifhAXYSbEe-FwPSSWSnNlQ" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png">
@@ -9001,7 +9001,7 @@
           </ownedStyle>
           <actualMapping xmi:type="description_3:NodeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='ServiceLayer']/@containerMappings[name='TransferObjectType']/@subContainerMappings[name='TransferAttributeCompartment']/@subNodeMappings[name='TransferAttribute']"/>
         </ownedElements>
-        <ownedElements xmi:type="diagram:DNodeListElement" uid="_ifi1d4SbEe-FwPSSWSnNlQ" name="timeStamp : Timestamp = `2024-11-03T13:31:00`" tooltipText=" &#xA; Name: timeStamp &#xA; Type: RelationTest::types::Timestamp &#xA; Default value: `2024-11-03T13:31:00` &#xA; Required: true &#xA; Read-only: false &#xA; Identifier: false &#xA;">
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_ifi1d4SbEe-FwPSSWSnNlQ" name="timestampAttr : Timestamp = `2024-11-03T13:31:00`" tooltipText=" &#xA; Name: timestampAttr &#xA; Type: RelationTest::types::Timestamp &#xA; Default value: `2024-11-03T13:31:00` &#xA; Required: true &#xA; Read-only: false &#xA; Identifier: false &#xA;">
           <target xmi:type="structure:DataMember" href="model/RelationTest.model#_ifaSkISbEe-FwPSSWSnNlQ"/>
           <semanticElements xmi:type="structure:DataMember" href="model/RelationTest.model#_ifaSkISbEe-FwPSSWSnNlQ"/>
           <ownedStyle xmi:type="diagram:Square" uid="_ifi1eISbEe-FwPSSWSnNlQ" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/attribute.png" labelAlignment="LEFT" description="_ifiOZ4SbEe-FwPSSWSnNlQ" labelPosition="node">

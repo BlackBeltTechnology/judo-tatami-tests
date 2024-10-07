@@ -683,7 +683,7 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_ifXPQISbEe-FwPSSWSnNlQ" name="stringAttr" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="&quot;Hello&quot;" binding="_7ljfUISVEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_ifYdYISbEe-FwPSSWSnNlQ"/>
     </attributes>
-    <attributes xsi:type="structure:DataMember" xmi:id="_ifaSkISbEe-FwPSSWSnNlQ" name="timeStamp" dataType="_ANosuc7uEe27c5LD4UmIwA" required="true" defaultExpression="`2024-11-03T13:31:00`" binding="_MvCv0ISWEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="MAPPED">
+    <attributes xsi:type="structure:DataMember" xmi:id="_ifaSkISbEe-FwPSSWSnNlQ" name="timestampAttr" dataType="_ANosuc7uEe27c5LD4UmIwA" required="true" defaultExpression="`2024-11-03T13:31:00`" binding="_MvCv0ISWEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_ifcHwISbEe-FwPSSWSnNlQ"/>
     </attributes>
     <mapping xmi:id="_g0u5cISbEe-FwPSSWSnNlQ" target="_-VqW0ISSEe-3StqmnLiKDQ"/>
@@ -703,7 +703,7 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_1_DiIISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1_F-YISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1_JBsISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-      <columns xsi:type="ui:DataColumn" xmi:id="_1_Ld8ISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_1_Ld8ISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
     </table>
     <view xmi:id="_Tz-_8ISbEe-FwPSSWSnNlQ" name="TransferObjectH_View_Edit" label="TransferObjectH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:DataField" xmi:id="_1-5KEISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
@@ -741,7 +741,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BAuYISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BB8gISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BCjkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_3BDKoISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_3BDKoISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_3BLGcISbEe-FwPSSWSnNlQ" name="manyAggregationComposition" label="ManyAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_qFX-YISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_3BMUkISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -750,7 +750,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BOJwISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BOw0ISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BP-8ISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_3BQmAISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_3BQmAISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_eMpAYIScEe-FwPSSWSnNlQ" name="manyDerivedAggregationAssociation" label="ManyDerivedAggregationAssociation" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_LPW3AIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_eMt44IScEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -759,7 +759,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_eMwVIIScEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eMw8MIScEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eMyKUIScEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_eMzYcIScEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_eMzYcIScEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_eM6tMIScEe-FwPSSWSnNlQ" name="manyDerivedAggregationComposition" label="ManyDerivedAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Ul5voIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_eM77UIScEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -768,7 +768,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_eM-XkIScEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM--oIScEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM_lsIScEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_eNAMwIScEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_eNAMwIScEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
     </form>
     <table xmi:id="_VXrnUISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Table" label="InlineEditTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
@@ -783,7 +783,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRLhIISdEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMIMISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMvQISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_tRNWUISdEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_tRNWUISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_tRN9YISdEe-FwPSSWSnNlQ" name="manyDerivedAggregationAssociation" label="ManyDerivedAggregationAssociation" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_LPW3AIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_tRPLgISdEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -792,7 +792,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRRAsISdEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRRnwISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRSO0ISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_tRS14ISdEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_tRS14ISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_3BEYwISbEe-FwPSSWSnNlQ" name="manyAggregationComposition" label="ManyAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_qFX-YISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_3BFm4ISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -801,7 +801,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BIDIISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BIqMISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BJRQISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_3BKfYISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_3BKfYISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_eMz_gIScEe-FwPSSWSnNlQ" name="manyDerivedAggregationComposition" label="ManyDerivedAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Ul5voIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_eM1NoIScEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -810,7 +810,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_eM3p4IScEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM4Q8IScEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM5fEIScEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
-        <columns xsi:type="ui:DataColumn" xmi:id="_eM6GIIScEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_eM6GIIScEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       </components>
     </view>
   </elements>
