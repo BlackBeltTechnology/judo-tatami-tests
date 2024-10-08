@@ -1,8 +1,8 @@
 import { test, expect, type Page, Locator } from '@playwright/test';
 
 export class TableHelper {
-    getRow(page: Page, nth: number) {
-        return page.getByRole('row').nth(nth);
+    getRow(locator: Page | Locator, nth: number) {
+        return locator.getByRole('row').nth(nth);
     }
 
     getRows(page: Page) {
@@ -11,6 +11,10 @@ export class TableHelper {
 
     getCell(locator: Locator, cellName: string) {
         return locator.locator(` > div[data-field="${cellName}"]`);
+    }
+
+    getCellInput(locator: Locator, cellName: string) {
+        return locator.locator(` > div[data-field="${cellName}"] div input`);
     }
 
     getSortButton(page: Page, cellName: string) {
