@@ -50,6 +50,8 @@ test.describe('Test the single association table component', () => {
         ], true);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
+
+        await page.waitForTimeout(200);
     };
 
     test('Test Single Optional Association/Association Table Component (TransferB)', async ({ page }) => {
@@ -274,6 +276,8 @@ test.describe('Test the single association table component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*~get$/);
+
+        await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }).nth(1), /.*~get$/);
         await expect(page.getByLabel('Field')).toHaveValue(transferB3Name);
