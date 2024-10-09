@@ -127,7 +127,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
 
-        await page.getByRole('gridcell', { name: transferAName }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*get$/);
 
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
