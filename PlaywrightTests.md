@@ -7,7 +7,7 @@
 * Test operation faults
 ### The Galaxies Access Table Page loads, filters, and sorts data
 * Loads data on Acces Table
-* String filters (eq, neq, Like, Matches) on Galaxies Access Table Page
+* String filters (eq, neq, like, matches) on Galaxies Access Table Page
 * Number filters (eq, lt, gt, le, ge) on Galaxies Access Table Page
 * Sort on Galaxies Access Table Page
 ### Galaxies Access Create Modal
