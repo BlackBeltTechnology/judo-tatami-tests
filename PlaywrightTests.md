@@ -79,6 +79,22 @@
 * Check values of Single Relations
 * Test Single aggregation/Association
 * Test Single Aggregation/Composition
+### Test the collection relations as tag component
+* Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)
+* Test Collection Aggregation Association Tag componenet (add, remove, removeAll) (TransferC)
+* Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on Form
+* Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) (TransferE) in Page (skipped)
+* Test Collection Aggregation Association Tag componenet (create, remove, removeAll) (TransferC) in Page
+* Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in Page (skipped)
+* Test Collection Trasient Tag componenet (add, remove, removeAll) (TransferE) in Page (skipped)
+### Test the inline edit feature in aggregation table component
+* Default values are presented in inline create on Form Page (Aggregation Association)
+* Default values are presented in inline create on Form Page (Aggregation Composition)
+* Default values are represented in inline create on View Page (Aggregation Composition)
+* Inline create validate the values on View Page (Aggregation Composition) (skipped)
+* Change values in inline edit on View Page (Aggregation Composition)
+* Aggregation Composition multi line edit in View Page
+* Multi line edit on View Page
 ### Test the single association table component
 * Test Single Optional Association/Association Table Component (TransferB)
 * Test Single Required Association/Association Table Component (TransferB)
@@ -100,7 +116,7 @@
 ### Test CRUD actions on single relations
 * Check values
 * Test Update on Derived Derived/Aggregation (RedLid)
-* Test Update on Derived Derived/Association (RedLid)
+* Test Update on Derived Derived/Association (RedLining)
 * Test Update on Derived Composition/Aggregation (Lining)
 * Test Update on Derived Association/Aggregation (Lid)
 ### Test Florists row operations
