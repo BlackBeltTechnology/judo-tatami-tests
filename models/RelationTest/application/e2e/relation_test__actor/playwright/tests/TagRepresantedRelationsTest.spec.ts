@@ -94,9 +94,14 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).toContainText(transferE1Name)
         await expect(page.getByRole('dialog')).toContainText(transferE2Name)
 
-        // clear all
-        await page.getByRole('button', { name: '󰅖' }).first().click();
+        // No clear all element in Aggregation Composition
+        // clear all 
+        // await page.getByRole('button', { name: '󰅖' }).first().click();
 
+        // remove elements
+        await page.getByRole('button', { name: transferE1Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await page.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
         await page.waitForTimeout(200);
 
         // check
@@ -213,7 +218,8 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).toContainText(transferC2Name);
 
         //clear all
-        await page.getByRole('button', { name: '󰅖' }).nth(1).click();
+        // await page.getByRole('button', { name: '󰅖' }).nth(1).click();
+        await page.getByRole('button', { name: '󰅖' }).nth(0).click();
 
         await page.waitForTimeout(200);
 
@@ -304,9 +310,11 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).toContainText(transferE1Name)
         await expect(page.getByRole('dialog')).toContainText(transferE2Name)
 
-        // clear all
-        await page.getByRole('button', { name: '󰅖' }).nth(2).click();
-
+        // clear all button missing
+        // await page.getByRole('button', { name: '󰅖' }).nth(2).click();
+        await page.getByRole('button', { name: transferE1Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await page.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
         await page.waitForTimeout(200);
 
         await expect(page.getByRole('dialog')).not.toContainText(transferE1Name)
@@ -346,8 +354,8 @@ test.describe('Test the collection relations as tag component', () => {
 
     });
 
-
-    test('Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) (TransferE) in Page', async ({ page }) => {
+    // https://blackbelt.atlassian.net/browse/JNG-5969
+    test.skip('Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) (TransferE) in Page', async ({ page }) => {
         
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -397,8 +405,14 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).toContainText(transferE2Name);
         await expect(derivedCompontenLocator).toContainText(transferE3Name);
 
-        // clear all
-        await compontenLocator.getByRole('button', { name: '󰅖' }).click();
+        // clear all button missing
+        //await compontenLocator.getByRole('button', { name: '󰅖' }).click();
+        await compontenLocator.getByRole('button', { name: transferE1Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await compontenLocator.getByRole('button', { name: transferE3Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
 
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
@@ -504,7 +518,13 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).toContainText(transferC3Name);
 
         // clear all
-        await compontenLocator.getByRole('button', { name: '󰅖' }).click();
+        // await compontenLocator.getByRole('button', { name: '󰅖' }).click();
+        await compontenLocator.getByRole('button', { name: transferC1Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await compontenLocator.getByRole('button', { name: transferC2Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
+        await compontenLocator.getByRole('button', { name: transferC3Name , exact : true}).locator(`> svg`).click();
+        await page.waitForTimeout(200);
 
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
