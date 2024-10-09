@@ -66,7 +66,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         // await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         // await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
     });
 
@@ -111,7 +111,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         // await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         // await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
     });
 
@@ -135,7 +135,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -186,7 +186,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -271,7 +271,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -332,7 +332,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -397,7 +397,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },

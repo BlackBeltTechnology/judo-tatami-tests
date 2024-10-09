@@ -28,7 +28,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         // await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "discovered")).toBeEmpty(); // if a table has many columns the last ones not rendered.
     });
     
-    test('String filters (eq, neq, Like, Matches) on Galaxies Access Table Page', async ({ page }) => {
+    test('String filters (eq, neq, like, matches) on Galaxies Access Table Page', async ({ page }) => {
         const galaxyName = 'Aris';
 
         await page.goto('');
