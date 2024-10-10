@@ -8,15 +8,9 @@ test.describe('Test the collection relations as tag component', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    const prepareOwner = async (page: Page, transferAName: string, transferB1Name: string, transferC1Name: string,  transferE1Name: string) => {
+    const prepareOwner = async (page: Page, transferAName: string, transferC1Name: string,  transferE1Name: string) => {
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
-
         await page.getByRole('button', { name: 'TransferObjectC' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -366,7 +360,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.goto('');
 
-        await prepareOwner(page, transferAName, transferB1Name, transferC1Name, transferE1Name);
+        await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
         const manyAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_2vNkEIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
@@ -483,7 +477,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC3Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await prepareOwner(page, transferAName, transferB1Name, transferC1Name, transferE1Name);
+        await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
         const manyAggregationAssociationTagComponentId = '[id="Actor/(esm/_2vWG8IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationAssociationTagComponentId).first();
@@ -566,13 +560,99 @@ test.describe('Test the collection relations as tag component', () => {
 
     });
 
-    // (Life cycle is different from the container)
-    // 
-    test.skip('Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in Page', async ({ page }) => {
+    
+    // Association Tag components
+    test('Test Collection Association Composition Tag componenet (create, remove, removeAll) (TransferE) in Page', async ({ page }) => {
         
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferE4Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await page.goto('');
+
+        await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
+
+        const manyAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_2vB94IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
+        const compontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
+
+        const manyDerivedAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_I-e7cIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
+        const derivedCompontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
+
+        // create
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+
+        // check
+        await expect(compontenLocator).toContainText(transferE2Name);
+        await expect(derivedCompontenLocator).toContainText(transferE2Name);
+
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+
+        // check
+        await expect(compontenLocator).toContainText(transferE2Name);
+        await expect(compontenLocator).toContainText(transferE3Name);
+        await expect(derivedCompontenLocator).toContainText(transferE2Name);
+        await expect(derivedCompontenLocator).toContainText(transferE3Name);
+
+        // clear all button missing
+        //await compontenLocator.getByRole('button', { name: '󰅖' }).click();
+
+        await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+
+        await compontenLocator.getByRole('button', { name: transferE3Name , exact : true}).locator(`> svg`).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+
+        // check
+        await expect(compontenLocator).not.toContainText(transferE2Name);
+        await expect(compontenLocator).not.toContainText(transferE3Name);
+        await expect(derivedCompontenLocator).not.toContainText(transferE2Name);
+        await expect(derivedCompontenLocator).not.toContainText(transferE3Name);
+
+        // create
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+
+        // create
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferE4Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
+
+        await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+
+        await page.waitForTimeout(200);
+
+        // check
+        await expect(compontenLocator).not.toContainText(transferE2Name);
+        await expect(compontenLocator).toContainText(transferE3Name);
+        await expect(compontenLocator).toContainText(transferE4Name);
+        await expect(derivedCompontenLocator).not.toContainText(transferE2Name);
+        await expect(derivedCompontenLocator).toContainText(transferE3Name);
+        await expect(derivedCompontenLocator).toContainText(transferE4Name);
+
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferE3Name , exact : true}), /.*get$/);
+
+        await expect(page.getByRole('main')).toContainText(transferE3Name);
+
+    });
+
+    test('Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in View Page', async ({ page }) => {
+        
+        const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferC1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -582,37 +662,36 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('button', { name: 'TransferObjectB' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await prepareOwner(page, transferAName, transferB1Name, transferC1Name, transferE1Name);
+        await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
-        const manyAssociationAssociationTagComponentId = '[id="Actor/(esm/_2veCwIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
+        const manyAssociationAssociationTagComponentId = '[id="Actor/(esm/_XlpxEIYXEe-coskv_PjoTA)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAssociationAssociationTagComponentId).first();
         const componteInputLocator = page.locator('.MuiInputBase-root > ' + manyAssociationAssociationTagComponentId).first();
 
         const manyDerivedAssociationAssociationTagComponentId = '[id="Actor/(esm/_I-MnkIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
         const derivedCompontenLocator = page.locator(manyDerivedAssociationAssociationTagComponentId).first();
 
-        await expect(compontenLocator).toContainText(transferB1Name);
+        // await expect(compontenLocator).toContainText(transferB1Name);
 
-        await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferB2Name)])
-        await page.getByRole('option', { name: transferB2Name }).click();
+        await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferB1Name)])
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: transferB1Name }), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferB1Name);
-        await expect(compontenLocator).toContainText(transferB2Name);
         await expect(derivedCompontenLocator).toContainText(transferB1Name);
-        await expect(derivedCompontenLocator).toContainText(transferB2Name);
 
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+
+        await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferB1Name);
@@ -622,10 +701,8 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).toContainText(transferB2Name);
         await expect(derivedCompontenLocator).toContainText(transferB3Name);
 
-        await compontenLocator.getByRole('button', { name: '󰅖' }).click();
-
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        // cleare all        
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: '󰅖' }), /.*get$/); 
 
         // check
         await expect(compontenLocator).not.toContainText(transferB1Name);
@@ -647,8 +724,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
 
         // //check
         await expect(compontenLocator).toContainText(transferB1Name);
@@ -663,6 +739,8 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('main')).toContainText(transferB1Name);
 
     });
+
+
 
     // https://blackbelt.atlassian.net/browse/JNG-5722
     test.skip('Test Collection Trasient Tag componenet (add, remove, removeAll) (TransferE) in Page', async ({ page }) => {
