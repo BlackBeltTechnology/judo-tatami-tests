@@ -29,6 +29,7 @@ export default defineConfig({
     projects: [
         {
             name: 'chromium',
+            timezoneId: 'Europe/Budapest',
             timeout : 90000,
             use: {
                 ...devices['Desktop Chrome'],
