@@ -85,7 +85,8 @@
 * Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on Form
 * Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) (TransferE) in Page (skipped)
 * Test Collection Aggregation Association Tag componenet (create, remove, removeAll) (TransferC) in Page
-* Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in Page (skipped)
+* Test Collection Association Composition Tag componenet (create, remove, removeAll) (TransferE) in Page
+* Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in View Page
 * Test Collection Trasient Tag componenet (add, remove, removeAll) (TransferE) in Page (skipped)
 ### Test the inline edit feature in aggregation table component
 * Default values are presented in inline create on Form Page (Aggregation Association)
