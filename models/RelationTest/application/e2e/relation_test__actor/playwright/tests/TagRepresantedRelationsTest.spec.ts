@@ -48,6 +48,7 @@ test.describe('Test the collection relations as tag component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
     };
 
+    // https://blackbelt.atlassian.net/browse/JNG-5973
 
     test('Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -604,7 +605,9 @@ test.describe('Test the collection relations as tag component', () => {
         //await compontenLocator.getByRole('button', { name: '󰅖' }).click();
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+
+        // https://blackbelt.atlassian.net/browse/JNG-5975
+        // await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
 
         await compontenLocator.getByRole('button', { name: transferE3Name , exact : true}).locator(`> svg`).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
@@ -630,6 +633,7 @@ test.describe('Test the collection relations as tag component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/);
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
+        // https://blackbelt.atlassian.net/browse/JNG-5975
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
 
         await page.waitForTimeout(200);
@@ -724,6 +728,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`).click();
+        // https://blackbelt.atlassian.net/browse/JNG-5974
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
 
         // //check
