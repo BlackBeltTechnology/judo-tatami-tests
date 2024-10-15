@@ -80,14 +80,14 @@
 * Test Single aggregation/Association
 * Test Single Aggregation/Composition
 ### Test the collection relations as tag component
-* Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)
+* Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE) (skipped)
 * Test Collection Aggregation Association Tag componenet (add, remove, removeAll) (TransferC)
 * Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on Form
 * Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) (TransferE) in Page (skipped)
 * Test Collection Aggregation Association Tag componenet (create, remove, removeAll) (TransferC) in Page
+* Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on View Page
 * Test Collection Association Composition Tag componenet (create, remove, removeAll) (TransferE) in Page
 * Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in View Page
-* Test Collection Trasient Tag componenet (add, remove, removeAll) (TransferE) in Page (skipped)
 ### Test the inline edit feature in aggregation table component
 * Default values are presented in inline create on Form Page (Aggregation Association)
 * Default values are presented in inline create on Form Page (Aggregation Composition)
