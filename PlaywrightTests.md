@@ -91,8 +91,10 @@
 ### Test the inline edit feature in aggregation table component
 * Default values are presented in inline create on Form Page (Aggregation Association)
 * Default values are presented in inline create on Form Page (Aggregation Composition)
+* Modify and save an inline element on Form (Aggregation Compostion) (skipped)
+* Modify and save an inline element on Form (Aggregation Association) (skipped)
 * Default values are represented in inline create on View Page (Aggregation Composition)
-* Inline create validate the values on View Page (Aggregation Composition) (skipped)
+* Inline create validate the values on View Page (Aggregation Composition)
 * Change values in inline edit on View Page (Aggregation Composition)
 * Aggregation Composition multi line edit in View Page
 * Multi line edit on View Page
