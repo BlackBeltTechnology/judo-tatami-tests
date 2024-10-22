@@ -52,19 +52,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        // JNG-5962
-        // save not work
-        // await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        // page.waitForTimeout(200);
+        page.waitForTimeout(200);
 
-        // await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
-        // await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
-        // await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
-        // await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
-        // await expect(getGridCell(compontenLocator, 1, "intAttr")).toContainText('1');
-        // await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
-        // await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
+        await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
+        await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
+        await expect(getGridCell(compontenLocator, 1, "intAttr")).toContainText('1');
+        await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
+        await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
@@ -97,28 +95,177 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        // JNG-5962
-        // save not work
-        // await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        // page.waitForTimeout(200);
+        page.waitForTimeout(200);
 
-        // await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
-        // await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
-        // await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
-        // await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
-        // await expect(getGridCell(compontenLocator, 1, "intAttr")).toContainText('1');
-        // await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
-        // await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
+        await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
+        await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
+        await expect(getGridCell(compontenLocator, 1, "intAttr")).toContainText('1');
+        await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
+        await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
     });
 
+    // Modify and save an inline element on Form (Aggregation Compostion)
+    // https://blackbelt.atlassian.net/browse/JNG-5981
+    test.skip('Modify and save an inline element on Form (Aggregation Compostion)', async ({ page }) => {
+        const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await page.setViewportSize({width: 1920, height: 1080});
+
+        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BLGcISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
+        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+
+        await page.goto('');
+
+        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+
+        await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
+                
+        // check values
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
+        await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
+        await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
+        await expect(getGridCellInput(compontenLocator, 1, "intAttr")).toHaveValue('1');
+        await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
+        await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
+
+        await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
+
+        await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
+                
+        // check values
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
+        await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
+        await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
+        await expect(getGridCellInput(compontenLocator, 1, "intAttr")).toHaveValue('1');
+        await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
+        await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
+
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
+        page.waitForTimeout(200);
+
+        await compontenLocator.getByLabel('Edit').nth(1).click();
+        page.waitForTimeout(200);
+
+        await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
+        await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
+        await getGridCellInput(compontenLocator, 2, "emailAttr").fill('judo@esm2.com');
+        await getGridCellInput(compontenLocator, 2, "intAttr").fill('12');
+        await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
+        await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
+
+        await page.getByLabel('Undo / Cancel').click();
+        page.waitForTimeout(200);
+
+        // the undone row is not visible but presented in the data
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('11/04/2024');
+        await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.1');
+        await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@esm.com');
+        await expect(getGridCell(compontenLocator, 2, "intAttr")).toContainText('1');
+        await expect(getGridCell(compontenLocator, 2, "stringAttr")).toContainText('Hello');
+        await expect(getGridCell(compontenLocator, 2, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+
+
+    });    
+
     // Modify and save an inline element on Form (Aggregation Association)
+    // https://blackbelt.atlassian.net/browse/JNG-5981
+    test.skip('Modify and save an inline element on Form (Aggregation Association)', async ({ page }) => {
+        const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-    // Modify and save an inline element on Form (Aggregation Composition)
+        await page.setViewportSize({width: 1920, height: 1080});
 
+        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3A8c8ISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
+        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+
+        await page.goto('');
+
+        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+
+        await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
+                
+        // check values
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
+        await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
+        await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
+        await expect(getGridCellInput(compontenLocator, 1, "intAttr")).toHaveValue('1');
+        await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
+        await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
+
+        await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
+
+        await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
+                
+        // check values
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
+        await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
+        await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
+        await expect(getGridCellInput(compontenLocator, 1, "intAttr")).toHaveValue('1');
+        await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
+        await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
+
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
+        page.waitForTimeout(200);
+
+        await compontenLocator.getByLabel('Edit').nth(1).click();
+        page.waitForTimeout(200);
+
+        await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
+        await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
+        await getGridCellInput(compontenLocator, 2, "emailAttr").fill('judo@esm2.com');
+        await getGridCellInput(compontenLocator, 2, "intAttr").fill('12');
+        await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
+        await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
+
+        await page.getByLabel('Undo / Cancel').click();
+        page.waitForTimeout(200);
+
+        // the undone row is not visible but presented in the data
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('11/04/2024');
+        await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.1');
+        await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@esm.com');
+        await expect(getGridCell(compontenLocator, 2, "intAttr")).toContainText('1');
+        await expect(getGridCell(compontenLocator, 2, "stringAttr")).toContainText('Hello');
+        await expect(getGridCell(compontenLocator, 2, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+
+
+    });    
     
     // TESTS ON PAGE
     test('Default values are represented in inline create on View Page (Aggregation Composition)', async ({ page }) => {
@@ -143,7 +290,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
         await page.waitForTimeout(200);
 
         // check values
@@ -155,7 +302,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -171,8 +318,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
     });
 
-    // JNG-5962
-    test.skip('Inline create validate the values on View Page (Aggregation Composition)', async ({ page }) => {
+    test('Inline create validate the values on View Page (Aggregation Composition)', async ({ page }) => {
         const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.setViewportSize({width: 1920, height: 1080});
@@ -194,7 +340,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -207,41 +353,34 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
 
-        await page.getByRole('button', { name: '󰏫' }).click();
-
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
-        // duplicated element after save
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        let errors = await compontenLocator.getByText('Missing').textContent();
-        expect(errors).toMatch(/.*Missing required attribute.*Missing required attribute.*/)
-
-        await page.getByRole('button', { name: '󰏫' }).click();
+        await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
+        await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('')
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        errors = await compontenLocator.getByText('Missing').textContent();
-        expect(errors).toMatch(/.*Missing required attribute.*Missing required attribute.*Missing required attribute.*/)
+        await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
+        // await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
+        await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2024-12-04');
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31')
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -253,6 +392,14 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
+        await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
+        await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
+        await expect(getGridCell(compontenLocator, 1, "intAttr")).toContainText('1');
+        await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
+        await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
     });
 
@@ -279,7 +426,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -290,11 +437,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await page.getByRole('button', { name: '󰏫' }).first().click();
+        await compontenLocator.getByLabel('Edit').click();
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
@@ -304,7 +451,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
@@ -340,7 +487,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -351,11 +498,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await page.getByRole('button', { name: '󰏫' }).first().click();
+        await compontenLocator.getByRole('button', { name: 'Edit' }).first().click();
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
@@ -365,7 +512,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
@@ -379,10 +526,6 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
     });
 
-    // JNG-5965
-    // Two element created in the same time, only one is applied
-
-    // Multi line edit in the same time
     test('Multi line edit on View Page', async ({ page }) => {
         const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
@@ -405,7 +548,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -415,11 +558,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "intAttr")).toHaveValue('1');
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
-        await compontenLocator.getByRole('button', { name: '󰆓' }).nth(0).click();
+        await compontenLocator.getByLabel('Save').nth(0).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await page.getByRole('button', { name: '󰩵 Create' }).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
         await page.waitForTimeout(200);
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -430,13 +573,13 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "stringAttr")).toHaveValue('Hello');
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).nth(0).click();
+        await compontenLocator.getByLabel('Save').nth(0).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await page.getByRole('button', { name: '󰏫' }).first().click();
+        await compontenLocator.getByRole('button', { name: 'Edit' }).first().click();
         await page.waitForTimeout(200);
-        await page.getByRole('button', { name: '󰏫' }).first().click();
+        await compontenLocator.getByRole('button', { name: 'Edit' }).first().click();
         await page.waitForTimeout(200);
 
         // change values
@@ -454,10 +597,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
 
-        await compontenLocator.getByRole('button', { name: '󰆓' }).first().click();
+        await compontenLocator.getByLabel('Save').first().click();
         await page.waitForTimeout(200);
-        await compontenLocator.getByRole('button', { name: '󰆓' }).first().click();
+        await compontenLocator.getByLabel('Save').first().click();
         await page.waitForTimeout(200);
+
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2026');
