@@ -112,6 +112,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
     });
 
     // Modify and save an inline element on Form (Aggregation Compostion)
+    // https://blackbelt.atlassian.net/browse/JNG-5981
     test.skip('Modify and save an inline element on Form (Aggregation Compostion)', async ({ page }) => {
         const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
@@ -189,6 +190,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
     });    
 
     // Modify and save an inline element on Form (Aggregation Association)
+    // https://blackbelt.atlassian.net/browse/JNG-5981
     test.skip('Modify and save an inline element on Form (Aggregation Association)', async ({ page }) => {
         const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
