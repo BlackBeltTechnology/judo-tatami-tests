@@ -345,7 +345,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/RelationTest.model#_DMs-QISTEe-3StqmnLiKDQ"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_S_Uo0ISbEe-FwPSSWSnNlQ" name="Inline Edit Collection Relations" repPath="#_S_TasISbEe-FwPSSWSnNlQ" changeId="1728375304297">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_S_Uo0ISbEe-FwPSSWSnNlQ" name="Inline Edit Collection Relations" repPath="#_S_TasISbEe-FwPSSWSnNlQ" changeId="1729533020615">
         <description xmi:type="description_3:DiagramDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']"/>
         <target xmi:type="namespace:Model" href="model/RelationTest.model#_ANossM7uEe27c5LD4UmIwA"/>
       </ownedRepresentationDescriptors>
@@ -9384,7 +9384,7 @@
       </ownedStyle>
       <actualMapping xmi:type="description_3:EdgeMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='diagramEntity']/@additionalLayers[name='AccessLayer']/@edgeMappings[name='Access']"/>
     </ownedDiagramElements>
-    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_ZpgG9oVNEe-Ng--IGS3fkQ" name="≪ access ≫" sourceNode="_pyzLMIScEe-FwPSSWSnNlQ" targetNode="_UsO2kISbEe-FwPSSWSnNlQ" endLabel="[0..*]&#xA;transferObjectH&#xA;">
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_ZpgG9oVNEe-Ng--IGS3fkQ" name="≪ access ≫" sourceNode="_pyzLMIScEe-FwPSSWSnNlQ" targetNode="_UsO2kISbEe-FwPSSWSnNlQ" endLabel="[0..*]&#xA;transferObjectH&#xA;{C,U,D}">
       <target xmi:type="accesspoint:Access" href="model/RelationTest.model#_Y7iNsIVNEe-Ng--IGS3fkQ"/>
       <semanticElements xmi:type="accesspoint:Access" href="model/RelationTest.model#_Y7iNsIVNEe-Ng--IGS3fkQ"/>
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_ZpguAIVNEe-Ng--IGS3fkQ" lineStyle="dash" size="2" routingStyle="manhattan" strokeColor="77,137,20">
