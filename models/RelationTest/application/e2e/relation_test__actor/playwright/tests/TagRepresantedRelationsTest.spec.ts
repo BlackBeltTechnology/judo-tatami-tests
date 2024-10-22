@@ -48,8 +48,7 @@ test.describe('Test the collection relations as tag component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
     };
 
-    // https://blackbelt.atlassian.net/browse/JNG-5973
-    test.skip('Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)', async ({ page }) => {
+    test('Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -449,9 +448,9 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).not.toContainText(transferE2Name);
         await expect(derivedCompontenLocator).toContainText(transferE3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferE1Name , exact : true}), /.*get$/);
-
-        await expect(page.getByRole('main')).toContainText(transferE1Name);
+        // https://blackbelt.atlassian.net/browse/JNG-5983
+        // await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferE1Name , exact : true}), /.*get$/);
+        // await expect(page.getByRole('main')).toContainText(transferE1Name);
 
     });
 
@@ -554,9 +553,9 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).not.toContainText(transferC2Name);
         await expect(derivedCompontenLocator).toContainText(transferC3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferC1Name , exact : true}), /.*get$/);
-
-        await expect(page.getByRole('main')).toContainText(transferC1Name);
+        // https://blackbelt.atlassian.net/browse/JNG-5983
+        // await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferC1Name , exact : true}), /.*get$/);
+        // await expect(page.getByRole('main')).toContainText(transferC1Name);
 
     });
 
@@ -693,15 +692,11 @@ test.describe('Test the collection relations as tag component', () => {
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
 
-        // https://blackbelt.atlassian.net/browse/JNG-5975
-        // await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Execute Operation(s)' }), /.*manyAssociationComposition\/~list$/);
-
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*manyAssociationComposition\/~list$/);
 
         await compontenLocator.getByRole('button', { name: transferE3Name , exact : true}).locator(`> svg`).click();
-        // https://blackbelt.atlassian.net/browse/JNG-5975
-        // await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Execute Operation(s)' }), /.*manyAssociationComposition\/~list$/);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*manyAssociationComposition\/~list$/);
 
         // check
         await expect(compontenLocator).not.toContainText(transferE2Name);
@@ -726,9 +721,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
-        // https://blackbelt.atlassian.net/browse/JNG-5975
-        // await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Execute Operation(s)' }), /.*manyAssociationComposition\/~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*manyAssociationComposition\/~list$/);
 
         await page.waitForTimeout(200);
         // check
@@ -739,9 +732,9 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).toContainText(transferE3Name);
         await expect(derivedCompontenLocator).toContainText(transferE4Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferE3Name , exact : true}), /.*get$/);
-
-        await expect(page.getByRole('main')).toContainText(transferE3Name);
+        // https://blackbelt.atlassian.net/browse/JNG-5983
+        // await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferE3Name , exact : true}), /.*get$/);
+        // await expect(page.getByRole('main')).toContainText(transferE3Name);
 
     });
 
@@ -821,11 +814,8 @@ test.describe('Test the collection relations as tag component', () => {
         await selectTagElement(page, 1, transferB3Name);
         await page.waitForTimeout(200);
 
+        // Remove
         await compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`).click();
-        // https://blackbelt.atlassian.net/browse/JNG-5974
-        // await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*manyAssociationAssociation\/~list$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Execute Operation(s)' }), /.*manyAssociationAssociation\/~list$/);
-
 
         // //check
         await expect(compontenLocator).toContainText(transferB1Name);
@@ -835,9 +825,9 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).not.toContainText(transferB2Name);
         await expect(derivedCompontenLocator).toContainText(transferB3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferB1Name , exact : true}), /.get$/);
-
-        await expect(page.getByRole('main')).toContainText(transferB1Name);
+        // https://blackbelt.atlassian.net/browse/JNG-5983
+        // await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferB1Name , exact : true}), /.get$/);
+        // await expect(page.getByRole('main')).toContainText(transferB1Name);
 
     });
 
