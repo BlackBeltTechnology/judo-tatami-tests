@@ -83,7 +83,7 @@ test.describe('Test Florists row operations', () => {
         await expect(page.getByLabel('Address')).toHaveValue('52 Silk Road, Rainbow City');
         await expect(page.getByLabel('Pretty')).toBeChecked();
         await expect(page.getByLabel('Gnome', { exact : true })).toHaveValue('red');
-        await expect(page.getByLabel('Type', { exact: true })).toContainText('japanese');
+        await expect(page.getByLabel('Type', { exact: true })).toHaveValue('japanese');
         await expect(page.getByLabel('Lawn')).toHaveValue('11 Silver Square, Orchid Town');
 
         await expect(page.getByRole('grid').nth(0).getByRole('row')).toHaveCount(3);
