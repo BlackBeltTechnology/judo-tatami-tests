@@ -43,6 +43,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle0);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(argumentTitle0);
@@ -52,6 +53,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Title' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle1);
@@ -75,6 +77,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle2);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description2);
@@ -83,6 +86,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle3);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description3);
@@ -91,6 +95,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle4);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description4);
@@ -99,6 +104,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle5);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description5);
@@ -153,6 +159,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle6);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description6);
@@ -161,6 +168,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle7);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description7);
@@ -187,12 +195,14 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description8);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'PRO' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
         await page.getByRole('button', { name: '󰅂 createArgument' }).click();
         await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle9);
         await page.getByLabel('Type').click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByRole('textbox', { name: 'Description' }).click();
         await page.getByRole('textbox', { name: 'Description' }).fill(description9);
