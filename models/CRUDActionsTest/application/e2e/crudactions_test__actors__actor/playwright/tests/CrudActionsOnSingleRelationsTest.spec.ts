@@ -19,6 +19,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -42,6 +43,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -90,6 +92,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -134,6 +137,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -186,6 +190,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
         await page.getByLabel('Size', { exact: true }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
