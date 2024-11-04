@@ -812,7 +812,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         // Remove
-        await compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`).click();
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`), /.*manyAssociationAssociation\/~list$/); 
 
         // //check
         await expect(compontenLocator).toContainText(transferB1Name);

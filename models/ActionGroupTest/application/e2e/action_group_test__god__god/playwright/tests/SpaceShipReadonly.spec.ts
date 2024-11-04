@@ -181,13 +181,13 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await expect(page.locator('#crew-menu div')).toHaveCount(3);
 
 
-     await page.getByRole('button', { name: '󰅀' }).first().click();
      await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
      await page.getByRole('button', { name: '󰆓 Update' }).click();
 
      await expect(page.getByLabel(/^Crew/)).toBeEmpty();
 
      await page.getByText('Required Crew').click();
+     await page.waitForTimeout(200);
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByText('Missing required attribute.')).toBeVisible();
 
