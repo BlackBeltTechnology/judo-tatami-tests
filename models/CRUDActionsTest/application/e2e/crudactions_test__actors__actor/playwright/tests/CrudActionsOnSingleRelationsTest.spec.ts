@@ -18,8 +18,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByLabel('Size', { exact: true }).click();
-        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -42,8 +42,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByLabel('Size', { exact: true }).click();
-        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -91,8 +91,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByLabel('Size', { exact: true }).click();
-        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -136,8 +136,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByLabel('Size', { exact: true }).click();
-        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -150,6 +150,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝' }).first().click();
 
         await page.getByRole('textbox', { name: 'Colour' }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
@@ -189,8 +190,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Colour', { exact: true }).click();
         await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.waitForTimeout(200);        
         await page.getByLabel('Size', { exact: true }).click();
-        await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
 
@@ -236,6 +237,7 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Colour' }).fill(color2);
+        await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
@@ -248,6 +250,7 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Colour' }).fill(color1);
+        await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
