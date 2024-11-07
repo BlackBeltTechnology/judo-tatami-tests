@@ -927,7 +927,7 @@
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectFormTree']"/>
         <target xmi:type="ui:TransferObjectForm" href="model/ActionGroupTest.model#_yuIwkNGJEe6VerkxrKTO4w"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yuc5pNGJEe6VerkxrKTO4w" name="MissionTransfer Table Page" repPath="#_yuc5oNGJEe6VerkxrKTO4w">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_yuc5pNGJEe6VerkxrKTO4w" name="MissionTransfer Table Page" repPath="#_yuc5oNGJEe6VerkxrKTO4w" changeId="1730997113559">
         <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
         <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
       </ownedRepresentationDescriptors>
@@ -25029,13 +25029,55 @@
   </tree:DTree>
   <tree:DTree uid="_yuc5oNGJEe6VerkxrKTO4w">
     <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
-    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_yuc5odGJEe6VerkxrKTO4w" name="TransferObject Table   ▶   ActionGroupTest::ReadOnlyTest::TransferObject">
+    <ownedTreeItems xmi:type="tree:DTreeItem" uid="_yjDu0J0lEe-FqKrfnl9kcA" name="MissionTransfer Table   ▶   ActionGroupTest::ReadOnlyTest::MissionTransfer" expanded="true">
       <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_yjE88J0lEe-FqKrfnl9kcA" name="Columns" expanded="true">
+        <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_y0bLoJ0lEe-FqKrfnl9kcA" name="Name   ▶   name : String">
+          <target xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OVVgoNGLEe6VerkxrKTO4w"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OVVgoNGLEe6VerkxrKTO4w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_y0bLoZ0lEe-FqKrfnl9kcA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3AColumns']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_zBzgUJ0lEe-FqKrfnl9kcA" name="StartDate   ▶   startDate : Date">
+          <target xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OVmmYNGLEe6VerkxrKTO4w"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OVmmYNGLEe6VerkxrKTO4w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_zBzgUZ0lEe-FqKrfnl9kcA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3AColumns']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <ownedTreeItems xmi:type="tree:DTreeItem" uid="_zB0HYJ0lEe-FqKrfnl9kcA" name="EndDate   ▶   endDate : Date">
+          <target xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OV1P4NGLEe6VerkxrKTO4w"/>
+          <semanticElements xmi:type="ui:DataColumn" href="model/ActionGroupTest.model#_OV1P4NGLEe6VerkxrKTO4w"/>
+          <ownedStyle xmi:type="tree:TreeItemStyle" uid="_zB0HYZ0lEe-FqKrfnl9kcA" labelSize="10" iconPath="/hu.blackbelt.judo.meta.esm.designer/icons/datafield.gif"/>
+          <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3AColumns']/@subItemMappings[name='Column']"/>
+        </ownedTreeItems>
+        <semanticElements xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_yjE88Z0lEe-FqKrfnl9kcA" labelSize="10" showIcon="false">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3AColumns']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_y0akkJ0lEe-FqKrfnl9kcA" name="Table actions">
+        <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <semanticElements xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_y0akkZ0lEe-FqKrfnl9kcA" labelSize="10" showIcon="false">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3ATableActions']"/>
+      </ownedTreeItems>
+      <ownedTreeItems xmi:type="tree:DTreeItem" uid="_y0akk50lEe-FqKrfnl9kcA" name="Row actions">
+        <target xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <semanticElements xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
+        <ownedStyle xmi:type="tree:TreeItemStyle" uid="_y0aklJ0lEe-FqKrfnl9kcA" labelSize="10" showIcon="false">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']/@subItemMappings[name='TransferObjectTableTree%3A%3ARowActions']"/>
+      </ownedTreeItems>
       <semanticElements xmi:type="ui:TransferObjectTable" href="model/ActionGroupTest.model#_yuOQINGJEe6VerkxrKTO4w"/>
-      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_yuc5otGJEe6VerkxrKTO4w" labelSize="10">
+      <ownedStyle xmi:type="tree:TreeItemStyle" uid="_yjDu0Z0lEe-FqKrfnl9kcA" labelSize="10">
         <labelFormat>bold</labelFormat>
       </ownedStyle>
-      <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='Component']"/>
+      <actualMapping xmi:type="description_1:TreeItemMapping" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']/@subItemMappings[name='TransferObjectTableTree%3AComponent']"/>
     </ownedTreeItems>
     <description xmi:type="description_1:TreeDescription" href="platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']/@ownedRepresentations[name='TransferObjectTableTree']"/>
   </tree:DTree>
