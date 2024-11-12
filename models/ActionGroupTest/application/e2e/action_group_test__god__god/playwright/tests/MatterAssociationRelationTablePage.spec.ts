@@ -439,4 +439,81 @@ test.describe('Test List Association Relation Table Page', () => {
 
   });
 
+  test('Enum autocomplection test (Matters on Form and View page)', async ({ page }) => {
+    const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const number1 = faker.number.int({min: 1000, max:1000000});
+
+    await prepareTest(page, galaxyName);
+
+    await page.goto('');
+    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+
+    await openAddAndApplyFilters(page, apiHelper, [
+        { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+    ]);
+    await expect(tableHelper.getRows(page)).toHaveCount(1);
+
+    await page.getByRole('gridcell', { name: galaxyName }).click();
+
+    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+    await page.getByLabel('Type *').click();
+    
+    await expect(page.getByRole('option')).toHaveCount(3);
+
+    await page.getByRole('dialog').getByLabel('Type *').fill('dar');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("dark");
+
+    await page.getByRole('dialog').getByLabel('Type *').fill('interstell');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("interstellarMedium");
+
+    await page.getByRole('dialog').getByLabel('Type *').fill('intergal');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("intergalacticDust");
+
+    await page.getByRole('dialog').getByLabel('Type *').fill('dar');
+
+    await page.getByRole('option', { name: 'dark' }).click();
+    await page.getByLabel('Mass', { exact: true }).click();
+    await page.getByLabel('Mass', { exact: true }).fill(number1.toString());
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
+    await apiHelper.triggerAndWait(page, page.getByRole('gridcell', { name: 'dark' }));
+    
+    await page.getByLabel('Type *').click();
+    
+    await expect(page.getByRole('option')).toHaveCount(3);
+
+    await page.getByLabel('Type *', {exact:true}).first().fill('dar');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("dark");
+
+    await page.getByLabel('Type *').first().fill('interstell');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("interstellarMedium");
+
+    await page.getByLabel('Type *').first().fill('intergal');
+    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(page.getByRole('option')).toContainText("intergalacticDust");
+
+    await page.getByRole('option', { name: 'intergalacticDust' }).click();
+
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+    await expect(page.getByLabel('Type *')).toHaveValue("intergalacticDust");
+
+    await page.getByLabel('Open', { exact: true }).click();
+    await expect(page.getByRole('option')).toHaveCount(3);
+
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*list$/);
+
+    await page.getByLabel('Select all rows').check();
+    await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+    await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+
+  });
+
 });

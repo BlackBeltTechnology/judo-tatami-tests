@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ANossM7uEe27c5LD4UmIwA" name="RelationTest" documentation="" metaVersion="1.2.0.20240924_130839_dd3afb41_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ANossM7uEe27c5LD4UmIwA" name="RelationTest" documentation="" metaVersion="1.2.0.20241104_145820_7353b3dd_feature_JNG_5999_EsmPerformance" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_ANossc7uEe27c5LD4UmIwA" name="types">
     <elements xsi:type="type:StringType" xmi:id="_ANosss7uEe27c5LD4UmIwA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_ANoss87uEe27c5LD4UmIwA" name="Long" precision="18"/>
@@ -646,6 +646,9 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_MvCv0ISWEe-3StqmnLiKDQ" name="timeStamp" dataType="_ANosuc7uEe27c5LD4UmIwA" required="true" defaultExpression="" binding="_MvCv0ISWEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_MvGaMISWEe-3StqmnLiKDQ"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_Fgmb8KENEe-A9Ltfy2xjyA" name="grade" dataType="_QjbFoKEMEe-A9Ltfy2xjyA" defaultExpression="RelationTest::Grade#A" binding="_Fgmb8KENEe-A9Ltfy2xjyA" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_FhAEkKENEe-A9Ltfy2xjyA"/>
+    </attributes>
     <mapping xmi:id="_-V_uAISSEe-3StqmnLiKDQ" target="_-VqW0ISSEe-3StqmnLiKDQ"/>
     <form xmi:id="_-VySoISSEe-3StqmnLiKDQ" name="EntityH_Form" label="EntityH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
     <table xmi:id="_-VzgwISSEe-3StqmnLiKDQ" name="EntityH_Table" label="EntityH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
@@ -688,6 +691,9 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_ifaSkISbEe-FwPSSWSnNlQ" name="timestampAttr" dataType="_ANosuc7uEe27c5LD4UmIwA" required="true" defaultExpression="`2024-11-03T13:31:00`" binding="_MvCv0ISWEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_ifcHwISbEe-FwPSSWSnNlQ"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_c5Kd0KENEe-A9Ltfy2xjyA" name="grade" dataType="_QjbFoKEMEe-A9Ltfy2xjyA" defaultExpression="" binding="_Fgmb8KENEe-A9Ltfy2xjyA" getterExpression="" identifier="false" memberType="MAPPED">
+      <inherited xmi:id="_c5nJwKENEe-A9Ltfy2xjyA"/>
+    </attributes>
     <mapping xmi:id="_g0u5cISbEe-FwPSSWSnNlQ" target="_-VqW0ISSEe-3StqmnLiKDQ"/>
     <form xmi:id="_T0BcMISbEe-FwPSSWSnNlQ" name="TransferObjectH_Form" label="TransferObjectH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
       <components xsi:type="ui:DataField" xmi:id="_1-6YMISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
@@ -697,6 +703,7 @@
       <components xsi:type="ui:DataField" xmi:id="_1_FXUISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       <components xsi:type="ui:DataField" xmi:id="_1_HzkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       <components xsi:type="ui:DataField" xmi:id="_1_K24ISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_0VQ74KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
     </form>
     <table xmi:id="_T0CqUISbEe-FwPSSWSnNlQ" name="TransferObjectH_Table" label="TransferObjectH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
       <columns xsi:type="ui:DataColumn" xmi:id="_1-7mUISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -706,6 +713,7 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_1_F-YISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1_JBsISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1_Ld8ISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+      <columns xsi:type="ui:DataColumn" xmi:id="_0VT_MKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
     </table>
     <view xmi:id="_Tz-_8ISbEe-FwPSSWSnNlQ" name="TransferObjectH_View_Edit" label="TransferObjectH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
       <components xsi:type="ui:DataField" xmi:id="_1-5KEISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
@@ -715,6 +723,7 @@
       <components xsi:type="ui:DataField" xmi:id="_1_EwQISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       <components xsi:type="ui:DataField" xmi:id="_1_HMgISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
       <components xsi:type="ui:DataField" xmi:id="_1_JowISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_0VAdMKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_VXlgsISbEe-FwPSSWSnNlQ" name="InlineEditTransfer" createable="false" updateable="false" deleteable="false">
@@ -744,6 +753,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BB8gISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BCjkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BDKoISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HKkN8KEOEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_3BLGcISbEe-FwPSSWSnNlQ" name="manyAggregationComposition" label="ManyAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_qFX-YISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_3BMUkISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -753,6 +763,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BOw0ISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BP-8ISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BQmAISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HxttgKEOEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
     </form>
     <table xmi:id="_VXrnUISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Table" label="InlineEditTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
@@ -768,6 +779,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMIMISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMvQISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRNWUISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_8hMbgKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_tRN9YISdEe-FwPSSWSnNlQ" name="manyDerivedAggregationAssociation" label="ManyDerivedAggregationAssociation" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_LPW3AIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_tRPLgISdEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -777,6 +789,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRRnwISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRSO0ISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRS14ISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="__3878KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_3BEYwISbEe-FwPSSWSnNlQ" name="manyAggregationComposition" label="ManyAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_qFX-YISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_3BFm4ISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -786,6 +799,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BIqMISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BJRQISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BKfYISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="__PaVQKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_eMz_gIScEe-FwPSSWSnNlQ" name="manyDerivedAggregationComposition" label="ManyDerivedAggregationComposition" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_Ul5voIScEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_eM1NoIScEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -795,8 +809,14 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_eM4Q8IScEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM5fEIScEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM6GIIScEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_-igL8KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
     </view>
+  </elements>
+  <elements xsi:type="type:EnumerationType" xmi:id="_QjbFoKEMEe-A9Ltfy2xjyA" name="Grade">
+    <members xmi:id="_aLE8YKEMEe-A9Ltfy2xjyA" name="A" ordinal="1"/>
+    <members xmi:id="_bTNCEKEMEe-A9Ltfy2xjyA" name="B" ordinal="2"/>
+    <members xmi:id="_c0aWIKEMEe-A9Ltfy2xjyA" name="C" ordinal="3"/>
   </elements>
   <annotations xmi:id="_ANotT87uEe27c5LD4UmIwA" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_ANotUM7uEe27c5LD4UmIwA" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
