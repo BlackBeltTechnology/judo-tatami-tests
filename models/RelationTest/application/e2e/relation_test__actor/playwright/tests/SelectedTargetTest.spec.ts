@@ -15,8 +15,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    // const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-
     const prepareOwner = async (page: Page, transferA: string, options : TransferOptions) => {
         await page.goto('');
 
@@ -98,8 +96,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     // Single selector dialog tests
     // * Single Ass Ass Inline
-    // * Single Ass Agg 
-    // * Check Single Comp Agg doesn't have selector dialog 
+    // * Single Ass Agg
+    // * Check Single Comp Agg doesn't have selector dialog
 
     const checkSelectorItemForSingle = async (page: Page, transferName: string, numberOfSelector: number, isEnabled: boolean) => {
         await page.getByRole('button', { name: '󰅀' }).nth(numberOfSelector).click();
@@ -139,9 +137,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('tab', { name: 'Single' }), /.*get$/);
-        
-        // SingleAggregationAssociation (C)
-       
+               
         await expect(page.getByLabel("SingleAggregationAssociation")).toHaveValue(transferC1);
 
         await checkSelectorItemForSingle(page, transferC1, 0, false);
@@ -324,24 +320,23 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
 
-        // SingleAggregationAssociation (B)
-       
-       await page.getByRole('button', { name: 'ManyAssociationAssociation' }).click();
+        // ManyAggregationAssociation (B)
+    
+        await page.getByRole('button', { name: 'ManyAssociationAssociation' }).click();
 
-       await page.getByRole('button', { name: '󱫄 Add' }).click();
-       await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1, type: 'text' },
-       ], true);
-       await page.getByRole('gridcell', { name: transferB1}).click();
-       await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferB1}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
 
-       await page.getByRole('button', { name: '󱫄 Add' }).click();
-       await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2, type: 'text' },
-       ], true);
-       await page.getByRole('gridcell', { name: transferB2}).click();
-       await page.getByRole('button', { name: '󱫄 Add' }).click();
-
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferB2}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await checkSelectorItemForCollection(page, transferB1, 0, false);
         await checkSelectorItemForCollection(page, transferB2, 0, false);
@@ -351,24 +346,41 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Check no selector list for Many Composition Association', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const transferB3 = TEST_DATA_PREFIX + faker.string.alpha(10);
+      
+        await prepareOwner(page, transferA, {});
+
+        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
+       
+        await page.getByRole('button', { name: 'ManyAssociationComposition' }).click();
+
+        await expect(page.getByRole('main')).not.toContainText("󱫄 Add");
+
+    });
+
+    test('Check selected relation element is disabled in the selector list (Collection Association Aggregation)', async ({ page }) => {
+        const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferC1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferC3 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await page.getByRole('button', { name: 'TransferObjectC' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1);
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferC1);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2);
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferC2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3);
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferC3);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -376,14 +388,93 @@ test.describe('Test CRUD actions on single and many relations', () => {
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
+    
+        await page.getByRole('button', { name: '󱫄 Add' }).nth(0).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC1, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferC1}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
 
-        // SingleAggregationAssociation (D)
-       
-       await page.getByRole('button', { name: 'ManyAssociationComposition' }).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).nth(0).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC2, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferC2}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
 
-       await expect(page.getByRole('main')).not.toContainText("󱫄 Add");
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+        await checkSelectorItemForCollection(page, transferC1, 0, false);
+        await checkSelectorItemForCollection(page, transferC2, 0, false);
+        await checkSelectorItemForCollection(page, transferC3, 0, true);
 
     });
 
+    test('Check selected relation element is disabled in the selector list (Collection Association Association Inline)', async ({ page }) => {
+        const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferF1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferF2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const transferF3 = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+        await prepareOwner(page, transferA, {});
+
+        await page.getByRole('button', { name: 'TransferObjectF' }).click();
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferF1);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferF2);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferF3);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
+        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
+    
+        await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF1, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferF1}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+
+        await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF2, type: 'text' },
+        ], true);
+        await page.getByRole('gridcell', { name: transferF2}).click();
+        await page.getByRole('button', { name: '󱫄 Add' }).click();
+
+        await checkSelectorItemForCollection(page, transferF1, 1, false);
+        await checkSelectorItemForCollection(page, transferF2, 1, false);
+        await checkSelectorItemForCollection(page, transferF3, 1, true);
+
+    });
+
+    test('Check no selector list for Many Composition Aggregation', async ({ page }) => {
+        const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
+       
+        const manyAggregationComposition = 'div[id="Actor/(esm/_Nii7gc7yEe27c5LD4UmIwA)/TabularReferenceFieldRelationDefinedTable"]'
+        const compontenLocator = page.locator(manyAggregationComposition).first();
+
+        await prepareOwner(page, transferA, {});
+
+        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
+
+        await expect(compontenLocator).not.toContainText("󱫄 Add");
+
+    });
 
 });
