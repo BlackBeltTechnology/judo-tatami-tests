@@ -11,7 +11,7 @@ interface TransferOptions {
     transferESingle?: string
 }
 
-test.describe('Test CRUD actions on single and many relations', () => {
+test.describe('Test selected range items are not selectable in the selector dialog.', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
