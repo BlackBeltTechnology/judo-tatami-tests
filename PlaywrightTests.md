@@ -37,6 +37,7 @@
 * Filter matters
 * Add and clear works on matters
 * Paging and count rows on matters (Association Association Table)
+* Enum autocomplection test (Matters on Form and View page)
 ### Test the BULK operations on Stars
 * Table BULK Operation (startWar, endWar) (Composition Aggregation)
 ### Galaxies Access View Page
@@ -88,6 +89,16 @@
 * Test Collection Transient Tag componenet (add, remove, removeAll) (TransferE) on View Page
 * Test Collection Association Composition Tag componenet (create, remove, removeAll) (TransferE) in Page
 * Test Collection Association Association Tag componenet (create, remove, removeAll) (TransferB) in View Page
+### Test selected range items are not selectable in the selector dialog.
+* Check selected relation element is disabled in the selector list (Single Association Aggregation)
+* Check no selector list for Single Composition Aggregation
+* Check selected relation element is disabled in the selector list (Single Association Association Inline)
+* Check no selector list for Inline Single Composition Association
+* Check selected relation element is disabled in the selector list (Collection Association Association)
+* Check no selector list for Many Composition Association
+* Check selected relation element is disabled in the selector list (Collection Association Aggregation)
+* Check selected relation element is disabled in the selector list (Collection Association Association Inline)
+* Check no selector list for Many Composition Aggregation
 ### Test the inline edit feature in aggregation table component
 * Default values are presented in inline create on Form Page (Aggregation Association)
 * Default values are presented in inline create on Form Page (Aggregation Composition)
