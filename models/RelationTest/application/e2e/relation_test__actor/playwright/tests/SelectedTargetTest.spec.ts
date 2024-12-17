@@ -38,7 +38,7 @@ test.describe('Test selected range items are not selectable in the selector dial
             ]);
             await page.getByRole('row', { name: `Select row ${options.transferC}` }).getByLabel('Select row').check();
 
-            await page.getByRole('button', { name: '󱫄 Add' }).click();btoa
+            await page.getByRole('button', { name: '󱫄 Add' }).click();
             await page.waitForTimeout(200);
         }
 
