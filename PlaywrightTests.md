@@ -78,7 +78,7 @@
 * Test Many Association/Composition (TransferD)
 * Test Many Association/Association inline (TransferF)
 * Check values of Single Relations
-* Test Single aggregation/Association
+* Test Single Aggregation/Association
 * Test Single Aggregation/Composition
 ### Test the collection relations as tag component
 * Test Collection Aggregation Composition Tag componenet (create, remove, removeAll) in Form Page (TransferE)
