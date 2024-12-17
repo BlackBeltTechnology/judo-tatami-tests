@@ -30,28 +30,36 @@ test.describe('Test CRUD actions on single and many relations', () => {
     const transferF2 = TEST_DATA_PREFIX + faker.string.alpha(10);
     const transfer3 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-    const prepareOwner = async (page: Page, transferName: string) => {
+    const prepareOwner = async (page: Page, transferName: string, transferC: string) => {
         await page.goto('');
+
+        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferName);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: 'Giga C', type: 'text' },
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ]);
-        await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱪝' }).nth(3).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: 'Giga C', type: 'text' },
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ], true);
-        await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await page.waitForTimeout(300);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
@@ -63,7 +71,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: 'ManyAssociationAssociation 󰁔' }).click();
         await expect(page.getByRole('grid')).toContainText('No results found.');
         await page.getByRole('button', { name: '󰁍 Back' }).click();
-        await expect(page.getByRole('tabpanel')).toContainText('Giga C');
+        await expect(page.getByRole('tabpanel')).toContainText(transferC);
         await page.getByRole('button', { name: 'ManyAssociationComposition 󰁔' }).click();
         await expect(page.getByRole('grid')).toContainText('No results found.');
         await page.getByRole('button', { name: '󰁍 Back' }).click();
@@ -73,7 +81,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Test Many Association/Association (TransferB)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -175,7 +184,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
     https://blackbelt.atlassian.net/browse/JNG-5777
     test.skip('Test Many Aggregation/Association (TransferC)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -188,11 +198,11 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.getByRole('tabpanel')).toContainText('Giga C');
+        await expect(page.getByRole('tabpanel')).toContainText(transferC2);
         await expect(page.getByRole('tabpanel')).toContainText(transferC);
 
         await page.getByRole('button', { name: '󰈲 Filter' }).first().click();
-        await addFilter(page, 'Field', 'Like', 'Equal', 'Giga C', 'text');
+        await addFilter(page, 'Field', 'Like', 'Equal', transferC2, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
@@ -207,16 +217,16 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
 
-        await page.getByRole('row', { name: 'Select row Giga C' }).click();
+        await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await expect(page.getByRole('tabpanel')).toContainText('Giga C');
+        await expect(page.getByRole('tabpanel')).toContainText(transferC2);
         await expect(page.getByRole('tabpanel')).toContainText(transferC);
-        await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `Select row ${transferC2}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
@@ -224,7 +234,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
-        await page.getByRole('row', { name: 'Select row Giga C' }).click();
+        await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
@@ -259,10 +269,10 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText('No rows');
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
-        await page.getByRole('row', { name: 'Select row Giga C' }).click();
+        await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await expect(page.getByRole('tabpanel')).toContainText('Giga C');
+        await expect(page.getByRole('tabpanel')).toContainText(transferC2);
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
         await page.getByRole('button', { name: 'Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
@@ -280,12 +290,13 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
-        await expect(page.getByRole('tabpanel')).toContainText('Giga C');
+        await expect(page.getByRole('tabpanel')).toContainText(transferC2);
     });
 
     test('Test Many Aggregation/Composition (TransferE)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -343,7 +354,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Test Many Association/Composition (TransferD)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -380,7 +392,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Test Many Association/Association inline (TransferF)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectF' }).click();
@@ -425,6 +438,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ], true);
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
+
         await expect(page.getByRole('tabpanel')).toContainText(transfer3);
         await expect(page.getByRole('tabpanel')).toContainText(transferF);
         await expect(page.getByRole('tabpanel')).toContainText(transferF2);
@@ -518,7 +532,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Check values of Single Relations', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -535,9 +550,10 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).not.toBeEmpty();
     });
 
-    test('Test Single aggregation/Association', async ({ page }) => {
+    test('Test Single Aggregation/Association', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
@@ -547,7 +563,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByRole('tab', { name: 'Single' }).click();
     
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue('Giga C');
+        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -563,13 +579,13 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: 'Giga C', type: 'text' },
+            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC2, type: 'text' },
         ]);
 
-        await page.getByRole('row', { name: 'Select row Giga C' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `Select row ${transferC2}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue('Giga C');
+        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
 
@@ -581,6 +597,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.waitForTimeout(200);
+
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
         await page.getByRole('button', { name: '󰈈' }).first().click();
@@ -601,7 +619,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
     test('Test Single Aggregation/Composition', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareOwner(page, transferA);
+        const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
         await page.getByRole('button', { name: 'TransferObjectA' }).click();
