@@ -144,7 +144,7 @@ test.describe('Test the collection relations as tag component', () => {
 
     });
 
-    const selectTagElement = async (page, number, name) => {
+    const selectTagElement = async (page, number, name, waitForResponse = false) => {
         await page.getByRole('button', { name: '󰌷' }).nth(number).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -152,7 +152,11 @@ test.describe('Test the collection relations as tag component', () => {
         ], true);
 
         await page.getByRole('gridcell', { name: name }).click();
-        await page.getByRole('button', { name: '󱫄 Add' }).click(); 
+        if(waitForResponse) {
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*manyDerivedAssociationAssociation\/~list$/); 
+        } else {
+            await page.getByRole('button', { name: '󱫄 Add' }).click(); 
+        }
     }
 
     test('Test Collection Aggregation Association Tag componenet (add, remove, removeAll) (TransferC)', async ({ page }) => {
@@ -765,7 +769,8 @@ test.describe('Test the collection relations as tag component', () => {
 
         await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferB1Name)])
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: transferB1Name }), /.*manyAssociationAssociation\/~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('option', { name: transferB1Name }), /.*manyDerivedAssociationAssociation\/~list$/);
+        await page.waitForTimeout(200);
 
         // check
         await expect(compontenLocator).toContainText(transferB1Name);
@@ -774,11 +779,13 @@ test.describe('Test the collection relations as tag component', () => {
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*manyAssociationAssociation\/~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*manyDerivedAssociationAssociation\/~list$/);
+        await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*manyAssociationAssociation\/~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*manyDerivedAssociationAssociation\/~list$/); 
+        await page.waitForTimeout(200);
 
         // check
         await expect(compontenLocator).toContainText(transferB1Name);
@@ -789,8 +796,8 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(derivedCompontenLocator).toContainText(transferB3Name);
 
         // cleare all        
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: '󰅖' }), /.*manyAssociationAssociation\/~list$/); 
-        
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: '󰅖' }), /.*manyDerivedAssociationAssociation\/~list$/); 
+        await page.waitForTimeout(200);
 
         // check
         await expect(compontenLocator).not.toContainText(transferB1Name);
@@ -808,13 +815,14 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('option', { name: transferB2Name }).click();
         await page.waitForTimeout(200);
 
-        await selectTagElement(page, 1, transferB3Name);
+        await selectTagElement(page, 1, transferB3Name, true);
         await page.waitForTimeout(200);
 
         // Remove
-        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`), /.*manyAssociationAssociation\/~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByRole('button', { name: transferB2Name , exact : true}).locator(`> svg`), /.*manyDerivedAssociationAssociation\/~list$/); 
+        await page.waitForTimeout(200);
 
-        // //check
+        //check
         await expect(compontenLocator).toContainText(transferB1Name);
         await expect(compontenLocator).not.toContainText(transferB2Name);
         await expect(compontenLocator).toContainText(transferB3Name);
