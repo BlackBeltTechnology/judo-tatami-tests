@@ -41,3 +41,28 @@ templates:
   factoryExpression: "#model"
   actorTypeBased: false
 
+- name: sdkmanrc
+  pathExpression: "'/models/' + #self.name + '/.sdkmanrc'"
+  templateName: models/model/sdkmanrc
+  actorTypeBased: false
+  copy: true
+  factoryExpression: "#model.models"
+
+- name: judo.sh
+  pathExpression: "'/models/' + #self.name + '/judo.sh'"
+  templateName: models/model/judo.sh.hbs
+  permission: rwxrwx---
+  actorTypeBased: false
+  factoryExpression: "#model.models"
+
+- name: judo.properties
+  pathExpression: "'/models/' + #self.name + '/judo.properties'"
+  templateName: models/model/judo.properties.hbs
+  actorTypeBased: false
+  factoryExpression: "#model.models"
+
+- name: judo-karaf.env
+  pathExpression: "'/models/' + #self.name + '/judo-karaf.env'"
+  templateName: models/model/judo-karaf.env.hbs
+  actorTypeBased: false
+  factoryExpression: "#model.models"
