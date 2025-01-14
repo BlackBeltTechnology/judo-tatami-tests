@@ -42,7 +42,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -51,7 +51,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
 
-    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
+    await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'type' }));
   
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Have', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: '5,678' }],
@@ -65,7 +65,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -98,7 +98,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Milky', type: 'text' },
     ]);
 
     await page.getByText('Milky Way').click();
@@ -112,7 +112,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('option', { name: 'dark' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
-    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
+    await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'type' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await assertRows(tableHelper, page, [
@@ -249,7 +249,7 @@ test.describe('Test List Association Relation Table Page', () => {
     // Navigate to Galaxy
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
     ]);
 
     await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
@@ -276,7 +276,7 @@ test.describe('Test List Association Relation Table Page', () => {
     // Navigate to matters table page
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
-    await apiHelper.triggerAndWait(page, page.getByLabel("type"));
+    await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'type' }));
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
@@ -353,7 +353,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'mass', startOption: 'Equal', option: 'Greater or equal', value: MASS_0.toString(), type: 'numeric' },
-      { attributeName: 'mass', startOption: 'Equal', option: 'Less or equal', value: MASS_2.toString(), type: 'numeric', nth: 3 },
+      { attributeName: 'mass', startOption: 'Equal', option: 'Less or equal', value: MASS_2.toString(), type: 'numeric', nth: 1 },
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();

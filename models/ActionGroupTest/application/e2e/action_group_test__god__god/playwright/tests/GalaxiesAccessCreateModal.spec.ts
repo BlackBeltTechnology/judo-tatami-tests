@@ -57,7 +57,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: galaxyName, exact: true }).click();
@@ -112,7 +112,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await expect(page.getByRole('grid')).toContainText(galaxyName);

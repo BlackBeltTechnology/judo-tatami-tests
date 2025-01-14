@@ -15,8 +15,8 @@ test.describe('Test Florists row operations', () => {
 
         // Florist
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).nth(1).click();
-        await page.getByLabel('Name', { exact: true }).nth(1).fill(floristsName);
+        await page.getByLabel('Name', { exact: true }).nth(0).click();
+        await page.getByLabel('Name', { exact: true }).nth(0).fill(floristsName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
