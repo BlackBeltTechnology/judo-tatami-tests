@@ -38,7 +38,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
@@ -85,7 +85,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         // do not wait for backend call, table is eager
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Equal', value: 'A1', type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: 'A1', type: 'text' },
         ], false);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -140,7 +140,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await prepareTest(page, GALAXY_NAME_0);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();

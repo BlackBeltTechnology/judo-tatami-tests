@@ -30,7 +30,7 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await page.getByText(galaxyName).click();
