@@ -7,7 +7,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    test('Loads data on Acces Table', async ({ page }) => {
+    test('Loads data on Access Table', async ({ page }) => {
         const galaxyName = 'AG-20';
 
         await page.goto('');
@@ -214,7 +214,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: 'Adastreia Galaxy' }, { cellName: 'constellation', textOperation: 'Have', value: 'Choloepus Occidentalis' }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.getByLabel("name"));
+        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Name' }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'Zeta Proioxis' }, { cellName: 'constellation', textOperation: 'Have', value: 'Daubentonia' }],
@@ -222,7 +222,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: 'ZC-999' }, { cellName: 'constellation', textOperation: 'Have', value: 'Eastern Lance' }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.getByLabel("magnitude"));
+        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Magnitude' }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'Milky Way' }, { cellName: 'magnitude', textOperation: 'Contain', value: '-6.5' }],

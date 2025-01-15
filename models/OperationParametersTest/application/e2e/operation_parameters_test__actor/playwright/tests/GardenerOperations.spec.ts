@@ -15,8 +15,8 @@ test.describe('Test Gardeners operations', () => {
 
         // Gardner
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).nth(1).click();
-        await page.getByLabel('Name', { exact: true }).nth(1).fill(gardnerName);
+        await page.getByLabel('Name', { exact: true }).nth(0).click();
+        await page.getByLabel('Name', { exact: true }).nth(0).fill(gardnerName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
