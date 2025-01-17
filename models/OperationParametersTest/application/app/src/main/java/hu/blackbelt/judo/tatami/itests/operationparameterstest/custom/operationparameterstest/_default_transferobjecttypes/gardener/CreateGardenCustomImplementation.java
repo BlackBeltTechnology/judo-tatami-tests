@@ -104,8 +104,8 @@ public class CreateGardenCustomImplementation implements hu.blackbelt.judo.tatam
         if (input.getLastMowingDate() != null && input.getLastMowingDate().isPresent()) {
             gardenInfoForCreate.setLastMowingDate(input.getLastMowingDate().get());
         }
-        if (input.getPretty() != null) {
-            gardenInfoForCreate.setPretty(input.getPretty().orElse(false));
+        if (input.getPretty() != null && input.getPretty().isPresent()) {
+            gardenInfoForCreate.setPretty(input.getPretty().get());
         }
         gardenInfoForCreate.setType(GardenType.japanese);
         if (input.getType() != null && input.getType().isPresent()) {

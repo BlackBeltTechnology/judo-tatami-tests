@@ -16,6 +16,7 @@ import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationpara
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.FlowerForCreate;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.bouquetplan.BouquetPlan;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.bouquetplan.BouquetPlanDao;
+import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.bouquetplan.BouquetPlanInitializer;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.flowerinfo.FlowerInfo;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.types.flowertype.FlowerType;
 import org.osgi.service.component.annotations.Reference;
@@ -47,8 +48,7 @@ public class CreateBouquetPlanCustomImplementation implements hu.blackbelt.judo.
     FlowerDao flowerDao;
 
     @Reference
-    BouquetPlanDao bouquetPlanDao;
-
+    BouquetPlanInitializer bouquetPlanInitializer;
 
     @Override
     public hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.bouquetplan.BouquetPlan apply(hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.florist.Florist _this) {
@@ -57,13 +57,11 @@ public class CreateBouquetPlanCustomImplementation implements hu.blackbelt.judo.
         Flower dandelion = flowerDao.create(FlowerForCreate.builder().withType(FlowerType.Dandelion).build());
         Flower tulip = flowerDao.create(FlowerForCreate.builder().withType(FlowerType.Tulip).build());
 
-        BouquetPlan bouquetPlan = BouquetPlan.builder().withWrapperColour("silver").addToFlowers(calendula.adaptTo(FlowerInfo.class), dandelion.adaptTo(FlowerInfo.class), tulip.adaptTo(FlowerInfo.class)).build();
-
-        // add derived elements
-        Map<String, Object> map = bouquetPlan.toMap();
-        map.put("roses", bouquetPlanDao.queryRoses().selectList().stream().map(FlowerInfo::toMap).toList());
-
-        return BouquetPlan.from(map);
+        return bouquetPlanInitializer
+                .initBuilder()
+                .withWrapperColour("silver")
+                .addToFlowers(calendula.adaptTo(FlowerInfo.class), dandelion.adaptTo(FlowerInfo.class), tulip.adaptTo(FlowerInfo.class))
+                .build();
     }
 
 
