@@ -54,7 +54,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByLabel('OriginOfName')).toHaveValue('Origin');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -71,7 +71,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-        await page.getByLabel('Select all rows').check();
+        await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
@@ -94,14 +94,14 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellationName);
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellation1Name);
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
 

@@ -27,10 +27,12 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByLabel('Name *').fill(starName1);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
 
@@ -39,9 +41,11 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByLabel('Name *').fill(starName2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
 
@@ -62,9 +66,11 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByLabel('Name *').fill(starName3);
         await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
@@ -83,9 +89,11 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByLabel('Name *').fill(starName4);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
@@ -102,9 +110,11 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByLabel('Name *').fill(starName5);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
