@@ -12,10 +12,10 @@
 name: Build project
 
 on:
-#  push:
-#    branches: [ develop ]
-#  pull_request:
-#    branches: [ develop, master, increment/*, release/* ]
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ develop, master, increment/*, release/* ]
   workflow_dispatch:
 
 jobs:
