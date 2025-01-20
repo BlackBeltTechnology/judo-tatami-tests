@@ -42,7 +42,7 @@ jobs:
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo /opt/judo/karaf-logs.sh tatami-tests temp/log/karaf ${{ steps.log_name.outputs.log_name }}
+        script: sudo /opt/judo/karaf-logs.sh tatami-tests tmp/log/karaf ${{ steps.log_name.outputs.log_name }}
 
     - name: Download file via SSH
       uses: nicklasfrahm/scp-action@main
