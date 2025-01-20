@@ -50,6 +50,7 @@ jobs:
         direction: download
         host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        fingerprint: ${{ secrets.TATAMI_TESTS_SSH_FINGERPRINT }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         source: |
           tmp/log/karaf/${LOG_NAME}-docker.log
