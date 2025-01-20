@@ -49,7 +49,7 @@ jobs:
       run: |
         mkdir -p ./log/karaf/
 
-    - name: Download file via SSH
+    - name: Download docker log file via SSH
       uses: nicklasfrahm/scp-action@main
       with:
         direction: download
@@ -57,10 +57,19 @@ jobs:
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         insecure_ignore_fingerprint: true
-        source: |
-          tmp/log/karaf/${{ steps.log_name.outputs.log_name }}-docker.log
-          tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
-        target: ./log/karaf/
+        source: tmp/log/karaf/${{ steps.log_name.outputs.log_name }}-docker.log
+        target: ./log/karaf/${{ steps.log_name.outputs.log_name }}-docker.log
+
+    - name: Download log file via SSH
+      uses: nicklasfrahm/scp-action@main
+      with:
+        direction: download
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        insecure_ignore_fingerprint: true
+        source: tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
+        target: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
 
     - name: ⬆️ Upload karaf log
       uses: actions/upload-artifact@v4.4.0
