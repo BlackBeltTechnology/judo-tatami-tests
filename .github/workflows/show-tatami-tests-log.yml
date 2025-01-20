@@ -1,0 +1,30 @@
+name: Import logs from tatami tests karaf
+on:
+  workflow_dispatch:
+    inputs:
+      numberOfPreviousLines:
+        description: 'Previous lines in the log:'
+        required: true
+        default: 2000
+        type: number
+  pull_request:
+    branches: [ develop, master, increment/*, release/* ]
+
+jobs:
+  createTatamiLogs:
+    runs-on: judong
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+
+    - name: chmod log script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo docker  exec tatami-tests tail -n 1000 -f /tatami-tests/data/log/karaf.log
+
