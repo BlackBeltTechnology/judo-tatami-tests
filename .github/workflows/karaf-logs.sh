@@ -19,6 +19,8 @@ if [ -z "$INSTANCE_EXIST" ]; then
   exit 2
 fi
 
+mkdir -p "${LOG_PATH}"
+
 docker logs "$INSTANCE_NAME" > "${LOG_PATH}"/"${LOG_NAME}"-docker.log
 
 docker cp "$INSTANCE_NAME":/data/log/karaf.log "${LOG_PATH}"/"${LOG_NAME}".log
