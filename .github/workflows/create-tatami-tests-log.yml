@@ -5,7 +5,7 @@ on:
     branches: [ develop, master, increment/*, release/* ]
 
 jobs:
-  deployTatamiTests:
+  createTatamiLogs:
     runs-on: judong
     steps:
     - uses: actions/checkout@v2
