@@ -193,7 +193,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
     await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
 
     //Clear elements
     await page.goto('');
@@ -204,7 +204,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
       { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByLabel('Select all rows').check();
+    await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
@@ -213,9 +213,9 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
-    ]);
+    ])
 
-    await page.getByLabel('Select all rows').check();
+    await page.getByRole("row", { name : creatureName}).getByRole('gridcell').first().click();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
   });

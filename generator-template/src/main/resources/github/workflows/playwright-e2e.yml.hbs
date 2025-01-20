@@ -195,3 +195,73 @@ jobs:
           embed-description: ":x: FAILURE [Github Action](https://github.com/{{ string '${'}}{{ string '{'}} github.repository {{ string '}'}}{{ string '}'}}/actions/runs/{{ string '${'}}{{ string '{'}} github.run_id {{ string '}'}}{{ string '}'}})"
           embed-image-url: "https://i.giphy.com/KDRv3QggAjyo.gif"
 
+
+  createTatamiLogs:
+    timeout-minutes: 5
+    if: always()
+    runs-on: judong
+    needs:
+    {{# each  model.models as | model | }}
+    {{# if model.playwrightTest }}
+      - {{ model.name }}
+    {{/ if }}
+    {{/ each }}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Copy log script to remote
+        uses: garygrossgarten/github-action-scp@release
+        with:
+          local: "{{ string '${'}}{{ string '{'}} github.workspace {{ string '}'}}{{ string '}'}}/.github/workflows/karaf-logs.sh"
+          remote: "/opt/judo/karaf-logs.sh"
+          host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+          username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+          privateKey: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+
+      - name: chmod log script
+        uses: appleboy/ssh-action@master
+        with:
+          host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+          username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+          key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+          port: 22
+          script: sudo chmod ugo+rx /opt/judo/karaf-logs.sh
+
+      - name: 🔢 Create log name
+        id: log_name
+        run: |-
+          echo "log_name=tatami-tests.$(date +%Y%m%d_%H%M%S)" >> $GITHUB_OUTPUT
+
+      - name: executing remote ssh commands using password
+        uses: appleboy/ssh-action@master
+        with:
+          host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+          username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+          key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+          port: 22
+          script: sudo /opt/judo/karaf-logs.sh tatami-tests tmp/log/karaf {{ string '${'}}{{ string '{'}} steps.log_name.outputs.log_name {{ string '}'}}{{ string '}'}}
+
+      - name: 🔢 Make directory
+        shell: bash
+        run: |
+          mkdir -p ./log/karaf/
+
+      - name: Download log file via SSH
+        uses: nicklasfrahm/scp-action@main
+        with:
+          direction: download
+          host: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_HOST {{ string '}'}}{{ string '}'}}
+          username: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_USER {{ string '}'}}{{ string '}'}}
+          key: {{ string '${'}}{{ string '{'}} secrets.TATAMI_TESTS_SSH_PRIVATE_KEY {{ string '}'}}{{ string '}'}}
+          insecure_ignore_fingerprint: true
+          source: tmp/log/karaf/{{ string '${'}}{{ string '{'}} steps.log_name.outputs.log_name {{ string '}'}}{{ string '}'}}.log
+          target: ./log/karaf/{{ string '${'}}{{ string '{'}} steps.log_name.outputs.log_name {{ string '}'}}{{ string '}'}}.log
+
+      - name: ⬆️ Upload karaf log
+        uses: actions/upload-artifact@v4.4.0
+        if: always()
+        with:
+          name: {{ string '${'}}{{ string '{'}} steps.log_name.outputs.log_name {{ string '}'}}{{ string '}'}}_karaf_log
+          path: ./log/karaf/{{ string '${'}}{{ string '{'}} steps.log_name.outputs.log_name {{ string '}'}}{{ string '}'}}.log
+          retention-days: 10
