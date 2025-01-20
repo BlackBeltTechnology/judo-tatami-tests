@@ -64,6 +64,6 @@ jobs:
       uses: actions/upload-artifact@v4.4.0
       if: always()
       with:
-        name: karaf_log
+        name: ${{ steps.log_name.outputs.log_name }}_karaf_log
         path: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
         retention-days: 10
