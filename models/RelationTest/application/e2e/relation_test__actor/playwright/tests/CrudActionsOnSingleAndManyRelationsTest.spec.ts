@@ -33,12 +33,12 @@ test.describe('Test CRUD actions on single and many relations', () => {
     const prepareOwner = async (page: Page, transferName: string, transferC: string) => {
         await page.goto('');
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferName);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -85,7 +85,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -188,7 +188,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -299,7 +299,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -358,7 +358,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -396,7 +396,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectF' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
@@ -414,7 +414,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ]);
         await expect(page.getByRole('grid')).toContainText(transferF2);
         await openClearAndApplyFilters(page, apiHelper, 1);
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Equal', value: transferA, type: 'text' },
         ]);
@@ -536,7 +536,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -556,7 +556,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -623,7 +623,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);

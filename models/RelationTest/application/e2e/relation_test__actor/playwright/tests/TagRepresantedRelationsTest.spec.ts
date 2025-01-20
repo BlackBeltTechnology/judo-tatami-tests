@@ -11,7 +11,7 @@ test.describe('Test the collection relations as tag component', () => {
     const prepareOwner = async (page: Page, transferAName: string, transferC1Name: string,  transferE1Name: string) => {
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
@@ -171,19 +171,19 @@ test.describe('Test the collection relations as tag component', () => {
         
         await page.goto('');
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC3Name);
@@ -268,7 +268,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         const manyAssociationAssociationTagComponentId = "Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.getByRole('button', { name: 'TransferObjectE' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
@@ -469,7 +469,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.goto('');
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
@@ -571,7 +571,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.goto('');
         
-        await page.getByRole('button', { name: 'TransferObjectE' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
@@ -750,7 +750,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.goto('');
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);

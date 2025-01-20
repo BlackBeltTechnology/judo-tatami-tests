@@ -11,7 +11,7 @@ test.describe('Test the single association table component', () => {
     const prepareOwner = async (page: Page, transferAName: string, transferB1Name: string, transferB2Name: string) => {
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
@@ -22,7 +22,7 @@ test.describe('Test the single association table component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await page.getByRole('button', { name: '󰌷' }).first().click();
@@ -119,13 +119,13 @@ test.describe('Test the single association table component', () => {
         await expect(page.getByLabel('Field')).toHaveValue(transferB1Name);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*get$/);
 
@@ -148,13 +148,13 @@ test.describe('Test the single association table component', () => {
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('button', { name: '󰌷' }).first().click();
 

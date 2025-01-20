@@ -127,13 +127,13 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await prepareOwner(page, transferA, {transferC : transferC1});
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -174,7 +174,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
@@ -184,7 +184,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }).first(), /.*~range$/); 
@@ -233,13 +233,13 @@ test.describe('Test selected range items are not selectable in the selector dial
         const transferDName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferBName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await page.getByRole('button', { name: '󰌷' }).nth(1).click();
@@ -304,7 +304,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1);
@@ -318,7 +318,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -355,7 +355,7 @@ test.describe('Test selected range items are not selectable in the selector dial
       
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -375,7 +375,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC1);
@@ -389,7 +389,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC3);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -428,7 +428,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectF' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF1);
@@ -442,7 +442,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF3);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
@@ -478,7 +478,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await prepareOwner(page, transferA, {});
 
-        await page.getByRole('button', { name: 'TransferObjectA' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
