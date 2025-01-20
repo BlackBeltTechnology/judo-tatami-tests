@@ -77,7 +77,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferA);
             
         await page.getByRole('button', { name: 'ManyAssociationAssociation 󰁔' }).click();
-        await expect(page.getByRole('grid')).toContainText('No results found.');
+        await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         
         if (options.transferC) {
@@ -85,7 +85,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         }
 
         await page.getByRole('button', { name: 'ManyAssociationComposition 󰁔' }).click();
-        await expect(page.getByRole('grid')).toContainText('No results found.');
+        await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
         if (options.transferE) {

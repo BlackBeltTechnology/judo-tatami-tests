@@ -641,8 +641,9 @@ jobs:
 
 
   createTatamiLogs:
+    name: ⬇️ Import tatami logs
     timeout-minutes: 5
-    if: always()
+    if: failure()
     runs-on: judong
     needs:
       - ActionGroupTest
