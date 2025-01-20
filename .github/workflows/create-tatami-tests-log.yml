@@ -53,8 +53,8 @@ jobs:
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         insecure_ignore_fingerprint: true
         source: |
-          tmp/log/karaf/${LOG_NAME}-docker.log
-          tmp/log/karaf/${LOG_NAME}.log
+          tmp/log/karaf/${{ steps.log_name.outputs.log_name }}-docker.log
+          tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
         target: ./log/karaf/
 
     - name: ⬆️ Upload karaf log
@@ -62,7 +62,7 @@ jobs:
       if: always()
       with:
         name: karaf_log
-        path: ./log/karaf/${LOG_NAME}.log
+        path: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
         retention-days: 10
 
     - name: ⬆️ Upload karaf docker log
@@ -70,7 +70,7 @@ jobs:
       if: always()
       with:
         name: karaf_docker_log
-        path: ./log/karaf/${LOG_NAME}-docker.log
+        path: ./log/karaf/${{ steps.log_name.outputs.log_name }}-docker.log
         retention-days: 10
 
 
