@@ -21,6 +21,4 @@ fi
 
 mkdir -p "${LOG_PATH}"
 
-docker logs "$INSTANCE_NAME" > "${LOG_PATH}"/"${LOG_NAME}"-docker.log
-
 docker cp "$INSTANCE_NAME":/tatami-tests/data/log/karaf.log "${LOG_PATH}"/"${LOG_NAME}".log
