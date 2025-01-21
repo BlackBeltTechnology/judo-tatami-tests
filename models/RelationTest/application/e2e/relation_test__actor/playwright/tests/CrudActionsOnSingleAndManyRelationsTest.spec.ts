@@ -31,7 +31,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
     const transfer3 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
     const prepareOwner = async (page: Page, transferName: string, transferC: string) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -51,7 +51,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await page.waitForTimeout(200);
-        await page.getByRole('button', { name: '󱪝' }).nth(3).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }).nth(1), /.*template$/);
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await page.waitForTimeout(200);
@@ -61,7 +61,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ], true);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-        await page.waitForTimeout(300);
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
@@ -83,8 +83,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
-
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -187,7 +185,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -298,7 +295,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -357,7 +353,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -395,7 +390,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF);
@@ -535,7 +529,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -555,7 +548,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
@@ -584,6 +576,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${transferC2}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
         await page.getByRole('button', { name: '󰅀' }).first().click();
@@ -598,7 +591,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await page.waitForTimeout(200);
-
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
         await page.getByRole('button', { name: '󰈈' }).first().click();
@@ -622,7 +614,6 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        await page.goto('');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },

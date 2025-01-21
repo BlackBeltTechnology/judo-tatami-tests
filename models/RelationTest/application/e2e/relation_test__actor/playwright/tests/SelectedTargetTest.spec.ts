@@ -16,7 +16,7 @@ test.describe('Test selected range items are not selectable in the selector dial
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareOwner = async (page: Page, transferA: string, options : TransferOptions) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*list$/); 
 
@@ -49,13 +49,11 @@ test.describe('Test selected range items are not selectable in the selector dial
             await page.waitForTimeout(200);
         }
     
-
         if (options.transferESingle) {
-            await page.getByRole('button', { name: '󱪝' }).nth(3).click();
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }).nth(1), /.*template$/);
             await page.getByRole('textbox', { name: 'Field' }).fill(options.transferESingle);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
             await page.waitForTimeout(300);
-    
         }    
 
         if (options.transferC) {
@@ -173,7 +171,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -195,7 +193,9 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }).nth(1), /.*~range$/); 
+        await page.waitForTimeout(200);
+
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }).first(), /.*~range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2Name, type: 'text' },
@@ -203,6 +203,8 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.waitForTimeout(200);
+        
         await page.getByRole('textbox', { name: 'Name' }).click(); 
         await page.getByRole('textbox', { name: 'Name' }).fill(transferAName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
@@ -232,7 +234,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         const transferBName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferDName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();

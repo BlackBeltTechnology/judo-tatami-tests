@@ -34,7 +34,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3A8c8ISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -77,7 +77,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BLGcISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -121,7 +121,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BLGcISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -199,7 +199,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3A8c8ISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -276,7 +276,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -327,7 +327,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationAssociationInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationAssociationInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -377,7 +377,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -462,7 +462,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationAssociationInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationAssociationInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -548,7 +548,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -611,7 +611,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -673,7 +673,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
@@ -734,7 +734,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
         const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 

@@ -10,7 +10,7 @@ test.describe('Test the collection relations as tag component', () => {
 
     const prepareOwner = async (page: Page, transferAName: string, transferC1Name: string,  transferE1Name: string) => {
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -56,7 +56,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         const manyAggregationCompositionTagComponentId = "Actor/(esm/_2vNkEIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -165,11 +165,9 @@ test.describe('Test the collection relations as tag component', () => {
         const transferC2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
-
         const manyAggregationAssociationTagComponentId = "Actor/(esm/_2vWG8IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
@@ -264,7 +262,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         const manyAssociationAssociationTagComponentId = "Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
@@ -360,8 +358,6 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await page.goto('');
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -467,7 +463,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferC3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
@@ -569,7 +565,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
@@ -660,7 +656,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE4Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -748,7 +744,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferB3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await Promise.all([page.waitForResponse(/.*judo-color-logo.png$/), page.goto('')]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
