@@ -285,7 +285,6 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.getByRole('textbox', { name: 'Field' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
-
         await page.waitForTimeout(200);
 
         // selector dialog

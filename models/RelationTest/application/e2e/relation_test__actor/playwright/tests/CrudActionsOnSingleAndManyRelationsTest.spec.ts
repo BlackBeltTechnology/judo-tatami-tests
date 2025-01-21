@@ -69,10 +69,12 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferName }), /.*get$/);
         await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'ManyAssociationAssociation 󰁔' }), /.*list$/);
+        await page.waitForTimeout(200);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         await expect(page.getByRole('tabpanel')).toContainText(transferC);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'ManyAssociationComposition 󰁔' }), /.*list$/);
+        await page.waitForTimeout(200);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
@@ -89,6 +91,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'ManyAssociationAssociation 󰁔' }), /.*list$/);
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [

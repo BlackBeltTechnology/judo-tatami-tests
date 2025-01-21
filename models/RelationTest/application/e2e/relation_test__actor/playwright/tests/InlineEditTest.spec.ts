@@ -54,7 +54,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
@@ -97,7 +97,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
@@ -160,10 +160,10 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await compontenLocator.getByLabel('Edit').nth(1).click();
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
         await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
@@ -173,7 +173,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
 
         await page.getByLabel('Undo / Cancel').click();
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         // the undone row is not visible but presented in the data
         await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
@@ -238,10 +238,10 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await compontenLocator.getByLabel('Edit').nth(1).click();
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
         await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
@@ -251,7 +251,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
 
         await page.getByLabel('Undo / Cancel').click();
-        page.waitForTimeout(200);
+        await page.waitForTimeout(200);
 
         // the undone row is not visible but presented in the data
         await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
