@@ -12,7 +12,7 @@ test.describe('Test Single Association View Page', () => {
         await page.goto('');
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
         
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByRole('checkbox', { name: 'Real' }).check();
@@ -39,7 +39,7 @@ test.describe('Test Single Association View Page', () => {
 
         await page.getByText(galaxyName).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(starName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);

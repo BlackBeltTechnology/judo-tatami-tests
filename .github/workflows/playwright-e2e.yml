@@ -639,3 +639,74 @@ jobs:
           embed-description: ":x: FAILURE [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
           embed-image-url: "https://i.giphy.com/KDRv3QggAjyo.gif"
 
+
+  createTatamiLogs:
+    name: ⬇️ Import tatami logs
+    timeout-minutes: 5
+    if: failure()
+    runs-on: judong
+    needs:
+      - ActionGroupTest
+      - CRUDActionsTest
+      - OperationParametersTest
+      - RelationTest
+      - DebateTest
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Copy log script to remote
+        uses: garygrossgarten/github-action-scp@release
+        with:
+          local: "${{ github.workspace }}/.github/workflows/karaf-logs.sh"
+          remote: "/opt/judo/karaf-logs.sh"
+          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+          privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+
+      - name: chmod log script
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+          port: 22
+          script: sudo chmod ugo+rx /opt/judo/karaf-logs.sh
+
+      - name: 🔢 Create log name
+        id: log_name
+        run: |-
+          echo "log_name=tatami-tests.$(date +%Y%m%d_%H%M%S)" >> $GITHUB_OUTPUT
+
+      - name: executing remote ssh commands using password
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+          port: 22
+          script: sudo /opt/judo/karaf-logs.sh tatami-tests tmp/log/karaf ${{ steps.log_name.outputs.log_name }}
+
+      - name: 🔢 Make directory
+        shell: bash
+        run: |
+          mkdir -p ./log/karaf/
+
+      - name: Download log file via SSH
+        uses: nicklasfrahm/scp-action@main
+        with:
+          direction: download
+          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+          insecure_ignore_fingerprint: true
+          source: tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
+          target: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
+
+      - name: ⬆️ Upload karaf log
+        uses: actions/upload-artifact@v4.4.0
+        if: always()
+        with:
+          name: ${{ steps.log_name.outputs.log_name }}_karaf_log
+          path: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
+          retention-days: 10

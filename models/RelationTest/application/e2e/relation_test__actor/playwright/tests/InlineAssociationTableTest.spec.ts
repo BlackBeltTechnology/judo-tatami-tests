@@ -10,8 +10,8 @@ test.describe('Test the single association table component', () => {
 
     const prepareOwner = async (page: Page, transferAName: string, transferB1Name: string, transferB2Name: string) => {
 
-        await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
@@ -22,7 +22,7 @@ test.describe('Test the single association table component', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await page.getByRole('button', { name: '󰌷' }).first().click();
@@ -33,7 +33,8 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-        await page.getByRole('button', { name: '󰌷' }).nth(1).click();
+        await page.waitForTimeout(200);
+        await page.getByRole('button', { name: '󰌷' }).first().click();
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2Name, type: 'text' },
@@ -41,6 +42,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(transferAName);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
@@ -99,7 +101,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('gridcell', { name: transferB1Name }).click();
         await page.getByText('BackSet').click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-
+        await page.waitForTimeout(200);
         await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toHaveValue(transferB1Name);
         await expect(page.getByLabel('SingleDerivedAssAssB')).toHaveValue(transferB1Name);
 
@@ -119,13 +121,13 @@ test.describe('Test the single association table component', () => {
         await expect(page.getByLabel('Field')).toHaveValue(transferB1Name);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*get$/);
 
@@ -139,7 +141,7 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('gridcell', { name: transferB3Name }).click();
         await page.getByText('BackSet').click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-
+        await page.waitForTimeout(200);
         await expect(page.getByRole('combobox', { name: 'SingleReqAssAssB' })).toHaveValue(transferB3Name);
 
     });
@@ -147,14 +149,14 @@ test.describe('Test the single association table component', () => {
     test('Test Single Required Association/Association Table Component (TransferB) Form throw error if not set', async ({ page }) => {
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'InlineSingleAssociations' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
@@ -164,7 +166,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
-
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󰆓 Create' }).click(); 
 
         await Promise.all([

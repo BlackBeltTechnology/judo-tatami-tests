@@ -57,7 +57,8 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('textbox').fill(planetName);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
     
-    await expect(tableHelper.getRows(page)).toHaveCount(1);
+    await page.waitForTimeout(200);
+    await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
     await assertRows(tableHelper, page, [
          [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
     ]);
@@ -102,8 +103,6 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const id = faker.number.int({min: 1000, max: 1000000})
 
-    await page.goto('');
-
     await prepareTest(page, galaxyName, starName, planetName)
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
@@ -122,6 +121,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await expect(page.getByRole('grid')).toContainText('burning bush');
@@ -134,6 +134,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
     await expect(page.getByRole('grid')).toContainText('burning bush');
@@ -142,6 +143,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
 
+    await page.waitForTimeout(200);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await expect(page.getByRole('grid')).toContainText('burning bush');
     await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
@@ -156,6 +158,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await expect(page.getByRole('grid')).toContainText('burning bush');
@@ -173,15 +176,11 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
   });
 
   test('After the create operation, the created item appeared', async ({ page }) => {
-    await page.goto('');
-
     const galaxyName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
     const id = faker.number.int({min: 1000, max: 1000000})
-
-    await page.goto('');
 
     await prepareTest(page, galaxyName, starName, planetName);
 
@@ -193,10 +192,9 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
     await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
 
     //Clear elements
-    await page.goto('');
     await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
     await openClearAndApplyFilters(page, apiHelper, 1);
@@ -204,18 +202,17 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
       { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByLabel('Select all rows').check();
+    await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
-    await page.goto('');
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
-    ]);
+    ])
 
-    await page.getByLabel('Select all rows').check();
+    await page.getByRole("row", { name : creatureName}).getByRole('gridcell').first().click();
     await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
   });
