@@ -13,7 +13,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
@@ -31,7 +31,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
@@ -89,14 +89,14 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellationName);
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellation1Name);

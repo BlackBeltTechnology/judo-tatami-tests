@@ -12,13 +12,13 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await page.goto('');
 
           await page.getByRole('button', { name: '󰀎 Crews' }).click();
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'CrewName' }).click();
           await page.getByRole('textbox', { name: 'CrewName' }).fill(crewName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
           await page.getByRole('button', { name: '󱓞 Engines' }).click();
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).fill(engineName);
           await page.getByRole('textbox', { name: 'EnginePerformance' }).click();
           await page.getByRole('textbox', { name: 'EnginePerformance' }).fill('242');
@@ -27,7 +27,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
           await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Diameter' }).click();
           await page.getByRole('textbox', { name: 'Diameter' }).fill('123');
           await page.getByRole('textbox', { name: 'Lenght' }).click();

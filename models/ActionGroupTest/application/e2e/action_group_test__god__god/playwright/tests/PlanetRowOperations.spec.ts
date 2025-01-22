@@ -12,7 +12,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.goto('');
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
           
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(galaxyName);
           await page.getByRole('checkbox', { name: 'Real' }).check();
@@ -35,7 +35,7 @@ test.describe('Test the row operations on Planet', () => {
 
           await page.getByText(galaxyName).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
@@ -49,11 +49,11 @@ test.describe('Test the row operations on Planet', () => {
 
           await page.getByText(starName).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox').fill(planetName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
+          await page.waitForTimeout(200);
+          await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
           ]);

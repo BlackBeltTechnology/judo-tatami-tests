@@ -12,7 +12,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.goto('');
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
           
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(galaxyName);
           await page.getByRole('checkbox', { name: 'Real' }).check();
@@ -138,7 +138,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
 
-          await page.getByRole('button', { name: '󱪝', exact: true }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(astro);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
@@ -225,7 +225,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-          await page.getByRole('button', { name: '󱪝', exact: true }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(astro);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
@@ -363,7 +363,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByText(galaxyName).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
@@ -376,7 +376,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByText(starName).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox').fill(planetName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);

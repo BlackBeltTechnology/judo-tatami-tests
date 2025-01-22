@@ -13,7 +13,7 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(probeName);
           await page.getByRole('textbox', { name: 'Mass' }).click();
@@ -87,7 +87,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await expect(page.getByRole('grid')).not.toContainText(starNameUpdated);
 
           await page.getByRole('button', { name: 'ObservedStars 󰁔' }).click();
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(starName01);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
