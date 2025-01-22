@@ -100,6 +100,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('gridcell', { name : 'The B'}).click();
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
@@ -129,6 +130,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
@@ -172,6 +174,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB);
         await page.getByRole('button', { name: '󰆓 Create' }).click();
@@ -219,6 +222,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
@@ -236,6 +240,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
         await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
@@ -255,6 +260,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferC }), /.*get$/);
         await page.getByLabel('Field').click();
@@ -271,6 +277,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
         await page.getByRole('row', { name: `Select row ${transferC2}` }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferC2);
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();

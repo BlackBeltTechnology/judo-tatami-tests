@@ -1,8 +1,6 @@
 name: Import logs from tatami tests karaf
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [ develop, master, increment/*, release/* ]
 
 jobs:
   createTatamiLogs:

@@ -107,6 +107,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           ]);
           await page.getByRole('gridcell', { name: starName01 }).click();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.waitForTimeout(200);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName01);

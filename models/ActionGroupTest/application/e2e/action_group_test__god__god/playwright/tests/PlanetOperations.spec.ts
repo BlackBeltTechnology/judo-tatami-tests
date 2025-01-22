@@ -27,7 +27,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -88,6 +88,7 @@ test.describe('Test the operations on Planet', () => {
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -132,6 +133,7 @@ test.describe('Test the operations on Planet', () => {
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -204,6 +206,7 @@ test.describe('Test the operations on Planet', () => {
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
           await page.getByRole('button', { name: '󰅂 chooseTheMessiah' }).click();
@@ -239,6 +242,7 @@ test.describe('Test the operations on Planet', () => {
           ]);
           await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
           await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
           
           await expect(tableHelper.getRows(page)).toHaveCount(1);

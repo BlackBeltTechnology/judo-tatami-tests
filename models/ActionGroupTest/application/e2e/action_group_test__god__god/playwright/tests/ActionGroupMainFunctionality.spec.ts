@@ -27,7 +27,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
      };
 
      test('Filter the created TestGalaxy (Access Table page : Filter)', async ({ page }) => {

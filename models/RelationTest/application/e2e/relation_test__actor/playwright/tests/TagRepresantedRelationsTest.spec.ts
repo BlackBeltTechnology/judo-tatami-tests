@@ -154,8 +154,10 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('gridcell', { name: name }).click();
         if(waitForResponse) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*manyDerivedAssociationAssociation\/~list$/); 
+            await page.waitForTimeout(200);
         } else {
             await page.getByRole('button', { name: '󱫄 Add' }).click(); 
+            await page.waitForTimeout(200);
         }
     }
 

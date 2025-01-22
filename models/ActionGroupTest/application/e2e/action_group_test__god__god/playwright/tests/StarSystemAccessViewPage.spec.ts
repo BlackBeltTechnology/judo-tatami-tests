@@ -77,6 +77,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);

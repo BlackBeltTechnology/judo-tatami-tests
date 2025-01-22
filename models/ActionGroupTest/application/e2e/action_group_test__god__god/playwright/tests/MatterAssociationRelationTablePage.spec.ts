@@ -303,6 +303,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
@@ -336,6 +337,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
     await page.getByRole('row', { name: `Select row interstellarMedium ${formatNumber(MASS_2)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
@@ -359,7 +361,8 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();
     await page.getByRole('row', { name: `Select row interstellarMedium ${formatNumber(MASS_2)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
-
+    await page.waitForTimeout(200);
+    
     await expect(tableHelper.getRows(page)).toHaveCount(3);
     await assertRows(tableHelper, page, [
       [{ cellName: 'type', textOperation: 'Contain', value: 'dark' }, { cellName: 'mass', textOperation: 'Have', value: formatNumber(MASS_0) }],

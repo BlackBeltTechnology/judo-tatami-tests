@@ -27,7 +27,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },

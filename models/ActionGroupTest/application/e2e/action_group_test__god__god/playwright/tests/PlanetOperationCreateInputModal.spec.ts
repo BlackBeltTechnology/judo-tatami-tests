@@ -134,6 +134,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
     await expect(page.getByRole('grid')).toContainText('burning bush');
@@ -157,6 +158,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
     await expect(page.getByRole('grid')).toContainText('burning bush');
