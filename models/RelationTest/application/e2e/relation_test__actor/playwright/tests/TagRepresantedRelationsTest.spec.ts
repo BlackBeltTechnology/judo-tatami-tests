@@ -10,8 +10,8 @@ test.describe('Test the collection relations as tag component', () => {
 
     const prepareOwner = async (page: Page, transferAName: string, transferC1Name: string,  transferE1Name: string) => {
 
-        await page.goto('');
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
@@ -56,7 +56,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         const manyAggregationCompositionTagComponentId = "Actor/(esm/_2vNkEIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -154,8 +154,10 @@ test.describe('Test the collection relations as tag component', () => {
         await page.getByRole('gridcell', { name: name }).click();
         if(waitForResponse) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*manyDerivedAssociationAssociation\/~list$/); 
+            await page.waitForTimeout(200);
         } else {
             await page.getByRole('button', { name: '󱫄 Add' }).click(); 
+            await page.waitForTimeout(200);
         }
     }
 
@@ -165,25 +167,23 @@ test.describe('Test the collection relations as tag component', () => {
         const transferC2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
-
         const manyAggregationAssociationTagComponentId = "Actor/(esm/_2vWG8IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC3Name);
@@ -264,11 +264,11 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         const manyAssociationAssociationTagComponentId = "Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
         
-        await page.getByRole('button', { name: 'TransferObjectE' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
@@ -287,7 +287,6 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.getByRole('textbox', { name: 'Field' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
-
         await page.waitForTimeout(200);
 
         // selector dialog
@@ -360,8 +359,6 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await page.goto('');
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -467,9 +464,9 @@ test.describe('Test the collection relations as tag component', () => {
         const transferC3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'TransferObjectC' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
@@ -569,9 +566,9 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         
-        await page.getByRole('button', { name: 'TransferObjectE' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
@@ -660,7 +657,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE4Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -748,9 +745,9 @@ test.describe('Test the collection relations as tag component', () => {
         const transferB3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await Promise.all([page.waitForResponse(/.*judo-color-logo.png$/), page.goto('')]);
 
-        await page.getByRole('button', { name: 'TransferObjectB' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);

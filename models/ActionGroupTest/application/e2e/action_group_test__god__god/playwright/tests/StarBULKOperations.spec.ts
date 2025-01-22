@@ -12,7 +12,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.goto('');
           await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
           
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(galaxyName);
           await page.getByRole('checkbox', { name: 'Real' }).check();
@@ -27,7 +27,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
           await page.getByLabel('Astronomer').click();
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -45,16 +45,16 @@ test.describe('Test the BULK operations on Stars', () => {
 
           await prepareTest(page, galaxyName);
 
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).fill(starName);
           await page.getByRole('button', { name: '󰄬 Ok' }).click();
           await page.getByRole('button', { name: '󰆓 Update' }).click();
           await page.getByRole('gridcell', { name: starName }).click();
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox').fill(planetName1);
           await page.getByRole('button', { name: '󰄬 Ok' }).click();
           await page.waitForTimeout(200);
-          await page.getByRole('button', { name: '󱪝 Create' }).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox').fill(planetName2);
           await page.getByRole('button', { name: '󰄬 Ok' }).click();
           await page.waitForTimeout(200);
