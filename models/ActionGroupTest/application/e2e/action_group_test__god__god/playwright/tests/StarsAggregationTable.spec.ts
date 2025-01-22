@@ -16,7 +16,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.goto('');
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
@@ -43,19 +43,19 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
 
         await page.waitForTimeout(300);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
 
         await page.waitForTimeout(300);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
@@ -118,7 +118,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         ]);
 
         await page.getByRole('gridcell', { name: 'B' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox').click();
         await page.getByRole('textbox').fill('CC');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
@@ -145,7 +145,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
@@ -158,11 +158,11 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
 
         // Create more at once
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await page.waitForTimeout(200);
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
         await page.getByRole('textbox', { name: 'Name' }).click();
@@ -194,7 +194,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('gridcell', { name: GALAXY_NAME_1, exact: true }).click();
 
         for (let name of nameList) {
-            await page.getByRole('button', { name: '󱪝 Create' }).click();
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -250,7 +250,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('gridcell', { name: GALAXY_NAME_2, exact: true }).click();
 
         for (const name of nameList) {
-            await page.getByRole('button', { name: '󱪝 Create' }).click();
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);

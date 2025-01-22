@@ -51,7 +51,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.goto('');
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByLabel('Constellation *').click();
@@ -69,7 +69,7 @@ test.describe('Single Aggregation Relation View Page', () => {
 
         await page.getByRole('gridcell', { name :galaxyName , exact: true }).click();
 
-        await page.getByRole('button', { name: '󱪝', exact: true }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
 
