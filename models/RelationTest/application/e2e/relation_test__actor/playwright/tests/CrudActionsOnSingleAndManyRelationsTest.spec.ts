@@ -362,6 +362,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'ManyAssociationComposition 󰁔' }), /.*list$/);
+        await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferD);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
