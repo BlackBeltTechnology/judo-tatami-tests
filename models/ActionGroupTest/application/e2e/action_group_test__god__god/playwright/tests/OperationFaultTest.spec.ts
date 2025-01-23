@@ -14,9 +14,9 @@ test.describe('Operation Input Modal', async () => {
     const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
     const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-    await page.goto('');
+    await apiHelper.gotoWithWait(page);
 
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
     await page.getByLabel('Name *').click();
@@ -36,6 +36,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(starName);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
     await page.getByRole('gridcell', { name: starName }).click();
@@ -52,7 +53,8 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+              await page.waitForTimeout(200);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     await page.getByRole('button', { name: '󰖚 Play God 󰅀' }).click();
 

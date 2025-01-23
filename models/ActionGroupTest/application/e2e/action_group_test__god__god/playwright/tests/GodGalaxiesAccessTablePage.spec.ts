@@ -9,17 +9,19 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string, magnitude?: number): Promise<void> => {
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(galaxyName);
         await page.getByRole('checkbox', { name: 'Real' }).check();
+        await page.getByRole('checkbox', { name: 'Real' }).uncheck();
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill('Aries');
         await page.getByLabel('OriginOfName').click();
         await page.getByLabel('OriginOfName').fill('Origin...');
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
+        await page.getByRole('checkbox', { name: 'Naked Eye' }).uncheck();
         await page.getByRole('textbox', { name: 'Magnitude' }).click();
         if (magnitude){
             await page.getByRole('textbox', { name: 'Magnitude' }).fill(magnitude.toString());
@@ -27,20 +29,24 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+
+        await page.waitForTimeout(200);
 };
 
     test('Loads data on Access Table', async ({ page }) => {
-        const galaxyName = 'AG-20';
+        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.gotoWithWait(page);
 
+        await prepareTest(page, galaxyName);
+
+    
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
         
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText(galaxyName);
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Maia Borealis');
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "constellation")).toHaveText('Aries');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "real").locator('> div span')).toHaveClass('mdi mdi-close-circle false');
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "magnitude")).toBeEmpty();
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "nakedEye").locator('> div span')).toHaveClass('mdi mdi-close-circle false');
@@ -64,7 +70,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         const galaxyNameF = prefix + "#F";
         const galaxyNameG = prefix + "#G";
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await prepareTest(page, galaxyNameA);
         await prepareTest(page, galaxyNameAA);
@@ -76,8 +82,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await prepareTest(page, galaxyNameF);
         await prepareTest(page, galaxyNameG);
 
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
@@ -217,7 +222,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         const galaxyNameE = prefix + "#E";
         const galaxyNameF = prefix + "#F";
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await prepareTest(page, galaxyNameA, -5);
         await prepareTest(page, galaxyNameB, -2);
@@ -331,7 +336,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         const galaxyNameE = prefix + "#E";
         const galaxyNameF = prefix + "#F";
         
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await prepareTest(page, galaxyNameA);
         await prepareTest(page, galaxyNameB);
@@ -340,7 +345,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await prepareTest(page, galaxyNameE, 1);
         await prepareTest(page, galaxyNameF);
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},

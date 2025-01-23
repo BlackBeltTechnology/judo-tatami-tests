@@ -10,8 +10,8 @@ test.describe('Single Aggregation Relation View Page', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-              await page.goto('');
-              await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+              await apiHelper.gotoWithWait(page);
+              await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
               
               await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
               await page.getByLabel('Name *').click();
@@ -36,20 +36,20 @@ test.describe('Single Aggregation Relation View Page', () => {
 
         await prepareTest(page, galaxyName);
         
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
-        await page.getByText(galaxyName).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
         // create Astronomer
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(astronomerName);
         await page.getByRole('dialog').getByPlaceholder('MM/DD/YYYY').fill('01/22/2025');
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -79,7 +79,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
@@ -91,8 +91,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
         await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -110,15 +109,16 @@ test.describe('Single Aggregation Relation View Page', () => {
     // https://blackbelt.atlassian.net/browse/JNG-5722
     test.skip('Check range of transient collections', async ({ page }) => {
         const galaxyName = 'Antennae Galaxies';
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: galaxyName }).click();
-        await page.getByLabel('Astronomer').click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
+        page.waitForTimeout(200);
         await page.getByRole('option', { name: 'Walter Lewin' }).click();
         await page.getByRole('button', { name: '󰆓 Update' }).click();
 

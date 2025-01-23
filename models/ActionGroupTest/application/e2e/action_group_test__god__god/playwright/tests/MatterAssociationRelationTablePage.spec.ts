@@ -15,8 +15,8 @@ test.describe('Test List Association Relation Table Page', () => {
   const MASS_2 = MASS_1 + 1;
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-      await page.goto('');
-      await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+      await apiHelper.gotoWithWait(page);
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
       
       await page.getByRole('button', { name: '󱪝 Create' }).click();
       await page.getByLabel('Name *').click();
@@ -31,14 +31,15 @@ test.describe('Test List Association Relation Table Page', () => {
       await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
       await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
       await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-      await page.getByLabel('Astronomer').click();
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
       await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
+      page.waitForTimeout(200);
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
   };
 
   const createGalaxyWithMatters = async (page: Page, galaxyName: string): Promise<void> => {
-    await page.goto('');
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
     
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').click();
@@ -53,15 +54,16 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
     await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
     await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-    await page.getByLabel('Astronomer').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
     await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
+    page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByText(galaxyName).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
@@ -263,10 +265,10 @@ test.describe('Test List Association Relation Table Page', () => {
   });
 
   test('Add and clear works on matters', async ({ page }) => {
-    await page.goto('');
+    await apiHelper.gotoWithWait(page);
 
     // Create test galaxy
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').click();
@@ -278,7 +280,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
 
     // Navigate to Galaxy
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
     ]);
@@ -290,19 +292,22 @@ test.describe('Test List Association Relation Table Page', () => {
     await page.getByText('Create Dark Matter').click();
     await page.getByLabel('Mass').click();
     await page.getByLabel('Mass').fill(MASS_0.toString());
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+              await page.waitForTimeout(200);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
     await page.getByText('Create Intergalactic Dust').click();
     await page.getByLabel('Mass').click();
     await page.getByLabel('Mass').fill(MASS_1.toString());
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+              await page.waitForTimeout(200);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
     await page.getByText('Create Interstellar Medium').click();
     await page.getByLabel('Mass').click();
     await page.getByLabel('Mass').fill(MASS_2.toString());
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+              await page.waitForTimeout(200);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     // Navigate to matters table page
     await page.getByRole('button', { name: 'Matter 󰁔' }).click();
@@ -414,8 +419,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await prepareTest(page, galaxyName);
 
-    await page.goto('');
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -477,8 +481,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await prepareTest(page, galaxyName);
 
-    await page.goto('');
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
