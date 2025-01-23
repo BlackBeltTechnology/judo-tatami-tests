@@ -26,24 +26,33 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
     await applyFilters(page, apiHelper, 0, doWait);
 }
 
-export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric', nth?: number) {
+export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric' | 'boolean', operationNth?: number, valueNth?: number) {
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText(attributeName).click();
-    if (nth !== undefined) {
-        await page.getByLabel(startOption, { exact: true }).click();
-        await page.getByRole('option', { name: option }).click();
+    if (valueNth !== undefined) {
+        if (operationNth !== undefined) {
+            await page.getByLabel(startOption, { exact: true }).nth(operationNth).click();
+        } else {
+            await page.getByLabel(startOption, { exact: true }).click();
+        }
+        await page.getByRole('option', { name: option, exact: true }).click();
         if (type === 'text') {
-            await page.getByRole('textbox', { name: attributeName }).nth(nth).click();
-            await page.getByRole('textbox', { name: attributeName }).nth(nth).fill(value);
+            await page.getByRole('textbox', { name: attributeName }).nth(valueNth).click();
+            await page.getByRole('textbox', { name: attributeName }).nth(valueNth).fill(value);
         } else if (type === 'numeric') {
-            await page.getByLabel(attributeName).nth(nth).click();
-            await page.getByLabel(attributeName).nth(nth).fill(value);
+            await page.getByLabel(attributeName).nth(valueNth).click();
+            await page.getByLabel(attributeName).nth(valueNth).fill(value);
+        } else if (type === 'boolean') {
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
         }
 
     } else {
-        await page.getByLabel(startOption).click();
+        if (operationNth !== undefined) {
+            await page.getByLabel(startOption, { exact: true }).nth(operationNth).click();
+        } else {
+            await page.getByLabel(startOption, { exact: true }).click();
+        }
         await page.getByRole('option', { name: option, exact: true }).click();
         if (type === 'text') {
             await page.getByRole('textbox', { name: attributeName }).click();
@@ -51,6 +60,7 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
         } else if (type === 'numeric') {
             await page.getByRole('spinbutton', { name: attributeName }).click();
             await page.getByRole('spinbutton', { name: attributeName }).fill(value);
+        } else if (type === 'boolean') {
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
         }
@@ -68,7 +78,7 @@ export async function applyFilters(page: Page, apiHelper: ApiHelper, count: numb
 export async function openAddAndApplyFilters(page: Page, apiHelper: ApiHelper, filters: AddFilterSpec[], doWait?: boolean) {
     await openFilter(page, true);
     for (const filter of filters) {
-        await addFilter(page, filter.attributeName, filter.startOption, filter.option, filter.value, filter.type, filter.nth);
+        await addFilter(page, filter.attributeName, filter.startOption, filter.option, filter.value, filter.type, filter.operationNth, filter.valueNth);
     }
     await applyFilters(page, apiHelper, filters.length, doWait);
 }
@@ -111,8 +121,9 @@ export interface AddFilterSpec {
     startOption: string;
     option: string;
     value: string;
-    type?: 'text' | 'numeric';
-    nth?: number;
+    type?: 'text' | 'numeric' | "boolean";
+    operationNth?: number;
+    valueNth?: number;
 }
 
 export interface CellAssertData {
