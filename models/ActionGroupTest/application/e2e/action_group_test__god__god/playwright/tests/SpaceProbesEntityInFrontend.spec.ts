@@ -9,7 +9,7 @@ test.describe('Test the space probe entity on Frontend', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, probeName: string, starName: string): Promise<void> => {
-          await page.goto('');
+          await apiHelper.gotoWithWait(page);
 
           await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
 
@@ -25,6 +25,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByLabel('Name *').click();
           await page.getByLabel('Name *').fill(starName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await page.waitForTimeout(200);
           await page.waitForTimeout(300); 
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
