@@ -13,7 +13,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
@@ -27,15 +27,12 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     };
 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
-        await page.goto('');
-
         // Create test galaxy
-
         await prepareTest(page, GALAXY_NAME_0);
 
         // Work with galaxy
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
@@ -46,21 +43,19 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-
-        await page.waitForTimeout(300);
+          await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-
-        await page.waitForTimeout(300);
+          await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await page.waitForTimeout(200);
 
-        await page.waitForTimeout(300);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
@@ -123,7 +118,9 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await page.getByRole('textbox').fill('CC');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await page.waitForTimeout(200);
+
+        await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
 
         await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText('CC');
 
@@ -176,8 +173,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     });
 
     test('Paging Aggregation Table', async ({ page }) => {
-        await page.goto('');
-
         // Create test galaxy
 
         await prepareTest(page, GALAXY_NAME_1);
@@ -186,7 +181,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
         ]);
@@ -232,8 +227,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     });
 
     test('Sorting on Aggregation Table', async ({ page }) => {
-        await page.goto('');
-
         // Create test galaxy
 
         await prepareTest(page, GALAXY_NAME_2);
@@ -242,7 +235,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
         ]);

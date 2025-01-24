@@ -21,4 +21,12 @@ fi
 
 mkdir -p "${LOG_PATH}"
 
-docker cp "$INSTANCE_NAME":/tatami-tests/data/log/karaf.log "${LOG_PATH}"/"${LOG_NAME}".log
+#docker cp "$INSTANCE_NAME":/tatami-tests/data/log/karaf.log "${LOG_PATH}"/"${LOG_NAME}".log
+
+# Copy logs from the instance
+if docker logs "$INSTANCE_NAME" > "$LOG_PATH/$LOG_NAME.log"; then
+  echo "Logs successfully saved to $LOG_PATH/$LOG_NAME.log"
+else
+  echo "Error: Failed to retrieve logs from instance '${INSTANCE_NAME}'."
+  exit 4
+fi
