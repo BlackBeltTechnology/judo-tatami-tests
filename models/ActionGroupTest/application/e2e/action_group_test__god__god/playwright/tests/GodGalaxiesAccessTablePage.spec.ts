@@ -118,7 +118,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyNameA, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyNameA + '$', type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -129,7 +129,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,3}', type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,3}$', type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -142,7 +142,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,2}', type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,2}$', type: 'text', operationNth: 1, valueNth: 1 },
         ])
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
