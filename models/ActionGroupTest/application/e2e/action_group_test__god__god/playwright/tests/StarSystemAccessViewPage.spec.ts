@@ -16,7 +16,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         const starName4 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName5 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', { name: '󰙴 Star Systems' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
