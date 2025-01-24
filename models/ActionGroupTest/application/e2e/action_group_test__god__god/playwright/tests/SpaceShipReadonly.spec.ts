@@ -9,7 +9,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, spaceShipName : string, crewName :  string, engineName : string): Promise<void> => {
-          await page.goto('');
+          await apiHelper.gotoWithWait(page);
 
           await page.getByRole('button', { name: '󰀎 Crews' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
@@ -94,7 +94,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      const crewName = TEST_DATA_PREFIX + faker.string.alpha(10);
      const engineName =  TEST_DATA_PREFIX + faker.string.alpha(10);
 
-     await page.goto('');
+     await apiHelper.gotoWithWait(page);
 
      await page.getByRole('button', { name: '󰀎 Crews' }).click();
      await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -153,7 +153,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      const crewName = TEST_DATA_PREFIX + faker.string.alpha(10);
      const engineName =  TEST_DATA_PREFIX + faker.string.alpha(10);
 
-     await page.goto('');
+     await apiHelper.gotoWithWait(page);
 
      await prepareTest(page, spaceShipName, crewName, engineName);
 

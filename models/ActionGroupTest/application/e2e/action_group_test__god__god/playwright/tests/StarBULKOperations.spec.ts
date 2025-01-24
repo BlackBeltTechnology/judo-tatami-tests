@@ -9,8 +9,8 @@ test.describe('Test the BULK operations on Stars', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-          await page.goto('');
-          await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+          await apiHelper.gotoWithWait(page);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
           
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
@@ -25,15 +25,16 @@ test.describe('Test the BULK operations on Stars', () => {
           await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-          await page.getByLabel('Astronomer').click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
           await page.getByRole('option', { name: 'Max Tegmark' }).click();
+          page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
-          await page.getByText(galaxyName).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
      };
 

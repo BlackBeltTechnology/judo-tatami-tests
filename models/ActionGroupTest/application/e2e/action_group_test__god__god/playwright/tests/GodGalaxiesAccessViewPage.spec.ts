@@ -9,8 +9,8 @@ test.describe('Galaxies Access View Page', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
@@ -25,8 +25,9 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
         await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-        await page.getByLabel('Astronomer').click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
         await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
+        page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
     };
 
@@ -35,8 +36,7 @@ test.describe('Galaxies Access View Page', () => {
 
         await prepareTest(page, galaxyName);
         
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -53,7 +53,7 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin...');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openClearAndApplyFilters(page, apiHelper, 1);
     });
 
@@ -62,8 +62,7 @@ test.describe('Galaxies Access View Page', () => {
         const mass0 = faker.number.int({min: 1000, max: 1000000})
         await prepareTest(page, galaxyName);
 
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -80,7 +79,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('Mass').fill(mass0.toString());
         await page.getByLabel('ShortNote').click();
         await page.getByLabel('ShortNote').fill('dark');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰅂 Submit' }));
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
         await page.getByRole('button', { name: 'Matter 󰁔' }).click();
 
@@ -98,7 +97,7 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin...');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openClearAndApplyFilters(page, apiHelper, 1);
 
         await page.getByRole('button', { name: '󰗣 Matters' }).click();
@@ -117,8 +116,7 @@ test.describe('Galaxies Access View Page', () => {
         const galaxyName1 = galaxyName + '1';
         await prepareTest(page, galaxyName);
 
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -149,13 +147,13 @@ test.describe('Galaxies Access View Page', () => {
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin of');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openClearAndApplyFilters(page, apiHelper, 1);
     });
 
 
     test('Derived primitives cannot be set', async ({ page }) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
         await expect(page.locator('label').filter({ hasText: 'Habitable' })).toBeVisible();
@@ -168,8 +166,8 @@ test.describe('Galaxies Access View Page', () => {
     });
 
     test('Removing required primitive value in edit mode triggers validation error when submitting the form', async ({ page }) => {
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },
@@ -187,8 +185,8 @@ test.describe('Galaxies Access View Page', () => {
     });
 
     test('Removing required primitive value in edit mode not cause validation error in nested validation', async ({ page }) => {
-        await page.goto('');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.gotoWithWait(page);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },

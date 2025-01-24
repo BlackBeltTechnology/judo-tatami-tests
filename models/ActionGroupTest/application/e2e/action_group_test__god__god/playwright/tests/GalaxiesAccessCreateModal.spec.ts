@@ -9,9 +9,9 @@ test.describe('Galaxies Access Create Modal', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     test('Missing mandatory fields trigger validation error on Galaxies Create Form', async ({ page }) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
@@ -24,12 +24,12 @@ test.describe('Galaxies Access Create Modal', () => {
     });
 
     test('Primitive types can be filled out on Galaxies Create Form and created view page has the previously filled data', async ({ page }) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const magnitude0 = faker.number.int({ min: 10, max: 5000 });
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
@@ -69,7 +69,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await expect(page.getByLabel('Naked Eye')).toBeChecked();
         await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin');
         await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
@@ -85,9 +85,9 @@ test.describe('Galaxies Access Create Modal', () => {
         const constellationName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const constellation1Name = constellationName + '2';
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').fill(galaxyName);
@@ -120,7 +120,7 @@ test.describe('Galaxies Access Create Modal', () => {
     });
 
     test('Default values are filled correctly on Creatures (rewarded, punished)', async ({ page }) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: '󰇧 Planet' }).click();
         await page.getByRole('gridcell', { name: 'Adam' }).click();

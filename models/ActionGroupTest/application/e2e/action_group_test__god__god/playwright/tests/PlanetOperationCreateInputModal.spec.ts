@@ -9,8 +9,8 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
   const apiHelper : ApiHelper = new ApiHelper();
 
   const prepareTest = async (page: Page, galaxyName: string, starName: string, planetName: string): Promise<void> => {
-    await page.goto('');
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
     
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').click();
@@ -25,24 +25,24 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
     await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
     await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-    await page.getByLabel('Astronomer').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
     await page.getByRole('option', { name: 'Max Tegmark' }).click();
+    page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
-    await page.goto('');
-
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
          { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByText(galaxyName).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(starName);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
 
@@ -67,12 +67,14 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
     await page.getByRole('gridcell', { name: starName }).click();
-    await page.getByRole('gridcell', { name: planetName }).click();
+
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: planetName }), /.*get$/);
+    await page.waitForTimeout(200);
 
   };
 
   test('Default values coming from backend are filled in', async ({ page }) => {
-    await page.goto('');
+    await apiHelper.gotoWithWait(page);
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
@@ -83,7 +85,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
   });
 
   test('Missing required attributes trigger validation errors', async ({ page }) => {
-    await page.goto('');
+    await apiHelper.gotoWithWait(page);
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
@@ -195,7 +197,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
 
     //Clear elements
-    await page.getByRole('button', { name: '󰵲 Galaxies' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openClearAndApplyFilters(page, apiHelper, 1);
     await openAddAndApplyFilters(page, apiHelper, [
