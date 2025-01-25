@@ -12,7 +12,7 @@ test.describe('Test CRUD actions on single relations', () => {
     test('Check values', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -36,7 +36,7 @@ test.describe('Test CRUD actions on single relations', () => {
     test('Test Update on Derived Derived/Aggregation (RedLid)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -85,7 +85,7 @@ test.describe('Test CRUD actions on single relations', () => {
     test('Test Update on Derived Derived/Association (RedLining)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -130,7 +130,10 @@ test.describe('Test CRUD actions on single relations', () => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        const LiningId = 'div[id="Actor/(esm/_wLO7dZ6sEeuCNrhfBwojJQ)/GroupVisualElement"]'
+        const componentLocator = page.locator(LiningId).first();
+
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -155,7 +158,9 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.getByRole('button', { name: '󰈈' }).nth(1).click();
+        await page.waitForTimeout(200);
+
+        await componentLocator.getByRole('button', { name: '󰈈' }).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue(color);
         await expect(page.getByLabel('Size')).toHaveValue('medium');
@@ -184,7 +189,10 @@ test.describe('Test CRUD actions on single relations', () => {
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        const lidId = 'div[id="Actor/(esm/_wLO7eJ6sEeuCNrhfBwojJQ)/GroupVisualElement"]'
+        const componentLocator = page.locator(lidId).first();
+
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -201,7 +209,7 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByRole('button', { name: '󰌷' }).click();
+        await componentLocator.getByRole('button', { name: '󰌷' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'colour', startOption: 'Like', option: 'Equal', value: 'Gray', type: 'text' },
@@ -212,9 +220,9 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
+        await page.waitForTimeout(200);
         await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gray');
-
-        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await componentLocator.getByRole('button', { name: '󰅀' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -225,38 +233,37 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱫄 Set' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
+        await page.waitForTimeout(200);
         await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gold');
-
-        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await componentLocator.getByRole('button', { name: '󰅀' }).click();
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
         await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
 
-        await page.getByRole('button', { name: '󱪝' }).nth(1).click();
+        await componentLocator.getByRole('button', { name: '󱪝' }).click();
         await page.getByRole('textbox', { name: 'Colour' }).fill(color2);
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await page.waitForTimeout(200);
+        await componentLocator.getByRole('button', { name: '󰅀' }).click();
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();        
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.getByRole('button', { name: '󱪝' }).nth(1).click();
+        await componentLocator.getByRole('button', { name: '󱪝' }).click();
         await page.getByRole('textbox', { name: 'Colour' }).fill(color1);
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await page.getByRole('button', { name: '󰈈' }).nth(1).click();
+        await page.waitForTimeout(200);
+        await componentLocator.getByRole('button', { name: '󰈈' }).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue(color1);
         await expect(page.getByLabel('Size')).toHaveValue('tiny');
@@ -279,8 +286,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Size')).toHaveValue('small');
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-        await page.getByRole('button', { name: '󰅀' }).nth(1).click();
+        await page.waitForTimeout(200);
+        await componentLocator.getByRole('button', { name: '󰅀' }).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
         await page.getByRole('button', { name: 'Yes' }).click();
 
@@ -296,8 +303,8 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await page.getByRole('button', { name: '󰈈' }).nth(1).click();
+        await page.waitForTimeout(200);
+        await componentLocator.getByRole('button', { name: '󰈈' }).click();
         await page.getByLabel('Size').click();
         await page.getByRole('option', { name: 'medium' }).click();
 
@@ -307,7 +314,6 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Colour')).toHaveValue(color2);
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
-
 
     });
 });
