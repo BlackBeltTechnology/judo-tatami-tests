@@ -22,7 +22,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const size1 = faker.helpers.arrayElement(SIZE_OPTIONS);
         const name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -91,7 +91,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -139,7 +139,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const name_update = name + '_update';
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -201,7 +201,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const thingName1 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -294,7 +294,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const name0_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -363,7 +363,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         const tabularReferenceTable = 'Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable';
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -563,7 +563,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const name0_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const name1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -617,7 +617,8 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*list$/);
+
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
@@ -736,7 +737,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const name0_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const name1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -892,14 +893,15 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByRole('button', { name: 'Yes' });
+
     });
 
     test('Delete created item', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Many' }), /.*list$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
