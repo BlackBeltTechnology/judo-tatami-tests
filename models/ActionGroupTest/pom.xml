@@ -217,6 +217,8 @@
                                         <frontendType>${frontendType}</frontendType>
                                         <generateE2eModule>${generateE2EModule}</generateE2eModule>
 
+                                        <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
+                                        <baseUrl>https://tatami-tests.judo.technology</baseUrl>
                                         <dockerKeycloakTag>${keycloakVersion}</dockerKeycloakTag>
                                     </templateParameters>
                                 </configuration>

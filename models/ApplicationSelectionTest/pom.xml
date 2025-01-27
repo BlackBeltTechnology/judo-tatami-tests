@@ -218,6 +218,10 @@
                                         <generateE2eModule>${generateE2EModule}</generateE2eModule>
 
                                         <dockerKeycloakTag>${keycloakVersion}</dockerKeycloakTag>
+
+                                        <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
+                                        <baseUrl>https://tatami-tests.judo.technology</baseUrl>
+                                        <authenticationUrl>https://auth.tatami-tests.judo.technology/</authenticationUrl>
                                     </templateParameters>
                                 </configuration>
                             </execution>
