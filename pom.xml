@@ -32,7 +32,7 @@
         <judo-runtime-core-version>1.0.6.20250121_041727_a7ed3b10_develop</judo-runtime-core-version>
         <judo-ui-e2e-template-version>1.0.0.20250124_172758_37f7f9de_develop</judo-ui-e2e-template-version>
         <judo-ui-react-template-version>1.0.0.20250124_111300_54cb12ba_develop</judo-ui-react-template-version>
-        <judo-esm-fullstack-project-template-version>1.0.0.20250124_042540_2963dc4a_develop</judo-esm-fullstack-project-template-version>
+        <judo-esm-fullstack-project-template-version>1.0.0.20250128_125341_eb8fb64b_feature_JNG_6116_fix_swagger_ui_yml_generation</judo-esm-fullstack-project-template-version>
 
         <judo-ui-typescript-rest-template-version>1.0.0.20250118_040708_5ad1f9e3_develop</judo-ui-typescript-rest-template-version>
         <judo-psm-generator-sdk-core-version>1.0.0.20250122_211018_15ba5d6b_develop</judo-psm-generator-sdk-core-version>
@@ -46,6 +46,9 @@
         <frontendType>react</frontendType>
         <generateE2EModule>true</generateE2EModule>
         <keycloakVersion>23.0</keycloakVersion>
+        <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
+        <baseUrl>https://tatami-tests.judo.technology</baseUrl>
+        <authenticationUrl>https://auth.tatami-tests.judo.technology</authenticationUrl>
     </properties>
 
     <licenses>

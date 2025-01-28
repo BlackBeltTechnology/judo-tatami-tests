@@ -218,6 +218,9 @@
                                         <generateE2eModule>${generateE2EModule}</generateE2eModule>
 
                                         <dockerKeycloakTag>${keycloakVersion}</dockerKeycloakTag>
+
+                                        <generateOpenApiAnnotations>${generateOpenApiAnnotations}</generateOpenApiAnnotations>
+                                        <baseUrl>${baseUrl}</baseUrl> 
                                     </templateParameters>
                                 </configuration>
                             </execution>
