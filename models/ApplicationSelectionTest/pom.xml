@@ -219,9 +219,9 @@
 
                                         <dockerKeycloakTag>${keycloakVersion}</dockerKeycloakTag>
 
-                                        <generateOpenApiAnnotations>true</generateOpenApiAnnotations>
-                                        <baseUrl>https://tatami-tests.judo.technology</baseUrl>
-                                        <authenticationUrl>https://auth.tatami-tests.judo.technology/</authenticationUrl>
+                                        <generateOpenApiAnnotations>${generateOpenApiAnnotations}</generateOpenApiAnnotations> 
+                                        <baseUrl>${baseUrl}</baseUrl> 
+                                        <authenticationUrl>${authenticationUrl}</authenticationUrl> 
                                     </templateParameters>
                                 </configuration>
                             </execution>
