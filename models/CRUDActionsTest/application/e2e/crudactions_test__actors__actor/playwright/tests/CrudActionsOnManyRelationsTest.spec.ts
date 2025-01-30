@@ -796,6 +796,9 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'NAME', startOption: 'Like', option: 'Like', value: 'book', type: 'text' },
+        ]);
         await page.getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
@@ -845,6 +848,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByRole('button', { name: '󰆓 Create' }).click();
+
+        await openClearAndApplyFilters(page, apiHelper, 1);
 
         await expect(page.getByRole('grid')).toContainText(name0);
         await expect(page.getByRole('grid')).toContainText('big');
