@@ -102,7 +102,7 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByRole('button', { name: 'RedLining 󰁔' }).click();
+        await page.getByRole('button', { name: '󰠷 RedLining' }).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue('Red');
         await expect(page.getByLabel('Size')).toHaveValue('tiny');

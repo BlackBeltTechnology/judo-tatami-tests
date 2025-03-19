@@ -57,9 +57,9 @@ test.describe('Test Florists operations', () => {
 
        await expect(page.getByLabel('Pretty')).toBeChecked();
        await expect(page.getByLabel('Decoration')).toHaveValue('ribbon');
-       await expect(page.getByRole('button', { name: 'Origin' })).toBeEnabled();
+       await expect(page.getByRole('button', { name: '󰎏 Origin' })).toBeEnabled();
 
-       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'RedFlowers 󰁔', exact: true }), /.*list$/);
+       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 RedFlowers', exact: true }), /.*list$/);
        await expect(tableHelper.getRows(page)).toHaveCount(1);
        await expect(page.getByRole('grid')).toContainText('red');
 
