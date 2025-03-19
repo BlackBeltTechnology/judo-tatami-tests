@@ -61,7 +61,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         
         await page.getByRole('gridcell', { name: systemName }).click();
 
-        await page.getByRole('button', { name: 'Stars 󰁔' }).click();
+        await page.getByRole('button', { name: '󰁔 Stars', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
 

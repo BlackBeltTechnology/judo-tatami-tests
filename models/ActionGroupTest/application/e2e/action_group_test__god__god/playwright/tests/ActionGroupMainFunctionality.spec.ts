@@ -308,10 +308,10 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await expect(page.getByLabel('Interstellar Medium')).toHaveValue(formatNumber(mass_0));
 
-          await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-          await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
           await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
 
@@ -322,7 +322,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
 
-          await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass_0.toString(), type: 'numeric' },
