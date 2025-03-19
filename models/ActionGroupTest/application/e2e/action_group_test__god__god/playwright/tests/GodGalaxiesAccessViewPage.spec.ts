@@ -81,7 +81,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByLabel('ShortNote').fill('dark');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
-        await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+        await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRows(tableHelper, page, [

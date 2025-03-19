@@ -185,7 +185,7 @@ test.describe('Test Gardeners row operations', () => {
 
         await expect(tableHelper.getRows(page)).toHaveCount(8);
 
-        await page.getByRole('button', { name: 'Origin 󰁔' }).click();
+        await page.getByRole('button', { name: '󰎏 Origin' }).click();
 
         await expect(page.getByRole('grid')).toContainText(gardnerName);
 

@@ -65,7 +65,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
-    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Type *').click();
@@ -310,7 +310,7 @@ test.describe('Test List Association Relation Table Page', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
 
     // Navigate to matters table page
-    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
     await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'type' }));
 
@@ -428,7 +428,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await page.getByRole('gridcell', { name: galaxyName }).click();
 
-  await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+  await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
     for (let i = 0; i < 26; i++) {
       const num = faker.number.int({min: 1000, max:1000000});
@@ -490,7 +490,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await page.getByRole('gridcell', { name: galaxyName }).click();
 
-    await page.getByRole('button', { name: 'Matter 󰁔' }).click();
+    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
     await page.getByLabel('Type *').click();
