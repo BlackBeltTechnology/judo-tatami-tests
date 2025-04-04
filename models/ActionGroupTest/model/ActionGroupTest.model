@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0.20250307_103315_011e6733_develop" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_nhZUUOOjEeuTFeBuQgBSDg" name="ActionGroupTest" metaVersion="1.2.0-SNAPSHOT" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_nhZUUeOjEeuTFeBuQgBSDg" name="types">
     <elements xsi:type="type:StringType" xmi:id="_nhZUUuOjEeuTFeBuQgBSDg" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_nhZUU-OjEeuTFeBuQgBSDg" name="Long" precision="18"/>
@@ -976,10 +976,14 @@
       <attributes xsi:type="structure:DataMember" xmi:id="_uM1KkBn_Ee2lYv3NngvLeA" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_sLOfMBn_Ee2lYv3NngvLeA" getterExpression="" identifier="false" memberType="MAPPED">
         <inherited xmi:id="_uM3m0Bn_Ee2lYv3NngvLeA"/>
       </attributes>
+      <attributes xsi:type="structure:DataMember" xmi:id="_yW6IwBBeEfChtJCS5KEA7A" name="gender" dataType="_hs97ABBeEfChtJCS5KEA7A" defaultExpression="" binding="_stm98BBeEfChtJCS5KEA7A" getterExpression="" identifier="false" memberType="MAPPED">
+        <inherited xmi:id="_yXAPYBBeEfChtJCS5KEA7A"/>
+      </attributes>
       <mapping xmi:id="_D-nR4BMbEe2_DOUDKkB20Q" target="_i34hkBMaEe2_DOUDKkB20Q"/>
       <form xmi:id="_3uEGQBMaEe2_DOUDKkB20Q" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
         <components xsi:type="ui:DataField" xmi:id="_WgmmYBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
         <components xsi:type="ui:DataField" xmi:id="_6FjsEBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+        <components xsi:type="ui:DataField" xmi:id="_CzqPEBBfEfChtJCS5KEA7A" name="gender" label="Gender" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_yW6IwBBeEfChtJCS5KEA7A" enumWidget="TOGGLE_BUTTONBAR" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_J_XxUNY-Ee61sPEiAs6Ysw" name="derivedMessage" label="DerivedMmessage" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_crYsENF-Ee6VerkxrKTO4w" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_J_ZmgNY-Ee61sPEiAs6Ysw" name="message" label="Message" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" formatValue="true"/>
         </components>
@@ -997,6 +1001,7 @@
       <view xmi:id="_3t-msBMaEe2_DOUDKkB20Q" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
         <components xsi:type="ui:DataField" xmi:id="_WglYQBMbEe2_DOUDKkB20Q" name="name" label="Name" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_RB8lUBMbEe2_DOUDKkB20Q" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
         <components xsi:type="ui:DataField" xmi:id="_6FgowBn_Ee2lYv3NngvLeA" name="born" label="Born" iconName="calendar_today" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_uM1KkBn_Ee2lYv3NngvLeA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+        <components xsi:type="ui:DataField" xmi:id="_8xG2wBBeEfChtJCS5KEA7A" name="gender" label="Gender" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_yW6IwBBeEfChtJCS5KEA7A" enumWidget="TOGGLE_BUTTONBAR" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_ZYg7ANY9Ee61sPEiAs6Ysw" name="derivedMessage" label="DerivedMmessage" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_crYsENF-Ee6VerkxrKTO4w" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_ZYiJINY9Ee61sPEiAs6Ysw" name="message" label="Message" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_fRbIgORvEeuSU8xLq1yYbw" formatValue="true"/>
         </components>
@@ -1080,6 +1085,9 @@
     </attributes>
     <attributes xsi:type="structure:DataMember" xmi:id="_sLOfMBn_Ee2lYv3NngvLeA" name="born" dataType="_nhZUWOOjEeuTFeBuQgBSDg" defaultExpression="" binding="_sLOfMBn_Ee2lYv3NngvLeA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_sLSwoBn_Ee2lYv3NngvLeA"/>
+    </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_stm98BBeEfChtJCS5KEA7A" name="gender" dataType="_hs97ABBeEfChtJCS5KEA7A" defaultExpression="" binding="_stm98BBeEfChtJCS5KEA7A" getterExpression="" identifier="false" memberType="STORED">
+      <inherited xmi:id="_stykIBBeEfChtJCS5KEA7A"/>
     </attributes>
     <mapping xmi:id="_i35vsBMaEe2_DOUDKkB20Q" target="_i34hkBMaEe2_DOUDKkB20Q"/>
     <form xmi:id="_i4MDkBMaEe2_DOUDKkB20Q" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
@@ -1838,6 +1846,11 @@
     <view xmi:id="_xzl04NF-Ee6VerkxrKTO4w" name="Message_View_Edit" label="Message View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="type:TimeType" xmi:id="_4ww0YANFEfCfXsqxC188Eg" name="Time" baseUnit="second"/>
+  <elements xsi:type="type:EnumerationType" xmi:id="_hs97ABBeEfChtJCS5KEA7A" name="Gender">
+    <members xmi:id="_kzpYEBBeEfChtJCS5KEA7A" name="MALE" ordinal="1"/>
+    <members xmi:id="_mQnFUBBeEfChtJCS5KEA7A" name="FEMALE" ordinal="2"/>
+    <members xmi:id="_oA268BBeEfChtJCS5KEA7A" name="BINARY" ordinal="3"/>
+  </elements>
   <annotations xmi:id="_nhZ74uOjEeuTFeBuQgBSDg" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <annotations xmi:id="_nhZ74-OjEeuTFeBuQgBSDg" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
   <mimeTypes xmi:id="_zI47QM8KEe6B5cRt1U3gDw" type="*" subType="*"/>
