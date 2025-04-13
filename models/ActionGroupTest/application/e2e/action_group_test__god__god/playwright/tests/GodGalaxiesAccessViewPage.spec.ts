@@ -39,7 +39,7 @@ test.describe('Galaxies Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -65,7 +65,7 @@ test.describe('Galaxies Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -119,7 +119,7 @@ test.describe('Galaxies Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: galaxyName }).click();
@@ -170,7 +170,7 @@ test.describe('Galaxies Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: 'Antennae Galaxies' }).click();
@@ -189,7 +189,7 @@ test.describe('Galaxies Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Antennae Galaxies', type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: 'Antennae Galaxies' }).click();
@@ -221,7 +221,7 @@ test.describe('Galaxies Access View Page', () => {
         await prepareTest(page, galaxyName);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: galaxyName }), /.*get$/);
