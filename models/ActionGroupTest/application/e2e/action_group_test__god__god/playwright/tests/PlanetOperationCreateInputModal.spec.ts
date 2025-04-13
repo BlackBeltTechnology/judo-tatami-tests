@@ -33,7 +33,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
-         { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+         { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
@@ -201,7 +201,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await openClearAndApplyFilters(page, apiHelper, 1);
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
     ]);
 
     await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
@@ -211,7 +211,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
     ])
 
     await page.getByRole("row", { name : creatureName}).getByRole('gridcell').first().click();

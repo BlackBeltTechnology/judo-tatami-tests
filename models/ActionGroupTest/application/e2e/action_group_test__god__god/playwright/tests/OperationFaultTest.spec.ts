@@ -28,7 +28,7 @@ test.describe('Operation Input Modal', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
     await page.getByRole('gridcell', { name: galaxyName }).click();

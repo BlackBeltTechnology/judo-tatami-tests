@@ -183,7 +183,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_1, exact: true }).click();
@@ -237,7 +237,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_2, exact: true }).click();

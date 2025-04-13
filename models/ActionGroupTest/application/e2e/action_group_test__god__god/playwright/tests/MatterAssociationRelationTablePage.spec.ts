@@ -422,7 +422,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+        { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 
@@ -484,7 +484,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
     await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+        { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 
