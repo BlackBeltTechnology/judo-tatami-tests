@@ -31,7 +31,7 @@ test.describe('Test the BULK operations on Stars', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);

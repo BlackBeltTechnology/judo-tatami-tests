@@ -202,7 +202,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await page.getByRole('button', { name: '󰌷' }).click();
      
      await openAddAndApplyFilters(page, apiHelper, [
-          { attributeName: 'Name', startOption: 'Like', option: 'Like', value: crewName, type: 'text' },
+          { attributeName: 'CrewName', startOption: 'Like', option: 'Like', value: crewName, type: 'text' },
      ]);
 
      await page.getByRole('gridcell', { name: crewName }).click();

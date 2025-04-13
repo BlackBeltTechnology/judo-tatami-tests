@@ -33,7 +33,7 @@ test.describe('Test Single Association View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
@@ -81,7 +81,7 @@ test.describe('Test Single Association View Page', () => {
         await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
         ]);
 
         await assertRows(tableHelper, page, [
@@ -93,7 +93,7 @@ test.describe('Test Single Association View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);  
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
         ], false);
 
         await assertRows(tableHelper, page, [
@@ -135,7 +135,7 @@ test.describe('Test Single Association View Page', () => {
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: planet2Name, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: planet2Name, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: planet2Name }).click();

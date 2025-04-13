@@ -39,7 +39,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
@@ -94,7 +94,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name :galaxyName , exact: true }).click();
@@ -113,7 +113,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
         await page.getByRole('gridcell', { name: galaxyName }).click();

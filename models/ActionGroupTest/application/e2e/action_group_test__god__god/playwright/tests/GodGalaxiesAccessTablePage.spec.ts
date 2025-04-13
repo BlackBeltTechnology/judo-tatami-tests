@@ -42,7 +42,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
     
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
         
         await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "name")).toContainText(galaxyName);
@@ -85,8 +85,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: "#A", type: 'text', operationNth: 1, valueNth: 1 } ,
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: "#A", type: 'text', operationNth: 1, valueNth: 1 } ,
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -98,8 +98,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Equal', value: galaxyNameA, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: galaxyNameA, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -109,16 +109,16 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Not equal', value: galaxyNameA, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Not equal', value: galaxyNameA, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(8);
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: galaxyNameA + '$', type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: galaxyNameA + '$', type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -128,8 +128,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,3}$', type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,3}$', type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -141,8 +141,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,2}$', type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: prefix + '#A{1,2}$', type: 'text', operationNth: 1, valueNth: 1 },
         ])
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -153,8 +153,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Less than', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Less than', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(4);
@@ -167,8 +167,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Greater than', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Greater than', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(4);
@@ -181,8 +181,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Less or equal', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Less or equal', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
@@ -196,8 +196,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
-            { attributeName: 'name', startOption: 'Like', option: 'Greater or equal', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Greater or equal', value: galaxyNameC, type: 'text', operationNth: 1, valueNth: 1 },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
@@ -232,8 +232,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await prepareTest(page, galaxyNameF);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Equal', value: '4.1', type: 'numeric'},
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Equal', value: '4.1', type: 'numeric'},
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -243,8 +243,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Not equal', value: '4.1', type: 'numeric'},
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Not equal', value: '4.1', type: 'numeric'},
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(4);
@@ -257,8 +257,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Less than', value: '4.1', type: 'numeric' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Less than', value: '4.1', type: 'numeric' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -269,8 +269,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Less or equal', value: '4.1', type: 'numeric' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Less or equal', value: '4.1', type: 'numeric' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -283,11 +283,11 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
         ]);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Greater than', value: '4.1', type: 'numeric' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Greater than', value: '4.1', type: 'numeric' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -298,8 +298,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Is not empty', value: '', type: 'boolean' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Is not empty', value: '', type: 'boolean' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
@@ -314,8 +314,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         await openClearAndApplyFilters(page, apiHelper, 2);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
-            { attributeName: 'magnitude', startOption: 'Equal', option: 'Is empty', value: '', type: 'boolean' },
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Magnitude', startOption: 'Equal', option: 'Is empty', value: '', type: 'boolean' },
         ]);
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -348,7 +348,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
         ]);
 
         await assertRows(tableHelper, page, [

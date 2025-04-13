@@ -28,7 +28,7 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
 
 export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric' | 'boolean', operationNth?: number, valueNth?: number) {
     await page.getByRole('button', { name: 'Add new filter' }).click();
-    await page.getByRole('menu').getByText(attributeName).click();
+    await page.getByRole('menu').getByText(attributeName, { exact: true }).click();
     await page.waitForTimeout(200);
     if (valueNth !== undefined) {
         if (operationNth !== undefined) {
