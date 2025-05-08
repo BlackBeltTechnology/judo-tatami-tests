@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ANossM7uEe27c5LD4UmIwA" name="RelationTest" documentation="" metaVersion="1.2.0.20241104_145820_7353b3dd_feature_JNG_5999_EsmPerformance" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
+<namespace:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:accesspoint="http://blackbelt.hu/judo/meta/esm/accesspoint" xmlns:measure="http://blackbelt.hu/judo/meta/esm/measure" xmlns:namespace="http://blackbelt.hu/judo/meta/esm/namespace" xmlns:structure="http://blackbelt.hu/judo/meta/esm/structure" xmlns:type="http://blackbelt.hu/judo/meta/esm/type" xmlns:ui="http://blackbelt.hu/judo/meta/esm/ui" xsi:schemaLocation="http://blackbelt.hu/judo/meta/esm/accesspoint http://blackbelt.hu/judo/meta/esm#//accesspoint http://blackbelt.hu/judo/meta/esm/measure http://blackbelt.hu/judo/meta/esm#//measure http://blackbelt.hu/judo/meta/esm/namespace http://blackbelt.hu/judo/meta/esm#//namespace http://blackbelt.hu/judo/meta/esm/structure http://blackbelt.hu/judo/meta/esm#//structure http://blackbelt.hu/judo/meta/esm/type http://blackbelt.hu/judo/meta/esm#//type http://blackbelt.hu/judo/meta/esm/ui http://blackbelt.hu/judo/meta/esm#//ui" xmi:id="_ANossM7uEe27c5LD4UmIwA" name="RelationTest" documentation="" metaVersion="1.2.0-SNAPSHOT" advanced="true" version="$MODEL_VERSION_PLACEHOLDER$">
   <elements xsi:type="namespace:Package" xmi:id="_ANossc7uEe27c5LD4UmIwA" name="types">
     <elements xsi:type="type:StringType" xmi:id="_ANosss7uEe27c5LD4UmIwA" name="String" maxLength="255"/>
     <elements xsi:type="type:NumericType" xmi:id="_ANoss87uEe27c5LD4UmIwA" name="Long" precision="18"/>
@@ -223,18 +223,18 @@
     <operations xmi:id="_pAl74NRfEe2a5pIPtokNfg" name="init" customImplementation="false" body="var RelationTest::EntityB entityB = new RelationTest::EntityB(field = &quot;The B&quot;)&#xA;var RelationTest::EntityC entityC = new RelationTest::EntityC(field = &quot;Giga C&quot;)&#xA;var RelationTest::EntityD entityD = new RelationTest::EntityD(field = &quot;Mostly D&quot;)&#xA;var RelationTest::EntityE entityE = new RelationTest::EntityE(field = &quot;Meh E&quot;)&#xA;&#xA;var RelationTest::EntityA entityA = new RelationTest::EntityA(field = &quot;First A&quot;)&#xA;entityA.singleAssociationB = entityB&#xA;entityA.singleAssociationC = entityC&#xA;" stateful="true" operationType="STATIC" binding="" initializer="true">
       <inherited xmi:id="_pAnxENRfEe2a5pIPtokNfg"/>
     </operations>
-    <form xmi:id="_DyukEs7uEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_DywZQs7uEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_Dysu5M7uEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_DyukEs7uEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_DywZQs7uEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_Dysu5M7uEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_HiVpYM7uEe27c5LD4UmIwA" name="EntityB" createable="true" updateable="true" deleteable="true">
     <attributes xsi:type="structure:DataMember" xmi:id="_U_GJcM7uEe27c5LD4UmIwA" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_U_GJcM7uEe27c5LD4UmIwA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_U_H-oM7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_HiW3gM7uEe27c5LD4UmIwA" target="_HiVpYM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_HiZ60M7uEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_HibI8c7uEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_HiYFpM7uEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_HiZ60M7uEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_HibI8c7uEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_HiYFpM7uEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_WfVNIM7uEe27c5LD4UmIwA" name="TransferObjectA" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_fK52IM7uEe27c5LD4UmIwA" lower="0" upper="-1" target="_ZVpS8M7uEe27c5LD4UmIwA" name="manyAssociationAssociation" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_J7AJ4M7uEe27c5LD4UmIwA" getterExpression="">
@@ -268,8 +268,8 @@
       <inherited xmi:id="_cOB1UM7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_bDIvgM7uEe27c5LD4UmIwA" target="_Dyq5sM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_WfY3gM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject A Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_5t66cM7xEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_WfY3gM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject A Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_5t66cM7xEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_5t9WsM7xEe27c5LD4UmIwA" name="manyAssociationAssociation" label="ManyAssociationAssociation" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_fK52IM7uEe27c5LD4UmIwA" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_5t9Wsc7xEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" formatValue="true"/>
       </components>
@@ -295,11 +295,11 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_UqMyEM-fEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
     </form>
-    <table xmi:id="_WfaFoM7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject A Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_WfaFoM7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject A Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_5t7hgM7xEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" formatValue="true"/>
     </table>
-    <view xmi:id="_WfXCUM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cOAnMM7uEe27c5LD4UmIwA">
-      <components xsi:type="ui:DataField" xmi:id="_Nic04M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_WfXCUM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cOAnMM7uEe27c5LD4UmIwA" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_Nic04M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cOAnMM7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabBar" xmi:id="_XvZBYM-fEe27c5LD4UmIwA" name="tabBar" col="12" stretch="NONE" row="1" fit="LOOSE">
         <tabs xmi:id="_YTB58M-fEe27c5LD4UmIwA" name="group" label="Many" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" col="12" stretch="NONE" row="1" fit="LOOSE">
           <components xsi:type="ui:TabularReferenceField" xmi:id="_NifRIM7yEe27c5LD4UmIwA" name="manyAssociationAssociation" label="ManyAssociationAssociation" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_fK52IM7uEe27c5LD4UmIwA" smallTable="false" buttonStyle="contained" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
@@ -340,14 +340,14 @@
       <inherited xmi:id="_cj7z4M7uEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_bq9kgM7uEe27c5LD4UmIwA" target="_HiVpYM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_ZVs9UM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject B Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_H4m3gM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_ZVs9UM7uEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject B Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_H4m3gM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_ZVuLcc7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject B Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_ZVuLcc7uEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject B Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_H4nekM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" formatValue="true"/>
     </table>
-    <view xmi:id="_ZVrIIM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cj7M0M7uEe27c5LD4UmIwA">
-      <components xsi:type="ui:DataField" xmi:id="_H4lCUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_ZVrIIM7uEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_cj7M0M7uEe27c5LD4UmIwA" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_H4lCUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_0Wl7UM7vEe27c5LD4UmIwA" name="EntityC" createable="true" updateable="true" deleteable="true">
@@ -355,41 +355,41 @@
       <inherited xmi:id="_1wCagM7vEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_0WmiYM7vEe27c5LD4UmIwA" target="_0Wl7UM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_0WqMws7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_0WsB8M7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_0Wo-oM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_0WqMws7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_0WsB8M7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_0Wo-oM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_37PGwM7vEe27c5LD4UmIwA" name="EntityD" createable="true" updateable="true" deleteable="true">
     <attributes xsi:type="structure:DataMember" xmi:id="_4zztgM7vEe27c5LD4UmIwA" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_4zztgM7vEe27c5LD4UmIwA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_4z2JwM7vEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_37QU4M7vEe27c5LD4UmIwA" target="_37PGwM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_37TYMM7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_37T_Rc7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_37SKEM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_37TYMM7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_37T_Rc7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_37SKEM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_7McY0M7vEe27c5LD4UmIwA" name="EntityE" createable="true" updateable="true" deleteable="true">
     <attributes xsi:type="structure:DataMember" xmi:id="_88QwoM7vEe27c5LD4UmIwA" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_88QwoM7vEe27c5LD4UmIwA" getterExpression="" identifier="false" memberType="STORED">
       <inherited xmi:id="_88Tz8M7vEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_7Mc_4M7vEe27c5LD4UmIwA" target="_7McY0M7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_7MfcIc7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_7MgqQs7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_7MeOBM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_7MfcIc7vEe27c5LD4UmIwA" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_7MgqQs7vEe27c5LD4UmIwA" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_7MeOBM7vEe27c5LD4UmIwA" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_jAmqcM7wEe27c5LD4UmIwA" name="TransferObjectC" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_jAq74M7wEe27c5LD4UmIwA" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_1wBzcM7vEe27c5LD4UmIwA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_jAri8M7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_jAqU1s7wEe27c5LD4UmIwA" target="_0Wl7UM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_jApGsM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject C Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_Ib4jsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_jApGsM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject C Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_Ib4jsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_jAptxc7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject C Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_jAptxc7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject C Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_Ib5KwM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_jAq74M7wEe27c5LD4UmIwA" formatValue="true"/>
     </table>
-    <view xmi:id="_jAn4l87wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_jAq74M7wEe27c5LD4UmIwA">
-      <components xsi:type="ui:DataField" xmi:id="_Ib3VkM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_jAn4l87wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_jAq74M7wEe27c5LD4UmIwA" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_Ib3VkM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_jAq74M7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_kcGYEM7wEe27c5LD4UmIwA" name="TransferObjectD" createable="false" updateable="false" deleteable="false">
@@ -397,14 +397,14 @@
       <inherited xmi:id="_kcQwIM7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_kcPiAM7wEe27c5LD4UmIwA" target="_37PGwM7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_kcL3oM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject D Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_JFC1cM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_kcL3oM7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject D Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_JFC1cM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_kcNs0s7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject D Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_kcNs0s7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject D Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_JFDcgM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" formatValue="true"/>
     </table>
-    <view xmi:id="_kcJbYM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_kcPiAc7wEe27c5LD4UmIwA">
-      <components xsi:type="ui:DataField" xmi:id="_JFBnUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_kcJbYM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_kcPiAc7wEe27c5LD4UmIwA" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_JFBnUM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_lIJlwM7wEe27c5LD4UmIwA" name="TransferObjectE" createable="false" updateable="false" deleteable="false">
@@ -412,17 +412,17 @@
       <inherited xmi:id="_lIPFUM7wEe27c5LD4UmIwA"/>
     </attributes>
     <mapping xmi:id="_lIOeQc7wEe27c5LD4UmIwA" target="_7McY0M7vEe27c5LD4UmIwA"/>
-    <form xmi:id="_lIMpFc7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject E Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_JqC_8M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_lIMpFc7wEe27c5LD4UmIwA" name="TransferObject_Form" label="TransferObject E Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_JqC_8M7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_lIN3Ms7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject E Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_lIN3Ms7wEe27c5LD4UmIwA" name="TransferObject_Table" label="TransferObject E Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_JqEOEM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" formatValue="true"/>
     </table>
-    <view xmi:id="_lIMCAM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_lIOeQs7wEe27c5LD4UmIwA">
-      <components xsi:type="ui:DataField" xmi:id="_JqAjsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_lIMCAM7wEe27c5LD4UmIwA" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="ATTRIBUTE" titleAttribute="_lIOeQs7wEe27c5LD4UmIwA" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_JqAjsM7yEe27c5LD4UmIwA" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
-  <elements xsi:type="accesspoint:ActorType" xmi:id="_dFu8kM7yEe27c5LD4UmIwA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191dff" textSecondaryColor="#434448ff" primaryColor="#3c4166ff" subtitleColor="#8c8c8cff" secondaryColor="#e7501dff" backgroundColor="#fafafaff" paperBackgroundColor="#ffffffff">
+  <elements xsi:type="accesspoint:ActorType" xmi:id="_dFu8kM7yEe27c5LD4UmIwA" name="Actor" realm="DEFAULT" anonymous="true" kind="HUMAN" managed="true" defaultLanguage="en-US" textPrimaryColor="#17191dff" textSecondaryColor="#434448ff" primaryColor="#3c4166ff" subtitleColor="#8c8c8cff" secondaryColor="#e7501dff" backgroundColor="#fafafaff" paperBackgroundColor="#ffffffff" supportGuestAccess="false" menuOrientation="VERTICAL">
     <accesses xmi:id="_f9xgsM7yEe27c5LD4UmIwA" lower="0" upper="-1" target="_WfVNIM7uEe27c5LD4UmIwA" name="transferObjectA" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <accesses xmi:id="_Hi-8oNRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_lIJlwM7wEe27c5LD4UmIwA" name="transferObjectE" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <accesses xmi:id="_K3sOoNRfEe2a5pIPtokNfg" lower="0" upper="-1" target="_kcGYEM7wEe27c5LD4UmIwA" name="transferObjectD" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
@@ -449,23 +449,23 @@
       <inherited xmi:id="_UuYdwOW0Ee2fyNZAmtRpSw"/>
     </attributes>
     <mapping xmi:id="_ToZGEOW0Ee2fyNZAmtRpSw" target="_ToWp0OW0Ee2fyNZAmtRpSw"/>
-    <form xmi:id="_ToqL0OW0Ee2fyNZAmtRpSw" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_TovrYOW0Ee2fyNZAmtRpSw" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_TokFMOW0Ee2fyNZAmtRpSw" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_ToqL0OW0Ee2fyNZAmtRpSw" name="Entity_Form" label="Entity Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_TovrYOW0Ee2fyNZAmtRpSw" name="Entity_Table" label="Entity Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_TokFMOW0Ee2fyNZAmtRpSw" name="Entity_View" label="Entity View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_fETvwOW0Ee2fyNZAmtRpSw" name="TransferObjectF" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_sXL7EOW0Ee2fyNZAmtRpSw" name="field" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" binding="_UuTlQOW0Ee2fyNZAmtRpSw" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_sXNwQOW0Ee2fyNZAmtRpSw"/>
     </attributes>
     <mapping xmi:id="_kyKDYOW0Ee2fyNZAmtRpSw" target="_ToWp0OW0Ee2fyNZAmtRpSw"/>
-    <form xmi:id="_fEjnYOW0Ee2fyNZAmtRpSw" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_tH3xIOW0Ee2fyNZAmtRpSw" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sXL7EOW0Ee2fyNZAmtRpSw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_fEjnYOW0Ee2fyNZAmtRpSw" name="TransferObject_Form" label="TransferObject Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_tH3xIOW0Ee2fyNZAmtRpSw" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sXL7EOW0Ee2fyNZAmtRpSw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_fEpG8OW0Ee2fyNZAmtRpSw" name="TransferObject_Table" label="TransferObject Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_fEpG8OW0Ee2fyNZAmtRpSw" name="TransferObject_Table" label="TransferObject Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_tH4_QOW0Ee2fyNZAmtRpSw" name="field" label="Field" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_sXL7EOW0Ee2fyNZAmtRpSw" formatValue="true"/>
     </table>
-    <view xmi:id="_fEc5sOW0Ee2fyNZAmtRpSw" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_tH178OW0Ee2fyNZAmtRpSw" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sXL7EOW0Ee2fyNZAmtRpSw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_fEc5sOW0Ee2fyNZAmtRpSw" name="TransferObject_View" label="TransferObject View" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_tH178OW0Ee2fyNZAmtRpSw" name="field" label="Field" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_sXL7EOW0Ee2fyNZAmtRpSw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_OYbsUBREEe-4Zs34hN9s0A" name="EntityG" createable="false" updateable="false" deleteable="false">
@@ -482,9 +482,9 @@
       <inherited xmi:id="_6-MkYBRHEe-4Zs34hN9s0A"/>
     </attributes>
     <mapping xmi:id="_OYq84BREEe-4Zs34hN9s0A" target="_OYbsUBREEe-4Zs34hN9s0A"/>
-    <form xmi:id="_OYeIkBREEe-4Zs34hN9s0A" name="EntityG_Form" label="EntityG Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_OYfWsBREEe-4Zs34hN9s0A" name="EntityG_Table" label="EntityG Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_OYc6cBREEe-4Zs34hN9s0A" name="EntityG_View_Edit" label="EntityG View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_OYeIkBREEe-4Zs34hN9s0A" name="EntityG_Form" label="EntityG Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_OYfWsBREEe-4Zs34hN9s0A" name="EntityG_Table" label="EntityG Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_OYc6cBREEe-4Zs34hN9s0A" name="EntityG_View_Edit" label="EntityG View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_MrqzEBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_bGzm8BRFEe-4Zs34hN9s0A" lower="0" upper="1" target="_ZVpS8M7uEe27c5LD4UmIwA" name="singleOpAssAssB" createable="true" updateable="true" deleteable="true" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="ASSOCIATION" memberType="MAPPED" rangeType="ANY" binding="_eomvMBREEe-4Zs34hN9s0A" getterExpression="">
@@ -506,7 +506,7 @@
       <inherited xmi:id="_4vyzIBRHEe-4Zs34hN9s0A"/>
     </attributes>
     <mapping xmi:id="_Tu3wEBRFEe-4Zs34hN9s0A" target="_OYbsUBREEe-4Zs34hN9s0A"/>
-    <form xmi:id="_Mrt2YBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_Form" label="InlineSingleAssociations Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
+    <form xmi:id="_Mrt2YBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_Form" label="InlineSingleAssociations Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
       <components xsi:type="ui:TabularReferenceField" xmi:id="_jofesBRGEe-4Zs34hN9s0A" name="singleOpAssAssB" label="SingleOpAssAssB" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_bGzm8BRFEe-4Zs34hN9s0A" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_joiiABRGEe-4Zs34hN9s0A" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" formatValue="true"/>
       </components>
@@ -522,12 +522,12 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_jpDfYBRGEe-4Zs34hN9s0A" name="singleDerivedCompAssB" label="singleDerivedCompAssB" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_bwg10BRGEe-4Zs34hN9s0A" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_jpFUkBRGEe-4Zs34hN9s0A" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
-      <components xsi:type="ui:DataField" xmi:id="_-TE1gBRHEe-4Zs34hN9s0A" name="name" label="Name" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_4vt6oBRHEe-4Zs34hN9s0A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_-TE1gBRHEe-4Zs34hN9s0A" name="name" label="Name" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_4vt6oBRHEe-4Zs34hN9s0A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_MrvEgBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_Table" label="InlineSingleAssociations Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_MrvEgBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_Table" label="InlineSingleAssociations Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_-THRwBRHEe-4Zs34hN9s0A" name="name" label="Name" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_4vt6oBRHEe-4Zs34hN9s0A" formatValue="true"/>
     </table>
-    <view xmi:id="_MrsBMBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_View_Edit" label="InlineSingleAssociations View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
+    <view xmi:id="_MrsBMBRFEe-4Zs34hN9s0A" name="InlineSingleAssociations_View_Edit" label="InlineSingleAssociations View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
       <components xsi:type="ui:TabularReferenceField" xmi:id="_joYxABRGEe-4Zs34hN9s0A" name="singleOpAssAssB" label="SingleOpAssAssB" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_bGzm8BRFEe-4Zs34hN9s0A" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_jodCcBRGEe-4Zs34hN9s0A" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_cj7M0M7uEe27c5LD4UmIwA" formatValue="true"/>
       </components>
@@ -543,7 +543,7 @@
       <components xsi:type="ui:TabularReferenceField" xmi:id="_jpAcEBRGEe-4Zs34hN9s0A" name="singleDerivedCompAssB" label="singleDerivedCompAssB" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_bwg10BRGEe-4Zs34hN9s0A" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_jpCRQBRGEe-4Zs34hN9s0A" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
-      <components xsi:type="ui:DataField" xmi:id="_-S_V8BRHEe-4Zs34hN9s0A" name="name" label="Name" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_4vt6oBRHEe-4Zs34hN9s0A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_-S_V8BRHEe-4Zs34hN9s0A" name="name" label="Name" iconName="format-size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_4vt6oBRHEe-4Zs34hN9s0A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_irwSQIF2Ee-M3fhNedgt-g" name="TagContainerTransfer" createable="false" updateable="false" deleteable="false">
@@ -578,8 +578,8 @@
       <inherited xmi:id="_sheaMIF2Ee-M3fhNedgt-g"/>
     </attributes>
     <mapping xmi:id="_rb2O4IF2Ee-M3fhNedgt-g" target="_Dyq5sM7uEe27c5LD4UmIwA"/>
-    <form xmi:id="_irz8oIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_Form" label="TagContainerTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_2u9scIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_shav0IF2Ee-M3fhNedgt-g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_irz8oIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_Form" label="TagContainerTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_2u9scIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_shav0IF2Ee-M3fhNedgt-g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_2vR1gIF3Ee-M3fhNedgt-g" name="manyAggregationCompostion" label="ManyAggregationCompostion" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_XxaPIIF3Ee-M3fhNedgt-g" smallTable="false" representationComponent="tag" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_2vURwIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
@@ -590,11 +590,11 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_I-KyYIF5Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_lIOeQs7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
     </form>
-    <table xmi:id="_ir0jsIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_Table" label="TagContainerTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_ir0jsIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_Table" label="TagContainerTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_2u_hoIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_shav0IF2Ee-M3fhNedgt-g" formatValue="true"/>
     </table>
-    <view xmi:id="_iryugIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_View_Edit" label="TagContainerTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_2u6pIIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_shav0IF2Ee-M3fhNedgt-g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_iryugIF2Ee-M3fhNedgt-g" name="TagContainerTransfer_View_Edit" label="TagContainerTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_2u6pIIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_shav0IF2Ee-M3fhNedgt-g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_2vB94IF3Ee-M3fhNedgt-g" name="manyAssociationComposition" label="ManyAssociationComposition" iconName="table_rows" checkboxSelection="ENABLED" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_-2UqkIF2Ee-M3fhNedgt-g" smallTable="false" representationComponent="tag" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_2vG2YIF3Ee-M3fhNedgt-g" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_kcPiAc7wEe27c5LD4UmIwA" formatValue="true"/>
       </components>
@@ -650,9 +650,9 @@
       <inherited xmi:id="_FhAEkKENEe-A9Ltfy2xjyA"/>
     </attributes>
     <mapping xmi:id="_-V_uAISSEe-3StqmnLiKDQ" target="_-VqW0ISSEe-3StqmnLiKDQ"/>
-    <form xmi:id="_-VySoISSEe-3StqmnLiKDQ" name="EntityH_Form" label="EntityH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_-VzgwISSEe-3StqmnLiKDQ" name="EntityH_Table" label="EntityH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_-VxEgISSEe-3StqmnLiKDQ" name="EntityH_View_Edit" label="EntityH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_-VySoISSEe-3StqmnLiKDQ" name="EntityH_Form" label="EntityH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_-VzgwISSEe-3StqmnLiKDQ" name="EntityH_Table" label="EntityH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_-VxEgISSEe-3StqmnLiKDQ" name="EntityH_View_Edit" label="EntityH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:EntityType" xmi:id="_DMnesISTEe-3StqmnLiKDQ" name="EntityI" createable="false" updateable="false" deleteable="false">
     <relations xsi:type="structure:OneWayRelationMember" xmi:id="_hyn3UISWEe-3StqmnLiKDQ" lower="0" upper="-1" target="_-VqW0ISSEe-3StqmnLiKDQ" name="manyCompositionH" createable="false" updateable="false" deleteable="false" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" relationKind="COMPOSITION" memberType="STORED" rangeType="ANY" binding="_hyn3UISWEe-3StqmnLiKDQ" getterExpression="">
@@ -665,9 +665,9 @@
       <inherited xmi:id="_gTNTAISWEe-3StqmnLiKDQ"/>
     </attributes>
     <mapping xmi:id="_DM06EISTEe-3StqmnLiKDQ" target="_DMnesISTEe-3StqmnLiKDQ"/>
-    <form xmi:id="_DMrJEISTEe-3StqmnLiKDQ" name="EntityI_Form" label="EntityI Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false"/>
-    <table xmi:id="_DMs-QISTEe-3StqmnLiKDQ" name="EntityI_Table" label="EntityI Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0"/>
-    <view xmi:id="_DMpT4ISTEe-3StqmnLiKDQ" name="EntityI_View_Edit" label="EntityI View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL"/>
+    <form xmi:id="_DMrJEISTEe-3StqmnLiKDQ" name="EntityI_Form" label="EntityI Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <table xmi:id="_DMs-QISTEe-3StqmnLiKDQ" name="EntityI_Table" label="EntityI Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false"/>
+    <view xmi:id="_DMpT4ISTEe-3StqmnLiKDQ" name="EntityI_View_Edit" label="EntityI View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false"/>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_Tz45UISbEe-FwPSSWSnNlQ" name="TransferObjectH" createable="false" updateable="false" deleteable="false">
     <attributes xsi:type="structure:DataMember" xmi:id="_ifBRAISbEe-FwPSSWSnNlQ" name="booleanAttr" dataType="_ANost87uEe27c5LD4UmIwA" defaultExpression="true" binding="__i3CYISVEe-3StqmnLiKDQ" getterExpression="" identifier="false" memberType="MAPPED">
@@ -694,18 +694,21 @@
     <attributes xsi:type="structure:DataMember" xmi:id="_c5Kd0KENEe-A9Ltfy2xjyA" name="grade" dataType="_QjbFoKEMEe-A9Ltfy2xjyA" defaultExpression="" binding="_Fgmb8KENEe-A9Ltfy2xjyA" getterExpression="" identifier="false" memberType="MAPPED">
       <inherited xmi:id="_c5nJwKENEe-A9Ltfy2xjyA"/>
     </attributes>
+    <attributes xsi:type="structure:DataMember" xmi:id="_APIz4CvqEfCstvqf6KyMQg" name="stringAttributeDerived" dataType="_ANosss7uEe27c5LD4UmIwA" defaultExpression="" getterExpression="self.stringAttr" identifier="false" memberType="DERIVED">
+      <inherited xmi:id="_APR90CvqEfCstvqf6KyMQg"/>
+    </attributes>
     <mapping xmi:id="_g0u5cISbEe-FwPSSWSnNlQ" target="_-VqW0ISSEe-3StqmnLiKDQ"/>
-    <form xmi:id="_T0BcMISbEe-FwPSSWSnNlQ" name="TransferObjectH_Form" label="TransferObjectH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false">
-      <components xsi:type="ui:DataField" xmi:id="_1-6YMISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1-9bgISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1-_3wISbEe-FwPSSWSnNlQ" name="doubleAttr" label="DoubleAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifLpEISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_C7EISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_FXUISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_HzkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_K24ISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_0VQ74KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_T0BcMISbEe-FwPSSWSnNlQ" name="TransferObjectH_Form" label="TransferObjectH Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_1-6YMISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1-9bgISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1-_3wISbEe-FwPSSWSnNlQ" name="doubleAttr" label="DoubleAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifLpEISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_C7EISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_FXUISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_HzkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_K24ISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_0VQ74KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </form>
-    <table xmi:id="_T0CqUISbEe-FwPSSWSnNlQ" name="TransferObjectH_Table" label="TransferObjectH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_T0CqUISbEe-FwPSSWSnNlQ" name="TransferObjectH_Table" label="TransferObjectH Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_1-7mUISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1--CkISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_1_Ae0ISbEe-FwPSSWSnNlQ" name="doubleAttr" label="DoubleAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifLpEISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -715,15 +718,15 @@
       <columns xsi:type="ui:DataColumn" xmi:id="_1_Ld8ISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
       <columns xsi:type="ui:DataColumn" xmi:id="_0VT_MKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
     </table>
-    <view xmi:id="_Tz-_8ISbEe-FwPSSWSnNlQ" name="TransferObjectH_View_Edit" label="TransferObjectH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_1-5KEISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1-8NYISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1--poISbEe-FwPSSWSnNlQ" name="doubleAttr" label="DoubleAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifLpEISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_Bs8ISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_EwQISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_HMgISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_1_JowISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
-      <components xsi:type="ui:DataField" xmi:id="_0VAdMKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_Tz-_8ISbEe-FwPSSWSnNlQ" name="TransferObjectH_View_Edit" label="TransferObjectH View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_1-5KEISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1-8NYISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1--poISbEe-FwPSSWSnNlQ" name="doubleAttr" label="DoubleAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifLpEISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_Bs8ISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_EwQISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_HMgISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_1_JowISbEe-FwPSSWSnNlQ" name="timeStamp" label="TimeStamp" iconName="calendar-clock" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+      <components xsi:type="ui:DataField" xmi:id="_0VAdMKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <elements xsi:type="structure:TransferObjectType" xmi:id="_VXlgsISbEe-FwPSSWSnNlQ" name="InlineEditTransfer" createable="false" updateable="false" deleteable="false">
@@ -743,8 +746,8 @@
       <inherited xmi:id="_wtlBcISbEe-FwPSSWSnNlQ"/>
     </attributes>
     <mapping xmi:id="_elA5kISbEe-FwPSSWSnNlQ" target="_DMnesISTEe-3StqmnLiKDQ"/>
-    <form xmi:id="_VXpyIISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Form" label="InlineEditTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" dialogSize="XL">
-      <components xsi:type="ui:DataField" xmi:id="_3AvooISbEe-FwPSSWSnNlQ" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_wtjMQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <form xmi:id="_VXpyIISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Form" label="InlineEditTransfer Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" dialogSize="XL" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_3AvooISbEe-FwPSSWSnNlQ" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_wtjMQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_3A8c8ISbEe-FwPSSWSnNlQ" name="manyAggregationAssociation" label="ManyAggregationAssociation" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_ltILwISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10" selectorDialogSize="XL">
         <columns xsi:type="ui:DataColumn" xmi:id="_3A-SIISbEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3A_gQISbEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -752,6 +755,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BAuYISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BB8gISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BCjkISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_HB6vQCvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BDKoISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_HKkN8KEOEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
@@ -762,15 +766,16 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BOJwISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BOw0ISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BP-8ISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_J0_T0CvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BQmAISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_HxttgKEOEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
     </form>
-    <table xmi:id="_VXrnUISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Table" label="InlineEditTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0">
+    <table xmi:id="_VXrnUISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_Table" label="InlineEditTransfer Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
       <columns xsi:type="ui:DataColumn" xmi:id="_3Axd0ISbEe-FwPSSWSnNlQ" name="field" label="Field" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_wtjMQISbEe-FwPSSWSnNlQ" formatValue="true"/>
     </table>
-    <view xmi:id="_VXnV4ISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_View_Edit" label="InlineEditTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL">
-      <components xsi:type="ui:DataField" xmi:id="_3AtzcISbEe-FwPSSWSnNlQ" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_wtjMQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false"/>
+    <view xmi:id="_VXnV4ISbEe-FwPSSWSnNlQ" name="InlineEditTransfer_View_Edit" label="InlineEditTransfer View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_3AtzcISbEe-FwPSSWSnNlQ" name="field" label="Field" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_wtjMQISbEe-FwPSSWSnNlQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:TabularReferenceField" xmi:id="_tRJE4ISdEe-FwPSSWSnNlQ" name="manyAggregationAssociation" label="ManyAggregationAssociation" iconName="table_rows" checkboxSelection="ENABLED" isInlineEditable="true" col="12" stretch="NONE" row="4" fit="LOOSE" onBlur="false" relationFeature="_ltILwISbEe-FwPSSWSnNlQ" smallTable="false" representationComponent="table" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
         <columns xsi:type="ui:DataColumn" xmi:id="_tRKTAISdEe-FwPSSWSnNlQ" name="booleanAttr" label="BooleanAttr" iconName="toggle-switch" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifBRAISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRK6EISdEe-FwPSSWSnNlQ" name="dateAttr" label="DateAttr" iconName="calendar-blank" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifHXoISbEe-FwPSSWSnNlQ" formatValue="true"/>
@@ -778,6 +783,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRLhIISdEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMIMISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRMvQISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_LbVmkCvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRNWUISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_8hMbgKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
@@ -788,6 +794,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_tRRAsISdEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRRnwISdEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRSO0ISdEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_Msd3QCvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_tRS14ISdEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="__3878KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
@@ -798,6 +805,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_3BIDIISbEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BIqMISbEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BJRQISbEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_OK-coCvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_3BKfYISbEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="__PaVQKENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
@@ -808,6 +816,7 @@
         <columns xsi:type="ui:DataColumn" xmi:id="_eM3p4IScEe-FwPSSWSnNlQ" name="emailAttr" label="EmailAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifP6gISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM4Q8IScEe-FwPSSWSnNlQ" name="intAttr" label="IntAttr" iconName="numeric" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifTk4ISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM5fEIScEe-FwPSSWSnNlQ" name="stringAttr" label="StringAttr" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifXPQISbEe-FwPSSWSnNlQ" formatValue="true"/>
+        <columns xsi:type="ui:DataColumn" xmi:id="_P64UACvqEfCstvqf6KyMQg" name="stringAttributeDerived" label="StringAttributeDerived" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_APIz4CvqEfCstvqf6KyMQg" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_eM6GIIScEe-FwPSSWSnNlQ" name="timestampAttr" label="TimeStamp" iconName="calendar-clock" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_ifaSkISbEe-FwPSSWSnNlQ" formatValue="true"/>
         <columns xsi:type="ui:DataColumn" xmi:id="_-igL8KENEe-A9Ltfy2xjyA" name="grade" label="Grade" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_c5Kd0KENEe-A9Ltfy2xjyA" formatValue="true"/>
       </components>
