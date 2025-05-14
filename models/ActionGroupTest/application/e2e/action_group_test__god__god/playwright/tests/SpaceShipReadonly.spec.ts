@@ -35,7 +35,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await page.getByRole('textbox', { name: 'Mass' }).click();
           await page.getByRole('textbox', { name: 'Mass' }).fill('123');
           await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('05/13/2024 00:00:00');
+          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill(faker.date.between({from: '2025-03-10', to: '2025.05.10'}).toString());
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(spaceShipName);
 
