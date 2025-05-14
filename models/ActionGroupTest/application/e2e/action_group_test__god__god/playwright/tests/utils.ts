@@ -103,11 +103,11 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
         await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName)).toContainText(data.value);
     } else if (data.textOperation === 'BooleanValue') {
         if (data.value.toLowerCase() === 'true') {
-            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         } else if (data.value.toLowerCase() === 'false') {
-            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-close-circle false');
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-close-circle JUDO-mdi-icon false');
         } else if (data.value.toLowerCase() === 'undefined') {
-            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-minus undefined');
+            await expect(tableHelper.getCell(tableHelper.getRow(page, rowNum), data.cellName).locator('> div span')).toHaveClass('mdi mdi-minus JUDO-mdi-icon undefined');
         } else {
             throw new Error(`Unsupported BooleanValue: ${data.value}!`);
 

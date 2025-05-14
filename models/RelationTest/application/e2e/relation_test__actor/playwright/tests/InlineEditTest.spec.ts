@@ -44,7 +44,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).first().click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -56,7 +56,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
@@ -87,7 +87,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -99,7 +99,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
@@ -131,7 +131,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -151,7 +151,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -176,7 +176,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // the undone row is not visible but presented in the data
-        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@esm.com');
@@ -209,7 +209,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -229,7 +229,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -254,7 +254,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // the undone row is not visible but presented in the data
-        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@esm.com');
@@ -294,7 +294,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -305,7 +305,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
@@ -345,7 +345,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -356,7 +356,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('11/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm.com');
@@ -394,7 +394,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -434,7 +434,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -444,7 +444,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -479,7 +479,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -519,7 +519,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -529,7 +529,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.1');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -565,7 +565,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -591,7 +591,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.2');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -628,7 +628,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -655,7 +655,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
         // Edit lifecycle should be the same as the association association (Backand doesn't support update attributes through the Payload for association ( entity ) relations)
-        // await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        // await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         // await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
         // await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.2');
         // await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -690,7 +690,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -716,7 +716,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.2');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -751,7 +751,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -765,7 +765,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -803,7 +803,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2026');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.4');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@psm.com');
@@ -811,7 +811,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello Judo');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2025, 14:32:00');
 
-        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('12/10/2025');
         await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.2');
         await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@esm2.com');
@@ -825,7 +825,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await getGridCell(compontenLocator, 0, "dateAttr").click();
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
         await expect(getGridCell(compontenLocator, 1, "doubleAttr")).toContainText('1.2');
         await expect(getGridCell(compontenLocator, 1, "emailAttr")).toContainText('judo@esm2.com');
@@ -833,7 +833,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello World');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
-        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle true');
+        await expect(getGridCell(compontenLocator, 2, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 2, "dateAttr")).toContainText('12/10/2026');
         await expect(getGridCell(compontenLocator, 2, "doubleAttr")).toContainText('1.4');
         await expect(getGridCell(compontenLocator, 2, "emailAttr")).toContainText('judo@psm.com');
