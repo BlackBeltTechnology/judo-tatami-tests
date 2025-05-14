@@ -154,7 +154,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     // Filter type interstellarMedium
     await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
-    await page.getByLabel('dark').click();
+    await page.getByLabel('dark', {exact: true}).click();
     await page.getByRole('option', { name: 'interstellarMedium' }).click();
     await apiHelper.triggerAndWait(page, page.getByRole('button', { name: 'Apply (1)' }));
 
