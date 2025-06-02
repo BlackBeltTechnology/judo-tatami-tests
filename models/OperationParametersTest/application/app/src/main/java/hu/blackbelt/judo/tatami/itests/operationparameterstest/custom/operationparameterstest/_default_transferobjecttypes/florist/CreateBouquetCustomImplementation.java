@@ -69,16 +69,15 @@ public class CreateBouquetCustomImplementation implements hu.blackbelt.judo.tata
 
         // add some garden
         bouquetDao.addOrigin(bouquet, gardenDao.query().selectOne().orElseThrow());
-
         bouquet.addToFlowers(
                 Flower.builder().withColour("yellow").withType(FlowerType.Calendula).build(),
-                Flower.builder().withColour("yellow").withType(FlowerType.Tulip).build(),
                 Flower.builder().withColour("yellow").withType(FlowerType.Tulip).build(),
                 Flower.builder().withColour("yellow").withType(FlowerType.Dandelion).build(),
                 Flower.builder().withColour("red").withType(FlowerType.Tulip).build()
         );
-
         bouquet = bouquetDao.update(bouquet);
+        bouquetDao.createFlowers(bouquet, FlowerForCreate.builder().withColour("yellow").withType(FlowerType.Tulip).build());
+        bouquet = bouquetDao.getById(bouquet.identifier().getIdentifier()).orElseThrow();
 
         return bouquet;
     }
