@@ -15,6 +15,7 @@ import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationpara
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.bouquet.BouquetDao;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.bouquet.BouquetForCreate;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.decoration.DecorationForCreate;
+import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.Flower;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.FlowerDao;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.FlowerForCreate;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.garden.GardenDao;
@@ -70,11 +71,11 @@ public class CreateBouquetCustomImplementation implements hu.blackbelt.judo.tata
         bouquetDao.addOrigin(bouquet, gardenDao.query().selectOne().orElseThrow());
 
         bouquet.addToFlowers(
-                flowerDao.create(FlowerForCreate.builder().withColour("yellow").withType(FlowerType.Calendula).build()),
-                flowerDao.create(FlowerForCreate.builder().withColour("yellow").withType(FlowerType.Tulip).build()),
-                flowerDao.create(FlowerForCreate.builder().withColour("yellow").withType(FlowerType.Tulip).build()),
-                flowerDao.create(FlowerForCreate.builder().withColour("yellow").withType(FlowerType.Dandelion).build()),
-                flowerDao.create(FlowerForCreate.builder().withColour("red").withType(FlowerType.Tulip).build())
+                Flower.builder().withColour("yellow").withType(FlowerType.Calendula).build(),
+                Flower.builder().withColour("yellow").withType(FlowerType.Tulip).build(),
+                Flower.builder().withColour("yellow").withType(FlowerType.Tulip).build(),
+                Flower.builder().withColour("yellow").withType(FlowerType.Dandelion).build(),
+                Flower.builder().withColour("red").withType(FlowerType.Tulip).build()
         );
 
         bouquet = bouquetDao.update(bouquet);
