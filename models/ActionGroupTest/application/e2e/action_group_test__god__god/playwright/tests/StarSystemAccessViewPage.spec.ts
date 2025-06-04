@@ -8,7 +8,7 @@ test.describe('Test the Star Systems Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-   test('Test Stars Compostion Association Table {C,D}', async ({ page }) => {
+   test('Test Stars Composition Association Table {C,D}', async ({ page }) => {
         const systemName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName1 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName2 = TEST_DATA_PREFIX + faker.string.alpha(10);

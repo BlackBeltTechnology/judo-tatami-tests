@@ -2,7 +2,7 @@ import {test, expect, Page} from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -32,7 +32,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         // Work with galaxy
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
@@ -181,7 +181,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
         ]);
@@ -235,7 +235,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
         ]);

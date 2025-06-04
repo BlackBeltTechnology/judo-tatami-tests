@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber } from './utils';
+import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber, navigateToAccess } from './utils';
 
 test.describe('Operation Create Input Modal (Transient Input)', async () => {
   const tableHelper : TableHelper = new TableHelper();
@@ -10,7 +10,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
   const prepareTest = async (page: Page, galaxyName: string, starName: string, planetName: string): Promise<void> => {
     await apiHelper.gotoWithWait(page);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+    await navigateToAccess(page, '󰵲 Galaxies');
     
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByLabel('Name *').click();
@@ -30,7 +30,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+    await navigateToAccess(page, '󰵲 Galaxies');
 
     await openAddAndApplyFilters(page, apiHelper, [
          { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -197,7 +197,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
 
     //Clear elements
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+    await navigateToAccess(page, '󰵲 Galaxies');
 
     await openClearAndApplyFilters(page, apiHelper, 1);
     await openAddAndApplyFilters(page, apiHelper, [

@@ -2,7 +2,7 @@ import { test, Page, expect } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { assertRows, formatNumber, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test Single Association View Page', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -10,7 +10,7 @@ test.describe('Test Single Association View Page', () => {
 
     const prepareTest = async (page: Page, galaxyName: string, starName: string, planet1Name: string, planet2Name: string): Promise<void> => {
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
@@ -30,7 +30,7 @@ test.describe('Test Single Association View Page', () => {
         page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },

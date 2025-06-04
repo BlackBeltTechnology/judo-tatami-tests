@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { assertRows, navigateToAccess, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test the BULK operations on Stars', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -10,7 +10,7 @@ test.describe('Test the BULK operations on Stars', () => {
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
           
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
