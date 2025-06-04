@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { navigateToAccess, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Operation Input Modal', async () => {
   const tableHelper : TableHelper = new TableHelper();
@@ -16,7 +16,7 @@ test.describe('Operation Input Modal', async () => {
 
     await apiHelper.gotoWithWait(page);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+    await navigateToAccess(page, '󰵲 Galaxies');
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
     await page.getByLabel('Name *').click();

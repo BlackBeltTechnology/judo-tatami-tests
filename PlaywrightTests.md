@@ -6,7 +6,7 @@
 ### Operation Input Modal
 * Test operation faults
 ### The Galaxies Access Table Page loads, filters, and sorts data
-* Loads data on Acces Table
+* Loads data on Access Table
 * String filters (eq, neq, like, matches) on Galaxies Access Table Page
 * Number filters (eq, lt, gt, le, ge) on Galaxies Access Table Page
 * Sort on Galaxies Access Table Page
@@ -21,11 +21,10 @@
 ### Test the space probe entity on Frontend
 * Space Probe Access Table {C, U, D}
 ### Test the Star Systems Access View Page
-* Test Stars Compostion Association Table {C,D}
+* Test Stars Composition Association Table {C,D}
 ### Single Aggregation Relation View Page
 * Editing primitive values update the values on the screen after saving them
 * Validate Single Association Aggregation (missing attributes)
-* Check range of transient collections (skipped)
 ### Test the requiredBy, enabledBy features
 * Space Ship (RequiredBy field and relation) on Form Page
 * Space Ship (RequiredBy field and relation) on View Page
@@ -37,7 +36,7 @@
 * Filter matters
 * Add and clear works on matters
 * Paging and count rows on matters (Association Association Table)
-* Enum autocomplection test (Matters on Form and View page)
+* Enum autocompletion test (Matters on Form and View page)
 ### Test the BULK operations on Stars
 * Table BULK Operation (startWar, endWar) (Composition Aggregation)
 ### Galaxies Access View Page
