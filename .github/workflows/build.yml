@@ -44,10 +44,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🔢 Get the current PR number
@@ -147,10 +147,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -276,10 +276,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -405,10 +405,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -534,10 +534,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -663,10 +663,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -792,10 +792,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -921,10 +921,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -1050,10 +1050,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🧹 Remove settings.xml
@@ -1189,10 +1189,10 @@ jobs:
       - name: 🧹 Remove toolchains.xml
         run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 17
+      - name: 🛠️ Set up JDK 21
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'zulu'
 
       - name: 🔢 Get the current PR number
