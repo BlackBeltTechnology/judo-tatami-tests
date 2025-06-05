@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { checkPrimitiveDateHaveValue, checkPrimitiveFieldHaveValue, checkSingleRelationElement, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, navigateToAnAccessListElement, navigateToSingleRelation, openAddAndApplyFilters, openSingleRelationElementCreate, submitOnAccesListCreate, submitSingleRelationElementCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
 import { faker } from '@faker-js/faker';
 
 
@@ -10,23 +10,17 @@ test.describe('Single Aggregation Relation View Page', () => {
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-              await apiHelper.gotoWithWait(page);
-              await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
-              
-              await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-              await page.getByLabel('Name *').click();
-              await page.getByLabel('Name *').fill(galaxyName);
-              await page.getByRole('checkbox', { name: 'Real' }).check();
-              await page.getByLabel('Constellation *').click();
-              await page.getByLabel('Constellation *').fill('Aries');
-              await page.getByLabel('OriginOfName').click();
-              await page.getByLabel('OriginOfName').fill('Origin...');
-              await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-              await page.getByRole('textbox', { name: 'Magnitude' }).click();
-              await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
-              await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-              await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-              await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+            await apiHelper.gotoWithWait(page);
+            await navigateToAccess(page, '󰵲 Galaxies');
+            await createOnAccesList(page);
+            await fillPrimitiveField(page, "Name *", galaxyName);
+            await fillPrimitiveCheckBox(page, "Real", true);
+            await fillPrimitiveField(page, "Constellation *", 'Aries');
+            await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+            await fillPrimitiveCheckBox(page, "Naked Eye", true);
+            await fillPrimitiveField(page, "Magnitude", '2.34');
+            await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+            await submitOnAccesListCreate(page);
     };
 
     test('Editing primitive values update the values on the screen after saving them', async ({ page }) => {
@@ -36,42 +30,37 @@ test.describe('Single Aggregation Relation View Page', () => {
 
         await prepareTest(page, galaxyName);
         
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+        await navigateToAnAccessListElement(page, page, galaxyName);
 
         // create Astronomer
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(astronomerName);
-        await page.getByRole('dialog').getByPlaceholder('MM/DD/YYYY').fill('01/22/2025');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-        await page.waitForTimeout(200);
+        await createSingleRelationElement(page, page, 'Astronomer', 
+               [{
+                type: 'string', name: /^Name\s\*$/, value: astronomerName},
+                {type: 'date', name: /^Born$/, value: '01/22/2025'}
+               ],
+               true
+        );
+        await checkSingleRelationElement(page, 'Astronomer', astronomerName);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await navigateToSingleRelation(page, page, 'Astronomer');
+        await fillPrimitiveField(page, "Name *", astronomerEditName);
+        await fillPrimitiveDate(page, "Born", '01/22/1995');
+        await updateAccessViewPage(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(astronomerEditName);
-        await page.getByPlaceholder('MM/DD/YYYY').click();
-        await page.getByPlaceholder('MM/DD/YYYY').fill('01/22/1995');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Update' }));
+        await checkPrimitiveFieldHaveValue(page, "Name *", astronomerEditName);
+        await checkPrimitiveDateHaveValue(page, "Born", '01/22/1995');
 
-        await expect(page.getByLabel('Name *')).toHaveValue(astronomerEditName);
-        await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('01/22/1995');
+        await fillPrimitiveField(page, "Name *", astronomerName);
+        await fillPrimitiveDate(page, "Born", 'MM/DD/YYYY');
+        await updateAccessViewPage(page);
 
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(astronomerName);
-        await page.getByPlaceholder('MM/DD/YYYY').click();
-        await page.getByPlaceholder('MM/DD/YYYY').fill('MM/DD/YYYY');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Update' }));
-
-        await expect(page.getByLabel('Name *')).toHaveValue(astronomerName);
-        await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('');
+        await checkPrimitiveFieldHaveValue(page, "Name *", astronomerName);
+        await checkPrimitiveDateHaveValue(page, "Born", '');
 
     });
 
@@ -82,51 +71,21 @@ test.describe('Single Aggregation Relation View Page', () => {
         await apiHelper.gotoWithWait(page);
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(galaxyName);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(galaxyName + '-Cons');
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+        await createOnAccesList(page);
+        await fillPrimitiveField(page, "Name *", galaxyName);
+        await fillPrimitiveField(page, "Constellation *", galaxyName + '-Cons');
+        await fillPrimitiveField(page, "Magnitude", '3.2');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await submitOnAccesListCreate(page);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
+        await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await page.getByRole('gridcell', { name :galaxyName , exact: true }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await openSingleRelationElementCreate(page, page, 'Astronomer');
+        await submitSingleRelationElementCreate(page, page);
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
-
-    });
-
-
-    // https://blackbelt.atlassian.net/browse/JNG-5722
-    test.skip('Check range of transient collections', async ({ page }) => {
-        const galaxyName = 'Antennae Galaxies';
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: galaxyName }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
-        page.waitForTimeout(200);
-        await page.getByRole('option', { name: 'Walter Lewin' }).click();
-        await page.getByRole('button', { name: '󰆓 Update' }).click();
-
-        await page.getByRole('button', { name: '󰈈' }).click();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-        await page.getByRole('button', { name: '󰌷' }).click();
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-
     });
 });

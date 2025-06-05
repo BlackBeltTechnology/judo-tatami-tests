@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, pl } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test the operations on Planet', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -10,25 +10,17 @@ test.describe('Test the operations on Planet', () => {
 
     const prepareTest = async (page: Page, galaxyName: string, starName: string, planetName: string): Promise<void> => {
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
-          
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(galaxyName);
-          await page.getByRole('checkbox', { name: 'Real' }).check();
-          await page.getByLabel('Constellation *').click();
-          await page.getByLabel('Constellation *').fill('Aries');
-          await page.getByLabel('OriginOfName').click();
-          await page.getByLabel('OriginOfName').fill('Origin...');
-          await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-          await page.getByRole('textbox', { name: 'Magnitude' }).click();
-          await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
-          await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
+          await createOnAccesList(page);
+          await fillPrimitiveField(page, "Name *", galaxyName);
+          await fillPrimitiveCheckBox(page, "Real", true);
+          await fillPrimitiveField(page, "Constellation *", 'Aries');
+          await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+          await fillPrimitiveCheckBox(page, "Naked Eye", true);
+          await fillPrimitiveField(page, "Magnitude", '2.34');
+          await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+          await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
+          await submitOnAccesListCreate(page);
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
