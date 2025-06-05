@@ -30,7 +30,9 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
 }
 
 export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric' | 'boolean', operationNth?: number, valueNth?: number) {
+    await page.waitForTimeout(200);
     await page.getByRole('button', { name: 'Add new filter' }).click();
+    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText(attributeName, { exact: true }).click();
     await page.waitForTimeout(200);
     if (valueNth !== undefined) {
@@ -123,9 +125,11 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
 
 // Primitive fields
 export async function fillPrimitiveField( s: Page | Locator, label: elementNameType, value: string, backCheck=true) {
-    await s.getByLabel(label).click();
-    await s.getByLabel(label).fill(value);
-    backCheck && await expect(s.getByLabel(label)).toHaveValue(value);
+    let locator = s.getByLabel(label);
+    await locator.waitFor({ state: 'visible'});
+    await locator.click();
+    await locator.fill(value);
+    backCheck && await expect(locator).toHaveValue(value);
 }
 
 export async function fillPrimitiveCheckBox( s: Page | Locator, name: elementNameType, checked: boolean, backCheck=true) {
@@ -291,10 +295,12 @@ export async function openCollectionRelationElementCreate(page: Page, locator: P
 
 export async function submitCollectioRelationElementCreate(page: Page, locator: Page | Locator) {
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+     await page.waitForTimeout(200);
 }
 
 export async function updateOnDialogElement(page: Page, locator: Page | Locator = page) {
      await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+     await page.waitForTimeout(200);
 }
 
 
@@ -334,7 +340,7 @@ export async function submitOnAccesListCreate(page: Page, locator: Page | Locato
 
 // navigate to an access list element
 export async function navigateToAnAccessListElement(page: Page, locator: Page | Locator, cellName: elementNameType, regexExp: RegExp =  /.*get$/ ) {
-    apiHelper.triggerAndWaitWithRegex(page, locator.getByText(cellName).first(), regexExp);
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByText(cellName).first(), regexExp);
 }
 
 // update access page view

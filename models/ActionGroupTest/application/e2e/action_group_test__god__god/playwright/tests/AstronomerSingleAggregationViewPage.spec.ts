@@ -35,8 +35,6 @@ test.describe('Single Aggregation Relation View Page', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
         await navigateToAnAccessListElement(page, page, galaxyName);
 
         // create Astronomer

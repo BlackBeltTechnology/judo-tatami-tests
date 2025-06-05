@@ -1,8 +1,8 @@
 import { test, expect, Page } from '@playwright/test';
-import { faker } from '@faker-js/faker';
+import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, formatNumber, navigateToAccess, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { assertRows, createCollectionRelationElement, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -17,79 +17,59 @@ test.describe('Test List Association Relation Table Page', () => {
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
       await apiHelper.gotoWithWait(page);
       await navigateToAccess(page, '󰵲 Galaxies');
-      
-      await page.getByRole('button', { name: '󱪝 Create' }).click();
-      await page.getByLabel('Name *').click();
-      await page.getByLabel('Name *').fill(galaxyName);
-      await page.getByRole('checkbox', { name: 'Real' }).check();
-      await page.getByLabel('Constellation *').click();
-      await page.getByLabel('Constellation *').fill('Aries');
-      await page.getByLabel('OriginOfName').click();
-      await page.getByLabel('OriginOfName').fill('Origin...');
-      await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-      await page.getByRole('textbox', { name: 'Magnitude' }).click();
-      await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
-      await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-      await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
-      await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
-      page.waitForTimeout(200);
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+      await createOnAccesList(page);
+      await fillPrimitiveField(page, "Name *", galaxyName);
+      await fillPrimitiveCheckBox(page, "Real", true);
+      await fillPrimitiveField(page, "Constellation *", 'Aries');
+      await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+      await fillPrimitiveCheckBox(page, "Naked Eye", true);
+      await fillPrimitiveField(page, "Magnitude", '2.34');
+      await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+      await fillSingleRelationElement(page, page, 'Astronomer', 'Jocelyn Bell Burnell');
+      await submitOnAccesListCreate(page);
   };
 
   const createGalaxyWithMatters = async (page: Page, galaxyName: string): Promise<void> => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByLabel('Name *').click();
-    await page.getByLabel('Name *').fill(galaxyName);
-    await page.getByRole('checkbox', { name: 'Real' }).check();
-    await page.getByLabel('Constellation *').click();
-    await page.getByLabel('Constellation *').fill('Aries');
-    await page.getByLabel('OriginOfName').click();
-    await page.getByLabel('OriginOfName').fill('Origin...');
-    await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-    await page.getByRole('textbox', { name: 'Magnitude' }).click();
-    await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
-    await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-    await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
-    await page.getByRole('option', { name: 'Jocelyn Bell Burnell' }).click();
-    page.waitForTimeout(200);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+    await createOnAccesList(page);
+    await fillPrimitiveField(page, "Name *", galaxyName);
+    await fillPrimitiveCheckBox(page, "Real", true);
+    await fillPrimitiveField(page, "Constellation *", 'Aries');
+    await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+    await fillPrimitiveCheckBox(page, "Naked Eye", true);
+    await fillPrimitiveField(page, "Magnitude", '2.34');
+    await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+    await fillSingleRelationElement(page, page, 'Astronomer', 'Jocelyn Bell Burnell');
+    await submitOnAccesListCreate(page);
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
+    await navigateToAnAccessListElement(page, page, galaxyName);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+    await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
-    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
-
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await createOnAccesList(page, page);
     await page.getByLabel('Type *').click();
     await page.getByRole('option', { name: 'dark' }).click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill('5678');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    await fillPrimitiveField(page, 'Mass', '5678', false);
+    await submitOnAccesListCreate(page, page);
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
+
+    await createOnAccesList(page, page);
     await page.getByLabel('Type *').click();
     await page.getByRole('option', { name: 'interstellarMedium' }).click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill('123');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    await fillPrimitiveField(page, 'Mass', '123', false);
+    await submitOnAccesListCreate(page, page);
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await createOnAccesList(page, page);
     await page.getByLabel('Type *').click();
     await page.getByRole('option', { name: 'intergalacticDust' }).click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill('85');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    await fillPrimitiveField(page, 'Mass', '85', false);
+    await submitOnAccesListCreate(page, page);
 
     await page.waitForTimeout(200);
-
 };
 
 
@@ -266,18 +246,13 @@ test.describe('Test List Association Relation Table Page', () => {
 
   test('Add and clear works on matters', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
-
     // Create test galaxy
     await navigateToAccess(page, '󰵲 Galaxies');
-
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByLabel('Name *').click();
-    await page.getByLabel('Name *').fill(GALAXY_NAME_0);
-    await page.getByLabel('Constellation *').click();
-    await page.getByLabel('Constellation *').fill(GALAXY_NAME_0 + '-Cons');
-    await page.getByRole('textbox', { name: 'Magnitude' }).click();
-    await page.getByRole('textbox', { name: 'Magnitude' }).fill(GALAXY_MAGNITUDE_0.toString());
-    await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
+    await createOnAccesList(page);
+    await fillPrimitiveField(page, "Name *", GALAXY_NAME_0);
+    await fillPrimitiveField(page, "Constellation *", GALAXY_NAME_0 + '-Cons');
+    await fillPrimitiveField(page, "Magnitude", GALAXY_MAGNITUDE_0.toString(), false);
+    await submitOnAccesListCreate(page);
 
     // Navigate to Galaxy
     await navigateToAccess(page, '󰵲 Galaxies');
@@ -426,7 +401,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-    await page.getByRole('gridcell', { name: galaxyName }).click();
+    await navigateToAnAccessListElement(page, page, galaxyName);
 
   await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
@@ -488,7 +463,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
 
-    await page.getByRole('gridcell', { name: galaxyName }).click();
+    await navigateToAnAccessListElement(page, page, galaxyName);
 
     await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 

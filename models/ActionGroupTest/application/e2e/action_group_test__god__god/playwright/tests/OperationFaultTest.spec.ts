@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { navigateToAccess, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Operation Input Modal', async () => {
   const tableHelper : TableHelper = new TableHelper();
@@ -15,26 +15,21 @@ test.describe('Operation Input Modal', async () => {
     const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
     await apiHelper.gotoWithWait(page);
-
     await navigateToAccess(page, '󰵲 Galaxies');
-
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-    await page.getByLabel('Name *').click();
-    await page.getByLabel('Name *').fill(galaxyName);
-    await page.getByLabel('Constellation *').click();
-    await page.getByLabel('Constellation *').fill(constellationName);
-    await page.getByLabel('OriginOfName').click();
-    await page.getByLabel('OriginOfName').fill('Origin...');
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+    await createOnAccesList(page);
+    await fillPrimitiveField(page, "Name *", galaxyName);
+    await fillPrimitiveField(page, "Constellation *", constellationName);
+    await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+    await submitOnAccesListCreate(page);
 
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
-    await page.getByRole('gridcell', { name: galaxyName }).click();
+    await navigateToAnAccessListElement(page, page, galaxyName);
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(starName);
+    await page.getByRole('textbox', { name: 'Name', exact: true }).fill(starName);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);

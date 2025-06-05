@@ -90,7 +90,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, "Magnitude", '');
           await fillPrimitiveDate(page, "Discovered", '11/04/2024 11:11:11');
 
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
+          await updateAccessViewPage(page);
 
           await checkPrimitiveFieldHaveValue(page, 'Constellation *', 'Aries1');
           await checkPrimitiveFieldHaveValue(page, 'Magnitude', '');

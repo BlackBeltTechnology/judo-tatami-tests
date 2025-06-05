@@ -29,9 +29,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
         // Create test galaxy
         await prepareTest(page, GALAXY_NAME_0);
-
         // Work with galaxy
-
         await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
