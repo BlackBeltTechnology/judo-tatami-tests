@@ -811,6 +811,14 @@
         <output xmi:id="_1F950Du9EfC6j7SUY0LAAw" lower="1" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="output" createable="false" updateable="false" deleteable="false" rangeType="ANY" wrapAsOptional="true"/>
         <inherited xmi:id="_n9KQgDu9EfC6j7SUY0LAAw"/>
       </operations>
+      <operations xmi:id="_IvU9cDxrEfC6j7SUY0LAAw" name="createRandomStar" customImplementation="false" body="// SDK" stateful="true" operationType="STATIC" binding="" initializer="false">
+        <inherited xmi:id="_Ivjm8DxrEfC6j7SUY0LAAw"/>
+      </operations>
+      <operations xmi:id="_qbf3wEE6EfC6j7SUY0LAAw" name="createStaticPlanetWithMappedInput" customImplementation="false" body="// SDK" stateful="true" operationType="STATIC" binding="" initializer="false">
+        <input xmi:id="_xVue8EE6EfC6j7SUY0LAAw" lower="1" upper="1" target="_ePJ3QE7rEeycO-gUAWxcVg" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression="" wrapAsOptional="true"/>
+        <output xmi:id="_6P3IYEE6EfC6j7SUY0LAAw" lower="1" upper="1" target="_oUAnYE7rEeycO-gUAWxcVg" name="output" createable="false" updateable="false" deleteable="false" rangeType="ANY" wrapAsOptional="true"/>
+        <inherited xmi:id="_qbhF4EE6EfC6j7SUY0LAAw"/>
+      </operations>
       <form xmi:id="_YTwP0E7rEeycO-gUAWxcVg" name="Form" label="Create a Galaxy" layout="VERTICAL" horizontal="CENTER" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
         <components xsi:type="ui:DataField" xmi:id="_8AgVQE7tEeycO-gUAWxcVg" name="name" label="Name" iconName="atom-variant" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_YT6n4E7rEeycO-gUAWxcVg" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
         <components xsi:type="ui:DataField" xmi:id="_BL1x4FjXEeyV2_3ibolaNQ" name="real" label="Real" iconName="check_box" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_Q3EmkFjVEeyV2_3ibolaNQ" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
@@ -895,6 +903,7 @@
         </components>
         <components xsi:type="ui:OperationForm" xmi:id="_DcKgIDu6EfC6j7SUY0LAAw" name="createRandomGalaxy" label="CreateRandomGalaxy" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createRandomGalaxy" generateActionsHook="false" generateVisualPropertiesHook="false"/>
         <components xsi:type="ui:OperationForm" xmi:id="_6VFDADu9EfC6j7SUY0LAAw" name="createStaticPlanet" label="CreateStaticPlanet" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticPlanet" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+        <components xsi:type="ui:OperationForm" xmi:id="_d4weAEE8EfC6j7SUY0LAAw" name="createStaticPlanetWithMappedInput" label="CreateStaticPlanetWithMappedInput" iconName="chevron_right" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticPlanetWithMappedInput" generateActionsHook="false" generateVisualPropertiesHook="false"/>
       </view>
     </elements>
     <elements xsi:type="structure:TransferObjectType" xmi:id="_NdO1UIpLEey5y6LC5xJDPg" name="CreatureTemplate" createable="false" updateable="false" deleteable="false">
@@ -1381,8 +1390,14 @@
       <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_l0JVsNXDEe61sPEiAs6Ysw" name="CrewMenuItem" label="Crews" iconName="account-multiple" hidden="false" access="_l0DPENXDEe61sPEiAs6Ysw"/>
       <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_3n8HcNXDEe61sPEiAs6Ysw" name="MissionMenuItem" label="Missions" iconName="account-file" hidden="false" access="_3n2A0NXDEe61sPEiAs6Ysw"/>
       <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_AVBMUNXEEe61sPEiAs6Ysw" name="EngineMenuItem" label="Engines" iconName="rocket-launch" hidden="false" access="_AU5QgNXEEe61sPEiAs6Ysw"/>
-      <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_EfbsEDubEfC6j7SUY0LAAw" name="createRandomGalaxy" label="Create random galaxy" iconName="rocket-launch" hidden="false" targetOperation="_o6TjIDuaEfC6j7SUY0LAAw" targetTransferObjectType="_YTkpoE7rEeycO-gUAWxcVg">
-        <operationForm xmi:id="_EfdhQDubEfC6j7SUY0LAAw" name="createRandomGalaxy" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createRandomGalaxy" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+      <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_u0XiAEElEfC6j7SUY0LAAw" name="createRandomGalaxy" label="Create Random Galaxy" hidden="false" targetOperation="_o6TjIDuaEfC6j7SUY0LAAw" targetTransferObjectType="_YTkpoE7rEeycO-gUAWxcVg">
+        <operationForm xmi:id="_u0XiAUElEfC6j7SUY0LAAw" name="createRandomGalaxy" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createRandomGalaxy" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+      </menuItems>
+      <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_n8PcgEE5EfC6j7SUY0LAAw" name="createStaticPlanet" label="Create Static Planet" hidden="false" targetOperation="_n881IDu9EfC6j7SUY0LAAw" targetTransferObjectType="_YTkpoE7rEeycO-gUAWxcVg">
+        <operationForm xmi:id="_n8Sf0EE5EfC6j7SUY0LAAw" name="createStaticPlanet" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticPlanet" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+      </menuItems>
+      <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_DvkSIEE9EfC6j7SUY0LAAw" name="createStaticPlanetWithMappedsInput" label="Create Static Planet With Mapped Input" hidden="false" targetOperation="_qbf3wEE6EfC6j7SUY0LAAw" targetTransferObjectType="_YTkpoE7rEeycO-gUAWxcVg">
+        <operationForm xmi:id="_DvmuYEE9EfC6j7SUY0LAAw" name="createStaticPlanetWithMappedInput" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createStaticPlanetWithMappedInput" generateActionsHook="false" generateVisualPropertiesHook="false"/>
       </menuItems>
     </elements>
   </elements>
