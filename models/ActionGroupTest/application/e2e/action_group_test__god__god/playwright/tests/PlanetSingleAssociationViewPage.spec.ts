@@ -20,7 +20,6 @@ test.describe('Test Single Association View Page', () => {
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
         await fillPrimitiveField(page, "Magnitude", '2.34');
         await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
-        await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
 
         await submitOnAccesListCreate(page);
 

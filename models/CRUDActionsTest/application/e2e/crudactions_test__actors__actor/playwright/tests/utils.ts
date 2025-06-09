@@ -31,8 +31,11 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
 }
 
 export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric', nth?: number) {
+    await page.waitForTimeout(200);
     await page.getByRole('button', { name: 'Add new filter' }).click();
+    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText(attributeName).click();
+    await page.waitForTimeout(200);
     if (nth !== undefined) {
         await page.getByLabel(startOption, { exact: true }).click();
         await page.getByRole('option', { name: option }).click();
