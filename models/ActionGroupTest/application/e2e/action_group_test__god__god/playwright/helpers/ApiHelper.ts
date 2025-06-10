@@ -11,6 +11,10 @@ export class ApiHelper {
         return Promise.all([page.waitForResponse(regex), locator.click()])
     }
 
+    triggerAndWaitWithAction(page : Page, promise : Promise<void>, regex : RegExp) : Promise<any> {
+        return Promise.all([page.waitForResponse(regex), promise])
+    }
+
     gotoWithWait(page : Page) : Promise<any> {
         return Promise.all([page.waitForResponse(/.*judo-color-logo.png$/), page.goto('')]);
     }
