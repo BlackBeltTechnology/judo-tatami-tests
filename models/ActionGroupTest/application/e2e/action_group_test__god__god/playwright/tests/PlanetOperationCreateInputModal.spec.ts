@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber, navigateToAccess, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, submitOnAccesListCreate } from './utils';
+import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber, navigateToAccess, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, submitOnAccesListCreate } from './utils';
 
 test.describe('Operation Create Input Modal (Transient Input)', async () => {
   const tableHelper : TableHelper = new TableHelper();
@@ -18,7 +18,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await fillPrimitiveField(page, "OriginOfName", 'Origin...');
     await fillPrimitiveCheckBox(page, "Naked Eye", true);
     await fillPrimitiveField(page, "Magnitude", '2.34');
-    await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+    await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
     await submitOnAccesListCreate(page);
 
     await navigateToAccess(page, '󰵲 Galaxies');

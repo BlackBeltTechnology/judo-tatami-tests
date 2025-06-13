@@ -132,6 +132,13 @@ export async function fillPrimitiveField( s: Page | Locator, label: ElementNameT
     backCheck && await expect(locator).toHaveValue(value);
 }
 
+export async function clearPrimitiveField( s: Page | Locator, label: ElementNameType, value: string, backCheck=true) {
+    let locator = s.getByLabel(label);
+    await locator.waitFor({ state: 'visible'});
+    await locator.selectText();
+    await locator.clear();
+}
+
 export async function fillPrimitiveCheckBox( s: Page | Locator, name: ElementNameType, checked: boolean, backCheck=true) {
     if (checked) {
         await s.getByRole('checkbox', { name: name }).check();
@@ -140,12 +147,6 @@ export async function fillPrimitiveCheckBox( s: Page | Locator, name: ElementNam
         await s.getByRole('checkbox', { name: name }).uncheck();
         backCheck && await expect(s.getByRole('checkbox', { name: name })).not.toBeChecked();
     }
-}
-
-export async function fillPrimitiveDate( s: Page | Locator, label: ElementNameType, value: string ) {
-    await s.getByLabel(label).click();
-    await s.getByLabel(label).fill(value);
-
 }
 
 export async function checkPrimitiveFieldHasValue( s: Page | Locator, label: ElementNameType, value: string ) {
@@ -333,10 +334,8 @@ export async function proccessRelationElement(page: Page, locator: Page | Locato
     switch (relationElements.type) {
         case 'string':
         case 'numeric':
-            await fillPrimitiveField(locator, relationElements.name, relationElements.value);
-            break;
         case 'date':
-            await fillPrimitiveDate(locator, relationElements.name, relationElements.value);
+            await fillPrimitiveField(locator, relationElements.name, relationElements.value);
             break;
         case 'boolean':
             await fillPrimitiveCheckBox(locator, relationElements.name, relationElements.value === 'true');
@@ -346,6 +345,7 @@ export async function proccessRelationElement(page: Page, locator: Page | Locato
             break;
         default:
             break;
+        // add the remaind types later
     }
 }
 

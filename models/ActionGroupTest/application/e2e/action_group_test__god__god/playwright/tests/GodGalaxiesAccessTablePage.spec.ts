@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
+import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 import { faker } from '@faker-js/faker';
 
 test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
@@ -22,7 +22,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         if (magnitude){
             await fillPrimitiveField(page, "Magnitude", magnitude.toString(), false);
         }
-        await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+        await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
         await submitOnAccesListCreate(page);
         await page.waitForTimeout(200);
 };

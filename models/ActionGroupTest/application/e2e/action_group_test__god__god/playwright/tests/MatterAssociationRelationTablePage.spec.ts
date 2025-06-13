@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
+import { assertRows, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -24,7 +24,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await fillPrimitiveField(page, "OriginOfName", 'Origin...');
       await fillPrimitiveCheckBox(page, "Naked Eye", true);
       await fillPrimitiveField(page, "Magnitude", '2.34');
-      await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+      await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
       await submitOnAccesListCreate(page);
   };
 
@@ -38,7 +38,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await fillPrimitiveField(page, "OriginOfName", 'Origin...');
     await fillPrimitiveCheckBox(page, "Naked Eye", true);
     await fillPrimitiveField(page, "Magnitude", '2.34');
-    await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+    await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
     await submitOnAccesListCreate(page);
 
     await openAddAndApplyFilters(page, apiHelper, [

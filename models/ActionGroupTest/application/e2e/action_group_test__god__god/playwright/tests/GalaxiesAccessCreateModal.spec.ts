@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
+import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -38,7 +38,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await fillPrimitiveCheckBox(page, 'Naked Eye', true);
         await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), false);
         await fillPrimitiveField(page, 'OriginOfName', 'Origin');
-        await fillPrimitiveDate(page, 'Discovered', '11/05/2024 12:12:12');
+        await fillPrimitiveField(page, 'Discovered', '11/05/2024 12:12:12');
 
         // Assertions
         await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);

@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
+import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -18,7 +18,7 @@ test.describe('Galaxies Access View Page', () => {
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
         await fillPrimitiveField(page, "Magnitude", '2.34');
-        await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+        await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
         await fillSingleRelationElement(page, page, 'Astronomer', 'Jocelyn Bell Burnell');
         await submitOnAccesListCreate(page);
     };
@@ -128,7 +128,7 @@ test.describe('Galaxies Access View Page', () => {
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
         await fillPrimitiveCheckBox(page, "Naked Eye", false);
         await fillPrimitiveField(page, "Magnitude", '');
-        await fillPrimitiveDate(page, "Discovered", '11/04/2024 11:11:11');
+        await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
         await updateAccessViewPage(page);
 
         await checkPrimitiveFieldHasValue(page, "Name *", galaxyName1);

@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveField, fillPrimitiveCheckBox, fillPrimitiveDate, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from './utils';
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from './utils';
 test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
@@ -19,7 +19,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, "OriginOfName", 'Origin...');
           await fillPrimitiveCheckBox(page, "Naked Eye", true);
           await fillPrimitiveField(page, "Magnitude", '2.34');
-          await fillPrimitiveDate(page, "Discovered", '11/05/2024 12:12:12');
+          await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
           await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
 
           await submitOnAccesListCreate(page);
@@ -88,7 +88,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, "Origin Of Name", 'Origin of');
           await fillPrimitiveCheckBox(page, "Naked Eye", false);
           await fillPrimitiveField(page, "Magnitude", '');
-          await fillPrimitiveDate(page, "Discovered", '11/04/2024 11:11:11');
+          await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
 
           await updateAccessViewPage(page);
 
@@ -186,7 +186,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
           await fillPrimitiveField(page.getByRole('dialog'), "Name *", astro2);
-          await fillPrimitiveDate(page.getByRole('dialog'), "Born", '11/11/2024');
+          await fillPrimitiveField(page.getByRole('dialog'), "Born", '11/11/2024');
 
           await page.getByRole('button', { name: '󰆓 Create' }).click();
           await updateAccessViewPage(page);
