@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRowContent, assertRows, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, TEST_DATA_PREFIX } from './utils';
+import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 import { faker } from '@faker-js/faker';
 
 test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
@@ -9,27 +9,21 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const apiHelper : ApiHelper = new ApiHelper();
 
     const prepareTest = async (page: Page, galaxyName: string, magnitude?: number): Promise<void> => {
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
+        await createOnAccesList(page);
         
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(galaxyName);
-        await page.getByRole('checkbox', { name: 'Real' }).check();
-        await page.getByRole('checkbox', { name: 'Real' }).uncheck();
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill('Aries');
-        await page.getByLabel('OriginOfName').click();
-        await page.getByLabel('OriginOfName').fill('Origin...');
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).uncheck();
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
+        await fillPrimitiveField(page, "Name *", galaxyName);
+        await fillPrimitiveCheckBox(page, "Real", true);
+        await fillPrimitiveCheckBox(page, "Real", false);
+        await fillPrimitiveField(page, "Constellation *", 'Aries');
+        await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+        await fillPrimitiveCheckBox(page, "Naked Eye", true);
+        await fillPrimitiveCheckBox(page, "Naked Eye", false);
         if (magnitude){
-            await page.getByRole('textbox', { name: 'Magnitude' }).fill(magnitude.toString());
+            await fillPrimitiveField(page, "Magnitude", magnitude.toString(), false);
         }
-        await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-        await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
-
+        await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+        await submitOnAccesListCreate(page);
         await page.waitForTimeout(200);
 };
 
@@ -82,7 +76,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await prepareTest(page, galaxyNameF);
         await prepareTest(page, galaxyNameG);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text' },
@@ -345,7 +339,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await prepareTest(page, galaxyNameE, 1);
         await prepareTest(page, galaxyNameF);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: prefix, type: 'text'},
