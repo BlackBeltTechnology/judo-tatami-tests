@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, checkCheckboxPrimitiveCheckBoxHaveValue, checkPrimitiveDateHaveValue, checkPrimitiveFieldHaveValue, checkSingleRelationElementHaveValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
+import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -38,14 +38,14 @@ test.describe('Galaxies Access View Page', () => {
 
         await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await checkPrimitiveFieldHaveValue(page, "Name *", galaxyName);
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Real", true);
-        await checkPrimitiveFieldHaveValue(page, "Constellation *", 'Aries');
-        await checkPrimitiveFieldHaveValue(page, "Origin Of Name", 'Origin...');
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Naked Eye", true);
-        await checkPrimitiveFieldHaveValue(page, "Magnitude", '2.34');
-        await checkPrimitiveDateHaveValue(page, "Discovered", '11/05/2024 12:12:12');
-        await checkSingleRelationElementHaveValue(page, 'Astronomer', 'Jocelyn Bell Burnell');
+        await checkPrimitiveFieldHasValue(page, "Name *", galaxyName);
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Real", true);
+        await checkPrimitiveFieldHasValue(page, "Constellation *", 'Aries');
+        await checkPrimitiveFieldHasValue(page, "Origin Of Name", 'Origin...');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Naked Eye", true);
+        await checkPrimitiveFieldHasValue(page, "Magnitude", '2.34');
+        await checkPrimitiveFieldHasValue(page, "Discovered", '11/05/2024 12:12:12');
+        await checkSingleRelationElementHasValue(page, 'Astronomer', 'Jocelyn Bell Burnell');
 
         await navigateToAccess(page, '󰵲 Galaxies');
         await openClearAndApplyFilters(page, apiHelper, 1);
@@ -84,14 +84,14 @@ test.describe('Galaxies Access View Page', () => {
 
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
-        await checkPrimitiveFieldHaveValue(page, "Name *", galaxyName);
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Real", true);
-        await checkPrimitiveFieldHaveValue(page, "Constellation *", 'Aries');
-        await checkPrimitiveFieldHaveValue(page, "Origin Of Name", 'Origin...');
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Naked Eye", true);
-        await checkPrimitiveFieldHaveValue(page, "Magnitude", '2.34');
-        await checkPrimitiveDateHaveValue(page, "Discovered", '11/05/2024 12:12:12');
-        await checkSingleRelationElementHaveValue(page, 'Astronomer', 'Jocelyn Bell Burnell');
+        await checkPrimitiveFieldHasValue(page, "Name *", galaxyName);
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Real", true);
+        await checkPrimitiveFieldHasValue(page, "Constellation *", 'Aries');
+        await checkPrimitiveFieldHasValue(page, "Origin Of Name", 'Origin...');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Naked Eye", true);
+        await checkPrimitiveFieldHasValue(page, "Magnitude", '2.34');
+        await checkPrimitiveFieldHasValue(page, "Discovered", '11/05/2024 12:12:12');
+        await checkSingleRelationElementHasValue(page, 'Astronomer', 'Jocelyn Bell Burnell');
 
         await navigateToAccess(page, '󰵲 Galaxies');
         await openClearAndApplyFilters(page, apiHelper, 1);
@@ -131,13 +131,13 @@ test.describe('Galaxies Access View Page', () => {
         await fillPrimitiveDate(page, "Discovered", '11/04/2024 11:11:11');
         await updateAccessViewPage(page);
 
-        await checkPrimitiveFieldHaveValue(page, "Name *", galaxyName1);
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Real", false);
-        await checkPrimitiveFieldHaveValue(page, "Constellation *", 'Aries1');
-        await checkPrimitiveFieldHaveValue(page, "Origin Of Name", 'Origin of');
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, "Naked Eye", false);
-        await checkPrimitiveFieldHaveValue(page, "Magnitude", '');
-        await checkPrimitiveDateHaveValue(page, "Discovered", '11/04/2024 11:11:11');
+        await checkPrimitiveFieldHasValue(page, "Name *", galaxyName1);
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Real", false);
+        await checkPrimitiveFieldHasValue(page, "Constellation *", 'Aries1');
+        await checkPrimitiveFieldHasValue(page, "Origin Of Name", 'Origin of');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Naked Eye", false);
+        await checkPrimitiveFieldHasValue(page, "Magnitude", '');
+        await checkPrimitiveFieldHasValue(page, "Discovered", '11/04/2024 11:11:11');
 
         await navigateToAccess(page, '󰵲 Galaxies');
         await openClearAndApplyFilters(page, apiHelper, 1);

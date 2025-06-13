@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { checkPrimitiveDateHaveValue, checkPrimitiveFieldHaveValue, checkSingleRelationElement, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, navigateToAnAccessListElement, navigateToSingleRelation, openAddAndApplyFilters, openSingleRelationElementCreate, submitOnAccesListCreate, submitSingleRelationElementCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
+import { checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, navigateToAccess, navigateToAnAccessListElement, navigateToSingleRelation, openAddAndApplyFilters, openSingleRelationElementCreate, submitOnAccesListCreate, submitSingleRelationElementCreate, TEST_DATA_PREFIX, updateAccessViewPage } from './utils';
 import { faker } from '@faker-js/faker';
 
 
@@ -45,22 +45,22 @@ test.describe('Single Aggregation Relation View Page', () => {
                ],
                true
         );
-        await checkSingleRelationElement(page, 'Astronomer', astronomerName);
+        await checkSingleRelationElementHasValue(page, 'Astronomer', astronomerName);
 
         await navigateToSingleRelation(page, page, 'Astronomer');
         await fillPrimitiveField(page, "Name *", astronomerEditName);
         await fillPrimitiveDate(page, "Born", '01/22/1995');
         await updateAccessViewPage(page);
 
-        await checkPrimitiveFieldHaveValue(page, "Name *", astronomerEditName);
-        await checkPrimitiveDateHaveValue(page, "Born", '01/22/1995');
+        await checkPrimitiveFieldHasValue(page, "Name *", astronomerEditName);
+        await checkPrimitiveFieldHasValue(page, "Born", '01/22/1995');
 
         await fillPrimitiveField(page, "Name *", astronomerName);
         await fillPrimitiveDate(page, "Born", 'MM/DD/YYYY');
         await updateAccessViewPage(page);
 
-        await checkPrimitiveFieldHaveValue(page, "Name *", astronomerName);
-        await checkPrimitiveDateHaveValue(page, "Born", '');
+        await checkPrimitiveFieldHasValue(page, "Name *", astronomerName);
+        await checkPrimitiveFieldHasValue(page, "Born", '');
 
     });
 

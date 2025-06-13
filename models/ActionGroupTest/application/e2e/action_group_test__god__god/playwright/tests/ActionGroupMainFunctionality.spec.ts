@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveField, fillPrimitiveCheckBox, fillPrimitiveDate, fillSingleRelationElement, checkPrimitiveFieldHaveValue, checkCheckboxPrimitiveCheckBoxHaveValue, checkPrimitiveDateHaveValue, checkSingleRelationElementHaveValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, checkSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deletionOnSingelRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, updateOnDialogElement } from './utils';
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveField, fillPrimitiveCheckBox, fillPrimitiveDate, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from './utils';
 test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
@@ -57,13 +57,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await checkPrimitiveFieldHaveValue(page, 'Constellation *', 'Aries');
-          await checkPrimitiveFieldHaveValue(page, 'Magnitude', '2.34');
-          await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Naked Eye', true);
-          await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Real', true);
-          await checkPrimitiveFieldHaveValue(page, 'Origin Of Name', 'Origin...');
-          await checkPrimitiveDateHaveValue(page, 'Discovered', '11/05/2024 12:12:12');
-          await checkSingleRelationElementHaveValue(page, 'Astronomer', 'Max Tegmark');
+          await checkPrimitiveFieldHasValue(page, 'Constellation *', 'Aries');
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '2.34');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+          await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin...');
+          await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
 
           await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
@@ -92,14 +92,14 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await updateAccessViewPage(page);
 
-          await checkPrimitiveFieldHaveValue(page, 'Constellation *', 'Aries1');
-          await checkPrimitiveFieldHaveValue(page, 'Magnitude', '');
-          await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Real', false);
-          await checkPrimitiveFieldHaveValue(page, 'Origin Of Name', 'Origin of');
-          await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Naked Eye', false);
-          await checkPrimitiveFieldHaveValue(page, 'Magnitude', '');
-          await checkPrimitiveDateHaveValue(page, 'Discovered', '11/04/2024 11:11:11');
-          await checkSingleRelationElementHaveValue(page, 'Astronomer', 'Max Tegmark');
+          await checkPrimitiveFieldHasValue(page, 'Constellation *', 'Aries1');
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', false);
+          await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin of');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', false);
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '');
+          await checkPrimitiveFieldHasValue(page, 'Discovered', '11/04/2024 11:11:11');
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
 
           await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
@@ -118,7 +118,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           ]);
           await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await checkSingleRelationElementHaveValue(page, 'Astronomer', 'Max Tegmark');
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
 
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
 
@@ -128,28 +128,28 @@ test.describe('Test the main functions on ActionGroupTest', () => {
                [{type: 'string', name: /^Name\s\*$/, value: astro}],
                true
           );
-          await checkSingleRelationElement(page, 'Astronomer', astro);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
 
           await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
-          await checkSingleRelationElement(page, 'Astronomer', astro);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
 
           await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
-          await checkSingleRelationElement(page, 'Astronomer', astro);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await navigateToSingleRelation(page, page, 'Astronomer');
 
           await fillPrimitiveField(page, 'Name *', astroUpdate);
           await updateAccessViewPage(page);
-          await checkPrimitiveFieldHaveValue(page, 'Name *', astroUpdate);
+          await checkPrimitiveFieldHasValue(page, 'Name *', astroUpdate);
           await backNavigation(page);
 
-          await deletionOnSingelRelationElement(page, page, 'Astronomer', true);
+          await deleteSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
 
           await navigateToAccess(page, '󰵲 Galaxies');
@@ -180,7 +180,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
                [{type: 'string', name: /^Name\s\*$/, value: astro}],
                true
           );
-          await checkSingleRelationElement(page, 'Astronomer', astro);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await openSingleRelationSelector(page, page, 'Astronomer', true);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
@@ -192,13 +192,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await updateAccessViewPage(page);
 
           await navigateToSingleRelation(page, page, 'Astronomer');
-          await checkPrimitiveFieldHaveValue(page, "Name *", astro2);
-          await checkPrimitiveDateHaveValue(page, "Born", '11/11/2024');
+          await checkPrimitiveFieldHasValue(page, "Name *", astro2);
+          await checkPrimitiveFieldHasValue(page, "Born", '11/11/2024');
 
           await backNavigation(page);
-          await checkSingleRelationElementHaveValue(page, 'Astronomer', astro2);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro2);
 
-          await deletionOnSingelRelationElement(page, page, 'Astronomer', true);
+          await deleteSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
      });
 
@@ -221,19 +221,19 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
           await fillPrimitiveField(page, 'ShortNote', 'dark');
           await submitOperationCall(page);
-          await checkPrimitiveFieldHaveValue(page, 'Dark Matter', formatNumber(mass_0));
+          await checkPrimitiveFieldHasValue(page, 'Dark Matter', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Intergalactic Dust', '󰵲 Create Matter 󰅀');
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
           await fillPrimitiveField(page, 'ShortNote', 'interGal');
           await submitOperationCall(page);
-          await checkPrimitiveFieldHaveValue(page, 'Intergalactic Dust', formatNumber(mass_0));
+          await checkPrimitiveFieldHasValue(page, 'Intergalactic Dust', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Interstellar Medium', '󰵲 Create Matter 󰅀');
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
           await fillPrimitiveField(page, 'ShortNote', 'interStel');
           await submitOperationCall(page);
-          await checkPrimitiveFieldHaveValue(page, 'Interstellar Medium', formatNumber(mass_0));
+          await checkPrimitiveFieldHasValue(page, 'Interstellar Medium', formatNumber(mass_0));
 
           await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
           await backNavigation(page);
@@ -288,7 +288,9 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await createCollectionRelationElement(page, starsTable, [{type: 'string', name: 'Name', value: starName}], true);
+          await createCollectionRelationElement(page, starsTable, [{type: 'string', name: 'Name', value: starName}]);
+          await updateAccessViewPage(page);
+          
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Contain', value: starName }],
@@ -298,7 +300,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await page.getByRole('textbox').fill(planetName);
           await submitCollectioRelationElementCreate(page, planetsTable);
-          await updateOnDialogElement(page);
+          await acceptChangesOnDialogElement(page);
 
           await updateAccessViewPage(page);
           await page.getByRole('gridcell', { name: starName }).click();

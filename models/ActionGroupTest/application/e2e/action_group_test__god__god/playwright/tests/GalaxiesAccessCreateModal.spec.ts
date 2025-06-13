@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { checkCheckboxPrimitiveCheckBoxHaveValue, checkPrimitiveDateHaveValue, checkPrimitiveFieldHaveValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
+import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveDate, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -41,13 +41,13 @@ test.describe('Galaxies Access Create Modal', () => {
         await fillPrimitiveDate(page, 'Discovered', '11/05/2024 12:12:12');
 
         // Assertions
-        await checkPrimitiveFieldHaveValue(page, 'Name *', galaxyName);
-        await checkPrimitiveFieldHaveValue(page, 'Constellation *', galaxyName + 'Cons');
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Real', true);
-        await checkPrimitiveFieldHaveValue(page, 'Magnitude', formatNumber(magnitude0));
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Naked Eye', true);
-        await checkPrimitiveFieldHaveValue(page, 'OriginOfName', 'Origin');
-        await checkPrimitiveDateHaveValue(page, 'Discovered', '11/05/2024 12:12:12');
+        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
+        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+        await checkPrimitiveFieldHasValue(page, 'OriginOfName', 'Origin');
+        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
 
         await submitOnAccesListCreate(page);
 
@@ -56,13 +56,13 @@ test.describe('Galaxies Access Create Modal', () => {
         ]);
         await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await checkPrimitiveFieldHaveValue(page, 'Name *', galaxyName);
-        await checkPrimitiveFieldHaveValue(page, 'Constellation *', galaxyName + 'Cons');
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Real', true);
-        await checkPrimitiveFieldHaveValue(page, 'Magnitude', formatNumber(magnitude0));
-        await checkCheckboxPrimitiveCheckBoxHaveValue(page, 'Naked Eye', true);
-        await checkPrimitiveFieldHaveValue(page, 'Origin Of Name', 'Origin');
-        await checkPrimitiveDateHaveValue(page, 'Discovered', '11/05/2024 12:12:12');
+        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
+        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+        await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin');
+        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
         await navigateToAccess(page, '󰵲 Galaxies');
 
         await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
@@ -117,9 +117,9 @@ test.describe('Galaxies Access Create Modal', () => {
         await navigateToAccess(page, '󰇧 Planet', /.*get$/);
         await page.getByRole('gridcell', { name: 'Adam' }).click();
 
-        await checkPrimitiveFieldHaveValue(page, 'Rewarded', '0');
-        await checkPrimitiveFieldHaveValue(page, 'Punished', '0');
-        await checkPrimitiveFieldHaveValue(page, 'Name', 'Adam');
-        await checkPrimitiveFieldHaveValue(page, 'ID *', '1');
+        await checkPrimitiveFieldHasValue(page, 'Rewarded', '0');
+        await checkPrimitiveFieldHasValue(page, 'Punished', '0');
+        await checkPrimitiveFieldHasValue(page, 'Name', 'Adam');
+        await checkPrimitiveFieldHasValue(page, 'ID *', '1');
     });
 });
