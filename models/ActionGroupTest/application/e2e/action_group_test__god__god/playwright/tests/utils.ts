@@ -1,6 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
+import { EnumOption } from '~/utilities';
 
 export const TEST_DATA_PREFIX = 'X_TEST_';
 
@@ -151,6 +152,31 @@ export async function fillPrimitiveCheckBox( s: Page | Locator, name: ElementNam
 
 export async function checkPrimitiveFieldHasValue( s: Page | Locator, label: ElementNameType, value: string ) {
     await expect(s.getByLabel(label)).toHaveValue(value);
+}
+
+export async function fillEnumCombobox(page: Page, locator: Page | Locator, label: ElementNameType, option: string, backCheck=true ) {
+    if (!(await locator.getByRole('option', { name: option }).isVisible())) {
+        await locator.getByLabel(label).first().click();
+        await page.waitForTimeout(200);  
+    } 
+    await locator.getByRole('option', { name: option }).click();
+    await page.waitForTimeout(200);
+    backCheck && await expect(locator.getByLabel(label)).toHaveValue(option);
+}
+
+export async function checkEnumCombobox( s: Page | Locator, label: ElementNameType, option: string ) {
+    await expect(s.getByLabel(label)).toHaveValue(option);
+}
+
+export async function checkEnumComboboxOptions(page: Page, locator: Page | Locator, label: ElementNameType, options: EnumOption[] ) {
+    if (!(await locator.getByRole('option').isVisible())) {
+        await locator.getByLabel(label).first().click();
+        await page.waitForTimeout(200);  
+    } 
+    for (let option of options) {
+        await expect(locator.getByRole('option', { name: option })).toBeEnabled();
+        await page.waitForTimeout(200);
+    }
 }
 
 export async function checkCheckboxPrimitiveCheckBoxHasValue( s: Page | Locator, name: ElementNameType, checked: boolean ) {
@@ -367,6 +393,8 @@ type BackNavigationOptions = {
   regexExp?: RegExp;
 };
 
+
+type ComboboxOptions = string;
 type RowType = string;
 type ElementNameType = string | RegExp;
 
