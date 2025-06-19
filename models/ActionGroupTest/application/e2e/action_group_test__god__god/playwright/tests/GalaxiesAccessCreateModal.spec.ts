@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { formatNumber, openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -11,11 +11,11 @@ test.describe('Galaxies Access Create Modal', () => {
     test('Missing mandatory fields trigger validation error on Galaxies Create Form', async ({ page }) => {
         await apiHelper.gotoWithWait(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await createOnAccesList(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+        await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
 
         await expect(page.getByText('Missing required attribute.').nth(0)).toBeDefined();
         await expect(page.getByText('Missing required attribute.').nth(1)).toBeDefined();
@@ -29,54 +29,47 @@ test.describe('Galaxies Access Create Modal', () => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const magnitude0 = faker.number.int({ min: 10, max: 5000 });
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
+        await createOnAccesList(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await fillPrimitiveField(page, 'Name *', galaxyName);
+        await fillPrimitiveCheckBox(page, 'Real', true);
+        await fillPrimitiveField(page, 'Constellation *', galaxyName + 'Cons');
+        await fillPrimitiveCheckBox(page, 'Naked Eye', true);
+        await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), false);
+        await fillPrimitiveField(page, 'OriginOfName', 'Origin');
+        await fillPrimitiveField(page, 'Discovered', '11/05/2024 12:12:12');
 
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(galaxyName);
-        await page.getByRole('checkbox', { name: 'Real' }).check();
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(galaxyName + 'Cons');
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill(magnitude0.toString());
-        await page.getByLabel('OriginOfName').click();
-        await page.getByLabel('OriginOfName').fill('Origin');
-        await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-        await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
+        // Assertions
+        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
+        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+        await checkPrimitiveFieldHasValue(page, 'OriginOfName', 'Origin');
+        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
 
-        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName);
-        await expect(page.getByLabel('Constellation *')).toHaveValue(galaxyName + 'Cons');
-        await expect(page.getByRole('checkbox', { name: 'Real' })).toBeChecked();
-        await expect(page.getByRole('textbox', { name: 'Magnitude' })).toHaveValue(formatNumber(magnitude0));
-        await expect(page.getByRole('checkbox', { name: 'Naked Eye' })).toBeChecked();
-        await expect(page.getByLabel('OriginOfName')).toHaveValue('Origin');
-        await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await submitOnAccesListCreate(page);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
+        await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await page.getByRole('gridcell', { name: galaxyName, exact: true }).click();
-
-        await expect(page.getByLabel('Name *')).toHaveValue(galaxyName);
-        await expect(page.getByLabel('Constellation *')).toHaveValue(galaxyName + 'Cons');
-        await expect(page.getByLabel('Real')).toBeChecked();
-        await expect(page.getByLabel('Magnitude')).toHaveValue(formatNumber(magnitude0));
-        await expect(page.getByLabel('Naked Eye')).toBeChecked();
-        await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin');
-        await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
+        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
+        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+        await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin');
+        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
+        await navigateToAccess(page, '󰵲 Galaxies');
 
         await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
-
     });
 
     test('Test name of Galaxy is unique', async ({ page }) => {
@@ -87,29 +80,28 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await apiHelper.gotoWithWait(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+        await navigateToAccess(page, '󰵲 Galaxies');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').fill(galaxyName);
+        await createOnAccesList(page);
+
+        await fillPrimitiveField(page, 'Name *', galaxyName);
         await page.getByLabel('Constellation *').click();
         await page.getByLabel('Constellation *').fill(constellationName);
+        await fillPrimitiveField(page, 'Constellation *', constellationName);
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await submitOnAccesListCreate(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').fill(galaxyName);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(constellation1Name);
+        await createOnAccesList(page);
+        await fillPrimitiveField(page, 'Name *', galaxyName);
+        await fillPrimitiveField(page, 'Constellation *', constellation1Name);
         await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+        await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
 
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
 
-        await page.getByLabel('Name *').click();
+        await fillPrimitiveField(page, 'Name *', galaxy1Name);
 
-        await page.getByLabel('Name *').fill(galaxy1Name);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await submitOnAccesListCreate(page);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -122,12 +114,12 @@ test.describe('Galaxies Access Create Modal', () => {
     test('Default values are filled correctly on Creatures (rewarded, punished)', async ({ page }) => {
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: '󰇧 Planet' }).click();
+        await navigateToAccess(page, '󰇧 Planet', /.*get$/);
         await page.getByRole('gridcell', { name: 'Adam' }).click();
 
-        await expect(page.getByLabel('Rewarded')).toHaveValue('0');
-        await expect(page.getByLabel('Punished')).toHaveValue('0');
-        await expect(page.getByLabel('Name')).toHaveValue('Adam');
-        await expect(page.getByLabel('ID *')).toHaveValue('1');
+        await checkPrimitiveFieldHasValue(page, 'Rewarded', '0');
+        await checkPrimitiveFieldHasValue(page, 'Punished', '0');
+        await checkPrimitiveFieldHasValue(page, 'Name', 'Adam');
+        await checkPrimitiveFieldHasValue(page, 'ID *', '1');
     });
 });

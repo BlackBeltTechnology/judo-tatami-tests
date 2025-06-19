@@ -2,33 +2,27 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from './utils';
-
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from './utils';
 test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
 
      const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+
+          await navigateToAccess(page, '󰵲 Galaxies');
+          await createOnAccesList(page);
           
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(galaxyName);
-          await page.getByRole('checkbox', { name: 'Real' }).check();
-          await page.getByLabel('Constellation *').click();
-          await page.getByLabel('Constellation *').fill('Aries');
-          await page.getByLabel('OriginOfName').click();
-          await page.getByLabel('OriginOfName').fill('Origin...');
-          await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-          await page.getByRole('textbox', { name: 'Magnitude' }).click();
-          await page.getByRole('textbox', { name: 'Magnitude' }).fill('2.34');
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/05/2024 12:12:12');
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Astronomer'), /.*range$/);
-          await page.getByRole('option', { name: 'Max Tegmark' }).click();
-          page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+          await fillPrimitiveField(page, "Name *", galaxyName);
+          await fillPrimitiveCheckBox(page, "Real", true);
+          await fillPrimitiveField(page, "Constellation *", 'Aries');
+          await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+          await fillPrimitiveCheckBox(page, "Naked Eye", true);
+          await fillPrimitiveField(page, "Magnitude", '2.34');
+          await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+          await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
+
+          await submitOnAccesListCreate(page);
      };
 
      test('Filter the created TestGalaxy (Access Table page : Filter)', async ({ page }) => {
@@ -36,7 +30,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await prepareTest(page, galaxyName);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -55,22 +49,23 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await prepareTest(page, galaxyName);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
-          await page.getByRole('gridcell', { name: galaxyName }).click();
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await expect(page.getByLabel('Constellation *')).toHaveValue('Aries');
-          await expect(page.getByLabel('Magnitude')).toHaveValue('2.34');
-          await expect(page.getByLabel('Naked Eye')).toBeChecked();
-          await expect(page.getByLabel('Real')).toBeChecked();
-          await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin...');
-          await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/05/2024 12:12:12');
+          await checkPrimitiveFieldHasValue(page, 'Constellation *', 'Aries');
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '2.34');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
+          await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin...');
+          await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
@@ -80,36 +75,33 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await prepareTest(page, galaxyName);
 
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await page.getByRole('gridcell', { name: galaxyName }).click();
+          await fillPrimitiveField(page, "Name *", galaxyName + '1');
+          await fillPrimitiveCheckBox(page, "Real", false);
+          await fillPrimitiveField(page, "Constellation *", 'Aries1');
+          await fillPrimitiveField(page, "Origin Of Name", 'Origin of');
+          await fillPrimitiveCheckBox(page, "Naked Eye", false);
+          await fillPrimitiveField(page, "Magnitude", '');
+          await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
 
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(galaxyName + '1');
-          await page.getByLabel('Constellation *').click();
-          await page.getByLabel('Constellation *').fill('Aries1');
-          await page.getByLabel('Magnitude').click();
-          await page.getByLabel('Magnitude').fill('');
-          await page.getByLabel('Real').uncheck();
-          await page.getByLabel('Naked Eye').uncheck();
-          await page.getByLabel('Origin Of Name').click();
-          await page.getByLabel('Origin Of Name').fill('Origin of');
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill('11/04/2024 11:11:11');
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
-          await page.getByLabel('Constellation *').click();
-          await expect(page.getByLabel('Constellation *')).toHaveValue('Aries1');
-          await expect(page.getByLabel('Magnitude')).toHaveValue('');
-          await expect(page.getByLabel('Naked Eye')).not.toBeChecked();
-          await expect(page.getByLabel('Real')).not.toBeChecked();
-          await expect(page.getByLabel('Origin Of Name')).toHaveValue('Origin of');
-          await expect(page.getByPlaceholder('MM/DD/YYYY hh:mm:ss')).toHaveValue('11/04/2024 11:11:11');
+          await updateAccessViewPage(page);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await checkPrimitiveFieldHasValue(page, 'Constellation *', 'Aries1');
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', false);
+          await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin of');
+          await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', false);
+          await checkPrimitiveFieldHasValue(page, 'Magnitude', '');
+          await checkPrimitiveFieldHasValue(page, 'Discovered', '11/04/2024 11:11:11');
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
+
+          await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
@@ -119,143 +111,95 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           const astroUpdate = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
 
           await prepareTest(page, galaxyName);
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', 'Max Tegmark');
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Max Tegmark');
+          await unsetSingleRelationElement(page, page, 'Astronomer', true);
 
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
+          await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
+          await createSingleRelationElement(page, page, 'Astronomer', 
+               [{type: 'string', name: /^Name\s\*$/, value: astro}],
+               true
+          );
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(astro);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+          await unsetSingleRelationElement(page, page, 'Astronomer', true);
+          await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
+          await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await unsetSingleRelationElement(page, page, 'Astronomer', true);
+          await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
+          await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
-          await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: astro, type: 'text' },
-          ]);
-          await page.getByRole('gridcell', { name: astro }).click();
-          await page.getByRole('button', { name: '󱫄 Set' }).click();
-  
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await navigateToSingleRelation(page, page, 'Astronomer');
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
+          await fillPrimitiveField(page, 'Name *', astroUpdate);
+          await updateAccessViewPage(page);
+          await checkPrimitiveFieldHasValue(page, 'Name *', astroUpdate);
+          await backNavigation(page);
 
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await deleteSingleRelationElement(page, page, 'Astronomer', true);
+          await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await expect(page.getByLabel('Astronomer')).toBeEmpty();
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
-          await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: astro, type: 'text' },
-          ]);
-          await page.getByRole('gridcell', { name: astro }).click();
-          await page.getByRole('button', { name: '󱫄 Set' }).click();
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(astroUpdate);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-          await expect(page.getByLabel('Name *')).toHaveValue(astroUpdate);
-
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-          await page.getByRole('button', { name: 'Yes' }).click();
-
-          await expect(page.getByLabel('Astronomer')).toBeEmpty();
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
+
      });
 
      test('Astronomer overwrite create (Single Aggregation Association on Access View page)', async ({ page }) => {
           const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const astro = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
-
           const astro2 = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
-          const astro2Update = TEST_DATA_PREFIX + '0' + faker.string.alpha(10);
 
           await prepareTest(page, galaxyName);
-
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
-
+          await navigateToAnAccessListElement(page, page, galaxyName);
           await expect(page.getByRole('combobox', { name: 'Astronomer' })).not.toBeEmpty();
 
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await unsetSingleRelationElement(page, page, 'Astronomer', true);
+          await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(astro);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+          await createSingleRelationElement(page, page, 'Astronomer', 
+               [{type: 'string', name: /^Name\s\*$/, value: astro}],
+               true
+          );
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro);
-
-          await page.getByRole('button', { name: '󰅀', exact: true }).click();
-          await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
+          await openSingleRelationSelector(page, page, 'Astronomer', true);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
 
-          await page.getByRole('textbox', { name: 'Name' }).fill(astro2);
-          await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).click();
-          await page.getByPlaceholder('MM/DD/YYYY', { exact: true }).fill('11/11/2024');
+          await fillPrimitiveField(page.getByRole('dialog'), "Name *", astro2);
+          await fillPrimitiveField(page.getByRole('dialog'), "Born", '11/11/2024');
+
           await page.getByRole('button', { name: '󰆓 Create' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await updateAccessViewPage(page);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
+          await navigateToSingleRelation(page, page, 'Astronomer');
+          await checkPrimitiveFieldHasValue(page, "Name *", astro2);
+          await checkPrimitiveFieldHasValue(page, "Born", '11/11/2024');
 
-          await expect(page.getByLabel('Name *')).toHaveValue(astro2);
-          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/2024');
+          await backNavigation(page);
+          await checkSingleRelationElementHasValue(page, 'Astronomer', astro2);
 
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue(astro2);
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);
-          await page.getByRole('button', { name: '󰗨 Delete' }).click();
-          await page.getByRole('button', { name: 'Yes' }).click();
-
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).toBeEmpty();
-
+          await deleteSingleRelationElement(page, page, 'Astronomer', true);
+          await checkEmptySingleRelationElement(page, 'Astronomer');
      });
 
 
@@ -265,64 +209,45 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await prepareTest(page, galaxyName);
 
           await apiHelper.gotoWithWait(page);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 Create Dark Matter' }), /.*template$/);
+          await callOperationWithInput(page, page, '󰅂 Create Dark Matter', '󰵲 Create Matter 󰅀');
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'ShortNote', 'dark');
+          await submitOperationCall(page);
+          await checkPrimitiveFieldHasValue(page, 'Dark Matter', formatNumber(mass_0));
 
-          await page.getByLabel('Mass').fill(mass_0.toString());
-          await page.getByLabel('ShortNote').click();
-          await page.getByLabel('ShortNote').fill('dark');
-          await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+          await callOperationWithInput(page, page, '󰅂 Create Intergalactic Dust', '󰵲 Create Matter 󰅀');
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'ShortNote', 'interGal');
+          await submitOperationCall(page);
+          await checkPrimitiveFieldHasValue(page, 'Intergalactic Dust', formatNumber(mass_0));
 
-          await expect(page.getByLabel('Dark Matter')).toHaveValue(formatNumber(mass_0));
+          await callOperationWithInput(page, page, '󰅂 Create Interstellar Medium', '󰵲 Create Matter 󰅀');
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'ShortNote', 'interStel');
+          await submitOperationCall(page);
+          await checkPrimitiveFieldHasValue(page, 'Interstellar Medium', formatNumber(mass_0));
 
-          await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 Create Intergalactic Dust' }), /.*template$/);
+          await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
+          await backNavigation(page);
 
-          await page.getByLabel('Mass').click();
-          await page.getByLabel('Mass').fill(mass_0.toString());
-          await page.getByLabel('ShortNote').click();
-          await page.getByLabel('ShortNote').fill('interGal');
-          await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+          await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
-          await expect(page.getByLabel('Intergalactic Dust')).toHaveValue(formatNumber(mass_0));
+          await selectRowsOnTable(page, page, ['interstellarMedium']);
+          await bulkRemoveOnTable(page);
 
-          await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 Create Interstellar Medium' }), /.*template$/);
-
-          await page.getByLabel('Mass').click();
-          await page.getByLabel('Mass').fill(mass_0.toString());
-          await page.getByLabel('ShortNote').click();
-          await page.getByLabel('ShortNote').fill('interStel');
-          await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-
-          await expect(page.getByLabel('Interstellar Medium')).toHaveValue(formatNumber(mass_0));
-
-          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
-
-          await page.getByRole('row', { name: 'Select row interstellarMedium' }).getByLabel('Select row').check();
-
-          await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
-          await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
+          await backNavigation(page);
 
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
 
-          await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+          await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass_0.toString(), type: 'numeric' },
@@ -331,18 +256,17 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getRows(page)).toHaveCount(2);
           await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText(formatNumber(mass_0));
 
-          await page.getByLabel('Select all rows').check();
-          await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
-          await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+          await selecAllRowsOnTable(page);
+          await bulkDeleteOnTable(page);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
-          await page.getByRole('gridcell', { name: galaxyName }).click();
+          await navigateToAccess(page, '󰵲 Galaxies');
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
           await expect(page.getByLabel('Dark Matter')).toBeEmpty();
           await expect(page.getByLabel('Intergalactic Dust')).toBeEmpty();
           await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 
@@ -351,45 +275,41 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
           const planetName = TEST_DATA_PREFIX + faker.string.alpha(10);
 
+          let starsTable = page.locator('[data-table-name="stars"]');
+          let planetsTable = page.locator('[data-table-name="planets"]');
+
           await prepareTest(page, galaxyName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await navigateToAccess(page, '󰵲 Galaxies');
 
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
+          await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
-
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
-
+          await createCollectionRelationElement(page, starsTable, [{type: 'string', name: 'Name', value: starName}]);
+          await updateAccessViewPage(page);
+          
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await assertRows(tableHelper, page, [
                [{ cellName: 'name', textOperation: 'Contain', value: starName }],
           ]);
-
           await page.getByText(starName).click();
+          await openCollectionRelationElementCreate(page, planetsTable);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByRole('textbox').fill(planetName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+          await submitCollectioRelationElementCreate(page, planetsTable);
+          await acceptChangesOnDialogElement(page);
 
+          await updateAccessViewPage(page);
           await page.getByRole('gridcell', { name: starName }).click();
 
           await expect(tableHelper.getRows(page).nth(1)).toHaveCount(1);
-          await expect(page.locator('#God\\/\\(esm\\/_GuuWAE7vEeycO-gUAWxcVg\\)\\/TabularReferenceFieldRelationDefinedTable .MuiDataGrid-row > div[data-field="name"]').nth(0)).toContainText(planetName);
+          await expect(planetsTable.getByRole('gridcell').nth(1)).toContainText(planetName);
 
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 Galaxies' }), /.*~list$/);
+          await backNavigation(page, '󰁍 Back', {checkNetwork: false});
+          await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);
      });
 

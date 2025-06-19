@@ -1,8 +1,12 @@
-import { expect, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
+import { EnumOption } from '~/utilities';
 
 export const TEST_DATA_PREFIX = 'X_TEST_';
+
+const apiHelper : ApiHelper = new ApiHelper();
+
 export function formatNumber(input: number | string): string {
     return new Intl.NumberFormat('en-US').format(typeof input === 'string' ? Number(input) : input);
 }
@@ -27,7 +31,9 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
 }
 
 export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric' | 'boolean', operationNth?: number, valueNth?: number) {
+    await page.waitForTimeout(200);
     await page.getByRole('button', { name: 'Add new filter' }).click();
+    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText(attributeName, { exact: true }).click();
     await page.waitForTimeout(200);
     if (valueNth !== undefined) {
@@ -115,6 +121,287 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
     } else {
         throw new Error(`Unsupported textOperation: ${data.textOperation}!`);
     }
+}
+
+
+// Primitive fields
+export async function fillPrimitiveField( s: Page | Locator, label: ElementNameType, value: string, backCheck=true) {
+    let locator = s.getByLabel(label);
+    await locator.waitFor({ state: 'visible'});
+    await locator.click();
+    await locator.fill(value);
+    backCheck && await expect(locator).toHaveValue(value);
+}
+
+export async function clearPrimitiveField( s: Page | Locator, label: ElementNameType, value: string, backCheck=true) {
+    let locator = s.getByLabel(label);
+    await locator.waitFor({ state: 'visible'});
+    await locator.selectText();
+    await locator.clear();
+}
+
+export async function fillPrimitiveCheckBox( s: Page | Locator, name: ElementNameType, checked: boolean, backCheck=true) {
+    if (checked) {
+        await s.getByRole('checkbox', { name: name }).check();
+        backCheck && await expect(s.getByRole('checkbox', { name: name })).toBeChecked();
+    } else {
+        await s.getByRole('checkbox', { name: name }).uncheck();
+        backCheck && await expect(s.getByRole('checkbox', { name: name })).not.toBeChecked();
+    }
+}
+
+export async function checkPrimitiveFieldHasValue( s: Page | Locator, label: ElementNameType, value: string ) {
+    await expect(s.getByLabel(label)).toHaveValue(value);
+}
+
+export async function fillEnumCombobox(page: Page, locator: Page | Locator, label: ElementNameType, option: string, backCheck=true ) {
+    if (!(await locator.getByRole('option', { name: option }).isVisible())) {
+        await locator.getByLabel(label).first().click();
+        await page.waitForTimeout(200);  
+    } 
+    await locator.getByRole('option', { name: option }).click();
+    await page.waitForTimeout(200);
+    backCheck && await expect(locator.getByLabel(label)).toHaveValue(option);
+}
+
+export async function checkEnumCombobox( s: Page | Locator, label: ElementNameType, option: string ) {
+    await expect(s.getByLabel(label)).toHaveValue(option);
+}
+
+export async function checkEnumComboboxOptions(page: Page, locator: Page | Locator, label: ElementNameType, options: EnumOption[] ) {
+    if (!(await locator.getByRole('option').isVisible())) {
+        await locator.getByLabel(label).first().click();
+        await page.waitForTimeout(200);  
+    } 
+    for (let option of options) {
+        await expect(locator.getByRole('option', { name: option })).toBeEnabled();
+        await page.waitForTimeout(200);
+    }
+}
+
+export async function checkCheckboxPrimitiveCheckBoxHasValue( s: Page | Locator, name: ElementNameType, checked: boolean ) {
+    if (checked) {
+        await expect(s.getByRole('checkbox', { name: name })).toBeChecked();
+    } else {
+        await expect(s.getByRole('checkbox', { name: name })).not.toBeChecked();
+    }
+}
+
+export async function fillSingleRelationElement(page: Page, locator: Page | Locator, name: ElementNameType, value: string ) {
+        await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('combobox', { name: name }), /.*range$/);
+        await apiHelper.triggerAndWaitWithAction(page, locator.getByRole('combobox', { name: name }).first().fill(value), /.*range$/);
+        await page.getByRole('option', { name: value }).first().click();
+        await page.waitForTimeout(200);
+}
+
+export async function unsetSingleRelationElement(page: Page, locator: Page | Locator, name: ElementNameType, update: boolean = false ) { 
+        await locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󰅀', exact: true }).click();
+        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
+        if (update) {
+            await page.waitForTimeout(200);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+        }
+        await page.waitForTimeout(200);
+}
+
+export async function createSingleRelationElement(page: Page, locator: Page | Locator, name : ElementNameType, relationElements : RelationCreateElement[], update: boolean = false ) {
+        await openSingleRelationElementCreate(page, locator, name);
+        for (let relationElement of relationElements) {
+            await proccessRelationElement(page, page.getByRole("dialog"), relationElement);
+            await page.waitForTimeout(200);
+        }
+        submitSingleRelationElementCreate(page, locator);
+        if (update) {
+            await page.waitForTimeout(200);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+        }
+        await page.waitForTimeout(200);
+}
+
+export async function openSingleRelationElementCreate(page: Page, locator: Page | Locator, name : ElementNameType) {
+     await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󱪝', exact: true }), /.*~template$/);
+}
+
+export async function submitSingleRelationElementCreate(page: Page, locator: Page | Locator) {
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+}
+
+export async function attachOnSingelRelationElement(page: Page, locator: Page | Locator, name: ElementNameType, value: string, update: boolean = false, onSettedElement: boolean = false) {
+        await openSingleRelationSelector(page, locator, name, onSettedElement);
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: value, type: 'text' },
+        ]);
+        await page.getByRole('gridcell', { name: value }).click();
+        await page.getByRole('button', { name: '󱫄 Set' }).click();
+
+        if (update) {
+            await page.waitForTimeout(200);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+        }
+}
+
+export async function openSingleRelationSelector(page: Page, locator: Page | Locator, name : ElementNameType, onSettedElement: boolean = false) {
+    if (onSettedElement) {
+        await locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󰅀', exact: true }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('menuitem', { name: '󰌷 Open selector dialog', exact: true }), /.*~range$/);
+    } else {
+        await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󰌷', exact: true }), /.*~range$/);
+    }
+}
+
+export async function deleteSingleRelationElement(page: Page, locator: Page | Locator, name: ElementNameType, update: boolean = false) {
+        await locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󰅀', exact: true }).click();
+        await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
+        await page.getByRole('button', { name: 'Yes' }).click();
+
+        if (update) {
+            await page.waitForTimeout(200);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+        }
+        await page.waitForTimeout(200);
+}
+
+export async function navigateToSingleRelation(page: Page, locator: Page | Locator, name: ElementNameType) {
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('combobox', { name: name }).locator('..').getByRole('button', { name: '󰈈', exact: true }), /.*get$/);
+}
+
+export async function checkSingleRelationElementHasValue(locator: Page | Locator, name: ElementNameType, value: string ) {
+         await expect(locator.getByRole('combobox', { name: name })).toHaveValue(value);
+}
+
+export async function checkEmptySingleRelationElement(locator: Page | Locator, name: ElementNameType ) {
+        await expect(locator.getByRole('combobox', { name: name })).toBeEmpty();
+}
+
+/// Collection Actions
+
+export async function navigateToCollectionRelationButton(page: Page, locator: Page | Locator, name: string) {
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: name, exact: true }), /.*list$/);
+}
+
+export async function selectRowsOnTable(page: Page, locator: Page | Locator, rows: RowType[] ) {
+    for (let row of rows) {
+        await locator.getByRole('row', { name: `Select row ${row}` }).getByLabel('Select row').check();
+        await page.waitForTimeout(200); 
+    }
+}
+
+export async function createCollectionRelationElement(page: Page, locator: Page | Locator, relationElements : RelationCreateElement[] ) {
+        await openCollectionRelationElementCreate(page, locator);
+        for (let relationElement of relationElements) {
+            await proccessRelationElement(page, page.getByRole("dialog"), relationElement);
+            await page.waitForTimeout(200);
+        }
+        submitCollectioRelationElementCreate(page, locator);
+        await page.waitForTimeout(200);
+}
+
+export async function openCollectionRelationElementCreate(page: Page, locator: Page | Locator, createButton: ElementNameType ='󱪝 Create',) {
+     await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: createButton, exact: true }), /.*~template$/);
+}
+
+export async function submitCollectioRelationElementCreate(page: Page, locator: Page | Locator) {
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+     await page.waitForTimeout(200);
+}
+
+export async function acceptChangesOnDialogElement(page: Page, locator: Page | Locator = page) {
+     await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
+     await page.waitForTimeout(200);
+}
+
+export async function selecAllRowsOnTable(page: Page, locator: Page | Locator = page) {
+    await locator.getByLabel('Select all rows').check();
+    await page.waitForTimeout(200);
+}
+
+export async function bulkRemoveOnTable(page: Page, locator: Page | Locator = page, removeButton: ElementNameType = '󰌸 Remove selected', conditionDialog: boolean = true ) {
+        await page.getByRole('button', { name: removeButton }).first().click();
+        conditionDialog && await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+}
+
+export async function bulkDeleteOnTable(page: Page, locator: Page | Locator = page, removeButton: ElementNameType = '󰗨 Delete selected', conditionDialog: boolean = true ) {
+        await page.getByRole('button', { name: removeButton }).first().click();
+        conditionDialog && await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+}
+
+export async function navigateToAccess(page: Page, menuLabel: ElementNameType, regexExp: RegExp =  /.*~list$/ ) {
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: menuLabel }), regexExp);
+}
+
+export async function createOnAccesList(page: Page, locator: Page | Locator = page, createButton: ElementNameType ='󱪝 Create', regexExp: RegExp =  /.*template$/ ) {
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: createButton }), regexExp);
+}
+
+export async function submitOnAccesListCreate(page: Page, locator: Page | Locator = page, createButton: ElementNameType ='󰆓 Create', regexExp: RegExp =  /.*list$/ ) {
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByRole('button', { name: createButton }), regexExp);
+}
+
+// navigate to an access list element
+export async function navigateToAnAccessListElement(page: Page, locator: Page | Locator, cellName: ElementNameType, regexExp: RegExp =  /.*get$/ ) {
+    await apiHelper.triggerAndWaitWithRegex(page, locator.getByText(cellName).first(), regexExp);
+}
+
+// update access page view
+export async function updateAccessViewPage(page: Page, updateButton: ElementNameType = '󰆓 Update', regexExp: RegExp =  /.*get$/ ) {
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: updateButton }), regexExp);
+}
+
+export async function backNavigation(page: Page, backButton: ElementNameType = '󰁍 Back', options: BackNavigationOptions = {}) {
+    const {checkNetwork = true, regexExp = /.*get$/} = options;
+    if (checkNetwork) {
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: backButton }), regexExp);
+    } else {
+        await page.getByRole('button', { name: backButton }).click();
+    }
+}
+
+export async function proccessRelationElement(page: Page, locator: Page | Locator, relationElements : RelationCreateElement) {
+    switch (relationElements.type) {
+        case 'string':
+        case 'numeric':
+        case 'date':
+            await fillPrimitiveField(locator, relationElements.name, relationElements.value);
+            break;
+        case 'boolean':
+            await fillPrimitiveCheckBox(locator, relationElements.name, relationElements.value === 'true');
+            break;
+        case 'single':
+            await fillSingleRelationElement(page, locator, relationElements.name, relationElements.value);
+            break;
+        default:
+            break;
+        // add the remaind types later
+    }
+}
+
+// operation calls
+export async function callOperationWithInput(page: Page, locator: Page | Locator, name : ElementNameType, groupName?: ElementNameType) {
+    if (groupName) {
+       await locator.getByRole('button', { name: groupName }).click(); 
+    }
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: name }), /.*template$/);
+}
+
+export async function submitOperationCall(page: Page, locator: Page | Locator = page, submitButton : ElementNameType = '󰅂 Submit', regExp: RegExp = /.*get$/) {
+    await page.waitForTimeout(200);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: submitButton }), regExp);
+}
+
+type BackNavigationOptions = {
+  checkNetwork?: boolean;
+  regexExp?: RegExp;
+};
+
+
+type ComboboxOptions = string;
+type RowType = string;
+type ElementNameType = string | RegExp;
+
+export interface RelationCreateElement {
+    type: 'string' | 'numeric' | 'date' | 'boolean' | 'single';
+    name: ElementNameType;
+    value: string;
 }
 
 export interface AddFilterSpec {
