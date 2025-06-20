@@ -4,12 +4,12 @@
     <accesses xmi:id="__2KhYGuiEeuWk7Pf0WIG6Q" lower="0" upper="-1" target="_-cdjgGuiEeuWk7Pf0WIG6Q" name="gardeners" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <accesses xmi:id="_tmv2sHpgEeuux-DVFCiAXA" lower="0" upper="-1" target="_rL3sEHX0EeuaoqmsiqQH9w" name="florists" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
     <accesses xmi:id="_CNSOQHtQEeusor6jyLynzw" lower="0" upper="-1" target="_Lr71gGujEeuWk7Pf0WIG6Q" name="gardens" createable="true" updateable="true" deleteable="true" accessType="ALL"/>
-    <accesses xmi:id="_UtEgQE0eEfCYfMh69vRmVQ" lower="0" upper="-1" target="_MdYrIGukEeuWk7Pf0WIG6Q" name="flowers" createable="false" updateable="false" deleteable="false" accessType="ALL"/>
+    <accesses xmi:id="_UtEgQE0eEfCYfMh69vRmVQ" lower="0" upper="-1" target="_MdYrIGukEeuWk7Pf0WIG6Q" name="flowers" createable="false" updateable="false" deleteable="true" accessType="ALL"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="__2MWkGuiEeuWk7Pf0WIG6Q" name="Menu" label="Gardeners" hidden="false" access="__2KhYGuiEeuWk7Pf0WIG6Q"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_tmzhEHpgEeuux-DVFCiAXA" name="Menu_2" label="Florists" hidden="false" access="_tmv2sHpgEeuux-DVFCiAXA"/>
     <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_CNfCkHtQEeusor6jyLynzw" name="Menu_3" label="Gardens" hidden="false" access="_CNSOQHtQEeusor6jyLynzw"/>
-    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_UtNDIE0eEfCYfMh69vRmVQ" name="Menu_4" label="FlowerInfo" hidden="false" access="_UtEgQE0eEfCYfMh69vRmVQ"/>
-    <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_oCkKwE0dEfCYfMh69vRmVQ" name="createRandomGarden" label="Create random garden" iconName="spa-outline" hidden="false" targetOperation="_aBGGAE0bEfCYfMh69vRmVQ" targetTransferObjectType="_-cdjgGuiEeuWk7Pf0WIG6Q">
+    <menuItems xsi:type="ui:MenuItemAccess" xmi:id="_UtNDIE0eEfCYfMh69vRmVQ" name="flowersMenu" label="Flowers" hidden="false" access="_UtEgQE0eEfCYfMh69vRmVQ"/>
+    <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_oCkKwE0dEfCYfMh69vRmVQ" name="createRandomGardener" label="Create random gardener" iconName="spa-outline" hidden="false" targetOperation="_aBGGAE0bEfCYfMh69vRmVQ" targetTransferObjectType="_-cdjgGuiEeuWk7Pf0WIG6Q">
       <operationForm xmi:id="_oCl_8E0dEfCYfMh69vRmVQ" name="createRandomGardener" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="createRandomGardener" generateActionsHook="false" generateVisualPropertiesHook="false"/>
     </menuItems>
     <menuItems xsi:type="ui:MenuItemOperation" xmi:id="_oTpTsE0dEfCYfMh69vRmVQ" name="createRandomFlower" label="Create random flower" iconName="flower" hidden="false" targetOperation="_3guz0E0bEfCYfMh69vRmVQ" targetTransferObjectType="_rL3sEHX0EeuaoqmsiqQH9w">
