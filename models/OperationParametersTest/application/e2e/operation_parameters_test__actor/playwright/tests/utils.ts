@@ -106,7 +106,7 @@ export interface AddFilterSpec {
     startOption: string;
     option: string;
     value: string;
-    type?: 'text' | 'numeric';
+    type?: 'text' | 'numeric' | 'enum';
     nth?: number;
 }
 
