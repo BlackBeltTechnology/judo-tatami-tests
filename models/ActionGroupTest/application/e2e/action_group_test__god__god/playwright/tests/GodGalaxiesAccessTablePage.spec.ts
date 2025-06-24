@@ -20,7 +20,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
         await fillPrimitiveCheckBox(page, "Naked Eye", false);
         if (magnitude){
-            await fillPrimitiveField(page, "Magnitude", magnitude.toString(), false);
+            await fillPrimitiveField(page, "Magnitude", magnitude.toString(), true, false);
         }
         await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
         await submitOnAccesListCreate(page);

@@ -23,7 +23,7 @@ test.describe('Test List Association Relation Table Page', () => {
       await fillPrimitiveField(page, "Constellation *", 'Aries');
       await fillPrimitiveField(page, "OriginOfName", 'Origin...');
       await fillPrimitiveCheckBox(page, "Naked Eye", true);
-      await fillPrimitiveField(page, "Magnitude", '2.34');
+      await fillPrimitiveField(page, "Magnitude", '2.34', true);
       await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
       await submitOnAccesListCreate(page);
   };

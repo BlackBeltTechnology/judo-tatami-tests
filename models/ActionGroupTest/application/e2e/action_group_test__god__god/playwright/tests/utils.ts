@@ -125,8 +125,13 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
 
 
 // Primitive fields
-export async function fillPrimitiveField( s: Page | Locator, label: ElementNameType, value: string, backCheck=true) {
-    let locator = s.getByLabel(label);
+export async function fillPrimitiveField( s: Page | Locator, label: ElementNameType, value: string, hasModeledFilter?: boolean, backCheck=true) {
+    let locator
+    if(hasModeledFilter) {
+        locator = s.getByLabel(label).nth(1);
+    } else {
+        locator = s.getByLabel(label);
+    }
     await locator.waitFor({ state: 'visible'});
     await locator.click();
     await locator.fill(value);
