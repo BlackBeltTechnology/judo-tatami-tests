@@ -18,7 +18,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, "Constellation *", 'Aries');
           await fillPrimitiveField(page, "OriginOfName", 'Origin...');
           await fillPrimitiveCheckBox(page, "Naked Eye", true);
-          await fillPrimitiveField(page, "Magnitude", '2.34');
+          await fillPrimitiveField(page, "Magnitude", '2.34', true);
           await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
           await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
 
@@ -218,19 +218,19 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await navigateToAnAccessListElement(page, page, galaxyName);
 
           await callOperationWithInput(page, page, '󰅂 Create Dark Matter', '󰵲 Create Matter 󰅀');
-          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
           await fillPrimitiveField(page, 'ShortNote', 'dark');
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Dark Matter', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Intergalactic Dust', '󰵲 Create Matter 󰅀');
-          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
           await fillPrimitiveField(page, 'ShortNote', 'interGal');
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Intergalactic Dust', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Interstellar Medium', '󰵲 Create Matter 󰅀');
-          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false);
+          await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
           await fillPrimitiveField(page, 'ShortNote', 'interStel');
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Interstellar Medium', formatNumber(mass_0));
