@@ -36,7 +36,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await fillPrimitiveCheckBox(page, 'Real', true);
         await fillPrimitiveField(page, 'Constellation *', galaxyName + 'Cons');
         await fillPrimitiveCheckBox(page, 'Naked Eye', true);
-        await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), false);
+        await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), true, false);
         await fillPrimitiveField(page, 'OriginOfName', 'Origin');
         await fillPrimitiveField(page, 'Discovered', '11/05/2024 12:12:12');
 
@@ -44,7 +44,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
         await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
         await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
-        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
+        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0), true);
         await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
         await checkPrimitiveFieldHasValue(page, 'OriginOfName', 'Origin');
         await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
