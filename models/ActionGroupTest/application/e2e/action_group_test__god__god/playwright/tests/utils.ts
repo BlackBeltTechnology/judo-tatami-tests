@@ -155,8 +155,12 @@ export async function fillPrimitiveCheckBox( s: Page | Locator, name: ElementNam
     }
 }
 
-export async function checkPrimitiveFieldHasValue( s: Page | Locator, label: ElementNameType, value: string ) {
-    await expect(s.getByLabel(label)).toHaveValue(value);
+export async function checkPrimitiveFieldHasValue( s: Page | Locator, label: ElementNameType, value: string, hasModeledFilter?: boolean) {
+    if (hasModeledFilter) {
+        await expect(s.getByLabel(label).nth(1)).toHaveValue(value);
+    } else {
+        await expect(s.getByLabel(label)).toHaveValue(value);
+    }
 }
 
 export async function fillEnumCombobox(page: Page, locator: Page | Locator, label: ElementNameType, option: string, backCheck=true ) {

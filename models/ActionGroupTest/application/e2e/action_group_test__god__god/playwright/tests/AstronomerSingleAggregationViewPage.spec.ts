@@ -74,7 +74,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await createOnAccesList(page);
         await fillPrimitiveField(page, "Name *", galaxyName);
         await fillPrimitiveField(page, "Constellation *", galaxyName + '-Cons');
-        await fillPrimitiveField(page, "Magnitude", '3.2');
+        await fillPrimitiveField(page, "Magnitude", '3.2', true);
 
         await submitOnAccesListCreate(page);
         await navigateToAccess(page, '󰵲 Galaxies');

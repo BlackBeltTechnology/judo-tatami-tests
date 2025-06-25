@@ -250,7 +250,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass_0.toString(), type: 'numeric' },
+               { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: mass_0.toString(), type: 'numeric' },
           ]);
 
           await expect(tableHelper.getRows(page)).toHaveCount(2);

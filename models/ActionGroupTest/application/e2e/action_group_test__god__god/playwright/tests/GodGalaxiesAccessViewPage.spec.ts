@@ -99,7 +99,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('button', { name: '󰗣 Matters' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass0.toString(), type: 'numeric' },
+            { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: mass0.toString(), type: 'numeric' },
         ]);
 
         await assertRows(tableHelper, page, [

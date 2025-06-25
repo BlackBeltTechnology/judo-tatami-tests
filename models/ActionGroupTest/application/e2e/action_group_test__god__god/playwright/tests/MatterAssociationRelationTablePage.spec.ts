@@ -37,7 +37,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await fillPrimitiveField(page, "Constellation *", 'Aries');
     await fillPrimitiveField(page, "OriginOfName", 'Origin...');
     await fillPrimitiveCheckBox(page, "Naked Eye", true);
-    await fillPrimitiveField(page, "Magnitude", '2.34');
+    await fillPrimitiveField(page, "Magnitude", '2.34', true);
     await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
     await submitOnAccesListCreate(page);
 
@@ -53,7 +53,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await checkEnumComboboxOptions(page, page, "Type *", ['dark', 'interstellarMedium', 'intergalacticDust']);
 
     await fillEnumCombobox(page, page, 'Type *', 'dark');
-    await fillPrimitiveField(page, 'Mass', '5678', false);
+    await fillPrimitiveField(page, 'Mass', '5678', false, false);
     await checkEnumCombobox(page, 'Type *', 'dark');
     await submitOnAccesListCreate(page, page);
 
@@ -61,13 +61,13 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await createOnAccesList(page, page);
     await fillEnumCombobox(page, page, 'Type *', 'interstellarMedium');
-    await fillPrimitiveField(page, 'Mass', '123', false);
+    await fillPrimitiveField(page, 'Mass', '123', false, false);
     await checkEnumCombobox(page, 'Type *', 'interstellarMedium');
     await submitOnAccesListCreate(page, page);
 
     await createOnAccesList(page, page);
     await fillEnumCombobox(page, page, 'Type *', 'intergalacticDust');
-    await fillPrimitiveField(page, 'Mass', '85', false);
+    await fillPrimitiveField(page, 'Mass', '85', false, false);
     await checkEnumCombobox(page, 'Type *', 'intergalacticDust');
     await submitOnAccesListCreate(page, page);
 
@@ -253,7 +253,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await createOnAccesList(page);
     await fillPrimitiveField(page, "Name *", GALAXY_NAME_0);
     await fillPrimitiveField(page, "Constellation *", GALAXY_NAME_0 + '-Cons');
-    await fillPrimitiveField(page, "Magnitude", GALAXY_MAGNITUDE_0.toString(), false);
+    await fillPrimitiveField(page, "Magnitude", GALAXY_MAGNITUDE_0.toString(), true, false);
     await submitOnAccesListCreate(page);
 
     // Navigate to Galaxy
@@ -312,7 +312,7 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add "dark" matter
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_0.toString(), type: 'numeric' },
+      { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: MASS_0.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -339,14 +339,14 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add intergalacticDust and interstellarMedium
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_1.toString(), type: 'numeric' },
+      { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: MASS_1.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
 
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: MASS_2.toString(), type: 'numeric' },
+      { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: MASS_2.toString(), type: 'numeric' },
     ]);
     await page.getByRole('row', { name: `Select row interstellarMedium ${formatNumber(MASS_2)}` }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -367,8 +367,8 @@ test.describe('Test List Association Relation Table Page', () => {
     // Re-add all by selecting via range
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'mass', startOption: 'Equal', option: 'Greater or equal', value: MASS_0.toString(), type: 'numeric' },
-      { attributeName: 'mass', startOption: 'Equal', option: 'Less or equal', value: MASS_2.toString(), type: 'numeric', valueNth: 1 },
+      { attributeName: 'Mass', startOption: 'Equal', option: 'Greater or equal', value: MASS_0.toString(), type: 'numeric' },
+      { attributeName: 'Mass', startOption: 'Equal', option: 'Less or equal', value: MASS_2.toString(), type: 'numeric', valueNth: 1 },
     ]);
     await page.getByRole('row', { name: `Select row dark ${formatNumber(MASS_0)}` }).getByLabel('Select row').check();
     await page.getByRole('row', { name: `Select row intergalacticDust ${formatNumber(MASS_1)}` }).getByLabel('Select row').check();

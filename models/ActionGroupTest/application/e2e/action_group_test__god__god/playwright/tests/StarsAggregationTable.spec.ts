@@ -247,7 +247,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         }
 
-        await page.getByText('Name', { exact: true }).click();
+        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'a' }],
@@ -255,7 +255,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'c' }],
         ]);
 
-        await page.getByText('Name', { exact: true }).click();
+        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'm' }],
@@ -263,7 +263,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'k' }],
         ]);
 
-        await page.getByText('Name', { exact: true }).click();
+        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
 
         await page.getByLabel('Select all rows').check();
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
