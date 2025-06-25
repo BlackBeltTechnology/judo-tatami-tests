@@ -26,18 +26,21 @@ export async function openClearAndApplyFilters(page: Page, apiHelper: ApiHelper,
     await applyFilters(page, apiHelper, 0, doWait);
 }
 
-export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric', nth?: number) {
+export async function addFilter(page: Page, attributeName: string, startOption: string, option: string, value: string, type?: 'text' | 'numeric' | 'enum', nth?: number) {
     await page.getByRole('button', { name: 'Add new filter' }).click();
     await page.getByRole('menu').getByText(attributeName, { exact : true}).click();
     if (nth !== undefined) {
         await page.getByLabel(startOption, { exact: true }).click();
-        await page.getByRole('option', { name: option }).click();
+        await page.getByRole('option', { name: option }).first().click();
         if (type === 'text') {
             await page.getByRole('textbox', { name: attributeName }).nth(nth).click();
             await page.getByRole('textbox', { name: attributeName }).nth(nth).fill(value);
         } else if (type === 'numeric') {
             await page.getByLabel(attributeName).nth(nth).click();
             await page.getByLabel(attributeName).nth(nth).fill(value);
+        } else if (type === 'enum') { 
+            await page.getByLabel('type').nth(nth).click();
+            await page.getByRole('option', { name: value }).click();
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
         }
@@ -51,6 +54,9 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
         } else if (type === 'numeric') {
             await page.getByRole('spinbutton', { name: attributeName }).click();
             await page.getByRole('spinbutton', { name: attributeName }).fill(value);
+        } else if (type === 'enum') { 
+            await page.getByLabel('type').click();
+            await page.getByRole('option', { name: value }).click();
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
         }
@@ -100,7 +106,7 @@ export interface AddFilterSpec {
     startOption: string;
     option: string;
     value: string;
-    type?: 'text' | 'numeric';
+    type?: 'text' | 'numeric' | 'enum';
     nth?: number;
 }
 
