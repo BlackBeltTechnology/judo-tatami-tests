@@ -18,7 +18,7 @@ test.describe('Single Aggregation Relation View Page', () => {
             await fillPrimitiveField(page, "Constellation *", 'Aries');
             await fillPrimitiveField(page, "OriginOfName", 'Origin...');
             await fillPrimitiveCheckBox(page, "Naked Eye", true);
-            await fillPrimitiveField(page, "Magnitude", '2.34');
+            await fillPrimitiveField(page, "Magnitude", '2.34', true);
             await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
             await submitOnAccesListCreate(page);
     };
@@ -74,7 +74,7 @@ test.describe('Single Aggregation Relation View Page', () => {
         await createOnAccesList(page);
         await fillPrimitiveField(page, "Name *", galaxyName);
         await fillPrimitiveField(page, "Constellation *", galaxyName + '-Cons');
-        await fillPrimitiveField(page, "Magnitude", '3.2');
+        await fillPrimitiveField(page, "Magnitude", '3.2', true);
 
         await submitOnAccesListCreate(page);
         await navigateToAccess(page, '󰵲 Galaxies');
