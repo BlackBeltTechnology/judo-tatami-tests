@@ -17,7 +17,7 @@ test.describe('Galaxies Access View Page', () => {
         await fillPrimitiveField(page, "Constellation *", 'Aries');
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
-        await fillPrimitiveField(page, "Magnitude", '2.34');
+        await fillPrimitiveField(page, "Magnitude", '2.34', true);
         await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
         await fillSingleRelationElement(page, page, 'Astronomer', 'Jocelyn Bell Burnell');
         await submitOnAccesListCreate(page);
@@ -99,7 +99,7 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('button', { name: '󰗣 Matters' }).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'mass', startOption: 'Equal', option: 'Equal', value: mass0.toString(), type: 'numeric' },
+            { attributeName: 'Mass', startOption: 'Equal', option: 'Equal', value: mass0.toString(), type: 'numeric' },
         ]);
 
         await assertRows(tableHelper, page, [
