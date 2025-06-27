@@ -101,6 +101,20 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
     }
 }
 
+export async function createGarden(apiHelper: ApiHelper, page: Page, id: string, name: string) {
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Gardens' }), /.*list$/);
+    await page.getByRole('button', { name: 'Gardens' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+    await page.getByLabel('Address').click();
+    await page.getByLabel('Address').fill('asd');
+    await page.getByLabel('Id *').click();
+    await page.getByLabel('Id *').fill('123');
+    await page.getByRole('button', { name: '󰆓 Create' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+}
+
 export interface AddFilterSpec {
     attributeName: string;
     startOption: string;
