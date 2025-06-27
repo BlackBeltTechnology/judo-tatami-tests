@@ -863,6 +863,14 @@
       <inherited xmi:id="_nGaoQHtHEeusor6jyLynzw"/>
     </attributes>
     <mapping xmi:id="_Md5ogGukEeuWk7Pf0WIG6Q" target="_K-9lUGukEeuWk7Pf0WIG6Q"/>
+    <operations xmi:id="_ep0oUFM0EfCVVsKTbmuM8g" name="changeColor" customImplementation="false" body="// SDK" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_qrZj0FM0EfCVVsKTbmuM8g" lower="1" upper="1" target="_icjTEFM0EfCVVsKTbmuM8g" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression="" wrapAsOptional="true"/>
+      <inherited xmi:id="_ep_AYFM0EfCVVsKTbmuM8g"/>
+    </operations>
+    <operations xmi:id="_XwF48FNLEfCVVsKTbmuM8g" name="changeType" customImplementation="false" body="// SDK" stateful="true" operationType="INSTANCE" binding="" initializer="false">
+      <input xmi:id="_dQdxQFNLEfCVVsKTbmuM8g" lower="1" upper="1" target="_MdYrIGukEeuWk7Pf0WIG6Q" name="input" createable="false" updateable="false" deleteable="false" rangeType="ANY" rangeExpression="" wrapAsOptional="true"/>
+      <inherited xmi:id="_XwRfIFNLEfCVVsKTbmuM8g"/>
+    </operations>
     <form xmi:id="_MdsNIGukEeuWk7Pf0WIG6Q" name="Form" label="Form" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
       <components xsi:type="ui:DataField" xmi:id="_SzHQsHtTEeusor6jyLynzw" name="type" label="Type" iconName="format-list-numbered" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nGVvwHtHEeusor6jyLynzw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:DataField" xmi:id="_SzMwQHtTEeusor6jyLynzw" name="colour" label="Colour" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_nGZaIXtHEeusor6jyLynzw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
@@ -1084,11 +1092,23 @@
         <components xsi:type="ui:TabularReferenceField" xmi:id="_SyDgwHtTEeusor6jyLynzw" name="redFlowers" label="RedFlowers" iconName="local_florist" checkboxSelection="ENABLED" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RA8wgHtIEeusor6jyLynzw" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_SyFV8HtTEeusor6jyLynzw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_nGVvwHtHEeusor6jyLynzw" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_SyHLIHtTEeusor6jyLynzw" name="colour" label="colour" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_nGZaIXtHEeusor6jyLynzw" formatValue="true"/>
+          <rowOperations xmi:id="_vWv4oFM0EfCVVsKTbmuM8g" name="changeColorTableOperation" label="changeColor(FlowerInput[1..1])" operation="_ep0oUFM0EfCVVsKTbmuM8g">
+            <operationForm xmi:id="_vWv4oVM0EfCVVsKTbmuM8g" name="changeColor" label="Change Color" iconName="palette" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="changeColor" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+          </rowOperations>
+          <rowOperations xmi:id="_ygn8MFNLEfCVVsKTbmuM8g" name="changeTypeTableOperation" label="changeType(FlowerInfo[1..1])" operation="_XwF48FNLEfCVVsKTbmuM8g">
+            <operationForm xmi:id="_ygn8MVNLEfCVVsKTbmuM8g" name="changeType" label="Change Type" iconName="format-list-bulleted-type" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="changeType" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+          </rowOperations>
         </components>
         <components xsi:type="ui:TextField" xmi:id="_2rzQm3wqEeuYPONXdKXD4w" name="flowersLabel" label="" col="3" stretch="NONE" row="1" fit="LOOSE" onBlur="false" text="MANY STORED COMPOSITION - AGGREGATION"/>
         <components xsi:type="ui:TabularReferenceField" xmi:id="_SygzwHtTEeusor6jyLynzw" name="flowers" label="Flowers" iconName="local_florist" checkboxSelection="ENABLED" col="9" stretch="NONE" row="1" fit="LOOSE" onBlur="false" relationFeature="_RBGhgHtIEeusor6jyLynzw" smallTable="false" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" selectorRowsPerPage="10" autocompleteRows="10">
           <columns xsi:type="ui:DataColumn" xmi:id="_Syio8HtTEeusor6jyLynzw" name="type" label="type" iconName="format-list-numbered" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_nGVvwHtHEeusor6jyLynzw" formatValue="true"/>
           <columns xsi:type="ui:DataColumn" xmi:id="_SykeIHtTEeusor6jyLynzw" name="colour" label="colour" iconName="format_size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_nGZaIXtHEeusor6jyLynzw" formatValue="true"/>
+          <rowOperations xmi:id="_wXOeMFM0EfCVVsKTbmuM8g" name="changeColorTableOperation" label="changeColor(FlowerInput[1..1])" operation="_ep0oUFM0EfCVVsKTbmuM8g">
+            <operationForm xmi:id="_wXOeMVM0EfCVVsKTbmuM8g" name="changeColor" label="Change Color" iconName="palette" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="changeColor" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+          </rowOperations>
+          <rowOperations xmi:id="_zszbcFNLEfCVVsKTbmuM8g" name="changeTypeTableOperation" label="changeType(FlowerInfo[1..1])" operation="_XwF48FNLEfCVVsKTbmuM8g">
+            <operationForm xmi:id="_zszbcVNLEfCVVsKTbmuM8g" name="changeType" label="Change Type" iconName="format-list-bulleted-type" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" operation="changeType" generateActionsHook="false" generateVisualPropertiesHook="false"/>
+          </rowOperations>
         </components>
       </components>
     </view>
@@ -1301,6 +1321,20 @@
     <view xmi:id="_godNIEMHEeyUDuObrSKzYw" name="View" label="View" layout="HORIZONTAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
       <components xsi:type="ui:DataField" xmi:id="_qCKugEMHEeyUDuObrSKzYw" name="address" label="Address" iconName="format_size" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_k8OvcEMHEeyUDuObrSKzYw" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
       <components xsi:type="ui:DataField" xmi:id="_7RBbABEsEe-fdrjb6GFS-A" name="freshlyMowed" label="Freshly Mowed" iconName="toggle-switch" col="4" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_y4N9ABEsEe-fdrjb6GFS-A" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+    </view>
+  </elements>
+  <elements xsi:type="structure:TransferObjectType" xmi:id="_icjTEFM0EfCVVsKTbmuM8g" name="FlowerInput" createable="false" updateable="false" deleteable="false">
+    <attributes xsi:type="structure:DataMember" xmi:id="_mcesUFM0EfCVVsKTbmuM8g" name="colour" dataType="_8biNkmuiEeuWk7Pf0WIG6Q" required="true" defaultExpression="" getterExpression="" identifier="false" memberType="TRANSIENT">
+      <inherited xmi:id="_mckL4FM0EfCVVsKTbmuM8g"/>
+    </attributes>
+    <form xmi:id="_iclvUFM0EfCVVsKTbmuM8g" name="FlowerInput_Form" label="FlowerInput Form" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_Yilu4FM1EfCVVsKTbmuM8g" name="colour" label="Colour" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_mcesUFM0EfCVVsKTbmuM8g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
+    </form>
+    <table xmi:id="_icm9cFM0EfCVVsKTbmuM8g" name="FlowerInput_Table" label="FlowerInput Table" checkboxSelection="ENABLED" rowsPerPage="10" crudOperationsDisplayed="1" transferOperationsDisplayed="0" generateVisualPropertiesHook="false" generateActionsHook="false">
+      <columns xsi:type="ui:DataColumn" xmi:id="_YioyMFM1EfCVVsKTbmuM8g" name="colour" label="Colour" iconName="format-size" visible="true" sort="NONE" sortPrecedence="0" dataFeature="_mcesUFM0EfCVVsKTbmuM8g" formatValue="true"/>
+    </table>
+    <view xmi:id="_ickhMFM0EfCVVsKTbmuM8g" name="FlowerInput_View_Edit" label="FlowerInput View / Edit" layout="VERTICAL" horizontal="LEFT" vertical="TOP" frame="false" titleFrom="LABEL" generateActionsHook="false" generateVisualPropertiesHook="false">
+      <components xsi:type="ui:DataField" xmi:id="_Yig2YFM1EfCVVsKTbmuM8g" name="colour" label="Colour" iconName="format-size" col="12" stretch="NONE" row="1" fit="LOOSE" onBlur="false" dataFeature="_mcesUFM0EfCVVsKTbmuM8g" enumWidget="COMBO" textMultiLine="false" textWidget="INPUT" booleanWidget="CHECKBOX" valueLabelPlacement="DEFAULT" formatValue="true" isTypeAheadField="false" textCountCharacters="false"/>
     </view>
   </elements>
   <annotations xmi:id="_8biOLmuiEeuWk7Pf0WIG6Q" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
