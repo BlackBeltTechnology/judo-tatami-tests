@@ -16,6 +16,7 @@ import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationpara
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.equipment.Equipment;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.florist.FloristDao;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.florist.FloristForCreate;
+import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.Flower;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.FlowerDao;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.flower.FlowerForCreate;
 import hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest._default_transferobjecttypes.garden.Garden;
@@ -145,6 +146,27 @@ public class InitCustomImplementation implements hu.blackbelt.judo.tatami.itests
         gardenerDao.create(GardenerForCreate.builder().withName("John").build());
         gardenerDao.create(GardenerForCreate.builder().withName("James").build());
         gardenerDao.create(GardenerForCreate.builder().withName("Henry").build());
+
+        List<FlowerForCreate> flowers = List.of(
+                FlowerForCreate.builder()
+                                .withType(FlowerType.Rose)
+                                .withColour("white")
+                                .build(),
+                FlowerForCreate.builder()
+                        .withType(FlowerType.Tulip)
+                        .withColour("red")
+                        .build(),
+                FlowerForCreate.builder()
+                        .withType(FlowerType.Orchid)
+                        .withColour("purple")
+                        .build()
+        );
+
+        gardenDao.create(GardenForCreate.builder()
+                .withId("9575a721-f323-4521-842e-12dcbace659d")
+                .withAddress("667 Denesik Brooks, East Tatumton, Alaska")
+                .withFlowers(flowers)
+                .build());
 
     }
 

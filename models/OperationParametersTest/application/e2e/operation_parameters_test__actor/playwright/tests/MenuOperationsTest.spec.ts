@@ -26,7 +26,7 @@ test.describe('Testing static operations called from menu', () => {
 
    test('Operation with mappede output and without input', async ({ page }) => {
       const flowerType: string = "Rose";
-      const flowerColour: string = "white";
+      const flowerColour: string = "white static op";
 
       await page.goto('');
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰉊 Create random flower' }), /.*get$/);
