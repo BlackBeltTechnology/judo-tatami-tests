@@ -39,7 +39,7 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
             await page.getByLabel(attributeName).nth(nth).click();
             await page.getByLabel(attributeName).nth(nth).fill(value);
         } else if (type === 'enum') { 
-            await page.getByLabel('type').nth(nth).click();
+            await page.getByLabel(attributeName).nth(nth).click();
             await page.getByRole('option', { name: value }).click();
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
@@ -55,7 +55,7 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
             await page.getByRole('spinbutton', { name: attributeName }).click();
             await page.getByRole('spinbutton', { name: attributeName }).fill(value);
         } else if (type === 'enum') { 
-            await page.getByLabel('type').click();
+            await page.getByLabel(attributeName, { exact: true }).click();
             await page.getByRole('option', { name: value }).click();
         } else {
             throw new Error(`Unsupported filter type: ${type}!`);
@@ -101,6 +101,28 @@ export async function assertCellContent(tableHelper: TableHelper, page: Page, ro
     }
 }
 
+export async function createGarden(apiHelper: ApiHelper, page: Page, id: string, address: string, flowers: Flower[]) {
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Gardens' }), /.*list$/);
+    await page.getByRole('button', { name: 'Gardens' }).click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+
+    for (const flower of flowers) {
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await page.getByLabel('Type').click();
+        await page.getByRole('option', { name: flower.type }).click();
+        await page.getByLabel('Colour').click();
+        await page.getByLabel('Colour').fill(flower.colour);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+    }
+
+    await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+    await page.getByLabel('Address').click();
+    await page.getByLabel('Address').fill(address);
+    await page.getByLabel('Id *').click();
+    await page.getByLabel('Id *').fill(id);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+}
+
 export interface AddFilterSpec {
     attributeName: string;
     startOption: string;
@@ -114,4 +136,9 @@ export interface CellAssertData {
     cellName: string;
     textOperation: 'Contain' | 'Have';
     value: string;
+}
+
+export interface Flower {
+    type: 'Rose' | 'Orchid' | 'Tulip';
+    colour: string;
 }
