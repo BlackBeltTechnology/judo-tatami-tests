@@ -34,7 +34,7 @@ public class CreateRandomFlowerCustomImplementation implements hu.blackbelt.judo
 
     @Override
     public hu.blackbelt.judo.tatami.itests.operationparameterstest.api.operationparameterstest.flowerinfo.FlowerInfo get()  {
-        return flowerInfoDao.create(FlowerInfoForCreate.builder().withType(FlowerType.Rose).withColour("white").build());
+        return flowerInfoDao.create(FlowerInfoForCreate.builder().withType(FlowerType.Rose).withColour("white static op").build());
     }
 
 }
