@@ -32,14 +32,16 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await page.goto('');
         await page.getByRole('button', { name: 'Gardens' }).click();
         await createGarden(apiHelper, page, gardenId, gardenName, flowers);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
     }
 
    test('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', async ({ page }) => {
         await page.goto('');
-        //await page.getByRole('button', { name: 'Gardens' }).click();
-        //await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: '667 Denesik Brooks, East Tatumton, Alaska', exact: true }), /.*get$/);
         await prepareTest(page);
+
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'address', startOption: like, option: like, value: gardenName, type: 'text'},
+        ]);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
 
         await expect(page.getByLabel('Address')).toHaveValue(gardenName);
         await expect(page.getByLabel('Id *')).toHaveValue(gardenId);
@@ -84,8 +86,6 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         ]);
         await page.getByRole('checkbox', { name: 'Select row' }).nth(0).check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
-
-        //await page.locator('[id="Actor\\/\\(esm\\/_SygzwHtTEeusor6jyLynzw\\)\\/TabularReferenceFieldRelationDefinedTable"] > .MuiDataGrid-root > .MuiDataGrid-main > .MuiDataGrid-virtualScroller > .MuiDataGrid-topContainer > .MuiDataGrid-columnHeaders > .MuiDataGrid-row--borderBottom > div:nth-child(3) > .MuiDataGrid-columnHeaderDraggableContainer > .MuiDataGrid-columnHeaderTitleContainer').click();
 
         expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0);
         expect(tableHelper.getRows(flowersTable)).toHaveCount(3);
