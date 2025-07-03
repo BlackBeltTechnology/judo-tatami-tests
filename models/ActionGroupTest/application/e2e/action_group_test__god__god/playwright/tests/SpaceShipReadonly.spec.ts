@@ -293,7 +293,118 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
      await expect(page.getByRole('button', { name: '󱫄 Add' })).toBeEnabled();
      await expect(page.getByRole('button', { name: '󰌸 Clear' })).toBeEnabled();
-     
- });
+    });
+
+    test('Test min and max range of numeric values', async ({ page }) => {
+     const spaceShipName = TEST_DATA_PREFIX + faker.string.alpha(10);
+     await page.goto('');
+     await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+     await page.getByLabel('Name', { exact: true }).click();
+     await page.getByLabel('Name', { exact: true }).fill(spaceShipName);
+     await page.getByLabel('Allow Update Engine').check();
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Engine *'), /.*range$/);
+     await page.getByRole('option', { name: 'Engine' }).click();
+
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('1');
+     await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('1000');
+     await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('5');
+
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('4.99');
+     await expect(page.locator('[id="God\\/\\(esm\\/_IvqHANGKEe6VerkxrKTO4w\\)\\/NumericTypeVisualInput-helper-text"]')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('125.51');
+     await expect(page.locator('[id="God\\/\\(esm\\/_IvqHANGKEe6VerkxrKTO4w\\)\\/NumericTypeVisualInput-helper-text"]')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('125.5');
+
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('-2');
+     await expect(page.locator('[id="God\\/\\(esm\\/_IvbdgNGKEe6VerkxrKTO4w\\)\\/NumericTypeVisualInput-helper-text"]')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('25000');
+     await expect(page.locator('[id="God\\/\\(esm\\/_IvbdgNGKEe6VerkxrKTO4w\\)\\/NumericTypeVisualInput-helper-text"]')).toContainText('The value cannot exceed (125.5).');
+     await page.getByRole('button', { name: '󰆓 Create' }).click();
+     await expect(page.locator('[id="God\\/\\(esm\\/_IvbdgNGKEe6VerkxrKTO4w\\)\\/NumericTypeVisualInput-helper-text"]')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('15');
+
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+     await openAddAndApplyFilters(page, apiHelper, [
+          { attributeName: 'Name', startOption: 'Like', option: 'Like', value: spaceShipName, type: 'text' },
+     ]);
+
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: spaceShipName, exact: true }), /.*get$/);
+     await expect(page.getByLabel('Diameter')).toHaveValue('5');
+     await expect(page.getByLabel('Lenght')).toHaveValue('125.5');
+     await expect(page.getByLabel('Mass')).toHaveValue('15');
+
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('7');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('8');
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('9');
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
+
+     await expect(page.getByLabel('Diameter')).toHaveValue('7');
+     await expect(page.getByLabel('Lenght')).toHaveValue('8');
+     await expect(page.getByLabel('Mass')).toHaveValue('9');
+
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('2');
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('2225');
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Diameter').click();
+     await page.getByLabel('Diameter').fill('125.5');
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
+     await expect(page.getByLabel('Diameter')).toHaveValue('125.5');
+
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('4.99');
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('125.51');
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Lenght').click();
+     await page.getByLabel('Lenght').fill('5');
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
+     await expect(page.getByLabel('Lenght')).toHaveValue('5');
+
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('-10');
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('100000');
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByRole('button', { name: '󰆓 Update' }).click();
+     await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
+     await page.getByLabel('Mass').click();
+     await page.getByLabel('Mass').fill('10');
+     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
+     await expect(page.getByLabel('Mass')).toHaveValue('10');
+
+     await expect(page.getByLabel('Diameter')).toHaveValue('125.5');
+     await expect(page.getByLabel('Lenght')).toHaveValue('5');
+     await expect(page.getByLabel('Mass')).toHaveValue('10');
+    });
 
 });
