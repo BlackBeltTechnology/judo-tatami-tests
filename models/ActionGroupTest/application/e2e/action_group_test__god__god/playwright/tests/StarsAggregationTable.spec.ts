@@ -35,6 +35,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
+        await page.waitForTimeout(200);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
@@ -137,6 +138,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
+
+        await page.waitForTimeout(200);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
 
