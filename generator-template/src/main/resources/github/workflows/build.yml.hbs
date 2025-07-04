@@ -125,7 +125,7 @@ jobs:
   build_model_{{ model.name }}:
     name: ⏳ Build {{ model.name }}, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 25
+    timeout-minutes: 15
     needs: prepare
     env:
       SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
