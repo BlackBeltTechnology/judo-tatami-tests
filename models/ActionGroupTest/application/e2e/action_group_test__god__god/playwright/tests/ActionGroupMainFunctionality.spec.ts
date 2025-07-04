@@ -133,13 +133,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
+          await attachOnSingelRelationElement(page, page, 'Astronomer', 'Name', astro, true);
           await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
 
-          await attachOnSingelRelationElement(page, page, 'Astronomer', astro, true);
+          await attachOnSingelRelationElement(page, page, 'Astronomer', 'Name', astro, true);
           await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await navigateToSingleRelation(page, page, 'Astronomer');
