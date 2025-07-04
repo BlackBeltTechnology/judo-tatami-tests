@@ -17,7 +17,7 @@ jobs:
 {{# if model.playwrightTest }}
   {{ model.name }}:
     name: ⌛ Run {{ model.name }} E2E Test
-    timeout-minutes: 25
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
