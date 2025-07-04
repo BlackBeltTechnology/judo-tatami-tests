@@ -66,6 +66,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
         await page.getByLabel('Colour').fill('Silver');
         await page.getByLabel('Size').click();
+        await page.waitForTimeout(200); 
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
@@ -111,6 +112,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
         await page.getByLabel('Colour').fill('Silver');
         await page.getByLabel('Size').click();
+        await page.waitForTimeout(200); 
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
@@ -155,6 +157,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('textbox', { name: 'Colour' }).fill(color);
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
+        await page.waitForTimeout(200); 
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -306,6 +309,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.waitForTimeout(200);
         await componentLocator.getByRole('button', { name: '󰈈' }).click();
         await page.getByLabel('Size').click();
+        await page.waitForTimeout(200); 
         await page.getByRole('option', { name: 'medium' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
