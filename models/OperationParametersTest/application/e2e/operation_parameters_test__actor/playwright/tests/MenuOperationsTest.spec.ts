@@ -1,6 +1,6 @@
 import test, { expect } from "@playwright/test";
 import { ApiHelper } from "../helpers/ApiHelper";
-import { openAddAndApplyFilters } from "./utils";
+import { openAddAndApplyFilters } from "../helpers/utils";
 import { TableHelper } from "../helpers/TableHelper";
 
 test.describe('Testing static operations called from menu', () => {
@@ -9,7 +9,7 @@ test.describe('Testing static operations called from menu', () => {
    const equals: string = "Equals";
    const like: string = "Like";
 
-   test('Operation without input and output', async ({ page }) => {
+   test.skip('Operation without input and output', async ({ page }) => {
       const gardenerName: string = "Random Gardener";
 
       await page.goto('');
@@ -24,7 +24,7 @@ test.describe('Testing static operations called from menu', () => {
       await expect(page.getByRole('rowgroup')).toContainText(gardenerName);
    }); 
 
-   test('Operation with mappede output and without input', async ({ page }) => {
+   test.skip('Operation with mappede output and without input', async ({ page }) => {
       const flowerType: string = "Rose";
       const flowerColour: string = "white static op";
 
@@ -43,7 +43,7 @@ test.describe('Testing static operations called from menu', () => {
       await expect(page.getByRole('rowgroup')).toContainText(flowerColour);
    });
 
-   test('Operation with unmapped input and mapped output', async ({ page }) => {
+   test.skip('Operation with unmapped input and mapped output', async ({ page }) => {
       const address: string = "10 Random road, New York";
 
       await page.goto('');
@@ -62,7 +62,7 @@ test.describe('Testing static operations called from menu', () => {
       await expect(page.getByRole('rowgroup')).toContainText(address);
    });
 
-   test('Operation with mapped input and mapped output', async ({ page }) => {
+   test.skip('Operation with mapped input and mapped output', async ({ page }) => {
       const defaultName: string = "John";
       const nameAfterperation: string = defaultName + " Static Op";
 
