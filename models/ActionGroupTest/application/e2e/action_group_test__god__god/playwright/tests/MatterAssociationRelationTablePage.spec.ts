@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from './utils';
+import { assertRows, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();

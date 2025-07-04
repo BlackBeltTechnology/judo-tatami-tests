@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters } from './utils';
+import { TEST_DATA_PREFIX, openAddAndApplyFilters } from '../helpers/utils';
 
 test.describe('Test CRUD on recursive Aggregation', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -70,10 +70,10 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
 
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteDown' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
 
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('3');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
@@ -125,11 +125,11 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await page.getByRole('gridcell', { name: argumentTitle2, exact: true }).click();
 
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteDown' }).click();
-        await page.getByRole('button', { name: '󰅂 voteDown' }).click();
-        await page.getByRole('button', { name: '󰅂 voteDown' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
 
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('2');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('3');
@@ -150,12 +150,12 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle4);
         await expect(page.getByLabel('Description *')).toHaveValue(description4);
 
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteUp' }).click();
-        await page.getByRole('button', { name: '󰅂 voteDown' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
 
         await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('5');
         await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');

@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from './utils';
+import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
 
 
 test.describe('Test CRUD actions on single and many relations', () => {
@@ -43,7 +43,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferName);
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -57,14 +57,14 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ], true);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Set' }).click();
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
         ], true);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferName }), /.*get$/);
         await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferName);
@@ -87,7 +87,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await prepareOwner(page, transferA, transferC2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰠷 ManyAssociationAssociation' }), /.*list$/);
@@ -201,7 +201,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
@@ -263,7 +263,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).first().click();
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ]);
 
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
@@ -315,7 +315,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
@@ -373,7 +373,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰠷 ManyAssociationComposition' }), /.*list$/);
@@ -417,19 +417,19 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
         ]);
         await expect(page.getByRole('grid')).toContainText(transferF);
         await page.waitForTimeout(300);
         await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Equal', value: transferF2, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Equal', value: transferF2, type: 'text' },
         ]);
         await expect(page.getByRole('grid')).toContainText(transferF2);
         await openClearAndApplyFilters(page, apiHelper, 1);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Equal', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Equal', value: transferA, type: 'text' },
         ]);
         await page.getByRole('gridcell', { name: transferA }).click();
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
@@ -439,7 +439,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transfer3);
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferF}`, exact: true }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
@@ -447,7 +447,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Equal', value: transferF2, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Equal', value: transferF2, type: 'text' },
         ], true);
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
@@ -465,14 +465,14 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transfer3, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transfer3, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transfer3}` }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
         await page.waitForTimeout(300);
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF2, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF2, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
@@ -501,7 +501,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
         ]);
         await page.getByRole('checkbox', { name: 'Select row' }).check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
@@ -518,13 +518,13 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferF}`, exact: true }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferF2, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferF2, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferF2}`, exact: true }).getByLabel('Select row').check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
@@ -550,7 +550,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('tab', { name: 'Single' }), /.*get$/);
@@ -569,7 +569,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByRole('tab', { name: 'Single' }).click();
@@ -590,7 +590,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC2, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC2, type: 'text' },
         ]);
 
         await page.getByRole('row', { name: `Select row ${transferC2}` }).getByLabel('Select row').check();
@@ -604,7 +604,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await openClearAndApplyFilters(page, apiHelper, 1);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ]);
 
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
@@ -635,7 +635,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByRole('tab', { name: 'Single' }).click();
