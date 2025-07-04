@@ -12,9 +12,9 @@ export default defineConfig({
     /* Fail the build on CI if you accidentally left test.only in the source code. */
     forbidOnly: !!process.env.CI,
     /* Retry on CI only */
-    retries: 3,
+    retries: 4,
     /* Opt out of parallel tests on CI. */
-    workers: process.env.CI ? 5 : undefined,
+    workers: process.env.CI ? 2 : undefined,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: 'html',
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -24,20 +24,19 @@ export default defineConfig({
 
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
-        timezoneId: 'Europe/Budapest',
     },
     /* Configure projects for major browsers */
     projects: [
         {
             name: 'chromium',
-            timeout : 4 * 60 * 1000,
+            timeout : 4 * 60  * 1000,
             use: {
                 ...devices['Desktop Chrome'],
                 baseURL: (process.env.APP_URL || 'http://localhost:8181') + '/RelationTest/Actor',
-                actionTimeout : 20000
+                actionTimeout : 10000
             },
             expect: {
-                timeout : 10000
+                timeout : 5000
             },
         },
         /*

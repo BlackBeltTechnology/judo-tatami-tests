@@ -2,7 +2,8 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from './utils';
+import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+
 
 test.describe('Test Florists operations', () => {
     const tableHelper : TableHelper = new TableHelper();
