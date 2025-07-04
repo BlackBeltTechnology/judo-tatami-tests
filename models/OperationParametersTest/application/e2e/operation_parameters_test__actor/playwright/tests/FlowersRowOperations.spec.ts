@@ -1,8 +1,9 @@
 import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { faker } from '@faker-js/faker';
-import { addFilter, applyFilters, createGarden, Flower, openAddAndApplyFilters } from './utils';
+import { faker, tr } from '@faker-js/faker';
+import { addFilter, applyFilters, openAddAndApplyFilters } from '../helpers/utils';
+import { createGarden, Flower } from './extraUtils';
 
 test.describe('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -84,6 +85,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
             { attributeName: 'type', startOption: equals, option: equals, value: flower3.type, type: 'enum'},
             { attributeName: 'colour', startOption: like, option: like, value: flower3.colour, type: 'text'},
         ]);
+
         await page.getByRole('checkbox', { name: 'Select row' }).nth(0).check();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
 
