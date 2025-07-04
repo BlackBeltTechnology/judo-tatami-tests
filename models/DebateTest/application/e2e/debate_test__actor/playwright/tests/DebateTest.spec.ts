@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters } from './utils';
+import { TEST_DATA_PREFIX, openAddAndApplyFilters } from '../helpers/utils';
 
 test.describe('Test CRUD on recursive Aggregation', () => {
     const tableHelper: TableHelper = new TableHelper();

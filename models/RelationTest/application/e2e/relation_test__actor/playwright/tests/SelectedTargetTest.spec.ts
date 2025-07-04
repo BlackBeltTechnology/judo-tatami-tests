@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { el, faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from './utils';
+import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
 
 
 interface TransferOptions {
@@ -34,7 +34,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         if (options.transferC) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
             await openAddAndApplyFilters(page, apiHelper, [
-                { attributeName: 'field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
+                { attributeName: 'Field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
             ]);
             await page.getByRole('row', { name: `Select row ${options.transferC}` }).getByLabel('Select row').check();
 
@@ -59,7 +59,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         if (options.transferC) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
             await openAddAndApplyFilters(page, apiHelper, [
-                { attributeName: 'field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
+                { attributeName: 'Field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
             ], true);
             await page.getByRole('row', { name: `Select row ${options.transferC}` }).getByLabel('Select row').check();
             await page.getByRole('button', { name: '󱫄 Set' }).click();
@@ -69,7 +69,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ], true);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferA);
@@ -105,7 +105,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*~range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
         ]);
 
         if (isEnabled) {
@@ -134,7 +134,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('tab', { name: 'Single' }), /.*get$/);
@@ -280,7 +280,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }).nth(numberOfSelector), /.*~range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
         ]);
 
         if (isEnabled) {
@@ -323,7 +323,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
 
@@ -361,7 +361,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
        
@@ -395,7 +395,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
     
@@ -448,7 +448,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
     
@@ -484,7 +484,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
+            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
 
