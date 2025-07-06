@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from './utils';
+import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
 
 test.describe('Test the single association table component', () => {
     const tableHelper: TableHelper = new TableHelper();
