@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, callOperationWithInput, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -410,12 +410,11 @@ test.describe('Test List Association Relation Table Page', () => {
     for (let i = 0; i < 26; i++) {
       const num = faker.number.int({min: 1000, max:1000000});
 
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-      await page.getByLabel('Type *').click();
-      await page.getByRole('option', { name: 'dark' }).click();
-      await page.getByLabel('Mass', { exact: true }).click();
-      await page.getByLabel('Mass', { exact: true }).fill(num.toString());
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+      await createOnAccesList(page, page);
+      await fillEnumCombobox(page, page, 'Type *', 'dark');
+      await fillPrimitiveField(page, 'Mass', num.toString(), false, false);
+      await submitOnAccesListCreate(page);
+
     }
 
     await page.getByLabel('10').click();
