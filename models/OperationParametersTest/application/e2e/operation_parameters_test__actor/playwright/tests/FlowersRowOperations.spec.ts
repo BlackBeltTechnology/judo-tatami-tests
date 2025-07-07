@@ -30,13 +30,13 @@ test.describe('Testing that an operation is used twice as a row operation on a v
     const like: string = 'Like'
 
     const prepareTest = async (page: Page): Promise<void> => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', { name: 'Gardens' }).click();
         await createGarden(apiHelper, page, gardenId, gardenName, flowers);
     }
 
    test('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', async ({ page }) => {
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await prepareTest(page);
 
         await openAddAndApplyFilters(page, apiHelper, [

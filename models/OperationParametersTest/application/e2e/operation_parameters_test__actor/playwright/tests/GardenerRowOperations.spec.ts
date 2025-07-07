@@ -10,7 +10,7 @@ test.describe('Test Gardeners row operations', () => {
 
     const prepareTest = async (page: Page, gardnerName: string, gardenName : string): Promise<void> => {
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', { name: 'Gardeners' }).click();
 
         // Gardner

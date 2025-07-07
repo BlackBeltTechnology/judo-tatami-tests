@@ -1,7 +1,8 @@
 import test, { expect } from "@playwright/test";
 import { ApiHelper } from "../helpers/ApiHelper";
-import { openAddAndApplyFilters } from "../helpers/utils";
+import { createOnAccesList, fillPrimitiveField, navigateToAccess, openAddAndApplyFilters, submitOnAccesListCreate } from "../helpers/utils";
 import { TableHelper } from "../helpers/TableHelper";
+import { fa, faker } from '@faker-js/faker';
 
 test.describe('Testing static operations called from menu', () => {
    const apiHelper: ApiHelper = new ApiHelper();
@@ -9,44 +10,36 @@ test.describe('Testing static operations called from menu', () => {
    const equals: string = "Equals";
    const like: string = "Like";
 
-   test.skip('Operation without input and output', async ({ page }) => {
-      const gardenerName: string = "Random Gardener";
+   test('Operation without input and output', async ({ page }) => {
+      await apiHelper.gotoWithWait(page);
 
-      await page.goto('');
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳒 Create random gardener' }), /.*createRandomGardener$/);
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Gardeners' }), /.*list$/);
 
-      openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: like, option: like, value: gardenerName, type: 'text' },
+      const [response] = await Promise.all([
+         page.waitForResponse(resp => /.*createRandomGardener$/.test(resp.url())),
+         page.getByRole('button', { name: '󰳒 Create random gardener' }).click(),
       ]);
 
-      await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await expect(page.getByRole('rowgroup')).toContainText(gardenerName);
+      expect(response.status()).toBe(204);
+
    }); 
 
-   test.skip('Operation with mappede output and without input', async ({ page }) => {
+   test('Operation with mapped output and without input', async ({ page }) => {
       const flowerType: string = "Rose";
       const flowerColour: string = "white static op";
 
-      await page.goto('');
+      await apiHelper.gotoWithWait(page);
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰉊 Create random flower' }), /.*get$/);
+
       await expect(page.getByLabel('Type')).toHaveValue(flowerType);
       await expect(page.getByLabel('Colour')).toHaveValue(flowerColour);
-
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Flowers' }), /.*list$/);
-      openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'type', startOption: equals, option: equals, value: flowerType, type: "enum" },
-        { attributeName: 'colour', startOption: like, option: like, value: flowerColour, type: "text" },
-      ]);
-      await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await expect(page.getByRole('rowgroup')).toContainText(flowerType);
-      await expect(page.getByRole('rowgroup')).toContainText(flowerColour);
+     
    });
 
-   test.skip('Operation with unmapped input and mapped output', async ({ page }) => {
-      const address: string = "10 Random road, New York";
+   test('Operation with unmapped input and mapped output', async ({ page }) => {
+      const address: string = faker.string.alpha(10) + " Street";
 
-      await page.goto('');
+      await apiHelper.gotoWithWait(page);
       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳑 Create static garden' }), /.*template$/);
       await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
       await page.getByLabel('Address').click();
@@ -62,25 +55,38 @@ test.describe('Testing static operations called from menu', () => {
       await expect(page.getByRole('rowgroup')).toContainText(address);
    });
 
-   test.skip('Operation with mapped input and mapped output', async ({ page }) => {
-      const defaultName: string = "John";
-      const nameAfterperation: string = defaultName + " Static Op";
+   test('Operation with mapped input and mapped output', async ({ page }) => {
+      const gardenerName: string = faker.string.alpha(10);
+      const gardenerNameAfterOP: string = gardenerName + " Static Op";
 
-      await page.goto('');
+      await apiHelper.gotoWithWait(page);
+
+      await navigateToAccess(page, 'Gardeners');
+      await createOnAccesList(page, page);
+
+      await fillPrimitiveField(page, 'Name', gardenerName);
+
+      await submitOnAccesListCreate(page);
+
       await page.getByRole('button', { name: '󱨟 Create static gardener' }).click();
+
       openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: like, option: like, value: defaultName, type: "text" },
+        { attributeName: 'Name', startOption: like, option: like, value: gardenerName, type: "text" },
       ]);
-      await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await page.getByRole('row', { name: 'Select row John 󰗠' }).getByLabel('Select row').check();
+
+      await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
+      await page.getByRole('row', { name: `Select row ${gardenerName}` }).getByLabel('Select row').check();
       await page.getByRole('button', { name: '󱓞 Submit' }).click();
-      await expect(page.getByLabel('Name', { exact: true })).toHaveValue(nameAfterperation);
+
+      await expect(page.getByLabel('Name', { exact: true })).toHaveValue(gardenerNameAfterOP);
       
-      await page.getByRole('button', { name: 'Gardeners' }).click();
+      await navigateToAccess(page, 'Gardeners');
+
       openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: like, option: like, value: nameAfterperation, type: "text" },
+        { attributeName: 'Name', startOption: like, option: like, value: gardenerNameAfterOP, type: "text" },
       ])
+
       await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await expect(page.getByRole('rowgroup')).toContainText('John Static Op');
+      await expect(page.getByRole('rowgroup')).toContainText(gardenerNameAfterOP);
    });
 });
