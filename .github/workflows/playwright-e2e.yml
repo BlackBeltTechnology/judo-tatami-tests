@@ -120,7 +120,7 @@ jobs:
 
       - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-ActionGroupTest-action_group_test__god__god
           path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
@@ -233,7 +233,7 @@ jobs:
 
       - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
           path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
@@ -346,7 +346,7 @@ jobs:
 
       - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-OperationParametersTest-operation_parameters_test__actor
           path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
@@ -459,7 +459,7 @@ jobs:
 
       - name: ⬆️ Upload reports of RelationTest - relation_test__actor
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-RelationTest-relation_test__actor
           path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
@@ -572,7 +572,7 @@ jobs:
 
       - name: ⬆️ Upload reports of DebateTest - debate_test__actor
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-DebateTest-debate_test__actor
           path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/

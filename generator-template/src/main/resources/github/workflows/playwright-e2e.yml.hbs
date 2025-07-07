@@ -124,7 +124,7 @@ jobs:
 
       - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}}
         uses: actions/upload-artifact@v4.4.0
-        if: always()
+        if: failure()
         with:
           name: playwright-report-{{ model.name }}-{{pathName actor.name}}
           path: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
