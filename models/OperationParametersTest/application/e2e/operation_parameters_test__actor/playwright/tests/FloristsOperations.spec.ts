@@ -11,7 +11,7 @@ test.describe('Test Florists operations', () => {
 
     const prepareTest = async (page: Page, floristsName: string): Promise<void> => {
 
-        await page.goto('');
+        await apiHelper.gotoWithWait(page);
         await page.getByRole('button', { name: 'Florists' }).click();
 
         // Florist
