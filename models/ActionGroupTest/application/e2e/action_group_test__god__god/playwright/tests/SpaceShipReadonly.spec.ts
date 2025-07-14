@@ -176,10 +176,10 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await expect(page.getByLabel('Name *')).toHaveValue(spaceShipName);
 
      await page.getByRole('button', { name: '󰅀' }).first().click();
-     await expect(page.locator('#crew-menu div' )).toHaveCount(1);
+     await expect(page.locator('[data-testid="crew-menu"]' )).toHaveCount(1);
      await page.getByText('Required Crew').click();
      await page.getByRole('button', { name: '󰅀' }).first().click();
-     await expect(page.locator('#crew-menu div')).toHaveCount(3);
+     await expect(page.locator('[data-testid="crew-menu"] div')).toHaveCount(3);
 
 
      await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
