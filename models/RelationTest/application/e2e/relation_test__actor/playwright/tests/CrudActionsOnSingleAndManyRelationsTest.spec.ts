@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
+import { TransferObjectATransferObject_View } from '../helpers/visualElementIds/VisualElementIds';
 
 
 test.describe('Test CRUD actions on single and many relations', () => {
@@ -120,7 +121,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB, type: 'text' },
         ]);
 
-        await page.locator('button[id="Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType"]').click();
+        await page.locator('button[data-testid="Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType"]').click();
         await page.getByText('Delete').click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
@@ -409,6 +410,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
+        const bulkRemoveButton = TransferObjectATransferObject_View.tabBar.manyAssociationAssociationInline.pageActions.bulkRemove;
+
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF);
@@ -457,7 +460,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferF2);
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transfer3}` }).getByLabel('Select row').check();
-        await page.locator('[id="Actor\\/\\(esm\\/_EzNlEOW1Ee2fyNZAmtRpSw\\)\\/TabularReferenceTableBulkRemoveButton"]').click();
+        
+        await page.getByTestId(bulkRemoveButton.id).click();
+
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
         await page.getByRole('button', { name: '󰍝' }).nth(1).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete' }).click();

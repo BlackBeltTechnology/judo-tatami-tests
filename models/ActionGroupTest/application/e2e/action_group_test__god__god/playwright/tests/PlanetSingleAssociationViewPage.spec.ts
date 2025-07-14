@@ -120,7 +120,7 @@ test.describe('Test Single Association View Page', () => {
     
         await page.getByRole('button', { name: '󰈈' }).click();
 
-        await expect(page.locator('#application-page-header-title')).toContainText(planet1Name);
+        await expect(page.locator("[data-testid='application-page-header-title']")).toContainText(planet1Name);
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await page.getByRole('gridcell', { name: creatureName }).click();
 
