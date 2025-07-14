@@ -3,6 +3,7 @@ import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
+import { TagContainerTransferTagContainerTransfer_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the collection relations as tag component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -54,7 +55,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferE2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferE3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const manyAggregationCompositionTagComponentId = "Actor/(esm/_2vNkEIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
+        const manyAggregationCompostionId = TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationCompostion._id;
         
         await apiHelper.gotoWithWait(page);
 
@@ -138,9 +139,12 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
 
-        await expect(page.locator(`div[id="${manyAggregationCompositionTagComponentId}"]`).first()).toContainText(transferE1Name)
-        await expect(page.locator(`div[id="${manyAggregationCompositionTagComponentId}"]`).first()).not.toContainText(transferE2Name)
-        await expect(page.locator(`div[id="${manyAggregationCompositionTagComponentId}"]`).first()).toContainText(transferE3Name)
+
+        TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationCompostion
+
+        await expect(page.getByTestId(manyAggregationCompostionId).first()).toContainText(transferE1Name)
+        await expect(page.getByTestId(manyAggregationCompostionId).first()).not.toContainText(transferE2Name)
+        await expect(page.getByTestId(manyAggregationCompostionId).first()).toContainText(transferE3Name)
 
     });
 
@@ -167,7 +171,7 @@ test.describe('Test the collection relations as tag component', () => {
         const transferC2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC3Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const manyAggregationAssociationTagComponentId = "Actor/(esm/_2vWG8IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
+        const manyAggregationAssociationTagComponentId = TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id;
         
         await apiHelper.gotoWithWait(page);
 
@@ -252,9 +256,9 @@ test.describe('Test the collection relations as tag component', () => {
         // navigation
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
 
-        await expect(page.locator(`div[id="${manyAggregationAssociationTagComponentId}"]`).first()).toContainText(transferC1Name)
-        await expect(page.locator(`div[id="${manyAggregationAssociationTagComponentId}"]`).first()).not.toContainText(transferC2Name)
-        await expect(page.locator(`div[id="${manyAggregationAssociationTagComponentId}"]`).first()).toContainText(transferC3Name)
+        await expect(page.getByTestId(manyAggregationAssociationTagComponentId).first()).toContainText(transferC1Name)
+        await expect(page.getByTestId(manyAggregationAssociationTagComponentId).first()).not.toContainText(transferC2Name)
+        await expect(page.getByTestId(manyAggregationAssociationTagComponentId).first()).toContainText(transferC3Name)
 
     });
 
@@ -266,7 +270,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.gotoWithWait(page);
 
-        const manyAssociationAssociationTagComponentId = "Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"
+        const manyTransientTagComponentId = TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id;
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
@@ -344,9 +348,9 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
 
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).not.toContainText(transferE1Name)
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).not.toContainText(transferE2Name)
-        await expect(page.locator(`div[id="${manyAssociationAssociationTagComponentId}"]`).first()).not.toContainText(transferE3Name)
+        await expect(page.getByTestId(manyTransientTagComponentId).first()).not.toContainText(transferE1Name)
+        await expect(page.getByTestId(manyTransientTagComponentId).first()).not.toContainText(transferE2Name)
+        await expect(page.getByTestId(manyTransientTagComponentId).first()).not.toContainText(transferE3Name)
 
     });
 
@@ -362,11 +366,8 @@ test.describe('Test the collection relations as tag component', () => {
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
-        const manyAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_2vNkEIF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
-
-        const manyDerivedAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_I-mQMIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const derivedCompontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
+        const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationCompostion._id).first();
+        const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAggregationCompostion._id).first();
 
         await expect(compontenLocator).toContainText(transferE1Name)
 
@@ -478,12 +479,10 @@ test.describe('Test the collection relations as tag component', () => {
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
-        const manyAggregationAssociationTagComponentId = '[id="Actor/(esm/_2vWG8IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationAssociationTagComponentId).first();
-        const componteInputLocator = page.locator('.MuiInputBase-root > ' + manyAggregationAssociationTagComponentId).first();
+        const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id).first();
+        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id}"] .MuiInputBase-root > input`).first();
 
-        const manyDerivedAggregationAssociationTagComponentId = '[id="Actor/(esm/_I-WYkIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const derivedCompontenLocator = page.locator(manyDerivedAggregationAssociationTagComponentId).first();
+        const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAggregationAssociation._id).first();
 
         await expect(compontenLocator).toContainText(transferC1Name);
 
@@ -582,10 +581,8 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.waitForTimeout(200);
 
-        const manyAggregationAssociationTagComponentId = '[id="Actor/(esm/_I-DdoIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationAssociationTagComponentId).first();
-        const componteInputLocator = page.locator('.MuiInputBase-root > ' + manyAggregationAssociationTagComponentId).first();
-
+        const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id).first();
+        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id}"] .MuiInputBase-root > input`).first();
 
         await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferE2Name)])
         await page.getByRole('option', { name: transferE2Name }).click();
@@ -661,11 +658,8 @@ test.describe('Test the collection relations as tag component', () => {
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
-        const manyAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_2vB94IF3Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
-
-        const manyDerivedAggregationCompositionTagComponentId = 'div[id="Actor/(esm/_I-e7cIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const derivedCompontenLocator = page.locator(manyAggregationCompositionTagComponentId).first();
+        const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationComposition._id).first();
+        const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAssociationComposition._id).first();
 
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
@@ -755,12 +749,10 @@ test.describe('Test the collection relations as tag component', () => {
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
-        const manyAssociationAssociationTagComponentId = '[id="Actor/(esm/_XlpxEIYXEe-coskv_PjoTA)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAssociationAssociationTagComponentId).first();
-        const componteInputLocator = page.locator('.MuiInputBase-root > ' + manyAssociationAssociationTagComponentId).first();
+        const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationAssociation._id).first();
+        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationAssociation._id}"] .MuiInputBase-root > input`).first();
 
-        const manyDerivedAssociationAssociationTagComponentId = '[id="Actor/(esm/_I-MnkIF5Ee-M3fhNedgt-g)/TabularReferenceFieldRelationDefinedTable"]'
-        const derivedCompontenLocator = page.locator(manyDerivedAssociationAssociationTagComponentId).first();
+        const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAssociationAssociation._id).first();
 
         // await expect(compontenLocator).toContainText(transferB1Name);
 

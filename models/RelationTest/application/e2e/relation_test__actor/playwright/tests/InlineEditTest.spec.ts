@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
+import { InlineEditTransferInlineEditTransfer_Form, InlineEditTransferInlineEditTransfer_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the inline edit feature in aggregation table component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -31,8 +32,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3A8c8ISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -74,8 +74,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BLGcISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -118,8 +117,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BLGcISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -196,8 +194,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3A8c8ISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -273,8 +270,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -324,8 +320,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationAssociationInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationAssociationInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -374,8 +369,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -459,8 +453,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationAssociationInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationAssociationInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -545,8 +538,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -608,8 +600,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_tRJE4ISdEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -670,8 +661,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -731,8 +721,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const manyAggregationCompositionInineEditComponentId = 'div[id="Actor/(esm/_3BEYwISbEe-FwPSSWSnNlQ)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationCompositionInineEditComponentId).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
