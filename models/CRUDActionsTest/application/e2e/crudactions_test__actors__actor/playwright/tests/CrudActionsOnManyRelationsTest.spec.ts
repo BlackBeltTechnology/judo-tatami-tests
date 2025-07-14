@@ -315,7 +315,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByTestId(BoxManyRelationsView.Items_Id).first().getByRole('button', {name: /.*Create/}).click();
+        await page.getByTestId(BoxManyRelationsView.items._id).first().getByRole('button', {name: /.*Create/}).click();
 
         await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.waitForTimeout(200);        
@@ -363,7 +363,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const nameInternal4 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const sizeInternal4 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        const recycledItems = page.getByTestId(BoxManyRelationsView.RecycledItems_Id);
+        const recycledItems = page.getByTestId(BoxManyRelationsView.recycledItems._id);
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
@@ -780,11 +780,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText('small');
 
 
-        await page.getByTestId(ItemInfoItemInfo.ItemInfo_Id).getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', name0, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.getByTestId(ItemInfoItemInfo.ItemInfo_Id).getByRole('button', { name: '󰍝' }).first().click();
+        await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
 

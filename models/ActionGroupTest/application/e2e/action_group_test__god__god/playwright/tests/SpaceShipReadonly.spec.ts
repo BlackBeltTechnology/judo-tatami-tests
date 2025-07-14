@@ -3,7 +3,7 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl, tr } from '@faker-js/faker';
 import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import { Read_Only_Test_Space_Ship_Transfer_Space_Ship_Transfer_Form } from '../helpers/visualElementIds/VisualElementIds';
+import { ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the requiredBy, enabledBy features', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -297,7 +297,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
     });
 
     test('Test min and max range of numeric values', async ({ page }) => {
-     const Space_Ship_Transfer_Form = Read_Only_Test_Space_Ship_Transfer_Space_Ship_Transfer_Form;
+     const Space_Ship_Transfer_Form = ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form;
      const spaceShipName = TEST_DATA_PREFIX + faker.string.alpha(10);
      await page.goto('');
      await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
@@ -319,21 +319,21 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await page.getByLabel('Lenght').click();
      await page.getByLabel('Lenght').fill('4.99');
-     await expect(page.getByTestId(Space_Ship_Transfer_Form.Lenght_Id)).toContainText('The value must be at least (5).');
+     await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value must be at least (5).');
      await page.getByLabel('Lenght').click();
      await page.getByLabel('Lenght').fill('125.51');
-     await expect(page.getByTestId(Space_Ship_Transfer_Form.Lenght_Id)).toContainText('The value cannot exceed (125.5).');
+     await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value cannot exceed (125.5).');
      await page.getByLabel('Lenght').click();
      await page.getByLabel('Lenght').fill('125.5');
 
      await page.getByLabel('Mass').click();
      await page.getByLabel('Mass').fill('-2');
-     await expect(page.getByTestId(Space_Ship_Transfer_Form.Mass_Id)).toContainText('The value must be at least (5).');
+     await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value must be at least (5).');
      await page.getByLabel('Mass').click();
      await page.getByLabel('Mass').fill('25000');
-     await expect(page.getByTestId(Space_Ship_Transfer_Form.Mass_Id)).toContainText('The value cannot exceed (125.5).');
+     await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Create' }).click();
-     await expect(page.getByTestId(Space_Ship_Transfer_Form.Mass_Id)).toContainText('The value cannot exceed (125.5).');
+     await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
      await page.getByLabel('Mass').click();
      await page.getByLabel('Mass').fill('15');
 
