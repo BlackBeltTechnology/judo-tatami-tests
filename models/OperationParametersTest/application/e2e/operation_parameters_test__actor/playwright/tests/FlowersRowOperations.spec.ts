@@ -4,6 +4,7 @@ import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, tr } from '@faker-js/faker';
 import { addFilter, applyFilters, openAddAndApplyFilters } from '../helpers/utils';
 import { createGarden, Flower } from './extraUtils';
+import { GardenInfoView } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -47,13 +48,15 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await expect(page.getByLabel('Address')).toHaveValue(gardenName);
         await expect(page.getByLabel('Id *')).toHaveValue(gardenId);
 
-        const redFlowersTable = page.locator('[id="Actor/(esm/_SyDgwHtTEeusor6jyLynzw)/TabularReferenceFieldRelationDefinedTable"]');
+
+        const redFlowersTable = page.getByTestId(GardenInfoView.redFlowers._id);
         const firstRowOfRedFlowersTable = tableHelper.getRow(redFlowersTable, 1);
         expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'type')).toContainText(tulip);
         expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'colour')).toContainText(red);
 
-        const flowersTable = page.locator('[id="Actor/(esm/_SygzwHtTEeusor6jyLynzw)/TabularReferenceFieldRelationDefinedTable"]');
-        await page.locator('[id="Actor\\/\\(esm\\/_SygzwHtTEeusor6jyLynzw\\)\\/TabularReferenceFieldRelationDefinedTable"] > .MuiDataGrid-root > .MuiDataGrid-main > .MuiDataGrid-virtualScroller > .MuiDataGrid-topContainer > .MuiDataGrid-columnHeaders > .MuiDataGrid-row--borderBottom > div:nth-child(3) > .MuiDataGrid-columnHeaderDraggableContainer > .MuiDataGrid-columnHeaderTitleContainer').click();
+        const flowersTable = page.getByTestId(GardenInfoView.flowers._id);
+        await flowersTable.getByRole('columnheader', { name: GardenInfoView.flowers.type.label}).click();
+
         let firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
         expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type);
         expect(tableHelper.getCell(firstRowOfFlowersTable, 'colour')).toContainText(flower3.colour);

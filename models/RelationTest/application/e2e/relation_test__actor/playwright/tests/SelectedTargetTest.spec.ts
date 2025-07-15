@@ -3,6 +3,7 @@ import { el, faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
+import { TransferObjectATransferObject_View } from '../helpers/visualElementIds/VisualElementIds';
 
 
 interface TransferOptions {
@@ -477,8 +478,7 @@ test.describe('Test selected range items are not selectable in the selector dial
     test('Check no selector list for Many Composition Aggregation', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
        
-        const manyAggregationComposition = 'div[id="Actor/(esm/_Nii7gc7yEe27c5LD4UmIwA)/TabularReferenceFieldRelationDefinedTable"]'
-        const compontenLocator = page.locator(manyAggregationComposition).first();
+        const compontenLocator = page.getByTestId(TransferObjectATransferObject_View.tabBar.manyAggregationComposition._id).first();
 
         await prepareOwner(page, transferA, {});
 

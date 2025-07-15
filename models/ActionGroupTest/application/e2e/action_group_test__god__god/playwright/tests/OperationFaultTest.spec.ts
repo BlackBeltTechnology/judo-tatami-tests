@@ -55,7 +55,7 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByText('Bang').click();
 
-    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('dialog')).toContainText('An error occurred while processing your request.');
     await expect(page.getByRole('listitem')).toContainText('kickBack: Hit it hard');
 
     await page.getByRole('button', { name: 'Close' }).click();
@@ -71,7 +71,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('option', { name: 'StackOverflowInBingBang' }).click();
     await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰉁 Submit' }), /.*createChaosForInstance$/);
 
-    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('dialog')).toContainText('An error occurred while processing your request.');
     await expect(page.getByRole('list')).toContainText('gameOfLifeMessage: Test');
     await expect(page.getByRole('list')).toContainText('godExists: false');
 
@@ -82,7 +82,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('option', { name: 'DivisionByZeroByThorHammer' }).click();
     await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰉁 Submit' }), /.*createChaosForInstance$/);
 
-    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('dialog')).toContainText('An error occurred while processing your request.');
     await expect(page.getByRole('listitem')).toContainText('kickBack: Test');
 
     await page.getByRole('button', { name: 'Close' }).click();
@@ -101,7 +101,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('option', { name: 'StackOverflowInBingBang' }).click();
     await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰔎 Submit' }), /.*createStaticChaos$/);
 
-    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('dialog')).toContainText('An error occurred while processing your request.');
     await expect(page.getByRole('list')).toContainText('gameOfLifeMessage: Test');
     await expect(page.getByRole('list')).toContainText('godExists: false');
 
@@ -112,7 +112,7 @@ test.describe('Operation Input Modal', async () => {
     await page.getByRole('option', { name: 'DivisionByZeroByThorHammer' }).click();
     await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰔎 Submit' }), /.*createStaticChaos$/);
 
-    await expect(page.locator('#fault-dialog-content')).toContainText('An error occurred while processing your request.');
+    await expect(page.getByRole('dialog')).toContainText('An error occurred while processing your request.');
     await expect(page.getByRole('listitem')).toContainText('kickBack: Test');
 
     await page.getByRole('button', { name: 'Close' }).click();
