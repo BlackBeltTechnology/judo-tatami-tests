@@ -12,6 +12,7 @@ import {
     openFilter,
     TEST_DATA_PREFIX
 } from '../helpers/utils';
+import { BoxManyRelationsView, ItemInfoItemInfo } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test CRUD actions on many relations', () => {
     const SIZE_OPTIONS = ['big', 'medium', 'small', 'tiny', 'huge'];
@@ -294,6 +295,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const name0_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
+
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
@@ -313,7 +315,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.locator('[id="Actor\\/\\(esm\\/_wLQJmp6sEeuCNrhfBwojJQ\\)\\/TabularReferenceTableCreateButton"]').click();
+        await page.getByTestId(BoxManyRelationsView.items._id).first().getByRole('button', {name: /.*Create/}).click();
 
         await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.waitForTimeout(200);        
@@ -361,7 +363,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const nameInternal4 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const sizeInternal4 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        const tabularReferenceTable = 'Actor/(esm/_wLQJnJ6sEeuCNrhfBwojJQ)/TabularReferenceFieldRelationDefinedTable';
+        const recycledItems = page.getByTestId(BoxManyRelationsView.recycledItems._id);
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
@@ -417,8 +419,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(nameInternal0);
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(sizeInternal0);
+        await expect(recycledItems.getByRole('grid')).toContainText(nameInternal0);
+        await expect(recycledItems.getByRole('grid')).toContainText(sizeInternal0);
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByLabel('Name', { exact: true }).fill(nameInternal1);
@@ -428,18 +430,18 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(nameInternal1);
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(sizeInternal1);
+        await expect(recycledItems.getByRole('grid')).toContainText(nameInternal1);
+        await expect(recycledItems.getByRole('grid')).toContainText(sizeInternal1);
 
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
+        await recycledItems.getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
+        await recycledItems.getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
         await page.waitForTimeout(500);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/)
         await page.waitForTimeout(500);
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).not.toContainText(nameInternal0);
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).not.toContainText(nameInternal1);
+        await expect(recycledItems.getByRole('grid')).not.toContainText(nameInternal0);
+        await expect(recycledItems.getByRole('grid')).not.toContainText(nameInternal1);
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByLabel('Name', { exact: true }).fill(nameInternal2);
@@ -455,7 +457,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: 'Yes' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).not.toContainText(nameInternal2);
+        await expect(recycledItems.getByRole('grid')).not.toContainText(nameInternal2);
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByLabel('Name', { exact: true }).fill(nameInternal3);
@@ -465,9 +467,9 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(nameInternal3);
+        await expect(recycledItems.getByRole('grid')).toContainText(nameInternal3);
 
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
+        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
@@ -476,7 +478,7 @@ test.describe('Test CRUD actions on many relations', () => {
         // wait for derived table to surely update
         await page.waitForTimeout(300);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).first()).not.toContainText(nameInternal3);
+        await expect(recycledItems.first()).not.toContainText(nameInternal3);
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
@@ -490,14 +492,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
+        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
         await page.getByRole('button', { name: '󰌸 Remove' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).first()).not.toContainText(nameInternal3);
+        await expect(recycledItems.first()).not.toContainText(nameInternal3);
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
@@ -509,19 +511,19 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(nameInternal4);
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).toContainText(sizeInternal4);
+        await expect(recycledItems.getByRole('grid')).toContainText(nameInternal4);
+        await expect(recycledItems.getByRole('grid')).toContainText(sizeInternal4);
 
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰈲 Filter' }).click();
+        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal4, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.locator(`[id="${tabularReferenceTable}"]`).getByRole('button', { name: '󰍝' }).first().click();
+        await recycledItems.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await expect(page.locator(`[id="${tabularReferenceTable}"]`).getByRole('grid')).not.toContainText('Ball');
+        await expect(recycledItems.getByRole('grid')).not.toContainText('Ball');
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('row', { name: `Select row ${nameInternal3} ${sizeInternal3}` }).getByLabel('Select row').check();
@@ -531,7 +533,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[id="${tabularReferenceTable}"]`).getByRole('gridcell', { name: nameInternal3 }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, recycledItems.getByRole('gridcell', { name: nameInternal3 }), /.*get$/);
 
         await page.getByLabel('Name').click();
         await page.getByLabel('Name').press('Alt+ArrowRight');
@@ -778,11 +780,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText('small');
 
 
-        await page.locator('[id="Actor\\/\\(esm\\/_wLQJpp6sEeuCNrhfBwojJQ\\)\\/TransferObjectTableTable"]').getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰈲 Filter' }).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', name0, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.locator('[id="Actor\\/\\(esm\\/_wLQJpp6sEeuCNrhfBwojJQ\\)\\/TransferObjectTableTable"]').getByRole('button', { name: '󰍝' }).first().click();
+        await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
 

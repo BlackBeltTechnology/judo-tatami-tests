@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { BoxSingleRelationsView } from '../helpers/visualElementIds/VisualElementIds';
 
 
 test.describe('Test CRUD actions on single relations', () => {
@@ -132,8 +133,7 @@ test.describe('Test CRUD actions on single relations', () => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const LiningId = 'div[id="Actor/(esm/_wLO7dZ6sEeuCNrhfBwojJQ)/GroupVisualElement"]'
-        const componentLocator = page.locator(LiningId).first();
+        const componentLocator = page.getByTestId(BoxSingleRelationsView.lining.id).first();
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
@@ -192,8 +192,7 @@ test.describe('Test CRUD actions on single relations', () => {
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const lidId = 'div[id="Actor/(esm/_wLO7eJ6sEeuCNrhfBwojJQ)/GroupVisualElement"]'
-        const componentLocator = page.locator(lidId).first();
+        const componentLocator = page.getByTestId(BoxSingleRelationsView.lid.id).first();
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
