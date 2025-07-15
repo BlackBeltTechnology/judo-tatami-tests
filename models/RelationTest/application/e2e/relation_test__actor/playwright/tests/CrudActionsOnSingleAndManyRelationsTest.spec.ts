@@ -121,7 +121,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB, type: 'text' },
         ]);
 
-        await page.locator('button[data-testid="Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType"]').click();
+        await page.getByTestId('Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType').click();
         await page.getByText('Delete').click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);

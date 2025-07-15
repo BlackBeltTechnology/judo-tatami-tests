@@ -1,4 +1,4 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, Page, Locator } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl, tr } from '@faker-js/faker';
@@ -176,10 +176,11 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await expect(page.getByLabel('Name *')).toHaveValue(spaceShipName);
 
      await page.getByRole('button', { name: '󰅀' }).first().click();
-     await expect(page.locator('[data-testid="crew-menu"]' )).toHaveCount(1);
+     await expect(page.getByTestId('crew-menu')).toHaveCount(1);
+
      await page.getByText('Required Crew').click();
      await page.getByRole('button', { name: '󰅀' }).first().click();
-     await expect(page.locator('[data-testid="crew-menu"] div')).toHaveCount(3);
+     await expect(page.getByTestId('crew-menu').locator('div')).toHaveCount(3);
 
 
      await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();

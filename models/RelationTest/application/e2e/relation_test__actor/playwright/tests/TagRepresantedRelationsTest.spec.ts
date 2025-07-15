@@ -480,7 +480,7 @@ test.describe('Test the collection relations as tag component', () => {
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
         const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id).first();
-        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id}"] .MuiInputBase-root > input`).first();
+        const componteInputLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAggregationAssociation._id).first().locator(" .MuiInputBase-root > input").first();
 
         const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAggregationAssociation._id).first();
 
@@ -582,7 +582,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id).first();
-        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id}"] .MuiInputBase-root > input`).first();
+        const componteInputLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyTransient._id).first().locator(" .MuiInputBase-root > input").first();
 
         await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferE2Name)])
         await page.getByRole('option', { name: transferE2Name }).click();
@@ -750,7 +750,7 @@ test.describe('Test the collection relations as tag component', () => {
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
         const compontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationAssociation._id).first();
-        const componteInputLocator = page.locator(`[data-testid="${TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationAssociation._id}"] .MuiInputBase-root > input`).first();
+        const componteInputLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyAssociationAssociation._id).first().locator(" .MuiInputBase-root > input").first();
 
         const derivedCompontenLocator = page.getByTestId(TagContainerTransferTagContainerTransfer_View_Edit.manyDerivedAssociationAssociation._id).first();
 
