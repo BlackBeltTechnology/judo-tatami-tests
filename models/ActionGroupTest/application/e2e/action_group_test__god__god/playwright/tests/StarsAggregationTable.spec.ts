@@ -9,10 +9,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-    const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-    const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
         await apiHelper.gotoWithWait(page);
         await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
@@ -28,6 +24,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     };
 
     test('Aggregation Table {C,U,D}', async ({ page }) => {
+        const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
+
         // Create test galaxy
         await prepareTest(page, GALAXY_NAME_0);
         // Work with galaxy
@@ -136,13 +134,13 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     });
 
     test('Aggregation Compositon Table missing required elements', async ({ page }) => {
+        const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await prepareTest(page, GALAXY_NAME_0);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
         ], false);
-
         await page.waitForTimeout(200);
 
         await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
@@ -179,6 +177,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
     test('Paging Aggregation Table', async ({ page }) => {
         // Create test galaxy
+        const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+
 
         await prepareTest(page, GALAXY_NAME_1);
 
@@ -233,6 +233,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
     test('Sorting on Aggregation Table', async ({ page }) => {
         // Create test galaxy
+        const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await prepareTest(page, GALAXY_NAME_2);
 
