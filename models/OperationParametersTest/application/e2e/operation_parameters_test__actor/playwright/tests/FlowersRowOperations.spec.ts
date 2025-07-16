@@ -90,7 +90,8 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         ]);
 
         await page.getByRole('checkbox', { name: 'Select row' }).nth(0).check();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*GardenInfo\/~get$/);
+        await page.waitForTimeout(200);
 
         expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0);
         expect(tableHelper.getRows(flowersTable)).toHaveCount(3);
