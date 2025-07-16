@@ -28,8 +28,6 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         // Create test galaxy
         await prepareTest(page, GALAXY_NAME_0);
-        // Work with galaxy
-        await navigateToAccess(page, '󰵲 Galaxies');
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
@@ -179,14 +177,9 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         // Create test galaxy
         const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-
         await prepareTest(page, GALAXY_NAME_1);
-
-        // Work with galaxy
-
         const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
 
-        await navigateToAccess(page, '󰵲 Galaxies');
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
         ]);
@@ -234,14 +227,10 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
     test('Sorting on Aggregation Table', async ({ page }) => {
         // Create test galaxy
         const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'];
 
         await prepareTest(page, GALAXY_NAME_2);
 
-        // Work with galaxy
-
-        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
-
-        await navigateToAccess(page, '󰵲 Galaxies');
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
         ]);
