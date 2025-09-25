@@ -21,110 +21,105 @@ jobs:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+    - name: 🛠️ setup Node 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - uses: pnpm/action-setup@v3
+      name: 🛠 Install pnpm
+      with:
+        version: 8
+        run_install: false
 
-      - uses: pnpm/action-setup@v3
-        name: 🛠 Install pnpm
-        with:
-          version: 8
-          run_install: false
+    - name: 🔢 Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@v4
+      name: 🛠 Setup pnpm cache
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
 
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+    - name: ⌛️ Generate project sources
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+    - name: ⌛️ Run setup for ActionGroupTest
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        clean install \
+        -f models/ActionGroupTest/application/e2e
 
-      - name: ⌛️ Run setup for ActionGroupTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/ActionGroupTest/application/e2e
+    - name: 🛠 Install dependencies for ActionGroupTest
+      run: pnpm install
+      working-directory: 
+        ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: 🛠 Install dependencies for ActionGroupTest
-        run: pnpm install
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+    - name: 🛠 Install Playwright Browsers for ActionGroupTest
+      run: pnpm exec playwright install --with-deps
+      working-directory: 
+        ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: 🛠 Install Playwright Browsers for ActionGroupTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
+    - name: ⌛ Run Playwright tests on ActionGroupTest
+      run: pnpm run test
+      working-directory: 
+        ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: ⌛ Run Playwright tests on ActionGroupTest
-        run: pnpm run test
-        working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
-
-      - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
-        uses: actions/upload-artifact@v4.4.0
-        if: failure()
-        with:
-          name: playwright-report-ActionGroupTest-action_group_test__god__god
-          path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
-          retention-days: 10
+    - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
+      uses: actions/upload-artifact@v4.4.0
+      if: failure()
+      with:
+        name: playwright-report-ActionGroupTest-action_group_test__god__god
+        path: 
+          ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
+        retention-days: 10
 
   CRUDActionsTest:
     name: ⌛ Run CRUDActionsTest E2E Test
@@ -134,110 +129,106 @@ jobs:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+    - name: 🛠️ setup Node 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - uses: pnpm/action-setup@v3
+      name: 🛠 Install pnpm
+      with:
+        version: 8
+        run_install: false
 
-      - uses: pnpm/action-setup@v3
-        name: 🛠 Install pnpm
-        with:
-          version: 8
-          run_install: false
+    - name: 🔢 Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@v4
+      name: 🛠 Setup pnpm cache
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
 
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+    - name: ⌛️ Generate project sources
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+    - name: ⌛️ Run setup for CRUDActionsTest
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        clean install \
+        -f models/CRUDActionsTest/application/e2e
 
-      - name: ⌛️ Run setup for CRUDActionsTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/CRUDActionsTest/application/e2e
+    - name: 🛠 Install dependencies for CRUDActionsTest
+      run: pnpm install
+      working-directory: 
+        ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: 🛠 Install dependencies for CRUDActionsTest
-        run: pnpm install
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+    - name: 🛠 Install Playwright Browsers for CRUDActionsTest
+      run: pnpm exec playwright install --with-deps
+      working-directory: 
+        ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: 🛠 Install Playwright Browsers for CRUDActionsTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
+    - name: ⌛ Run Playwright tests on CRUDActionsTest
+      run: pnpm run test
+      working-directory: 
+        ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: ⌛ Run Playwright tests on CRUDActionsTest
-        run: pnpm run test
-        working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
-
-      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
-        uses: actions/upload-artifact@v4.4.0
-        if: failure()
-        with:
-          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
-          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
-          retention-days: 10
+    - name: ⬆️ Upload reports of CRUDActionsTest - 
+        crudactions_test__actors__actor
+      uses: actions/upload-artifact@v4.4.0
+      if: failure()
+      with:
+        name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
+        path: 
+          ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
+        retention-days: 10
 
   OperationParametersTest:
     name: ⌛ Run OperationParametersTest E2E Test
@@ -247,110 +238,107 @@ jobs:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+    - name: 🛠️ setup Node 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - uses: pnpm/action-setup@v3
+      name: 🛠 Install pnpm
+      with:
+        version: 8
+        run_install: false
 
-      - uses: pnpm/action-setup@v3
-        name: 🛠 Install pnpm
-        with:
-          version: 8
-          run_install: false
+    - name: 🔢 Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@v4
+      name: 🛠 Setup pnpm cache
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
 
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+    - name: ⌛️ Generate project sources
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+    - name: ⌛️ Run setup for OperationParametersTest
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        clean install \
+        -f models/OperationParametersTest/application/e2e
 
-      - name: ⌛️ Run setup for OperationParametersTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/OperationParametersTest/application/e2e
+    - name: 🛠 Install dependencies for OperationParametersTest
+      run: pnpm install
+      working-directory: 
+        ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: 🛠 Install dependencies for OperationParametersTest
-        run: pnpm install
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+    - name: 🛠 Install Playwright Browsers for OperationParametersTest
+      run: pnpm exec playwright install --with-deps
+      working-directory: 
+        ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: 🛠 Install Playwright Browsers for OperationParametersTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
+    - name: ⌛ Run Playwright tests on OperationParametersTest
+      run: pnpm run test
+      working-directory: 
+        ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on OperationParametersTest
-        run: pnpm run test
-        working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
-
-      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
-        uses: actions/upload-artifact@v4.4.0
-        if: failure()
-        with:
-          name: playwright-report-OperationParametersTest-operation_parameters_test__actor
-          path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
-          retention-days: 10
+    - name: ⬆️ Upload reports of OperationParametersTest - 
+        operation_parameters_test__actor
+      uses: actions/upload-artifact@v4.4.0
+      if: failure()
+      with:
+        name: 
+          playwright-report-OperationParametersTest-operation_parameters_test__actor
+        path: 
+          ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
+        retention-days: 10
 
   RelationTest:
     name: ⌛ Run RelationTest E2E Test
@@ -360,110 +348,105 @@ jobs:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+    - name: 🛠️ setup Node 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - uses: pnpm/action-setup@v3
+      name: 🛠 Install pnpm
+      with:
+        version: 8
+        run_install: false
 
-      - uses: pnpm/action-setup@v3
-        name: 🛠 Install pnpm
-        with:
-          version: 8
-          run_install: false
+    - name: 🔢 Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@v4
+      name: 🛠 Setup pnpm cache
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
 
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+    - name: ⌛️ Generate project sources
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+    - name: ⌛️ Run setup for RelationTest
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        clean install \
+        -f models/RelationTest/application/e2e
 
-      - name: ⌛️ Run setup for RelationTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/RelationTest/application/e2e
+    - name: 🛠 Install dependencies for RelationTest
+      run: pnpm install
+      working-directory: 
+        ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: 🛠 Install dependencies for RelationTest
-        run: pnpm install
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+    - name: 🛠 Install Playwright Browsers for RelationTest
+      run: pnpm exec playwright install --with-deps
+      working-directory: 
+        ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: 🛠 Install Playwright Browsers for RelationTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
+    - name: ⌛ Run Playwright tests on RelationTest
+      run: pnpm run test
+      working-directory: 
+        ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on RelationTest
-        run: pnpm run test
-        working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
-
-      - name: ⬆️ Upload reports of RelationTest - relation_test__actor
-        uses: actions/upload-artifact@v4.4.0
-        if: failure()
-        with:
-          name: playwright-report-RelationTest-relation_test__actor
-          path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
-          retention-days: 10
+    - name: ⬆️ Upload reports of RelationTest - relation_test__actor
+      uses: actions/upload-artifact@v4.4.0
+      if: failure()
+      with:
+        name: playwright-report-RelationTest-relation_test__actor
+        path: 
+          ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
+        retention-days: 10
 
   DebateTest:
     name: ⌛ Run DebateTest E2E Test
@@ -473,110 +456,105 @@ jobs:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+    - name: 🛠️ setup Node 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - uses: pnpm/action-setup@v3
+      name: 🛠 Install pnpm
+      with:
+        version: 8
+        run_install: false
 
-      - uses: pnpm/action-setup@v3
-        name: 🛠 Install pnpm
-        with:
-          version: 8
-          run_install: false
+    - name: 🔢 Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
-      - name: 🔢 Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@v4
+      name: 🛠 Setup pnpm cache
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
 
-      - uses: actions/cache@v4
-        name: 🛠 Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+    - name: ⌛️ Generate project sources
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
-      - name: ⌛️ Generate project sources
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+    - name: ⌛️ Run setup for DebateTest
+      run: |-
+        ./mvnw -Dstyle.color=always \
+        clean install \
+        -f models/DebateTest/application/e2e
 
-      - name: ⌛️ Run setup for DebateTest
-        run: |-
-          ./mvnw -Dstyle.color=always \
-          clean install \
-          -f models/DebateTest/application/e2e
+    - name: 🛠 Install dependencies for DebateTest
+      run: pnpm install
+      working-directory: 
+        ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: 🛠 Install dependencies for DebateTest
-        run: pnpm install
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+    - name: 🛠 Install Playwright Browsers for DebateTest
+      run: pnpm exec playwright install --with-deps
+      working-directory: 
+        ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: 🛠 Install Playwright Browsers for DebateTest
-        run: pnpm exec playwright install --with-deps
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
+    - name: ⌛ Run Playwright tests on DebateTest
+      run: pnpm run test
+      working-directory: 
+        ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on DebateTest
-        run: pnpm run test
-        working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
-
-      - name: ⬆️ Upload reports of DebateTest - debate_test__actor
-        uses: actions/upload-artifact@v4.4.0
-        if: failure()
-        with:
-          name: playwright-report-DebateTest-debate_test__actor
-          path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
-          retention-days: 10
+    - name: ⬆️ Upload reports of DebateTest - debate_test__actor
+      uses: actions/upload-artifact@v4.4.0
+      if: failure()
+      with:
+        name: playwright-report-DebateTest-debate_test__actor
+        path: 
+          ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
+        retention-days: 10
 
 
   send_message_on_success:
@@ -585,59 +563,62 @@ jobs:
     if: success()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+    - ActionGroupTest
+    - CRUDActionsTest
+    - OperationParametersTest
+    - RelationTest
+    - DebateTest
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 📢 Send a message to discord build channel
-        uses: sarisia/actions-status-discord@v1
-        if: always()
-        with:
-          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "Github action"
-          description: ":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
- 
+    - name: 📢 Send a message to discord build channel
+      uses: sarisia/actions-status-discord@v1
+      if: always()
+      with:
+        webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+        title: Github action
+        description: ':white_check_mark: https://github.com/${{ github.repository
+          }}/actions/runs/${{ github.run_id }}'
   send_message_on_failure:
     name: 📢❌ Discord Build Failure Notifier
     timeout-minutes: 5
     if: failure()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+    - ActionGroupTest
+    - CRUDActionsTest
+    - OperationParametersTest
+    - RelationTest
+    - DebateTest
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 📢 Send a message to discord team general channel
-        uses: tsickert/discord-webhook@v5.3.0
-        if: |-
-          ${{ always() &&
-            (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') }}
-        with:
-          webhook-url: "${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}"
-          username: Playwright E2E test
-          avatar-url: https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
-          embed-title: "Playwright E2E test"
-          embed-url: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          embed-description: ":x: FAILURE [Github Action](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})"
-          embed-image-url: "https://i.giphy.com/KDRv3QggAjyo.gif"
+    - name: 📢 Send a message to discord team general channel
+      uses: tsickert/discord-webhook@v5.3.0
+      if: |-
+        ${{ always() &&
+          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') }}
+      with:
+        webhook-url: ${{ secrets.JUDONG_DISCORD_TEAMGENERAL_WEBHOOK }}
+        username: Playwright E2E test
+        avatar-url: 
+          https://images.credly.com/size/340x340/images/31bfbc2c-4d5d-4219-8387-2c1c3f2f5d8e/End-to-End_Testing__1_.png
+        embed-title: Playwright E2E test
+        embed-url: https://github.com/${{ github.repository }}/actions/runs/${{ 
+          github.run_id }}
+        embed-description: ':x: FAILURE [Github Action](https://github.com/${{ github.repository
+          }}/actions/runs/${{ github.run_id }})'
+        embed-image-url: https://i.giphy.com/KDRv3QggAjyo.gif
 
 
   createTatamiLogs:
@@ -646,67 +627,68 @@ jobs:
     if: failure()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+    - ActionGroupTest
+    - CRUDActionsTest
+    - OperationParametersTest
+    - RelationTest
+    - DebateTest
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
 
-      - name: Copy log script to remote
-        uses: garygrossgarten/github-action-scp@release
-        with:
-          local: "${{ github.workspace }}/.github/workflows/karaf-logs.sh"
-          remote: "/opt/judo/karaf-logs.sh"
-          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-          privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+    - name: Copy log script to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: ${{ github.workspace }}/.github/workflows/karaf-logs.sh
+        remote: /opt/judo/karaf-logs.sh
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
 
-      - name: chmod log script
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
-          port: 22
-          script: sudo chmod ugo+rx /opt/judo/karaf-logs.sh
+    - name: chmod log script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/karaf-logs.sh
 
-      - name: 🔢 Create log name
-        id: log_name
-        run: |-
-          echo "log_name=tatami-tests.$(date +%Y%m%d_%H%M%S)" >> $GITHUB_OUTPUT
+    - name: 🔢 Create log name
+      id: log_name
+      run: |-
+        echo "log_name=tatami-tests.$(date +%Y%m%d_%H%M%S)" >> $GITHUB_OUTPUT
 
-      - name: executing remote ssh commands using password
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
-          port: 22
-          script: sudo /opt/judo/karaf-logs.sh tatami-tests tmp/log/karaf ${{ steps.log_name.outputs.log_name }}
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/karaf-logs.sh tatami-tests tmp/log/karaf ${{ 
+          steps.log_name.outputs.log_name }}
 
-      - name: 🔢 Make directory
-        shell: bash
-        run: |
-          mkdir -p ./log/karaf/
+    - name: 🔢 Make directory
+      shell: bash
+      run: |
+        mkdir -p ./log/karaf/
 
-      - name: Download log file via SSH
-        uses: nicklasfrahm/scp-action@main
-        with:
-          direction: download
-          host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
-          username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
-          key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
-          insecure_ignore_fingerprint: true
-          source: tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
-          target: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
+    - name: Download log file via SSH
+      uses: nicklasfrahm/scp-action@main
+      with:
+        direction: download
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        insecure_ignore_fingerprint: true
+        source: tmp/log/karaf/${{ steps.log_name.outputs.log_name }}.log
+        target: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
 
-      - name: ⬆️ Upload karaf log
-        uses: actions/upload-artifact@v4.4.0
-        if: always()
-        with:
-          name: ${{ steps.log_name.outputs.log_name }}_karaf_log
-          path: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
-          retention-days: 10
+    - name: ⬆️ Upload karaf log
+      uses: actions/upload-artifact@v4.4.0
+      if: always()
+      with:
+        name: ${{ steps.log_name.outputs.log_name }}_karaf_log
+        path: ./log/karaf/${{ steps.log_name.outputs.log_name }}.log
+        retention-days: 10

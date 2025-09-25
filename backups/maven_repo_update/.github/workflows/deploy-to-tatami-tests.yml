@@ -1,0 +1,125 @@
+name: Deploy to tatami-tests.judo.technology
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy'
+        required: true
+      runTest:
+        description: 'Run Playwright E2E Test (yes/no)'
+        required: true
+        default: 'no'
+
+jobs:
+  deployTatamiTests:
+    runs-on: judong
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2
+
+    - name: Copy shell config to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: "${{ github.workspace }}/.github/workflows/update-image.sh"
+        remote: "/opt/judo/update-image.sh"
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+
+    - name: Copy keycloak starter script to remote
+      uses: garygrossgarten/github-action-scp@release
+      with:
+        local: "${{ github.workspace }}/.github/workflows/start-keycloak.sh"
+        remote: "/opt/judo/start-keycloak.sh"
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        privateKey: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+    - run: |
+        echo "Version to deploy: ${{ github.event.inputs.version }}"
+
+    - name: chmod update script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/update-image.sh
+
+    - name: chmod keycloak starter script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo chmod ugo+rx /opt/judo/start-keycloak.sh
+
+    - name: executing keycloak starter script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/start-keycloak.sh
+
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.TATAMI_TESTS_SSH_HOST }}
+        username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
+        key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
+        port: 22
+        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.SHOWCASE_NEXUS_USER }} ${{ secrets.SHOWCASE_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }} ${{ secrets.JUDO_TEST_APM_SECRET_TOKEN }}
+
+    ## Wait for a healthy state
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest  == 'yes'  &&
+        job.status == 'success' }}
+      with:
+        python-version: 3.11.2
+
+    - name: Install dependencies
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest == 'yes'  &&
+        job.status == 'success' }}
+      run: pip3 install pyyaml
+
+    - name: Check python
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest == 'yes'  &&
+        job.status == 'success' }}
+      run: python3 --version
+
+    - name: Check tatami test health
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest == 'yes'  &&
+        job.status == 'success' }}
+      run: python3 ./tatami-health-check.py
+
+    - name: Install the gh cli
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest == 'yes'  &&
+        job.status == 'success' }}
+      uses: ksivamuthu/actions-setup-gh-cli@v2
+      with:
+        version: 2.24.3
+
+    - name: Call Playwright 2E2 test workflow
+      if: |-
+        ${{ always() &&
+        github.event.inputs.runTest == 'yes'  &&
+        job.status == 'success' }}
+      run: |
+        gh workflow run 'Playwright E2E Tests'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
