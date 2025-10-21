@@ -1,0 +1,35 @@
+
+[1;32mUsing java version 21.0.4-zulu in this shell.[0m
+
+[1;32mUsing maven version 3.9.2 in this shell.[0m
+
+[1;32mUsing mvnd version 1.0-m6-m40 in this shell.[0m
+======================================
+Starting Karaf Distribution Build
+======================================
+
+Version from POM: 1.0.0-SNAPSHOT
+Base version: 1.0.0
+Building version: 1.0.0.20251021_013206_8eb8c375d_develop
+Building with version: 1.0.0.20251021_013206_8eb8c375d_develop
+
+Stopping mvnd daemon...
+Oct 21, 2025 1:32:06 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARN org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+
+======================================
+Building model: ActionGroupTest
+======================================
+Step 1/2: Generating ActionGroupTest project source codes...
+[[1;34mINFO[m] Error stacktraces are turned on.
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest[0;1m >-----------[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest 1.0.0.20251021_013206_8eb8c375d_develop[m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjudo-esm-generator-maven-plugin:1.2.0.20251018_152650_8540198a_develop:generate[m [1m(generate-application)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;33mWARNING[m] File is missing:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/judo-version.properties
+[[1;33mWARNING[m] File is missing:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/generator-parameter.properties
+[[1;33mWARNING[m] Yaml file not defined: file:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/generator-overrides/fullstack-project.yaml

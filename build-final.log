@@ -1,0 +1,182 @@
+
+[1;32mUsing java version 21.0.4-zulu in this shell.[0m
+
+[1;32mUsing maven version 3.9.2 in this shell.[0m
+
+[1;32mUsing mvnd version 1.0-m6-m40 in this shell.[0m
+======================================
+Karaf Distribution Build (Final)
+======================================
+
+Version from POM: 1.0.0-SNAPSHOT
+Base version: 1.0.0
+Building version: 1.0.0.20251021_011303_8eb8c375d_develop
+Building with version: 1.0.0.20251021_011303_8eb8c375d_develop
+
+Stopping mvnd daemon...
+Oct 21, 2025 1:13:03 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARN org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+
+======================================
+Setting up Node.js/pnpm
+======================================
+
+Pre-installing Node.js and pnpm to shared directory...
+This prevents parallel installation conflicts.
+
+✓ Node.js v22.11.0 installed successfully
+✓ pnpm installed to .nodejs
+
+======================================
+Building model: ActionGroupTest
+======================================
+Step 1/2: Generating ActionGroupTest project source codes (parallel)...
+[[1;34mINFO[m] Error stacktraces are turned on.
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Using the MultiThreadedBuilder implementation with a thread count of 4
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest[0;1m >-----------[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest 1.0.0.20251021_011303_8eb8c375d_develop[m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjudo-esm-generator-maven-plugin:1.2.0.20251018_152650_8540198a_develop:generate[m [1m(generate-application)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;33mWARNING[m] File is missing:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/judo-version.properties
+[[1;33mWARNING[m] File is missing:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/generator-parameter.properties
+[[1;33mWARNING[m] Yaml file not defined: file:/Users/robson/Project/judo-ng/runtime/judo-tatami-tests/generator-overrides/fullstack-project.yaml
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mflatten-maven-plugin:1.5.0:flatten[m [1m(flatten)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;34mINFO[m] Generating flattened POM of project hu.blackbelt.judo.tatami.itests:actiongrouptest:pom:1.0.0.20251021_011303_8eb8c375d_develop...
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  3.952 s (Wall Clock)
+[[1;34mINFO[m] Finished at: 2025-10-21T01:13:15+02:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+
+Step 2/2: Building and installing ActionGroupTest (parallel - Node.js already installed)...
+[[1;34mINFO[m] Error stacktraces are turned on.
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1mReactor Build Order:[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] ActionGroupTest                                                    [pom]
+[[1;34mINFO[m] ActionGroupTest application                                        [pom]
+[[1;34mINFO[m] ActionGroupTest transformed models                              [bundle]
+[[1;34mINFO[m] ActionGroupTest schema migration                                [bundle]
+[[1;34mINFO[m] ActionGroupTest SDK                                             [bundle]
+[[1;34mINFO[m] ActionGroupTest SDK Internal                                    [bundle]
+[[1;34mINFO[m] ActionGroupTest custom operations                               [bundle]
+[[1;34mINFO[m] ActionGroupTest interceptors                                    [bundle]
+[[1;34mINFO[m] ActionGroupTest Jakarta RESTful Web Services                    [bundle]
+[[1;34mINFO[m] ActionGroupTest custom operations                               [bundle]
+[[1;34mINFO[m] ActionGroupTest frontend react reactor                             [pom]
+[[1;34mINFO[m] ActionGroupTest - frontend react model                             [pom]
+[[1;34mINFO[m] ActionGroupTest - God frontend react                            [bundle]
+[[1;34mINFO[m] ActionGroupTest e2e tests                                          [pom]
+[[1;34mINFO[m] ActionGroupTest - E2E Model                                        [pom]
+[[1;34mINFO[m] ActionGroupTest e2e tests - God                                    [pom]
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Using the MultiThreadedBuilder implementation with a thread count of 4
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest[0;1m >-----------[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest 1.0.0.20251021_011303_8eb8c375d_develop  [1/16][m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mflatten-maven-plugin:1.5.0:flatten[m [1m(flatten)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;34mINFO[m] Generating flattened POM of project hu.blackbelt.judo.tatami.itests:actiongrouptest:pom:1.0.0.20251021_011303_8eb8c375d_develop...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mbuild-helper-maven-plugin:3.2.0:attach-artifact[m [1m(attach-checksum-artifacts)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mchecksum-maven-plugin:1.10:artifacts[m [1m(default)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;34mINFO[m] artifacts-checksums.xml - MD5 : bad2b5a244aecc40194b7b79900e2302
+[[1;34mINFO[m] artifacts-checksums.xml - SHA-1 : c80eeceb2df5d7f0763478056ea82b03f8dfebb1
+[[1;34mINFO[m] artifacts-checksums.csv - MD5 : 90cbf625d7cf50dd1abbb35342fdcac7
+[[1;34mINFO[m] artifacts-checksums.csv - SHA-1 : 65b061d1dde7f2edfa9906e089d53279b78043eb
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:3.1.1:install[m [1m(default-install)[m @ [36mactiongrouptest[0;1m ---[m
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/.flattened-pom.xml to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-1.0.0.20251021_011303_8eb8c375d_develop.pom
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/target/artifacts-checksums.csv to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-1.0.0.20251021_011303_8eb8c375d_develop-checksum.csv
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/target/artifacts-checksums.xml to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-1.0.0.20251021_011303_8eb8c375d_develop-checksum.xml
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest-application[0;1m >-----[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest application 1.0.0.20251021_011303_8eb8c375d_develop [2/16][m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mflatten-maven-plugin:1.3.0:flatten[m [1m(flatten)[m @ [36mactiongrouptest-application[0;1m ---[m
+[[1;34mINFO[m] Generating flattened POM of project hu.blackbelt.judo.tatami.itests:actiongrouptest-application:pom:1.0.0.20251021_011303_8eb8c375d_develop...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mbuild-helper-maven-plugin:3.2.0:attach-artifact[m [1m(attach-artifacts)[m @ [36mactiongrouptest-application[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mbuild-helper-maven-plugin:3.2.0:attach-artifact[m [1m(attach-checksum-artifacts)[m @ [36mactiongrouptest-application[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mchecksum-maven-plugin:1.10:artifacts[m [1m(default)[m @ [36mactiongrouptest-application[0;1m ---[m
+[[1;34mINFO[m] artifacts-checksums.xml - MD5 : 7916deceaba7fd51f4822abadfcd29c1
+[[1;34mINFO[m] artifacts-checksums.xml - SHA-1 : 0ba5e16cb5ec7768f4ac6bf5ab9c978c765caa00
+[[1;34mINFO[m] artifacts-checksums.csv - MD5 : d5b7585d603e5dde8640be53d639a3bd
+[[1;34mINFO[m] artifacts-checksums.csv - SHA-1 : cd482053de212244d04b580bfbfa576515b7a85a
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:3.1.1:install[m [1m(default-install)[m @ [36mactiongrouptest-application[0;1m ---[m
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/.flattened-pom.xml to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest-application/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-application-1.0.0.20251021_011303_8eb8c375d_develop.pom
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/target/artifacts-checksums.csv to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest-application/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-application-1.0.0.20251021_011303_8eb8c375d_develop-checksum.csv
+[[1;34mINFO[m] Installing /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/target/artifacts-checksums.xml to /Users/robson/.m2/repository/hu/blackbelt/judo/tatami/itests/actiongrouptest-application/1.0.0.20251021_011303_8eb8c375d_develop/actiongrouptest-application-1.0.0.20251021_011303_8eb8c375d_develop-checksum.xml
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest-application-model[0;1m >--[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1mBuilding ActionGroupTest transformed models 1.0.0.20251021_011303_8eb8c375d_develop [3/16][m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest-application-web-root[0;1m >--[m
+[[1;34mINFO[m] [1m-------------------------------[ bundle ]-------------------------------[m
+[[1;34mINFO[m] [1m--< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest-application-e2e[0;1m >---[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest custom operations 1.0.0.20251021_011303_8eb8c375d_develop [4/16][m
+[[1;34mINFO[m] [1m--< [0;36mhu.blackbelt.judo.tatami.itests:actiongrouptest-application-frontend-react[0;1m >--[m
+[[1;34mINFO[m] [1m-------------------------------[ bundle ]-------------------------------[m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest e2e tests 1.0.0.20251021_011303_8eb8c375d_develop [5/16][m
+[[1;34mINFO[m] [1mBuilding ActionGroupTest frontend react reactor 1.0.0.20251021_011303_8eb8c375d_develop [6/16][m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;33mWARNING[m] *****************************************************************
+[[1;33mWARNING[m] * Your build is requesting parallel execution, but project      *
+[[1;33mWARNING[m] * contains the following plugin(s) that have goals not marked   *
+[[1;33mWARNING[m] * as @threadSafe to support parallel building.                  *
+[[1;33mWARNING[m] * While this /may/ work fine, please look for plugin updates    *
+[[1;33mWARNING[m] * and/or request plugins be made thread-safe.                   *
+[[1;33mWARNING[m] * If reporting an issue, report it against the plugin in        *
+[[1;33mWARNING[m] * question, not against maven-core                              *
+[[1;33mWARNING[m] *****************************************************************
+[[1;33mWARNING[m] The following plugins are not marked @threadSafe in ActionGroupTest transformed models:
+[[1;33mWARNING[m] hu.blackbelt.judo.tatami:judo-tatami-workflow-maven-plugin:1.1.0.20251018_154557_24a41f03_develop
+[[1;33mWARNING[m] Enable debug to see more precisely which goals are not marked @threadSafe.
+[[1;33mWARNING[m] *****************************************************************
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjudo-tatami-workflow-maven-plugin:1.1.0.20251018_154557_24a41f03_develop:default-workflow[m [1m(transform-esm-file)[m @ [36mactiongrouptest-application-model[0;1m ---[m
+[[1;33mWARNING[m] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[[1;34mINFO[m] Copying 8 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mflatten-maven-plugin:1.3.0:flatten[m [1m(flatten)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mfrontend-maven-plugin:1.12.1:install-node-and-pnpm[m [1m(install node and pnpm)[m @ [36mactiongrouptest-application-e2e[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mfrontend-maven-plugin:1.12.1:install-node-and-pnpm[m [1m(install node and pnpm)[m @ [36mactiongrouptest-application-frontend-react[0;1m ---[m
+[[1;34mINFO[m] Generating flattened POM of project hu.blackbelt.judo.tatami.itests:actiongrouptest-application-web-root:bundle:1.0.0.20251021_011303_8eb8c375d_develop...
+[[1;34mINFO[m] Node v22.11.0 is already installed.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:compile[m [1m(default-compile)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;34mINFO[m] Node v22.11.0 was installed, but we need version v18.16.0
+[[1;34mINFO[m] Installing node version v18.16.0
+[[1;34mINFO[m] Unpacking /Users/robson/.m2/repository/com/github/eirslett/node/18.16.0/node-18.16.0-darwin-x64.tar.gz into /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/.nodejs/node/tmp
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;33mWARNING[m] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[[1;34mINFO[m] skip non existing resourceDirectory /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/models/ActionGroupTest/application/web-root/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:testCompile[m [1m(default-testCompile)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.1:test[m [1m(default-test)[m @ [36mactiongrouptest-application-web-root[0;1m ---[m
+[[1;34mINFO[m] Copying node binary from /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/.nodejs/node/tmp/node-v18.16.0-darwin-x64/bin/node to /Users/robson/Project/judo-ng/runtime/judo-tatami-tests/.nodejs/node/node
