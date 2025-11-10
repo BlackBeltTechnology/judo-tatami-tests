@@ -15,13 +15,18 @@ package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest._
  * 
  * 
  * Usage:
- *  1. Rename this file from CreateChaosForInstanceCustomImplementation.java.default to CreateChaosForInstanceCustomImplementation.java
- *  2. Implement method
- *  3. To ignore the generation of CreateChaosForInstanceCustomImplementation.java.default file, put it to .generator-ignore file
- *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ *  1. Rename this file from CreateChaosForInstanceCustomImplementation.java.default to CreateChaosForInstanceCustomImplementation.java.
+ *  2. Implement the required method(s) in this class.
+ *  3. To prevent regeneration of the CreateChaosForInstanceCustomImplementation.java.default file, add its name/path to the .generator-ignore file.
+ *  4. To inject a DAO, use the @org.osgi.service.component.annotations.Reference annotation.
  */
 @org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.planet.CreateChaosForInstance.class)
 public class CreateChaosForInstanceCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest._default_transferobjecttypes.planet.CreateChaosForInstance {
+
+    // @Slf4j annotation might not be supported so a logger is explicitly prepared here
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateChaosForInstanceCustomImplementation.class);
+
+    // @org.osgi.service.component.annotations.Reference Dao dao; // Replace 'Dao' and 'dao' with actual DAO type and name
 
     @Override
     public hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.entropy.Entropy apply(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest._default_transferobjecttypes.planet.Planet _this, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.magicwand.MagicWand input) throws hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.stackoverflowinbigbang.StackOverflowInBigBangException, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.divisionbyzerobythorhammer.DivisionByZeroByThorHammerException {
