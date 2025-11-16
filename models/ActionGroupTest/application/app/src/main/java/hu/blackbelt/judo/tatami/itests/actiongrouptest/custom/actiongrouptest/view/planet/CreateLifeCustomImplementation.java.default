@@ -17,13 +17,18 @@ package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest.v
  * this.habitable = true;
  * 
  * Usage:
- *  1. Rename this file from CreateLifeCustomImplementation.java.default to CreateLifeCustomImplementation.java
- *  2. Implement method
- *  3. To ignore the generation of CreateLifeCustomImplementation.java.default file, put it to .generator-ignore file
- *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ *  1. Rename this file from CreateLifeCustomImplementation.java.default to CreateLifeCustomImplementation.java.
+ *  2. Implement the required method(s) in this class.
+ *  3. To prevent regeneration of the CreateLifeCustomImplementation.java.default file, add its name/path to the .generator-ignore file.
+ *  4. To inject a DAO, use the @org.osgi.service.component.annotations.Reference annotation.
  */
 @org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.CreateLife.class)
 public class CreateLifeCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.planet.CreateLife {
+
+    // @Slf4j annotation might not be supported so a logger is explicitly prepared here
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateLifeCustomImplementation.class);
+
+    // @org.osgi.service.component.annotations.Reference Dao dao; // Replace 'Dao' and 'dao' with actual DAO type and name
 
     @Override
     public void accept(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.planet.Planet _this)  {
