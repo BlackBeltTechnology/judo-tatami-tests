@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Project: judo-tatami-tests — integration test suite and showcase for the JUDO low-code platform.
+
+  Tech stack:
+    Backend: Java 21, Maven 3.9, EMF/Ecore, Epsilon, Handlebars, Apache Karaf 4.4, Lombok
+    Frontend: React (generated), TypeScript
+    E2E Testing: Playwright
+    Auth: Keycloak 23.0
+    Database: HSQLDB (default), PostgreSQL
+    Containerization: Docker
+    Build: Maven Daemon (mvnd), SDKMAN
+
+  Architecture:
+    - ESM models define entities, transfer objects, actors, operations, and relations
+    - Code generation pipeline: test-models.yaml -> Handlebars templates -> Maven project scaffolding
+    - Application generation: ESM -> PSM -> RDBMS -> SDK -> UI (via judo-tatami workflow plugin)
+    - Each test model generates a full-stack application (backend + React frontend)
+    - E2E tests validate generated UI behavior using Playwright
+
+  Conventions:
+    - Actor paths: FQN lowercased with :: replaced by __ (e.g., ActionGroupTest::God::God -> action_group_test__god__god)
+    - Custom code survives regeneration via .generator-ignore files
+    - Test data uses faker with TEST_DATA_PREFIX for isolation
+    - Tests filter tables to scope test data before CRUD assertions
+
+  Domain:
+    - 9 test models, each exercising different JUDO platform capabilities
+    - Models: ActionGroupTest, ApplicationSelectionTest, CardsAndLabelsTest, CRUDActionsTest,
+      OperationParametersTest, SimpleOrderManagement, RelationTest, DebateTest, Sandbox
+    - 5 models have Playwright E2E test suites (30 spec files total)
+
+rules:
+  proposal:
+    - Reference the relevant spec(s) when proposing changes
+    - Include test coverage impact analysis
+  tasks:
+    - Each task should map to a testable behavior
+    - Reference specific spec files when tasks involve E2E changes
