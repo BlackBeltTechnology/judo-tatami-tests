@@ -1,0 +1,53 @@
+# JUDO Tatami Tests
+
+> Integration test showreel for the JUDO low-code platform — executes small domain models that demonstrate and test platform capabilities through a generative build system.
+
+Key facts:
+- Java 21 on Apache Karaf 4.4.7 (OSGi runtime)
+- Maven 3.9.2 multi-module project with mvnd for parallel builds
+- Highly generative: POMs, CI workflows, Karaf features, and scripts are produced from Handlebars templates and `test-models.yaml`
+- 8 test domain models covering CRUD, relations, actions, recursive structures, and more
+- Full-stack deployment: Java/OSGi backend + React frontend + Keycloak authentication
+- Playwright-based end-to-end testing infrastructure
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, build instructions, and test model descriptions
+- [AGENTS.md](AGENTS.md): Developer guide with build commands, module descriptions, and coding conventions
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribution guidelines and environment setup
+- [PlaywrightTests.md](PlaywrightTests.md): End-to-end test catalog
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD workflow orchestration and branching strategy
+- [generator-maven-plugin/README.md](generator-maven-plugin/README.md): Generator plugin configuration and template override mechanism
+
+## Modules — Generator
+
+- [generator-engine/pom.xml](generator-engine/pom.xml): Java + Epsilon code generation orchestrator that reads YAML model descriptors and drives template execution
+- [generator-template/pom.xml](generator-template/pom.xml): Handlebars templates and YAML template registry for generating project configuration
+- [generator-maven-plugin/pom.xml](generator-maven-plugin/pom.xml): Maven plugin exposing `generate` and `checksum` goals for the code generator
+- [generator-overrides/pom.xml](generator-overrides/pom.xml): Custom template overrides layered on top of base templates
+
+## Modules — Test Models
+
+- [models/ActionGroupTest/pom.xml](models/ActionGroupTest/pom.xml): Tests button action grouping with Playwright E2E tests
+- [models/ApplicationSelectionTest/pom.xml](models/ApplicationSelectionTest/pom.xml): Tests multi-application selector with multiple realms and anonymous actors
+- [models/CardsAndLabelsTest/pom.xml](models/CardsAndLabelsTest/pom.xml): Tests card layouts and label rendering
+- [models/CRUDActionsTest/pom.xml](models/CRUDActionsTest/pom.xml): Tests all CRUD operation types with collection and single dashboard actors
+- [models/DebateTest/pom.xml](models/DebateTest/pom.xml): Tests recursive tree structures with Playwright E2E tests
+- [models/OperationParametersTest/pom.xml](models/OperationParametersTest/pom.xml): Tests input/output operation parameters with Playwright E2E tests
+- [models/RelationTest/pom.xml](models/RelationTest/pom.xml): Tests all relation type combinations with Playwright E2E tests
+- [models/SimpleOrderManagement/pom.xml](models/SimpleOrderManagement/pom.xml): Tests registration and order management flow with customer and registration actors
+
+## Modules — Distribution
+
+- [karaf-features/pom.xml](karaf-features/pom.xml): Aggregated Apache Karaf OSGi feature definitions for all test models
+- [karaf-offline/pom.xml](karaf-offline/pom.xml): Offline Karaf distribution assembly for reproducible deployments
+- [docker/pom.xml](docker/pom.xml): Docker image assembly for the Karaf runtime
+
+## Optional
+
+- [test-models.yaml](test-models.yaml): Source of truth defining all test models, actors, and feature flags
+- [.github/workflows/build.yml](.github/workflows/build.yml): Main CI/CD pipeline (generated from template)
+- [.github/workflows/playwright-e2e.yml](.github/workflows/playwright-e2e.yml): Playwright E2E test pipeline (generated from template)
+- [LICENSE.txt](LICENSE.txt): Eclipse Public License 2.0 license text
+- [pom.xml](pom.xml): Root POM with CI-friendly versioning and all JUDO dependency versions
