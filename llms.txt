@@ -25,7 +25,7 @@ Key facts:
 - [generator-engine/pom.xml](generator-engine/pom.xml): Java + Epsilon code generation orchestrator that reads YAML model descriptors and drives template execution
 - [generator-template/pom.xml](generator-template/pom.xml): Handlebars templates and YAML template registry for generating project configuration
 - [generator-maven-plugin/pom.xml](generator-maven-plugin/pom.xml): Maven plugin exposing `generate` and `checksum` goals for the code generator
-- [generator-overrides/pom.xml](generator-overrides/pom.xml): Custom template overrides layered on top of base templates
+- [generator-overrides/](generator-overrides/): Custom template overrides (Handlebars fragments) layered on top of base templates
 
 ## Modules — Test Models
 
@@ -46,11 +46,11 @@ Key facts:
 
 ## Depends on
 
-- [judo-meta-esm](../../models/judo-meta-esm): models/judo-meta-esm
-- [judo-generator-commons](../judo-generator-commons): runtime/judo-generator-commons
-- [judo-platform](../judo-platform): runtime/judo-platform
-- [judo-tatami](../judo-tatami): runtime/judo-tatami
-- [epsilon-runtime](../../tools/epsilon-runtime): tools/epsilon-runtime
+- [judo-meta-esm](../../models/judo-meta-esm): ESM metamodel — business entities, operations, access points, and UI structures
+- [judo-generator-commons](../judo-generator-commons): Handlebars template-based code generation framework
+- [judo-platform](../judo-platform): Model-driven OSGi runtime platform with REST APIs and Karaf deployment
+- [judo-tatami](../judo-tatami): Model transformation pipeline — ESM/PSM to deployable application artifacts
+- [epsilon-runtime](../../tools/epsilon-runtime): Eclipse Epsilon runtime for Maven and OSGi environments
 
 ## Optional
 
