@@ -1,0 +1,180 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest.view.galaxy;
+
+/**
+ * 
+ * 
+ * var ActionGroupTest::Galaxy mWay = new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Milky Way", constellation = "Sagittarius (centre)", originOfName = "The appearance from Earth of the galaxy—a band of light", magnitude = -6.5)
+ * 
+ * var ActionGroupTest::Star sun = new ActionGroupTest::Star(name = "Sun")
+ * var ActionGroupTest::Planet mercury = new ActionGroupTest::Planet(name = "Mercury", peaceful = true)
+ * var ActionGroupTest::Planet venus = new ActionGroupTest::Planet(name = "Venus", peaceful = true)
+ * var ActionGroupTest::Planet earth = new ActionGroupTest::Planet(name = "Earth", peaceful = true, habitable = true)
+ * var ActionGroupTest::Planet mars = new ActionGroupTest::Planet(name = "Mars", peaceful = true)
+ * var ActionGroupTest::Planet jupiter = new ActionGroupTest::Planet(name = "Jupiter", peaceful = true)
+ * var ActionGroupTest::Planet saturn = new ActionGroupTest::Planet(name = "Saturn", peaceful = true)
+ * var ActionGroupTest::Planet uranus = new ActionGroupTest::Planet(name = "Uranus", peaceful = true)
+ * var ActionGroupTest::Planet neptune = new ActionGroupTest::Planet(name = "Neptune", peaceful = true)
+ * sun.planets += mercury
+ * sun.planets += venus
+ * sun.planets += earth
+ * sun.planets += mars
+ * sun.planets += jupiter
+ * sun.planets += saturn
+ * sun.planets += uranus
+ * sun.planets += neptune
+ * 
+ * mWay.stars += sun
+ * 
+ * var ActionGroupTest::Matter dark = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#dark, mass = 5678.0 [kg]);
+ * var ActionGroupTest::Matter stellar = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#interstellarMedium, mass = 123.0 [kg]);
+ * var ActionGroupTest::Matter galactic = new ActionGroupTest::Matter(type = ActionGroupTest::types::MatterType#intergalacticDust, mass = 85.0 [kg]);
+ * 
+ * mWay.matter += dark;
+ * mWay.matter += stellar;
+ * mWay.matter += galactic;
+ * 
+ * var ActionGroupTest::Creature adam = new ActionGroupTest::Creature(name = "Adam", id = 1, planet = earth, rewarded = 0, punished = 0, signs = 0);
+ * var ActionGroupTest::Creature eve = new ActionGroupTest::Creature(name = "Eve", id = 2, planet = earth, rewarded = 0, punished = 0, signs = 0);
+ * var ActionGroupTest::Creature snake = new ActionGroupTest::Creature(name = "Snake", id = 3, planet = earth, rewarded = 0, punished = 0, signs = 0);
+ * 
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Andromeda Galaxy", constellation = "Andromeda", originOfName = "Andromeda, which is shortened from Andromeda Galaxy, gets its name from the area of the sky in which it appears, the constellation of Andromeda.", magnitude = 3.4)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Antennae Galaxies", constellation = "Corvus", originOfName = "Looks are similar to an insect's antennae.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Backward Galaxy", constellation = "Centaurus", originOfName = "It appears to rotate backwards, as the tips of the spiral arms point in the direction of rotation.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Black Eye Galaxy", constellation = "Coma Berenices", originOfName = "It has a spectacular dark band of absorbing dust in front of the galaxy's bright nucleus, giving rise to its nicknames of the Black Eye or Evil Eye galaxy.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Bode's Galaxy", constellation = "Ursa Major", originOfName = "Named for Johann Elert Bode who discovered this galaxy in 1774.", magnitude = 6.94)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Butterfly Galaxies", constellation = "Virgo", originOfName = "Looks are similar to a butterfly.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Cartwheel Galaxy", constellation = "Sculptor", originOfName = "Its visual appearance is similar to that of a spoked cartwheel.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Cigar Galaxy", constellation = "Ursa Major", originOfName = "Appears similar in shape to a cigar.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Circinus Galaxy", constellation = "Circinus", originOfName = "Named after the constellation it is located in (Circinus).")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Coma Pinwheel Galaxy", constellation = "Coma Benerices", originOfName = "Named after its resemblance to the Pinwheel Galaxy and its location in the Coma Benerices constellation.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Comet Galaxy", constellation = "Sculptor", originOfName = "This galaxy is named after its unusual appearance, looking like a comet.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Cosmos Redshift 7", constellation = "Sextans", originOfName = "The name of this galaxy is based on a Redshift (z) measurement of nearly 7 (actually, z = 6.604).[3]")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Eye of Sauron", constellation = "Canes Venatici", originOfName = "Due to its resemblance to the Eye of Sauron from The Lord of the Rings.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Fireworks Galaxy", constellation = "Cygnus and Cepheus", originOfName = "Due to its bright and spotty appearance")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Hockey Stick Galaxies", constellation = "Canes Venatici", originOfName = "Its elongated and curved appearance resembles a hockey stick.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Hoag's Object", constellation = "Serpens Caput", originOfName = "This is named after Art Hoag, who discovered this ring galaxy.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Large Magellanic Cloud", constellation = "Dorado/Mensa", originOfName = "Named after Ferdinand Magellan", magnitude = 0.9)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Lindsay-Shapley Ring", constellation = "Volans", originOfName = "Named after its discoverer, Eric Lindsay, his professor Harlow Shapley, and its nature as a ring galaxy.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Little Sombrero Galaxy", constellation = "Pegasus", originOfName = "Named after its similarity to the Sombrero Galaxy.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Malin 1", constellation = "Coma Berenices", originOfName = "Discovered and named by David Malin.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Medusa Merger", constellation = "Ursa Major", originOfName = "Ejected dust from the merging galaxies is said to look like the snakes that the Gorgon Medusa from Greek mythology had on her head.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Sculptor Dwarf Galaxy", constellation = "Sculptor", originOfName = "Similar to the Sculpture Galaxies")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Mice Galaxies", constellation = "Coma Berenices", originOfName = "Looks are similar to a mouse.", magnitude = 2.7)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Small Magellanic Cloud", constellation = "Tucana", originOfName = "Named after Ferdinand Magellan")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Mayall's Object", constellation = "Ursa Major", originOfName = "This is named after Nicholas Mayall, of the Lick Observatory, who discovered it.[5][6][7]")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Needle Galaxy", constellation = "Coma Berenices", originOfName = "Named due to its slender appearance.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Wolf-Lundmark-Melotte", constellation = "Cetus", originOfName = "Named for the three astronomers instrumental in its discovery and identification.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Pinwheel Galaxy", constellation = "Ursa Major", originOfName = "Similar in appearance to a pinwheel (toy).")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Sculptor Galaxy", constellation = "Sculptor", originOfName = "Named after its location in the Sculptor Constellation. Also called the Silver Dollar or Silver Coin Galaxy, because of its light and circular appearance.", magnitude = 7.2)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Sombrero Galaxy", constellation = "Virgo", originOfName = "Similar in appearance to a sombrero.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Southern Pinwheel Galaxy", constellation = "Hydra", originOfName = "Named after its resemblance to the Pinwheel Galaxy and its location in the southern celestial hemisphere.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Sunflower Galaxy", constellation = "Canes Venatici", originOfName = "Similar in appearance to a sunflower.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Tadpole Galaxy", constellation = "Draco", originOfName = "The name comes from the resemblance of the galaxy to a tadpole.")
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = true, name = "Triangulum Galaxy", constellation = "Triangulum", originOfName = "Named after its location within the Triangulum constellation.", magnitude = 5.7)
+ * new ActionGroupTest::Galaxy(real = true, nakedEye = false, name = "Whirlpool Galaxy", constellation = "Canes Venatici", originOfName = "From the whirlpool appearance this gravitationally disturbed galaxy exhibits.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Zeta Eusebeia", constellation = "Gopherus", originOfName = "Made up of ten stars, the constellation called Caelestra roughly resembles the shape of a chair. It can be seen most prominently high above the Southeastern horizon during summer.", magnitude = 5.7)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Nemo Alatheia", constellation = "Anas", originOfName = "In an ancient society, this constellation was seen as the representation of the god of jealousy, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Delta Zephyrus", constellation = "Cerura", originOfName = "In an ancient society, this constellation was seen as the representation of the god of life, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Hemithea Cloud", constellation = "Maia Borealis", originOfName = "In astrology, this constellation bears the sign of the lion, those born under it are believed to be forgiving.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Hyperes Nebula", constellation = "Celesta Borealis", originOfName = "They're suposed to be a good match with those born under the constellations resembling a pheasant and dragonfly. But they don't match well with those born under the cup, cannonball and brush constellations.", magnitude = 7.2)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Onion Nebula", constellation = "Vermilion Macaw", originOfName = "In astrology, this constellation bears the sign of fruits, those born under it are believed to be friends of animals.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Teacup Cloud", constellation = "Green Yak", originOfName = "Made up of four stars, the constellation called Lagenorhynchus roughly resembles the shape of a dove. It can be seen most prominently high above the Southeastern horizon during summer.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Lion's Tail Nebula", constellation = "Small Ring", originOfName = "In an ancient society, this constellation was seen as the representation of the god of the sun, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "ZC-999", constellation = "Eastern Lance", originOfName = "They're suposed to be a good match with those born under the constellations resembling a fox, leopard and sapling. But they don't match well with those born under the raccoon, drum and stork constellations.", magnitude = 3.4)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "UAW 8I", constellation = "Eastern Dagger", originOfName = "In astrology, this constellation bears the sign of exploration, those born under it are believed to become talented artists.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Pavo Miriandynus", constellation = "Physeter", originOfName = "They're suposed to be a good match with those born under the constellations resembling a lance, bat and torch. But they don't match well with those born under the altar, dog and swan constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Zeta Proioxis", constellation = "Daubentonia", originOfName = "Made up of five stars, the constellation called Blattaria roughly resembles the shape of a porcupine. It can be seen most prominently high in the Southeastern sky just before the winter solstice.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Omega Eioneus", constellation = "Mesocricetus", originOfName = "Made up of sixteen stars, the constellation called Caridea roughly resembles the shape of a gerbil. It can be seen most prominently high in the Southwestern sky just before the autumn equinox.", magnitude = 1.1)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Adastreia Galaxy", constellation = "Choloepus Occidentalis", originOfName = "In an ancient society, this constellation was seen as the representation of the god of the hearth, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Solymus Nebula", constellation = "Tellus Major", originOfName = "In an ancient society, this constellation was seen as the representation of the god of blacksmiths, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Iris Cloud", constellation = "Orange Ibis", originOfName = "In astrology, this constellation bears the sign of twins, those born under it are believed to be self-reliant.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Sparrow Nebula", constellation = "Crimson Salmon", originOfName = "They're suposed to be a good match with those born under the constellations resembling a dagger, sheep and vulture. But they don't match well with those born under the pelican, cannon and anvil constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Butterfly Galaxy", constellation = "Large Furnace", originOfName = "In astrology, this constellation bears the sign of the cat, those born under it are believed to be great friends.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "XB-626", constellation = "Big Shield", originOfName = "They're suposed to be a good match with those born under the constellations resembling a goat, spider and lizard. But they don't match well with those born under the altar and temple constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "KJJ 00A", constellation = "Large Crown", originOfName = "Made up of nineteen stars, the constellation called Coccinellidae roughly resembles the shape of a snake. It can be seen most prominently high above the Northeastern horizon during summer.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Apus Euthenia", constellation = "Ivory Crab", originOfName = "Made up of ten stars, the constellation called Celestina roughly resembles the shape of a maze. It can be seen most prominently high above the Southeastern horizon just after the spring equinox.", magnitude = 6.3)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Theta Borysthenis", constellation = "Jasmine Bat", originOfName = "In an ancient society, this constellation was seen as the representation of the god of fortune, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Acallaris", constellation = "Eastern Diamond", originOfName = "Made up of eighteen stars, the constellation called Eudyptula roughly resembles the shape of a raven. It can be seen most prominently just above the Eastern horizon in the middle of autumn.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Eioneus Star System", constellation = "Western Helmet", originOfName = "In astrology, this constellation bears the sign of the throne, those born under it are believed to become strong soldiers .")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Miriandynus Galaxy", constellation = "Small Light", originOfName = "They're suposed to be a good match with those born under the constellations resembling a mule and otter. But they don't match well with those born under the triangle, hummingbird and macaw constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Comet Cloud", constellation = "Gopherus", originOfName = "They're suposed to be a good match with those born under the constellations resembling a hippo, macaw and seagull. But they don't match well with those born under the dog and sheep constellations.", magnitude = 7.4)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Droplet Galaxy", constellation = "Anas", originOfName = "Made up of five stars, the constellation called Helia roughly resembles the shape of a pipe. It can be seen most prominently high above the Western horizon in the middle of summer.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Meridian Galaxy", constellation = "Cerura", originOfName = "In an ancient society, this constellation was seen as the representation of the god of the hunt, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "AG-20", constellation = "Maia Borealis", originOfName = "In astrology, this constellation bears the sign of the virgin, those born under it are believed to have a great sense of humor.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "MLJ 1B", constellation = "Celesta Borealis", originOfName = "In astrology, this constellation bears the sign of ancestry, those born under it are believed to be very confident.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Theta Dioscuri", constellation = "Vermilion Macaw", originOfName = "They're suposed to be a good match with those born under the constellations resembling a sheep, compass and elephant. But they don't match well with those born under the feather, fire and arrow constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Theta Orithyia", constellation = "Green Yak", originOfName = "Made up of thirteen stars, the constellation called Ostreidae roughly resembles the shape of a fox. It can be seen most prominently high above the Southern horizon in the middle of spring.", magnitude = 2.6)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Virgo Centauri", constellation = "Small Ring", originOfName = "In an ancient society, this constellation was seen as the representation of the god of animals, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Porphyrion Galaxy", constellation = "Eastern Lance", originOfName = "In an ancient society, this constellation was seen as the representation of the god of oracles, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Aristaeus Cloud", constellation = "Eastern Dagger", originOfName = "In astrology, this constellation bears the sign of the infant, those born under it are believed to be very fortunate.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Sharktooth Galaxy", constellation = "Physeter", originOfName = "They're suposed to be a good match with those born under the constellations resembling a sword, cobra and gecko. But they don't match well with those born under the book, helmet and starfish constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Tree Root Galaxy", constellation = "Daubentonia", originOfName = "Extreme weather conditions and violent tectonic plate movement make this planet unsuitable for any life. But this planet is still fairly young, so perhaps once it has aged and calmed down a bit, life might find its way to this world.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Cat's Ear Cloud", constellation = "Mesocricetus", originOfName = "Made up of eleven stars, the constellation called Phasianus roughly resembles the shape of a diamond. It can be seen most prominently just above the Southeastern horizon in the middle of spring.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "BI-62", constellation = "Choloepus Occidentalis", originOfName = "Made up of fourteen stars, the constellation called Astra roughly resembles the shape of a hawk. It can be seen most prominently high above the Southern horizon just before the summer solstice.", magnitude = 7.4)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "TYU 8K", constellation = "Tellus Major", originOfName = "In an ancient society, this constellation was seen as the representation of the god of the mountains, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = true, name = "Carina Librae", constellation = "Orange Ibis", originOfName = "They're suposed to be a good match with those born under the constellations resembling a ring, river and deer. But they don't match well with those born under the chair, crow and robe constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Crux Aristaeus", constellation = "Crimson Salmon", originOfName = "In astrology, this constellation bears the sign of the archer, those born under it are believed to become great musicians.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Proxima Cassiopeia", constellation = "Large Furnace", originOfName = "They're suposed to be a good match with those born under the constellations resembling a brush, snake and fox. But they don't match well with those born under the leopard, turtle and fork constellations.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Icarius Galaxy", constellation = "Big Shield", originOfName = "In astrology, this constellation bears the sign of the throne, those born under it are believed to become outstanding role models.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Alcyoneus Nebula", constellation = "Large Crown", originOfName = "Made up of four stars, the constellation called Oniscidea roughly resembles the shape of a cone. It can be seen most prominently high in the Northeastern sky just before the spring equinox.", magnitude = 4.1)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Hurricane Cloud", constellation = "Celaeno", originOfName = "In an ancient society, this constellation was seen as the representation of the god of the ocean, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Lightbulb Galaxy", constellation = "Sarcophilus", originOfName = "In an ancient society, this constellation was seen as the representation of the god of loyalty, which is how it received the name still used today.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "Lemon Star System", constellation = "Ginglymostoma", originOfName = "In astrology, this constellation bears the sign of dragons, those born under it are believed to be passionate.")
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "SV-26", constellation = "Vespa Orientalis", originOfName = "They're suposed to be a good match with those born under the constellations resembling a triangle and ring. But they don't match well with those born under the helmet, porcupine and fire constellations.", magnitude = 3.2)
+ * new ActionGroupTest::Galaxy(real = false, nakedEye = false, name = "IZ 35F", constellation = "Simia Minor", originOfName = "Made up of twenty stars, the constellation called Physignathus roughly resembles the shape of a knife. It can be seen most prominently just above the Southern horizon just before the winter solstice.")
+ * 
+ * var ActionGroupTest::Sign s1 = new ActionGroupTest::Sign(sign = "burning bush", supernatural = false)
+ * var ActionGroupTest::Sign s2 = new ActionGroupTest::Sign(sign = "shooting star", supernatural = false)
+ * var ActionGroupTest::Sign s3 = new ActionGroupTest::Sign(sign = "voices", supernatural = false)
+ * var ActionGroupTest::Sign s4 = new ActionGroupTest::Sign(sign = "dreams", supernatural = false)
+ * var ActionGroupTest::Sign s5 = new ActionGroupTest::Sign(sign = "burning bush 2", supernatural = false)
+ * var ActionGroupTest::Sign s6 = new ActionGroupTest::Sign(sign = "shooting star 2", supernatural = false)
+ * var ActionGroupTest::Sign s7 = new ActionGroupTest::Sign(sign = "voices 2", supernatural = false)
+ * var ActionGroupTest::Sign s8 = new ActionGroupTest::Sign(sign = "dreams 2", supernatural = false)
+ * var ActionGroupTest::Sign s9 = new ActionGroupTest::Sign(sign = "ghost 2", supernatural = true)
+ * var ActionGroupTest::Sign s10 = new ActionGroupTest::Sign(sign = "talking animals", supernatural = true)
+ * 
+ * var ActionGroupTest::View::Astronomer as1 = new ActionGroupTest::View::Astronomer(name = "Neil deGrasse Tyson")
+ * var ActionGroupTest::View::Astronomer as2 = new ActionGroupTest::View::Astronomer(name = "Stephen Hawking")
+ * var ActionGroupTest::View::Astronomer as3 = new ActionGroupTest::View::Astronomer(name = "Walter Lewin")
+ * var ActionGroupTest::View::Astronomer as4 = new ActionGroupTest::View::Astronomer(name = "Vera Rubin")
+ * var ActionGroupTest::View::Astronomer as5 = new ActionGroupTest::View::Astronomer(name = "Jocelyn Bell Burnell")
+ * var ActionGroupTest::View::Astronomer as6 = new ActionGroupTest::View::Astronomer(name = "Max Tegmark")
+ * var ActionGroupTest::View::Astronomer as7 = new ActionGroupTest::View::Astronomer(name = "Michael E. Brown")
+ * 
+ * var ActionGroupTest::Message message1 = new ActionGroupTest::Message(message = "Message1")
+ * var ActionGroupTest::Message message2 = new ActionGroupTest::Message(message = "Message2")
+ * var ActionGroupTest::Message message3 = new ActionGroupTest::Message(message = "Message3")
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from InitCustomImplementation.java.default to InitCustomImplementation.java.
+ *  2. Implement the required method(s) in this class.
+ *  3. To prevent regeneration of the InitCustomImplementation.java.default file, add its name/path to the .generator-ignore file.
+ *  4. To inject a DAO, use the @org.osgi.service.component.annotations.Reference annotation.
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.galaxy.Init.class)
+public class InitCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.galaxy.Init {
+
+    // @Slf4j annotation might not be supported so a logger is explicitly prepared here
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(InitCustomImplementation.class);
+
+    // @org.osgi.service.component.annotations.Reference Dao dao; // Replace 'Dao' and 'dao' with actual DAO type and name
+
+    @Override
+    public void run()  {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest.view.galaxy.InitExchangeFunctionsComponent");
+    }
+
+}
