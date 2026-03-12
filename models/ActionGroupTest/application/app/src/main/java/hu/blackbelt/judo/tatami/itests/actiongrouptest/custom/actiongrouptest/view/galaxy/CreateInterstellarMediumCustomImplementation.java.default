@@ -1,0 +1,40 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: #allCustomizableOperations(#model)
+// Path expression: '/'+#emptyCustomOperationOsgiParentPath(#self)+'/'+#emptyCustomOperationOsgiName(#self)+'.java.default'
+// Template name: empty-custom-operation-implementation-osgi.java
+// Template file: osgi/empty-custom-operation-implementation-osgi.java.hbs
+// Debug: false
+// Payload validator: false
+// Optional types: false
+
+package hu.blackbelt.judo.tatami.itests.actiongrouptest.custom.actiongrouptest.view.galaxy;
+
+/**
+ * 
+ * 
+ * var ActionGroupTest::Matter matter = new ActionGroupTest::Matter(mass = input.mass, type = ActionGroupTest::types::MatterType#interstellarMedium, shortNote = input.shortNote);
+ * this.matter += matter;
+ * 
+ * 
+ * Usage:
+ *  1. Rename this file from CreateInterstellarMediumCustomImplementation.java.default to CreateInterstellarMediumCustomImplementation.java.
+ *  2. Implement the required method(s) in this class.
+ *  3. To prevent regeneration of the CreateInterstellarMediumCustomImplementation.java.default file, add its name/path to the .generator-ignore file.
+ *  4. To inject a DAO, use the @org.osgi.service.component.annotations.Reference annotation.
+ */
+@org.osgi.service.component.annotations.Component(immediate = true, service = hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.galaxy.CreateInterstellarMedium.class)
+public class CreateInterstellarMediumCustomImplementation implements hu.blackbelt.judo.tatami.itests.actiongrouptest.operation.actiongrouptest.view.galaxy.CreateInterstellarMedium {
+
+    // @Slf4j annotation might not be supported so a logger is explicitly prepared here
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateInterstellarMediumCustomImplementation.class);
+
+    // @org.osgi.service.component.annotations.Reference Dao dao; // Replace 'Dao' and 'dao' with actual DAO type and name
+
+    @Override
+    public void accept(hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.galaxy.Galaxy _this, hu.blackbelt.judo.tatami.itests.actiongrouptest.api.actiongrouptest.view.mattercreator.MatterCreator input)  {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: hu.blackbelt.judo.tatami.itests.actiongrouptest.osgi.actiongrouptest.view.galaxy.CreateInterstellarMediumExchangeFunctionsComponent");
+    }
+
+}
