@@ -72,12 +72,19 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await navigateToAccess(page, '󰵲 Galaxies');
 
     const columns = ViewGalaxyTable.table.table.columns;
+    const tableScroller = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
+
     await expect(page.getByTestId(columns.name.id)).toBeVisible();
     await expect(page.getByTestId(columns.real.id)).toBeVisible();
     await expect(page.getByTestId(columns.constellation.id)).toBeVisible();
     await expect(page.getByTestId(columns.magnitude.id)).toBeVisible();
     await expect(page.getByTestId(columns.nakedEye.id)).toBeVisible();
     await expect(page.getByTestId(columns.darkMatter.id)).toBeVisible();
+
+    // Remaining columns are off-screen due to table width — scroll right to reveal them
+    await tableScroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+
     await expect(page.getByTestId(columns.intergalacticDust.id)).toBeVisible();
     await expect(page.getByTestId(columns.interstellarMedium.id)).toBeVisible();
     await expect(page.getByTestId(columns.discovered.id)).toBeVisible();
@@ -132,13 +139,25 @@ test.describe('Data-testid validation for Galaxy entity', () => {
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
     ]);
 
-    const row = tableHelper.getRow(page, 1);
     const rowActions = ViewGalaxyTable.table.table.rowActions;
-    await expect(row.getByTestId(rowActions.view.id)).toBeVisible();
-    await expect(row.getByTestId(rowActions.delete.id)).toBeVisible();
-    await expect(row.getByTestId(rowActions.createDarkMatter.id)).toBeVisible();
-    await expect(row.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible();
-    await expect(row.getByTestId(rowActions.createInterstellarMedium.id)).toBeVisible();
+
+    // The actions column is off-screen due to table width — scroll right to reveal it
+    const tableContainer = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
+    await tableContainer.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+
+    // Delete button is directly visible in the row actions column
+    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
+
+    // View and operation buttons are inside the row action dropdown
+    // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown)
+    await page.getByTestId('God/(esm/_YTkpoE7rEeycO-gUAWxcVg)/ClassType').click();
+    await page.waitForTimeout(300);
+
+    await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
+    await expect(page.getByTestId(rowActions.createDarkMatter.id)).toBeVisible();
+    await expect(page.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible();
+    await expect(page.getByTestId(rowActions.createInterstellarMedium.id)).toBeVisible();
   });
 
   // --- 3. Galaxy Form Page Tests ---
@@ -388,9 +407,14 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // Assert row actions on the first star row
     const starsTable = page.getByTestId(stars._id);
     const row = starsTable.getByRole('row').nth(1);
-    await expect(row.getByTestId(stars.rowActions.view.id)).toBeVisible();
-    await expect(row.getByTestId(stars.rowActions.remove.id)).toBeVisible();
+
+    // Delete is directly visible (only CRUD action with a defined action function)
     await expect(row.getByTestId(stars.rowActions.rowDelete.id)).toBeVisible();
+
+    // View is inside the row action dropdown (transferOperationsDisplayed=0)
+    await row.locator('[data-testid$="/RelationType"]').click();
+    await page.waitForTimeout(300);
+    await expect(page.getByTestId(stars.rowActions.view.id)).toBeVisible();
   });
 
   // Opens the Star create form and verifies that the page container, form visual element,
@@ -431,7 +455,9 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     await expect(page.getByTestId(matter.actionGroup._id)).toBeVisible();
 
-    // Action group operations
+    // Action group operations are inside the DropdownButton menu — click to open
+    await page.getByTestId(matter.actionGroup._id).click();
+    await page.waitForTimeout(300);
     await expect(page.getByTestId(matter.actionGroup.createDarkMatter.id)).toBeVisible();
     await expect(page.getByTestId(matter.actionGroup.createIntergalacticDust.id)).toBeVisible();
     await expect(page.getByTestId(matter.actionGroup.createInterstellarMedium.id)).toBeVisible();
