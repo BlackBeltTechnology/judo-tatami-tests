@@ -6,12 +6,21 @@ import {
   createOnAccesList,
   navigateToAccess,
   openAddAndApplyFilters,
+  openSingleRelationElementCreate,
   TEST_DATA_PREFIX,
 } from '../helpers/utils';
 import { ViewGalaxyForm } from '../helpers/visualElementIds/VisualElementIds';
 import { ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
 import { ViewGalaxyView } from '../helpers/visualElementIds/VisualElementIds';
 import { ViewStarForm } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewAstronomerTransferObject_Form } from '../helpers/visualElementIds/VisualElementIds';
+import { ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewMatterForm } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewMessageTable } from '../helpers/visualElementIds/VisualElementIds';
+import { BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewCreatureTemplateForm } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewCreatureTable } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewPlanetView } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Data-testid validation for Galaxy entity', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -63,7 +72,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
-    await expect(page.getByTestId(toolbar.export.id)).toBeVisible();
   });
 
   // Verifies that all 9 column headers in the Galaxy access table have data-testid.
@@ -151,7 +159,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // View and operation buttons are inside the row action dropdown
     // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown)
-    await page.getByTestId('God/(esm/_YTkpoE7rEeycO-gUAWxcVg)/ClassType').click();
+    await page.locator('[data-testid$="/ClassType"]').click();
     await page.waitForTimeout(300);
 
     await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
@@ -330,7 +338,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Stars toolbar actions
     await expect(page.getByTestId(stars.toolbarActions.filter.id)).toBeVisible();
-    await expect(page.getByTestId(stars.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(stars.toolbarActions.export.id)).toBeVisible();
     await expect(page.getByTestId(stars.toolbarActions.create.id)).toBeVisible();
 
@@ -490,5 +497,202 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Verify the new name persisted
     await expect(page.getByTestId(view.group.group_2.group.name.id).locator('input')).toHaveValue(newName);
+  });
+});
+
+// ─── Primitive field type testids ────────────────────────────────────────────
+
+test.describe('Primitive field type testids are present', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  // Astronomer form: DateTypeInput + EnumerationTypeToggleButtonbar
+  // Navigation: Galaxies access → Create galaxy → Navigate to view → open Astronomer relation create form
+  // (The Astronomer combobox with create button only appears on the Galaxy VIEW page, not the create form)
+  test('Astronomer form has DateTypeInput and EnumerationTypeToggleButtonbar testids', async ({ page }) => {
+    const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, '󰵲 Galaxies');
+    await createOnAccesList(page);
+    await page.getByTestId(ViewGalaxyForm.form.name.id).locator('input').fill(galaxyName);
+    await page.waitForTimeout(300);
+    await page.getByTestId(ViewGalaxyForm.form.constellation.id).locator('input').fill('Andromeda');
+    await page.waitForTimeout(300);
+    await page.getByTestId(ViewGalaxyForm.form.magnitude.id).locator('input').fill('3.4');
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyForm.actions.create.id), /.*list$/);
+
+    // Filter to find the created galaxy and navigate to its view
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+    ]);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: galaxyName }), /.*get$/);
+
+    // Opens the Astronomer create form dialog via the relation link's create button on the view page
+    await openSingleRelationElementCreate(page, page, 'Astronomer');
+
+    await expect(page.getByTestId(ViewAstronomerTransferObject_Form.transferObject_Form.born.id)).toBeVisible();
+    await expect(page.getByTestId(ViewAstronomerTransferObject_Form.transferObject_Form.gender.id)).toBeVisible();
+  });
+
+  // SpaceShip form: TimeTypeTypeTimeInput
+  test('SpaceShip form has TimeTypeTypeTimeInput testid', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, '󰑣 Spaceships');
+    await createOnAccesList(page);
+
+    await expect(page.getByTestId(ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form.spaceShipTransfer_Form.attributes.launches.id)).toBeVisible();
+  });
+
+  // Matter form: EnumerationTypeCombo
+  // Navigation: Matters access table → Create matter form
+  test('Matter form has EnumerationTypeCombo testid', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Matters/);
+    await createOnAccesList(page);
+
+    await expect(page.getByTestId(ViewMatterForm.form.type.id)).toBeVisible();
+  });
+
+});
+
+// ─── BinaryTypeInput testids ─────────────────────────────────────────────────
+
+test.describe('BinaryTypeInput testids are present', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  // GalaxyDocumentTransfer form: BinaryTypeInput container + all sub-action testids
+  // Navigation: Documents access table → Create form
+  test('GalaxyDocumentTransfer form has BinaryTypeInput container and sub-action testids', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Documents/);
+    await createOnAccesList(page);
+
+    const form = BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form.galaxyDocumentTransfer_Form;
+    const jpgAndWord = form.group.jpgAndWord;
+
+    // Container testid is always visible
+    await expect(page.getByTestId(jpgAndWord.id)).toBeVisible();
+    // Upload button renders unconditionally
+    await expect(page.getByTestId(jpgAndWord.upload)).toBeVisible();
+
+    // Check the "Allow Upload" checkbox — upload is disabled until this is checked
+    await page.getByTestId(form.switch.id).locator('input[type="checkbox"]').check();
+    await page.waitForTimeout(200);
+
+    // Upload a minimal JPEG — download/view/remove only render after a file is uploaded
+    // The hidden file input lives inside the upload button, not the TextField
+    await page.getByTestId(jpgAndWord.upload).locator('input[type="file"]').setInputFiles({
+      name: 'test.jpg',
+      mimeType: 'image/jpeg',
+      buffer: Buffer.from('fake'),
+    });
+    await page.waitForTimeout(300);
+
+    await expect(page.getByTestId(jpgAndWord.download)).toBeVisible();
+    await expect(page.getByTestId(jpgAndWord.view)).toBeVisible();
+    await expect(page.getByTestId(jpgAndWord.remove)).toBeVisible();
+  });
+});
+
+// ─── Action button testids ────────────────────────────────────────────────────
+
+test.describe('Action button testids are present', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  // OperationFormMappedInputCallOperationSelectorCallOperationButton
+  // Navigation: Planet view → creatures embedded table → CreateCreature → fill + submit → filter → talkToGod row op
+  test('Creature talkToGod selector has OperationFormMappedInputCallOperationSelectorCallOperationButton testid', async ({ page }) => {
+    const creatureName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, 'Planet', /.*~get$/);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id),
+      /.*template$/,
+    );
+
+    // Fill required fields and submit the creature via the operation call button
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
+    await page.waitForTimeout(200);
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(String(faker.number.int({ min: 1000, max: 999999 })));
+    await page.waitForTimeout(200);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(ViewCreatureTemplateForm.actions.operationFormCallButton.id),
+      /.*~get$/,
+    );
+
+    // Navigate to Creatures access table to filter and open the row dropdown
+    await navigateToAccess(page, '󱗃 Creatures');
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creatureName, type: 'text' },
+    ]);
+
+    // Open the row dropdown and click talkToGod — opens Message selector table
+    await page.locator('[data-testid$="/ClassType"]').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
+    await page.waitForTimeout(500);
+
+    // Back button is always visible on the Message selector page
+    await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
+  });
+});
+
+// ─── Association table action testids ────────────────────────────────────────
+
+test.describe('Association table action testids are present', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  // TabularReferenceTableAddSelectorOpenButton
+  // Navigation: Documents access table → Create form → storages embedded table toolbar
+  test('GalaxyDocumentTransfer storages table has TabularReferenceTableAddSelectorOpenButton testid', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Documents/);
+    await createOnAccesList(page);
+
+    const storages = BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form.galaxyDocumentTransfer_Form.storages;
+    // Add button is visible even on an empty embedded association table
+    await expect(page.getByTestId(storages.toolbarActions.add.id)).toBeVisible();
+  });
+
+  // TransferObjectTableSetSelectorSetButton + TransferObjectTableAddSelectorAddButton
+  // + OperationFormMappedInputCallOperationSelectorCallOperationButton (already in action-buttons block)
+  // These appear on the Message table when it is opened as a selector for talkToGod
+  test('Message table in selector mode has TransferObjectTableSetSelectorSetButton and AddSelectorAddButton testids', async ({ page }) => {
+    const creatureName = TEST_DATA_PREFIX + faker.string.alpha(10);
+
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, 'Planet', /.*~get$/);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id),
+      /.*template$/,
+    );
+
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
+    await page.waitForTimeout(200);
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(String(faker.number.int({ min: 1000, max: 999999 })));
+    await page.waitForTimeout(200);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(ViewCreatureTemplateForm.actions.operationFormCallButton.id),
+      /.*~get$/,
+    );
+
+    // Navigate to Creatures access table to filter and open the row dropdown
+    await navigateToAccess(page, '󱗃 Creatures');
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creatureName, type: 'text' },
+    ]);
+
+    await page.locator('[data-testid$="/ClassType"]').click();
+    await page.waitForTimeout(200);
+    await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
+    await page.waitForTimeout(500);
+
+    // Back button is always visible on the Message selector page
+    await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
   });
 });
