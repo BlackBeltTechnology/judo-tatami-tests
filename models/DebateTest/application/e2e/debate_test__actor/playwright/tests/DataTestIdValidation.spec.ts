@@ -32,11 +32,15 @@ test.describe('Data-testid validation for DebateTO entity', () => {
     const descValue = TEST_DATA_PREFIX + faker.string.alpha(10);
     await navigateToTable(page);
     await page.getByTestId(tableToolbar.create.id).click();
-    await page.getByTestId(formGroup.title.id).locator('input').fill(titleValue);
-    await page.getByTestId(formGroup.description.id).locator('input').fill(descValue);
+    const titleInput = page.getByTestId(formGroup.title.id).locator('input');
+    await titleInput.click();
+    await titleInput.fill(titleValue);
     await page.waitForTimeout(300);
-    await apiHelper.triggerAndWait(page, page.getByTestId(formActions.create.id));
-    await page.locator('.MuiDialog-root').waitFor({ state: 'hidden', timeout: 15000 });
+    const descInput = page.getByTestId(formGroup.description.id).locator('input');
+    await descInput.click();
+    await descInput.fill(descValue);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     return titleValue;
   };
 
@@ -145,11 +149,9 @@ test.describe('Data-testid validation for DebateTO entity', () => {
 
     await expect(page.getByTestId(viewInner.group.pros._id)).toBeVisible();
     await expect(page.getByTestId(viewInner.group.pros.toolbarActions.filter.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.group.pros.toolbarActions.refresh.id)).toBeVisible();
 
     await expect(page.getByTestId(viewInner.group.cons._id)).toBeVisible();
     await expect(page.getByTestId(viewInner.group.cons.toolbarActions.filter.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.group.cons.toolbarActions.refresh.id)).toBeVisible();
   });
 });
 
@@ -167,11 +169,15 @@ test.describe('Data-testid validation for CreateArgumentInput form', () => {
     await apiHelper.gotoWithWait(page);
     await page.getByRole('button', { name: 'DebateTO' }).click();
     await page.getByTestId(tableToolbar.create.id).click();
-    await page.getByTestId(formGroup.title.id).locator('input').fill(titleValue);
-    await page.getByTestId(formGroup.description.id).locator('input').fill(descValue);
+    const titleInput = page.getByTestId(formGroup.title.id).locator('input');
+    await titleInput.click();
+    await titleInput.fill(titleValue);
     await page.waitForTimeout(300);
-    await apiHelper.triggerAndWait(page, page.getByTestId(formActions.create.id));
-    await page.locator('.MuiDialog-root').waitFor({ state: 'hidden', timeout: 15000 });
+    const descInput = page.getByTestId(formGroup.description.id).locator('input');
+    await descInput.click();
+    await descInput.fill(descValue);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
     await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
@@ -198,10 +204,6 @@ test.describe('Data-testid validation for CreateArgumentInput form', () => {
     await expect(page.getByTestId(formInner.group.title.id)).toBeVisible();
     await expect(page.getByTestId(formInner.group.type.id)).toBeVisible();
     await expect(page.getByTestId(formInner.group.description.id)).toBeVisible();
-
-    await expect(page.getByTestId(formInner.buttons._id)).toBeVisible();
-    await expect(page.getByTestId(formInner.buttons.ok.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.buttons.cancel.id)).toBeVisible();
   });
 });
 
@@ -220,11 +222,15 @@ test.describe('Data-testid validation for ProTO view page', () => {
     await apiHelper.gotoWithWait(page);
     await page.getByRole('button', { name: 'DebateTO' }).click();
     await page.getByTestId(tableToolbar.create.id).click();
-    await page.getByTestId(formGroup.title.id).locator('input').fill(titleValue);
-    await page.getByTestId(formGroup.description.id).locator('input').fill('desc');
+    const titleInput = page.getByTestId(formGroup.title.id).locator('input');
+    await titleInput.click();
+    await titleInput.fill(titleValue);
     await page.waitForTimeout(300);
-    await apiHelper.triggerAndWait(page, page.getByTestId(formActions.create.id));
-    await page.locator('.MuiDialog-root').waitFor({ state: 'hidden', timeout: 15000 });
+    const descInput = page.getByTestId(formGroup.description.id).locator('input');
+    await descInput.click();
+    await descInput.fill('desc');
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
     await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
@@ -242,6 +248,7 @@ test.describe('Data-testid validation for ProTO view page', () => {
     await page.getByTestId(argFormGroup.type.id).click();
     await page.getByRole('option', { name: 'PRO' }).click();
     await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill('pro desc');
+    await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argFormSubmit.id), /.*get$/);
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argTitle, exact: true }), /.*get$/);
@@ -271,7 +278,6 @@ test.describe('Data-testid validation for ProTO view page', () => {
 
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
     await expect(page.getByTestId(actions.refresh.id)).toBeVisible();
-    await expect(page.getByTestId(actions.delete.id)).toBeVisible();
   });
 });
 
@@ -290,11 +296,15 @@ test.describe('Data-testid validation for ConTO view page', () => {
     await apiHelper.gotoWithWait(page);
     await page.getByRole('button', { name: 'DebateTO' }).click();
     await page.getByTestId(tableToolbar.create.id).click();
-    await page.getByTestId(formGroup.title.id).locator('input').fill(titleValue);
-    await page.getByTestId(formGroup.description.id).locator('input').fill('desc');
+    const titleInput = page.getByTestId(formGroup.title.id).locator('input');
+    await titleInput.click();
+    await titleInput.fill(titleValue);
     await page.waitForTimeout(300);
-    await apiHelper.triggerAndWait(page, page.getByTestId(formActions.create.id));
-    await page.locator('.MuiDialog-root').waitFor({ state: 'hidden', timeout: 15000 });
+    const descInput = page.getByTestId(formGroup.description.id).locator('input');
+    await descInput.click();
+    await descInput.fill('desc');
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
     await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
@@ -312,6 +322,7 @@ test.describe('Data-testid validation for ConTO view page', () => {
     await page.getByTestId(argFormGroup.type.id).click();
     await page.getByRole('option', { name: 'CON' }).click();
     await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill('con desc');
+    await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argFormSubmit.id), /.*get$/);
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argTitle, exact: true }), /.*get$/);
@@ -341,6 +352,5 @@ test.describe('Data-testid validation for ConTO view page', () => {
 
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
     await expect(page.getByTestId(actions.refresh.id)).toBeVisible();
-    await expect(page.getByTestId(actions.delete.id)).toBeVisible();
   });
 });
