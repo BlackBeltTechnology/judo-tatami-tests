@@ -127,3 +127,38 @@ The 6 flaky tests were rerun 10 times each in isolation (retries disabled).
 **Result:** 60/60 passed (100%) in 178s.
 
 **Conclusion:** All failures from the 20x run were transient — caused by resource contention when running all 23 tests x 20 repetitions concurrently. When run in isolation, all 6 tests are stable. The flakiness is environmental (backend latency under parallel load), not test logic bugs.
+
+---
+
+## Not Rendered (VisualElementIds constant exists, no DOM element)
+
+### Generator behavior affecting this section
+
+Per the generator team: **when an entity appears as the target of a `relationKind="AGGREGATION"` relation, its form/table/view `data-testid` attributes are not emitted on access pages** (see `memory/project_aggregation_no_testid.md`). ActionGroupTest's `.model` contains **19 AGGREGATION relations** targeting **13 distinct entity types**: Planet, ObservationTransfer, Creature (×2 refs), Star, Astronomer, Sign, Message, GalaxyDocumentTransfer, PictureInfo, CrewTransfer, EngineTransfer, MissionTransfer. `VisualElementIds` constants exist for these entities but their companion `*Form`/`*Table`/`*View` testids are suppressed on access pages. Reachable variants (e.g. `ViewPlanetView`, `ViewStarForm`, `ViewAstronomerTransferObject_Form`) are exercised via the Galaxy view page's embedded relations and nested operations.
+
+**Aggregation audit:** 13 aggregation targets audited — 7 asserted via parent-view or embedded paths (Planet, Creature, Star, Astronomer, Message, GalaxyDocumentTransfer, plus Creature×2), 6 listed below with the `AGGREGATION` label.
+
+### Root-cause labels
+
+Each row below is labelled with one of the five categories defined in the `testid-validation-quality-standards` spec: `AGGREGATION`, `createable=false`, `feature-gap`, `unreachable-via-sidebar`, `conditional`.
+
+| Element | Label | Note |
+|---|---|---|
+| `TransferObjectTableExportButton` on the Galaxy access table (`ViewGalaxyTable.table.table.toolbarActions.export.id`) | `feature-gap` | Export button not emitted in access table toolbar DOM. The "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
+| `TabularReferenceTableRefreshButton` on the embedded Stars table (`ViewGalaxyView.view.group.group.stars.toolbarActions.refresh.id`) | `feature-gap` | Refresh button not emitted in embedded (`TabularReferenceFieldRelationDefinedTable`) toolbars. |
+| `ObservationTransferForm` / `ObservationTransferTable` / `ObservationTransferView` | `AGGREGATION` | Aggregated target via `observations` + `lastObservation` relations. Not surfaced as a sidebar-reachable page. |
+| `SignForm` / `SignTable` / `SignView` | `AGGREGATION` | Aggregated target via transient `signs` relation; no sidebar path. |
+| `PictureInfoForm` / `PictureInfoTable` / `PictureInfoView` | `AGGREGATION` | Aggregated target via `pictureInfo` relation on Galaxy document; reached only via the document form. |
+| `CrewTransferForm` / `CrewTransferTable` / `CrewTransferView` | `AGGREGATION` | Aggregated target via SpaceShip `crew` relation; not exercised by the Galaxy-focused spec. |
+| `EngineTransferForm` / `EngineTransferTable` / `EngineTransferView` | `AGGREGATION` | Aggregated target via SpaceShip `engine` relation; not exercised by the Galaxy-focused spec. |
+| `MissionTransferForm` / `MissionTransferTable` / `MissionTransferView` | `AGGREGATION` | Aggregated target via SpaceShip `missions` relation; not exercised by the Galaxy-focused spec. |
+
+## Fallback Selectors (no testid/role-based alternative known)
+
+| Selector | Location | Reason |
+|---|---|---|
+| `locator('.MuiDataGrid-virtualScroller')` | `DataTestIdValidation.spec.ts` Galaxy columns test (~line 86) + Galaxy row actions test (~line 159) | MUI `DataGrid` does not expose a role-based or `data-testid` anchor for its virtualized scrolling container. The CSS class is the only stable handle in the current MUI version; each usage is annotated with a 3-line standardized comment. A role-based replacement requires a headed-mode experiment and remains a follow-up. |
+
+## Stability — Deferred Re-Run Note
+
+The code edits above (row-by-name replacements in the embedded Stars tests + fallback-justification comments) were applied under the `improve-datatestid-validation-tests` change but have **not** been re-verified via a 20× stability run in this session (app stack not running). The previous 20× run (documented above) validates the pre-edit code; re-verification under the new code is a follow-up task per that change's task 5.1.

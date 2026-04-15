@@ -80,6 +80,9 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await navigateToAccess(page, '󰵲 Galaxies');
 
     const columns = ViewGalaxyTable.table.table.columns;
+    // Fallback selector: MUI DataGrid's virtual scroller exposes no role-based or data-testid
+    // anchor for its scrollable container in the current MUI version; `.MuiDataGrid-virtualScroller`
+    // is the only stable handle. See testreport's Fallback Selectors section.
     const tableScroller = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
 
     await expect(page.getByTestId(columns.name.id)).toBeVisible();
@@ -149,7 +152,10 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     const rowActions = ViewGalaxyTable.table.table.rowActions;
 
-    // The actions column is off-screen due to table width — scroll right to reveal it
+    // The actions column is off-screen due to table width — scroll right to reveal it.
+    // Fallback selector: MUI DataGrid's virtual scroller exposes no role-based or data-testid
+    // anchor for its scrollable container in the current MUI version; `.MuiDataGrid-virtualScroller`
+    // is the only stable handle. See testreport's Fallback Selectors section.
     const tableContainer = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
     await tableContainer.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
     await page.waitForTimeout(300);
@@ -344,11 +350,13 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // Stars table column
     await expect(page.getByTestId(stars.columns.name.id)).toBeVisible();
 
-    // Create two stars so bulk actions appear
-    for (let i = 0; i < 2; i++) {
+    // Create two stars so bulk actions appear — keep both names in scope so rows can be
+    // identified by content (accessible name) rather than by DOM index.
+    const starName1 = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const starName2 = TEST_DATA_PREFIX + faker.string.alpha(10);
+    for (const starName of [starName1, starName2]) {
       await page.getByTestId(stars.toolbarActions.create.id).click();
       await page.waitForTimeout(500);
-      const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
       await page.waitForTimeout(300);
@@ -359,10 +367,11 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // Clear button appears when stars exist
     await expect(page.getByTestId(stars.toolbarActions.clear.id)).toBeVisible();
 
-    // Select both rows to reveal bulk actions
+    // Select both rows to reveal bulk actions — locate each row by its created name
+    // (content-filtered) rather than by DOM index, per testid-validation-quality-standards spec.
     const starsTable = page.getByTestId(stars._id);
-    await starsTable.getByRole('row').nth(1).locator('input[type="checkbox"]').check();
-    await starsTable.getByRole('row').nth(2).locator('input[type="checkbox"]').check();
+    await starsTable.getByRole('row', { name: new RegExp(starName1) }).locator('input[type="checkbox"]').check();
+    await starsTable.getByRole('row', { name: new RegExp(starName2) }).locator('input[type="checkbox"]').check();
     await page.waitForTimeout(300);
 
     await expect(page.getByTestId(stars.toolbarActions.bulkDelete.id)).toBeVisible();
@@ -411,9 +420,10 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await apiHelper.triggerAndWait(page, page.getByTestId(ViewStarForm.actions.create.id));
     await page.waitForTimeout(200);
 
-    // Assert row actions on the first star row
+    // Assert row actions on the created star — locate the row by its name (content-filtered)
+    // rather than by DOM index, per testid-validation-quality-standards spec.
     const starsTable = page.getByTestId(stars._id);
-    const row = starsTable.getByRole('row').nth(1);
+    const row = starsTable.getByRole('row', { name: new RegExp(starName) });
 
     // Delete is directly visible (only CRUD action with a defined action function)
     await expect(row.getByTestId(stars.rowActions.rowDelete.id)).toBeVisible();
