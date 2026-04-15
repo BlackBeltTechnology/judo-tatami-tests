@@ -77,3 +77,25 @@
 - **100% stability** over 20 consecutive runs (320 total test executions)
 - **1 bug found and fixed**: duplicate `data-testid` on Tags `<Autocomplete>` component in `judo-ui-react-template`
 - **1 test block removed**: InlineSingleAssociations (complex association prerequisites incompatible with testid-only validation scope)
+
+---
+
+## Not Rendered (VisualElementIds constant exists, no DOM element)
+
+### Generator behavior affecting this section
+
+Per the generator team: **when an entity appears as the target of a `relationKind="AGGREGATION"` relation, its form/table/view `data-testid` attributes are not emitted on access pages** (see `memory/project_aggregation_no_testid.md`). RelationTest's `.model` contains **13 AGGREGATION relations** targeting **3 distinct entity types**: TransferObjectC, TransferObjectE, TransferObjectH. `VisualElementIds` constants exist for these entities but their companion `*Form`/`*Table`/`*View` testids are suppressed on access pages. TransferObjectH is reachable through its own sidebar-level transfer-object variant (`TransferObjectHTransferObjectH_Table` / `_Form` / `_View_Edit`) and is exercised by the spec. TransferObjectC and TransferObjectE are reachable only through their aggregating parents and are not exercised by the current testid-only validation scope.
+
+**Aggregation audit:** 3 aggregation targets audited — 1 asserted via a sidebar-reachable Info variant (TransferObjectH via `TransferObjectHTransferObjectH_Form`/`_Table`/`_View_Edit`), 2 listed below with the `AGGREGATION` label.
+
+### Root-cause labels
+
+Each row below is labelled with one of the five categories defined in the `testid-validation-quality-standards` spec: `AGGREGATION`, `createable=false`, `feature-gap`, `unreachable-via-sidebar`, `conditional`.
+
+| Element | Label | Note |
+|---|---|---|
+| `TransferObjectTableExportButton` on all four access tables (`TransferObjectATransferObject_Table`, `InlineEditTransferInlineEditTransfer_Table`, `TagContainerTransferTagContainerTransfer_Table`, `TransferObjectHTransferObjectH_Table`) | `feature-gap` | Export button not emitted in access table toolbar DOM. Each "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
+| Tab clickable elements in `TransferObjectATransferObject_View.transferObject_View.tabBar` (Many/Single tabs) | `feature-gap` | Tab buttons do not render `data-testid`; the view test uses `getByRole('tab', { name })` to activate tabs (already noted in the run notes). |
+| `actions.cancel.id` and `actions.update.id` on all four view/edit pages (`TransferObjectATransferObject_View`, `InlineEditTransferInlineEditTransfer_View_Edit`, `TagContainerTransferTagContainerTransfer_View_Edit`, `TransferObjectHTransferObjectH_View_Edit`) | `conditional` | Cancel/update render only when the form has unsaved changes. Static view tests skip them. |
+| `TransferObjectCForm` / `TransferObjectCTable` / `TransferObjectCView` | `AGGREGATION` | Aggregated target on TransferObjectA's containment relations; not surfaced as a sidebar-reachable page. |
+| `TransferObjectEForm` / `TransferObjectETable` / `TransferObjectEView` | `AGGREGATION` | Aggregated target on TransferObjectA's containment relations; not surfaced as a sidebar-reachable page. |

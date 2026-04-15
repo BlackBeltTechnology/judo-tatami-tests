@@ -87,5 +87,19 @@ All 19 tests passed consistently across 20 repetitions with no flaky behaviour.
 
 ## Not Rendered (VisualElementIds constant exists, no DOM element)
 
-- `TransferObjectTableExportButton` — access table export button
-- `TabularReferenceTableRefreshButton` — embedded table refresh button
+### Generator behavior affecting this section
+
+Per the generator team: **when an entity appears as the target of a `relationKind="AGGREGATION"` relation, its form/table/view `data-testid` attributes are not emitted on access pages** (see `memory/project_aggregation_no_testid.md`). CRUDActionsTest's `.model` contains **6 AGGREGATION relations** targeting **3 distinct entity types**: ItemInfo, LidInfo, LiningInfo. `VisualElementIds` constants exist for these entities but their companion `*Form`/`*Table`/`*View` testids are suppressed on access pages. Reachable variants are exercised via the BoxManyRelations view page's embedded Items relation and the ItemInfo sub-entity form.
+
+**Aggregation audit:** 3 aggregation targets audited — 1 asserted via parent-view path (ItemInfo via `ItemInfoForm` in the sub-entity form test), 2 listed below with the `AGGREGATION` label.
+
+### Root-cause labels
+
+Each row below is labelled with one of the five categories defined in the `testid-validation-quality-standards` spec: `AGGREGATION`, `createable=false`, `feature-gap`, `unreachable-via-sidebar`, `conditional`.
+
+| Element | Label | Note |
+|---|---|---|
+| `TransferObjectTableExportButton` on the BoxManyRelations / BoxSingleRelations access table toolbars | `feature-gap` | Export button not emitted in access table toolbar DOM. The "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
+| `TabularReferenceTableRefreshButton` on the embedded Items table | `feature-gap` | Refresh button not emitted in embedded (`TabularReferenceFieldRelationDefinedTable`) toolbars. |
+| `LidInfoForm` / `LidInfoTable` / `LidInfoView` | `AGGREGATION` | Aggregated target via the `lid` / `redLid` relations on BoxManyRelations; not surfaced as a sidebar-reachable page. |
+| `LiningInfoForm` / `LiningInfoTable` / `LiningInfoView` | `AGGREGATION` | Aggregated target via the `lining` relation on BoxManyRelations; not surfaced as a sidebar-reachable page. |

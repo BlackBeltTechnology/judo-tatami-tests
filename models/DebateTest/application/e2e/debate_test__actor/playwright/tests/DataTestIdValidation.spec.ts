@@ -247,6 +247,7 @@ test.describe('Data-testid validation for ProTO view page', () => {
     await page.waitForTimeout(200);
     await page.getByTestId(argFormGroup.type.id).click();
     await page.getByRole('option', { name: 'PRO' }).click();
+    // MUI <TextField multiline> emits a visible + shadow textarea; .first() selects the user-facing one.
     await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill('pro desc');
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argFormSubmit.id), /.*get$/);
@@ -321,6 +322,7 @@ test.describe('Data-testid validation for ConTO view page', () => {
     await page.waitForTimeout(200);
     await page.getByTestId(argFormGroup.type.id).click();
     await page.getByRole('option', { name: 'CON' }).click();
+    // MUI <TextField multiline> emits a visible + shadow textarea; .first() selects the user-facing one.
     await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill('con desc');
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argFormSubmit.id), /.*get$/);
