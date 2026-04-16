@@ -9,18 +9,30 @@ import {
   openSingleRelationElementCreate,
   TEST_DATA_PREFIX,
 } from '../helpers/utils';
-import { ViewGalaxyForm } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewGalaxyView } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewStarForm } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewAstronomerTransferObject_Form } from '../helpers/visualElementIds/VisualElementIds';
-import { ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewMatterForm } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewMessageTable } from '../helpers/visualElementIds/VisualElementIds';
-import { BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewCreatureTemplateForm } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewCreatureTable } from '../helpers/visualElementIds/VisualElementIds';
-import { ViewPlanetView } from '../helpers/visualElementIds/VisualElementIds';
+import {
+  ViewGalaxyForm,
+  ViewGalaxyTable,
+  ViewGalaxyView,
+  ViewStarForm,
+  ViewAstronomerTransferObject_Form,
+  ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form,
+  ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Table,
+  ViewMatterForm,
+  ViewMatterTable,
+  ViewMatterView,
+  ViewMessageTable,
+  BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form,
+  BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Table,
+  ViewCreatureTemplateForm,
+  ViewCreatureTable,
+  ViewPlanetView,
+  CreatePageTestStarSystemTransferStarSystemTransfer_Form,
+  CreatePageTestStarSystemTransferStarSystemTransfer_Table,
+  CreatePageTestStarSystemTransferStarSystemTransfer_View_Edit,
+  EntitiesOnFrontendSpaceProbeSpaceProbe_Form,
+  EntitiesOnFrontendSpaceProbeSpaceProbe_Table,
+  EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit,
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Data-testid validation for Galaxy entity', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -50,7 +62,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
       page.getByTestId(actions.create.id),
       /.*list$/,
     );
-    await page.waitForTimeout(200);
     return galaxyName;
   };
 
@@ -94,8 +105,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Remaining columns are off-screen due to table width — scroll right to reveal them
     await tableScroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
-    await page.waitForTimeout(300);
-
     await expect(page.getByTestId(columns.intergalacticDust.id)).toBeVisible();
     await expect(page.getByTestId(columns.interstellarMedium.id)).toBeVisible();
     await expect(page.getByTestId(columns.discovered.id)).toBeVisible();
@@ -111,18 +120,13 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Open filter dialog via testid
     await page.getByTestId(filterButtonId).click();
-    await page.waitForTimeout(500);
-
     // The FilterDialog uses the filter button id as its base testid
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
     // Add the Name filter so "Clear all" appears (only shown when filters exist)
     await page.getByTestId(`${filterButtonId}-dropdown`).click();
-    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText('Name', { exact: true }).click();
-    await page.waitForTimeout(200);
-
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
 
@@ -134,8 +138,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Select a row to reveal bulk actions
     await tableHelper.getRow(page, 1).locator('input[type="checkbox"]').check();
-    await page.waitForTimeout(300);
-
     const toolbar = ViewGalaxyTable.table.table.toolbarActions;
     await expect(page.getByTestId(toolbar.bulkDelete.id)).toBeVisible();
   });
@@ -158,16 +160,12 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // is the only stable handle. See testreport's Fallback Selectors section.
     const tableContainer = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
     await tableContainer.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
-    await page.waitForTimeout(300);
-
     // Delete button is directly visible in the row actions column
     await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
 
     // View and operation buttons are inside the row action dropdown
     // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown)
     await page.locator('[data-testid$="/ClassType"]').click();
-    await page.waitForTimeout(300);
-
     await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.createDarkMatter.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible();
@@ -237,8 +235,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
       page.getByTestId(actions.create.id),
       /.*~list$/,
     );
-    await page.waitForTimeout(200);
-
     // Verify galaxy appears in table
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
@@ -322,11 +318,10 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await expect(page.getByTestId(actions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(actions.delete.id)).toBeVisible();
 
-    // Update button only appears after modifying a field
+    // Update button only appears after modifying a field (toBeVisible retries until debounce flushes)
     const nameInput = page.getByTestId(view.group.group_2.group.name.id).locator('input');
     await nameInput.click();
     await nameInput.fill('TempChange');
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(actions.update.id)).toBeVisible();
     await expect(page.getByTestId(actions.cancel.id)).toBeVisible();
   });
@@ -356,12 +351,11 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const starName2 = TEST_DATA_PREFIX + faker.string.alpha(10);
     for (const starName of [starName1, starName2]) {
       await page.getByTestId(stars.toolbarActions.create.id).click();
-      await page.waitForTimeout(500);
+      await expect(page.getByTestId(ViewStarForm.form.name.id)).toBeVisible();
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
       await page.waitForTimeout(300);
       await apiHelper.triggerAndWait(page, page.getByTestId(ViewStarForm.actions.create.id));
-      await page.waitForTimeout(200);
     }
 
     // Clear button appears when stars exist
@@ -372,8 +366,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const starsTable = page.getByTestId(stars._id);
     await starsTable.getByRole('row', { name: new RegExp(starName1) }).locator('input[type="checkbox"]').check();
     await starsTable.getByRole('row', { name: new RegExp(starName2) }).locator('input[type="checkbox"]').check();
-    await page.waitForTimeout(300);
-
     await expect(page.getByTestId(stars.toolbarActions.bulkDelete.id)).toBeVisible();
   });
 
@@ -388,17 +380,12 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Open Stars filter dialog
     await page.getByTestId(filterButtonId).click();
-    await page.waitForTimeout(500);
-
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
     // Add the Name filter so "Clear all" appears
     await page.getByTestId(`${filterButtonId}-dropdown`).click();
-    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText('Name', { exact: true }).click();
-    await page.waitForTimeout(200);
-
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
 
@@ -412,13 +399,12 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Create a star so row actions appear
     await page.getByTestId(stars.toolbarActions.create.id).click();
-    await page.waitForTimeout(500);
+    await expect(page.getByTestId(ViewStarForm.form.name.id)).toBeVisible();
     const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
     await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
     await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWait(page, page.getByTestId(ViewStarForm.actions.create.id));
-    await page.waitForTimeout(200);
 
     // Assert row actions on the created star — locate the row by its name (content-filtered)
     // rather than by DOM index, per testid-validation-quality-standards spec.
@@ -430,7 +416,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // View is inside the row action dropdown (transferOperationsDisplayed=0)
     await row.locator('[data-testid$="/RelationType"]').click();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(stars.rowActions.view.id)).toBeVisible();
   });
 
@@ -444,8 +429,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Click Create to open the Star form
     await page.getByTestId(stars.toolbarActions.create.id).click();
-    await page.waitForTimeout(500);
-
     // Star form page containers
     await expect(page.getByTestId(ViewStarForm._id)).toBeVisible();
     await expect(page.getByTestId(ViewStarForm.form._id)).toBeVisible();
@@ -474,7 +457,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
 
     // Action group operations are inside the DropdownButton menu — click to open
     await page.getByTestId(matter.actionGroup._id).click();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(matter.actionGroup.createDarkMatter.id)).toBeVisible();
     await expect(page.getByTestId(matter.actionGroup.createIntergalacticDust.id)).toBeVisible();
     await expect(page.getByTestId(matter.actionGroup.createInterstellarMedium.id)).toBeVisible();
@@ -503,8 +485,6 @@ test.describe('Data-testid validation for Galaxy entity', () => {
       page.getByTestId(actions.update.id),
       /.*get$/,
     );
-    await page.waitForTimeout(200);
-
     // Verify the new name persisted
     await expect(page.getByTestId(view.group.group_2.group.name.id).locator('input')).toHaveValue(newName);
   });
@@ -587,7 +567,6 @@ test.describe('BinaryTypeInput testids are present', () => {
 
     // Check the "Allow Upload" checkbox — upload is disabled until this is checked
     await page.getByTestId(form.switch.id).locator('input[type="checkbox"]').check();
-    await page.waitForTimeout(200);
 
     // Upload a minimal JPEG — download/view/remove only render after a file is uploaded
     // The hidden file input lives inside the upload button, not the TextField
@@ -596,8 +575,6 @@ test.describe('BinaryTypeInput testids are present', () => {
       mimeType: 'image/jpeg',
       buffer: Buffer.from('fake'),
     });
-    await page.waitForTimeout(300);
-
     await expect(page.getByTestId(jpgAndWord.download)).toBeVisible();
     await expect(page.getByTestId(jpgAndWord.view)).toBeVisible();
     await expect(page.getByTestId(jpgAndWord.remove)).toBeVisible();
@@ -641,10 +618,7 @@ test.describe('Action button testids are present', () => {
 
     // Open the row dropdown and click talkToGod — opens Message selector table
     await page.locator('[data-testid$="/ClassType"]').click();
-    await page.waitForTimeout(200);
     await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
-    await page.waitForTimeout(500);
-
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
   });
@@ -698,11 +672,262 @@ test.describe('Association table action testids are present', () => {
     ]);
 
     await page.locator('[data-testid$="/ClassType"]').click();
-    await page.waitForTimeout(200);
     await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
-    await page.waitForTimeout(500);
-
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
+  });
+});
+
+// ─── Star Systems entity tests ──────────────────────────────────────────────
+
+test.describe('Data-testid validation for Star Systems entity', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  const navigateToStarSystemsTable = async (page: Page) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, '󰙴 Star Systems');
+  };
+
+  const prepareStarSystemAndOpenView = async (page: Page): Promise<string> => {
+    const name = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const form = CreatePageTestStarSystemTransferStarSystemTransfer_Form;
+    await navigateToStarSystemsTable(page);
+    await createOnAccesList(page);
+    await page.getByTestId(form.starSystemTransfer_Form.attributes.name.id).locator('input').fill(name);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(form.actions.create.id),
+      /.*list$/,
+    );
+
+    // Open the view page of the created record via row dropdown
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+    ]);
+    await page.locator('[data-testid$="/ClassType"]').click();
+    const innerTable = CreatePageTestStarSystemTransferStarSystemTransfer_Table.starSystemTransfer_Table.starSystemTransfer_Table;
+    await page.getByTestId(innerTable.rowActions.view.id).click();
+    return name;
+  };
+
+  test('Star Systems table container and toolbar testids are present', async ({ page }) => {
+    await navigateToStarSystemsTable(page);
+
+    const table = CreatePageTestStarSystemTransferStarSystemTransfer_Table;
+    const innerTable = table.starSystemTransfer_Table.starSystemTransfer_Table;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.starSystemTransfer_Table._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+  });
+
+  test('Star Systems create form fields and actions are present', async ({ page }) => {
+    await navigateToStarSystemsTable(page);
+    await createOnAccesList(page);
+
+    const form = CreatePageTestStarSystemTransferStarSystemTransfer_Form;
+    await expect(page.getByTestId(form._id)).toBeVisible();
+    await expect(page.getByTestId(form.starSystemTransfer_Form._id)).toBeVisible();
+    await expect(page.getByTestId(form.starSystemTransfer_Form.attributes.name.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
+  });
+
+  test('Star Systems view page fields and actions are present', async ({ page }) => {
+    await prepareStarSystemAndOpenView(page);
+
+    const view = CreatePageTestStarSystemTransferStarSystemTransfer_View_Edit;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.starSystemTransfer_View_Edit._id)).toBeVisible();
+    await expect(page.getByTestId(view.starSystemTransfer_View_Edit.attributes.name.id)).toBeVisible();
+
+    // Actions (skip cancel/update — conditional; skip delete — deleteable="false" in model)
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+  });
+});
+
+// ─── Space Probes entity tests ──────────────────────────────────────────────
+
+test.describe('Data-testid validation for Space Probes entity', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  const navigateToSpaceProbesTable = async (page: Page) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Space Probes/);
+  };
+
+  const prepareSpaceProbeAndOpenView = async (page: Page): Promise<string> => {
+    const name = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const form = EntitiesOnFrontendSpaceProbeSpaceProbe_Form;
+    await navigateToSpaceProbesTable(page);
+    await createOnAccesList(page);
+    await page.getByTestId(form.spaceProbe_Form.attributes.name.id).locator('input').fill(name);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(form.actions.create.id),
+      /.*list$/,
+    );
+
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+    ]);
+    await page.locator('[data-testid$="/ClassType"]').click();
+    const innerTable = EntitiesOnFrontendSpaceProbeSpaceProbe_Table.spaceProbe_Table.spaceProbe_Table;
+    await page.getByTestId(innerTable.rowActions.view.id).click();
+    return name;
+  };
+
+  test('Space Probes table container and toolbar testids are present', async ({ page }) => {
+    await navigateToSpaceProbesTable(page);
+
+    const table = EntitiesOnFrontendSpaceProbeSpaceProbe_Table;
+    const innerTable = table.spaceProbe_Table.spaceProbe_Table;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.spaceProbe_Table._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.mass.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.lastMissionDate.id)).toBeVisible();
+  });
+
+  test('Space Probes create form fields and actions are present', async ({ page }) => {
+    await navigateToSpaceProbesTable(page);
+    await createOnAccesList(page);
+
+    const form = EntitiesOnFrontendSpaceProbeSpaceProbe_Form;
+    await expect(page.getByTestId(form._id)).toBeVisible();
+    await expect(page.getByTestId(form.spaceProbe_Form._id)).toBeVisible();
+    await expect(page.getByTestId(form.spaceProbe_Form.attributes.name.id)).toBeVisible();
+    await expect(page.getByTestId(form.spaceProbe_Form.attributes.mass.id)).toBeVisible();
+    await expect(page.getByTestId(form.spaceProbe_Form.attributes.lastMissionDate.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
+  });
+
+  test('Space Probes view page fields and actions are present', async ({ page }) => {
+    await prepareSpaceProbeAndOpenView(page);
+
+    const view = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.spaceProbe_View_Edit._id)).toBeVisible();
+    await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.name.id)).toBeVisible();
+    await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.mass.id)).toBeVisible();
+    await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.lastMissionDate.id)).toBeVisible();
+
+    // Actions (skip cancel/update — conditional)
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.delete.id)).toBeVisible();
+  });
+});
+
+// ─── Spaceships table and view tests ────────────────────────────────────────
+
+test.describe('Data-testid validation for Spaceships table and view', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  test('Spaceships table container, toolbar, and columns are present', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, '󰑣 Spaceships');
+
+    const table = ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Table;
+    const innerTable = table.spaceShipTransfer_Table.spaceShipTransfer_Table;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.spaceShipTransfer_Table._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+  });
+
+  // View test not feasible: SpaceShipTransfer has createable="false" in the model;
+  // form opens but submission has no effect, and no seed data exists.
+  // View_Edit constant documented in testreport.md Not Rendered section.
+});
+
+// ─── Documents of Galaxies table and view tests ─────────────────────────────
+
+test.describe('Data-testid validation for Documents of Galaxies table and view', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  test('Documents table container, toolbar, and columns are present', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Documents/);
+
+    const table = BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Table;
+    const innerTable = table.galaxyDocumentTransfer_Table.galaxyDocumentTransfer_Table;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.galaxyDocumentTransfer_Table._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.switch.id)).toBeVisible();
+  });
+
+  // View test not feasible: GalaxyDocumentTransfer has createable="false" in the model;
+  // form opens but submission has no effect, and no seed data exists.
+  // View_Edit constant documented in testreport.md Not Rendered section.
+});
+
+// ─── Matters table and view tests ───────────────────────────────────────────
+
+test.describe('Data-testid validation for Matters table and view', () => {
+  const tableHelper: TableHelper = new TableHelper();
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  test('Matters table container, toolbar, and columns are present', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Matters/);
+
+    const table = ViewMatterTable;
+    const innerTable = table.table.table;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.table._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable._id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.type.id)).toBeVisible();
+    await expect(page.getByTestId(innerTable.columns.mass.id)).toBeVisible();
+  });
+
+  test('Matters view page fields and actions are present', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
+    await navigateToAccess(page, /Matters/);
+
+    // Table has pre-existing Matter rows — click first row's cell to navigate to view
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      tableHelper.getCell(tableHelper.getRow(page, 1), 'type'),
+      /.*get$/,
+    );
+
+    const view = ViewMatterView;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.view._id)).toBeVisible();
+    await expect(page.getByTestId(view.view.type.id)).toBeVisible();
+    await expect(page.getByTestId(view.view.mass.id)).toBeVisible();
+
+    // Actions (skip cancel/update — conditional)
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.delete.id)).toBeVisible();
   });
 });
