@@ -40,30 +40,7 @@
 
 ---
 
-## Stability Run — 20 iterations — 2026-04-09
-
-| Run | Result | Duration |
-|-----|--------|----------|
-| 1 | 16 passed | 23.7s |
-| 2 | 16 passed | 24.4s |
-| 3 | 16 passed | 24.4s |
-| 4 | 16 passed | 24.7s |
-| 5 | 16 passed | 23.8s |
-| 6 | 16 passed | 25.1s |
-| 7 | 16 passed | 24.8s |
-| 8 | 16 passed | 24.8s |
-| 9 | 16 passed | 25.5s |
-| 10 | 16 passed | 24.4s |
-| 11 | 16 passed | 24.1s |
-| 12 | 16 passed | 23.8s |
-| 13 | 16 passed | 24.6s |
-| 14 | 16 passed | 25.0s |
-| 15 | 16 passed | 24.6s |
-| 16 | 16 passed | 24.6s |
-| 17 | 16 passed | 24.4s |
-| 18 | 16 passed | 24.6s |
-| 19 | 16 passed | 24.4s |
-| 20 | 16 passed | 24.4s |
+## Stability Run 1 — 20 iterations — 2026-04-09 (16 tests)
 
 **Pass rate: 100% (320/320 tests across 20 runs)**  
 **Average duration: 24.5s**  
@@ -71,10 +48,41 @@
 
 ---
 
+## Stability Run 2 — 20 iterations — 2026-04-16 (25 tests)
+
+| Run | Result | Duration |
+|-----|--------|----------|
+| 1 | 25 passed | 33.9s |
+| 2 | 25 passed | 32.8s |
+| 3 | 25 passed | 33.4s |
+| 4 | 25 passed | 34.4s |
+| 5 | 25 passed | 35.3s |
+| 6 | 25 passed | 34.2s |
+| 7 | 25 passed | 36.2s |
+| 8 | 25 passed | 35.6s |
+| 9 | 25 passed | 37.2s |
+| 10 | 25 passed | 36.3s |
+| 11 | 25 passed | 36.5s |
+| 12 | 25 passed | 36.5s |
+| 13 | 25 passed | 37.8s |
+| 14 | 25 passed | 36.7s |
+| 15 | 25 passed | 35.5s |
+| 16 | 25 passed | 36.3s |
+| 17 | 25 passed | 36.5s |
+| 18 | 25 passed | 36.1s |
+| 19 | 25 passed | 36.2s |
+| 20 | 25 passed | 35.8s |
+
+**Pass rate: 100% (500/500 tests across 20 runs)**  
+**Average duration: 35.6s**  
+**Flaky tests: 0**
+
+---
+
 ## Summary
 
-- **16 tests** covering 4 transfer object types (TransferObjectA, InlineEditTransfer, TagContainerTransfer, TransferObjectH) across table, form, and view pages
-- **100% stability** over 20 consecutive runs (320 total test executions)
+- **25 tests** covering 7 transfer object types (TransferObjectA, InlineEditTransfer, TagContainerTransfer, TransferObjectH, TransferObjectB, TransferObjectD, TransferObjectF) across table, form, and view pages
+- **100% stability** over 2 × 20 consecutive runs (820 total test executions across both runs)
 - **1 bug found and fixed**: duplicate `data-testid` on Tags `<Autocomplete>` component in `judo-ui-react-template`
 - **1 test block removed**: InlineSingleAssociations (complex association prerequisites incompatible with testid-only validation scope)
 
@@ -94,8 +102,12 @@ Each row below is labelled with one of the five categories defined in the `testi
 
 | Element | Label | Note |
 |---|---|---|
-| `TransferObjectTableExportButton` on all four access tables (`TransferObjectATransferObject_Table`, `InlineEditTransferInlineEditTransfer_Table`, `TagContainerTransferTagContainerTransfer_Table`, `TransferObjectHTransferObjectH_Table`) | `feature-gap` | Export button not emitted in access table toolbar DOM. Each "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
+| `ActorDashboard` | `dashboard-shell` | Dashboard container — testids present on shell but no visual elements to assert beyond the sidebar. |
+| `InlineSingleAssociationsInlineSingleAssociations_Form` | `complex-prerequisites` | Requires pre-existing TransferObjectB records; testid-only validation cannot seed the required association data. |
+| `InlineSingleAssociationsInlineSingleAssociations_Table` | `complex-prerequisites` | Same as above — sidebar-accessible but requires pre-seeded association data. |
+| `InlineSingleAssociationsInlineSingleAssociations_View_Edit` | `complex-prerequisites` | Same as above. |
+| `TransferObjectCTransferObject_Form` / `TransferObjectCTransferObject_Table` / `TransferObjectCTransferObject_View` | `AGGREGATION` | Sidebar-accessible but testids suppressed by generator — aggregated target on TransferObjectA's containment relations. |
+| `TransferObjectETransferObject_Form` / `TransferObjectETransferObject_Table` / `TransferObjectETransferObject_View` | `AGGREGATION` | Sidebar-accessible but testids suppressed by generator — aggregated target on TransferObjectA's containment relations. |
+| `TransferObjectTableExportButton` on all seven access tables | `feature-gap` | Export button not emitted in access table toolbar DOM. Each "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
 | Tab clickable elements in `TransferObjectATransferObject_View.transferObject_View.tabBar` (Many/Single tabs) | `feature-gap` | Tab buttons do not render `data-testid`; the view test uses `getByRole('tab', { name })` to activate tabs (already noted in the run notes). |
-| `actions.cancel.id` and `actions.update.id` on all four view/edit pages (`TransferObjectATransferObject_View`, `InlineEditTransferInlineEditTransfer_View_Edit`, `TagContainerTransferTagContainerTransfer_View_Edit`, `TransferObjectHTransferObjectH_View_Edit`) | `conditional` | Cancel/update render only when the form has unsaved changes. Static view tests skip them. |
-| `TransferObjectCForm` / `TransferObjectCTable` / `TransferObjectCView` | `AGGREGATION` | Aggregated target on TransferObjectA's containment relations; not surfaced as a sidebar-reachable page. |
-| `TransferObjectEForm` / `TransferObjectETable` / `TransferObjectEView` | `AGGREGATION` | Aggregated target on TransferObjectA's containment relations; not surfaced as a sidebar-reachable page. |
+| `actions.cancel.id` and `actions.update.id` on all seven view/edit pages | `conditional` | Cancel/update render only when the form has unsaved changes. Static view tests skip them. |
