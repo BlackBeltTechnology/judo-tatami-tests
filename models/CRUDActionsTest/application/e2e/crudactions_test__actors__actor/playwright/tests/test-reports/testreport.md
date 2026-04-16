@@ -99,7 +99,13 @@ Each row below is labelled with one of the five categories defined in the `testi
 
 | Element | Label | Note |
 |---|---|---|
+| `ActorDashboard` | `dashboard-shell` | Dashboard container — testids present on shell but no visual elements to assert beyond the sidebar. |
+| `ThingInfoThingInfo` | `unreachable-via-sidebar` | Reachable only via BoxManyRelations `things`/`bigThings` embedded relations; no sidebar entry. |
+| `ThingInfoForm` | `unreachable-via-sidebar` | Reachable only via BoxManyRelations `things`/`bigThings` embedded relations; no sidebar entry. |
+| `ThingInfoView` | `unreachable-via-sidebar` | Reachable only via BoxManyRelations `things`/`bigThings` embedded relations; no sidebar entry. |
+| `ItemInfoItemInfo` | `unreachable-via-sidebar` | ItemInfoForm tested via embedded Items table; Table page not independently accessible from sidebar. |
+| `ItemInfoView` | `unreachable-via-sidebar` | ItemInfoForm tested via embedded Items table; View page not independently accessible from sidebar. |
+| `LidInfoLidInfo` / `LidInfoForm` / `LidInfoView` | `AGGREGATION` | Aggregated target via the `lid` / `redLid` relations on BoxManyRelations; not surfaced as a sidebar-reachable page. |
+| `LiningInfoLiningInfo` / `LiningInfoForm` / `LiningInfoView` | `AGGREGATION` | Aggregated target via the `lining` relation on BoxManyRelations; not surfaced as a sidebar-reachable page. |
 | `TransferObjectTableExportButton` on the BoxManyRelations / BoxSingleRelations access table toolbars | `feature-gap` | Export button not emitted in access table toolbar DOM. The "table container and toolbar testids are present" test asserts only `filter`, `refresh`, and `create`. |
 | `TabularReferenceTableRefreshButton` on the embedded Items table | `feature-gap` | Refresh button not emitted in embedded (`TabularReferenceFieldRelationDefinedTable`) toolbars. |
-| `LidInfoForm` / `LidInfoTable` / `LidInfoView` | `AGGREGATION` | Aggregated target via the `lid` / `redLid` relations on BoxManyRelations; not surfaced as a sidebar-reachable page. |
-| `LiningInfoForm` / `LiningInfoTable` / `LiningInfoView` | `AGGREGATION` | Aggregated target via the `lining` relation on BoxManyRelations; not surfaced as a sidebar-reachable page. |

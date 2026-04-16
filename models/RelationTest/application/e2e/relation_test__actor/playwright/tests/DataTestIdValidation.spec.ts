@@ -11,6 +11,15 @@ import {
   TransferObjectATransferObject_Table,
   TransferObjectATransferObject_Form,
   TransferObjectATransferObject_View,
+  TransferObjectBTransferObject_Table,
+  TransferObjectBTransferObject_Form,
+  TransferObjectBTransferObject_View,
+  TransferObjectDTransferObject_Table,
+  TransferObjectDTransferObject_Form,
+  TransferObjectDTransferObject_View,
+  TransferObjectFTransferObject_Table,
+  TransferObjectFTransferObject_Form,
+  TransferObjectFTransferObject_View,
   InlineEditTransferInlineEditTransfer_Table,
   InlineEditTransferInlineEditTransfer_Form,
   InlineEditTransferInlineEditTransfer_View_Edit,
@@ -433,5 +442,212 @@ test.describe('Data-testid validation for TransferObjectH entity', () => {
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
     await expect(page.getByTestId(actions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(actions.delete.id)).toBeVisible();
+  });
+});
+
+/* ============================================================================
+ * TransferObjectB — table, form, and view tests
+ * ==========================================================================*/
+test.describe('Data-testid validation for TransferObjectB entity', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  const navigateToTable = async (page: Page) => {
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/);
+  };
+
+  const prepareTransferObjectB = async (page: Page): Promise<string> => {
+    const fieldValue = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const form = TransferObjectBTransferObject_Form.transferObject_Form;
+    const actions = TransferObjectBTransferObject_Form.actions;
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+    await page.getByTestId(form.field.id).locator('input').click();
+    await page.getByTestId(form.field.id).locator('input').fill(fieldValue);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(actions.create.id), /.*list$/);
+    return fieldValue;
+  };
+
+  test('table container, toolbar, and column have testids', async ({ page }) => {
+    await navigateToTable(page);
+    const table = TransferObjectBTransferObject_Table;
+    const toolbar = table.transferObject_Table.transferObject_Table.toolbarActions;
+    const columns = table.transferObject_Table.transferObject_Table.columns;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table.transferObject_Table._id)).toBeVisible();
+
+    await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
+    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+  });
+
+  test('create form fields and actions have testids', async ({ page }) => {
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+
+    const form = TransferObjectBTransferObject_Form;
+    await expect(page.getByTestId(form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form.field.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
+  });
+
+  test('view page containers, field, and actions have testids', async ({ page }) => {
+    const fieldValue = await prepareTransferObjectB(page);
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Field', startOption: 'Like', option: 'Like', value: fieldValue, type: 'text' },
+    ]);
+    await navigateToAnAccessListElement(page, page, fieldValue);
+
+    const view = TransferObjectBTransferObject_View;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View.field.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.delete.id)).toBeVisible();
+  });
+});
+
+/* ============================================================================
+ * TransferObjectD — table, form, and view tests
+ * ==========================================================================*/
+test.describe('Data-testid validation for TransferObjectD entity', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  const navigateToTable = async (page: Page) => {
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectD' }), /.*~list$/);
+  };
+
+  const prepareTransferObjectD = async (page: Page): Promise<string> => {
+    const fieldValue = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const form = TransferObjectDTransferObject_Form.transferObject_Form;
+    const actions = TransferObjectDTransferObject_Form.actions;
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectDTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+    await page.getByTestId(form.field.id).locator('input').click();
+    await page.getByTestId(form.field.id).locator('input').fill(fieldValue);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(actions.create.id), /.*list$/);
+    return fieldValue;
+  };
+
+  test('table container, toolbar, and column have testids', async ({ page }) => {
+    await navigateToTable(page);
+    const table = TransferObjectDTransferObject_Table;
+    const toolbar = table.transferObject_Table.transferObject_Table.toolbarActions;
+    const columns = table.transferObject_Table.transferObject_Table.columns;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table.transferObject_Table._id)).toBeVisible();
+
+    await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
+    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+  });
+
+  test('create form fields and actions have testids', async ({ page }) => {
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectDTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+
+    const form = TransferObjectDTransferObject_Form;
+    await expect(page.getByTestId(form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form.field.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
+  });
+
+  test('view page containers, field, and actions have testids', async ({ page }) => {
+    const fieldValue = await prepareTransferObjectD(page);
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Field', startOption: 'Like', option: 'Like', value: fieldValue, type: 'text' },
+    ]);
+    await navigateToAnAccessListElement(page, page, fieldValue);
+
+    const view = TransferObjectDTransferObject_View;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View.field.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.delete.id)).toBeVisible();
+  });
+});
+
+/* ============================================================================
+ * TransferObjectF — table, form, and view tests
+ * ==========================================================================*/
+test.describe('Data-testid validation for TransferObjectF entity', () => {
+  const apiHelper: ApiHelper = new ApiHelper();
+
+  const navigateToTable = async (page: Page) => {
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/);
+  };
+
+  const prepareTransferObjectF = async (page: Page): Promise<string> => {
+    const fieldValue = TEST_DATA_PREFIX + faker.string.alpha(10);
+    const form = TransferObjectFTransferObject_Form.transferObject_Form;
+    const actions = TransferObjectFTransferObject_Form.actions;
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectFTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+    await page.getByTestId(form.field.id).locator('input').click();
+    await page.getByTestId(form.field.id).locator('input').fill(fieldValue);
+    await page.waitForTimeout(300);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(actions.create.id), /.*list$/);
+    return fieldValue;
+  };
+
+  test('table container, toolbar, and column have testids', async ({ page }) => {
+    await navigateToTable(page);
+    const table = TransferObjectFTransferObject_Table;
+    const toolbar = table.transferObject_Table.transferObject_Table.toolbarActions;
+    const columns = table.transferObject_Table.transferObject_Table.columns;
+
+    await expect(page.getByTestId(table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table._id)).toBeVisible();
+    await expect(page.getByTestId(table.transferObject_Table.transferObject_Table._id)).toBeVisible();
+
+    await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
+    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+  });
+
+  test('create form fields and actions have testids', async ({ page }) => {
+    await navigateToTable(page);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectFTransferObject_Table.transferObject_Table.transferObject_Table.toolbarActions.create.id), /.*template$/);
+
+    const form = TransferObjectFTransferObject_Form;
+    await expect(page.getByTestId(form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form._id)).toBeVisible();
+    await expect(page.getByTestId(form.transferObject_Form.field.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
+  });
+
+  test('view page containers, field, and actions have testids', async ({ page }) => {
+    const fieldValue = await prepareTransferObjectF(page);
+    await openAddAndApplyFilters(page, apiHelper, [
+      { attributeName: 'Field', startOption: 'Like', option: 'Like', value: fieldValue, type: 'text' },
+    ]);
+    await navigateToAnAccessListElement(page, page, fieldValue);
+
+    const view = TransferObjectFTransferObject_View;
+    await expect(page.getByTestId(view._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View._id)).toBeVisible();
+    await expect(page.getByTestId(view.transferObject_View.field.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();
+    await expect(page.getByTestId(view.actions.delete.id)).toBeVisible();
   });
 });

@@ -70,7 +70,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     ]);
 
     await tableHelper.getRow(page, 1).locator('input[type="checkbox"]').check();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(toolbar.bulkDelete.id)).toBeVisible();
   });
 
@@ -88,16 +87,13 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     const filterButtonId = toolbar.filter.id;
 
     await page.getByTestId(filterButtonId).click();
-    await page.waitForTimeout(500);
 
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
     // Add the Colour filter so "Clear all" appears
     await page.getByTestId(`${filterButtonId}-dropdown`).click();
-    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText('COLOUR', { exact: true }).click();
-    await page.waitForTimeout(200);
 
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
@@ -114,7 +110,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
 
     // View button is inside the row action dropdown
     await page.locator('[data-testid$="/ClassType"]').click();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
   });
 
@@ -222,16 +217,13 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     const filterButtonId = items.toolbarActions.filter.id;
 
     await page.getByTestId(filterButtonId).click();
-    await page.waitForTimeout(500);
 
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
     // Add the NAME filter so "Clear all" appears
     await page.getByTestId(`${filterButtonId}-dropdown`).click();
-    await page.waitForTimeout(200);
     await page.getByRole('menu').getByText('NAME', { exact: true }).click();
-    await page.waitForTimeout(200);
 
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
@@ -247,7 +239,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
 
     // Create an Item so row actions appear
     await page.getByTestId(items.toolbarActions.create.id).click();
-    await page.waitForTimeout(500);
     const itemName = TEST_DATA_PREFIX + faker.string.alpha(10);
     await page.getByTestId(ItemInfoForm.form.attributes.name.id).locator('input').fill(itemName);
     await page.waitForTimeout(300);
@@ -255,7 +246,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
       page,
       page.getByTestId(ItemInfoForm.actions.create.id),
     );
-    await page.waitForTimeout(200);
 
     // rowDelete is inline
     const itemsTable = page.getByTestId(items._id);
@@ -263,7 +253,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
 
     // view is inside the row action dropdown
     await itemsTable.locator('[data-testid$="/RelationType"]').click();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId(items.rowActions.view.id)).toBeVisible();
   });
 
@@ -276,7 +265,6 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
 
     const items = BoxManyRelationsView.view.storedContainmentRelations.items;
     await page.getByTestId(items.toolbarActions.create.id).click();
-    await page.waitForTimeout(500);
 
     const form = ItemInfoForm;
     await expect(page.getByTestId(form._id)).toBeVisible();

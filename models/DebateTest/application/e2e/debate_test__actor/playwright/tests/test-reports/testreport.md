@@ -118,6 +118,13 @@ Each row below is labelled with one of the five categories defined in the `testi
 
 | Element | Label | Note |
 |---|---|---|
+| `ActorDashboard` | `dashboard-shell` | Dashboard container — testids present on shell but no visual elements to assert beyond the sidebar. |
+| `ProTOTransferObject_Form` | `AGGREGATION` | ProTO is an aggregation target; Form page is not independently accessible. View is tested via DebateTO embedded pros table navigation. |
+| `ProTOTransferObject_Table` | `AGGREGATION` | ProTO is an aggregation target; Table page is not independently accessible. View is tested via DebateTO embedded pros table navigation. |
+| `ConTOTransferObject_Form` | `AGGREGATION` | ConTO is an aggregation target; Form page is not independently accessible. View is tested via DebateTO embedded cons table navigation. |
+| `ConTOTransferObject_Table` | `AGGREGATION` | ConTO is an aggregation target; Table page is not independently accessible. View is tested via DebateTO embedded cons table navigation. |
+| `CreateArgumentInputCreateArgumentInput_Table` | `unreachable-via-sidebar` | CreateArgumentInput is an operation-input form; Table page is generated but not rendered in the UI. |
+| `CreateArgumentInputCreateArgumentInput_View` | `unreachable-via-sidebar` | CreateArgumentInput is an operation-input form; View page is generated but not rendered in the UI. |
 | `TabularReferenceTableRefreshButton` on embedded `pros` and `cons` tables | `feature-gap` | Refresh button not emitted in embedded (`TabularReferenceFieldRelationDefinedTable`) toolbars. |
 | `formInner.buttons.*` wrapper + `ok`/`cancel` buttons on CreateArgumentInput | `feature-gap` | Unmapped operation-input dialog does not wrap submit controls in the testid group. |
 | `actions.delete.id` on ProTO / ConTO view pages | `conditional` | Delete renders only when the argument is mutable; the read-only argument view suppresses it. Static view tests skip it. |
@@ -132,5 +139,5 @@ A standardized `.first()` justification comment was added above both `locator('t
 
 - **12 tests** covering the recursive debate tree: DebateTO entity (table + form + view + embedded pros/cons), CreateArgumentInput unmapped operation form, ProTO and ConTO argument view pages with voteUp/voteDown/createArgument operations
 - **100% stability** over 20 consecutive runs (240 total test executions, 0 flakes, 0 retries)
-- **3 generator gaps documented** as "not rendered" (embedded refresh button, operation-form button wrapper, conditional view-page delete)
+- **10 items documented** as "not rendered": 1 dashboard-shell, 4 AGGREGATION (ProTO/ConTO Form+Table), 2 unreachable-via-sidebar (CreateArgumentInput Table+View), 2 feature-gap (embedded refresh, form button wrapper), 1 conditional (view-page delete)
 - **2 test-stability patterns adopted** (explicit focus before fill + waitForTimeout between inputs; `triggerAndWaitWithRegex(/.*list$/)` for create-then-navigate flows) — committed in `588294dc`
