@@ -10,9 +10,16 @@ import {
     openAddAndApplyFilters,
     openClearAndApplyFilters,
     openFilter,
+    selecAllRowsOnTable,
     TEST_DATA_PREFIX
 } from '../helpers/utils';
-import { BoxManyRelationsView, ItemInfoItemInfo } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    BoxManyRelationsBoxManyRelations,
+    BoxManyRelationsView,
+    ItemInfoItemInfo,
+    ThingInfoForm,
+    ThingInfoThingInfo,
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test CRUD actions on many relations', () => {
     const SIZE_OPTIONS = ['big', 'medium', 'small', 'tiny', 'huge'];
@@ -240,7 +247,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText(thingName1);
         await expect(page.getByRole('grid')).toContainText('huge');
 
-        await page.getByRole('row', { name: `Select row ${thingName1} huge` }).getByRole('button').click();
+        await page.getByRole('row', { name: `Select row ${thingName1} huge` }).getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.delete.id).click();
 
         await page.getByRole('button', { name: 'Yes' }).click();
 
@@ -251,11 +258,11 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByLabel('Name', { exact: true }).fill(thingName1);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ThingInfoForm.actions.create.id), /.*list$/);
 
-        await page.getByLabel('Select all rows').check();
+        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
 
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -315,7 +322,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByTestId(BoxManyRelationsView.items._id).first().getByRole('button', {name: /.*Create/}).click();
+        await page.getByTestId(BoxManyRelationsView.view.storedContainmentRelations.items._id).first().getByRole('button', {name: /.*Create/}).click();
 
         await page.getByLabel('Name', { exact: true }).fill(name0);
         await page.waitForTimeout(200);        
@@ -363,7 +370,7 @@ test.describe('Test CRUD actions on many relations', () => {
         const nameInternal4 = TEST_DATA_PREFIX + faker.string.alpha(10);
         const sizeInternal4 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
-        const recycledItems = page.getByTestId(BoxManyRelationsView.recycledItems._id);
+        const recycledItems = page.getByTestId(BoxManyRelationsView.view.storedAssociationRelations.recycledItems._id);
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
@@ -451,7 +458,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
+        await recycledItems.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
         await page.waitForTimeout(500);
         await page.getByRole('menuitem').getByText('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
@@ -624,8 +631,8 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
+        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
+        await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkRemove.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*remove$/);
 
         await expect(page.getByRole('grid')).not.toContainText(name0);
@@ -668,12 +675,11 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'needle', type: 'text' },
         ]);
         // we need to wait for the remove to update before we delete afterwards :D
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌸 Remove' }).first(), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.remove.id).first(), /.*list$/);
 
         await openClearAndApplyFilters(page, apiHelper, 1);
-        await page.waitForTimeout(300);
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
+        await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
 
         await expect(page.getByRole('grid')).not.toContainText(name0);
@@ -791,8 +797,8 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰌸 Remove' }).first().click();
+        await selecAllRowsOnTable(page, page.getByTestId(ItemInfoItemInfo.itemInfo._id));
+        await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.toolbarActions.bulkRemove.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
@@ -923,8 +929,8 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
         ]);
 
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await selecAllRowsOnTable(page, page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations._id));
+        await page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.toolbarActions.bulkDelete.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
     });
 });
