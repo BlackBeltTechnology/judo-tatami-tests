@@ -133,7 +133,7 @@ test.describe('Test CRUD actions on single relations', () => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const componentLocator = page.getByTestId(BoxSingleRelationsView.lining.id).first();
+        const componentLocator = page.getByTestId(BoxSingleRelationsView.view.storedContainmentRelations.lining.id).first();
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
@@ -192,7 +192,7 @@ test.describe('Test CRUD actions on single relations', () => {
         const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
         const color2 = TEST_DATA_PREFIX + faker.string.alpha(10);
 
-        const componentLocator = page.getByTestId(BoxSingleRelationsView.lid.id).first();
+        const componentLocator = page.getByTestId(BoxSingleRelationsView.view.storedAssociationRelations.lid.id).first();
 
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
