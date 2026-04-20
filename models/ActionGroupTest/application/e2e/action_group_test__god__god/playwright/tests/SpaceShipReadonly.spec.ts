@@ -298,7 +298,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
     });
 
     test('Test min and max range of numeric values', async ({ page }) => {
-     const Space_Ship_Transfer_Form = ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form;
+     const Space_Ship_Transfer_Form = ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form.spaceShipTransfer_Form.attributes;
      const spaceShipName = TEST_DATA_PREFIX + faker.string.alpha(10);
      await page.goto('');
      await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
