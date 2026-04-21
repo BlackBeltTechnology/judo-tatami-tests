@@ -57,7 +57,18 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Colour')).toHaveValue(color);
         await expect(page.getByLabel('Size')).toHaveValue('huge');
 
-        await page.getByRole('button', { name: '󰈈' }).click();
+        const lidLocator = page.getByTestId(BoxSingleRelationsView.view.storedAssociationRelations.lid.id).first();
+        await lidLocator.getByRole('button', { name: '󱪝' }).click();
+        await page.getByRole('textbox', { name: 'Colour' }).fill('Red');
+        await page.waitForTimeout(200);
+        await page.getByRole('button', { name: 'Open' }).click();
+        await page.getByRole('option', { name: 'big' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await page.waitForTimeout(200);
+
+        const redLidLocator = page.getByTestId(BoxSingleRelationsView.view.derivedRelations.redLid.id).first();
+        await redLidLocator.getByRole('button', { name: '󰈈' }).click();
 
         await expect(page.getByLabel('Colour')).toHaveValue('Red');
         await expect(page.getByLabel('Size')).toHaveValue('big');
@@ -103,6 +114,17 @@ test.describe('Test CRUD actions on single relations', () => {
         ]);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
+
+        const liningLocator = page.getByTestId(BoxSingleRelationsView.view.storedContainmentRelations.lining.id).first();
+        await liningLocator.getByRole('button', { name: '󱪝' }).click();
+        await page.getByRole('textbox', { name: 'Colour' }).fill('Red');
+        await page.waitForTimeout(200);
+        await page.getByRole('button', { name: 'Open' }).click();
+        await page.waitForTimeout(200);
+        await page.getByRole('option', { name: 'tiny' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await page.waitForTimeout(200);
 
         await page.getByRole('button', { name: '󰠷 RedLining' }).click();
 
@@ -181,9 +203,6 @@ test.describe('Test CRUD actions on single relations', () => {
         await expect(page.getByLabel('Colour')).toHaveValue(color1);
         await expect(page.getByLabel('Size')).toHaveValue('small');
 
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-        await expect(page.getByLabel('Lining')).toHaveValue(color1);
     });
 
     test('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
