@@ -1,8 +1,56 @@
-# DataTestIdValidation.spec.ts — Test Report
+# CRUDActionsTest / Actor — Test Report
 
 **Model:** CRUDActionsTest  
 **Actor:** Actor  
-**Test file:** `tests/DataTestIdValidation.spec.ts`  
+**Test files:**
+- `tests/CrudActionsOnManyRelationsTest.spec.ts`
+- `tests/CrudActionsOnSingleRelationsTest.spec.ts`
+- `tests/DataTestIdValidation.spec.ts`
+
+---
+
+## Run 4 — Full suite (all 3 spec files) — 2026-04-22
+
+**Command:** `npx playwright test` (default workers, chromium only)  
+**Duration:** 3m 8s (188.3s)  
+**Overall:** 27 passed · 5 failed · 1 skipped · 0 flaky (retries: 4, all exhausted on failing tests)
+
+| Spec file | Total | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| `CrudActionsOnSingleRelationsTest.spec.ts` | 5 | 5 | 0 | 0 |
+| `DataTestIdValidation.spec.ts` | 19 | 19 | 0 | 0 |
+| `CrudActionsOnManyRelationsTest.spec.ts` | 9 | 3 | 5 | 1 |
+| **Total** | **33** | **27** | **5** | **1** |
+
+### Failures (all in `CrudActionsOnManyRelationsTest.spec.ts`)
+
+| # | Line | Test | Failing step | Error |
+|---|------|------|--------------|-------|
+| 1 | 205 | Test Create, Update, Delete on Composition/Association (Things) | `selecAllRowsOnTable` → `getByLabel('Select all rows').check()` on `TransferObjectTableVisualElement` | `locator.check: Clicking the checkbox did not change its state` |
+| 2 | 299 | Test Create, Update, Delete on Composition/Aggregation (Items) | `expect(getByRole('main')).toContainText("X_TEST_oYdhVpyJln")` — navigated back to parent BoxManyRelations view, new Item text not present | Timeout 5000ms waiting for expected text |
+| 3 | 568 | Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings) | Same `selecAllRowsOnTable` helper | Same `check: did not change its state` |
+| 4 | 741 | Test Create, Update, Delete, Add, Remove on Association/Association (CreateSmallItems) | Same `selecAllRowsOnTable` helper | Same `check: did not change its state` |
+| 5 | 913 | Delete created item | Same `selecAllRowsOnTable` helper | Same `check: did not change its state` |
+
+### Skipped
+
+- `Check values of derived association aggregation and test update and delete (SmallItems)` — marked `test.skip` in source.
+
+### Root-cause notes
+
+- **4 of 5 failures share a single root cause** in `helpers/utils.ts:336` — `selecAllRowsOnTable` calls `locator.getByLabel('Select all rows').check()`. Playwright reports the click is delivered to a visible, enabled, stable checkbox, but the checkbox's `checked` state does not flip, so `check()` throws after auto-retry. The `<input>` has `data-indeterminate="false"`, suggesting the MUI table's row-selection handler either isn't wired to the click or clears the state synchronously. All 4 retries produce the identical trace, so this is deterministic, not a timing flake.
+- **Failure #2 (L299, Items)** is a different symptom: after creating an Item from the BoxManyRelations view, the assertion that the main region contains the new Item's random name (`X_TEST_oYdhVpyJln`) times out. The "Received" DOM shows the BoxManyRelations view with tables populated, but the Items row is listed under `X_TEST_atTxMXylOB` (a different name) — suggesting the create flow navigated back to the parent before the Items table refreshed with the just-created row, or the expected text was generated for a different test iteration.
+
+### Artifacts
+
+- HTML report: `playwright-report/index.html`
+- JSON results: captured at `/tmp/crudactions-all-results.json` (189s run, 2026-04-22T08:11:35Z)
+- Failure traces: `test-results/CrudActionsOnManyRelations-*-retry{1,2,3,4}/trace.zip`
+
+---
+
+## Prior runs (DataTestIdValidation.spec.ts only)
+
 **Date:** 2026-04-09
 
 ---
