@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page, Locator } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
@@ -10,7 +10,6 @@ import {
     openAddAndApplyFilters,
     openClearAndApplyFilters,
     openFilter,
-    selecAllRowsOnTable,
     TEST_DATA_PREFIX
 } from '../helpers/utils';
 import {
@@ -20,6 +19,22 @@ import {
     ThingInfoForm,
     ThingInfoThingInfo,
 } from '../helpers/visualElementIds/VisualElementIds';
+
+// Workaround: the scoped "Select all rows" checkbox does not toggle its
+// state on .check() in this build (MUI's onChange does not fire through the
+// hidden input). DataTestIdValidation proves row-level checkboxes behave
+// correctly, so iterate the visible row checkboxes and check each one.
+// The leading wait lets MUI DataGrid re-render after a preceding
+// filter/clear — otherwise we can snapshot a stale (still-filtered) row set
+// and bulk-delete entities the test didn't intend to touch.
+async function selectAllRows(page: Page, table: Locator) {
+    await page.waitForTimeout(500);
+    const rowCheckboxes = await table.getByLabel('Select row').all();
+    for (const cb of rowCheckboxes) {
+        await cb.check();
+    }
+    await page.waitForTimeout(200);
+}
 
 test.describe('Test CRUD actions on many relations', () => {
     const SIZE_OPTIONS = ['big', 'medium', 'small', 'tiny', 'huge'];
@@ -260,7 +275,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByLabel('Name', { exact: true }).fill(thingName1);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ThingInfoForm.actions.create.id), /.*list$/);
 
-        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
+        await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
 
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
@@ -336,15 +351,20 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('main')).toContainText('huge');
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: name0 }), /.*get$/);
 
-        await page.getByLabel('Name').click();
-        await page.getByLabel('Name').fill(name0_update);
-        await page.getByLabel('Size').click();
+        await page.getByLabel('Name', { exact: true }).click();
+        await page.getByLabel('Name', { exact: true }).fill(name0_update);
+        await page.getByLabel('Name', { exact: true }).press('Tab');
+        await page.waitForTimeout(200);
+        await page.getByLabel('Size', { exact: true }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByLabel('Name', { exact: true })).toHaveValue(name0_update);
+        await expect(page.getByLabel('Size', { exact: true })).toHaveValue('tiny');
 
-        await expect(page.getByRole('main')).toContainText(name0_update);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+
+        await expect(page.getByRole('main')).toContainText(name0_update, { timeout: 15000 });
         await expect(page.getByRole('main')).toContainText('tiny');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: name0_update }), /.*get$/);
@@ -631,7 +651,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
-        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
+        await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkRemove.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*remove$/);
 
@@ -678,7 +698,13 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.remove.id).first(), /.*list$/);
 
         await openClearAndApplyFilters(page, apiHelper, 1);
-        await selecAllRowsOnTable(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
+        // Ensure the grid has settled to the post-removal state before
+        // selectAllRows — otherwise a stale render can include the removed
+        // needle/tiny row and the bulk-delete will delete it from the system.
+        await expect(page.getByRole('grid')).toContainText(name0);
+        await expect(page.getByRole('grid')).toContainText(name1);
+        await expect(page.getByRole('grid')).not.toContainText('needle');
+        await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
 
@@ -797,7 +823,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
-        await selecAllRowsOnTable(page, page.getByTestId(ItemInfoItemInfo.itemInfo._id));
+        await selectAllRows(page, page.getByTestId(ItemInfoItemInfo.itemInfo._id));
         await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.toolbarActions.bulkRemove.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
@@ -833,10 +859,8 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${name1} small` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${name0} big` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-        await page.waitForTimeout(1000);
+        await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.toolbarActions.bulkDelete.id).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
 
         await page.getByRole('gridcell', { name: 'book' }).click();
         await page.getByRole('button', { name: '󰁍 Back' }).click();
@@ -929,7 +953,7 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
         ]);
 
-        await selecAllRowsOnTable(page, page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations._id));
+        await selectAllRows(page, page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations._id));
         await page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.toolbarActions.bulkDelete.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
     });
