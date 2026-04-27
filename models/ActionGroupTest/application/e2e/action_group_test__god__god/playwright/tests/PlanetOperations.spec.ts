@@ -2,7 +2,8 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, pl } from '@faker-js/faker';
-import { assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, createCollectionRelationElement, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { ViewPlanetForm, ViewStarForm } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the operations on Planet', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -28,10 +29,14 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
           await page.waitForTimeout(200);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+          // Galaxy view stays mounted behind the Star sub-form modal. The label-based locator
+          // would match both Name * inputs; testid-on-DebouncedTextField fills the DOM but
+          // the React onChange doesn't fire (verified via trace — stars[0] stays empty in the
+          // ~validate body). The createCollectionRelationElement helper goes through the
+          // dialog-scoped getByLabel(/^Name\s\*$/) chain, which fires React events correctly.
+          await createCollectionRelationElement(page, page, [
+              { type: 'string', name: /^Name\s\*$/, value: starName },
+          ]);
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
 
@@ -43,8 +48,22 @@ test.describe('Test the operations on Planet', () => {
           await page.getByText(starName).click();
           await page.waitForTimeout(200);
 
+          // exact: true matches only 'Name' (Planet's label) and not 'Name *' (Galaxy/Star
+          // required-field labels still mounted behind the modal).
+          //
+          // Critical: DebouncedTextField (src/components/widgets/DebouncedTextField.tsx)
+          // forwards the typed value to the parent via debounce(onDebouncedChange,
+          // debounceInputs=200ms). If we click Ok before that timer fires, storeDiff is
+          // never called and the form submits with stars[0].planets[0] = {} — the server
+          // returns 400 MISSING_REQUIRED_ATTRIBUTE. waitForTimeout(>200ms) ensures the
+          // debounced callback flushes before submit.
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByRole('textbox').fill(planetName);
+          await page.getByLabel('Name', { exact: true }).fill(planetName);
+          // DebouncedTextField propagates value to parent state via 200ms debounce; flushing
+          // requires either a blur (not wired in this build) or just enough time for the
+          // setTimeout to fire. 300ms is empirically the smallest reliable wait — anything
+          // shorter is flaky, anything longer is wasted.
+          await page.waitForTimeout(300);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
           await page.waitForTimeout(200);
 

@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, fillPrimitiveField, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test the space probe entity on Frontend', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -18,8 +18,8 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill(probeName);
           await page.getByRole('textbox', { name: 'Mass' }).click();
           await page.getByRole('textbox', { name: 'Mass' }).fill('123');
-          await page.getByPlaceholder('MM/DD/YYYY').click();
-          await page.getByPlaceholder('MM/DD/YYYY').fill('11/11/1998');
+          // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
+          await fillPrimitiveField(page, 'LastMissionDate', '11/11/1998');
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
