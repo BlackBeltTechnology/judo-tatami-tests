@@ -2,7 +2,7 @@ import { test, expect, Page, Locator } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl, tr } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, fillPrimitiveField, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
 import { ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the requiredBy, enabledBy features', () => {
@@ -35,8 +35,12 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await page.getByRole('textbox', { name: 'Lenght' }).fill('123');
           await page.getByRole('textbox', { name: 'Mass' }).click();
           await page.getByRole('textbox', { name: 'Mass' }).fill('123');
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').click();
-          await page.getByPlaceholder('MM/DD/YYYY hh:mm:ss').fill(faker.date.between({from: '2025-03-10', to: '2025.05.10'}).toString());
+          // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
+          // Picker expects MM/DD/YYYY hh:mm:ss; format the faker date accordingly.
+          const firstTrip = faker.date.between({from: '2025-03-10', to: '2025.05.10'});
+          const pad = (n: number) => n.toString().padStart(2, '0');
+          const firstTripValue = `${pad(firstTrip.getMonth() + 1)}/${pad(firstTrip.getDate())}/${firstTrip.getFullYear()} ${pad(firstTrip.getHours())}:${pad(firstTrip.getMinutes())}:${pad(firstTrip.getSeconds())}`;
+          await fillPrimitiveField(page, 'FirstTrip', firstTripValue);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(spaceShipName);
 
@@ -309,34 +313,43 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Engine *'), /.*range$/);
      await page.getByRole('option', { name: 'Engine' }).click();
 
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('1');
+     // The dialog and the View page both contain a tabular reference field whose DataGrid
+     // header buttons share the labels "Diameter / Lenght / Mass column menu".
+     // page.getByLabel(...) without scoping matches both the form input and the column-menu
+     // button (strict-mode violation), so we restrict to input/textarea — same approach used
+     // by helpers/utils.ts fillPrimitiveField.
+     const diameterInput = page.getByLabel('Diameter').and(page.locator('input, textarea'));
+     const lenghtInput = page.getByLabel('Lenght').and(page.locator('input, textarea'));
+     const massInput = page.getByLabel('Mass').and(page.locator('input, textarea'));
+
+     await diameterInput.click();
+     await diameterInput.fill('1');
      await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value must be at least (5).');
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('1000');
+     await diameterInput.click();
+     await diameterInput.fill('1000');
      await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('5');
+     await diameterInput.click();
+     await diameterInput.fill('5');
 
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('4.99');
+     await lenghtInput.click();
+     await lenghtInput.fill('4.99');
      await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value must be at least (5).');
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('125.51');
+     await lenghtInput.click();
+     await lenghtInput.fill('125.51');
      await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('125.5');
+     await lenghtInput.click();
+     await lenghtInput.fill('125.5');
 
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('-2');
+     await massInput.click();
+     await massInput.fill('-2');
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value must be at least (5).');
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('25000');
+     await massInput.click();
+     await massInput.fill('25000');
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Create' }).click();
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('15');
+     await massInput.click();
+     await massInput.fill('15');
 
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
      await openAddAndApplyFilters(page, apiHelper, [
@@ -344,70 +357,70 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      ]);
 
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: spaceShipName, exact: true }), /.*get$/);
-     await expect(page.getByLabel('Diameter')).toHaveValue('5');
-     await expect(page.getByLabel('Lenght')).toHaveValue('125.5');
-     await expect(page.getByLabel('Mass')).toHaveValue('15');
+     await expect(diameterInput).toHaveValue('5');
+     await expect(lenghtInput).toHaveValue('125.5');
+     await expect(massInput).toHaveValue('15');
 
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('7');
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('8');
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('9');
+     await diameterInput.click();
+     await diameterInput.fill('7');
+     await lenghtInput.click();
+     await lenghtInput.fill('8');
+     await massInput.click();
+     await massInput.fill('9');
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
 
-     await expect(page.getByLabel('Diameter')).toHaveValue('7');
-     await expect(page.getByLabel('Lenght')).toHaveValue('8');
-     await expect(page.getByLabel('Mass')).toHaveValue('9');
+     await expect(diameterInput).toHaveValue('7');
+     await expect(lenghtInput).toHaveValue('8');
+     await expect(massInput).toHaveValue('9');
 
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('2');
+     await diameterInput.click();
+     await diameterInput.fill('2');
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('2225');
+     await diameterInput.click();
+     await diameterInput.fill('2225');
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Diameter').click();
-     await page.getByLabel('Diameter').fill('125.5');
+     await diameterInput.click();
+     await diameterInput.fill('125.5');
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
-     await expect(page.getByLabel('Diameter')).toHaveValue('125.5');
+     await expect(diameterInput).toHaveValue('125.5');
 
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('4.99');
+     await lenghtInput.click();
+     await lenghtInput.fill('4.99');
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('125.51');
+     await lenghtInput.click();
+     await lenghtInput.fill('125.51');
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Lenght').click();
-     await page.getByLabel('Lenght').fill('5');
+     await lenghtInput.click();
+     await lenghtInput.fill('5');
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
-     await expect(page.getByLabel('Lenght')).toHaveValue('5');
+     await expect(lenghtInput).toHaveValue('5');
 
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('-10');
+     await massInput.click();
+     await massInput.fill('-10');
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('100000');
+     await massInput.click();
+     await massInput.fill('100000');
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
-     await page.getByLabel('Mass').click();
-     await page.getByLabel('Mass').fill('10');
+     await massInput.click();
+     await massInput.fill('10');
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
-     await expect(page.getByLabel('Mass')).toHaveValue('10');
+     await expect(massInput).toHaveValue('10');
 
-     await expect(page.getByLabel('Diameter')).toHaveValue('125.5');
-     await expect(page.getByLabel('Lenght')).toHaveValue('5');
-     await expect(page.getByLabel('Mass')).toHaveValue('10');
+     await expect(diameterInput).toHaveValue('125.5');
+     await expect(lenghtInput).toHaveValue('5');
+     await expect(massInput).toHaveValue('10');
     });
 
 });

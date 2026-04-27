@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, callOperationWithInput, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, callOperationWithInput, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, selecAllRowsOnTable, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test List Association Relation Table Page', () => {
   const tableHelper: TableHelper = new TableHelper();
@@ -385,7 +385,7 @@ test.describe('Test List Association Relation Table Page', () => {
     ]);
 
     // Delete rows
-    await page.getByLabel('Select all rows').check();
+    await selecAllRowsOnTable(page);
     await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
@@ -446,7 +446,7 @@ test.describe('Test List Association Relation Table Page', () => {
     await expect(page.getByRole('main')).toContainText('1–26 / 26');
     await expect(page.getByLabel('Go to next page')).toBeDisabled();
     
-    await page.getByLabel('Select all rows').check();
+    await selecAllRowsOnTable(page);
     await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
@@ -522,7 +522,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*list$/);
 
-    await page.getByLabel('Select all rows').check();
+    await selecAllRowsOnTable(page);
     await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
