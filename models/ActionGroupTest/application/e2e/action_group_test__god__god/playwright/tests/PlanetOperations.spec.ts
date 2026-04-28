@@ -48,22 +48,22 @@ test.describe('Test the operations on Planet', () => {
           await page.getByText(starName).click();
           await page.waitForTimeout(200);
 
-          // exact: true matches only 'Name' (Planet's label) and not 'Name *' (Galaxy/Star
-          // required-field labels still mounted behind the modal).
-          //
-          // Critical: DebouncedTextField (src/components/widgets/DebouncedTextField.tsx)
-          // forwards the typed value to the parent via debounce(onDebouncedChange,
-          // debounceInputs=200ms). If we click Ok before that timer fires, storeDiff is
-          // never called and the form submits with stars[0].planets[0] = {} — the server
-          // returns 400 MISSING_REQUIRED_ATTRIBUTE. waitForTimeout(>200ms) ensures the
-          // debounced callback flushes before submit.
+          // Planet form's Name field has no accessible 'Name' label — the i18n key
+          // View.Planet.Form.name resolves to defaultValue: '' in this build, so
+          // page.getByLabel('Name', exact: true) matches an unrelated element behind the
+          // modal and .fill() types into the wrong place, leaving Planet name empty and
+          // the form submitting stars[0].planets[0] = {} (server 400 + cascade).
+          // Target via the wrapper's stable data-testid scoped to the topmost stacked
+          // dialog (Planet modal opens on top of Star modal; getByRole('dialog').last()
+          // returns the most recently mounted dialog).
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name', { exact: true }).fill(planetName);
-          // DebouncedTextField propagates value to parent state via 200ms debounce; flushing
-          // requires either a blur (not wired in this build) or just enough time for the
-          // setTimeout to fire. 300ms is empirically the smallest reliable wait — anything
-          // shorter is flaky, anything longer is wasted.
-          await page.waitForTimeout(300);
+          const planetDialog = page.getByRole('dialog').last();
+          const planetNameInput = planetDialog.getByTestId('God/(esm/_QKK8wE7vEeycO-gUAWxcVg)/StringTypeTextInput').locator('input');
+          await planetNameInput.fill(planetName);
+          // Tab fires blur (DebouncedTextField onBlur flush per JNG-6391); 200ms wait
+          // gives React time to commit setData before the Ok click reads data from closure.
+          await planetNameInput.press('Tab');
+          await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
           await page.waitForTimeout(200);
 
