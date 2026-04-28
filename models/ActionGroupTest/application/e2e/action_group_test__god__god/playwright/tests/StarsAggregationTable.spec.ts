@@ -2,7 +2,7 @@ import {test, expect, Page} from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, selecAllRowsOnTable, TEST_DATA_PREFIX } from '../helpers/utils';
 import { ViewStarView } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
@@ -119,14 +119,14 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
 
 
-        const planets = page.getByTestId(ViewStarView.planets._id).first();
+        const planets = page.getByTestId(ViewStarView.view.planets._id).first();
 
         await expect(planets).toContainText('CC');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await page.getByLabel('Select all rows').check();
+        await selecAllRowsOnTable(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
@@ -218,7 +218,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
 
-        await page.getByLabel('Select all rows').check();
+        await selecAllRowsOnTable(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
@@ -262,7 +262,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
 
-        await page.getByLabel('Select all rows').check();
+        await selecAllRowsOnTable(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
