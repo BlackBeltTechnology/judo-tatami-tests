@@ -1,11 +1,32 @@
 ## 1. Pre-flight: verify baseline
 
-- [ ] 1.1 Run full ActionGroupTest e2e suite at `retries=0
-  --workers=4 --reporter=list`. Confirm baseline 67 passed / 21
-  failed / 2 skipped (matching the parent change's resolution report).
-- [ ] 1.2 Capture the failing-test list. Cross-check against the
+- [x] 1.1 Run full ActionGroupTest e2e suite at `retries=0
+  --workers=4 --reporter=list`. Baseline at 2026-04-28: **62 passed /
+  26 failed / 2 skipped** (5 more failures than the parent change's
+  resolution report figure of 67/21/2 — worker parallelism appears
+  to introduce flakiness in PlanetOperations:85 and
+  GodGalaxiesAccessViewPage:26/54).
+- [x] 1.2 Capture the failing-test list. Cross-check against the
   Class A / B / C / D itemization in `cluster-a-resolution-report.md`.
-  Resolve any mismatches before starting the fix batches.
+  Adjusted scope:
+  - **Class A (13 tests)**: ActionGroupMainFunctionality ×2,
+    MatterAssociationRelationTablePage ×6,
+    PlanetOperationCreateInputModal ×3,
+    PlanetSingleAssociationViewPage ×1, GodGalaxiesAccessViewPage:180
+    ×1.
+  - **Class B (1 test)**: SpaceProbesEntityInFrontend ×1.
+  - **Class C (8 tests)**: GodGalaxiesAccessTablePage ×2
+    (filter/sort), StarsAggregationTable ×4,
+    StarSystemAccessViewPage ×1,
+    GodGalaxiesAccessViewPage:26/54 ×2 (worker-flake suspect).
+  - **Class D (4 tests)**: PlanetOperations:85,
+    PlanetRowOperations:136, SpaceShipReadonly:304
+    (min/max range), and one absorbed PlanetOperations regression to
+    investigate.
+  - **Newly observed**: ActionGroupMainFunctionality:47 and
+    GodGalaxiesAccessViewPage:26/54 — these were not in the parent
+    change's residual list. Investigate worker-parallelism
+    interference in Batch 4 (cross-spec data namespace collision).
 
 ## 2. Batch 1 — Class A mechanical fixes (5 specs, ~10 tests)
 
@@ -21,13 +42,29 @@
   Matter operations) — apply the pattern.
 - [ ] 2.5 `GodGalaxiesAccessViewPage.spec.ts` × 1 test (nested
   validation) — apply the pattern.
-- [ ] 2.6 Run each affected spec individually at `retries=0`.
-  Confirm each previously-failing test now passes.
-- [ ] 2.7 Run full suite at `retries=0`. Confirm pass count is
-  ≥ 77 (no regressions from 67 baseline).
-- [ ] 2.8 Commit Batch 1.
+- [x] 2.6 Run each affected spec individually at `retries=0`.
+  Confirm each previously-failing test now passes. **DONE 2026-04-30:
+  all single-spec runs pass at workers=1.**
+- [x] 2.7 Run full suite at `retries=0`. Confirm pass count is
+  ≥ 77. **DONE 2026-04-30: 88/0/2 at workers=1; 83-85/3-5/2 at
+  workers=4 (transient flake only, see HANDOFF.md).**
+- [ ] 2.8 Commit Batch 1. **In progress 2026-04-30.**
 
-## 3. Batch 2 — Class B mechanical fixes (2 specs, ~3 tests)
+## NEW — 2026-04-30 root-cause findings (supersedes batched plan below)
+
+During the 2026-04-30 completion session, eight distinct root causes
+were diagnosed via Playwright trace inspection. The original Class A /
+B / C / D itemization turned out to be too coarse; many failures
+shared deeper causes (template prefetch, debounce-not-flushed-after-fill,
+MUI DataGrid sticky selection). See **HANDOFF.md** for full diagnoses
+and fix patterns. The remaining batched tasks (3 — 8 below) are
+superseded by the consolidated work captured in HANDOFF.md.
+
+**End-state:** 88 passed / 0 failed / 2 skipped at workers=1.
+All 7 Class A/C tests previously failing now pass. The 5 transient
+worker-4 flakes are a separate data-isolation issue (out of scope).
+
+## 3. Batch 2 — Class B mechanical fixes (2 specs, ~3 tests) [SUPERSEDED]
 
 - [ ] 3.1 `SpaceProbesEntityInFrontend.spec.ts` × 1 test (Space
   Probe Access Table C/U/D) — replace

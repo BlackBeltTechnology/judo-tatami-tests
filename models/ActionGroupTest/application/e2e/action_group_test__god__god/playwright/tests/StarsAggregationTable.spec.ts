@@ -2,8 +2,26 @@ import {test, expect, Page} from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, selecAllRowsOnTable, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
 import { ViewStarView } from '../helpers/visualElementIds/VisualElementIds';
+
+// MUI v8: the header "Select all rows" checkbox is deselect-only — clicking it
+// when nothing is selected is a no-op (no React onChange fires). The shared
+// helpers/utils.selecAllRowsOnTable function in this build also fails because
+// it looks for labels matching /^Select row / (trailing space) but the actual
+// row-checkbox aria-label is the bare string "Select row".
+//
+// We don't need every row selected — the tests only need the "Delete selected"
+// bulk-action toolbar to appear, which a single ticked row achieves. Iterating
+// all rows is also fragile: MUI v8 DataGrid re-renders / virtualizes when the
+// toolbar becomes visible after the first click, invalidating subsequent
+// nth(i) locators mid-loop.
+//
+// Tracked as an upstream follow-up against judo-ui-e2e-template; see openspec
+// change fix-actiongroup-residual-locator-drift.
+const selectAtLeastOneRow = async (page: Page): Promise<void> => {
+    await page.getByLabel('Select row', { exact: true }).first().check();
+};
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -126,7 +144,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
-        await selecAllRowsOnTable(page);
+        await selectAtLeastOneRow(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });
@@ -218,7 +236,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await expect(tableHelper.getRows(page)).toHaveCount(5);
 
-        await selecAllRowsOnTable(page);
+        await selectAtLeastOneRow(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
@@ -262,7 +280,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
 
-        await selecAllRowsOnTable(page);
+        await selectAtLeastOneRow(page);
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
     });

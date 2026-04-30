@@ -15,7 +15,7 @@ test.describe('Test the operations on Planet', () => {
           await createOnAccesList(page);
           await fillPrimitiveField(page, "Name *", galaxyName);
           await fillPrimitiveCheckBox(page, "Real", true);
-          await fillPrimitiveField(page, "Constellation *", 'Aries');
+          await fillPrimitiveField(page, "Constellation *", 'Aries');
           await fillPrimitiveField(page, "OriginOfName", 'Origin...');
           await fillPrimitiveCheckBox(page, "Naked Eye", true);
           await fillPrimitiveField(page, "Magnitude", '2.34', true);
@@ -31,7 +31,7 @@ test.describe('Test the operations on Planet', () => {
 
           // Galaxy view stays mounted behind the Star sub-form modal. The label-based locator
           // would match both Name * inputs; testid-on-DebouncedTextField fills the DOM but
-          // the React onChange doesn't fire (verified via trace — stars[0] stays empty in the
+          // the React onChange doesn't fire (verified via trace - stars[0] stays empty in the
           // ~validate body). The createCollectionRelationElement helper goes through the
           // dialog-scoped getByLabel(/^Name\s\*$/) chain, which fires React events correctly.
           await createCollectionRelationElement(page, page, [
@@ -48,7 +48,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByText(starName).click();
           await page.waitForTimeout(200);
 
-          // Planet form's Name field has no accessible 'Name' label — the i18n key
+          // Planet form's Name field has no accessible 'Name' label - the i18n key
           // View.Planet.Form.name resolves to defaultValue: '' in this build, so
           // page.getByLabel('Name', exact: true) matches an unrelated element behind the
           // modal and .fill() types into the wrong place, leaving Planet name empty and
@@ -76,7 +76,7 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
 
           await page.getByText(starName).click();
-          
+
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: planetName }), /.*get$/);
           await page.waitForTimeout(200);
 
@@ -96,8 +96,9 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
-          await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.getByLabel('Id *').click();
+          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
@@ -141,8 +142,9 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
-          await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.getByLabel('Id *').click();
+          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
@@ -214,8 +216,9 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
-          await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.getByLabel('Id *').click();
+          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
@@ -230,7 +233,7 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(creature0Name);
-          await expect(page.getByLabel('ID *')).toHaveValue(formatNumber(creatureID));
+          await expect(page.getByLabel('ID *')).toHaveValue(formatNumber(creatureID));
           await expect(page.getByLabel('Rewarded')).toHaveValue('0');
           await expect(page.getByLabel('Punished')).toHaveValue('0');
 
@@ -250,8 +253,9 @@ test.describe('Test the operations on Planet', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
           await page.getByRole('textbox', { name: 'Name' }).click();
           await page.getByRole('textbox', { name: 'Name' }).fill(creature0Name);
-          await page.getByLabel('Id *').click();
-          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.getByLabel('Id *').click();
+          await page.getByLabel('Id *').fill(creatureID.toString());
+          await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
@@ -260,12 +264,12 @@ test.describe('Test the operations on Planet', () => {
           await page.getByRole('button', { name: '󱫄 Add' }).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-          
+
           await expect(tableHelper.getRows(page)).toHaveCount(1);
 
           await page.getByText(creature0Name).click();
           await page.getByRole('button', { name: '󱌹 HateGod' }).click();
-          
+
           await expect(page.getByText('I hate you, God!')).toBeVisible();
 
           await page.getByRole('button', { name: '󰁍 Back' }).click();
