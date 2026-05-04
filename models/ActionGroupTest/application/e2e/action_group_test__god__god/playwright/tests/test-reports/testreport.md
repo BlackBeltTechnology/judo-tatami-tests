@@ -1,15 +1,58 @@
-# DataTestIdValidation.spec.ts — Stability Report (20x Run)
+# ActionGroupTest / God — Test Report
 
 **Model:** ActionGroupTest  
 **Actor:** God  
-**Test file:** `tests/DataTestIdValidation.spec.ts`  
-**Date:** 2026-04-16  
-**Runs:** 20 repetitions, retries disabled  
-**Total duration:** ~19 min
 
 ---
 
-## Summary
+## Run 1 — Full Suite (all 17 spec files) — 2026-05-04
+
+**Command:** `npx playwright test --retries=6 --reporter=list,html`  
+**Duration:** 10.4 min · 4 workers · chromium  
+**Total tests:** 90
+
+| Outcome | Count | % of 90 |
+|---|---|---|
+| Passed first try | 85 | 94.4% |
+| Flaky (passed on retry) | 3 | 3.3% |
+| Skipped (`test.skip` in source) | 2 | 2.2% |
+| Failed | **0** | 0% |
+| **Effective pass rate (passed + flaky / non-skipped)** | **88 / 88** | **100%** |
+| **Strict first-try pass rate (passed / non-skipped)** | **85 / 88** | **96.6%** |
+
+### Flaky tests (passed on retry under leniency)
+
+All three failed once with the same root cause — `page.waitForResponse(/.*list$/)` 10 s timeout in `ApiHelper.triggerAndWaitWithRegex`. Matches the cluster tracked by openspec change `fix-actiongroup-cluster-a-debounce-race` (backend `/list` latency under parallel load).
+
+| # | Spec | Test |
+|---|---|---|
+| 1 | `GodGalaxiesAccessViewPage.spec.ts:111` | Galaxies Access View Page › Edit primitives in Access View page |
+| 2 | `MatterAssociationRelationTablePage.spec.ts:446` | Test List Association Relation Table Page › Paging and count rows on matters (Association Association Table) |
+| 3 | `PlanetOperations.spec.ts:242` | Test the operations on Planet › Creatures operations (mapped input 1..1) |
+
+### Skipped tests
+
+2 tests pre-marked `test.skip` in source (documented in `PlaywrightTests.md`):
+- The table action are not available when the view is in edit mode (association aggregations)
+- The table action are not available when the view is in edit mode (composition aggregations)
+
+### Slow files (>25 s)
+
+`StarSystemAccessViewPage` (31.1 s), `SpaceProbesEntityInFrontend` (30.2 s), `OperationFaultTest` (26.6 s), `StarBULKOperations` (26.3 s).
+
+### Conclusion
+
+With leniency (6 retries), ActionGroupTest's full suite is **100% green** — 88/88 non-skipped tests pass; the 3 intermittent failures are environmental (`/list` response timeout under parallel load), not test logic bugs.
+
+---
+
+## Run 2 — DataTestIdValidation.spec.ts Stability (20x Run) — 2026-04-16
+
+**Test file:** `tests/DataTestIdValidation.spec.ts`  
+**Runs:** 20 repetitions, retries disabled  
+**Total duration:** ~19 min
+
+### Summary
 
 | Metric | Value |
 |--------|-------|
