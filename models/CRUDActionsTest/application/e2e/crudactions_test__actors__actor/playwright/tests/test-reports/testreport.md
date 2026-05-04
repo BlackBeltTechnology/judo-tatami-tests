@@ -9,6 +9,48 @@
 
 ---
 
+## Run 5 — Full suite (all 3 spec files) — 2026-05-04
+
+**Command:** `npx playwright test --retries=6 --reporter=list,html`  
+**Duration:** 1.9 min · 4 workers · chromium  
+**Overall:** 32 passed · 0 failed · 1 skipped · 0 flaky (with 6 retries leniency — 0 retries actually used)
+
+| Spec file | Total | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| `CrudActionsOnSingleRelationsTest.spec.ts` | 5 | 5 | 0 | 0 |
+| `DataTestIdValidation.spec.ts` | 19 | 19 | 0 | 0 |
+| `CrudActionsOnManyRelationsTest.spec.ts` | 9 | 8 | 0 | 1 |
+| **Total** | **33** | **32** | **0** | **1** |
+
+| Outcome | Count | % of 33 |
+|---|---|---|
+| Passed first try | 32 | 97.0% |
+| Flaky (passed on retry) | 0 | 0% |
+| Skipped (`test.skip` in source) | 1 | 3.0% |
+| Failed | **0** | 0% |
+| **Effective pass rate (passed + flaky / non-skipped)** | **32 / 32** | **100%** |
+| **Strict first-try pass rate** | **32 / 32** | **100%** |
+
+### Comparison vs Run 4 (2026-04-22)
+
+All 5 previously failing tests in `CrudActionsOnManyRelationsTest.spec.ts` now pass on first try, with **zero retries used**. The bulk-delete (`selecAllRowsOnTable` → "Select all rows" checkbox state) and post-create back-navigation races documented in Run 4 are no longer reproducible.
+
+### Likely fixes between Run 4 and Run 5
+
+- Commit `0a7b44ee` — *Fix CreateSmallItems Back-navigation timeout and remove broken end-of-test delete*
+- Commit `f1b410e4` — *Fix 3 failing SingleRelations E2E tests: self-create Red entities, remove stale Back assertion*
+- Commit `6e913a78` — *Stabilize CrudActions E2E tests with testid-based selectors*
+
+### Implication for openspec
+
+The `fix-crud-many-relations-bulk-delete-races` change appears **fully resolved** by this run. No reproductions of any of the 5 documented failure modes occurred under standard 4-worker parallelism.
+
+### Skipped
+
+- `Check values of derived association aggregation and test update and delete (SmallItems)` — marked `test.skip` in source (unchanged from Run 4).
+
+---
+
 ## Run 4 — Full suite (all 3 spec files) — 2026-04-22
 
 **Command:** `npx playwright test` (default workers, chromium only)  

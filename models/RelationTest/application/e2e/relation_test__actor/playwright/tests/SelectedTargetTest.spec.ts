@@ -31,6 +31,12 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('button', { name: '󱪝 Create' }).click();
 
         await page.getByRole('textbox', { name: 'Field' }).fill(transferA);
+        // DebouncedTextField only flushes its value on blur (JNG-6391/6393 onBlur-flush pattern).
+        // Playwright's fill() does NOT trigger blur, so the form stays dirty-pending and the
+        // relation toolbar's Add button onClick is gated. Tab + wait > 200 ms debounce window
+        // before clicking. Same workaround as ActionGroupTest/GodGalaxiesAccessViewPage.spec.ts.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
 
         if (options.transferC) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
@@ -478,7 +484,7 @@ test.describe('Test selected range items are not selectable in the selector dial
     test('Check no selector list for Many Composition Aggregation', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
        
-        const compontenLocator = page.getByTestId(TransferObjectATransferObject_View.tabBar.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(TransferObjectATransferObject_View.transferObject_View.tabBar.group.manyAggregationComposition._id).first();
 
         await prepareOwner(page, transferA, {});
 
