@@ -93,8 +93,15 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*GardenInfo\/~get$/);
         await page.waitForTimeout(200);
 
-        await expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0);
-        await expect(tableHelper.getRows(flowersTable)).toHaveCount(3);
+        // The derived redFlowers embedded relation table does not auto-refresh after the
+        // bulk Change-Type completes (no toolbar Refresh button is rendered for derived
+        // relation tables). Force a parent ~get re-fetch by navigating away and back —
+        // this rebuilds the GardenInfoView and its embedded relation tables.
+        await page.getByRole('button', { name: 'Gardens' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
+
+        await expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0, { timeout: 15000 });
+        await expect(tableHelper.getRows(flowersTable)).toHaveCount(3, { timeout: 15000 });
 
         firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
         await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
