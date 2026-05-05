@@ -40,6 +40,10 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        // DebouncedTextField onBlur-flush — fill() doesn't trigger blur, so without this the
+        // parent form stays dirty-pending and the inline Create button's onClick is gated.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
@@ -84,6 +88,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        // DebouncedTextField onBlur-flush — see Aggregation Association test above.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
