@@ -49,23 +49,23 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await expect(page.getByLabel('Id *')).toHaveValue(gardenId);
 
 
-        const redFlowersTable = page.getByTestId(GardenInfoView.redFlowers._id);
+        const redFlowersTable = page.getByTestId(GardenInfoView.view.rELATIONS.redFlowers._id);
         const firstRowOfRedFlowersTable = tableHelper.getRow(redFlowersTable, 1);
-        expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'type')).toContainText(tulip);
-        expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'colour')).toContainText(red);
+        await expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'type')).toContainText(tulip, { timeout: 10000 });
+        await expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'colour')).toContainText(red, { timeout: 10000 });
 
-        const flowersTable = page.getByTestId(GardenInfoView.flowers._id);
-        await flowersTable.getByRole('columnheader', { name: GardenInfoView.flowers.type.label}).click();
+        const flowersTable = page.getByTestId(GardenInfoView.view.rELATIONS.flowers._id);
+        await flowersTable.getByRole('columnheader', { name: GardenInfoView.view.rELATIONS.flowers.columns.type.label}).click();
 
         let firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
-        expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type);
-        expect(tableHelper.getCell(firstRowOfFlowersTable, 'colour')).toContainText(flower3.colour);
+        await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(firstRowOfFlowersTable, 'colour')).toContainText(flower3.colour, { timeout: 10000 });
         let secondRowOfFlowersTable = tableHelper.getRow(flowersTable, 2);
-        expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower.type);
-        expect(tableHelper.getCell(secondRowOfFlowersTable, 'colour')).toContainText(flower.colour);
+        await expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(secondRowOfFlowersTable, 'colour')).toContainText(flower.colour, { timeout: 10000 });
         let thirdRowOfFlowersTable = tableHelper.getRow(flowersTable, 3);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(flower2.colour);
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(flower2.colour, { timeout: 10000 });
 
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByText('Change Color'), /.*template$/);
@@ -73,14 +73,14 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰏘 Submit' }), /.*get$/);
 
         firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
-        expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type);
-        expect(tableHelper.getCell(firstRowOfFlowersTable, 'colour')).toContainText(flower3.colour);
+        await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(firstRowOfFlowersTable, 'colour')).toContainText(flower3.colour, { timeout: 10000 });
         secondRowOfFlowersTable = tableHelper.getRow(flowersTable, 2);
-        expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower.type);
-        expect(tableHelper.getCell(secondRowOfFlowersTable, 'colour')).toContainText(flower.colour);
+        await expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(secondRowOfFlowersTable, 'colour')).toContainText(flower.colour, { timeout: 10000 });
         thirdRowOfFlowersTable = tableHelper.getRow(flowersTable, 3);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(green);
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(green, { timeout: 10000 });
 
         await page.getByRole('row', { name: 'Select row Tulip green' }).getByRole('button').click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByText('Change Type'), /.*range$/);
@@ -93,16 +93,16 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*GardenInfo\/~get$/);
         await page.waitForTimeout(200);
 
-        expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0);
-        expect(tableHelper.getRows(flowersTable)).toHaveCount(3);
+        await expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0);
+        await expect(tableHelper.getRows(flowersTable)).toHaveCount(3);
 
         firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
-        expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type);
+        await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
         secondRowOfFlowersTable = tableHelper.getRow(flowersTable, 2);
-        expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower3.type);
+        await expect(tableHelper.getCell(secondRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
         thirdRowOfFlowersTable = tableHelper.getRow(flowersTable, 3);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower.type);
-        expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(flower.colour);
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower.type, { timeout: 10000 });
+        await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(flower.colour, { timeout: 10000 });
         
     });
 
