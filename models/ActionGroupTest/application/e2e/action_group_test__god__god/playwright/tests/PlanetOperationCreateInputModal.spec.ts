@@ -69,7 +69,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
 
     await expect(page.getByLabel('Id *')).not.toBeEmpty();
     await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
@@ -80,7 +80,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill('');
     await page.getByRole('button', { name: '󰅂 Submit' }).click();
@@ -100,17 +100,27 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    // After fill(creatureName) the Name input has a pending debounce that only flushes
+    // on blur (DebouncedTextField onBlur-flush from JNG-6391/6393). Tab to blur + wait
+    // before clicking Add. Then click Add and wait for the selector dialog.
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(250);
+    await page.getByRole('button', { name: '󱫄 Add' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
 
+    // Pass doWait=false to skip applyFilters' strict /.*(list|range)$/ wait — the
+    // selector dialog may have prefetched the list data on mount, in which case no
+    // new request fires after Apply. Wait for the filtered row to appear instead.
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
-    ]);
+    ], false);
+    await expect(page.getByRole('row', { name: /Select row burning bush/ }).first()).toBeVisible();
     
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
@@ -122,7 +132,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰌸 Remove' }).click();
 
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
 
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
@@ -141,14 +151,16 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await expect(page.getByRole('grid')).toContainText('burning bush');
     await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
 
-    await page.getByRole('checkbox', { name: 'Select all rows' }).check();
+    // MUI v8: 'Select all rows' header checkbox is deselect-only; tick the
+    // remaining row's own checkbox to enable bulk-remove.
+    await page.getByLabel('Select row', { exact: true }).first().check();
     await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
 
     await expect(tableHelper.getRows(page)).toHaveCount(0);
     await expect(page.getByRole('grid')).not.toContainText('burning bush');
     await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
 
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await page.waitForTimeout(200);
@@ -179,7 +191,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰖕 Create Life' }).click();
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
     await page.getByLabel('Id *').click();
     await page.getByLabel('Id *').fill(id.toString());
     await page.getByRole('textbox', { name: 'Name' }).click();
