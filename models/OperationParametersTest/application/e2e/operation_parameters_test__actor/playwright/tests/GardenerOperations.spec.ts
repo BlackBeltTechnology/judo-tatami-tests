@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { fillPrimitiveField, openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test Gardeners operations', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -29,8 +29,10 @@ test.describe('Test Gardeners operations', () => {
         await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
         await page.getByLabel('Address').click();
         await page.getByLabel('Address').fill(gardenName);
-        await page.getByPlaceholder('MM/DD/YYYY').click();
-        await page.getByPlaceholder('MM/DD/YYYY').fill('05/12/2024');
+        // MUI v8 DatePicker: getByPlaceholder('MM/DD/YYYY') no longer works (the field is a
+        // role="group" wrapping per-segment <span role="spinbutton"> editors). Use the helper that
+        // already handles this in helpers/utils.ts (same fix as ActionGroupTest).
+        await fillPrimitiveField(page, 'LastMowingDate', '05/12/2024');
         await page.getByLabel('Type', { exact: true }).click();
         await page.getByRole('option', { name: 'japanese' }).click();
         await page.getByLabel('Desired Type').click();

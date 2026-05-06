@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from '../helpers/utils';
+import { ViewGalaxyView } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -194,7 +195,15 @@ test.describe('Galaxies Access View Page', () => {
         await fillPrimitiveField(page, "Name *", '');
         await fillPrimitiveField(page, "Constellation  *", '');
 
-        await openCollectionRelationElementCreate(page, starsTable);
+        // After fillPrimitiveField('') the Constellation input still has a pending 200ms
+        // debounce that only flushes on blur (DebouncedTextField/Numeric onBlur-flush
+        // pattern from JNG-6391/6393). Playwright's fill() does NOT trigger blur, so the
+        // form stays dirty-pending and the inner Stars Create button's onClick is gated.
+        // Tab + wait > debounce window before clicking. Click target uses stable testid
+        // from VisualElementIds catalog. See diagnosis 2026-04-30.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
+        await page.getByTestId(ViewGalaxyView.view.group.group.stars.toolbarActions.create.id).click();
         await submitCollectioRelationElementCreate(page, starsTable);
 
         await expect(page.getByText('Missing required attribute.')).toBeVisible();

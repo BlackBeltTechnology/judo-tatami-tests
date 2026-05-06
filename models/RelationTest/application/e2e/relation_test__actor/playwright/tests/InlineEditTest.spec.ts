@@ -32,7 +32,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationAssociation._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -40,11 +40,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        // DebouncedTextField onBlur-flush — fill() doesn't trigger blur, so without this the
+        // parent form stays dirty-pending and the inline Create button's onClick is gated.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
 
-        await page.getByRole('button', { name: '󰩵 Create' }).first().click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -74,7 +80,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -82,11 +88,16 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        // DebouncedTextField onBlur-flush — see Aggregation Association test above.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
 
-        await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -117,7 +128,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -126,10 +137,12 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
 
-        await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -146,10 +159,12 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await page.getByRole('button', { name: '󰩵 Create' }).nth(1).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -194,7 +209,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.manyAggregationAssociation._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -203,10 +218,12 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
 
-        await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -223,10 +240,12 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await page.getByRole('button', { name: '󰩵 Create' }).nth(0).click();
+        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -270,7 +289,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -290,7 +309,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -320,7 +341,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -340,7 +361,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -369,7 +392,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -388,7 +411,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -453,7 +478,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -472,7 +497,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -538,7 +565,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -557,7 +584,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -600,7 +629,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -619,7 +648,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -661,7 +692,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -680,7 +711,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -721,7 +754,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.setViewportSize({width: 1920, height: 1080});
 
-        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
+        const compontenLocator = page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition._id).first();
 
         await apiHelper.gotoWithWait(page);
 
@@ -740,7 +773,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
                 
         // check values
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
@@ -754,7 +789,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
         await page.waitForTimeout(200);
 
-        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
+        // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
+        // the MdiIcon's span.JUDO-mdi-icon still carries the same class string.
+        await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('span.JUDO-mdi-icon')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCellInput(compontenLocator, 1, "dateAttr")).toHaveValue('2024-11-04');
         await expect(getGridCellInput(compontenLocator, 1, "doubleAttr")).toHaveValue('1.1');
         await expect(getGridCellInput(compontenLocator, 1, "emailAttr")).toHaveValue('judo@esm.com');
