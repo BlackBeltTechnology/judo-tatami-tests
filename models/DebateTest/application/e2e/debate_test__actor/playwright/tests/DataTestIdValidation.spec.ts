@@ -47,7 +47,7 @@ test.describe('Data-testid validation for DebateTO entity', () => {
   const filterByTitle = async (page: Page, titleValue: string) => {
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
-    await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
+    await addFilter(page, 'Title', 'Like', 'Equal', titleValue, 'text');
     await applyFilters(page, apiHelper, 1);
   };
 
@@ -180,7 +180,7 @@ test.describe('Data-testid validation for CreateArgumentInput form', () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
-    await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
+    await addFilter(page, 'Title', 'Like', 'Equal', titleValue, 'text');
     await applyFilters(page, apiHelper, 1);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: titleValue }), /.*get$/);
     return titleValue;
@@ -233,7 +233,7 @@ test.describe('Data-testid validation for ProTO view page', () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
-    await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
+    await addFilter(page, 'Title', 'Like', 'Equal', titleValue, 'text');
     await applyFilters(page, apiHelper, 1);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: titleValue }), /.*get$/);
 
@@ -308,7 +308,7 @@ test.describe('Data-testid validation for ConTO view page', () => {
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(formActions.create.id), /.*list$/);
     await page.getByTestId(tableToolbar.filter.id).click();
     await clearFilters(page);
-    await addFilter(page, 'Title', 'Like', 'Like', titleValue, 'text');
+    await addFilter(page, 'Title', 'Like', 'Equal', titleValue, 'text');
     await applyFilters(page, apiHelper, 1);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: titleValue }), /.*get$/);
 
