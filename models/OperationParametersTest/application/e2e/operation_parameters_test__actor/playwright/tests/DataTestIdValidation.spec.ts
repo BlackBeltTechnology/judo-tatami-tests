@@ -102,8 +102,9 @@ test.describe('Data-testid validation for Florists access table', () => {
       { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
-    // delete is inline on the row
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
+    // delete is inline on the row — scope to the fixture row to avoid strict-mode
+    // matches against leftover deployed-DB rows when the filter doesn't narrow.
+    await expect(page.getByRole('row', { name }).getByTestId(rowActions.delete.id)).toBeVisible();
 
     // view + row-level operation buttons are inside the row-action dropdown (opened via 󰍝 glyph —
     // no generated testid for the dropdown trigger itself, documented under Not Rendered)
@@ -323,7 +324,7 @@ test.describe('Data-testid validation for Gardeners access table', () => {
       { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
+    await expect(page.getByRole('row', { name }).getByTestId(rowActions.delete.id)).toBeVisible();
 
     // row-action dropdown opens via 󰍝 glyph (no generated testid for the trigger)
     await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
