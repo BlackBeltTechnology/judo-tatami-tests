@@ -2,7 +2,17 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, selecAllRowsOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from '../helpers/utils';
+import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from '../helpers/utils';
+
+// MUI v8: shared helpers/utils.selecAllRowsOnTable can't find row checkboxes
+// (regex /^Select row / requires trailing space; actual aria-label is bare
+// "Select row"). Tests only need the bulk-action toolbar to appear, which one
+// ticked row achieves. Tracked under openspec change
+// fix-actiongroup-residual-locator-drift as upstream follow-up.
+const selectAtLeastOneRow = async (page: Page): Promise<void> => {
+    await page.getByLabel('Select row', { exact: true }).first().check();
+};
+
 test.describe('Test the main functions on ActionGroupTest', () => {
      const tableHelper : TableHelper = new TableHelper();
      const apiHelper : ApiHelper = new ApiHelper();
@@ -18,7 +28,14 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await fillPrimitiveField(page, "Constellation *", 'Aries');
           await fillPrimitiveField(page, "OriginOfName", 'Origin...');
           await fillPrimitiveCheckBox(page, "Naked Eye", true);
-          await fillPrimitiveField(page, "Magnitude", '2.34', true);
+          // The Galaxy create form has two 'Magnitude' inputs in the DOM: the form's
+          // NumericTypeVisualInput and a sub-table DataGrid column filter. Scope the
+          // helper to the form's wrapper testid so its label-based locator only sees
+          // the form input.
+          await fillPrimitiveField(
+              page.getByTestId(/NumericTypeVisualInput$/).filter({ has: page.locator('input[name="magnitude"]') }),
+              'Magnitude', '2.34', false,
+          );
           await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
           await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
 
@@ -256,7 +273,19 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await expect(tableHelper.getRows(page)).toHaveCount(2);
           await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'mass')).toHaveText(formatNumber(mass_0));
 
-          await selecAllRowsOnTable(page);
+          // Bulk-delete ALL remaining matters. The earlier session's selectAtLeastOneRow
+          // helper only ticks the first row, which would leave the other matter intact
+          // and break the post-delete aggregation assertions below. Header 'Select all
+          // rows' is deselect-only here too (per CrudActionsOnManyRelations findings).
+          // Strategy: keep ticking the first unchecked 'Select row' checkbox until none
+          // remain; the toolbar re-mounts after the first tick, so re-query per loop.
+          while (true) {
+               const remaining = page.locator('input[aria-label="Select row"]:not(:checked)');
+               const n = await remaining.count();
+               if (n === 0) break;
+               await remaining.first().check();
+               await page.waitForTimeout(200);
+          }
           await bulkDeleteOnTable(page);
 
           await navigateToAccess(page, '󰵲 Galaxies');

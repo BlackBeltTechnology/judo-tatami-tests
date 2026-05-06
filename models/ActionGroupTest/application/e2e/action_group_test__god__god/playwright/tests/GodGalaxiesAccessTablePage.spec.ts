@@ -351,7 +351,9 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameC }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Name' }));
+        // MUI v8: sort triggers via the columnheader role-element, not the inner
+        // .MuiDataGrid-columnHeaderTitle span. Same pattern as the matters spec.
+        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'Name' }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameF }],
@@ -359,7 +361,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameD }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Magnitude' }));
+        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'Magnitude' }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameE }],
