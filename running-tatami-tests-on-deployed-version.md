@@ -1,9 +1,11 @@
 # Run Playwright E2E suite against deployed JUDO Tatami Tests
 
 ## Mission
-Run all Playwright E2E tests in this repo against the **deployed** JUDO Tatami Tests environment instead of a local Karaf, identify failures, fix what can be fixed test-side, and produce per-model failure reports that group failures by root cause.
+Run all Playwright E2E tests in this repo against the **deployed** JUDO Tatami Tests environment instead of a local Karaf, identify failures, fix what can be fixed **inside spec files only**, and produce per-model failure reports that group failures by root cause. The acceptance gate is **0 failed / 0 flaky / 0 retried at `--retries=0`** for every one of the 5 e2e-enabled models.
 
-You may **not** redeploy. The deployed site is built from a pinned commit (currently `1.0.0.20260426_051627_dc32c090_develop`). Any changes you make to generator templates, Handlebars files, or model files will have **no effect** on what's being tested. Only `*.spec.ts` files (and supporting Playwright helpers under `playwright/`) are in scope for fixes.
+You may **not** redeploy. The deployed site is built from a pinned commit (currently `1.0.0.20260426_051627_dc32c090_develop`). Any changes you make to generator templates, Handlebars files, or model files will have **no effect** on what's being tested.
+
+**Editable surface (this run):** only `playwright/tests/**/*.spec.ts` files. Helpers, fixtures, configs, generated code, models, and templates are explicitly out of scope — see Hard rules. If a failure cannot be fixed under that constraint, it is **deferred**, documented with a recommended fix location, and reported — not bypassed.
 
 ## Target environment
 - `APP_URL=https://tatami-tests.judo.technology`
@@ -30,11 +32,11 @@ For every Playwright invocation use:
 APP_URL=https://tatami-tests.judo.technology \
   npx playwright test \
     --workers=3 \
-    --retries=2 \
+    --retries=0 \
     --trace=on \
     --reporter=list,html
 ```
-- `--retries=2` overrides the config's `retries: 4` (faster signal, fewer redundant traces)
+- `--retries=0` overrides the config's `retries: 4` so flakiness is exposed on the first attempt — this is the gate, not a debug aid
 - `--workers=3` is the cap
 - `--trace=on` so we get a trace zip for every test (not just retries)
 - `--reporter=list,html` for live console + browseable report
@@ -62,14 +64,18 @@ For each model in scope:
    - Group failures by **root cause** (see categories below).
    - For each root-cause group, decide: **fixable test-side?** Yes / No.
 
-5. **Apply fixes (test-only)**
-   - Edit only `*.spec.ts` files or test helpers under the model's `playwright/` directory.
+5. **Apply fixes (spec-only)**
+   - Edit **only** `playwright/tests/**/*.spec.ts` files in the model's `playwright/` directory.
    - Do **not** edit:
+     - any file under `playwright/helpers/**` (utils, fixture wrappers, helper utilities)
+     - `playwright/playwright.config.ts`
+     - any file under `playwright/fixtures/**`, `playwright/setup/**`, `playwright/global-setup.*`, `playwright/global-teardown.*`
+     - generated React frontends or any generated source
      - generator templates (`generator-template/`)
      - generated POMs / workflows
-     - model files (`*.model`)
+     - model files (`*.model`, `*.judo`)
      - judo framework source
-   - If a fix requires non-test changes, mark the failure as **"deferred — needs app/template change"** and move on.
+   - If a fix requires any of the above, mark the failure as **"deferred — needs helper / config / template / app change"**, name the fix location, and move on. Do **not** work around it by inlining helper logic into the spec just to satisfy the gate.
 
 6. **Targeted re-run**
    - Run only the tests you just fixed:
@@ -160,10 +166,18 @@ e2e-deployed-rollup-<YYYY-MM-DD-HHMM>.md
 with one section per model linking to the per-model report, plus a global root-cause-frequency table so we can see if e.g. "LOCATOR — testid drift" dominates across all models.
 
 ## Hard rules
+- **Spec-only edit surface.** The only files you may modify are
+  `models/<Model>/application/e2e/<actor>/playwright/tests/**/*.spec.ts`
+  and the per-model / rollup report markdown files. Forbidden:
+  - `playwright/helpers/**`
+  - `playwright.config.ts`
+  - `playwright/fixtures/**`, `playwright/setup/**`, `playwright/global-setup.*`, `playwright/global-teardown.*`
+  - generator templates, generated code, model files, framework source
+  Helper / config / template-level fixes are **deferred** to follow-up openspec changes.
 - **No template edits.** No `generator-template/`, no `regenerate-project.sh`, no model `.judo` files.
 - **No commits.** Leave changes uncommitted; the user will review and stage manually.
 - **No `git push`.** Ever.
-- **Don't re-run the full suite for a model after the first iteration** — only re-run specs you actually changed.
+- **Don't re-run the full suite for a model after the first iteration during fixing** — only re-run specs you actually changed. The **final** verification IS a full-suite re-run at `--retries=0`.
 - **Max 3 fix-iterations per model.** If still failing, document and move on.
 - **Don't disable / skip / `.fixme` failing tests** to make them "pass". If you genuinely think a test is invalid, document it in the report and leave it failing.
 - If a model's suite fails to even start (config error, missing dep), `npm install` inside the model's `playwright/` dir, then retry once. If still broken, report and skip the model.
@@ -197,6 +211,7 @@ E2E runs produce huge output (per-test traces, html reports, network logs). To s
 ## Done criteria
 - All 5 models have a per-model report.
 - Top-level rollup exists.
-- Either: every fixable failure has been fixed and verified passing, **or** documented as deferred with a clear category and reason.
-- No template / generated-file edits.
+- For each model, the **final** full-suite run at `--retries=0` against the deployed environment reports **0 failed / 0 flaky / 0 retried**.
+- Any failure that could not be fixed under the spec-only edit constraint is documented as deferred, with root cause + recommended fix location named, and clustered into one proposed follow-up openspec change per cluster in the rollup.
+- No edits outside the spec-only surface (see Hard rules).
 - No commits / pushes.
