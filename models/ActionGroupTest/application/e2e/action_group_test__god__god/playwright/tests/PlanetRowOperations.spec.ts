@@ -22,7 +22,7 @@ test.describe('Test the row operations on Planet', () => {
           await submitOnAccesListCreate(page);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: galaxyName, type: 'text' },
           ]);
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
@@ -87,7 +87,7 @@ test.describe('Test the row operations on Planet', () => {
           await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
@@ -115,7 +115,7 @@ test.describe('Test the row operations on Planet', () => {
           await prepareTest(page, galaxyName, starName, planetName, creature0Name, creatureID);
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: creature0Name, type: 'text' },
           ], false);
           await page.waitForTimeout(300);
 
@@ -146,7 +146,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: creature0Name, type: 'text' },
           ]);
           await page.waitForTimeout(300);
 
@@ -176,7 +176,7 @@ test.describe('Test the row operations on Planet', () => {
           await page.getByRole('button', { name: '󱗃 Creatures' }).click();
 
           await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creature0Name, type: 'text' },
+               { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: creature0Name, type: 'text' },
           ]);
           await page.waitForTimeout(300);
 

@@ -99,7 +99,7 @@ test.describe('Data-testid validation for Florists access table', () => {
     const rowActions = FloristInfoTable.table.table.rowActions;
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
     // delete is inline on the row
@@ -154,7 +154,7 @@ test.describe('Data-testid validation for Florists create form and view page', (
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -320,7 +320,7 @@ test.describe('Data-testid validation for Gardeners access table', () => {
     const rowActions = GardenerInfoTable.table.table.rowActions;
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
     await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
@@ -373,7 +373,7 @@ test.describe('Data-testid validation for Gardeners create form and view page', 
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -629,7 +629,7 @@ test.describe('Data-testid validation for row-level operation dialog smoke', () 
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     return name;
   };
@@ -674,7 +674,7 @@ test.describe('Data-testid validation for row-level operation dialog smoke', () 
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
     await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
@@ -748,7 +748,7 @@ test.describe('Data-testid validation for operation triggers and result views', 
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -787,7 +787,7 @@ test.describe('Data-testid validation for operation triggers and result views', 
     );
 
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -925,7 +925,7 @@ test.describe('Data-testid validation for row-level operation triggers', () => {
       /.*list$/,
     );
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     return name;
   };
@@ -957,7 +957,7 @@ test.describe('Data-testid validation for row-level operation triggers', () => {
       /.*list$/,
     );
     await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
+      { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
     return name;
   };

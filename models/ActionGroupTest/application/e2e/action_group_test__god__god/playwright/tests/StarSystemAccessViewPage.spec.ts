@@ -21,7 +21,7 @@ test.describe('Test the Star Systems Access View Page', () => {
 
         // Upstream React template (JNG-6393 chain) prefetches the Create dialog's ~template
         // payload when the list page mounts, so the click below opens the dialog WITHOUT a
-        // new network request — making waitForResponse(/.*template$/) time out. Wait for
+        // new network request - making waitForResponse(/.*template$/) time out. Wait for
         // the dialog to become visible instead. See trace analysis 2026-04-30.
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await expect(page.getByRole('dialog')).toBeVisible();
@@ -29,8 +29,8 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill(systemName);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
-        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').fill(starName1);
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
+        await page.getByLabel('Name *').fill(starName1);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -47,8 +47,8 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(starName2);
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(starName2);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -66,7 +66,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'Name', startOption: 'Like', option: 'Like', value: systemName, type: 'text' },
         ]);
-        
+
         await page.getByRole('gridcell', { name: systemName }).click();
 
         await page.getByRole('button', { name: '󰁔 Stars', exact: true }).click();
@@ -74,8 +74,8 @@ test.describe('Test the Star Systems Access View Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(0);
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(starName3);
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(starName3);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
@@ -98,10 +98,10 @@ test.describe('Test the Star Systems Access View Page', () => {
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
         await expect(page.getByRole('grid')).not.toContainText(starName3);
-        
+
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(starName4);
+        await page.getByLabel('Name *').click();
+        await page.getByLabel('Name *').fill(starName4);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -125,7 +125,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await expect(page.getByRole('grid')).not.toContainText(starName4);
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').fill(starName5);
+        await page.getByLabel('Name *').fill(starName5);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
