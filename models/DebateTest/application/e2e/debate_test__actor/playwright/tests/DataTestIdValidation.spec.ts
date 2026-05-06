@@ -85,7 +85,9 @@ test.describe('Data-testid validation for DebateTO entity', () => {
     const titleValue = await prepareDebateTO(page);
     await filterByTitle(page, titleValue);
     const rowActions = DebateTOTransferObject_Table.transferObject_Table.transferObject_Table.rowActions;
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
+    // Scope to the fixture row to avoid strict-mode matches against leftover
+    // deployed-DB rows when the filter doesn't narrow to a single row.
+    await expect(page.getByRole('row', { name: new RegExp(titleValue) }).getByTestId(rowActions.delete.id)).toBeVisible();
   });
 
   test('create form fields and actions have testids', async ({ page }) => {
