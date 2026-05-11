@@ -876,7 +876,7 @@ test.describe('Test CRUD actions on many relations', () => {
         ]);
         await expect(page.getByRole('grid')).toContainText(bookName);
         await expect(page.getByRole('grid')).toContainText('small');
-        await page.getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -913,7 +913,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
-        await page.getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -973,7 +973,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
-        await page.getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󱫄 Add' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
