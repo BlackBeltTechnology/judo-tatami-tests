@@ -44,7 +44,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.waitForTimeout(200);
 
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*list$/);
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
         await page.getByLabel('Name *').click();
