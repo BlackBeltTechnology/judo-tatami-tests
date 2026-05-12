@@ -612,12 +612,17 @@ test.describe('Action button testids are present', () => {
 
     // Navigate to Creatures access table to filter and open the row dropdown
     await navigateToAccess(page, '󱗃 Creatures');
-    await openAddAndApplyFilters(page, apiHelper, [
+await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creatureName, type: 'text' },
     ]);
 
-    // Open the row dropdown and click talkToGod — opens Message selector table
-    await page.locator('[data-testid$="/ClassType"]').click();
+    // Row-scope the dropdown-opener click so we open the correct fixture row's overflow menu
+    // (the dropdown button has data-testid$="/ClassType" — one per row). The menu items
+    // themselves are rendered in an MUI Popper at document body (portal), so they live
+    // OUTSIDE the <tr>; the menu-item click MUST stay page-scoped. Only one dropdown is open
+    // at a time, so strict-mode is safe.
+    const creatureRow = page.getByRole('row', { name: new RegExp(`Select row ${creatureName}`) });
+    await creatureRow.locator('[data-testid$="/ClassType"]').click();
     await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
@@ -667,11 +672,13 @@ test.describe('Association table action testids are present', () => {
 
     // Navigate to Creatures access table to filter and open the row dropdown
     await navigateToAccess(page, '󱗃 Creatures');
-    await openAddAndApplyFilters(page, apiHelper, [
+await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: creatureName, type: 'text' },
     ]);
 
-    await page.locator('[data-testid$="/ClassType"]').click();
+    // Dropdown opener is per-row; menu items live in a portal (Popper). See sibling test above.
+    const creatureRow = page.getByRole('row', { name: new RegExp(`Select row ${creatureName}`) });
+    await creatureRow.locator('[data-testid$="/ClassType"]').click();
     await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
@@ -702,11 +709,13 @@ test.describe('Data-testid validation for Star Systems entity', () => {
     );
 
     // Open the view page of the created record via row dropdown
-    await openAddAndApplyFilters(page, apiHelper, [
+await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
     ]);
-    await page.locator('[data-testid$="/ClassType"]').click();
     const innerTable = CreatePageTestStarSystemTransferStarSystemTransfer_Table.starSystemTransfer_Table.starSystemTransfer_Table;
+    // Dropdown opener is per-row; the view menu item lives in a portal (Popper).
+    const row = page.getByRole('row', { name: new RegExp(`Select row ${name}`) });
+    await row.locator('[data-testid$="/ClassType"]').click();
     await page.getByTestId(innerTable.rowActions.view.id).click();
     return name;
   };
@@ -775,11 +784,13 @@ test.describe('Data-testid validation for Space Probes entity', () => {
       /.*list$/,
     );
 
-    await openAddAndApplyFilters(page, apiHelper, [
+await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'Name', startOption: 'Like', option: 'Like', value: name, type: 'text' },
     ]);
-    await page.locator('[data-testid$="/ClassType"]').click();
     const innerTable = EntitiesOnFrontendSpaceProbeSpaceProbe_Table.spaceProbe_Table.spaceProbe_Table;
+    // Dropdown opener is per-row; the view menu item lives in a portal (Popper).
+    const row = page.getByRole('row', { name: new RegExp(`Select row ${name}`) });
+    await row.locator('[data-testid$="/ClassType"]').click();
     await page.getByTestId(innerTable.rowActions.view.id).click();
     return name;
   };
