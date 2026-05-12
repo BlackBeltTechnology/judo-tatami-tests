@@ -2,7 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { assertRows, checkPrimitiveFieldHasValue, fillPrimitiveField, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Test the space probe entity on Frontend', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -18,8 +18,8 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill(probeName);
           await page.getByRole('textbox', { name: 'Mass' }).click();
           await page.getByRole('textbox', { name: 'Mass' }).fill('123');
-          await page.getByPlaceholder('MM/DD/YYYY').click();
-          await page.getByPlaceholder('MM/DD/YYYY').fill('11/11/1998');
+          // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
+          await fillPrimitiveField(page, 'LastMissionDate', '11/11/1998');
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
           await page.getByLabel('Name *').click();
@@ -54,7 +54,8 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeName);
           await expect(page.getByLabel('Mass')).toHaveValue('123');
-          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/1998');
+          // MUI v8 DatePicker has no placeholder — read via the modeled label.
+          await checkPrimitiveFieldHasValue(page, 'LastMissionDate', '11/11/1998');
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName);
@@ -63,12 +64,12 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('textbox', { name: 'Name' }).fill(probeNameUpdated);
           await page.getByLabel('Mass').click();
           await page.getByLabel('Mass').fill('1235');
-          await page.getByPlaceholder('MM/DD/YYYY').fill('11/11/1999');
+          await fillPrimitiveField(page, 'LastMissionDate', '11/11/1999');
           await page.getByRole('button', { name: '󰆓 Update' }).click();
 
           await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeNameUpdated);
           await expect(page.getByLabel('Mass')).toHaveValue(formatNumber(1235));
-          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/1999');
+          await checkPrimitiveFieldHasValue(page, 'LastMissionDate', '11/11/1999');
 
           await page.getByRole('gridcell', { name: starName }).click();
           await page.getByLabel('Name *').click();
@@ -79,7 +80,9 @@ test.describe('Test the space probe entity on Frontend', () => {
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starNameUpdated);
 
-          await page.getByRole('row', { name: 'Select row' }).getByRole('button').click();
+          // MUI v8: row toolbar exposes both a delete and a view button under the same row;
+          // disambiguate by testid suffix.
+          await page.getByRole('row', { name: 'Select row' }).getByTestId(/TabularReferenceTableRowDeleteButton$/).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
