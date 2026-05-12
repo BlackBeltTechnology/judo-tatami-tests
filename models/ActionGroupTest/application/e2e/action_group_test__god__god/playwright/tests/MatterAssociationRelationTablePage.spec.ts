@@ -52,7 +52,11 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
-    await createOnAccesList(page, page);
+        // JNG-6393 prefetch workaround: Matter ~template payload is fetched when the relation
+    // mounts, so createOnAccesList()'s waitForResponse(/.*template$/) times out on deployed env.
+    // Bypass the helper here with a direct click + dialog visibility assertion.
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
     
     await checkEnumComboboxOptions(page, page, "Type *", ['dark', 'interstellarMedium', 'intergalacticDust']);
 
@@ -63,13 +67,21 @@ test.describe('Test List Association Relation Table Page', () => {
 
 
 
-    await createOnAccesList(page, page);
+        // JNG-6393 prefetch workaround: Matter ~template payload is fetched when the relation
+    // mounts, so createOnAccesList()'s waitForResponse(/.*template$/) times out on deployed env.
+    // Bypass the helper here with a direct click + dialog visibility assertion.
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
     await fillEnumCombobox(page, page, 'Type *', 'interstellarMedium');
     await fillPrimitiveField(page, 'Mass', '123', false, false);
     await checkEnumCombobox(page, 'Type *', 'interstellarMedium');
     await submitOnAccesListCreate(page, page);
 
-    await createOnAccesList(page, page);
+        // JNG-6393 prefetch workaround: Matter ~template payload is fetched when the relation
+    // mounts, so createOnAccesList()'s waitForResponse(/.*template$/) times out on deployed env.
+    // Bypass the helper here with a direct click + dialog visibility assertion.
+    await page.getByRole('button', { name: '󱪝 Create' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
     await fillEnumCombobox(page, page, 'Type *', 'intergalacticDust');
     await fillPrimitiveField(page, 'Mass', '85', false, false);
     await checkEnumCombobox(page, 'Type *', 'intergalacticDust');
