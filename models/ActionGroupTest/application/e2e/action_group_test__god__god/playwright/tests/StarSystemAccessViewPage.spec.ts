@@ -45,8 +45,15 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*list$/);
+        // Wait for the inner Star dialog's Ok button to disappear before the next cycle.
+        await expect(page.getByRole('button', { name: '󰄬 Ok' })).toBeHidden({ timeout: 30000 });
 
-        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
+        // Cycle 2 inline-create: use '㺬create' (with label) so we target the AggregatedStars
+        // sub-table's create button (accessible name: '㺬create'), NOT the BiggestStar
+        // single-relation inline-create (icon-only, accessible name: '㺬'). The earlier
+        // selector '㺬' exact:true matched BiggestStar's create, so all stars ended up in
+        // BiggestStar and AggregatedStars stayed empty.
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(starName2);
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
@@ -60,6 +67,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await expect(page.getByRole('button', { name: '󰄬 Ok' })).toBeHidden({ timeout: 30000 });
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
