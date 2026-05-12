@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { TransferObjectATransferObject_View } from '../helpers/visualElementIds/VisualElementIds';
+import { TransferObjectATransferObject_View, TransferObjectATransferObject_Form } from '../helpers/visualElementIds/VisualElementIds';
 
 
 test.describe('Test CRUD actions on single and many relations', () => {
@@ -42,12 +42,18 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferName);
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        // DebouncedTextField only flushes its value on blur (JNG-6391/6393 onBlur-flush pattern).
+        // Playwright's fill() does NOT trigger blur, so the form stays dirty-pending and the
+        // relation toolbar's Add button onClick is gated. Tab + wait > 200 ms debounce window
+        // before clicking. Same workaround as ActionGroupTest/GodGalaxiesAccessViewPage.spec.ts.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
+        await page.getByTestId(TransferObjectATransferObject_Form.transferObject_Form.manyAggregationAssociation.toolbarActions.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByRole('dialog').last().getByRole('button', { name: '󱫄 Add' }).click();
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
@@ -335,7 +341,10 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferE2);
         await expect(page.getByRole('tabpanel')).toContainText(transferE3);
         await expect(page.getByRole('tabpanel')).toContainText(transferE4);
-        await page.getByRole('row', { name: `Select row ${transferE4}` }).getByRole('button').click();
+        // Row now contains an extra RelationType button alongside the delete button, making plain
+        // getByRole('button') ambiguous (strict-mode violation). Pin to the row-delete testid.
+        await page.getByRole('row', { name: `Select row ${transferE4}` })
+            .getByTestId(TransferObjectATransferObject_View.transferObject_View.tabBar.group.manyAggregationComposition.rowActions.rowDelete.id).click();
         await page.getByRole('button', { name: 'Yes' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
@@ -362,7 +371,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByLabel('Field')).toHaveValue(transferE2Update);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE2Update);
-        await page.getByRole('row', { name: `Select row ${transferE2Update}` }).getByRole('button').click();
+        // Row contains an extra RelationType button alongside the delete button; pin to the row-delete testid.
+        await page.getByRole('row', { name: `Select row ${transferE2Update}` })
+            .getByTestId(TransferObjectATransferObject_View.transferObject_View.tabBar.group.manyAggregationComposition.rowActions.rowDelete.id).click();
         await page.getByRole('button', { name: 'Yes' }).click();
 
     });
@@ -410,7 +421,10 @@ test.describe('Test CRUD actions on single and many relations', () => {
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
 
-        const bulkRemoveButton = TransferObjectATransferObject_View.tabBar.manyAssociationAssociationInline.pageActions.bulkRemove;
+        // Catalog path corrected. Use bulkRemove (unlink), not bulkDelete (destroy entity): the test re-adds
+        // these entities by name afterwards (line ~488), so they must still exist. Modern flow collapses to
+        // bulkRemove + Execute Operation(s) (no chevron/menuitem/Yes chain). See CRUDActionsTest:713 for precedent.
+        const bulkRemoveButton = TransferObjectATransferObject_View.transferObject_View.tabBar.group.manyAssociationAssociationInline.toolbarActions.bulkRemove;
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
         await page.getByRole('button', { name: '󱪝 Create' }).click();
@@ -458,15 +472,14 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transfer3);
         await expect(page.getByRole('tabpanel')).toContainText(transferF);
         await expect(page.getByRole('tabpanel')).toContainText(transferF2);
+        // bulkDelete only acts on selected rows. Select all 3 to match the assertion's 'No results found' expectation
+        // (the legacy chevron/Delete-menuitem chain it replaced was effectively 'delete all').
+        await page.getByRole('row', { name: `Select row ${transferF}`, exact: true }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await page.getByRole('row', { name: `Select row ${transfer3}` }).getByLabel('Select row').check();
         
         await page.getByTestId(bulkRemoveButton.id).click();
-
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-        await page.getByRole('button', { name: '󰍝' }).nth(1).click();
-        await page.getByRole('menuitem', { name: '󰗨 Delete' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*remove$/);
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
         await page.getByRole('button', { name: '󱫄 Add' }).nth(1).click();
         await openAddAndApplyFilters(page, apiHelper, [
@@ -495,7 +508,13 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('textbox', { name: 'Field' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferF);
         await page.getByRole('button', { name: 'Apply (1)' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌸 Remove' }).nth(1), /.*list$/);
+        // After Apply (1), only transferF's row is visible. The per-row Remove fires ~remove immediately
+        // (no queue / no Execute Operation(s) panel). Use the catalog testid to disambiguate from the
+        // toolbar bulk-Remove (legacy `.nth(1)` hit the toolbar bulk button and queued 3 removes — see trace).
+        await apiHelper.triggerAndWaitWithRegex(page,
+            page.getByRole('row', { name: `Select row ${transferF}`, exact: true })
+                .getByTestId(TransferObjectATransferObject_View.transferObject_View.tabBar.group.manyAssociationAssociationInline.rowActions.remove.id),
+            /.*remove$/);
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();
         await page.getByRole('button', { name: 'Apply (0)' }).click();
@@ -516,7 +535,11 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferF);
         await expect(page.getByRole('tabpanel')).toContainText(transferF2);
 
-        await page.getByLabel('Select all rows').nth(2).check();
+        // 'Select all rows' master checkbox does not toggle row state on .check() in this build
+        // (MUI onChange does not fire through the hidden input). Same issue documented at the top of
+        // CRUDActionsTest/CrudActionsOnManyRelationsTest.spec.ts. Check each visible row instead.
+        await page.getByRole('row', { name: `Select row ${transferF}`, exact: true }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `Select row ${transferF2}` }).getByLabel('Select row').check();
         await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*get$/);
 

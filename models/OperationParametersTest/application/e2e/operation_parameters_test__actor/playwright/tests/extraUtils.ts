@@ -108,19 +108,27 @@ export async function createGarden(apiHelper: ApiHelper, page: Page, id: string,
 
     for (const flower of flowers) {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Type').click();
+        // getByLabel('Type') / 'Colour' now match multiple DataGrid 'type column menu' buttons in addition
+        // to the actual form input (substring match, case-insensitive). Pin to the form input by using
+        // { exact: true } and intersecting with input/textarea — same precedent as fillPrimitiveField.
+        await page.getByLabel('Type', { exact: true }).and(page.locator('input, textarea')).click();
         await page.getByRole('option', { name: flower.type }).click();
-        await page.getByLabel('Colour').click();
-        await page.getByLabel('Colour').fill(flower.colour);
+        await page.getByLabel('Colour', { exact: true }).and(page.locator('input, textarea')).click();
+        await page.getByLabel('Colour', { exact: true }).and(page.locator('input, textarea')).fill(flower.colour);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await page.waitForTimeout(200);
     }
 
     await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
-    await page.getByLabel('Address').click();
-    await page.getByLabel('Address').fill(address);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill(id);
+    // getByLabel('Address')/'Id *' now collide with DataGrid 'address column menu' buttons (substring,
+    // case-insensitive). Use the StringTypeTextInput testids exposed in the form's modeled inputs to
+    // pin to the actual <input> elements.
+    // The testid sits on the MUI <FormControl> wrapper; the actual editable element is the inner <input>.
+    const addressInput = page.getByTestId('Actor/(esm/_Sw5DIHtTEeusor6jyLynzw)/StringTypeTextInput').locator('input');
+    await addressInput.click();
+    await addressInput.fill(address);
+    await page.getByLabel('Id *', { exact: true }).and(page.locator('input, textarea')).click();
+    await page.getByLabel('Id *', { exact: true }).and(page.locator('input, textarea')).fill(id);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 }
 
