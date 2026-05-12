@@ -115,6 +115,14 @@ test.describe('Galaxies Access Create Modal', () => {
         await apiHelper.gotoWithWait(page);
 
         await navigateToAccess(page, '󰇧 Planet', /.*get$/);
+        // Filter the Creatures sub-table to 'Adam' before clicking the gridcell. Without
+        // this, leftover X_TEST_* fixture rows pushed Adam off page 1 of the deployed env
+        // (visible only after pagination), causing the bare gridcell lookup to time out.
+        // doWait: false — Planet is a singleton view, so the Creatures sub-table is
+        // filtered client-side and does NOT issue a /list|range/ network response.
+        await openAddAndApplyFilters(page, apiHelper, [
+            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
+        ], false);
         await page.getByRole('gridcell', { name: 'Adam' }).click();
 
         await checkPrimitiveFieldHasValue(page, 'Rewarded', '0');
