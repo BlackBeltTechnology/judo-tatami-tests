@@ -1,11 +1,47 @@
 # Cluster A — Nested Relation Form State-Binding Bug
 
+> **⚠ SUPERSEDED — 2026-04-28**
+>
+> The diagnosis below — "Layer 2 DebouncedTextField debounce-window race" —
+> turned out to be **wrong**. Empirical investigation under the openspec
+> change `fix-actiongroup-cluster-a-debounce-race` deployed the proposed
+> upstream `onBlur` flush fix (commit `4d151beb` on `judo-ui-react-template`)
+> AND a 500 ms test-side `Tab+wait` workaround. The Cluster A symptom
+> persisted regardless. The actual root cause was discovered via
+> Playwright's locator inspector: the new React template's Planet form
+> renders no accessible "Name" label (i18n key `View.Planet.Form.name`
+> resolves to `defaultValue: ''`), so `page.getByLabel('Name', { exact: true }).fill(planetName)`
+> silently matched an unrelated element behind the stacked dialog and
+> `.fill()` typed into the wrong DOM node. The Planet's actual `<input>`
+> stayed empty. The form submitted `stars[0].planets[0] = {}`. Validation
+> 400'd. The dialog's draft-mode `catch` branch added the empty object to
+> the parent's planets array anyway. The embedded table rendered an
+> empty-name row. The test assertion timed out.
+>
+> **The fix was entirely test-side**: dialog-scope + the wrapper's
+> stable `data-testid` (`God/(esm/_QKK8wE7vEeycO-gUAWxcVg)/StringTypeTextInput`).
+> No frontend race; no debounce flush needed for this symptom (though the
+> `onBlur` flush is still a beneficial defense-in-depth fix and was kept
+> in the upstream template).
+>
+> See:
+> - `cluster-a-resolution-report.md` (this directory) — single-pass
+>   pass-count delta after the corrected fix landed.
+> - `openspec/changes/fix-actiongroup-cluster-a-debounce-race/` — the
+>   change that drove the corrected diagnosis.
+>
+> The original analysis below is preserved intact for archaeological
+> purposes — the upstream `judo-ui-react-template` JNG-6391 commit
+> messages reference it.
+>
+> ---
+
 **Date:** 2026-04-27
 **Branch:** `feature/JNG-6391_Test_Data-TestId`
 **Scope:** ActionGroupTest e2e suite, ~22 tests blocked by the same root cause
 **Status:**
 - Layer 1 (multi-form locator ambiguity) — **fixed in `helpers/utils.ts` + 4 spec files**
-- Layer 2 (DebouncedTextField debounce-window race) — **root cause identified, frontend fix required**
+- Layer 2 (DebouncedTextField debounce-window race) — **superseded; see top-of-file note**
 
 ---
 

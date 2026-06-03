@@ -15,7 +15,7 @@ on:
 jobs:
   ActionGroupTest:
     name: ⌛ Run ActionGroupTest E2E Test
-    timeout-minutes: 50
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -128,7 +128,7 @@ jobs:
 
   CRUDActionsTest:
     name: ⌛ Run CRUDActionsTest E2E Test
-    timeout-minutes: 50
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -241,7 +241,7 @@ jobs:
 
   OperationParametersTest:
     name: ⌛ Run OperationParametersTest E2E Test
-    timeout-minutes: 50
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -354,7 +354,7 @@ jobs:
 
   RelationTest:
     name: ⌛ Run RelationTest E2E Test
-    timeout-minutes: 50
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -467,7 +467,7 @@ jobs:
 
   DebateTest:
     name: ⌛ Run DebateTest E2E Test
-    timeout-minutes: 50
+    timeout-minutes: 30
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
