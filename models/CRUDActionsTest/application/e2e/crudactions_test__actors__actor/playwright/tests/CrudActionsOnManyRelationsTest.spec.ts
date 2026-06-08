@@ -116,23 +116,23 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'small' }).click();
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxForm.storedAssociationRelations.recycledItems.toolbarActions.add.id), /.*range$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pillow', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row pillow huge' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         // need to wait for the table to update, lol
         await page.waitForTimeout(500);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxForm.storedAssociationRelations.recycledItems.toolbarActions.add.id), /.*range$/);
         await openClearAndApplyFilters(page, apiHelper, 1, false);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pen', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row pen tiny' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await expect(page.getByLabel('Form')).toContainText('pen');
         await expect(page.getByLabel('Form')).toContainText('pillow');
@@ -466,22 +466,22 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pillow', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row pillow huge' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.waitForTimeout(500);
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
         await openClearAndApplyFilters(page, apiHelper, 1, false);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pen', type: 'text' },
         ]);
         await page.getByRole('row', { name: 'Select row pen tiny' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await expect(page.getByRole('main')).toContainText('pen');
         await expect(page.getByRole('main')).toContainText('tiny');
@@ -520,7 +520,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await recycledItems.getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
         await recycledItems.getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
         await page.waitForTimeout(500);
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.bulkDelete.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/)
         await page.waitForTimeout(500);
@@ -553,11 +553,11 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal3);
 
-        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.filter.id).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.getByRole('button', { name: '󰌸 Remove' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.rowActions.remove.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         // wait for derived table to surely update
         await page.waitForTimeout(300);
@@ -566,21 +566,21 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await openClearAndApplyFilters(page, apiHelper, 1, false);
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
         await openClearAndApplyFilters(page, apiHelper, 1, false);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: nameInternal3, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${nameInternal3} ${sizeInternal3}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
-        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.filter.id).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.getByRole('button', { name: '󰌸 Remove' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.rowActions.remove.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.first()).not.toContainText(nameInternal3);
@@ -598,7 +598,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal4);
         await expect(recycledItems.getByRole('grid')).toContainText(sizeInternal4);
 
-        await recycledItems.getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.filter.id).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal4, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
@@ -609,9 +609,9 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(recycledItems.getByRole('grid')).not.toContainText('Ball');
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
         await page.getByRole('row', { name: `Select row ${nameInternal3} ${sizeInternal3}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
@@ -701,20 +701,20 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'medium' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(thingTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${needleName} tiny` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(thingTableToolbar.add.id).click();
         await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: pictureName, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${pictureName} medium` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(name0);
         await expect(page.getByRole('grid')).toContainText('medium');
@@ -760,12 +760,12 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('option', { name: 'tiny' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(thingTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${needleName} tiny` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(name0);
         await expect(page.getByRole('grid')).toContainText('big');
@@ -809,7 +809,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).not.toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(thingTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
@@ -819,14 +819,14 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: pictureName, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${pictureName} medium` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(needleName);
         await expect(page.getByRole('grid')).toContainText('tiny');
         await expect(page.getByRole('grid')).toContainText(pictureName);
         await expect(page.getByRole('grid')).toContainText('medium');
 
-        await page.getByRole('button', { name: '󰌸 Clear' }).click();
+        await page.getByTestId(thingTableToolbar.clear.id).click();
 
         await expect(page.getByRole('grid')).not.toContainText(needleName);
         await expect(page.getByRole('grid')).not.toContainText('tiny');
@@ -897,14 +897,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.storedAssociationRelations.createSmallItems.id).click();
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(itemTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
         await expect(page.getByRole('grid')).toContainText(bookName);
         await expect(page.getByRole('grid')).toContainText('small');
         await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
@@ -919,7 +919,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText('small');
 
 
-        await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰈲 Filter' }).click();
+        await page.getByTestId(itemTableToolbar.filter.id).click();
         await addFilter(page, 'NAME', 'Like', 'Equal', name0, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
@@ -936,12 +936,12 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(itemTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
         await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
@@ -992,16 +992,16 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(itemViewActions.back.id).click();
 
 
-        await page.getByRole('button', { name: '󰌸 Remove', exact:true }).click();
+        await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.rowActions.remove.id).click();
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(itemTableToolbar.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
         await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
@@ -1017,7 +1017,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText(bookName);
         await expect(page.getByRole('grid')).toContainText('small');
 
-        await page.getByRole('button', { name: '󰌸 Clear' }).click();
+        await page.getByTestId(itemTableToolbar.clear.id).click();
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
@@ -1048,12 +1048,13 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(ItemInfoItemInfo.actions.back.id), /.*get$/);
 
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        // Back returned to the box view → recycledItems inline-table Add.
+        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: name0, type: 'text' },
         ]);
         await page.getByRole('row', { name: `Select row ${name0} big` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
+        await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
