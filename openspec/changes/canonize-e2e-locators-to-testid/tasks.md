@@ -53,7 +53,7 @@ Per-task Definition of Done (applies to every 2.x / 3.x / 4.x / 5.x / 6.x task):
 
 ## 5. RelationTest (5 specs)
 
-- [ ] 5.1 Convert `models/RelationTest/application/e2e/relation_test__actor/playwright/tests/CrudActionsOnSingleAndManyRelationsTest.spec.ts`.
+- [x] 5.1 Convert `models/RelationTest/application/e2e/relation_test__actor/playwright/tests/CrudActionsOnSingleAndManyRelationsTest.spec.ts`.
 - [ ] 5.2 Convert `.../InlineAssociationTableTest.spec.ts`.
 - [ ] 5.3 Convert `.../InlineEditTest.spec.ts`.
 - [ ] 5.4 Convert `.../SelectedTargetTest.spec.ts`.
