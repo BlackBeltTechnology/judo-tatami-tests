@@ -4,7 +4,11 @@ import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, tr } from '@faker-js/faker';
 import { addFilter, applyFilters, openAddAndApplyFilters } from '../helpers/utils';
 import { createGarden, Flower } from './extraUtils';
-import { GardenInfoView } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    GardenInfoView,
+    FlowerInputFlowerInput_Form,
+    FlowerInfoTable,
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -32,6 +36,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
 
     const prepareTest = async (page: Page): Promise<void> => {
         await apiHelper.gotoWithWait(page);
+        // Sidebar nav item 'Gardens' has no catalogue entry (F1 finding).
         await page.getByRole('button', { name: 'Gardens' }).click();
         await createGarden(apiHelper, page, gardenId, gardenName, flowers);
     }
@@ -43,10 +48,11 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: like, option: like, value: gardenName, type: 'text'},
         ]);
+        // DataGrid row click by content (mui-menu-option exempt).
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
 
-        await expect(page.getByLabel('Address')).toHaveValue(gardenName);
-        await expect(page.getByLabel('Id *')).toHaveValue(gardenId);
+        await expect(page.getByTestId(GardenInfoView.view.address.id).locator('input')).toHaveValue(gardenName);
+        await expect(page.getByTestId(GardenInfoView.view.id.id).locator('input')).toHaveValue(gardenId);
 
 
         const redFlowersTable = page.getByTestId(GardenInfoView.view.rELATIONS.redFlowers._id);
@@ -55,7 +61,8 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await expect(tableHelper.getCell(firstRowOfRedFlowersTable, 'colour')).toContainText(red, { timeout: 10000 });
 
         const flowersTable = page.getByTestId(GardenInfoView.view.rELATIONS.flowers._id);
-        await flowersTable.getByRole('columnheader', { name: GardenInfoView.view.rELATIONS.flowers.columns.type.label}).click();
+        // Sort by type column — column header testid is the same as the column.id.
+        await flowersTable.getByTestId(GardenInfoView.view.rELATIONS.flowers.columns.type.id).click();
 
         let firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
         await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
@@ -67,10 +74,12 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type, { timeout: 10000 });
         await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(flower2.colour, { timeout: 10000 });
 
+        // First kebab on the page is the redFlowersTable's only row (tulip red) — mui-icon-caret exempt.
         await page.getByRole('button', { name: '󰍝' }).first().click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByText('Change Color'), /.*template$/);
-        await page.getByLabel('Colour *').fill(green);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰏘 Submit' }), /.*get$/);
+        // Menu item from redFlowers rowActions.
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GardenInfoView.view.rELATIONS.redFlowers.rowActions.changeColor.id), /.*template$/);
+        await page.getByTestId(FlowerInputFlowerInput_Form.flowerInput_Form.colour.id).locator('input').fill(green);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(FlowerInputFlowerInput_Form.actions.gardenInfoViewRELATIONSRedFlowersChangeColorOperationFormCallButton.id), /.*get$/);
 
         firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
         await expect(tableHelper.getCell(firstRowOfFlowersTable, 'type')).toContainText(flower3.type, { timeout: 10000 });
@@ -82,22 +91,28 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'type')).toContainText(flower2.type, { timeout: 10000 });
         await expect(tableHelper.getCell(thirdRowOfFlowersTable, 'colour')).toContainText(green, { timeout: 10000 });
 
+        // Row-by-content + button-by-content (mui-menu-option exempt × 2).
         await page.getByRole('row', { name: 'Select row Tulip green' }).getByRole('button').click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByText('Change Type'), /.*range$/);
+        // Menu item from flowers rowActions (kebab was clicked on a flowers-row).
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GardenInfoView.view.rELATIONS.flowers.rowActions.changeType.id), /.*range$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'type', startOption: equals, option: equals, value: flower3.type, type: 'enum'},
             { attributeName: 'colour', startOption: like, option: like, value: flower3.colour, type: 'text'},
         ]);
 
+        // DataGrid row checkbox — no catalogue entry (F3 finding).
         await page.getByRole('checkbox', { name: 'Select row' }).nth(0).check();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*GardenInfo\/~get$/);
+        // ChangeType selector submit, invoked from flowers row context.
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(FlowerInfoTable.actions.gardenInfoViewRELATIONSFlowersChangeTypeCallOperation.id), /.*GardenInfo\/~get$/);
         await page.waitForTimeout(200);
 
         // The derived redFlowers embedded relation table does not auto-refresh after the
         // bulk Change-Type completes (no toolbar Refresh button is rendered for derived
         // relation tables). Force a parent ~get re-fetch by navigating away and back —
         // this rebuilds the GardenInfoView and its embedded relation tables.
+        // Sidebar 'Gardens' (F1).
         await page.getByRole('button', { name: 'Gardens' }).click();
+        // DataGrid row click by content (mui-menu-option exempt).
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
 
         await expect(tableHelper.getRows(redFlowersTable)).toHaveCount(0, { timeout: 15000 });

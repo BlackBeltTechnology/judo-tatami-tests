@@ -14,10 +14,13 @@ import {
 } from '../helpers/utils';
 import {
     BoxManyRelationsBoxManyRelations,
+    BoxManyRelationsForm,
     BoxManyRelationsView,
     ItemInfoItemInfo,
+    ItemInfoView,
     ThingInfoForm,
     ThingInfoThingInfo,
+    ThingInfoView,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 // Workaround: the scoped "Select all rows" checkbox does not toggle its
@@ -61,6 +64,16 @@ test.describe('Test CRUD actions on many relations', () => {
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
+    const boxTableToolbar = BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.toolbarActions;
+    const boxForm         = BoxManyRelationsForm.form;
+    const boxFormActions  = BoxManyRelationsForm.actions;
+    const boxView         = BoxManyRelationsView.view;
+    const boxViewActions  = BoxManyRelationsView.actions;
+    const itemView        = ItemInfoView.view;
+    const itemViewActions = ItemInfoView.actions;
+    const thingView       = ThingInfoView.view;
+    const thingViewActions = ThingInfoView.actions;
+
     test('Create an instance (BoxManyRelations)', async ({ page }) => {
         const color = TEST_DATA_PREFIX + faker.string.alpha(10);
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
@@ -74,11 +87,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).first().click();
@@ -151,11 +164,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -197,11 +210,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -259,11 +272,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -353,11 +366,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -427,11 +440,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -632,11 +645,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 
@@ -845,11 +858,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
 
         await page.waitForTimeout(200);
@@ -868,7 +881,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
-        await page.getByRole('button', { name: '󰠷 CreateSmallItems' }).click();
+        await page.getByTestId(boxView.storedAssociationRelations.createSmallItems.id).click();
 
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await openAddAndApplyFilters(page, apiHelper, [
@@ -1039,11 +1052,11 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Many' }), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
+        await page.getByTestId(boxTableToolbar.create.id).click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
+        await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
         await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
+        await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 

@@ -3,21 +3,36 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
 import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import {
+    FloristInfoTable,
+    FloristInfoForm,
+    BouquetView,
+    BouquetPlanView,
+    FlowerGardenView,
+    FlowerTable,
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test Florists row operations', () => {
     const tableHelper : TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
+    const floristTable        = FloristInfoTable.table.table;
+    const floristTableToolbar = floristTable.toolbarActions;
+    const floristTableRow     = floristTable.rowActions;
+    const floristForm         = FloristInfoForm.form;
+    const floristFormActions  = FloristInfoForm.actions;
+
     const prepareTest = async (page: Page, floristsName: string): Promise<void> => {
 
         await apiHelper.gotoWithWait(page);
+        // Sidebar nav item 'Florists' has no catalogue entry (F1 finding).
         await page.getByRole('button', { name: 'Florists' }).click();
 
-        // Florist
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).nth(0).click();
-        await page.getByLabel('Name', { exact: true }).nth(0).fill(floristsName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
+        // Create Florist
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableToolbar.create.id), /.*template$/);
+        await page.getByTestId(floristForm.name.id).locator('input').click();
+        await page.getByTestId(floristForm.name.id).locator('input').fill(floristsName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristFormActions.create.id), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: floristsName, type: 'text' },
@@ -30,18 +45,20 @@ test.describe('Test Florists row operations', () => {
         await prepareTest(page, floristsName);
         await page.waitForTimeout(300);
 
+        // Row-action kebab opener — mui-icon-caret exempt per design D5 (DOM testid exists but is non-unique across rows and not catalogue-enumerated).
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 CreateBouquetPlan' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.createBouquetPlan.id), /.*list$/);
 
-        await expect(page.getByRole('grid').nth(0)).toContainText('Rose');
+        // BouquetPlanView output.
+        await expect(page.getByTestId(BouquetPlanView.view.rELATIONS.roses._id)).toContainText('Rose');
 
-        await expect(page.getByRole('grid').nth(1)).toContainText('Dandelion');
-        await expect(page.getByRole('grid').nth(1)).toContainText('Calendula');
-        await expect(page.getByRole('grid').nth(1)).toContainText('Tulip');
-        await expect(page.getByLabel('WrapperColour')).toHaveValue('silver');
+        await expect(page.getByTestId(BouquetPlanView.view.rELATIONS.flowers._id)).toContainText('Dandelion');
+        await expect(page.getByTestId(BouquetPlanView.view.rELATIONS.flowers._id)).toContainText('Calendula');
+        await expect(page.getByTestId(BouquetPlanView.view.rELATIONS.flowers._id)).toContainText('Tulip');
+        await expect(page.getByTestId(BouquetPlanView.view.wrapperColour.id).locator('input')).toHaveValue('silver');
 
-        await page.getByRole('button', { name: '󰁍 Back'}).click();
+        await page.getByTestId(BouquetPlanView.actions.back.id).click();
         
     });
 
@@ -51,22 +68,27 @@ test.describe('Test Florists row operations', () => {
         await prepareTest(page, floristsName);
         await page.waitForTimeout(300);
 
+        // mui-icon-caret exempt.
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 CreateBouquet', exact : true }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.createBouquet.id), /.*get$/);
 
-       await expect(page.getByLabel('Pretty')).toBeChecked();
-       await expect(page.getByLabel('Decoration')).toHaveValue('ribbon');
-       await expect(page.getByRole('button', { name: '󰎏 Origin' })).toBeEnabled();
+        // BouquetView output.
+        await expect(page.getByTestId(BouquetView.view.pretty.id).locator('input')).toBeChecked();
+        await expect(page.getByTestId(BouquetView.view.rELATIONS.decoration.id).locator('input')).toHaveValue('ribbon');
+        await expect(page.getByTestId(BouquetView.view.rELATIONS.origin.id)).toBeEnabled();
 
-       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰵲 RedFlowers', exact: true }), /.*list$/);
-       await expect(tableHelper.getRows(page)).toHaveCount(1);
-       await expect(page.getByRole('grid')).toContainText('red');
+        // RedFlowers TabularReferenceFieldButton → navigates to FlowerTable (probed in FloristsOperations.spec.ts).
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(BouquetView.view.rELATIONS.redFlowers.id), /.*list$/);
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await expect(page.getByTestId(FlowerTable.table.table._id)).toContainText('red');
 
-       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back', exact: true }), /.*get$/);
-       await expect(tableHelper.getRows(page)).toHaveCount(5);
+        // Back from FlowerTable → BouquetView.
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(FlowerTable.actions.back.id), /.*get$/);
+        await expect(tableHelper.getRows(page)).toHaveCount(5);
 
-       await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back', exact: true }), /.*list$/);
+        // Back from BouquetView → FloristInfoTable.
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(BouquetView.actions.back.id), /.*list$/);
         
     });
 
@@ -76,21 +98,25 @@ test.describe('Test Florists row operations', () => {
         await prepareTest(page, floristsName);
         await page.waitForTimeout(300);
 
+        // mui-icon-caret exempt.
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰅂 DecorateGarden', exact : true }), /.*get$/);
- 
-        await expect(page.getByLabel('Address')).toHaveValue('52 Silk Road, Rainbow City');
-        await expect(page.getByLabel('Pretty')).toBeChecked();
-        await expect(page.getByLabel('Gnome', { exact : true })).toHaveValue('red');
-        await expect(page.getByLabel('Type', { exact: true })).toHaveValue('japanese');
-        await expect(page.getByLabel('Lawn')).toHaveValue('11 Silver Square, Orchid Town');
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.decorateGarden.id), /.*get$/);
 
-        await expect(page.getByRole('grid').nth(0).getByRole('row')).toHaveCount(3);
-        await expect(page.getByRole('grid').nth(1).getByRole('row')).toHaveCount(2);
-        await expect(page.getByRole('grid').nth(2).getByRole('row')).toHaveCount(9);
+        // FlowerGardenView output (NOT GardenView — verified via runtime probe in FloristsOperations.spec.ts).
+        await expect(page.getByTestId(FlowerGardenView.view.address.id).locator('input')).toHaveValue('52 Silk Road, Rainbow City');
+        await expect(page.getByTestId(FlowerGardenView.view.pretty.id).locator('input')).toBeChecked();
+        await expect(page.getByTestId(FlowerGardenView.view.rELATIONS.gnome.id).locator('input')).toHaveValue('red');
+        await expect(page.getByTestId(FlowerGardenView.view.type.id).locator('input')).toHaveValue('japanese');
+        await expect(page.getByTestId(FlowerGardenView.view.rELATIONS.lawn.id).locator('input')).toHaveValue('11 Silver Square, Orchid Town');
+
+        // 3 inline grids on FlowerGardenView (render order verified via probe):
+        //   nth(0) = redFlowers (3 rows), nth(1) = equipment (2 rows), nth(2) = flowers (9 rows)
+        await expect(page.getByTestId(FlowerGardenView.view.rELATIONS.redFlowers._id).getByRole('row')).toHaveCount(3);
+        await expect(page.getByTestId(FlowerGardenView.view.rELATIONS.equipment._id).getByRole('row')).toHaveCount(2);
+        await expect(page.getByTestId(FlowerGardenView.view.rELATIONS.flowers._id).getByRole('row')).toHaveCount(9);
         
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await page.getByTestId(FlowerGardenView.actions.back.id).click();
     });
 
 });
