@@ -3,7 +3,16 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { InlineEditTransferInlineEditTransfer_Form, InlineEditTransferInlineEditTransfer_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    InlineEditTransferInlineEditTransfer_Form,
+    InlineEditTransferInlineEditTransfer_Table,
+    InlineEditTransferInlineEditTransfer_View_Edit,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const IE_F = InlineEditTransferInlineEditTransfer_Form;
+const IE_T = InlineEditTransferInlineEditTransfer_Table.inlineEditTransfer_Table.inlineEditTransfer_Table;
+const IE_V = InlineEditTransferInlineEditTransfer_View_Edit;
 
 test.describe('Test the inline edit feature in aggregation table component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -38,14 +47,14 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
         // DebouncedTextField onBlur-flush — fill() doesn't trigger blur, so without this the
         // parent form stays dirty-pending and the inline Create button's onClick is gated.
         await page.keyboard.press('Tab');
         await page.waitForTimeout(250);
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -70,7 +79,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
     });
 
@@ -86,13 +95,13 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
         // DebouncedTextField onBlur-flush — see Aggregation Association test above.
         await page.keyboard.press('Tab');
         await page.waitForTimeout(250);
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -117,7 +126,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
     });
 
@@ -134,10 +143,10 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -159,7 +168,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -197,7 +206,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 2, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 2, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
 
     });    
@@ -215,10 +224,10 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -240,7 +249,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -278,7 +287,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 2, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 2, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
 
     });    
@@ -295,9 +304,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -305,7 +314,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
         await page.waitForTimeout(200);
 
         // check values
@@ -330,7 +339,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
 
     });
@@ -347,9 +356,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -357,7 +366,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
         await page.waitForTimeout(200);
 
         // check values
@@ -382,7 +391,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('11/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
 
     });
@@ -398,9 +407,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -408,7 +417,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -461,7 +470,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
@@ -484,9 +493,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -494,7 +503,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -547,7 +556,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 1, "stringAttr")).toContainText('Hello');
         await expect(getGridCell(compontenLocator, 1, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/04/2024');
@@ -571,9 +580,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -581,7 +590,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -596,7 +605,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await compontenLocator.getByLabel('Edit').click();
         await page.waitForTimeout(200);
@@ -610,7 +619,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
@@ -635,9 +644,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -645,7 +654,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -660,7 +669,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await compontenLocator.getByLabel('Edit').click();
         await page.waitForTimeout(200);
@@ -674,7 +683,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         // Edit lifecycle should be the same as the association association (Backand doesn't support update attributes through the Payload for association ( entity ) relations)
         // await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
@@ -698,9 +707,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -708,7 +717,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -723,7 +732,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await compontenLocator.getByRole('button', { name: 'Edit' }).first().click();
         await page.waitForTimeout(200);
@@ -737,7 +746,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await expect(getGridCell(compontenLocator, 1, "booleanAttr").locator('> div span')).toHaveClass('mdi mdi-check-circle JUDO-mdi-icon true');
         await expect(getGridCell(compontenLocator, 1, "dateAttr")).toContainText('12/10/2025');
@@ -760,9 +769,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(inlineTransferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(IE_T.toolbarActions.create.id).click();
+        await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: inlineTransferName, type: 'text' },
@@ -770,7 +779,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -784,9 +793,9 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
         await compontenLocator.getByLabel('Save').nth(0).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
-        await compontenLocator.getByRole('button', { name: '󰩵 Create' }).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
         await page.waitForTimeout(200);
 
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -801,7 +810,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await compontenLocator.getByLabel('Save').nth(0).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
         await compontenLocator.getByRole('button', { name: 'Edit' }).first().click();
         await page.waitForTimeout(200);
@@ -845,7 +854,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCell(compontenLocator, 2, "stringAttr")).toContainText('Hello World');
         await expect(getGridCell(compontenLocator, 2, "timestampAttr")).toContainText('12/03/2024, 14:31:00');
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/);
         await page.waitForTimeout(200);
 
         await getGridCell(compontenLocator, 0, "dateAttr").click();

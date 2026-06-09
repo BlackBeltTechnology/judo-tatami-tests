@@ -3,6 +3,11 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { ViewGalaxyForm, ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_F = ViewGalaxyForm.form;
+const GALAXY_T = ViewGalaxyTable.table.table;
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -19,8 +24,8 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await expect(page.getByText('Missing required attribute.').nth(0)).toBeDefined();
         await expect(page.getByText('Missing required attribute.').nth(1)).toBeDefined();
-        await expect(page.getByLabel('Name *')).toBeEmpty();
-        await expect(page.getByLabel('Constellation *')).toBeEmpty();
+        await expect(page.getByTestId(GALAXY_F.name.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(GALAXY_F.constellation.id).locator('input')).toBeEmpty();
     });
 
     test('Primitive types can be filled out on Galaxies Create Form and created view page has the previously filled data', async ({ page }) => {
@@ -66,7 +71,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await navigateToAccess(page, '󰵲 Galaxies');
 
         await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+        await page.getByTestId(GALAXY_T.toolbarActions.bulkDelete.id).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
@@ -85,16 +90,16 @@ test.describe('Galaxies Access Create Modal', () => {
         await createOnAccesList(page);
 
         await fillPrimitiveField(page, 'Name *', galaxyName);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(constellationName);
+        await page.getByTestId(GALAXY_F.constellation.id).locator('input').click();
+        await page.getByTestId(GALAXY_F.constellation.id).locator('input').fill(constellationName);
         await fillPrimitiveField(page, 'Constellation *', constellationName);
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
+        await page.getByTestId(GALAXY_F.nakedEye.id).locator('input').check();
         await submitOnAccesListCreate(page);
 
         await createOnAccesList(page);
         await fillPrimitiveField(page, 'Name *', galaxyName);
         await fillPrimitiveField(page, 'Constellation *', constellation1Name);
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
+        await page.getByTestId(GALAXY_F.nakedEye.id).locator('input').check();
         await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
 
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');

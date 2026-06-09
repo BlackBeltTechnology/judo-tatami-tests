@@ -17,6 +17,7 @@ import {
     TransferObjectDTransferObject_Table,
     TransferObjectDTransferObject_View,
     TransferObjectETransferObject_View,
+    TransferObjectETransferObject_Form,
     TransferObjectFTransferObject_Form,
     TransferObjectFTransferObject_Table,
     TransferObjectFTransferObject_View,
@@ -95,12 +96,12 @@ test.describe('Test CRUD actions on single and many relations', () => {
         // the parent's manyAggregationComposition.create dialog. Leave label-based.
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE);
         // F7: '󰄬 Ok' inline form-dialog confirm — no catalogue entry.
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*validate$/);
         await page.waitForTimeout(200);
         // F6: '󱪝' lone-icon inline create on singleAggregationComposition TabularReferenceFieldRelationDefinedLink — no catalogue entry.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }).nth(1), /.*template$/);
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*validate$/);
         await page.waitForTimeout(200);
         // F6: '󰌷' open-selector on singleAggregationAssociation link.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
@@ -260,7 +261,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByTestId(MANY_AGGR_ASSOC.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/); // F7
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectCTransferObject_Form.actions.create.id), /.*~validate$/); // F7
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
 
         await expect(page.getByRole('tabpanel')).toContainText(transferC2);
@@ -288,7 +289,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await page.getByTestId(MANY_AGGR_ASSOC.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectCTransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferC2);
         await expect(page.getByRole('tabpanel')).toContainText(transferC);
@@ -306,7 +307,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await page.getByTestId(MANY_AGGR_ASSOC.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectCTransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
 
         // await page.getByRole('button', { name: '󰌸 Clear' }).click();
@@ -375,15 +376,15 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
         await page.getByTestId(MANY_AGGR_COMP.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/); // F7
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*~validate$/); // F7
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await page.getByTestId(MANY_AGGR_COMP.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE3);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await page.getByTestId(MANY_AGGR_COMP.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE4);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
         await expect(page.getByRole('tabpanel')).toContainText(transferE2);
@@ -409,7 +410,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).not.toContainText(transferE4);
         await page.getByTestId(MANY_AGGR_COMP.toolbarActions.create.id).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferE2 }), /.*get$/);
         await page.getByTestId(TransferObjectETransferObject_View.transferObject_View.field.id).locator('input').click();
@@ -644,7 +645,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByTestId(TA_V.tabBar.group_2.singleAssociationComposition.id).isDisabled();
         // content-assertion on the labelled relation-link display value.
         await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationComposition.id).locator('input')).toHaveValue(transferESingle);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).not.toBeEmpty();
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).not.toBeEmpty();
     });
 
     test('Test Single Aggregation/Association', async ({ page }) => {
@@ -660,19 +661,19 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('tab', { name: 'Single' }).click();
 
         // combobox 'SingleAggregationAssociation' display value — MUI combobox internal; addressable via the testid'd link.
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC2);
         // mui-icon-caret: '󰅀' relation-field dropdown opener; menuitem inside is mui-menu-option.
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toBeEmpty();
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toBeEmpty();
         // F6: '󱪝' inline-create on singleAggregationAssociation link.
         await page.getByRole('button', { name: '󱪝' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectCTransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
 
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC);
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
 
@@ -683,9 +684,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
 
         await page.getByRole('row', { name: `Select row ${transferC2}` }).getByLabel('Select row').check();
         await page.getByTestId(TransferObjectCTransferObject_Table.actions.set.id).click();
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC2);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC2);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC2);
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
 
@@ -699,7 +700,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByTestId(TransferObjectCTransferObject_Table.actions.set.id).click();
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferC);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC);
         // F6: '󰈈' view-link on singleAggregationAssociation field.
         await page.getByRole('button', { name: '󰈈' }).first().click();
         // Inside TransferC View edit.
@@ -709,11 +710,11 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectCTransferObject_View.actions.update.id), /.*get$/);
         await expect(page.getByTestId(TransferObjectCTransferObject_View.transferObject_View.field.id).locator('input')).toHaveValue(transferCUpdate);
         await page.getByTestId(TransferObjectCTransferObject_View.actions.back.id).click();
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toHaveValue(transferCUpdate);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferCUpdate);
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
         await page.getByRole('button', { name: 'Yes' }).click(); // F2
-        await expect(page.getByRole('combobox', { name: 'SingleAggregationAssociation' })).toBeEmpty();
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toBeEmpty();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
     });
@@ -749,7 +750,7 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('button', { name: '󱪝' }).click(); // F6
         await page.getByRole('textbox', { name: 'Field' }).click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await page.waitForTimeout(300);
 

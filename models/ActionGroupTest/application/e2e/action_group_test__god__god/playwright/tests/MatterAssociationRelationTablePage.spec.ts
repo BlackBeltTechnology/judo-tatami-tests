@@ -2,6 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { ViewGalaxyView, ViewMatterCreatorForm } from '../helpers/visualElementIds/VisualElementIds';
 import { assertRows, callOperationWithInput, checkEnumCombobox, checkEnumComboboxOptions, createCollectionRelationElement, createOnAccesList, createSingleRelationElement, fillEnumCombobox, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, navigateToCollectionRelationButton, openAddAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 
 // MUI v8: shared helpers/utils.selecAllRowsOnTable can't find row checkboxes
@@ -293,27 +294,27 @@ test.describe('Test List Association Relation Table Page', () => {
     // Create 3 different types of matter
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
     await page.getByText('Create Dark Matter').click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill(MASS_0.toString());
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').click();
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').fill(MASS_0.toString());
               await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewMatterCreatorForm.actions.viewGalaxyViewGroupGroup_3ActionGroupCreateDarkMatterOperationFormCallButton.id), /.*get$/);
 
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
     await page.getByText('Create Intergalactic Dust').click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill(MASS_1.toString());
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').click();
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').fill(MASS_1.toString());
               await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewMatterCreatorForm.actions.viewGalaxyViewGroupGroup_3ActionGroupCreateIntergalacticDustOperationFormCallButton.id), /.*get$/);
 
     await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
     await page.getByText('Create Interstellar Medium').click();
-    await page.getByLabel('Mass').click();
-    await page.getByLabel('Mass').fill(MASS_2.toString());
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').click();
+    await page.getByTestId(ViewMatterCreatorForm.form.mass.id).locator('input').fill(MASS_2.toString());
               await page.waitForTimeout(200);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewMatterCreatorForm.actions.viewGalaxyViewGroupGroup_3ActionGroupCreateInterstellarMediumOperationFormCallButton.id), /.*get$/);
 
     // Navigate to matters table page
-    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+    await page.getByTestId(ViewGalaxyView.view.group.group_3.matter.id).click();
 
     await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'type' }));
 
@@ -469,7 +470,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await navigateToAnAccessListElement(page, page, galaxyName);
 
-  await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+  await page.getByTestId(ViewGalaxyView.view.group.group_3.matter.id).click();
 
     for (let i = 0; i < 26; i++) {
       const num = faker.number.int({min: 1000, max:1000000});
@@ -530,7 +531,7 @@ test.describe('Test List Association Relation Table Page', () => {
 
     await navigateToAnAccessListElement(page, page, galaxyName);
 
-    await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+    await page.getByTestId(ViewGalaxyView.view.group.group_3.matter.id).click();
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
     await page.getByLabel('Type *').click();

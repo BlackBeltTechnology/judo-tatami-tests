@@ -3,6 +3,26 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl } from '@faker-js/faker';
 import { assertRows, checkPrimitiveFieldHasValue, fillPrimitiveField, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import {
+    EntitiesOnFrontendSpaceProbeSpaceProbe_Form,
+    EntitiesOnFrontendSpaceProbeSpaceProbe_Table,
+    EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit,
+    StarForm,
+    StarTable,
+    StarView,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const SP_F = EntitiesOnFrontendSpaceProbeSpaceProbe_Form.spaceProbe_Form;
+const SP_F_ACTIONS = EntitiesOnFrontendSpaceProbeSpaceProbe_Form.actions;
+const SP_T = EntitiesOnFrontendSpaceProbeSpaceProbe_Table.spaceProbe_Table.spaceProbe_Table;
+const SP_V = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit.spaceProbe_View_Edit;
+const SP_V_ACTIONS = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit.actions;
+const STAR_F = StarForm.form;
+const STAR_F_ACTIONS = StarForm.actions;
+const STAR_T = StarTable.table.table;
+const STAR_T_ACTIONS = StarTable.actions;
+const STAR_V_ACTIONS = StarView.actions;
 
 test.describe('Test the space probe entity on Frontend', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -13,22 +33,23 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(probeName);
-          await page.getByRole('textbox', { name: 'Mass' }).click();
-          await page.getByRole('textbox', { name: 'Mass' }).fill('123');
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_T.toolbarActions.create.id), /.*template$/);
+          await page.getByTestId(SP_F.attributes.name.id).locator('input').click();
+          await page.getByTestId(SP_F.attributes.name.id).locator('input').fill(probeName);
+          await page.getByTestId(SP_F.attributes.mass.id).locator('input').click();
+          await page.getByTestId(SP_F.attributes.mass.id).locator('input').fill('123');
           // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1998');
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starName);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_F.relations.observedStarsComposition.toolbarActions.create.id), /.*template$/);
+          const _spStarName = page.getByTestId(StarForm.form.name.id).locator('input');
+          await _spStarName.click();
+          await _spStarName.fill(starName);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
           await page.waitForTimeout(300); 
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_F_ACTIONS.create.id), /.*create$/);
 
           await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
 
@@ -52,28 +73,29 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await prepareTest(page, probeName, starName);
 
-          await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeName);
-          await expect(page.getByLabel('Mass')).toHaveValue('123');
+          await expect(page.getByTestId(SP_V.attributes.name.id).locator('input')).toHaveValue(probeName);
+          await expect(page.getByTestId(SP_V.attributes.mass.id).locator('input')).toHaveValue('123');
           // MUI v8 DatePicker has no placeholder — read via the modeled label.
           await checkPrimitiveFieldHasValue(page, 'LastMissionDate', '11/11/1998');
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName);
 
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(probeNameUpdated);
-          await page.getByLabel('Mass').click();
-          await page.getByLabel('Mass').fill('1235');
+          await page.getByTestId(SP_V.attributes.name.id).locator('input').click();
+          await page.getByTestId(SP_V.attributes.name.id).locator('input').fill(probeNameUpdated);
+          await page.getByTestId(SP_V.attributes.mass.id).locator('input').click();
+          await page.getByTestId(SP_V.attributes.mass.id).locator('input').fill('1235');
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1999');
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
+          await page.getByTestId(SP_V_ACTIONS.update.id).click();
 
-          await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeNameUpdated);
-          await expect(page.getByLabel('Mass')).toHaveValue(formatNumber(1235));
+          await expect(page.getByTestId(SP_V.attributes.name.id).locator('input')).toHaveValue(probeNameUpdated);
+          await expect(page.getByTestId(SP_V.attributes.mass.id).locator('input')).toHaveValue(formatNumber(1235));
           await checkPrimitiveFieldHasValue(page, 'LastMissionDate', '11/11/1999');
 
           await page.getByRole('gridcell', { name: starName }).click();
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starNameUpdated);
+          const _editStarName = page.getByTestId(StarView.view.name.id).locator('input');
+          await _editStarName.click();
+          await _editStarName.fill(starNameUpdated);
           await page.getByRole('button', { name: '󰆓 Update' }).click();
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -85,51 +107,52 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByRole('row', { name: 'Select row' }).getByTestId(/TabularReferenceTableRowDeleteButton$/).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_V_ACTIONS.update.id), /.*~get$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starNameUpdated);
 
-          await page.getByRole('button', { name: '󰁔 ObservedStars' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starName01);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+          await page.getByTestId(SP_V.relations.observedStars.id).click();
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(StarTable.table.table.toolbarActions.create.id), /.*template$/);
+          const _newStarName = page.getByTestId(StarForm.form.name.id).locator('input');
+          await _newStarName.click();
+          await _newStarName.fill(starName01);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(StarForm.actions.create.id), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName01);
 
           await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByRole('button', { name: '󰌸 Remove' }).click();
+          await page.getByTestId(StarTable.table.table.rowActions.remove.id).click();
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starName01);
 
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.getByTestId(StarTable.table.table.toolbarActions.add.id).click();
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: starName01 }).click();
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.getByTestId(StarTable.actions.add.id).click();
           await page.waitForTimeout(200);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
           await expect(page.getByRole('grid')).toContainText(starName01);
 
-          await page.getByRole('button', { name: '󰌸 Clear' }).click();
+          await page.getByTestId(StarTable.table.table.toolbarActions.clear.id).click();
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starName01);
 
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.getByTestId(StarTable.table.table.toolbarActions.add.id).click();
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
           ]);
           await page.getByRole('gridcell', { name: starName01 }).click();
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
+          await page.getByTestId(StarTable.actions.add.id).click();
 
           await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByText('Delete').click();
+          await page.getByTestId(StarTable.table.table.rowActions.delete.id).click();
           await page.getByRole('button', { name: 'Yes' }).click();
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);

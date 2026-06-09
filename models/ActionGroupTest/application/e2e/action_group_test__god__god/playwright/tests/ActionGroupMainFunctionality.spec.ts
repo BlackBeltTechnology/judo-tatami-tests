@@ -3,6 +3,12 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
 import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, submitOnAccesListCreate, navigateToAccess, navigateToAnAccessListElement, unsetSingleRelationElement, checkEmptySingleRelationElement, createSingleRelationElement, updateAccessViewPage, attachOnSingelRelationElement, navigateToSingleRelation, deleteSingleRelationElement, backNavigation, openSingleRelationSelector, callOperationWithInput, submitOperationCall, selectRowsOnTable, bulkRemoveOnTable, bulkDeleteOnTable, navigateToCollectionRelationButton, createCollectionRelationElement, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, acceptChangesOnDialogElement } from '../helpers/utils';
+import { ViewGalaxyView, ViewAstronomerTransferObject_Form, ViewAstronomerTransferObject_Table } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_V = ViewGalaxyView.view.group;
+const ASTRO_F_ACTIONS = ViewAstronomerTransferObject_Form.actions;
+const ASTRO_T = ViewAstronomerTransferObject_Table.transferObject_Table.transferObject_Table;
 
 // MUI v8: shared helpers/utils.selecAllRowsOnTable can't find row checkboxes
 // (regex /^Select row / requires trailing space; actual aria-label is bare
@@ -188,7 +194,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           ]);
 
           await navigateToAnAccessListElement(page, page, galaxyName);
-          await expect(page.getByRole('combobox', { name: 'Astronomer' })).not.toBeEmpty();
+          await expect(page.getByTestId(GALAXY_V.discoverer.astronomer.id).locator('input')).not.toBeEmpty();
 
           await unsetSingleRelationElement(page, page, 'Astronomer', true);
           await checkEmptySingleRelationElement(page, 'Astronomer');
@@ -200,12 +206,12 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await checkSingleRelationElementHasValue(page, 'Astronomer', astro);
 
           await openSingleRelationSelector(page, page, 'Astronomer', true);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ASTRO_T.toolbarActions.create.id), /.*template$/);
 
           await fillPrimitiveField(page.getByRole('dialog'), "Name *", astro2);
           await fillPrimitiveField(page.getByRole('dialog'), "Born", '11/11/2024');
 
-          await page.getByRole('button', { name: '󰆓 Create' }).click();
+          await page.getByTestId(ASTRO_F_ACTIONS.create.id).click();
           await updateAccessViewPage(page);
 
           await navigateToSingleRelation(page, page, 'Astronomer');
@@ -262,7 +268,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await backNavigation(page);
 
-          await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
+          await expect(page.getByTestId(GALAXY_V.group_3.interstellarMedium.id).locator('input')).toBeEmpty();
 
           await navigateToCollectionRelationButton(page, page, '󰗣 Matter');
 
@@ -291,9 +297,9 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await navigateToAccess(page, '󰵲 Galaxies');
           await navigateToAnAccessListElement(page, page, galaxyName);
 
-          await expect(page.getByLabel('Dark Matter')).toBeEmpty();
-          await expect(page.getByLabel('Intergalactic Dust')).toBeEmpty();
-          await expect(page.getByLabel('Interstellar Medium')).toBeEmpty();
+          await expect(page.getByTestId(GALAXY_V.group_3.darkMatter.id).locator('input')).toBeEmpty();
+          await expect(page.getByTestId(GALAXY_V.group_3.intergalacticDust.id).locator('input')).toBeEmpty();
+          await expect(page.getByTestId(GALAXY_V.group_3.interstellarMedium.id).locator('input')).toBeEmpty();
 
           await navigateToAccess(page, '󰵲 Galaxies');
           await openClearAndApplyFilters(page, apiHelper, 1);

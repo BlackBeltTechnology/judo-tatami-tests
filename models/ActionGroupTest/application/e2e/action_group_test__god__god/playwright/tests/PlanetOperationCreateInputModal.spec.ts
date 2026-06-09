@@ -2,6 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { ViewCreatureTemplateForm, ViewCreatureTable, ViewCreatureView, ViewGalaxyTable, ViewGalaxyView, ViewPlanetForm, ViewPlanetView, ViewStarForm, ViewStarView } from '../helpers/visualElementIds/VisualElementIds';
 import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber, navigateToAccess, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, submitOnAccesListCreate } from '../helpers/utils';
 
 test.describe('Operation Create Input Modal (Transient Input)', async () => {
@@ -29,12 +30,12 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+    await page.getByTestId(ViewGalaxyView.view.group.group.stars.toolbarActions.create.id).click();
+    await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
+    await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarForm.actions.create.id), /.*validate$/);
           await page.waitForTimeout(200);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*~get$/);
 
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -44,18 +45,18 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByText(starName).click();
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByRole('textbox').fill(planetName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+    await page.getByTestId(ViewStarView.view.planets.toolbarActions.create.id).click();
+    await page.getByTestId(ViewPlanetForm.form.name.id).locator('input').fill(planetName);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewPlanetForm.actions.create.id), /.*~validate$/);
     
     await page.waitForTimeout(200);
     await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
     await assertRows(tableHelper, page, [
          [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
     ]);
-    
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarView.actions.update.id), /.*~validate$/);
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
 
     await page.getByRole('gridcell', { name: starName }).click();
 
@@ -69,10 +70,10 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id), /.*template$/);
 
-    await expect(page.getByLabel('Id *')).not.toBeEmpty();
-    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input')).not.toBeEmpty();
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input')).toHaveValue('Creature');
   });
 
   test('Missing required attributes trigger validation errors', async ({ page }) => {
@@ -80,12 +81,12 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await page.getByRole('button', { name: '󰇧 Planet' }).click();
 
-    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill('');
-    await page.getByRole('button', { name: '󰅂 Submit' }).click();
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id), /.*template$/);
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill('');
+    await page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id).click();
 
-    await expect(page.getByLabel('Create a Creature')).toContainText('Missing required attribute.');
+    await expect(page.getByTestId(ViewCreatureTemplateForm._id)).toContainText('Missing required attribute.');
   });
 
   test('Sings table add, remove, bulk operations (add, remove) (Transient add, remove)', async ({ page }) => {
@@ -98,13 +99,13 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await prepareTest(page, galaxyName, starName, planetName)
 
-    await page.getByRole('button', { name: '󰖕 Create Life' }).click();
+    await page.getByTestId(ViewPlanetView.actions.createLife.id).click();
 
-    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill(id.toString());
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id), /.*template$/);
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(id.toString());
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
 
     // After fill(creatureName) the Name input has a pending debounce that only flushes
     // on blur (DebouncedTextField onBlur-flush from JNG-6391/6393). Tab to blur + wait
@@ -113,6 +114,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.waitForTimeout(250);
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
+
 
     // Pass doWait=false to skip applyFilters' strict /.*(list|range)$/ wait — the
     // selector dialog may have prefetched the list data on mount, in which case no
@@ -127,12 +129,12 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush 2');
 
-    await page.getByRole('button', { name: '󰌸 Remove' }).click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.signs.rowActions.remove.id).click();
 
-    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
 
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
@@ -140,43 +142,43 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(2);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).toContainText('burning bush 2');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush 2');
 
     await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.bulkRemove.id).click();
 
     await page.waitForTimeout(200);
     await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush 2');
 
     // MUI v8: 'Select all rows' header checkbox is deselect-only; tick the
     // remaining row's own checkbox to enable bulk-remove.
     await page.getByLabel('Select row', { exact: true }).first().check();
-    await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.bulkRemove.id).click();
 
     await expect(tableHelper.getRows(page)).toHaveCount(0);
-    await expect(page.getByRole('grid')).not.toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush 2');
 
-    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
+    apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
     await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
     await page.getByRole('button', { name: '󱫄 Add' }).click();
     await page.waitForTimeout(200);
 
     await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush');
+    await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush 2');
 
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+    apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
 
     await page.getByRole('gridcell', { name: creatureName }).click();
 
-    await expect(page.getByLabel('Name').first()).toHaveValue(creatureName);
-    await expect(page.getByLabel('ID *')).toHaveValue(formatNumber(id));
-    await expect(page.getByLabel('Rewarded')).toHaveValue('0');
-    await expect(page.getByLabel('Punished')).toHaveValue('0');
+    await expect(page.getByTestId(ViewCreatureView.view.name.id).locator('input')).toHaveValue(creatureName);
+    await expect(page.getByTestId(ViewCreatureView.view.id.id).locator('input')).toHaveValue(formatNumber(id));
+    await expect(page.getByTestId(ViewCreatureView.view.rewarded.id).locator('input')).toHaveValue('0');
+    await expect(page.getByTestId(ViewCreatureView.view.punished.id).locator('input')).toHaveValue('0');
 
   });
 
@@ -189,15 +191,15 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
 
     await prepareTest(page, galaxyName, starName, planetName);
 
-    await page.getByRole('button', { name: '󰖕 Create Life' }).click();
+    await page.getByTestId(ViewPlanetView.actions.createLife.id).click();
 
-    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill(id.toString());
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id), /.*template$/);
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(id.toString());
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').click();
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
+    await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').click();
+    await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*~get$/);
 
     //Clear elements
     await navigateToAccess(page, '󰵲 Galaxies');
@@ -208,7 +210,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     ]);
 
     await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
-    await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
+    await page.getByTestId(ViewGalaxyTable.table.table.toolbarActions.bulkDelete.id).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
     await page.getByRole('button', { name: '󱗃 Creatures' }).click();
@@ -218,7 +220,7 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     ])
 
     await page.getByRole("row", { name : creatureName}).getByRole('gridcell').first().click();
-    await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
+    await page.getByTestId(ViewCreatureTable.table.table.toolbarActions.bulkDelete.id).click();
     await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
   });
 });

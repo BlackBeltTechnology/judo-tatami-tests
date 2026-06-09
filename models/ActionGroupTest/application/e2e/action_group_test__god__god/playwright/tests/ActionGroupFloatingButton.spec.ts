@@ -1,7 +1,14 @@
 import { test, expect, Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { fillPrimitiveField, navigateToAccess } from '../helpers/utils';
-import { ViewPlanet_with_FABPlanet_with_FAB_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewPlanet_with_FABPlanet_with_FAB_View_Edit, ViewCreatureTemplateForm, ViewCreatureView, ViewMagicWandMagicWand_Form } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const FAB_V = ViewPlanet_with_FABPlanet_with_FAB_View_Edit.planet_with_FAB_View_Edit;
+const FAB_V_ACTIONS = ViewPlanet_with_FABPlanet_with_FAB_View_Edit.actions;
+const CREATURE_TEMPLATE_F = ViewCreatureTemplateForm.form;
+const CREATURE_V = ViewCreatureView.view;
+const MAGIC_WAND_F = ViewMagicWandMagicWand_Form.magicWand_Form;
 
 // Tests for the FloatingActionButton variant of ui:ActionGroup.
 //
@@ -48,7 +55,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
     // through the war pair if needed. We can't use fabEndWar.count() as the gate
     // because conditional render briefly mounts it before data arrives.
     const resetToPeaceful = async (page: Page): Promise<void> => {
-        const peacefulCheckbox = page.getByRole('checkbox', { name: 'Peaceful' });
+        const peacefulCheckbox = page.getByTestId(FAB_V.dataGroup.peaceful.id).locator('input');
         await expect(peacefulCheckbox).toBeVisible();
         if (await peacefulCheckbox.isChecked()) return;
 
@@ -118,7 +125,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         );
 
         // View is still rendered post-fire.
-        await expect(page.getByRole('checkbox', { name: 'Peaceful' })).toBeVisible();
+        await expect(page.getByTestId(FAB_V.dataGroup.peaceful.id).locator('input')).toBeVisible();
     });
 
     test('war toggle: startWar reveals endWar and disables itself; endWar reverses (enabledBy/hiddenBy=peaceful)', async ({ page }) => {
@@ -163,7 +170,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
         // CreatureTemplate has Id (required, defaulted) + Name.
-        await expect(dialog.getByLabel('Name')).toBeVisible();
+        await expect(dialog.getByTestId(CREATURE_TEMPLATE_F.name.id).locator('input')).toBeVisible();
 
         // Dismiss without firing. Input-form modals expose Back + Submit (no Cancel);
         // Back is the dismissal affordance. The createCreature flow is fully covered
@@ -309,7 +316,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         await page.waitForTimeout(300); // give any rogue request a chance to flush
 
         // State must not have changed: still at war, endWar still rendered.
-        await expect(page.getByRole('checkbox', { name: 'Peaceful' })).not.toBeChecked();
+        await expect(page.getByTestId(FAB_V.dataGroup.peaceful.id).locator('input')).not.toBeChecked();
         await expect(page.getByTestId(fab.fabEndWar.id)).toBeVisible();
     });
 
@@ -325,8 +332,8 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
 
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
-        await expect(dialog.getByLabel('Name')).toBeVisible();
-        await expect(dialog.getByLabel('Id *')).toBeVisible();
+        await expect(dialog.getByTestId(CREATURE_TEMPLATE_F.name.id).locator('input')).toBeVisible();
+        await expect(dialog.getByTestId(CREATURE_TEMPLATE_F.id.id).locator('input')).toBeVisible();
 
         // Submit. The platform attaches an icon glyph to the label, which varies
         // by template version, so match the trailing text only.
@@ -340,7 +347,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         // assert the dialog is gone and the Peaceful checkbox of the FAB view
         // is still rendered as a sanity check that we didn't error out.
         await expect(dialog).not.toBeVisible();
-        await expect(page.getByRole('checkbox', { name: 'Peaceful' })).toBeVisible();
+        await expect(page.getByTestId(FAB_V.dataGroup.peaceful.id).locator('input')).toBeVisible();
     });
 
     test('hidden action with output: confirmation accepted fires chooseTheMessiah and navigates to creature view', async ({ page }) => {
@@ -391,7 +398,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         // The op returns a Creature; the UI navigates to the Creature output view
         // (mirrors how PlanetOperations.spec.ts asserts on the same op from the
         // Play God group). The view exposes the Name textbox of the chosen creature.
-        await expect(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+        await expect(page.getByTestId(CREATURE_V.name.id).locator('input')).toBeVisible();
     });
 
     // -------------------------------------------------------------------------
@@ -435,7 +442,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         const inputDialog = page.getByRole('dialog');
         await expect(inputDialog).toBeVisible();
 
-        await inputDialog.getByLabel('Perform *').click();
+        await inputDialog.getByTestId(MAGIC_WAND_F.perform.id).locator('input').click();
         await page.getByRole('option', { name: 'StackOverflowInBingBang' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(
@@ -465,7 +472,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
         const inputDialog = page.getByRole('dialog');
         await expect(inputDialog).toBeVisible();
 
-        await inputDialog.getByLabel('Perform *').click();
+        await inputDialog.getByTestId(MAGIC_WAND_F.perform.id).locator('input').click();
         await page.getByRole('option', { name: 'DivisionByZeroByThorHammer' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(

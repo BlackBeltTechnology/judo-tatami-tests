@@ -92,7 +92,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'big' }).click();
         // '󰄬 Ok' selector-dialog confirm — missing-catalog-entry (no catalogue path).
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LidInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
 
@@ -156,7 +156,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'tiny' }).click();
         // '󰄬 Ok' — missing-catalog-entry.
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LiningInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
 
@@ -219,7 +219,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.getByRole('button', { name: 'Open' }).click();
         await page.waitForTimeout(200);
         await page.getByRole('option', { name: 'medium' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LiningInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
 
@@ -285,7 +285,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gray');
+        await expect(page.getByTestId(boxView.storedAssociationRelations.lid.id).locator('input')).toHaveValue('Gray');
         // '󰅀' lone-icon caret on Lid inline field — mui-icon-caret exempt.
         await componentLocator.getByRole('button', { name: '󰅀' }).click();
         // Menu item inside open menu — mui-menu-option exempt.
@@ -300,14 +300,14 @@ test.describe('Test CRUD actions on single relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gold');
+        await expect(page.getByTestId(boxView.storedAssociationRelations.lid.id).locator('input')).toHaveValue('Gold');
         await componentLocator.getByRole('button', { name: '󰅀' }).click();
         // mui-menu-option exempt.
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
+        await expect(page.getByTestId(boxView.storedAssociationRelations.lid.id).locator('input')).toBeEmpty();
 
         // Inline-create '󱪝' — missing-catalog-entry.
         await componentLocator.getByRole('button', { name: '󱪝' }).click();
@@ -316,7 +316,7 @@ test.describe('Test CRUD actions on single relations', () => {
         // 'Open' button on Lid dialog Size combo — missing-catalog-entry.
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LidInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
         await componentLocator.getByRole('button', { name: '󰅀' }).click();
@@ -329,7 +329,7 @@ test.describe('Test CRUD actions on single relations', () => {
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'tiny' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LidInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         await page.waitForTimeout(200);
         // Inline-view '󰈈' — missing-catalog-entry.
@@ -362,7 +362,7 @@ test.describe('Test CRUD actions on single relations', () => {
         // 'Yes' delete-confirm — F2.
         await page.getByRole('button', { name: 'Yes' }).click();
 
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
+        await expect(page.getByTestId(boxView.storedAssociationRelations.lid.id).locator('input')).toBeEmpty();
 
         // Open-selector '󰌷' on empty lid — missing-catalog-entry.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);

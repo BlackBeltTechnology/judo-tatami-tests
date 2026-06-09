@@ -3,6 +3,10 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 import { faker } from '@faker-js/faker';
+import { ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_T = ViewGalaxyTable.table.table;
 
 test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -353,7 +357,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
         // MUI v8: sort triggers via the columnheader role-element, not the inner
         // .MuiDataGrid-columnHeaderTitle span. Same pattern as the matters spec.
-        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'Name' }));
+        await apiHelper.triggerAndWait(page, page.getByTestId(GALAXY_T.columns.name.id));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameF }],
@@ -361,7 +365,7 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameD }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: 'Magnitude' }));
+        await apiHelper.triggerAndWait(page, page.getByTestId(GALAXY_T.columns.magnitude.id));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameE }],

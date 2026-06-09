@@ -3,7 +3,32 @@ import { faker, tr } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { TagContainerTransferTagContainerTransfer_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    TagContainerTransferTagContainerTransfer_Form,
+    TagContainerTransferTagContainerTransfer_Table,
+    TagContainerTransferTagContainerTransfer_View_Edit,
+    TransferObjectBTransferObject_Form,
+    TransferObjectBTransferObject_Table,
+    TransferObjectCTransferObject_Form,
+    TransferObjectCTransferObject_Table,
+    TransferObjectETransferObject_Form,
+    TransferObjectETransferObject_Table,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const TCT_F = TagContainerTransferTagContainerTransfer_Form.tagContainerTransfer_Form;
+const TCT_F_ACTIONS = TagContainerTransferTagContainerTransfer_Form.actions;
+const TCT_T = TagContainerTransferTagContainerTransfer_Table.tagContainerTransfer_Table.tagContainerTransfer_Table;
+const TCT_V_ACTIONS = TagContainerTransferTagContainerTransfer_View_Edit.actions;
+const TB_F = TransferObjectBTransferObject_Form.transferObject_Form;
+const TB_F_ACTIONS = TransferObjectBTransferObject_Form.actions;
+const TB_T = TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table;
+const TC_F = TransferObjectCTransferObject_Form.transferObject_Form;
+const TC_F_ACTIONS = TransferObjectCTransferObject_Form.actions;
+const TC_T = TransferObjectCTransferObject_Table.transferObject_Table.transferObject_Table;
+const TE_F = TransferObjectETransferObject_Form.transferObject_Form;
+const TE_F_ACTIONS = TransferObjectETransferObject_Form.actions;
+const TE_T = TransferObjectETransferObject_Table.transferObject_Table.transferObject_Table;
 
 test.describe('Test the collection relations as tag component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -14,20 +39,20 @@ test.describe('Test the collection relations as tag component', () => {
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC1Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(TCT_T.toolbarActions.create.id).click();
 
-        await page.getByRole('textbox', { name: 'Field' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
+        await page.getByTestId(TCT_F.field.id).locator('input').click();
+        await page.getByTestId(TCT_F.field.id).locator('input').fill(transferAName);
 
         // create
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
@@ -40,7 +65,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.waitForTimeout(200);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -60,17 +85,17 @@ test.describe('Test the collection relations as tag component', () => {
         await apiHelper.gotoWithWait(page);
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(TCT_T.toolbarActions.create.id).click();
 
-        await page.getByRole('textbox', { name: 'Field' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
+        await page.getByTestId(TCT_F.field.id).locator('input').click();
+        await page.getByTestId(TCT_F.field.id).locator('input').fill(transferAName);
 
         await page.waitForTimeout(200);
 
         // create 
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
 
@@ -80,7 +105,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
 
@@ -105,21 +130,21 @@ test.describe('Test the collection relations as tag component', () => {
         // create
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
 
         // create
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
 
         // create
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
 
@@ -131,7 +156,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).not.toContainText(transferE2Name);
         await expect(page.getByRole('dialog')).toContainText(transferE3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -177,27 +202,27 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC1Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(TCT_T.toolbarActions.create.id).click();
 
-        await page.getByRole('textbox', { name: 'Field' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
+        await page.getByTestId(TCT_F.field.id).locator('input').click();
+        await page.getByTestId(TCT_F.field.id).locator('input').fill(transferAName);
 
         await page.waitForTimeout(200);
 
@@ -247,7 +272,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).not.toContainText(transferC2Name);
         await expect(page.getByRole('dialog')).toContainText(transferC3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -274,23 +299,23 @@ test.describe('Test the collection relations as tag component', () => {
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TE_T.toolbarActions.create.id).click();
+        await page.getByTestId(TE_F.field.id).locator('input').fill(transferE1Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TE_F_ACTIONS.create.id), /.*list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TE_T.toolbarActions.create.id).click();
+        await page.getByTestId(TE_F.field.id).locator('input').fill(transferE2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TE_F_ACTIONS.create.id), /.*list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TE_T.toolbarActions.create.id).click();
+        await page.getByTestId(TE_F.field.id).locator('input').fill(transferE3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TE_F_ACTIONS.create.id), /.*list$/); 
 
         await page.getByRole('button', { name: 'TagContainerTransfer' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(TCT_T.toolbarActions.create.id).click();
 
-        await page.getByRole('textbox', { name: 'Field' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferAName);
+        await page.getByTestId(TCT_F.field.id).locator('input').click();
+        await page.getByTestId(TCT_F.field.id).locator('input').fill(transferAName);
         await page.waitForTimeout(200);
 
         // selector dialog
@@ -340,7 +365,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(page.getByRole('dialog')).not.toContainText(transferE2Name)
         await expect(page.getByRole('dialog')).toContainText(transferE3Name)
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -374,10 +399,10 @@ test.describe('Test the collection relations as tag component', () => {
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferE1Name);
@@ -387,10 +412,10 @@ test.describe('Test the collection relations as tag component', () => {
 
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferE1Name);
@@ -410,7 +435,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).not.toContainText(transferE1Name);
@@ -423,24 +448,24 @@ test.describe('Test the collection relations as tag component', () => {
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE1Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
         await page.waitForTimeout(200);
 
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
         await page.waitForTimeout(200);
 
         // create
         await compontenLocator.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(TransferObjectETransferObject_Form.actions.create.id).click();
         await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // //check
         await expect(compontenLocator).toContainText(transferE1Name);
@@ -469,13 +494,13 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -489,7 +514,7 @@ test.describe('Test the collection relations as tag component', () => {
         await Promise.all([page.waitForResponse(/.*range$/), componteInputLocator.fill(transferC2Name)])
         await page.getByRole('option', { name: transferC2Name }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferC1Name);
@@ -499,7 +524,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await selectTagElement(page, 0, transferC3Name);
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).toContainText(transferC1Name);
@@ -519,7 +544,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // check
         await expect(compontenLocator).not.toContainText(transferC1Name);
@@ -542,7 +567,7 @@ test.describe('Test the collection relations as tag component', () => {
 
         await compontenLocator.getByRole('button', { name: transferC2Name , exact : true}).locator(`> svg`).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*get$/); 
 
         // //check
         await expect(compontenLocator).toContainText(transferC1Name);
@@ -569,13 +594,13 @@ test.describe('Test the collection relations as tag component', () => {
         
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectE' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TE_T.toolbarActions.create.id).click();
+        await page.getByTestId(TE_F.field.id).locator('input').fill(transferE2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TE_F_ACTIONS.create.id), /.*list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TE_T.toolbarActions.create.id).click();
+        await page.getByTestId(TE_F.field.id).locator('input').fill(transferE3Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TE_F_ACTIONS.create.id), /.*list$/); 
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 
@@ -637,7 +662,7 @@ test.describe('Test the collection relations as tag component', () => {
         await expect(compontenLocator).not.toContainText(transferE2Name);
         await expect(compontenLocator).toContainText(transferE3Name);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TCT_V_ACTIONS.update.id), /.*list$/); 
         
         await expect(compontenLocator).not.toContainText(transferE1Name);
         await expect(compontenLocator).not.toContainText(transferE2Name);
@@ -743,9 +768,9 @@ test.describe('Test the collection relations as tag component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
         await prepareOwner(page, transferAName, transferC1Name, transferE1Name);
 

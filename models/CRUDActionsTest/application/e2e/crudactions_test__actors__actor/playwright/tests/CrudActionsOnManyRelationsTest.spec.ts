@@ -106,7 +106,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: size1 }).click();
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(ItemInfoForm.actions.create.id).click();
 
         await page.waitForTimeout(200);
         await page.getByTestId(boxForm.storedContainmentRelations.items.toolbarActions.create.id).click();
@@ -114,7 +114,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'small' }).click();
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(ItemInfoForm.actions.create.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxForm.storedAssociationRelations.recycledItems.toolbarActions.add.id), /.*range$/);
         await openAddAndApplyFilters(page, apiHelper, [
@@ -233,39 +233,39 @@ test.describe('Test CRUD actions on many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: color }), /.*get$/);
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
-        await page.getByLabel('Name', { exact: true }).fill(name);
-        await page.getByRole('combobox', { name: 'Size ​' }).click();
+        await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(name);
+        await page.getByTestId(itemForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'small' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(page.getByRole('main')).toContainText(name);
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('gridcell', { name: name }).first(), /.*get$/);
 
-        await page.getByLabel('Name').click();
-        await page.getByLabel('Name').fill(name_update);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await page.getByTestId(itemView.attributes.name.id).locator('input').click();
+        await page.getByTestId(itemView.attributes.name.id).locator('input').fill(name_update);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(itemViewActions.update.id), /.*get$/);
 
-        await expect(page.getByLabel('Name')).toHaveValue(name_update);
-        await expect(page.getByLabel('Size')).toHaveValue("small");
+        await expect(page.getByTestId(itemView.attributes.name.id).locator('input')).toHaveValue(name_update);
+        await expect(page.getByTestId(itemView.attributes.size.id).locator('input')).toHaveValue("small");
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(itemViewActions.back.id), /.*get$/);
 
         await page.getByRole('row', { name: `Select row ${name_update} small` }).first().getByRole('button').click();
 
         await page.getByRole('button', { name: 'Yes' }).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
-        await page.getByLabel('Name', { exact: true }).fill(name_update);
-        await page.getByRole('combobox', { name: 'Size ​' }).click();
+        await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(name_update);
+        await page.getByTestId(itemForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'small' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(page.getByRole('main')).toContainText(name_update);
 
-        await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
+        await page.getByTestId(boxView.derivedRelations.smallItems.rowActions.rowDelete.id).first().click();
 
         await page.getByRole('button', { name: 'Yes' }).click();
     });
@@ -399,7 +399,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'huge' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         // Persist the box (dirty after inline item create) → box-view update.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
@@ -500,7 +500,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal0 }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal0);
@@ -511,7 +511,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal1 }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal1);
@@ -532,7 +532,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal2 }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await recycledItems.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
@@ -548,7 +548,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal3 }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal3);
@@ -592,7 +592,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal4 }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal4);
@@ -885,7 +885,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'small' }).click();
-        await page.getByRole('button', { name: '󰄬 Ok' }).click();
+        await page.getByTestId(ItemInfoForm.actions.create.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxFormActions.create.id), /.*list$/);
 

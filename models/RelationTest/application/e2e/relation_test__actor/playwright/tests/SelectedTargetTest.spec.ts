@@ -3,7 +3,48 @@ import { el, faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { TransferObjectATransferObject_View } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    InlineSingleAssociationsInlineSingleAssociations_Form,
+    InlineSingleAssociationsInlineSingleAssociations_Table,
+    InlineSingleAssociationsInlineSingleAssociations_View_Edit,
+    TransferObjectATransferObject_Form,
+    TransferObjectATransferObject_Table,
+    TransferObjectATransferObject_View,
+    TransferObjectBTransferObject_Form,
+    TransferObjectBTransferObject_Table,
+    TransferObjectCTransferObject_Form,
+    TransferObjectCTransferObject_Table,
+    TransferObjectDTransferObject_Form,
+    TransferObjectETransferObject_Form,
+    TransferObjectFTransferObject_Form,
+    TransferObjectFTransferObject_Table,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const TA_F = TransferObjectATransferObject_Form.transferObject_Form;
+const TA_F_ACTIONS = TransferObjectATransferObject_Form.actions;
+const TA_T = TransferObjectATransferObject_Table.transferObject_Table.transferObject_Table;
+const TA_V = TransferObjectATransferObject_View.transferObject_View;
+const TA_V_ACTIONS = TransferObjectATransferObject_View.actions;
+const TA_F_MAA = TA_F.manyAggregationAssociation; // inline table on TA Form, points to B
+const TB_F = TransferObjectBTransferObject_Form.transferObject_Form;
+const TB_F_ACTIONS = TransferObjectBTransferObject_Form.actions;
+const TB_T = TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table;
+const TB_T_ACTIONS = TransferObjectBTransferObject_Table.actions;
+const TC_F = TransferObjectCTransferObject_Form.transferObject_Form;
+const TC_F_ACTIONS = TransferObjectCTransferObject_Form.actions;
+const TC_T = TransferObjectCTransferObject_Table.transferObject_Table.transferObject_Table;
+const TD_F = TransferObjectDTransferObject_Form.transferObject_Form;
+const TD_F_ACTIONS = TransferObjectDTransferObject_Form.actions;
+const TE_F = TransferObjectETransferObject_Form.transferObject_Form;
+const TE_F_ACTIONS = TransferObjectETransferObject_Form.actions;
+const TF_F = TransferObjectFTransferObject_Form.transferObject_Form;
+const TF_F_ACTIONS = TransferObjectFTransferObject_Form.actions;
+const TF_T = TransferObjectFTransferObject_Table.transferObject_Table.transferObject_Table;
+const ISA_F = InlineSingleAssociationsInlineSingleAssociations_Form.inlineSingleAssociations_Form;
+const ISA_F_ACTIONS = InlineSingleAssociationsInlineSingleAssociations_Form.actions;
+const ISA_T = InlineSingleAssociationsInlineSingleAssociations_Table.inlineSingleAssociations_Table.inlineSingleAssociations_Table;
+const ISA_V = InlineSingleAssociationsInlineSingleAssociations_View_Edit.inlineSingleAssociations_View_Edit;
 
 
 interface TransferOptions {
@@ -22,15 +63,15 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*list$/); 
 
         if (options.transferC) { 
-            await page.getByRole('button', { name: '󱪝 Create' }).click();
-            await page.getByRole('textbox', { name: 'Field' }).fill(options.transferC);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+            await page.getByTestId(TC_T.toolbarActions.create.id).click();
+            await page.getByTestId(TC_F.field.id).locator('input').fill(options.transferC);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
         }
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(TA_T.toolbarActions.create.id).click();
 
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferA);
+        await page.getByTestId(TA_F.field.id).locator('input').fill(transferA);
         // DebouncedTextField only flushes its value on blur (JNG-6391/6393 onBlur-flush pattern).
         // Playwright's fill() does NOT trigger blur, so the form stays dirty-pending and the
         // relation toolbar's Add button onClick is gated. Tab + wait > 200 ms debounce window
@@ -51,15 +92,15 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         if (options.transferE) {
             await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
-            await page.getByRole('textbox', { name: 'Field' }).fill(options.transferE);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+            await page.getByTestId(TE_F.field.id).locator('input').fill(options.transferE);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*validate$/);
             await page.waitForTimeout(200);
         }
     
         if (options.transferESingle) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }).nth(1), /.*template$/);
-            await page.getByRole('textbox', { name: 'Field' }).fill(options.transferESingle);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
+            await page.getByTestId(TE_F.field.id).locator('input').fill(options.transferESingle);
+            await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_Form.actions.create.id), /.*validate$/);
             await page.waitForTimeout(300);
         }    
 
@@ -73,24 +114,24 @@ test.describe('Test selected range items are not selectable in the selector dial
             await page.waitForTimeout(300);
         }
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TA_F_ACTIONS.create.id), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferA, type: 'text' },
         ], true);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
-        await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferA);
+        await expect(page.getByTestId(TA_V.field.id).locator('input')).toHaveValue(transferA);
             
-        await page.getByRole('button', { name: '󰠷 ManyAssociationAssociation' }).click();
+        await page.getByTestId(TA_V.tabBar.group.manyAssociationAssociation.id).click();
         await page.waitForTimeout(200);
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await page.getByTestId(TB_T_ACTIONS.back.id).click();
         
         if (options.transferC) {
             await expect(page.getByRole('tabpanel')).toContainText(options.transferC);
         }
 
-        await page.getByRole('button', { name: '󰠷 ManyAssociationComposition' }).click();
+        await page.getByTestId(TA_V.tabBar.group.manyAssociationComposition.id).click();
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
         await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -135,9 +176,9 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC2);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -147,7 +188,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('tab', { name: 'Single' }), /.*get$/);
         await page.waitForTimeout(200);
 
-        await expect(page.getByLabel("SingleAggregationAssociation")).toHaveValue(transferC1);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationAssociation.id).locator('input')).toHaveValue(transferC1);
 
         await checkSelectorItemForSingle(page, transferC1, 0, false);
         await checkSelectorItemForSingle(page, transferC2, 0, true);
@@ -166,7 +207,7 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         // SingleAggregationComposition (E)
        
-        await expect(page.getByLabel("SingleAggregationComposition")).toHaveValue(transferESingle);
+        await expect(page.getByTestId(TA_V.tabBar.group_2.singleAggregationComposition.id).locator('input')).toHaveValue(transferESingle);
 
         await page.getByRole('button', { name: '󰅀' }).nth(0).click();
         await expect(page.getByRole('menuitem')).not.toContainText('󰌷 Open selector dialog');
@@ -182,16 +223,16 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await page.getByTestId(TB_F_ACTIONS.create.id).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(ISA_T.toolbarActions.create.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }).first(), /.*~range$/); 
 
@@ -200,7 +241,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }).first(), /.*~range$/);
@@ -210,12 +251,12 @@ test.describe('Test selected range items are not selectable in the selector dial
         ], true);
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
         
-        await page.getByRole('textbox', { name: 'Name' }).click(); 
-        await page.getByRole('textbox', { name: 'Name' }).fill(transferAName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(ISA_F.name.id).locator('input').click(); 
+        await page.getByTestId(ISA_F.name.id).locator('input').fill(transferAName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ISA_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -224,12 +265,12 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
         await page.waitForTimeout(200);
 
-        await expect(page.getByLabel("SingleOpAssAssB")).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB1Name);
 
         await checkSelectorItemForSingle(page, transferB1Name, 0, false);
         await checkSelectorItemForSingle(page, transferB2Name, 0, true);
 
-        await expect(page.getByLabel("SingleReqAssAssB")).toHaveValue(transferB2Name);
+        await expect(page.getByTestId(ISA_V.singleReqAssAssB.id).locator('input')).toHaveValue(transferB2Name);
 
         await checkSelectorItemForSingle(page, transferB1Name, 1, true);
         await checkSelectorItemForSingle(page, transferB2Name, 1, false);
@@ -245,12 +286,12 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.gotoWithWait(page);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferBName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferBName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await page.getByTestId(ISA_T.toolbarActions.create.id).click();
 
         await page.getByRole('button', { name: '󰌷' }).nth(1).click();
 
@@ -259,12 +300,12 @@ test.describe('Test selected range items are not selectable in the selector dial
         ], true);
 
         await page.getByRole('gridcell', { name: transferBName }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
 
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(transferAName);
+        await page.getByTestId(ISA_F.name.id).locator('input').click();
+        await page.getByTestId(ISA_F.name.id).locator('input').fill(transferAName);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ISA_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -273,10 +314,10 @@ test.describe('Test selected range items are not selectable in the selector dial
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*~get$/)
         
         await page.getByRole('button', { name: '󱪝' }).nth(1).click();
-        await page.getByLabel('Field').fill(transferDName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+        await page.getByTestId(TD_F.field.id).locator('input').fill(transferDName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TD_F_ACTIONS.create.id), /.*get$/); 
 
-        await expect(page.getByLabel('SingleOpCompAssD')).toHaveValue(transferDName);
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferDName);
 
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await expect(page.getByRole('menuitem')).not.toContainText('󰌷 Open selector dialog');
@@ -316,17 +357,17 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB2);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -336,23 +377,23 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         // ManyAggregationAssociation (B)
     
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'ManyAssociationAssociation' }), /.*~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TA_V.tabBar.group.manyAssociationAssociation.id), /.*~list$/);
         await page.waitForTimeout(200);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*~range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T.toolbarActions.add.id), /.*~range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB1, type: 'text' },
         ], true);
         await page.getByRole('gridcell', { name: transferB1}).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T_ACTIONS.add.id), /.*list$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*~range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T.toolbarActions.add.id), /.*~range$/);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB2, type: 'text' },
         ], true);
         await page.getByRole('gridcell', { name: transferB2}).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T_ACTIONS.add.id), /.*list$/);
         await page.waitForTimeout(200);
 
         await checkSelectorItemForCollection(page, transferB1, 0, false);
@@ -372,7 +413,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         ]);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferA }), /.*get$/);
        
-        await page.getByRole('button', { name: 'ManyAssociationComposition' }).click();
+        await page.getByTestId(TA_V.tabBar.group.manyAssociationComposition.id).click();
 
         await expect(page.getByRole('main')).not.toContainText("󱫄 Add");
 
@@ -388,17 +429,17 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC1);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC1);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC2);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC3);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TC_T.toolbarActions.create.id).click();
+        await page.getByTestId(TC_F.field.id).locator('input').fill(transferC3);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TC_F_ACTIONS.create.id), /.*list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -422,7 +463,7 @@ test.describe('Test selected range items are not selectable in the selector dial
         await page.getByRole('button', { name: '󱫄 Add' }).click();
         await page.waitForTimeout(200);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*manyAssociationAssociationInline\/~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TA_V_ACTIONS.update.id), /.*manyAssociationAssociationInline\/~list$/);
         await page.waitForTimeout(200);
 
         await checkSelectorItemForCollection(page, transferC1, 0, false);
@@ -441,17 +482,17 @@ test.describe('Test selected range items are not selectable in the selector dial
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectF' }), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferF1);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TF_T.toolbarActions.create.id).click();
+        await page.getByTestId(TF_F.field.id).locator('input').fill(transferF1);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TF_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferF2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TF_T.toolbarActions.create.id).click();
+        await page.getByTestId(TF_F.field.id).locator('input').fill(transferF2);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TF_F_ACTIONS.create.id), /.*list$/);
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferF3);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await page.getByTestId(TF_T.toolbarActions.create.id).click();
+        await page.getByTestId(TF_F.field.id).locator('input').fill(transferF3);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TF_F_ACTIONS.create.id), /.*list$/);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
         await openAddAndApplyFilters(page, apiHelper, [

@@ -3,6 +3,15 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
 import { assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { ViewGalaxyView, ViewStarForm, ViewStarView } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_V_STARS = ViewGalaxyView.view.group.group.stars;
+const GALAXY_V_ACTIONS = ViewGalaxyView.actions;
+const STAR_F = ViewStarForm.form;
+const STAR_V = ViewStarView.view;
+const STAR_V_ACTIONS = ViewStarView.actions;
+const STAR_V_PLANETS = STAR_V.planets;
 
 test.describe('Test the BULK operations on Stars', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -36,16 +45,16 @@ test.describe('Test the BULK operations on Stars', () => {
 
         await prepareTest(page, galaxyName);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).fill(starName);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GALAXY_V_STARS.toolbarActions.create.id), /.*template$/);
+        await page.getByTestId(STAR_F.name.id).locator('input').fill(starName);
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
-        await page.getByRole('button', { name: '󰆓 Update' }).click();
+        await page.getByTestId(GALAXY_V_ACTIONS.update.id).click();
         await page.getByRole('gridcell', { name: starName }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STAR_V_PLANETS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox').fill(planetName1);
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
         await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STAR_V_PLANETS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox').fill(planetName2);
         await page.getByRole('button', { name: '󰄬 Ok' }).click();
         await page.waitForTimeout(200);
@@ -66,7 +75,7 @@ test.describe('Test the BULK operations on Stars', () => {
 
         await page.getByRole('row', { name: `Select row ${planetName2}` }).getByLabel('Select row').check();
 
-        await page.getByRole('button', { name: '󰅂 startWar' }).click();
+        await page.getByTestId(STAR_V_PLANETS.toolbarActions.startWar.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/)
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
@@ -76,7 +85,7 @@ test.describe('Test the BULK operations on Stars', () => {
         ]);
 
         await page.getByRole('row', { name: `Select row ${planetName1}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󰅂 startWar' }).click();
+        await page.getByTestId(STAR_V_PLANETS.toolbarActions.startWar.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/);
 
@@ -90,7 +99,7 @@ test.describe('Test the BULK operations on Stars', () => {
         await page.getByRole('row', { name: `Select row ${planetName2}` }).getByLabel('Select row').check();
 
     
-        await page.getByRole('button', { name: '󰅂 endWar' }).click();
+        await page.getByTestId(STAR_V_PLANETS.toolbarActions.endWar.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*~get$/);
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);

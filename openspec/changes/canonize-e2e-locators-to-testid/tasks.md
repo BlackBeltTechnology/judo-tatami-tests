@@ -54,30 +54,30 @@ Per-task Definition of Done (applies to every 2.x / 3.x / 4.x / 5.x / 6.x task):
 ## 5. RelationTest (5 specs)
 
 - [x] 5.1 Convert `models/RelationTest/application/e2e/relation_test__actor/playwright/tests/CrudActionsOnSingleAndManyRelationsTest.spec.ts`.
-- [ ] 5.2 Convert `.../InlineAssociationTableTest.spec.ts`.
-- [ ] 5.3 Convert `.../InlineEditTest.spec.ts`.
-- [ ] 5.4 Convert `.../SelectedTargetTest.spec.ts`.
-- [ ] 5.5 Convert `.../TagRepresantedRelationsTest.spec.ts`.
+- [x] 5.2 Convert `.../InlineAssociationTableTest.spec.ts`.
+- [x] 5.3 Convert `.../InlineEditTest.spec.ts`.
+- [x] 5.4 Convert `.../SelectedTargetTest.spec.ts`.
+- [x] 5.5 Convert `.../TagRepresantedRelationsTest.spec.ts`.
 
 ## 6. ActionGroupTest (17 specs)
 
-- [ ] 6.1 Convert `models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/tests/ActionGroupFloatingButton.spec.ts`.
-- [ ] 6.2 Convert `.../ActionGroupMainFunctionality.spec.ts`.
-- [ ] 6.3 Convert `.../AstronomerSingleAggregationViewPage.spec.ts`.
-- [ ] 6.4 Convert `.../GalaxiesAccessCreateModal.spec.ts`.
-- [ ] 6.5 Convert `.../GodGalaxiesAccessTablePage.spec.ts`.
-- [ ] 6.6 Convert `.../GodGalaxiesAccessViewPage.spec.ts`.
-- [ ] 6.7 Convert `.../MatterAssociationRelationTablePage.spec.ts`.
-- [ ] 6.8 Convert `.../OperationFaultTest.spec.ts`.
-- [ ] 6.9 Convert `.../PlanetOperationCreateInputModal.spec.ts`.
-- [ ] 6.10 Convert `.../PlanetOperations.spec.ts`.
-- [ ] 6.11 Convert `.../PlanetRowOperations.spec.ts`.
-- [ ] 6.12 Convert `.../PlanetSingleAssociationViewPage.spec.ts`.
-- [ ] 6.13 Convert `.../SpaceProbesEntityInFrontend.spec.ts`.
-- [ ] 6.14 Convert `.../SpaceShipReadonly.spec.ts`.
-- [ ] 6.15 Convert `.../StarBULKOperations.spec.ts`.
-- [ ] 6.16 Convert `.../StarSystemAccessViewPage.spec.ts`.
-- [ ] 6.17 Convert `.../StarsAggregationTable.spec.ts`.
+- [x] 6.1 Convert `models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/tests/ActionGroupFloatingButton.spec.ts`.
+- [x] 6.2 Convert `.../ActionGroupMainFunctionality.spec.ts`.
+- [x] 6.3 Convert `.../AstronomerSingleAggregationViewPage.spec.ts`.
+- [x] 6.4 Convert `.../GalaxiesAccessCreateModal.spec.ts`.
+- [x] 6.5 Convert `.../GodGalaxiesAccessTablePage.spec.ts`.
+- [x] 6.6 Convert `.../GodGalaxiesAccessViewPage.spec.ts`.
+- [x] 6.7 Convert `.../MatterAssociationRelationTablePage.spec.ts`.
+- [x] 6.8 Convert `.../OperationFaultTest.spec.ts`.
+- [x] 6.9 Convert `.../PlanetOperationCreateInputModal.spec.ts`.
+- [x] 6.10 Convert `.../PlanetOperations.spec.ts`.
+- [x] 6.11 Convert `.../PlanetRowOperations.spec.ts`.
+- [x] 6.12 Convert `.../PlanetSingleAssociationViewPage.spec.ts`.
+- [x] 6.13 Convert `.../SpaceProbesEntityInFrontend.spec.ts`.
+- [x] 6.14 Convert `.../SpaceShipReadonly.spec.ts`.
+- [x] 6.15 Convert `.../StarBULKOperations.spec.ts`.
+- [x] 6.16 Convert `.../StarSystemAccessViewPage.spec.ts`.
+- [x] 6.17 Convert `.../StarsAggregationTable.spec.ts`.
 
 ## 7. Wrap-up
 

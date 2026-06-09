@@ -3,7 +3,13 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from '../helpers/utils';
-import { ViewGalaxyView } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewGalaxyView, ViewMatterCreatorForm } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_V = ViewGalaxyView.view.group;
+const GALAXY_V_STARS = GALAXY_V.group.stars;
+const MATTER_FORM = ViewMatterCreatorForm.form;
+const MATTER_F_ACTIONS = ViewMatterCreatorForm.actions;
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -67,16 +73,16 @@ test.describe('Galaxies Access View Page', () => {
 
         await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Jocelyn Bell Burnell');
+        await expect(page.getByTestId(GALAXY_V.discoverer.astronomer.id).locator('input')).toHaveValue('Jocelyn Bell Burnell');
 
         await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
         await page.getByText('Create Dark Matter').click();
-        await page.getByLabel('Mass').fill(mass0.toString());
-        await page.getByLabel('ShortNote').click();
-        await page.getByLabel('ShortNote').fill('dark');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+        await page.getByTestId(MATTER_FORM.mass.id).locator('input').fill(mass0.toString());
+        await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').click();
+        await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').fill('dark');
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(MATTER_F_ACTIONS.viewGalaxyViewGroupGroup_3ActionGroupCreateDarkMatterOperationFormCallButton.id), /.*get$/);
 
-        await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+        await page.getByTestId(GALAXY_V.group_3.matter.id).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRows(tableHelper, page, [
@@ -239,16 +245,16 @@ test.describe('Galaxies Access View Page', () => {
         await page.waitForTimeout(200);
 
         await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.create.id)).toBeDisabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.export.id)).toBeDisabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.filter.id)).toBeEnabled();
 
         await updateAccessViewPage(page);
 
         await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.create.id)).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.export.id)).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.filter.id)).toBeEnabled();
         
     });
 

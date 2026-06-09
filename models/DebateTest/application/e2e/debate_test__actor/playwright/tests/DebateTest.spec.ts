@@ -100,8 +100,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle0, exact: true }), /.*get$/);
         await page.waitForTimeout(200);
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
+        await expect(page.getByTestId(proVoteGroup.voteUpCount.id).locator('input')).toHaveValue('0');
+        await expect(page.getByTestId(proVoteGroup.voteDownCount.id).locator('input')).toHaveValue('0');
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proVoteGroup.voteUp.id), /.*~get$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proVoteGroup.voteUp.id), /.*~get$/);
@@ -109,8 +109,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proVoteGroup.voteUp.id), /.*~get$/);
         await page.waitForTimeout(200);
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('3');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
+        await expect(page.getByTestId(proVoteGroup.voteUpCount.id).locator('input')).toHaveValue('3');
+        await expect(page.getByTestId(proVoteGroup.voteDownCount.id).locator('input')).toHaveValue('1');
 
         // ── Phase G: create args 2 (PRO), 3 (PRO), 4 (CON), 5 (CON) from arg0 ProTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
@@ -175,8 +175,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proVoteGroup.voteUp.id), /.*~get$/);
         await page.waitForTimeout(200);
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('2');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('3');
+        await expect(page.getByTestId(proVoteGroup.voteUpCount.id).locator('input')).toHaveValue('2');
+        await expect(page.getByTestId(proVoteGroup.voteDownCount.id).locator('input')).toHaveValue('3');
         await expect(page.getByTestId(proView.group.title.id).locator('input')).toHaveValue(argumentTitle2);
         await expect(page.getByTestId(proView.group.description.id).locator('input')).toHaveValue(description2);
 
@@ -205,8 +205,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(conVoteGroup.voteDown.id), /.*~get$/);
         await page.waitForTimeout(200);
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('5');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
+        await expect(page.getByTestId(conVoteGroup.voteUpCount.id).locator('input')).toHaveValue('5');
+        await expect(page.getByTestId(conVoteGroup.voteDownCount.id).locator('input')).toHaveValue('1');
 
         // ── Phase P: create arg6 (PRO), arg7 (CON) from arg4 ConTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(conView.group.createArgument.id), /.*~template$/);
@@ -237,8 +237,8 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await expect(page.getByTestId(proView.group.title.id).locator('input')).toHaveValue(argumentTitle6);
         await expect(page.getByTestId(proView.group.description.id).locator('input')).toHaveValue(description6);
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
+        await expect(page.getByTestId(proVoteGroup.voteUpCount.id).locator('input')).toHaveValue('0');
+        await expect(page.getByTestId(proVoteGroup.voteDownCount.id).locator('input')).toHaveValue('0');
 
         // ── Phase S: Back from arg6 ProTOView → arg4 ConTOView → arg0 ProTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proViewActions.back.id), /.*get$/);
