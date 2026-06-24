@@ -3,13 +3,14 @@ import { ApiHelper } from "../helpers/ApiHelper";
 import { createOnAccesList, fillPrimitiveField, navigateToAccess, openAddAndApplyFilters, submitOnAccesListCreate } from "../helpers/utils";
 import { TableHelper } from "../helpers/TableHelper";
 import { fa, faker } from '@faker-js/faker';
-import {
-   FlowerInfoView,
+import {FlowerInfoView,
    GardenPlanForm,
    GardenInfoView,
    GardenInfoTable,
    GardenerInfoTable,
    GardenerInfoView,
+   Sidebar,
+   ActorMenu,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing static operations called from menu', () => {
@@ -22,12 +23,11 @@ test.describe('Testing static operations called from menu', () => {
       await apiHelper.gotoWithWait(page);
 
       // F5: menu-level static operation buttons have no DOM testid — keep label-based.
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳒 Create random gardener' }), /.*createRandomGardener$/);
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ActorMenu.operations.tableOperation.id), /.*createRandomGardener$/);
 
       const [response] = await Promise.all([
          page.waitForResponse(resp => /.*createRandomGardener$/.test(resp.url())),
-         // F5: menu-level static operation button.
-         page.getByRole('button', { name: '󰳒 Create random gardener' }).click(),
+            page.getByTestId(ActorMenu.operations.tableOperation.id).click(),
       ]);
 
       expect(response.status()).toBe(204);
@@ -39,8 +39,7 @@ test.describe('Testing static operations called from menu', () => {
       const flowerColour: string = "white static op";
 
       await apiHelper.gotoWithWait(page);
-      // F5: menu-level static operation button.
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰉊 Create random flower' }), /.*get$/);
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ActorMenu.operations.tableOperation2.id), /.*get$/);
 
       // FlowerInfoView output (NOT FlowerView — mapped transfer object, verified via runtime probe).
       await expect(page.getByTestId(FlowerInfoView.view.type.id).locator('input')).toHaveValue(flowerType);
@@ -52,18 +51,16 @@ test.describe('Testing static operations called from menu', () => {
       const address: string = faker.string.alpha(10) + " Street";
 
       await apiHelper.gotoWithWait(page);
-      // F5: menu-level static operation button.
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳑 Create static garden' }), /.*template$/);
-      // F4: catalogue tab suffix mismatch — keep label-based.
-      await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ActorMenu.operations.form.id), /.*template$/);
+      await page.getByTestId(GardenPlanForm.form.tabBar.group_2.tab).click();
       await page.getByTestId(GardenPlanForm.form.tabBar.group_2.address.id).locator('input').click();
       await page.getByTestId(GardenPlanForm.form.tabBar.group_2.address.id).locator('input').fill(address);
+        await page.waitForTimeout(800);
       await page.getByTestId(GardenPlanForm.actions.actorCreateStaticGardenCreateStaticGardenOperationFormCallButton.id).click();
       // GardenInfoView output (mapped transfer object).
       await expect(page.getByTestId(GardenInfoView.view.address.id).locator('input')).toHaveValue(address);
 
-      // Sidebar 'Gardens' (F1).
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Gardens' }), /.*list$/);
+      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage3.id), /.*list$/);
       openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'address', startOption: like, option: like, value: address, type: "text" },
       ]);
@@ -85,8 +82,7 @@ test.describe('Testing static operations called from menu', () => {
 
       await submitOnAccesListCreate(page);
 
-      // F5: menu-level static operation button.
-      await page.getByRole('button', { name: '󱨟 Create static gardener' }).click();
+      await page.getByTestId(ActorMenu.operations.selector.id).click();
 
       openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'Name', startOption: like, option: like, value: gardenerName, type: "text" },
@@ -94,8 +90,7 @@ test.describe('Testing static operations called from menu', () => {
 
       // tableHelper.getRows scoped to dialog — selector dialog content (content-assertion / MUI internal).
       await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
-      // Row-by-content + 'Select row' checkbox (F3 + mui-menu-option).
-      await page.getByRole('row', { name: `Select row ${gardenerName}` }).getByLabel('Select row').check();
+      await page.getByRole('row', { name: `Select row ${gardenerName}` }).locator(`[data-testid^="${GardenerInfoTable.table.table.selectActions.selectRow.idPrefix}"]`).check();
       await page.getByTestId(GardenerInfoTable.actions.callOperation.id).click();
 
       // GardenerInfoView output (mapped transfer object).

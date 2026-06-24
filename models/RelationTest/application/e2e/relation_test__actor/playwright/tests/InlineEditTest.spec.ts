@@ -7,6 +7,8 @@ import {
     InlineEditTransferInlineEditTransfer_Form,
     InlineEditTransferInlineEditTransfer_Table,
     InlineEditTransferInlineEditTransfer_View_Edit,
+    Sidebar,
+    PlatformTestIds,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 // Catalogue path aliases (lexical disambiguation per design D2).
@@ -45,10 +47,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         // DebouncedTextField onBlur-flush — fill() doesn't trigger blur, so without this the
         // parent form stays dirty-pending and the inline Create button's onClick is gated.
         await page.keyboard.press('Tab');
@@ -93,10 +96,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         // DebouncedTextField onBlur-flush — see Aggregation Association test above.
         await page.keyboard.press('Tab');
         await page.waitForTimeout(250);
@@ -141,10 +145,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
 
         await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
                 
@@ -160,11 +165,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
@@ -188,11 +199,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await page.getByLabel('Undo / Cancel').click();
         await page.waitForTimeout(200);
@@ -222,10 +239,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
 
         await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
                 
@@ -241,11 +259,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
@@ -269,11 +293,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await page.getByLabel('Undo / Cancel').click();
         await page.waitForTimeout(200);
@@ -302,10 +332,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -354,10 +385,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -405,10 +437,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -431,6 +464,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -438,6 +472,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
 
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
 
@@ -447,6 +482,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('')
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -456,8 +492,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2024-12-04');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31')
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -491,10 +530,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -517,6 +557,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(getGridCellInput(compontenLocator, 1, "timestampAttr")).toHaveValue('2024-11-03T14:31');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -524,6 +565,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
 
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
 
@@ -533,6 +575,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('')
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -542,8 +585,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await expect(page.getByText('Value does not match the pattern requirements.').nth(0)).toHaveText('Value does not match the pattern requirements.');
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2024-12-04');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31')
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); 
         await page.waitForTimeout(200);
@@ -578,10 +624,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -611,11 +658,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
@@ -642,10 +695,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -675,11 +729,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
@@ -705,10 +765,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -738,11 +799,17 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.waitForTimeout(200);
 
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
         await page.waitForTimeout(200);
@@ -767,10 +834,11 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.gotoWithWait(page);
 
-        await page.getByRole('button', { name: 'InlineEditTransfer' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage9.id).click();
 
         await page.getByTestId(IE_T.toolbarActions.create.id).click();
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_F.actions.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -819,18 +887,30 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         // change values
         await getGridCellInput(compontenLocator, 1, "dateAttr").fill('2026-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "doubleAttr").fill('1.4');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "emailAttr").fill('judo@psm.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "intAttr").fill('13');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "stringAttr").fill('Hello Judo');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 1, "timestampAttr").fill('2025-12-03T14:32');
+        await page.waitForTimeout(800);
 
         await getGridCellInput(compontenLocator, 2, "dateAttr").fill('2025-12-10');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "doubleAttr").fill('1.2');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "emailAttr").fill('judo@esm2.com');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "intAttr").fill('12');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "stringAttr").fill('Hello World');
+        await page.waitForTimeout(800);
         await getGridCellInput(compontenLocator, 2, "timestampAttr").fill('2024-12-03T14:31');
+        await page.waitForTimeout(800);
 
         await compontenLocator.getByLabel('Save').first().click();
         await page.waitForTimeout(200);

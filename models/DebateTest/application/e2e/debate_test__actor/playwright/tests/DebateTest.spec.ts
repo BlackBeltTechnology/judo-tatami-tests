@@ -10,6 +10,8 @@ import {
     ProTOTransferObject_View,
     ConTOTransferObject_View,
     CreateArgumentInputCreateArgumentInput_Form,
+    Sidebar,
+    PlatformTestIds,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test CRUD on recursive Aggregation', () => {
@@ -59,12 +61,13 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         // ── Phase A: navigate and create root DebateTO ──
         await page.goto('');
-        // Sidebar nav item 'DebateTO' has no catalogue entry (missing-catalog-entry finding logged in report).
-        await page.getByRole('button', { name: 'DebateTO' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage.id).click();
         await page.getByTestId(debateTableToolbar.create.id).click();
         await page.getByTestId(debateFormGroup.title.id).locator('input').fill(title0);
+        await page.waitForTimeout(800);
         await page.getByTestId(debateFormGroup.description.id).locator('input').click();
         await page.getByTestId(debateFormGroup.description.id).locator('input').fill(description0);
+        await page.waitForTimeout(800);
         await page.getByTestId(debateFormActions.create.id).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -77,12 +80,15 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         // ── Phase C: create argument0 (PRO) from DebateTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(debateView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle0);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(argumentTitle0);
+        await page.waitForTimeout(800);
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description0);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(argSubmitFromDebate), /.*get$/);
 
         // ── Phase D: create argument1 (CON) from DebateTOView ──
@@ -92,8 +98,10 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByTestId(argFormGroup.title.id).locator('input').click();
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle1);
+        await page.waitForTimeout(800);
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description1);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromDebate), /.*get$/);
 
         // ── Phase E/F: open arg0 ProTOView; vote on it ──
@@ -115,41 +123,49 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         // ── Phase G: create args 2 (PRO), 3 (PRO), 4 (CON), 5 (CON) from arg0 ProTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle2);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description2);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromPro), /.*get$/);
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle3);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description3);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromPro), /.*get$/);
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle4);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description4);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromPro), /.*get$/);
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle5);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description5);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(argSubmitFromPro), /.*get$/);
         await page.waitForTimeout(200);
 
@@ -211,21 +227,25 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         // ── Phase P: create arg6 (PRO), arg7 (CON) from arg4 ConTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(conView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle6);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'PRO' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description6);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromCon), /.*get$/);
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(conView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle7);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description7);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(argSubmitFromCon), /.*get$/);
         await page.waitForTimeout(200);
 
@@ -251,8 +271,10 @@ test.describe('Test CRUD on recursive Aggregation', () => {
         // ── Phase U: create arg8 (PRO), arg9 (CON) from arg2 ProTOView ──
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle8);
+        await page.waitForTimeout(800);
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description8);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'PRO' }).click();
@@ -262,11 +284,13 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(proView.group.createArgument.id), /.*~template$/);
         await page.getByTestId(argFormGroup.title.id).locator('input').fill(argumentTitle9);
+        await page.waitForTimeout(800);
         await page.waitForTimeout(200);
         await page.getByTestId(argFormGroup.type.id).click();
         await page.getByRole('option', { name: 'CON' }).click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().click();
         await page.getByTestId(argFormGroup.description.id).locator('textarea').first().fill(description9);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(argSubmitFromPro), /.*get$/);
 
         await page.waitForTimeout(200);
@@ -281,8 +305,7 @@ test.describe('Test CRUD on recursive Aggregation', () => {
 
         // ── Phase X: delete root DebateTO ──
         await page.getByTestId(debateViewActions.delete.id).click();
-        // Confirm dialog 'Yes' button has no catalogue entry (missing-catalog-entry finding logged in report).
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
     });
 
 });

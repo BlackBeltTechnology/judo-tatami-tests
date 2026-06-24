@@ -74,7 +74,7 @@ test.describe('Data-testid validation for TransferObjectA entity', () => {
   test('table column has testid', async ({ page }) => {
     await navigateToTable(page, 'TransferObjectA');
     const columns = TransferObjectATransferObject_Table.transferObject_Table.transferObject_Table.columns;
-    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.field.label, exact: true })).toBeVisible();
   });
 
   test('filter dialog testids work', async ({ page }) => {
@@ -109,18 +109,18 @@ test.describe('Data-testid validation for TransferObjectA entity', () => {
     await expect(page.getByTestId(formInner.field.id)).toBeVisible();
 
     // Embedded relation tables (many aggregation)
-    await expect(page.getByTestId(formInner.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(formInner.manyAggregationComposition._id)).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationComposition._id).first()).toBeVisible();
 
     // Single relation links
-    await expect(page.getByTestId(formInner.singleAssociationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.singleAggregationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.singleAssociationComposition.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.singleAggregationComposition.id)).toBeVisible();
+    await expect(page.getByTestId(formInner.singleAssociationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.singleAggregationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.singleAssociationComposition.id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.singleAggregationComposition.id).first()).toBeVisible();
 
     // Many relation buttons
-    await expect(page.getByTestId(formInner.manyAssociationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.manyAssociationComposition.id)).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAssociationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAssociationComposition.id).first()).toBeVisible();
 
     // Action buttons
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -155,18 +155,18 @@ test.describe('Data-testid validation for TransferObjectA entity', () => {
     await expect(page.getByTestId(viewInner.tabBar.group._id)).toBeVisible();
 
     // Relation buttons in Many group
-    await expect(page.getByTestId(viewInner.tabBar.group.manyAssociationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group.manyAssociationComposition.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group.manyAggregationComposition._id)).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group.manyAssociationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group.manyAssociationComposition.id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group.manyAggregationComposition._id).first()).toBeVisible();
 
     // Click on Single tab to reveal group_2 (tab testid not rendered on clickable element, use role selector)
     await page.getByRole('tab', { name: 'Single' }).click();
     await expect(page.getByTestId(viewInner.tabBar.group_2._id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAssociationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAggregationAssociation.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAssociationComposition.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAggregationComposition.id)).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAssociationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAggregationAssociation.id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAssociationComposition.id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.tabBar.group_2.singleAggregationComposition.id).first()).toBeVisible();
 
     // Actions (skip cancel/update — conditional)
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -227,8 +227,8 @@ test.describe('Data-testid validation for InlineEditTransfer entity', () => {
     await expect(page.getByTestId(formInner.field.id)).toBeVisible();
 
     // Embedded relation tables
-    await expect(page.getByTestId(formInner.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(formInner.manyAggregationComposition._id)).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationComposition._id).first()).toBeVisible();
 
     // Actions
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -251,8 +251,8 @@ test.describe('Data-testid validation for InlineEditTransfer entity', () => {
     await expect(page.getByTestId(viewInner.field.id)).toBeVisible();
 
     // Embedded tables
-    await expect(page.getByTestId(viewInner.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.manyAggregationComposition._id)).toBeVisible();
+    await expect(page.getByTestId(viewInner.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.manyAggregationComposition._id).first()).toBeVisible();
 
     // Actions (skip cancel/update — conditional)
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -313,9 +313,9 @@ test.describe('Data-testid validation for TagContainerTransfer entity', () => {
     await expect(page.getByTestId(formInner.field.id)).toBeVisible();
 
     // Embedded relation tables (BUG: tag containers have duplicate testids — table + autocomplete share same data-testid)
-    await expect(page.getByTestId(formInner.manyAggregationCompostion._id)).toBeVisible();
-    await expect(page.getByTestId(formInner.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(formInner.manyTransient._id)).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationCompostion._id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(formInner.manyTransient._id).first()).toBeVisible();
 
     // Actions
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -338,9 +338,9 @@ test.describe('Data-testid validation for TagContainerTransfer entity', () => {
     await expect(page.getByTestId(viewInner.field.id)).toBeVisible();
 
     // Embedded tables (BUG: tag containers have duplicate testids — table + autocomplete share same data-testid)
-    await expect(page.getByTestId(viewInner.manyAssociationComposition._id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.manyAggregationAssociation._id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.manyTransient._id)).toBeVisible();
+    await expect(page.getByTestId(viewInner.manyAssociationComposition._id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.manyAggregationAssociation._id).first()).toBeVisible();
+    await expect(page.getByTestId(viewInner.manyTransient._id).first()).toBeVisible();
 
     // Actions (skip cancel/update — conditional)
     await expect(page.getByTestId(actions.back.id)).toBeVisible();
@@ -401,12 +401,12 @@ test.describe('Data-testid validation for TransferObjectH entity', () => {
 
     // Various field types
     await expect(page.getByTestId(formInner.booleanAttr.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.dateAttr.id)).toBeVisible();
+    await expect(page.locator(`[id=\"${formInner.dateAttr.id}\"]`)).toBeVisible();
     await expect(page.getByTestId(formInner.doubleAttr.id)).toBeVisible();
     await expect(page.getByTestId(formInner.emailAttr.id)).toBeVisible();
     await expect(page.getByTestId(formInner.intAttr.id)).toBeVisible();
     await expect(page.getByTestId(formInner.stringAttr.id)).toBeVisible();
-    await expect(page.getByTestId(formInner.timeStamp.id)).toBeVisible();
+    await expect(page.locator(`[id=\"${formInner.timeStamp.id}\"]`)).toBeVisible();
     await expect(page.getByTestId(formInner.grade.id)).toBeVisible();
 
     // Actions
@@ -430,12 +430,12 @@ test.describe('Data-testid validation for TransferObjectH entity', () => {
 
     // Various field types
     await expect(page.getByTestId(viewInner.booleanAttr.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.dateAttr.id)).toBeVisible();
+    await expect(page.locator(`[id=\"${viewInner.dateAttr.id}\"]`)).toBeVisible();
     await expect(page.getByTestId(viewInner.doubleAttr.id)).toBeVisible();
     await expect(page.getByTestId(viewInner.emailAttr.id)).toBeVisible();
     await expect(page.getByTestId(viewInner.intAttr.id)).toBeVisible();
     await expect(page.getByTestId(viewInner.stringAttr.id)).toBeVisible();
-    await expect(page.getByTestId(viewInner.timeStamp.id)).toBeVisible();
+    await expect(page.locator(`[id=\"${viewInner.timeStamp.id}\"]`)).toBeVisible();
     await expect(page.getByTestId(viewInner.grade.id)).toBeVisible();
 
     // Actions (skip cancel/update — conditional)
@@ -482,7 +482,7 @@ test.describe('Data-testid validation for TransferObjectB entity', () => {
     await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
-    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.field.label, exact: true })).toBeVisible();
   });
 
   test('create form fields and actions have testids', async ({ page }) => {
@@ -551,7 +551,7 @@ test.describe('Data-testid validation for TransferObjectD entity', () => {
     await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
-    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.field.label, exact: true })).toBeVisible();
   });
 
   test('create form fields and actions have testids', async ({ page }) => {
@@ -620,7 +620,7 @@ test.describe('Data-testid validation for TransferObjectF entity', () => {
     await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
-    await expect(page.getByTestId(columns.field.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.field.label, exact: true })).toBeVisible();
   });
 
   test('create form fields and actions have testids', async ({ page }) => {

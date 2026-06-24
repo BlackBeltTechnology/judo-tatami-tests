@@ -10,6 +10,7 @@ import {
     BouquetPlanView,
     FlowerGardenView,
     FlowerTable,
+    Sidebar,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test Florists row operations', () => {
@@ -25,13 +26,13 @@ test.describe('Test Florists row operations', () => {
     const prepareTest = async (page: Page, floristsName: string): Promise<void> => {
 
         await apiHelper.gotoWithWait(page);
-        // Sidebar nav item 'Florists' has no catalogue entry (F1 finding).
-        await page.getByRole('button', { name: 'Florists' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage2.id).click();
 
         // Create Florist
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableToolbar.create.id), /.*template$/);
         await page.getByTestId(floristForm.name.id).locator('input').click();
         await page.getByTestId(floristForm.name.id).locator('input').fill(floristsName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristFormActions.create.id), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [

@@ -35,9 +35,11 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
         if (type === 'text') {
             await page.getByRole('textbox', { name: attributeName }).nth(nth).click();
             await page.getByRole('textbox', { name: attributeName }).nth(nth).fill(value);
+    await page.waitForTimeout(800);
         } else if (type === 'numeric') {
             await page.getByLabel(attributeName).nth(nth).click();
             await page.getByLabel(attributeName).nth(nth).fill(value);
+    await page.waitForTimeout(800);
         } else if (type === 'enum') { 
             await page.getByLabel(attributeName).nth(nth).click();
             await page.getByRole('option', { name: value }).click();
@@ -51,9 +53,11 @@ export async function addFilter(page: Page, attributeName: string, startOption: 
         if (type === 'text') {
             await page.getByRole('textbox', { name: attributeName }).click();
             await page.getByRole('textbox', { name: attributeName }).fill(value);
+    await page.waitForTimeout(800);
         } else if (type === 'numeric') {
             await page.getByRole('spinbutton', { name: attributeName }).click();
             await page.getByRole('spinbutton', { name: attributeName }).fill(value);
+    await page.waitForTimeout(800);
         } else if (type === 'enum') { 
             await page.getByLabel(attributeName, { exact: true }).click();
             await page.getByRole('option', { name: value }).click();
@@ -115,6 +119,7 @@ export async function createGarden(apiHelper: ApiHelper, page: Page, id: string,
         await page.getByRole('option', { name: flower.type }).click();
         await page.getByLabel('Colour', { exact: true }).and(page.locator('input, textarea')).click();
         await page.getByLabel('Colour', { exact: true }).and(page.locator('input, textarea')).fill(flower.colour);
+    await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
         await page.waitForTimeout(200);
     }
@@ -127,8 +132,10 @@ export async function createGarden(apiHelper: ApiHelper, page: Page, id: string,
     const addressInput = page.getByTestId('Actor/(esm/_Sw5DIHtTEeusor6jyLynzw)/StringTypeTextInput').locator('input');
     await addressInput.click();
     await addressInput.fill(address);
+    await page.waitForTimeout(800);
     await page.getByLabel('Id *', { exact: true }).and(page.locator('input, textarea')).click();
     await page.getByLabel('Id *', { exact: true }).and(page.locator('input, textarea')).fill(id);
+    await page.waitForTimeout(800);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
 }
 

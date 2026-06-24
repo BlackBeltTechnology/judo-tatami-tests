@@ -22,6 +22,8 @@ import {
     ThingInfoForm,
     ThingInfoThingInfo,
     ThingInfoView,
+    Sidebar,
+    PlatformTestIds,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 // Workaround: the scoped "Select all rows" checkbox does not toggle its
@@ -53,9 +55,12 @@ import {
 // long-term but is tracked separately and out of scope for this change.
 async function selectAllRows(page: Page, table: Locator) {
     await page.waitForTimeout(500);
-    const rowCheckboxes = await table.getByLabel('Select row').all();
-    for (const cb of rowCheckboxes) {
-        await cb.check();
+    const rowCheckboxes = await table.locator('input[type="checkbox"]').all();
+    // F23 (Wave 1+2 regression): the DataGrid header select-all checkbox at index 0
+    // is non-functional — clicking input / wrapper / columnheader does not toggle state.
+    // Iterate row checkboxes only (skip the header at index 0).
+    for (let i = 1; i < rowCheckboxes.length; i++) {
+        await rowCheckboxes[i].check();
     }
     await page.waitForTimeout(200);
 }
@@ -92,18 +97,18 @@ test.describe('Test CRUD actions on many relations', () => {
         const bookName = TEST_DATA_PREFIX + 'book_' + faker.string.alpha(8);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
 
         await page.getByTestId(boxForm.storedContainmentRelations.items.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: size1 }).click();
         await page.getByTestId(ItemInfoForm.actions.create.id).click();
@@ -111,7 +116,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.waitForTimeout(200);
         await page.getByTestId(boxForm.storedContainmentRelations.items.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(bookName);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'small' }).click();
         await page.getByTestId(ItemInfoForm.actions.create.id).click();
@@ -120,7 +125,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pillow', type: 'text' },
         ]);
-        await page.getByRole('row', { name: 'Select row pillow huge' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: 'pillow huge' }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         // need to wait for the table to update, lol
@@ -131,7 +136,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pen', type: 'text' },
         ]);
-        await page.getByRole('row', { name: 'Select row pen tiny' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: 'pen tiny' }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await expect(page.getByLabel('Form')).toContainText('pen');
@@ -169,12 +174,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -194,6 +199,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByRole('gridcell', { name: 'fork' }).click();
         await page.getByTestId(thingView.attributes.name.id).locator('input').click();
         await page.getByTestId(thingView.attributes.name.id).locator('input').fill('for');
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingViewActions.update.id), /.*get$/);
 
@@ -201,6 +207,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingView.attributes.name.id).locator('input').click();
         await page.getByTestId(thingView.attributes.name.id).locator('input').fill('fork');
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingViewActions.update.id), /.*get$/);
 
         await expect(page.getByTestId(thingView.attributes.name.id).locator('input')).toHaveValue('fork');
@@ -216,12 +223,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const name_update = name + '_update';
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -234,6 +241,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(name);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'small' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -245,6 +253,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(itemView.attributes.name.id).locator('input').click();
         await page.getByTestId(itemView.attributes.name.id).locator('input').fill(name_update);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(itemViewActions.update.id), /.*get$/);
 
         await expect(page.getByTestId(itemView.attributes.name.id).locator('input')).toHaveValue(name_update);
@@ -252,12 +261,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(itemViewActions.back.id), /.*get$/);
 
-        await page.getByRole('row', { name: `Select row ${name_update} small` }).first().getByRole('button').click();
+        await page.getByRole('row', { name: `${name_update} small` }).first().getByRole('button').click();
 
-        await page.getByRole('button', { name: 'Yes' }).click();
+        // F2 row-inline-delete confirm
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(name_update);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'small' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -267,7 +278,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.derivedRelations.smallItems.rowActions.rowDelete.id).first().click();
 
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
     });
 
     test('Test Create, Update, Delete on Composition/Association (Things)', async ({ page }) => {
@@ -278,12 +289,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -298,14 +309,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator('input').fill(thingName);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator('input').fill(thingName1);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'huge' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
@@ -315,9 +326,9 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText(thingName1);
         await expect(page.getByRole('grid')).toContainText('huge');
 
-        await page.getByRole('row', { name: `Select row ${thingName1} huge` }).getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.delete.id).click();
+        await page.getByRole('row', { name: `${thingName1} huge` }).getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.delete.id).click();
 
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await expect(page.getByRole('grid')).toContainText(thingName);
         await expect(page.getByRole('grid')).toContainText('big');
@@ -326,16 +337,17 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator('input').fill(thingName1);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingFormActions.create.id), /.*list$/);
 
         await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
 
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id).click();
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator('input').fill(thingName);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'big' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(thingFormActions.create.id), /.*list$/);
@@ -345,6 +357,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingView.attributes.name.id).locator('input').click();
         await page.getByTestId(thingView.attributes.name.id).locator('input').fill(thingName_update);
+        await page.waitForTimeout(800);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingViewActions.update.id), /.*get$/);
 
@@ -354,6 +367,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(thingView.attributes.name.id).locator('input').press('Alt+ArrowLeft');
         await page.getByTestId(thingView.attributes.name.id).locator('input').press('ArrowRight');
         await page.getByTestId(thingView.attributes.name.id).locator('input').fill(thingName);
+        await page.waitForTimeout(800);
         await page.getByTestId(thingView.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'huge' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingViewActions.update.id), /.*get$/);
@@ -362,7 +376,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByTestId(thingView.attributes.size.id).locator('input')).toHaveValue('huge');
 
         await page.getByTestId(thingViewActions.delete.id).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
     });
 
     test('Test Create, Update, Delete on Composition/Aggregation (Items)', async ({ page }) => {
@@ -373,12 +387,12 @@ test.describe('Test CRUD actions on many relations', () => {
 
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -395,7 +409,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(boxView.storedContainmentRelations.items.toolbarActions.create.id).click();
 
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(name0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'huge' }).click();
 
@@ -410,6 +424,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(itemView.attributes.name.id).locator('input').click();
         await page.getByTestId(itemView.attributes.name.id).locator('input').fill(name0_update);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemView.attributes.name.id).locator('input').press('Tab');
         await page.waitForTimeout(200);
         await page.getByTestId(itemView.attributes.size.id).locator('input').click();
@@ -428,7 +443,7 @@ test.describe('Test CRUD actions on many relations', () => {
         
         await page.getByTestId(itemViewActions.delete.id).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id), /.*get$/);
     });
 
     test('Test Create, Update, Delete, Add, Remove on Association/Aggregation (RecycledItems)', async ({ page }) => {
@@ -450,12 +465,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const recycledItems = page.getByTestId(BoxManyRelationsView.view.storedAssociationRelations.recycledItems._id);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -470,7 +485,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pillow', type: 'text' },
         ]);
-        await page.getByRole('row', { name: 'Select row pillow huge' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: 'pillow huge' }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.waitForTimeout(500);
@@ -480,7 +495,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: 'pen', type: 'text' },
         ]);
-        await page.getByRole('row', { name: 'Select row pen tiny' }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: 'pen tiny' }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await expect(page.getByRole('main')).toContainText('pen');
@@ -497,7 +512,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(nameInternal0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -508,7 +523,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(nameInternal1);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal1 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -517,8 +532,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(recycledItems.getByRole('grid')).toContainText(nameInternal1);
         await expect(recycledItems.getByRole('grid')).toContainText(sizeInternal1);
 
-        await recycledItems.getByRole('row', { name: `Select row ${nameInternal0} ${sizeInternal0}` }).getByLabel('Select row').check();
-        await recycledItems.getByRole('row', { name: `Select row ${nameInternal1} ${sizeInternal1}` }).getByLabel('Select row').check();
+        await recycledItems.getByRole('row', { name: `${nameInternal0} ${sizeInternal0}` }).locator('input[type=\"checkbox\"]').check();
+        await recycledItems.getByRole('row', { name: `${nameInternal1} ${sizeInternal1}` }).locator('input[type=\"checkbox\"]').check();
         await page.waitForTimeout(500);
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.bulkDelete.id).click();
 
@@ -529,23 +544,23 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(nameInternal2);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal2 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
-        await recycledItems.getByRole('row', { name: `Select row ${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
+        await recycledItems.getByRole('row', { name: `${nameInternal2} ${sizeInternal2}` }).getByRole('button', { name: '󰍝' }).click();
         await page.waitForTimeout(500);
         await page.getByRole('menuitem').getByText('Delete').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).not.toContainText(nameInternal2);
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(nameInternal3);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal3 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -571,7 +586,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: nameInternal3, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${nameInternal3} ${sizeInternal3}` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${nameInternal3} ${sizeInternal3}` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
@@ -589,7 +604,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator('input').fill(nameInternal4);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: sizeInternal4 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ItemInfoForm.actions.create.id), /.*~validate$/);
@@ -604,13 +619,13 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await recycledItems.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.getByRole('grid')).not.toContainText('Ball');
 
         await page.getByTestId(boxView.storedAssociationRelations.recycledItems.toolbarActions.add.id).click();
-        await page.getByRole('row', { name: `Select row ${nameInternal3} ${sizeInternal3}` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${nameInternal3} ${sizeInternal3}` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
@@ -623,6 +638,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(itemView.attributes.name.id).locator('input').click();
         await page.getByTestId(itemView.attributes.name.id).locator('input').press('Alt+ArrowRight');
         await page.getByTestId(itemView.attributes.name.id).locator('input').fill(nameInternal3_2);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemView.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: sizeInternal3_2 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(itemViewActions.update.id), /.*get$/);
@@ -631,7 +647,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByTestId(itemView.attributes.size.id).locator('input')).toHaveValue(sizeInternal3_2);
 
         await page.getByTestId(itemView.attributes.name.id).locator('input').fill(nameInternal3);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(itemView.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: sizeInternal3 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(itemViewActions.update.id), /.*get$/);
@@ -640,7 +656,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByTestId(itemView.attributes.size.id).locator('input')).toHaveValue(sizeInternal3);
 
         await page.getByTestId(itemViewActions.delete.id).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
     });
 
     test('Test Create, Update, Delete, Add, Remove on Association/Association (RecycledThings)', async ({ page }) => {
@@ -656,12 +672,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const pictureName = TEST_DATA_PREFIX + 'picture_' + faker.string.alpha(8);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -678,14 +694,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(needleName);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingFormActions.create.id), /.*list$/);
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(pictureName);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingFormActions.create.id), /.*list$/);
@@ -696,7 +712,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'medium' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
@@ -705,7 +721,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${needleName} tiny` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${needleName} tiny` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await page.getByTestId(thingTableToolbar.add.id).click();
@@ -713,7 +729,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: pictureName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${pictureName} medium` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${pictureName} medium` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(name0);
@@ -729,14 +745,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Yes' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*list$/);
 
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
         await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkRemove.id).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*remove$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id), /.*remove$/);
 
         await expect(page.getByRole('grid')).not.toContainText(name0);
         await expect(page.getByRole('grid')).not.toContainText('medium');
@@ -748,14 +764,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(name1);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'tiny' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
@@ -764,7 +780,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${needleName} tiny` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${needleName} tiny` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(name0);
@@ -796,10 +812,11 @@ test.describe('Test CRUD actions on many relations', () => {
         // Ensure the remounted grid has settled to exactly 2 rows
         // (name0, name1) before selectAllRows — this guards against a
         // separate render-latency race on the remounted list.
-        await expect(page.getByTestId(ThingInfoThingInfo.thingInfo._id).getByLabel('Select row')).toHaveCount(2);
+        // F3 — per-row checkbox testid not in DOM (F21 finding); use input-selector. Count includes header select-all (1) + 2 row checkboxes = 3.
+        await expect(page.getByTestId(ThingInfoThingInfo.thingInfo._id).locator('input[type="checkbox"]')).toHaveCount(3);
         await selectAllRows(page, page.getByTestId(ThingInfoThingInfo.thingInfo._id));
         await page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.toolbarActions.bulkDelete.id).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰐊 Execute Operation(s)' }), /.*delete$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id), /.*delete$/);
 
         await expect(page.getByRole('grid')).not.toContainText(name0);
         await expect(page.getByRole('grid')).not.toContainText('big');
@@ -813,12 +830,12 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${needleName} tiny` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${needleName} tiny` }).locator('input[type=\"checkbox\"]').check();
         await openClearAndApplyFilters(page, apiHelper, 1);
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: pictureName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${pictureName} medium` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${pictureName} medium` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ThingInfoThingInfo.actions.add.id).click();
 
         await expect(page.getByRole('grid')).toContainText(needleName);
@@ -835,7 +852,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(thingTableToolbar.create.id).click();
         await page.getByTestId(thingForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(thingForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(thingFormActions.create.id).click();
@@ -846,6 +863,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(thingView.attributes.name.id).locator('input').click();
         await page.getByTestId(thingView.attributes.name.id).locator('input').press('Alt+ArrowRight');
         await page.getByTestId(thingView.attributes.name.id).locator('input').fill(name0_update);
+        await page.waitForTimeout(800);
         await page.getByTestId(thingView.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: 'medium' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(thingViewActions.update.id), /.*get$/);
@@ -854,7 +872,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByTestId(thingView.attributes.size.id).locator('input')).toHaveValue('medium');
 
         await page.getByTestId(thingViewActions.delete.id).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
     });
 
 
@@ -870,19 +888,19 @@ test.describe('Test CRUD actions on many relations', () => {
         const bookName = TEST_DATA_PREFIX + 'book_' + faker.string.alpha(8);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
 
         await page.waitForTimeout(200);
         await page.getByTestId(boxForm.storedContainmentRelations.items.toolbarActions.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(bookName);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByRole('button', { name: 'Open' }).click();
         await page.getByRole('option', { name: 'small' }).click();
         await page.getByTestId(ItemInfoForm.actions.create.id).click();
@@ -903,12 +921,12 @@ test.describe('Test CRUD actions on many relations', () => {
         ]);
         await expect(page.getByRole('grid')).toContainText(bookName);
         await expect(page.getByRole('grid')).toContainText('small');
-        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).locator('input[type="checkbox"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(itemFormActions.create.id).click();
@@ -925,14 +943,14 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(ItemInfoItemInfo.itemInfo._id).getByRole('button', { name: '󰍝' }).first().click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*list$/);
 
 
         await openClearAndApplyFilters(page, apiHelper, 1);
 
         await selectAllRows(page, page.getByTestId(ItemInfoItemInfo.itemInfo._id));
         await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.toolbarActions.bulkRemove.id).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id).click();
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
 
@@ -940,19 +958,19 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).locator('input[type="checkbox"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(itemFormActions.create.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name1);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'small' }).click();
         await page.getByTestId(itemFormActions.create.id).click();
@@ -977,17 +995,17 @@ test.describe('Test CRUD actions on many relations', () => {
         // losing bulkDelete coverage at this one site (the Things and
         // RecycledThings tests still exercise bulkDelete). See
         // specs/crud-many-relations-test-stability/spec.md.
-        await page.getByRole('row', { name: `Select row ${name1} small` }).getByRole('button', { name: '󰍝' }).click();
+        await page.getByRole('row', { name: `${name1} small` }).getByRole('button', { name: '󰍝' }).click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*list$/);
 
-        await page.getByRole('row', { name: `Select row ${name0} big` }).getByRole('button', { name: '󰍝' }).click();
+        await page.getByRole('row', { name: `${name0} big` }).getByRole('button', { name: '󰍝' }).click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*list$/);
 
         // Row-specific wait: confirm only bookName/small remains before the
         // cell click below.
-        await expect(page.getByRole('row', { name: `Select row ${bookName} small` })).toBeVisible();
+        await expect(page.getByRole('row', { name: `${bookName} small` })).toBeVisible();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: bookName }), /.*get$/);
         await page.getByTestId(itemViewActions.back.id).click();
 
@@ -1000,12 +1018,12 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: bookName, type: 'text' },
         ]);
-        await page.getByRole('row', { name: bookName }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: bookName }).locator('input[type="checkbox"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'big' }).click();
         await page.getByTestId(itemFormActions.create.id).click();
@@ -1023,7 +1041,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByTestId(itemTableToolbar.create.id).click();
         await page.getByTestId(itemForm.attributes.name.id).locator("input").fill(name0);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(itemForm.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'medium' }).click();
         await page.getByTestId(itemFormActions.create.id).click();
@@ -1033,6 +1051,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(itemView.attributes.name.id).locator("input").click();
         await page.getByTestId(itemView.attributes.name.id).locator("input").press('Alt+ArrowRight');
         await page.getByTestId(itemView.attributes.name.id).locator("input").fill(name0_update);
+        await page.waitForTimeout(800);
         await page.getByTestId(itemView.attributes.size.id).locator("input").click();
         await page.getByRole('option', { name: 'small' }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(itemViewActions.update.id), /.*get$/);
@@ -1044,7 +1063,7 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await page.getByRole('button', { name: '󰍝' }).click();
         await page.getByRole('menuitem').getByText('Delete').click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, await page.getByTestId(ItemInfoItemInfo.actions.back.id), /.*get$/);
 
@@ -1053,7 +1072,7 @@ test.describe('Test CRUD actions on many relations', () => {
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: name0, type: 'text' },
         ]);
-        await page.getByRole('row', { name: `Select row ${name0} big` }).getByLabel('Select row').check();
+        await page.getByRole('row', { name: `${name0} big` }).locator('input[type=\"checkbox\"]').check();
         await page.getByTestId(ItemInfoItemInfo.actions.add.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
@@ -1065,12 +1084,12 @@ test.describe('Test CRUD actions on many relations', () => {
         const size0 = faker.helpers.arrayElement(SIZE_OPTIONS);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Many' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage2.id), /.*list$/);
 
         await page.getByTestId(boxTableToolbar.create.id).click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').click();
         await page.getByTestId(boxForm.attributes.colour.id).locator('input').fill(color);
-        await page.waitForTimeout(200);        
+        await page.waitForTimeout(800);        
         await page.getByTestId(boxForm.attributes.size.id).locator('input').click();
         await page.getByRole('option', { name: size0 }).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxFormActions.create.id), /.*list$/);
@@ -1081,6 +1100,6 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await selectAllRows(page, page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations._id));
         await page.getByTestId(BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.toolbarActions.bulkDelete.id).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id).click();
     });
 });

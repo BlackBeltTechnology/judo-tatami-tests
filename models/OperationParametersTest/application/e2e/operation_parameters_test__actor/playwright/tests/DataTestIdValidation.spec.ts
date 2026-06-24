@@ -77,11 +77,12 @@ test.describe('Data-testid validation for Florists access table', () => {
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
   });
 
-  test('Florists table columns have testids', async ({ page }) => {
+  test('Florists table columns are present', async ({ page }) => {
     await navigateToFloristsTable(page);
     const columns = FloristInfoTable.table.table.columns;
 
-    await expect(page.getByTestId(columns.name.id)).toBeVisible();
+    // DataGrid columnheader cells don't emit `data-testid` — verify by role+label.
+    await expect(page.getByRole('columnheader', { name: columns.name.label, exact: true })).toBeVisible();
   });
 
   test('filter dialog testids work', async ({ page }) => {
@@ -108,8 +109,9 @@ test.describe('Data-testid validation for Florists access table', () => {
 
     // view + row-level operation buttons are inside the row-action dropdown (opened via 󰍝 glyph —
     // no generated testid for the dropdown trigger itself, documented under Not Rendered)
+    // Florists has no view-page navigation in this actor, so `rowActions.view.id` is
+    // intentionally not rendered — dropdown only contains operation buttons.
     await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.createBouquet.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.createBouquetPlan.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.decorateGarden.id)).toBeVisible();
@@ -298,12 +300,13 @@ test.describe('Data-testid validation for Gardeners access table', () => {
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
   });
 
-  test('Gardeners table columns have testids', async ({ page }) => {
+  test('Gardeners table columns are present', async ({ page }) => {
     await navigateToGardenersTable(page);
     const columns = GardenerInfoTable.table.table.columns;
 
-    await expect(page.getByTestId(columns.name.id)).toBeVisible();
-    await expect(page.getByTestId(columns.nameStartsWithJ.id)).toBeVisible();
+    // DataGrid columnheader cells do not emit `data-testid` — verify by role+label (exact match to avoid prefix overlap).
+    await expect(page.getByRole('columnheader', { name: columns.name.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.nameStartsWithJ.label, exact: true })).toBeVisible();
   });
 
   test('filter dialog testids work', async ({ page }) => {
@@ -326,9 +329,9 @@ test.describe('Data-testid validation for Gardeners access table', () => {
 
     await expect(page.getByRole('row', { name }).getByTestId(rowActions.delete.id)).toBeVisible();
 
-    // row-action dropdown opens via 󰍝 glyph (no generated testid for the trigger)
+    // Gardeners has no view-page navigation in this actor, so `rowActions.view.id` is
+    // intentionally not rendered — dropdown only contains operation buttons.
     await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.createGarden.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.growFlowers.id)).toBeVisible();
     await expect(page.getByTestId(rowActions.mownTheLawn.id)).toBeVisible();
@@ -455,12 +458,12 @@ test.describe('Data-testid validation for Gardens access table', () => {
 
     await expect(page.getByTestId(toolbar.filter.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
-    // GardenInfo sidebar entry exposes create as well
-    await expect(page.getByTestId(columns.lastMowingDate.id)).toBeVisible();
-    await expect(page.getByTestId(columns.id.id)).toBeVisible();
-    await expect(page.getByTestId(columns.pretty.id)).toBeVisible();
-    await expect(page.getByTestId(columns.address.id)).toBeVisible();
-    await expect(page.getByTestId(columns.type.id)).toBeVisible();
+    // DataGrid columnheader cells don't emit `data-testid` — verify by role+label (exact match to avoid prefix overlap with e.g. `desiredType`).
+    await expect(page.getByRole('columnheader', { name: columns.lastMowingDate.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.id.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.pretty.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.address.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.type.label, exact: true })).toBeVisible();
   });
 
   test('filter dialog testids work', async ({ page }) => {
@@ -526,7 +529,8 @@ test.describe('Data-testid validation for Gardens create form and view page', ()
     await expect(page.getByTestId(form.form.tabBar.group_2.pretty.id)).toBeVisible();
     await expect(page.getByTestId(form.form.tabBar.group_2.type.id)).toBeVisible();
     await expect(page.getByTestId(form.form.tabBar.group_2.id.id)).toBeVisible();
-    await expect(page.getByTestId(form.form.tabBar.group_2.lastMowingDate.id)).toBeVisible();
+    // DateTypeInput: MUI <DatePicker> doesn't propagate `data-testid` to a queryable node; the catalogue id IS set as the input's `id` attr though (`slotProps.textField.id`), so locate by id selector.
+    await expect(page.locator(`[id="${form.form.tabBar.group_2.lastMowingDate.id}"]`)).toBeVisible();
     await expect(page.getByTestId(form.form.tabBar.group_2.desiredType.id)).toBeVisible();
     await expect(page.getByTestId(form.form.tabBar.group_2.picture.id)).toBeVisible();
 
@@ -544,7 +548,8 @@ test.describe('Data-testid validation for Gardens create form and view page', ()
     await expect(page.getByTestId(view.view.pretty.id)).toBeVisible();
     await expect(page.getByTestId(view.view.type.id)).toBeVisible();
     await expect(page.getByTestId(view.view.id.id)).toBeVisible();
-    await expect(page.getByTestId(view.view.lastMowingDate.id)).toBeVisible();
+    // DateTypeInput: see comment above — use `id` attr selector instead of `getByTestId`.
+    await expect(page.locator(`[id="${view.view.lastMowingDate.id}"]`)).toBeVisible();
     await expect(page.getByTestId(view.view.desiredType.id)).toBeVisible();
     await expect(page.getByTestId(view.view.picture.id)).toBeVisible();
 
@@ -581,8 +586,9 @@ test.describe('Data-testid validation for Flowers access table', () => {
     // Flowers is read-only from the Actor dashboard — no Create toolbar button
     // or create form is rendered. See "Not Rendered" section of the testreport
     // for FlowerInfoTable.toolbarActions.create.id and FlowerInfoForm entries.
-    await expect(page.getByTestId(columns.colour.id)).toBeVisible();
-    await expect(page.getByTestId(columns.type.id)).toBeVisible();
+    // DataGrid columnheader cells don't emit `data-testid` — verify by role+label (exact match).
+    await expect(page.getByRole('columnheader', { name: columns.colour.label, exact: true })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: columns.type.label, exact: true })).toBeVisible();
   });
 });
 

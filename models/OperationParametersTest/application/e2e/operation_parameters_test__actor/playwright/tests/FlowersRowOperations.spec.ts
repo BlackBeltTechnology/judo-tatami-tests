@@ -8,6 +8,7 @@ import {
     GardenInfoView,
     FlowerInputFlowerInput_Form,
     FlowerInfoTable,
+    Sidebar,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', () => {
@@ -36,8 +37,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
 
     const prepareTest = async (page: Page): Promise<void> => {
         await apiHelper.gotoWithWait(page);
-        // Sidebar nav item 'Gardens' has no catalogue entry (F1 finding).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         await createGarden(apiHelper, page, gardenId, gardenName, flowers);
     }
 
@@ -79,6 +79,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         // Menu item from redFlowers rowActions.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GardenInfoView.view.rELATIONS.redFlowers.rowActions.changeColor.id), /.*template$/);
         await page.getByTestId(FlowerInputFlowerInput_Form.flowerInput_Form.colour.id).locator('input').fill(green);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(FlowerInputFlowerInput_Form.actions.gardenInfoViewRELATIONSRedFlowersChangeColorOperationFormCallButton.id), /.*get$/);
 
         firstRowOfFlowersTable = tableHelper.getRow(flowersTable, 1);
@@ -100,8 +101,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
             { attributeName: 'colour', startOption: like, option: like, value: flower3.colour, type: 'text'},
         ]);
 
-        // DataGrid row checkbox — no catalogue entry (F3 finding).
-        await page.getByRole('checkbox', { name: 'Select row' }).nth(0).check();
+        await page.locator(`[data-testid^="${FlowerInfoTable.table.table.selectActions.selectRow.idPrefix}"]`).first().check();
         // ChangeType selector submit, invoked from flowers row context.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(FlowerInfoTable.actions.gardenInfoViewRELATIONSFlowersChangeTypeCallOperation.id), /.*GardenInfo\/~get$/);
         await page.waitForTimeout(200);
@@ -110,8 +110,7 @@ test.describe('Testing that an operation is used twice as a row operation on a v
         // bulk Change-Type completes (no toolbar Refresh button is rendered for derived
         // relation tables). Force a parent ~get re-fetch by navigating away and back —
         // this rebuilds the GardenInfoView and its embedded relation tables.
-        // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         // DataGrid row click by content (mui-menu-option exempt).
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
 

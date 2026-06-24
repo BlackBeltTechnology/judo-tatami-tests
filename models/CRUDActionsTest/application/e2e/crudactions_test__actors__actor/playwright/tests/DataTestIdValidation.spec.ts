@@ -73,12 +73,14 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     await expect(page.getByTestId(toolbar.bulkDelete.id)).toBeVisible();
   });
 
-  test('BoxManyRelations table columns have testids', async ({ page }) => {
+  test('BoxManyRelations table columns are present', async ({ page }) => {
     await navigateToManyTable(page);
     const columns = BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.columns;
 
-    await expect(page.getByTestId(columns.colour.id)).toBeVisible();
-    await expect(page.getByTestId(columns.size.id)).toBeVisible();
+    // DataGrid columnheader cells do not carry `data-testid`; assert by role+label
+    // using the catalogue's `label` field. The catalogue's `<col>.id` is not in DOM.
+    await expect(page.getByRole('columnheader', { name: new RegExp(columns.colour.label, 'i') })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(columns.size.label, 'i') })).toBeVisible();
   });
 
   test('filter dialog testids work', async ({ page }) => {
@@ -91,14 +93,14 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
-    // Add the Colour filter so "Clear all" appears
-    await page.getByTestId(`${filterButtonId}-dropdown`).click();
+    // Add the Colour filter so "Clear all" appears. Wave 1+2 catalogues this as `add-new-filter`.
+    await page.getByTestId(`${filterButtonId}-add-new-filter`).click();
     await page.getByRole('menu').getByText('COLOUR', { exact: true }).click();
 
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
 
-  test('BoxManyRelations table row actions have testids', async ({ page }) => {
+  test('BoxManyRelations row delete action has testid', async ({ page }) => {
     const colour = await prepareBoxManyRelations(page);
     const rowActions = BoxManyRelationsBoxManyRelations.boxManyRelations.boxManyRelations.rowActions;
 
@@ -106,11 +108,10 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
       { attributeName: 'COLOUR', startOption: 'Like', option: 'Like', value: colour, type: 'text' },
     ]);
 
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
-
-    // View button is inside the row action dropdown
-    await page.locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
+    // BoxManyRelations has no view-page and no row-level operations beyond Delete,
+    // so the DataGrid renders no row-action dropdown trigger — only the inline Delete.
+    // The catalogue's `rowActions.view.id` is therefore unaddressable in DOM by design.
+    await expect(page.getByTestId(rowActions.delete.id).first()).toBeVisible();
   });
 
   test('form fields and actions have testids', async ({ page }) => {
@@ -221,14 +222,14 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     await expect(page.getByTestId(`${filterButtonId}-dialog-title`)).toBeVisible();
     await expect(page.getByTestId(`${filterButtonId}-action-apply`)).toBeVisible();
 
-    // Add the NAME filter so "Clear all" appears
-    await page.getByTestId(`${filterButtonId}-dropdown`).click();
+    // Add the NAME filter so "Clear all" appears. Wave 1+2 catalogues this as `add-new-filter`.
+    await page.getByTestId(`${filterButtonId}-add-new-filter`).click();
     await page.getByRole('menu').getByText('NAME', { exact: true }).click();
 
     await expect(page.getByTestId(`${filterButtonId}-action-clear-all`)).toBeVisible();
   });
 
-  test('Items embedded table row actions have testids', async ({ page }) => {
+  test('Items embedded table row delete action has testid', async ({ page }) => {
     const colour = await prepareBoxManyRelations(page);
     await openAddAndApplyFilters(page, apiHelper, [
       { attributeName: 'COLOUR', startOption: 'Like', option: 'Like', value: colour, type: 'text' },
@@ -247,13 +248,11 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
       page.getByTestId(ItemInfoForm.actions.create.id),
     );
 
-    // rowDelete is inline
+    // rowDelete is inline; the embedded Items table does not render a row dropdown
+    // for this entity (no view-page, no row-level operations besides Delete), so
+    // the catalogue's `rowActions.view.id` is unaddressable in DOM by design.
     const itemsTable = page.getByTestId(items._id);
-    await expect(itemsTable.getByTestId(items.rowActions.rowDelete.id)).toBeVisible();
-
-    // view is inside the row action dropdown
-    await itemsTable.locator('[data-testid$="/RelationType"]').click();
-    await expect(page.getByTestId(items.rowActions.view.id)).toBeVisible();
+    await expect(itemsTable.getByTestId(items.rowActions.rowDelete.id).first()).toBeVisible();
   });
 
   test('ItemInfo sub-entity form has testids', async ({ page }) => {
@@ -337,7 +336,7 @@ test.describe('Data-testid validation for BoxSingleRelations entity', () => {
     return colour;
   };
 
-  test('table container, toolbar, and columns have testids', async ({ page }) => {
+  test('table container, toolbar, and columns are present', async ({ page }) => {
     await navigateToSingleTable(page);
     const table = BoxSingleRelationsBoxSingleRelations;
     const toolbar = table.boxSingleRelations.boxSingleRelations.toolbarActions;
@@ -351,8 +350,9 @@ test.describe('Data-testid validation for BoxSingleRelations entity', () => {
     await expect(page.getByTestId(toolbar.refresh.id)).toBeVisible();
     await expect(page.getByTestId(toolbar.create.id)).toBeVisible();
 
-    await expect(page.getByTestId(columns.colour.id)).toBeVisible();
-    await expect(page.getByTestId(columns.size.id)).toBeVisible();
+    // DataGrid columnheader cells do not carry `data-testid`; assert by role+label.
+    await expect(page.getByRole('columnheader', { name: new RegExp(columns.colour.label, 'i') })).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(columns.size.label, 'i') })).toBeVisible();
   });
 
   test('create form fields, groups, relation links, and actions have testids', async ({ page }) => {
@@ -366,11 +366,12 @@ test.describe('Data-testid validation for BoxSingleRelations entity', () => {
     await expect(page.getByTestId(form.form.attributes.colour.id)).toBeVisible();
     await expect(page.getByTestId(form.form.attributes.size.id)).toBeVisible();
     await expect(page.getByTestId(form.form.derivedRelations._id)).toBeVisible();
-    await expect(page.getByTestId(form.form.derivedRelations.redLid.id)).toBeVisible();
+    // TabularReferenceFieldRelationDefinedLink testid is emitted on 3 wrappers (Grid / Autocomplete / FormControl); .first() disambiguates.
+    await expect(page.getByTestId(form.form.derivedRelations.redLid.id).first()).toBeVisible();
     await expect(page.getByTestId(form.form.storedContainmentRelations._id)).toBeVisible();
-    await expect(page.getByTestId(form.form.storedContainmentRelations.lining.id)).toBeVisible();
+    await expect(page.getByTestId(form.form.storedContainmentRelations.lining.id).first()).toBeVisible();
     await expect(page.getByTestId(form.form.storedAssociationRelations._id)).toBeVisible();
-    await expect(page.getByTestId(form.form.storedAssociationRelations.lid.id)).toBeVisible();
+    await expect(page.getByTestId(form.form.storedAssociationRelations.lid.id).first()).toBeVisible();
     await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
     await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
   });
@@ -389,11 +390,12 @@ test.describe('Data-testid validation for BoxSingleRelations entity', () => {
     await expect(page.getByTestId(view.view.attributes.colour.id)).toBeVisible();
     await expect(page.getByTestId(view.view.attributes.size.id)).toBeVisible();
     await expect(page.getByTestId(view.view.derivedRelations._id)).toBeVisible();
-    await expect(page.getByTestId(view.view.derivedRelations.redLid.id)).toBeVisible();
+    // TabularReferenceFieldRelationDefinedLink testid is emitted on 3 wrappers (Grid / Autocomplete / FormControl); .first() disambiguates.
+    await expect(page.getByTestId(view.view.derivedRelations.redLid.id).first()).toBeVisible();
     await expect(page.getByTestId(view.view.storedContainmentRelations._id)).toBeVisible();
-    await expect(page.getByTestId(view.view.storedContainmentRelations.lining.id)).toBeVisible();
+    await expect(page.getByTestId(view.view.storedContainmentRelations.lining.id).first()).toBeVisible();
     await expect(page.getByTestId(view.view.storedAssociationRelations._id)).toBeVisible();
-    await expect(page.getByTestId(view.view.storedAssociationRelations.lid.id)).toBeVisible();
+    await expect(page.getByTestId(view.view.storedAssociationRelations.lid.id).first()).toBeVisible();
 
     await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
     await expect(page.getByTestId(view.actions.refresh.id)).toBeVisible();

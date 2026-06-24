@@ -3,14 +3,14 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl } from '@faker-js/faker';
 import { assertRows, fillPrimitiveField, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import {
-    GardenerInfoTable,
+import {GardenerInfoTable,
     GardenerInfoForm,
     GardenPlanForm,
     GardenInfoTable,
     LawnTable,
     LawnInfoView,
     BouquetView,
+    Sidebar,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test Gardeners row operations', () => {
@@ -29,13 +29,13 @@ test.describe('Test Gardeners row operations', () => {
     const prepareTest = async (page: Page, gardnerName: string, gardenName : string): Promise<void> => {
 
         await apiHelper.gotoWithWait(page);
-        // Sidebar nav item 'Gardeners' has no catalogue entry (F1).
-        await page.getByRole('button', { name: 'Gardeners' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage.id).click();
 
         // Create Gardener.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableToolbar.create.id), /.*template$/);
         await page.getByTestId(gardenerForm.name.id).locator('input').click();
         await page.getByTestId(gardenerForm.name.id).locator('input').fill(gardnerName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerFormActions.create.id), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -54,10 +54,10 @@ test.describe('Test Gardeners row operations', () => {
 
     const createGarden = async (page: Page, gardenName: string): Promise<void> => {
 
-        // F4: catalogue tab suffix mismatch — keep label-based.
-        await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+        await page.getByTestId(gardenPlanAttrs.tab).click();
         await page.getByTestId(gardenPlanAttrs.address.id).locator('input').click();
         await page.getByTestId(gardenPlanAttrs.address.id).locator('input').fill(gardenName);
+        await page.waitForTimeout(800);
         // MUI v8 DatePicker: getByPlaceholder('MM/DD/YYYY') no longer works (the field is a
         // role="group" wrapping per-segment <span role="spinbutton"> editors). Use the helper that
         // already handles this in helpers/utils.ts (same fix as ActionGroupTest).
@@ -83,7 +83,7 @@ test.describe('Test Gardeners row operations', () => {
         await prepareTest(page, gardnerName, gardenName);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
@@ -114,7 +114,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LawnTable.actions.gardenerInfoTableMownTheLawnCallOperation.id), /.*list$/);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
@@ -152,7 +152,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GardenInfoTable.actions.gardenerInfoTableGrowFlowersCallOperation.id), /.*list$/);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);
@@ -192,7 +192,7 @@ test.describe('Test Gardeners row operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*list$/);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
         ]);

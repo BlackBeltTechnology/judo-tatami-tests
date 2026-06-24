@@ -12,6 +12,8 @@ import {
     TransferObjectBTransferObject_View,
     TransferObjectDTransferObject_Form,
     TransferObjectDTransferObject_View,
+    Sidebar,
+    PlatformTestIds,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 // Catalogue path aliases (lexical disambiguation per design D2).
@@ -37,18 +39,20 @@ test.describe('Test the single association table component', () => {
     const prepareOwner = async (page: Page, transferAName: string, transferB1Name: string, transferB2Name: string) => {
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
         await page.getByTestId(TB_T.toolbarActions.create.id).click();
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await page.waitForTimeout(800);
         await page.getByTestId(TB_F_ACTIONS.create.id).click();
 
         await page.getByTestId(TB_T.toolbarActions.create.id).click();
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB2Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
         await page.getByTestId(ISA_T.toolbarActions.create.id).click();
 
         await page.getByRole('button', { name: '󰌷' }).first().click();
@@ -71,6 +75,7 @@ test.describe('Test the single association table component', () => {
         await page.waitForTimeout(200);
         await page.getByTestId(ISA_F.name.id).locator('input').click();
         await page.getByTestId(ISA_F.name.id).locator('input').fill(transferAName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ISA_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -105,6 +110,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󱪝' }).first().click();
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*get$/); 
 
         await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB3Name);
@@ -112,7 +118,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toBeEmpty();
@@ -147,13 +153,14 @@ test.describe('Test the single association table component', () => {
         await expect(page.getByTestId(TB_V.field.id).locator('input')).toHaveValue(transferB1Name);
         await page.getByTestId(TB_V_ACTIONS.back.id).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
         await page.getByTestId(TB_T.toolbarActions.create.id).click();
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*get$/);
 
@@ -176,13 +183,14 @@ test.describe('Test the single association table component', () => {
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
         await page.getByTestId(TB_T.toolbarActions.create.id).click();
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
         await page.getByTestId(ISA_T.toolbarActions.create.id).click();
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
@@ -221,7 +229,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(2).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
 
 
         await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
@@ -239,6 +247,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󱪝' }).click();
         await page.getByTestId(TD_F.field.id).locator('input').fill(transferD1Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TD_F_ACTIONS.create.id), /.*get$/); 
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
@@ -252,7 +261,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(3).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
@@ -269,6 +278,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󱪝' }).click();
         await page.getByTestId(TD_F.field.id).locator('input').fill(transferD1Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TD_F_ACTIONS.create.id), /.*get$/); 
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
@@ -282,7 +292,7 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(4).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
@@ -302,6 +312,7 @@ test.describe('Test the single association table component', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T.toolbarActions.create.id), /.*template$/);
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*~get$/);
 
         await page.waitForTimeout(200);

@@ -3,8 +3,7 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
 import { fillPrimitiveField, openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import {
-    GardenerInfoTable,
+import {GardenerInfoTable,
     GardenerInfoForm,
     GardenerInfoView,
     GardenPlanForm,
@@ -12,6 +11,7 @@ import {
     LawnTable,
     LawnInfoView,
     BouquetView,
+    Sidebar,
 } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test Gardeners operations', () => {
@@ -29,13 +29,13 @@ test.describe('Test Gardeners operations', () => {
     const prepareTest = async (page: Page, gardnerName: string, gardenName: string): Promise<void> => {
 
         await apiHelper.gotoWithWait(page);
-        // Sidebar nav item 'Gardeners' has no catalogue entry (F1 finding).
-        await page.getByRole('button', { name: 'Gardeners' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage.id).click();
 
         // Create Gardener.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableToolbar.create.id), /.*template$/);
         await page.getByTestId(gardenerForm.name.id).locator('input').click();
         await page.getByTestId(gardenerForm.name.id).locator('input').fill(gardnerName);
+        await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerFormActions.create.id), /.*list$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -47,12 +47,10 @@ test.describe('Test Gardeners operations', () => {
         // Invoke CreateGarden from GardenerInfoView.
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerView.createGarden.id), /.*template$/);
 
-        // Switch to ATTRIBUTES tab of the GardenPlan input form.
-        // F4 finding: catalogue says testid suffix is `GroupVisualElement-tab` but DOM emits `GroupTab-tab`.
-        // confirmed-bug, no spec change — keep label-based.
-        await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
+        await page.getByTestId(gardenPlanAttrs.tab).click();
         await page.getByTestId(gardenPlanAttrs.address.id).locator('input').click();
         await page.getByTestId(gardenPlanAttrs.address.id).locator('input').fill(gardenName);
+        await page.waitForTimeout(800);
         // MUI v8 DatePicker: getByPlaceholder('MM/DD/YYYY') no longer works (the field is a
         // role="group" wrapping per-segment <span role="spinbutton"> editors). Use the helper that
         // already handles this in helpers/utils.ts (same fix as ActionGroupTest).
@@ -76,7 +74,7 @@ test.describe('Test Gardeners operations', () => {
         await prepareTest(page, gardnerName, gardenName);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
         { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
@@ -105,7 +103,7 @@ test.describe('Test Gardeners operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(LawnTable.actions.gardenerInfoViewMownTheLawnCallOperation.id), /.*get$/);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
@@ -139,7 +137,7 @@ test.describe('Test Gardeners operations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(GardenInfoTable.actions.gardenerInfoViewGrowFlowersCallOperation.id), /.*get$/);
 
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
         ]);
@@ -183,7 +181,7 @@ test.describe('Test Gardeners operations', () => {
         // 'element is not stable' flake. Wait for network quiescence + a short paint settle
         // before opening the filter, matching the pattern already used at line ~152 below.
         // Sidebar 'Gardens' (F1).
-        await page.getByRole('button', { name: 'Gardens' }).click();
+        await page.getByTestId(Sidebar.navItems.accessTablePage3.id).click();
         await page.waitForLoadState('networkidle');
         await page.waitForTimeout(300);
         await openAddAndApplyFilters(page, apiHelper, [
