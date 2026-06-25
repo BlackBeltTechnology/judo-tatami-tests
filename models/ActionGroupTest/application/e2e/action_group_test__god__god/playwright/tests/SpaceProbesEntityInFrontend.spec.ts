@@ -36,8 +36,10 @@ test.describe('Test the space probe entity on Frontend', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_T.toolbarActions.create.id), /.*template$/);
           await page.getByTestId(SP_F.attributes.name.id).locator('input').click();
           await page.getByTestId(SP_F.attributes.name.id).locator('input').fill(probeName);
+          await page.waitForTimeout(800); // F16
           await page.getByTestId(SP_F.attributes.mass.id).locator('input').click();
           await page.getByTestId(SP_F.attributes.mass.id).locator('input').fill('123');
+          await page.waitForTimeout(800); // F16
           // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1998');
 
@@ -45,6 +47,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           const _spStarName = page.getByTestId(StarForm.form.name.id).locator('input');
           await _spStarName.click();
           await _spStarName.fill(starName);
+          await page.waitForTimeout(800); // F16
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
           await page.waitForTimeout(300); 
@@ -83,8 +86,10 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByTestId(SP_V.attributes.name.id).locator('input').click();
           await page.getByTestId(SP_V.attributes.name.id).locator('input').fill(probeNameUpdated);
+          await page.waitForTimeout(800); // F16
           await page.getByTestId(SP_V.attributes.mass.id).locator('input').click();
           await page.getByTestId(SP_V.attributes.mass.id).locator('input').fill('1235');
+          await page.waitForTimeout(800); // F16
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1999');
           await page.getByTestId(SP_V_ACTIONS.update.id).click();
 
@@ -96,6 +101,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           const _editStarName = page.getByTestId(StarView.view.name.id).locator('input');
           await _editStarName.click();
           await _editStarName.fill(starNameUpdated);
+          await page.waitForTimeout(800); // F16
           await page.getByRole('button', { name: '󰆓 Update' }).click();
           await page.getByRole('button', { name: '󰁍 Back' }).click();
 
@@ -105,7 +111,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           // MUI v8: row toolbar exposes both a delete and a view button under the same row;
           // disambiguate by testid suffix.
           await page.getByRole('row', { name: 'Select row' }).getByTestId(/TabularReferenceTableRowDeleteButton$/).click();
-          await page.getByRole('button', { name: 'Yes' }).click();
+          await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_V_ACTIONS.update.id), /.*~get$/);
 
@@ -117,6 +123,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           const _newStarName = page.getByTestId(StarForm.form.name.id).locator('input');
           await _newStarName.click();
           await _newStarName.fill(starName01);
+          await page.waitForTimeout(800); // F16
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(StarForm.actions.create.id), /.*create$/);
 
           await expect(tableHelper.getRows(page)).toHaveCount(1);
@@ -153,7 +160,7 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           await page.getByRole('button', { name: '󰍝' }).click();
           await page.getByTestId(StarTable.table.table.rowActions.delete.id).click();
-          await page.getByRole('button', { name: 'Yes' }).click();
+          await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starName01);

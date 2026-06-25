@@ -22,7 +22,7 @@ const STARS = ViewGalaxyView.view.group.group.stars;
 // Tracked as an upstream follow-up against judo-ui-e2e-template; see openspec
 // change fix-actiongroup-residual-locator-drift.
 const selectAtLeastOneRow = async (page: Page): Promise<void> => {
-    await page.getByLabel('Select row', { exact: true }).first().check();
+    await page.getByLabel('Select row', { exact: true }).first().check(); // F3
 };
 
 test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
@@ -37,12 +37,15 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         const _gName = page.getByTestId(ViewGalaxyForm.form.name.id).locator('input');
         await _gName.click();
         await _gName.fill(galaxyName);
+        await page.waitForTimeout(800); // F16
         const _gCons = page.getByTestId(ViewGalaxyForm.form.constellation.id).locator('input');
         await _gCons.click();
         await _gCons.fill(galaxyName + '-Cons');
+        await page.waitForTimeout(800); // F16
         const _gMag = page.getByTestId(ViewGalaxyForm.form.magnitude.id).locator('input');
         await _gMag.click();
         await _gMag.fill('3.2');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWait(page, page.getByTestId(ViewGalaxyForm.actions.create.id));
     };
 
@@ -61,17 +64,20 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
 
@@ -90,6 +96,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await page.getByRole('textbox', { name: 'name' }).click();
         await page.getByRole('textbox', { name: 'name' }).fill('A1');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
 
 
@@ -113,7 +120,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
         await page.getByRole('row', { name: 'Select row A1' }).getByTestId(STARS.rowActions.rowDelete.id).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
         await assertRows(tableHelper, page, [
@@ -121,7 +128,9 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'C' }],
         ]);
 
-        await page.getByRole('row', { name: 'Select row C' }).getByLabel('Select row').check();
+        // F3: ActionGroupTest rows preserve 'Select row ' aria-label prefix (live DOM verified). Subagent's
+        // F21-inspired prefix-drop produces ambiguous substring matches for short names like 'C' — restore prefix here.
+        await page.getByRole('row', { name: 'Select row C' }).locator('input[type="checkbox"]').check(); // F3
         await page.getByTestId(STARS.toolbarActions.bulkDelete.id).click();
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
@@ -136,6 +145,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarView.view.planets.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox').click();
         await page.getByRole('textbox').fill('CC');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
         await page.waitForTimeout(200);
@@ -173,6 +183,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('A');
+        await page.waitForTimeout(800); // F16
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
@@ -182,6 +193,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         // Create more at once
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
         await page.getByRole('textbox', { name: 'Name' }).fill('B');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
@@ -189,6 +201,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
         await page.getByRole('textbox', { name: 'Name' }).click();
         await page.getByRole('textbox', { name: 'Name' }).fill('C');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         await page.waitForTimeout(200);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
@@ -213,6 +226,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         for (let name of nameList) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
+            await page.waitForTimeout(800); // F16
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
         }
@@ -264,6 +278,7 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
         for (const name of nameList) {
             await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(STARS.toolbarActions.create.id), /.*template$/);
             await page.getByRole('textbox', { name: 'Name' }).fill(name);
+            await page.waitForTimeout(800); // F16
             await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
             await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
         }

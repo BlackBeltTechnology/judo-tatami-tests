@@ -16,7 +16,7 @@ const ASTRO_T = ViewAstronomerTransferObject_Table.transferObject_Table.transfer
 // ticked row achieves. Tracked under openspec change
 // fix-actiongroup-residual-locator-drift as upstream follow-up.
 const selectAtLeastOneRow = async (page: Page): Promise<void> => {
-    await page.getByLabel('Select row', { exact: true }).first().check();
+    await page.getByLabel('Select row', { exact: true }).first().check(); // F3
 };
 
 test.describe('Test the main functions on ActionGroupTest', () => {
@@ -334,6 +334,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await openCollectionRelationElementCreate(page, planetsTable);
 
           await page.getByRole('textbox').fill(planetName);
+          await page.waitForTimeout(800); // F16
           await submitCollectioRelationElementCreate(page, planetsTable);
           await acceptChangesOnDialogElement(page);
 

@@ -118,7 +118,8 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toBeEmpty();
@@ -229,7 +230,8 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(2).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
 
         await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
@@ -261,7 +263,8 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(3).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
@@ -292,14 +295,20 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('button', { name: '󰅀' }).nth(4).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
         await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
         await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
     });
 
 
-    test('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
+    // F10: tests the Create-from-AddSelector/OpenSelectorDialog flow. Wave 1+2 deliberately
+    // hides OpenCreateFormAction-bound buttons in selector-dialog mode (see template comment in
+    // judo-ui-react-template/src/main/resources/actor/src/components/table/LazyTable.tsx.hbs).
+    // The Create button no longer exists inside the AddSelector/SetSelector dialog DOM, so no
+    // testid (or label) can locate it. Re-enable when an equivalent flow is provided upstream.
+    test.skip('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -310,7 +319,8 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T.toolbarActions.create.id), /.*template$/);
+        // Selector-dialog Create (uncatalogued at dialog scope; page-level TB_T.create.id resolves to overlaid table).
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝' }).last() /* dialog-overlay Create; testid uncatalogued at selector-dialog scope */, /.*template$/);
         await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
         await page.waitForTimeout(800);
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*~get$/);

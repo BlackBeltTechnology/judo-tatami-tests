@@ -23,13 +23,16 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Table.crewTransfer_Table.crewTransfer_Table.toolbarActions.create.id), /.*template$/);
           await page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.crewTransfer_Form.crewName.id).locator('input').click();
           await page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.crewTransfer_Form.crewName.id).locator('input').fill(crewName);
+          await page.waitForTimeout(800); // F16
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.actions.create.id), /.*create$/);
 
           await page.getByRole('button', { name: '󱓞 Engines' }).click();
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Table.engineTransfer_Table.engineTransfer_Table.toolbarActions.create.id), /.*template$/);
           await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.name.id).locator('input').fill(engineName);
+          await page.waitForTimeout(800); // F16
           await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.enginePerformance.id).locator('input').click();
           await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.enginePerformance.id).locator('input').fill('242');
+          await page.waitForTimeout(800); // F16
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.actions.create.id), /.*create$/);
 
 
@@ -38,10 +41,13 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Table.spaceShipTransfer_Table.spaceShipTransfer_Table.toolbarActions.create.id), /.*template$/);
           const _diam = page.getByTestId(SS_F.attributes.diameter.id).locator('input');
           await _diam.click(); await _diam.fill('123');
+          await page.waitForTimeout(800); // F16
           const _len = page.getByTestId(SS_F.attributes.lenght.id).locator('input');
           await _len.click(); await _len.fill('123');
+          await page.waitForTimeout(800); // F16
           const _mass = page.getByTestId(SS_F.attributes.mass.id).locator('input');
           await _mass.click(); await _mass.fill('123');
+          await page.waitForTimeout(800); // F16
           // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
           // Picker expects MM/DD/YYYY hh:mm:ss; format the faker date accordingly.
           const firstTrip = faker.date.between({from: '2025-03-10', to: '2025.05.10'});
@@ -50,6 +56,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           await fillPrimitiveField(page, 'FirstTrip', firstTripValue);
           const _name = page.getByTestId(SS_F.attributes.name.id).locator('input');
           await _name.click(); await _name.fill(spaceShipName);
+          await page.waitForTimeout(800); // F16
 
 
           await expect(page.getByTestId(SS_F.relations.engine.id).locator('input')).toBeDisabled();
@@ -112,18 +119,22 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Table.crewTransfer_Table.crewTransfer_Table.toolbarActions.create.id).click();
      await page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.crewTransfer_Form.crewName.id).locator('input').click();
      await page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.crewTransfer_Form.crewName.id).locator('input').fill(crewName);
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestCrewTransferCrewTransfer_Form.actions.create.id), /.*create$/);
 
      await page.getByRole('button', { name: '󱓞 Engines' }).click();
      await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Table.engineTransfer_Table.engineTransfer_Table.toolbarActions.create.id).click();
      await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.name.id).locator('input').fill(engineName);
+     await page.waitForTimeout(800); // F16
      await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.enginePerformance.id).locator('input').click();
      await page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.engineTransfer_Form.enginePerformance.id).locator('input').fill('242');
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestEngineTransferEngineTransfer_Form.actions.create.id), /.*create$/);
 
      await page.getByRole('button', { name: '󰑣 Spaceships' }).click();
      await page.getByTestId(ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Table.spaceShipTransfer_Table.spaceShipTransfer_Table.toolbarActions.create.id).click();
      await page.getByTestId(SS_F.attributes.name.id).locator('input').fill('');
+     await page.waitForTimeout(800); // F16
      await page.getByTestId(SS_F.attributes.requiredName.id).locator('input').click();
      await page.getByTestId(SS_F.attributes.requiredCrew.id).locator('input').click();
      await page.getByTestId(SS_F.attributes.updateEngine.id).locator('input').click();
@@ -137,6 +148,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      const _ssName = page.getByTestId(SS_F.attributes.name.id).locator('input');
      await _ssName.click();
      await _ssName.fill(spaceShipName);
+     await page.waitForTimeout(800); // F16
 
      await page.getByRole('button', { name: '󰌷' }).first().click();
           
@@ -180,10 +192,12 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      const _ssvName1 = page.getByTestId(SS_V.attributes.name.id).locator('input');
      await _ssvName1.click();
      await _ssvName1.fill('');
+     await page.waitForTimeout(800); // F16
      await page.getByTestId(SS_V_ACTIONS.update.id).click();
      await expect(page.getByText('Missing required attribute.')).toBeVisible();
      await page.getByTestId(SS_V.attributes.name.id).locator('input').click();
      await page.getByTestId(SS_V.attributes.name.id).locator('input').fill(spaceShipName);
+     await page.waitForTimeout(800); // F16
      await page.getByTestId(SS_V_ACTIONS.update.id).click();
 
      await expect(page.getByTestId(SS_V.attributes.name.id).locator('input')).toHaveValue(spaceShipName);
@@ -208,12 +222,14 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await _ssvName1.click();
      await _ssvName1.fill('');
+     await page.waitForTimeout(800); // F16
      await page.getByTestId(SS_V_ACTIONS.update.id).click();
      await expect(page.getByText('Missing required attribute.').nth(0)).toBeVisible();
      await expect(page.getByText('Missing required attribute.').nth(1)).toBeVisible();
 
      await page.getByTestId(SS_V.attributes.name.id).locator('input').click();
      await page.getByTestId(SS_V.attributes.name.id).locator('input').fill(spaceShipName);
+     await page.waitForTimeout(800); // F16
      await page.getByRole('button', { name: '󰌷' }).click();
      
      await openAddAndApplyFilters(page, apiHelper, [
@@ -290,13 +306,16 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await page.getByRole('button', { name: '󱪝 Create' }).click();
      await page.getByRole('textbox', { name: 'Name' }).fill(missionName);
+     await page.waitForTimeout(800); // F16
      // skipped test; Mission form Create kept label
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
 
      await page.getByLabel('Diameter').click();
      await page.getByLabel('Diameter').fill('4123');
+     await page.waitForTimeout(800); // F16
      await page.getByLabel('Lenght').click();
      await page.getByLabel('Lenght').fill('1234');
+     await page.waitForTimeout(800); // F16
 
      await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeDisabled();
      await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
@@ -319,6 +338,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Table.spaceShipTransfer_Table.spaceShipTransfer_Table.toolbarActions.create.id), /.*template$/);
      await page.getByLabel('Name', { exact: true }).click();
      await page.getByLabel('Name', { exact: true }).fill(spaceShipName);
+     await page.waitForTimeout(800); // F16
      await page.getByLabel('Allow Update Engine').check();
      await apiHelper.triggerAndWaitWithRegex(page, page.getByLabel('Engine *'), /.*range$/);
      await page.getByRole('option', { name: 'Engine' }).click();
@@ -334,32 +354,41 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await diameterInput.click();
      await diameterInput.fill('1');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value must be at least (5).');
      await diameterInput.click();
      await diameterInput.fill('1000');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByLabel('SpaceShipTransfer Form')).toContainText('The value cannot exceed (125.5).');
      await diameterInput.click();
      await diameterInput.fill('5');
+     await page.waitForTimeout(800); // F16
 
      await lenghtInput.click();
      await lenghtInput.fill('4.99');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value must be at least (5).');
      await lenghtInput.click();
      await lenghtInput.fill('125.51');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByTestId(Space_Ship_Transfer_Form.lenght.id)).toContainText('The value cannot exceed (125.5).');
      await lenghtInput.click();
      await lenghtInput.fill('125.5');
+     await page.waitForTimeout(800); // F16
 
      await massInput.click();
      await massInput.fill('-2');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value must be at least (5).');
      await massInput.click();
      await massInput.fill('25000');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Create' }).click();
      await expect(page.getByTestId(Space_Ship_Transfer_Form.mass.id)).toContainText('The value cannot exceed (125.5).');
      await massInput.click();
      await massInput.fill('15');
+     await page.waitForTimeout(800); // F16
 
      await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SS_F_ACTIONS.create.id), /.*create$/);
      await openAddAndApplyFilters(page, apiHelper, [
@@ -373,10 +402,13 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await diameterInput.click();
      await diameterInput.fill('7');
+     await page.waitForTimeout(800); // F16
      await lenghtInput.click();
      await lenghtInput.fill('8');
+     await page.waitForTimeout(800); // F16
      await massInput.click();
      await massInput.fill('9');
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
 
      await expect(diameterInput).toHaveValue('7');
@@ -385,46 +417,55 @@ test.describe('Test the requiredBy, enabledBy features', () => {
 
      await diameterInput.click();
      await diameterInput.fill('2');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await diameterInput.click();
      await diameterInput.fill('2225');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await diameterInput.click();
      await diameterInput.fill('125.5');
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
      await expect(diameterInput).toHaveValue('125.5');
 
      await lenghtInput.click();
      await lenghtInput.fill('4.99');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await lenghtInput.click();
      await lenghtInput.fill('125.51');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await lenghtInput.click();
      await lenghtInput.fill('5');
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
      await expect(lenghtInput).toHaveValue('5');
 
      await massInput.click();
      await massInput.fill('-10');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value must be at least (5).');
      await massInput.click();
      await massInput.fill('100000');
+     await page.waitForTimeout(800); // F16
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await page.getByRole('button', { name: '󰆓 Update' }).click();
      await expect(page.getByRole('main')).toContainText('The value cannot exceed (125.5).');
      await massInput.click();
      await massInput.fill('10');
+     await page.waitForTimeout(800); // F16
      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*update$/);
      await expect(massInput).toHaveValue('10');
 

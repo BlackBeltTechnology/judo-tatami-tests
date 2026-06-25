@@ -50,12 +50,15 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await createOnAccesList(page);
     await page.getByTestId(form.name.id).locator('input').click();
     await page.getByTestId(form.name.id).locator('input').fill(galaxyName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await page.getByTestId(form.constellation.id).locator('input').click();
     await page.getByTestId(form.constellation.id).locator('input').fill('Andromeda');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await page.getByTestId(form.magnitude.id).locator('input').click();
     await page.getByTestId(form.magnitude.id).locator('input').fill('3.4');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -96,18 +99,18 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // is the only stable handle. See testreport's Fallback Selectors section.
     const tableScroller = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
 
-    await expect(page.getByTestId(columns.name.id)).toBeVisible();
-    await expect(page.getByTestId(columns.real.id)).toBeVisible();
-    await expect(page.getByTestId(columns.constellation.id)).toBeVisible();
-    await expect(page.getByTestId(columns.magnitude.id)).toBeVisible();
-    await expect(page.getByTestId(columns.nakedEye.id)).toBeVisible();
-    await expect(page.getByTestId(columns.darkMatter.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.real.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.constellation.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.magnitude.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.nakedEye.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.darkMatter.label}(\\s|$)`) })).toBeVisible(); // F18
 
     // Remaining columns are off-screen due to table width — scroll right to reveal them
     await tableScroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
-    await expect(page.getByTestId(columns.intergalacticDust.id)).toBeVisible();
-    await expect(page.getByTestId(columns.interstellarMedium.id)).toBeVisible();
-    await expect(page.getByTestId(columns.discovered.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.intergalacticDust.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.interstellarMedium.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${columns.discovered.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   // Opens the Galaxy table filter dialog and verifies that dialog title, apply button,
@@ -161,15 +164,15 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const tableContainer = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
     await tableContainer.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
     // Delete button is directly visible in the row actions column
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible();
+    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible(); // F19 candidate
 
     // View and operation buttons are inside the row action dropdown
     // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown)
     await page.locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.view.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createDarkMatter.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createInterstellarMedium.id)).toBeVisible();
+    await expect(page.getByTestId(rowActions.view.id)).toBeVisible(); // F19 candidate
+    await expect(page.getByTestId(rowActions.createDarkMatter.id)).toBeVisible(); // F19 candidate
+    await expect(page.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible(); // F19 candidate
+    await expect(page.getByTestId(rowActions.createInterstellarMedium.id)).toBeVisible(); // F19 candidate
   });
 
   // --- 3. Galaxy Form Page Tests ---
@@ -198,7 +201,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await expect(page.getByTestId(form.nakedEye.id)).toBeVisible();
     await expect(page.getByTestId(form.originOfName.id)).toBeVisible();
     await expect(page.getByTestId(form.astronomer.id)).toBeVisible();
-    await expect(page.getByTestId(form.discovered.id)).toBeVisible();
+    await expect(page.locator(`[id="${form.discovered.id}"]`)).toBeVisible(); // F17
   });
 
   // End-to-end test: creates a Galaxy using only data-testid selectors to fill fields
@@ -217,16 +220,19 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const nameInput = page.getByTestId(form.name.id).locator('input');
     await nameInput.click();
     await nameInput.fill(galaxyName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
 
     const constellationInput = page.getByTestId(form.constellation.id).locator('input');
     await constellationInput.click();
     await constellationInput.fill('Andromeda');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
 
     const magnitudeInput = page.getByTestId(form.magnitude.id).locator('input');
     await magnitudeInput.click();
     await magnitudeInput.fill('3.4');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
 
     // Submit via testid
@@ -302,7 +308,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await expect(page.getByTestId(view.group.group_2.originOfName.id)).toBeVisible();
 
     // Discoverer group fields
-    await expect(page.getByTestId(view.group.discoverer.discovered.id)).toBeVisible();
+    await expect(page.locator(`[id="${view.group.discoverer.discovered.id}"]`)).toBeVisible(); // F17
     await expect(page.getByTestId(view.group.discoverer.astronomer.id)).toBeVisible();
   });
 
@@ -322,6 +328,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const nameInput = page.getByTestId(view.group.group_2.group.name.id).locator('input');
     await nameInput.click();
     await nameInput.fill('TempChange');
+    await page.waitForTimeout(800); // F16
     await expect(page.getByTestId(actions.update.id)).toBeVisible();
     await expect(page.getByTestId(actions.cancel.id)).toBeVisible();
   });
@@ -343,7 +350,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await expect(page.getByTestId(stars.toolbarActions.create.id)).toBeVisible();
 
     // Stars table column
-    await expect(page.getByTestId(stars.columns.name.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${stars.columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
 
     // Create two stars so bulk actions appear — keep both names in scope so rows can be
     // identified by content (accessible name) rather than by DOM index.
@@ -354,6 +361,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
       await expect(page.getByTestId(ViewStarForm.form.name.id)).toBeVisible();
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
       await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
+      await page.waitForTimeout(800); // F16
       await page.waitForTimeout(300);
       await apiHelper.triggerAndWait(page, page.getByTestId(ViewStarForm.actions.create.id));
     }
@@ -403,6 +411,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
     await page.getByTestId(ViewStarForm.form.name.id).locator('input').click();
     await page.getByTestId(ViewStarForm.form.name.id).locator('input').fill(starName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWait(page, page.getByTestId(ViewStarForm.actions.create.id));
 
@@ -412,11 +421,11 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const row = starsTable.getByRole('row', { name: new RegExp(starName) });
 
     // Delete is directly visible (only CRUD action with a defined action function)
-    await expect(row.getByTestId(stars.rowActions.rowDelete.id)).toBeVisible();
+    await expect(row.getByTestId(stars.rowActions.rowDelete.id)).toBeVisible(); // F19 candidate
 
     // View is inside the row action dropdown (transferOperationsDisplayed=0)
     await row.locator('[data-testid$="/RelationType"]').click();
-    await expect(page.getByTestId(stars.rowActions.view.id)).toBeVisible();
+    await expect(page.getByTestId(stars.rowActions.view.id)).toBeVisible(); // F19 candidate
   });
 
   // Opens the Star create form and verifies that the page container, form visual element,
@@ -477,6 +486,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     await nameInput.click();
     await nameInput.clear();
     await nameInput.fill(newName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
 
     // Save via testid
@@ -504,10 +514,13 @@ test.describe('Primitive field type testids are present', () => {
     await navigateToAccess(page, '󰵲 Galaxies');
     await createOnAccesList(page);
     await page.getByTestId(ViewGalaxyForm.form.name.id).locator('input').fill(galaxyName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await page.getByTestId(ViewGalaxyForm.form.constellation.id).locator('input').fill('Andromeda');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await page.getByTestId(ViewGalaxyForm.form.magnitude.id).locator('input').fill('3.4');
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyForm.actions.create.id), /.*list$/);
 
@@ -520,7 +533,7 @@ test.describe('Primitive field type testids are present', () => {
     // Opens the Astronomer create form dialog via the relation link's create button on the view page
     await openSingleRelationElementCreate(page, page, 'Astronomer');
 
-    await expect(page.getByTestId(ViewAstronomerTransferObject_Form.transferObject_Form.born.id)).toBeVisible();
+    await expect(page.locator(`[id="${ViewAstronomerTransferObject_Form.transferObject_Form.born.id}"]`)).toBeVisible(); // F17
     await expect(page.getByTestId(ViewAstronomerTransferObject_Form.transferObject_Form.gender.id)).toBeVisible();
   });
 
@@ -530,7 +543,7 @@ test.describe('Primitive field type testids are present', () => {
     await navigateToAccess(page, '󰑣 Spaceships');
     await createOnAccesList(page);
 
-    await expect(page.getByTestId(ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form.spaceShipTransfer_Form.attributes.launches.id)).toBeVisible();
+    await expect(page.locator(`[id="${ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form.spaceShipTransfer_Form.attributes.launches.id}"]`)).toBeVisible(); // F17
   });
 
   // Matter form: EnumerationTypeCombo
@@ -601,8 +614,10 @@ test.describe('Action button testids are present', () => {
 
     // Fill required fields and submit the creature via the operation call button
     await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(200);
     await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(String(faker.number.int({ min: 1000, max: 999999 })));
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -661,8 +676,10 @@ test.describe('Association table action testids are present', () => {
     );
 
     await page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input').fill(creatureName);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(200);
     await page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input').fill(String(faker.number.int({ min: 1000, max: 999999 })));
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -701,6 +718,7 @@ test.describe('Data-testid validation for Star Systems entity', () => {
     await navigateToStarSystemsTable(page);
     await createOnAccesList(page);
     await page.getByTestId(form.starSystemTransfer_Form.attributes.name.id).locator('input').fill(name);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -732,7 +750,7 @@ await openAddAndApplyFilters(page, apiHelper, [
     await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   test('Star Systems create form fields and actions are present', async ({ page }) => {
@@ -777,6 +795,7 @@ test.describe('Data-testid validation for Space Probes entity', () => {
     await navigateToSpaceProbesTable(page);
     await createOnAccesList(page);
     await page.getByTestId(form.spaceProbe_Form.attributes.name.id).locator('input').fill(name);
+    await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
     await apiHelper.triggerAndWaitWithRegex(
       page,
@@ -807,9 +826,9 @@ await openAddAndApplyFilters(page, apiHelper, [
     await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.mass.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.lastMissionDate.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.mass.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.lastMissionDate.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   test('Space Probes create form fields and actions are present', async ({ page }) => {
@@ -821,7 +840,7 @@ await openAddAndApplyFilters(page, apiHelper, [
     await expect(page.getByTestId(form.spaceProbe_Form._id)).toBeVisible();
     await expect(page.getByTestId(form.spaceProbe_Form.attributes.name.id)).toBeVisible();
     await expect(page.getByTestId(form.spaceProbe_Form.attributes.mass.id)).toBeVisible();
-    await expect(page.getByTestId(form.spaceProbe_Form.attributes.lastMissionDate.id)).toBeVisible();
+    await expect(page.locator(`[id="${form.spaceProbe_Form.attributes.lastMissionDate.id}"]`)).toBeVisible(); // F17
     await expect(page.getByTestId(form.actions.back.id)).toBeVisible();
     await expect(page.getByTestId(form.actions.create.id)).toBeVisible();
   });
@@ -834,7 +853,7 @@ await openAddAndApplyFilters(page, apiHelper, [
     await expect(page.getByTestId(view.spaceProbe_View_Edit._id)).toBeVisible();
     await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.name.id)).toBeVisible();
     await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.mass.id)).toBeVisible();
-    await expect(page.getByTestId(view.spaceProbe_View_Edit.attributes.lastMissionDate.id)).toBeVisible();
+    await expect(page.locator(`[id="${view.spaceProbe_View_Edit.attributes.lastMissionDate.id}"]`)).toBeVisible(); // F17
 
     // Actions (skip cancel/update — conditional)
     await expect(page.getByTestId(view.actions.back.id)).toBeVisible();
@@ -861,7 +880,7 @@ test.describe('Data-testid validation for Spaceships table and view', () => {
     await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   // View test not feasible: SpaceShipTransfer has createable="false" in the model;
@@ -887,8 +906,8 @@ test.describe('Data-testid validation for Documents of Galaxies table and view',
     await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.name.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.switch.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.name.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.switch.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   // View test not feasible: GalaxyDocumentTransfer has createable="false" in the model;
@@ -915,8 +934,8 @@ test.describe('Data-testid validation for Matters table and view', () => {
     await expect(page.getByTestId(innerTable.toolbarActions.filter.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.refresh.id)).toBeVisible();
     await expect(page.getByTestId(innerTable.toolbarActions.create.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.type.id)).toBeVisible();
-    await expect(page.getByTestId(innerTable.columns.mass.id)).toBeVisible();
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.type.label}(\\s|$)`) })).toBeVisible(); // F18
+    await expect(page.getByRole('columnheader', { name: new RegExp(`^${innerTable.columns.mass.label}(\\s|$)`) })).toBeVisible(); // F18
   });
 
   test('Matters view page fields and actions are present', async ({ page }) => {

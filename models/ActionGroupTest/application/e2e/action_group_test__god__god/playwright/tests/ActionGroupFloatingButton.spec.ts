@@ -391,7 +391,7 @@ test.describe('ActionGroup FAB (isFloatingActionButton=true)', () => {
 
         await apiHelper.triggerAndWaitWithRegex(
             page,
-            page.getByRole('button', { name: 'Yes' }),
+            page.getByRole('button', { name: 'Yes' }), // F2
             /chooseTheMessiah$|.*get$/,
         );
 

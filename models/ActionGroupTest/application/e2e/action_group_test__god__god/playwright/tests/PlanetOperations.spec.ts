@@ -52,6 +52,7 @@ test.describe('Test the operations on Planet', () => {
           // View.Planet.Form.name resolves to defaultValue: '' in this build, so
           // page.getByLabel('Name', exact: true) matches an unrelated element behind the
           // modal and .fill() types into the wrong place, leaving Planet name empty and
+          await page.waitForTimeout(800); // F16
           // the form submitting stars[0].planets[0] = {} (server 400 + cascade).
           // Target via the wrapper's stable data-testid scoped to the topmost stacked
           // dialog (Planet modal opens on top of Star modal; getByRole('dialog').last()
@@ -60,6 +61,7 @@ test.describe('Test the operations on Planet', () => {
           const planetDialog = page.getByRole('dialog').last();
           const planetNameInput = planetDialog.getByTestId(ViewPlanetForm.form.name.id).locator('input');
           await planetNameInput.fill(planetName);
+          await page.waitForTimeout(800); // F16
           // Tab fires blur (DebouncedTextField onBlur flush per JNG-6391); 200ms wait
           // gives React time to commit setData before the Ok click reads data from closure.
           await planetNameInput.press('Tab');
@@ -100,15 +102,17 @@ test.describe('Test the operations on Planet', () => {
           const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
           await _creatureNameInput.click();
           await _creatureNameInput.fill(creature0Name);
+          await page.waitForTimeout(800); // F16
           const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
           await _creatureIdInput.click();
           await _creatureIdInput.fill(creatureID.toString());
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
-          await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'burning bush 󰅙' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewSignTable.actions.add.id).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
@@ -125,7 +129,7 @@ test.describe('Test the operations on Planet', () => {
           await expect(page.getByTestId(ViewPlanetView.view.group.actionGroup.startWar.id)).toBeEnabled();
 
           await page.getByTestId(ViewPlanetView.actions.destroyLife.id).click();
-          await page.getByRole('button', { name: 'Yes' }).click();
+          await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await expect(page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.createCreature.id)).toBeHidden();
           await expect(page.getByRole('button', { name: '󰖚 Play God 󰅀' })).toBeDisabled();
@@ -148,15 +152,17 @@ test.describe('Test the operations on Planet', () => {
           const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
           await _creatureNameInput.click();
           await _creatureNameInput.fill(creature0Name);
+          await page.waitForTimeout(800); // F16
           const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
           await _creatureIdInput.click();
           await _creatureIdInput.fill(creatureID.toString());
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
-          await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'burning bush 󰅙' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewSignTable.actions.add.id).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
@@ -224,22 +230,24 @@ test.describe('Test the operations on Planet', () => {
           const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
           await _creatureNameInput.click();
           await _creatureNameInput.fill(creature0Name);
+          await page.waitForTimeout(800); // F16
           const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
           await _creatureIdInput.click();
           await _creatureIdInput.fill(creatureID.toString());
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
-          await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'burning bush 󰅙' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewSignTable.actions.add.id).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
 
           await page.getByTestId(ViewPlanetView.view.group_2.right.creatures.toolbarActions.chooseTheMessiah.id).click();
 
-          await page.getByRole('button', { name: 'Yes' }).click();
+          await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await expect(page.getByTestId(ViewCreatureView.view.name.id).locator('input')).toHaveValue(creature0Name);
           await expect(page.getByTestId(ViewCreatureView.view.id.id).locator('input')).toHaveValue(formatNumber(creatureID));
@@ -263,15 +271,17 @@ test.describe('Test the operations on Planet', () => {
           const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
           await _creatureNameInput.click();
           await _creatureNameInput.fill(creature0Name);
+          await page.waitForTimeout(800); // F16
           const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
           await _creatureIdInput.click();
           await _creatureIdInput.fill(creatureID.toString());
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
-          await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'burning bush 󰅙' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewSignTable.actions.add.id).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
@@ -298,13 +308,13 @@ test.describe('Test the operations on Planet', () => {
                { attributeName: 'message', startOption: 'Like', option: 'Like', value: "message1", type: 'text' },
           ]);
 
-          await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'Message1' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewMessageTable.actions.viewCreatureViewActionGroupTalkToGodCallOperation.id).click();
 
           await page.getByTestId(ViewCreatureView.actions.back.id).click();
           await page.getByTestId(ViewPlanetView.actions.destroyLife.id).click();
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/);
+          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes' }), /.*get$/); // F2
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
 

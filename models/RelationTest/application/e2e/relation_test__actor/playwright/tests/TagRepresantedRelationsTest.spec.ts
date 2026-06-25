@@ -745,11 +745,11 @@ test.describe('Test the collection relations as tag component', () => {
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
 
         await compontenLocator.getByRole('button', { name: transferE3Name , exact : true}).locator(`> svg`).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
 
         // check
         await expect(compontenLocator).not.toContainText(transferE2Name);
@@ -777,7 +777,7 @@ test.describe('Test the collection relations as tag component', () => {
         await page.waitForTimeout(200);
 
         await compontenLocator.getByRole('button', { name: transferE2Name , exact : true}).locator(`> svg`).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.deleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*manyAssociationComposition\/~list$/);
 
         await page.waitForTimeout(200);
         // check

@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
-import { ViewGalaxyForm, ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
+import { ViewGalaxyForm, ViewGalaxyTable, PlatformTestIds } from '../helpers/visualElementIds/VisualElementIds';
 
 // Catalogue path aliases (lexical disambiguation per design D2).
 const GALAXY_F = ViewGalaxyForm.form;
@@ -72,7 +72,7 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
         await page.getByTestId(GALAXY_T.toolbarActions.bulkDelete.id).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id) /* F8 */.click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
     });
@@ -92,6 +92,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await fillPrimitiveField(page, 'Name *', galaxyName);
         await page.getByTestId(GALAXY_F.constellation.id).locator('input').click();
         await page.getByTestId(GALAXY_F.constellation.id).locator('input').fill(constellationName);
+        await page.waitForTimeout(800); // F16
         await fillPrimitiveField(page, 'Constellation *', constellationName);
         await page.getByTestId(GALAXY_F.nakedEye.id).locator('input').check();
         await submitOnAccesListCreate(page);

@@ -3,7 +3,7 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker, HelpersModule, pl } from '@faker-js/faker';
 import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import { CreatePageTestObservationTransferObservationTransfer_Table, CreatePageTestStarSystemTransferStarSystemTransfer_Form, CreatePageTestStarSystemTransferStarSystemTransfer_Table, CreatePageTestStarSystemTransferStarSystemTransfer_View_Edit, ViewStarForm, ViewStarTable } from '../helpers/visualElementIds/VisualElementIds';
+import { CreatePageTestObservationTransferObservationTransfer_Table, CreatePageTestStarSystemTransferStarSystemTransfer_Form, CreatePageTestStarSystemTransferStarSystemTransfer_Table, CreatePageTestStarSystemTransferStarSystemTransfer_View_Edit, ViewStarForm, ViewStarTable, PlatformTestIds } from '../helpers/visualElementIds/VisualElementIds';
 
 const SS_F = CreatePageTestStarSystemTransferStarSystemTransfer_Form.starSystemTransfer_Form;
 const SS_F_ACTIONS = CreatePageTestStarSystemTransferStarSystemTransfer_Form.actions;
@@ -36,9 +36,11 @@ test.describe('Test the Star Systems Access View Page', () => {
         const _sysName = page.getByTestId(SS_F.attributes.name.id).locator('input');
         await _sysName.click();
         await _sysName.fill(systemName);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝', exact: true }), /.*template$/);
         await page.getByLabel('Name *').fill(starName1);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -64,6 +66,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(SS_F.relations.aggregatedStars.toolbarActions.create.id), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(starName2);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -92,6 +95,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewStarTable.table.table.toolbarActions.create.id), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(starName3);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await page.getByRole('button', { name: '󰌷' }).click();
         await page.getByRole('gridcell', { name: 'Observation2' }).click();
@@ -110,7 +114,7 @@ test.describe('Test the Star Systems Access View Page', () => {
 
         await page.getByRole('gridcell', { name: starName3 }).click();
         await page.getByRole('button', { name: '󰗨 Delete' }).click();  // row delete via label; testid getByTestId times out (visibility race? F14-family)
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
         await expect(page.getByRole('grid')).not.toContainText(starName3);
@@ -118,6 +122,7 @@ test.describe('Test the Star Systems Access View Page', () => {
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewStarTable.table.table.toolbarActions.create.id), /.*template$/);
         await page.getByLabel('Name *').click();
         await page.getByLabel('Name *').fill(starName4);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -135,13 +140,14 @@ test.describe('Test the Star Systems Access View Page', () => {
         await expect(page.getByRole('grid')).toContainText(starName4);
 
         await page.getByRole('button', { name: '󰗨 Delete' }).click();  // row delete via label; testid getByTestId times out (visibility race? F14-family)
-        await page.getByRole('button', { name: 'Yes' }).click();
+        await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
         await expect(page.getByRole('grid')).not.toContainText(starName4);
 
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewStarTable.table.table.toolbarActions.create.id), /.*template$/);
         await page.getByLabel('Name *').fill(starName5);
+        await page.waitForTimeout(800); // F16
         await page.keyboard.press('Tab'); await page.waitForTimeout(250); // flush debounce
         await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
         await page.getByRole('gridcell', { name: 'Observation1' }).click();
@@ -158,9 +164,9 @@ test.describe('Test the Star Systems Access View Page', () => {
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await expect(page.getByRole('grid')).toContainText(starName5);
 
-        await page.getByLabel('Select row').check();
+        await page.getByLabel('Select row').check(); // F3
         await page.getByTestId(ViewStarTable.table.table.toolbarActions.bulkDelete.id).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+        await page.getByTestId(PlatformTestIds.bulkOpDialog.execute.id) /* F8 */.click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(0);
         await expect(page.getByRole('grid')).not.toContainText(starName5);

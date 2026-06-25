@@ -36,6 +36,7 @@ test.describe('Test Single Association View Page', () => {
         const _starNameInput = page.getByTestId(ViewStarForm.form.name.id).locator('input');
         await _starNameInput.click();
         await _starNameInput.fill(starName);
+        await page.waitForTimeout(800); // F16
         // F14 nested-form Ok: keep label
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
@@ -50,6 +51,7 @@ test.describe('Test Single Association View Page', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarView.view.planets.toolbarActions.create.id), /.*template$/);
         await page.getByTestId(ViewPlanetForm.form.name.id).locator('input').fill(planet1Name);
+        await page.waitForTimeout(800); // F16
         // F14 nested-form Ok: keep label
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
         
@@ -57,6 +59,7 @@ test.describe('Test Single Association View Page', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarView.view.planets.toolbarActions.create.id), /.*template$/);
         await page.getByTestId(ViewPlanetForm.form.name.id).locator('input').fill(planet2Name);
+        await page.waitForTimeout(800); // F16
         // F14 nested-form Ok: keep label
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
 
@@ -116,9 +119,11 @@ test.describe('Test Single Association View Page', () => {
         const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
         await _creatureIdInput.click();
         await _creatureIdInput.fill(id.toString());
+        await page.waitForTimeout(800); // F16
         const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
         await _creatureNameInput.click();
         await _creatureNameInput.fill(creatureName);
+        await page.waitForTimeout(800); // F16
 
         apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
 

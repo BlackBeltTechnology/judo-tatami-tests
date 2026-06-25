@@ -78,8 +78,10 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
         await page.getByText('Create Dark Matter').click();
         await page.getByTestId(MATTER_FORM.mass.id).locator('input').fill(mass0.toString());
+        await page.waitForTimeout(800); // F16
         await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').click();
         await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').fill('dark');
+        await page.waitForTimeout(800); // F16
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(MATTER_F_ACTIONS.viewGalaxyViewGroupGroup_3ActionGroupCreateDarkMatterOperationFormCallButton.id), /.*get$/);
 
         await page.getByTestId(GALAXY_V.group_3.matter.id).click();

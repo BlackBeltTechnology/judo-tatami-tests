@@ -31,6 +31,7 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox', { name: 'Name', exact: true }).fill(starName);
+    await page.waitForTimeout(800); // F16
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
           await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
@@ -39,6 +40,7 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󱪝 Create' }).click();
     await page.getByRole('textbox').fill(planetName);
+    await page.waitForTimeout(800); // F16
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
     await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
@@ -124,6 +126,6 @@ test.describe('Operation Input Modal', async () => {
 
     await page.getByRole('button', { name: '󰗨 Delete' }).first().click();
 
-    await page.getByRole('button', { name: 'Yes' }).click();
+    await page.getByRole('button', { name: 'Yes' }).click(); // F2
   });
 });

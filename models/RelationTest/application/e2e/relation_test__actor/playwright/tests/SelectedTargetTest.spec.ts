@@ -88,7 +88,7 @@ test.describe('Test selected range items are not selectable in the selector dial
             await openAddAndApplyFilters(page, apiHelper, [
                 { attributeName: 'Field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
             ]);
-            await page.getByRole('row', { name: `Select row ${options.transferC}` }).getByLabel('Select row').check();
+            await page.getByRole('row', { name: `${options.transferC}` }).locator('input[type="checkbox"]').check();
 
             await page.getByRole('button', { name: '󱫄 Add' }).click();
             await page.waitForTimeout(200);
@@ -115,7 +115,7 @@ test.describe('Test selected range items are not selectable in the selector dial
             await openAddAndApplyFilters(page, apiHelper, [
                 { attributeName: 'Field', startOption: 'Like', option: 'Like', value: options.transferC, type: 'text' },
             ], true);
-            await page.getByRole('row', { name: `Select row ${options.transferC}` }).getByLabel('Select row').check();
+            await page.getByRole('row', { name: `${options.transferC}` }).locator('input[type="checkbox"]').check();
             await page.getByRole('button', { name: '󱫄 Set' }).click();
             await page.waitForTimeout(300);
         }

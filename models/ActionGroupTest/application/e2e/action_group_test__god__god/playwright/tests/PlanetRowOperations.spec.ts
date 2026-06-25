@@ -32,6 +32,7 @@ test.describe('Test the row operations on Planet', () => {
           const _starNameInput = page.getByTestId(ViewStarForm.form.name.id).locator('input');
           await _starNameInput.click();
           await _starNameInput.fill(starName);
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(200);
           // F14 nested-form Ok: keep label (JNG-6391 family)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
@@ -48,6 +49,7 @@ test.describe('Test the row operations on Planet', () => {
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewStarView.view.planets.toolbarActions.create.id), /.*template$/);
           await page.getByTestId(ViewPlanetForm.form.name.id).locator('input').fill(planetName);
+          await page.waitForTimeout(800); // F16
           // F14 nested-form Ok: keep label (JNG-6391 family)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
           await page.waitForTimeout(200);
@@ -69,15 +71,17 @@ test.describe('Test the row operations on Planet', () => {
           const _creatureNameInput = page.getByTestId(ViewCreatureTemplateForm.form.name.id).locator('input');
           await _creatureNameInput.click();
           await _creatureNameInput.fill(creatureName);
+          await page.waitForTimeout(800); // F16
           const _creatureIdInput = page.getByTestId(ViewCreatureTemplateForm.form.id.id).locator('input');
           await _creatureIdInput.click();
           await _creatureIdInput.fill(creatureID.toString());
+          await page.waitForTimeout(800); // F16
           await page.waitForTimeout(300);  // wait for DebouncedNumericInput debounce/onBlur flush before next click (JNG-6391)
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
           await openAddAndApplyFilters(page, apiHelper, [
                { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
           ]);
-          await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'burning bush 󰅙' }).locator('input[type="checkbox"]').check() /* F3 */;
           await page.getByTestId(ViewSignTable.actions.add.id).click();
           await page.waitForTimeout(200);
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id), /.*get$/);
@@ -133,7 +137,7 @@ test.describe('Test the row operations on Planet', () => {
                { attributeName: 'message', startOption: 'Like', option: 'Like', value: "message1", type: 'text' },
           ]);
 
-          await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'Message1' }).locator('input[type="checkbox"]').check() /* F3 */;
           await Promise.all([
                page.waitForResponse(resp => resp.url().includes('api/ActionGroupTest/God/God/View/Creature/talkToGod') && resp.status() !== 400),
                page.getByTestId(ViewMessageTable.actions.viewPlanetViewGroup_2RightCreaturesTalkToGodCallOperation.id).click()
@@ -194,7 +198,7 @@ test.describe('Test the row operations on Planet', () => {
                { attributeName: 'message', startOption: 'Like', option: 'Like', value: "message1", type: 'text' },
           ]);
 
-          await page.getByRole('row', { name: 'Select row Message1' }).getByLabel('Select row').check();
+          await page.getByRole('row', { name: 'Message1' }).locator('input[type="checkbox"]').check() /* F3 */;
           await Promise.all([
                page.waitForResponse(resp => resp.url().includes('api/ActionGroupTest/God/God/View/Creature/talkToGod') && resp.status() !== 400),
                page.getByTestId(ViewMessageTable.actions.viewCreatureTableTalkToGodCallOperation.id).click()
