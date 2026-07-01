@@ -303,12 +303,9 @@ test.describe('Test the single association table component', () => {
     });
 
 
-    // F10: tests the Create-from-AddSelector/OpenSelectorDialog flow. Wave 1+2 deliberately
-    // hides OpenCreateFormAction-bound buttons in selector-dialog mode (see template comment in
-    // judo-ui-react-template/src/main/resources/actor/src/components/table/LazyTable.tsx.hbs).
-    // The Create button no longer exists inside the AddSelector/SetSelector dialog DOM, so no
-    // testid (or label) can locate it. Re-enable when an equivalent flow is provided upstream.
-    test.skip('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
+    // F10 UNSKIPPED (2026-07-01): react-template revert 5dea8679 restored the Create button in
+    // AddSelector/SetSelector dialog DOM. Re-enabling to validate the revert.
+    test('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB2Name = TEST_DATA_PREFIX + faker.string.alpha(10);

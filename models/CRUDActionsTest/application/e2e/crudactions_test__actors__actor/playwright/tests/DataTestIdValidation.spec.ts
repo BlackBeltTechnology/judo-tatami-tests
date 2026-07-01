@@ -111,7 +111,8 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     // BoxManyRelations has no view-page and no row-level operations beyond Delete,
     // so the DataGrid renders no row-action dropdown trigger — only the inline Delete.
     // The catalogue's `rowActions.view.id` is therefore unaddressable in DOM by design.
-    await expect(page.getByTestId(rowActions.delete.id).first()).toBeVisible();
+    // F11 row-suffixed testids: match by prefix.
+    await expect(page.locator(`[data-testid^="${rowActions.delete.id}-"]`).first()).toBeVisible();
   });
 
   test('form fields and actions have testids', async ({ page }) => {
@@ -252,7 +253,8 @@ test.describe('Data-testid validation for BoxManyRelations entity', () => {
     // for this entity (no view-page, no row-level operations besides Delete), so
     // the catalogue's `rowActions.view.id` is unaddressable in DOM by design.
     const itemsTable = page.getByTestId(items._id);
-    await expect(itemsTable.getByTestId(items.rowActions.rowDelete.id).first()).toBeVisible();
+    // F11 row-suffixed testids: match by prefix within embedded table scope.
+    await expect(itemsTable.locator(`[data-testid^="${items.rowActions.rowDelete.id}-"]`).first()).toBeVisible();
   });
 
   test('ItemInfo sub-entity form has testids', async ({ page }) => {

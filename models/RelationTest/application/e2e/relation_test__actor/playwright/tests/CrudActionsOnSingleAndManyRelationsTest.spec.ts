@@ -136,12 +136,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
     };
 
-    // F10: tests the Create-from-AddSelector/OpenSelectorDialog flow. Wave 1+2 deliberately
-    // hides OpenCreateFormAction-bound buttons in selector-dialog mode (see template comment in
-    // judo-ui-react-template/src/main/resources/actor/src/components/table/LazyTable.tsx.hbs).
-    // The Create button no longer exists inside the AddSelector/SetSelector dialog DOM, so no
-    // testid (or label) can locate it. Re-enable when an equivalent flow is provided upstream.
-    test.skip('Test Many Association/Association (TransferB)', async ({ page }) => {
+    // F10 UNSKIPPED (2026-07-01): react-template revert 5dea8679 restored the Create button in
+    // AddSelector/SetSelector dialog DOM. Re-enabling to validate the revert.
+    test('Test Many Association/Association (TransferB)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
@@ -173,7 +170,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: 'The B', type: 'text' },
         ]);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T.rowActions.remove.id).first(), /.*list$/);
+        // F11 row-suffixed testids: DOM emits `${rowActions.remove.id}-<row.__identifier>`; match by prefix.
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${TB_T.rowActions.remove.id}-"]`).first(), /.*list$/);
         await page.waitForTimeout(1000);
 
         await openClearAndApplyFilters(page,apiHelper,1);
@@ -182,8 +180,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
             { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferB, type: 'text' },
         ]);
 
-        // Row-action kebab carries a non-unique ClassType testid (per-entity-class, not per-row); kept as-is.
-        await page.getByTestId('Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType').click();
+        // Row-action kebab: DOM emits `${classTypeId}-<row.__identifier>` under F11; match by prefix.
+        await page.locator(`[data-testid^="Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType-"]`).first().click();
         // mui-menu-option: menuitem 'Delete' text inside open kebab menu.
         await page.getByText('Delete').click();
         // F2: 'Yes' delete confirm dialog — DOM has testid, catalogue does not.
@@ -215,7 +213,8 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await page.getByRole('gridcell', {name: 'The B'}).click();
         await page.getByTestId(TransferObjectBTransferObject_View.actions.back.id).click();
 
-        await page.getByTestId(TB_T.rowActions.remove.id).first().click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${TB_T.rowActions.remove.id}-"]`).first().click();
 
         await page.getByTestId(TB_T.toolbarActions.add.id).click();
         await openClearAndApplyFilters(page, apiHelper, 1);
@@ -416,8 +415,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await expect(page.getByRole('tabpanel')).toContainText(transferE4);
         // Row now contains an extra RelationType button alongside the delete button, making plain
         // getByRole('button') ambiguous (strict-mode violation). Pin to the row-delete testid.
+        // F11 row-suffixed testids: match by prefix within the row scope.
         await page.getByRole('row', { name: `${transferE4}` })
-            .getByTestId(MANY_AGGR_COMP.rowActions.rowDelete.id).click();
+            .locator(`[data-testid^="${MANY_AGGR_COMP.rowActions.rowDelete.id}-"]`).click();
         await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click(); // F2
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectATransferObject_View.actions.update.id), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE);
@@ -447,8 +447,9 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectETransferObject_View.actions.back.id), /.*get$/);
         await expect(page.getByRole('tabpanel')).toContainText(transferE2Update);
         // Row contains an extra RelationType button alongside the delete button; pin to the row-delete testid.
+        // F11 row-suffixed testids: match by prefix within the row scope.
         await page.getByRole('row', { name: `${transferE2Update}` })
-            .getByTestId(MANY_AGGR_COMP.rowActions.rowDelete.id).click();
+            .locator(`[data-testid^="${MANY_AGGR_COMP.rowActions.rowDelete.id}-"]`).click();
         await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click(); // F2
 
     });
@@ -492,17 +493,15 @@ test.describe('Test CRUD actions on single and many relations', () => {
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TransferObjectDTransferObject_View.actions.back.id), /.*list$/);
         await expect(page.getByRole('grid')).toContainText(transferDUpdate);
         // Single remaining row: rowActions.delete (per-row '󰗨 Delete' that opens Yes-confirm; not bulkDelete which uses Execute Operations).
-        await page.getByTestId(TD_T.rowActions.delete.id).click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${TD_T.rowActions.delete.id}-"]`).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id), /.*list$/); // F2
         await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
     });
 
-    // F10: tests the Create-from-AddSelector/OpenSelectorDialog flow. Wave 1+2 deliberately
-    // hides OpenCreateFormAction-bound buttons in selector-dialog mode (see template comment in
-    // judo-ui-react-template/src/main/resources/actor/src/components/table/LazyTable.tsx.hbs).
-    // The Create button no longer exists inside the AddSelector/SetSelector dialog DOM, so no
-    // testid (or label) can locate it. Re-enable when an equivalent flow is provided upstream.
-    test.skip('Test Many Association/Association inline (TransferF)', async ({ page }) => {
+    // F10 UNSKIPPED (2026-07-01): react-template revert 5dea8679 restored the Create button in
+    // AddSelector/SetSelector dialog DOM. Re-enabling to validate the revert.
+    test('Test Many Association/Association inline (TransferF)', async ({ page }) => {
         const transferA = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferC2 = TEST_DATA_PREFIX + faker.string.alpha(10);
         await prepareOwner(page, transferA, transferC2);
@@ -605,9 +604,10 @@ test.describe('Test CRUD actions on single and many relations', () => {
         // After Apply (1), only transferF's row is visible. The per-row Remove fires ~remove immediately
         // (no queue / no Execute Operation(s) panel). Use the catalog testid to disambiguate from the
         // toolbar bulk-Remove (legacy `.nth(1)` hit the toolbar bulk button and queued 3 removes — see trace).
+        // F11 row-suffixed testids: DOM emits `${rowActions.remove.id}-<row.__identifier>`; match by prefix within the row scope.
         await apiHelper.triggerAndWaitWithRegex(page,
             page.getByRole('row', { name: `${transferF}`, exact: true })
-                .getByTestId(MANY_ASSOC_ASSOC_INLINE.rowActions.remove.id),
+                .locator(`[data-testid^="${MANY_ASSOC_ASSOC_INLINE.rowActions.remove.id}-"]`),
             /.*remove$/);
         await page.getByRole('button', { name: '󰈲 Filter (1)' }).click();
         await page.getByRole('button', { name: 'Clear all' }).click();

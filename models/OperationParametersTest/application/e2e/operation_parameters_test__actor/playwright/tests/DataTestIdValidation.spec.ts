@@ -105,16 +105,16 @@ test.describe('Data-testid validation for Florists access table', () => {
 
     // delete is inline on the row — scope to the fixture row to avoid strict-mode
     // matches against leftover deployed-DB rows when the filter doesn't narrow.
-    await expect(page.getByRole('row', { name }).getByTestId(rowActions.delete.id)).toBeVisible();
+    await expect(page.getByRole('row', { name }).locator(`[data-testid^="${rowActions.delete.id}-"]`)).toBeVisible();
 
     // view + row-level operation buttons are inside the row-action dropdown (opened via 󰍝 glyph —
     // no generated testid for the dropdown trigger itself, documented under Not Rendered)
     // Florists has no view-page navigation in this actor, so `rowActions.view.id` is
     // intentionally not rendered — dropdown only contains operation buttons.
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.createBouquet.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createBouquetPlan.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.decorateGarden.id)).toBeVisible();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquet.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquetPlan.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.decorateGarden.id}-"]`)).toBeVisible();
   });
 });
 
@@ -327,15 +327,15 @@ test.describe('Data-testid validation for Gardeners access table', () => {
       { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
-    await expect(page.getByRole('row', { name }).getByTestId(rowActions.delete.id)).toBeVisible();
+    await expect(page.getByRole('row', { name }).locator(`[data-testid^="${rowActions.delete.id}-"]`)).toBeVisible();
 
     // Gardeners has no view-page navigation in this actor, so `rowActions.view.id` is
     // intentionally not rendered — dropdown only contains operation buttons.
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.createGarden.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.growFlowers.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.mownTheLawn.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.pickFlowers.id)).toBeVisible();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
+    await expect(page.locator(`[data-testid^="${rowActions.createGarden.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.growFlowers.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.mownTheLawn.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.pickFlowers.id}-"]`)).toBeVisible();
   });
 });
 
@@ -645,11 +645,11 @@ test.describe('Data-testid validation for row-level operation dialog smoke', () 
     const name = await prepareFloristRow(page);
     const rowActions = FloristInfoTable.table.table.rowActions;
 
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
 
-    await expect(page.getByTestId(rowActions.createBouquet.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createBouquetPlan.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.decorateGarden.id)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquet.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquetPlan.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.decorateGarden.id}-"]`)).toBeVisible();
   });
 
   test('Gardeners row dropdown exposes operation-button testids', async ({ page }) => {
@@ -684,12 +684,12 @@ test.describe('Data-testid validation for row-level operation dialog smoke', () 
       { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: name, type: 'text' },
     ]);
 
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
 
-    await expect(page.getByTestId(rowActions.createGarden.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.growFlowers.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.mownTheLawn.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.pickFlowers.id)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createGarden.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.growFlowers.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.mownTheLawn.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.pickFlowers.id}-"]`)).toBeVisible();
   });
 
   // Flowers row dropdown and view page tests are omitted: Flowers is read-only
@@ -975,10 +975,10 @@ test.describe('Data-testid validation for row-level operation triggers', () => {
     const rowActions = FloristInfoTable.table.table.rowActions;
 
     // Row dropdown trigger — scoped to the filtered row via data-testid
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.createBouquet.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.createBouquetPlan.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.decorateGarden.id)).toBeVisible();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquet.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createBouquetPlan.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.decorateGarden.id}-"]`)).toBeVisible();
   });
 
   /* -- Section 13.2: Gardeners row-level operation trigger testids -- */
@@ -986,10 +986,10 @@ test.describe('Data-testid validation for row-level operation triggers', () => {
     const name = await prepareGardenerRow(page);
     const rowActions = GardenerInfoTable.table.table.rowActions;
 
-    await page.getByRole('row', { name }).locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.createGarden.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.growFlowers.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.mownTheLawn.id)).toBeVisible();
-    await expect(page.getByTestId(rowActions.pickFlowers.id)).toBeVisible();
+    await page.getByRole('row', { name }).locator('[data-testid*="/ClassType-"]').click();
+    await expect(page.locator(`[data-testid^="${rowActions.createGarden.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.growFlowers.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.mownTheLawn.id}-"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.pickFlowers.id}-"]`)).toBeVisible();
   });
 });

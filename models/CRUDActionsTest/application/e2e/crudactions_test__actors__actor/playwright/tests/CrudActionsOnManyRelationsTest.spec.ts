@@ -276,7 +276,8 @@ test.describe('Test CRUD actions on many relations', () => {
 
         await expect(page.getByRole('main')).toContainText(name_update);
 
-        await page.getByTestId(boxView.derivedRelations.smallItems.rowActions.rowDelete.id).first().click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${boxView.derivedRelations.smallItems.rowActions.rowDelete.id}-"]`).first().click();
 
         await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
     });
@@ -326,7 +327,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await expect(page.getByRole('grid')).toContainText(thingName1);
         await expect(page.getByRole('grid')).toContainText('huge');
 
-        await page.getByRole('row', { name: `${thingName1} huge` }).getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.delete.id).click();
+        // F11 row-suffixed testids: match by prefix within row scope.
+        await page.getByRole('row', { name: `${thingName1} huge` }).locator(`[data-testid^="${ThingInfoThingInfo.thingInfo.thingInfo.rowActions.delete.id}-"]`).click();
 
         await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
@@ -572,7 +574,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.rowActions.remove.id).click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${boxView.storedAssociationRelations.recycledItems.rowActions.remove.id}-"]`).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
         // wait for derived table to surely update
         await page.waitForTimeout(300);
@@ -595,7 +598,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await addFilter(page, 'NAME', 'Like', 'Equal', nameInternal3, 'text');
         await applyFilters(page, apiHelper, 1, false);
 
-        await page.getByTestId(boxView.storedAssociationRelations.recycledItems.rowActions.remove.id).click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${boxView.storedAssociationRelations.recycledItems.rowActions.remove.id}-"]`).first().click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(boxViewActions.update.id), /.*get$/);
 
         await expect(recycledItems.first()).not.toContainText(nameInternal3);
@@ -794,7 +798,8 @@ test.describe('Test CRUD actions on many relations', () => {
             { attributeName: 'NAME', startOption: 'Like', option: 'Equal', value: needleName, type: 'text' },
         ]);
         // we need to wait for the remove to update before we delete afterwards :D
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ThingInfoThingInfo.thingInfo.thingInfo.rowActions.remove.id).first(), /.*list$/);
+        // F11 row-suffixed testids: match by prefix.
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${ThingInfoThingInfo.thingInfo.thingInfo.rowActions.remove.id}-"]`).first(), /.*list$/);
 
         await openClearAndApplyFilters(page, apiHelper, 1);
         // Remount the RecycledThings grid to clear MUI DataGrid's
@@ -1010,7 +1015,8 @@ test.describe('Test CRUD actions on many relations', () => {
         await page.getByTestId(itemViewActions.back.id).click();
 
 
-        await page.getByTestId(ItemInfoItemInfo.itemInfo.itemInfo.rowActions.remove.id).click();
+        // F11 row-suffixed testids: match by prefix.
+        await page.locator(`[data-testid^="${ItemInfoItemInfo.itemInfo.itemInfo.rowActions.remove.id}-"]`).first().click();
 
         await expect(page.getByRole('grid')).toContainText('No results found.');
 

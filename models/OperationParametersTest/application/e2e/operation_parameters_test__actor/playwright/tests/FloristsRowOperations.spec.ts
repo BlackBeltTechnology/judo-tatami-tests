@@ -49,7 +49,7 @@ test.describe('Test Florists row operations', () => {
         // Row-action kebab opener — mui-icon-caret exempt per design D5 (DOM testid exists but is non-unique across rows and not catalogue-enumerated).
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.createBouquetPlan.id), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${floristTableRow.createBouquetPlan.id}-"]`), /.*list$/);
 
         // BouquetPlanView output.
         await expect(page.getByTestId(BouquetPlanView.view.rELATIONS.roses._id)).toContainText('Rose');
@@ -72,7 +72,7 @@ test.describe('Test Florists row operations', () => {
         // mui-icon-caret exempt.
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.createBouquet.id), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${floristTableRow.createBouquet.id}-"]`), /.*get$/);
 
         // BouquetView output.
         await expect(page.getByTestId(BouquetView.view.pretty.id).locator('input')).toBeChecked();
@@ -102,7 +102,7 @@ test.describe('Test Florists row operations', () => {
         // mui-icon-caret exempt.
         await page.getByRole('button', { name: '󰍝' }).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(floristTableRow.decorateGarden.id), /.*get$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${floristTableRow.decorateGarden.id}-"]`), /.*get$/);
 
         // FlowerGardenView output (NOT GardenView — verified via runtime probe in FloristsOperations.spec.ts).
         await expect(page.getByTestId(FlowerGardenView.view.address.id).locator('input')).toHaveValue('52 Silk Road, Rainbow City');

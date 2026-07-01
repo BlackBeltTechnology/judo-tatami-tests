@@ -46,7 +46,7 @@ test.describe('Test Gardeners row operations', () => {
         // Row-action kebab (mui-icon-caret exempt).
         await page.getByRole('button', { name: '󰍝' }).click();
         // Menu item — gardenerTableRow.createGarden (label="CreateGarden" in catalogue; rendered as 'createGarden' in DOM but the testid is what matters).
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableRow.createGarden.id), /.*template$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${gardenerTableRow.createGarden.id}-"]`), /.*template$/);
 
         await createGarden(page, gardenName);
     
@@ -103,7 +103,7 @@ test.describe('Test Gardeners row operations', () => {
 
         // Row-action kebab (mui-icon-caret exempt).
         await page.getByRole('button', { name: '󰍝' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableRow.mownTheLawn.id), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${gardenerTableRow.mownTheLawn.id}-"]`), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'string', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
@@ -139,7 +139,7 @@ test.describe('Test Gardeners row operations', () => {
 
         // Row-action kebab (mui-icon-caret exempt).
         await page.getByRole('button', { name: '󰍝' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableRow.growFlowers.id), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${gardenerTableRow.growFlowers.id}-"]`), /.*range$/);
 
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -177,7 +177,7 @@ test.describe('Test Gardeners row operations', () => {
 
         // Row-action kebab (mui-icon-caret exempt).
         await page.getByRole('button', { name: '󰍝' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableRow.growFlowers.id), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${gardenerTableRow.growFlowers.id}-"]`), /.*range$/);
 
         
         await openAddAndApplyFilters(page, apiHelper, [
@@ -217,7 +217,7 @@ test.describe('Test Gardeners row operations', () => {
 
         // Row-action kebab (mui-icon-caret exempt).
         await page.getByRole('button', { name: '󰍝' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(gardenerTableRow.pickFlowers.id), /.*range$/);
+        await apiHelper.triggerAndWaitWithRegex(page, page.locator(`[data-testid^="${gardenerTableRow.pickFlowers.id}-"]`), /.*range$/);
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
