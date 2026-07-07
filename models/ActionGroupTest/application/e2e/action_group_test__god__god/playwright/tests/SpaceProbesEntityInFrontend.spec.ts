@@ -42,6 +42,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.waitForTimeout(800); // F16
           // MUI v8 DatePicker no longer exposes a placeholder — drive it via the modeled label.
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1998');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_F.relations.observedStarsComposition.toolbarActions.create.id), /.*template$/);
           const _spStarName = page.getByTestId(StarForm.form.name.id).locator('input');
@@ -91,6 +92,7 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByTestId(SP_V.attributes.mass.id).locator('input').fill('1235');
           await page.waitForTimeout(800); // F16
           await fillPrimitiveField(page, 'LastMissionDate', '11/11/1999');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await page.getByTestId(SP_V_ACTIONS.update.id).click();
 
           await expect(page.getByTestId(SP_V.attributes.name.id).locator('input')).toHaveValue(probeNameUpdated);
@@ -110,7 +112,8 @@ test.describe('Test the space probe entity on Frontend', () => {
 
           // MUI v8: row toolbar exposes both a delete and a view button under the same row;
           // disambiguate by testid suffix.
-          await page.getByRole('row', { name: 'Select row' }).getByTestId(/TabularReferenceTableRowDeleteButton$/).click();
+          // F11 regex variant: react-template now emits `${scalar}-<rowUUID>`, so match by prefix `-` instead of end-of-string `$`.
+          await page.getByRole('row', { name: 'Select row' }).getByTestId(/TabularReferenceTableRowDeleteButton-/).click();
           await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(SP_V_ACTIONS.update.id), /.*~get$/);
@@ -130,7 +133,8 @@ test.describe('Test the space probe entity on Frontend', () => {
           await expect(page.getByRole('grid')).toContainText(starName01);
 
           await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByTestId(StarTable.table.table.rowActions.remove.id).click();
+          // F11 prefix-match for per-row-suffixed row action (portal-scoped, .first()).
+          await page.locator(`[data-testid^="${StarTable.table.table.rowActions.remove.id}-"]`).first().click();
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);
           await expect(page.getByRole('grid')).not.toContainText(starName01);
@@ -159,7 +163,8 @@ test.describe('Test the space probe entity on Frontend', () => {
           await page.getByTestId(StarTable.actions.add.id).click();
 
           await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByTestId(StarTable.table.table.rowActions.delete.id).click();
+          // F11 prefix-match for per-row-suffixed row action.
+          await page.locator(`[data-testid^="${StarTable.table.table.rowActions.delete.id}-"]`).first().click();
           await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
           await expect(tableHelper.getRows(page)).toHaveCount(0);

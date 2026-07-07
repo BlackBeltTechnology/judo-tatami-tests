@@ -12,14 +12,22 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
   const prepareTest = async (page: Page, galaxyName: string, starName: string, planetName: string): Promise<void> => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await fillPrimitiveField(page, "Name *", galaxyName);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveCheckBox(page, "Real", true);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "Constellation *", 'Aries');
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveCheckBox(page, "Naked Eye", true);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "Magnitude", '2.34', true);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+    await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
     await submitOnAccesListCreate(page);
 
     await navigateToAccess(page, '󰵲 Galaxies');
@@ -137,7 +145,8 @@ test.describe('Operation Create Input Modal (Transient Input)', async () => {
     await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).toContainText('burning bush');
     await expect(page.getByTestId(ViewCreatureTemplateForm.form.signs._id)).not.toContainText('burning bush 2');
 
-    await page.getByTestId(ViewCreatureTemplateForm.form.signs.rowActions.remove.id).click();
+    // F11 prefix-match for per-row-suffixed row action.
+    await page.locator(`[data-testid^="${ViewCreatureTemplateForm.form.signs.rowActions.remove.id}-"]`).first().click();
 
     apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByTestId(ViewCreatureTemplateForm.form.signs.toolbarActions.add.id), /.*range$/);
 

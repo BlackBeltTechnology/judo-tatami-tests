@@ -57,7 +57,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.keyboard.press('Tab');
         await page.waitForTimeout(250);
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -105,7 +105,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.keyboard.press('Tab');
         await page.waitForTimeout(250);
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -151,7 +151,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
         await page.waitForTimeout(800);
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -179,7 +179,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -245,7 +245,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
         await page.getByTestId(IE_F.inlineEditTransfer_Form.field.id).locator('input').fill(inlineTransferName);
         await page.waitForTimeout(800);
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -273,7 +273,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, compontenLocator.getByLabel('Save'), /.*validate$/); ;
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_Form.inlineEditTransfer_Form.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -345,7 +345,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
         await page.waitForTimeout(200);
 
         // check values
@@ -398,7 +398,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
         await page.waitForTimeout(200);
 
         // check values
@@ -450,7 +450,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -543,7 +543,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -637,7 +637,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -708,7 +708,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationAssociation.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -778,7 +778,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -847,7 +847,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await page.getByRole('gridcell', { name: inlineTransferName }).click();
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
                 
         // check values
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;
@@ -863,7 +863,7 @@ test.describe('Test the inline edit feature in aggregation table component', () 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(IE_V.actions.update.id), /.*get$/); 
 
-        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.toolbarActions.inlineCreate.id).click();
+        await page.getByTestId(InlineEditTransferInlineEditTransfer_View_Edit.inlineEditTransfer_View_Edit.manyAggregationComposition.fieldActions.inlineCreate.id /* W5 post-revert: catalog rename toolbarActions.inlineCreate -> fieldActions.inlineCreate; see reports/relationtest-spec-workarounds-2026-07-07.md#post-revert-delta */).click();
         await page.waitForTimeout(200);
 
         // Inline-create row uses BooleanSelectEditInputCell (MUI TextField select) which adds wrapper divs;

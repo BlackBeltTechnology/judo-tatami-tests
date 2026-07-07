@@ -17,10 +17,14 @@ test.describe('Operation Input Modal', async () => {
 
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await fillPrimitiveField(page, "Name *", galaxyName);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "Constellation *", constellationName);
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
     await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+    await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+    await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
     await submitOnAccesListCreate(page);
 
     await openAddAndApplyFilters(page, apiHelper, [

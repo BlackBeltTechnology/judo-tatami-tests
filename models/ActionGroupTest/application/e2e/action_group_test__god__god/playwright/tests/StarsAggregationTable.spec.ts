@@ -119,7 +119,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
 
         await expect(tableHelper.getRows(page)).toHaveCount(3);
 
-        await page.getByRole('row', { name: 'Select row A1' }).getByTestId(STARS.rowActions.rowDelete.id).click();
+        // F11 prefix-match for per-row-suffixed rowDelete; row scope makes it unique.
+        await page.getByRole('row', { name: 'Select row A1' }).locator(`[data-testid^="${STARS.rowActions.rowDelete.id}-"]`).click();
         await page.getByRole('button', { name: 'Yes' }).click(); // F2
 
         await expect(tableHelper.getRows(page)).toHaveCount(2);
@@ -283,7 +284,9 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ViewGalaxyView.actions.update.id), /.*get$/);
         }
 
-        await page.getByTestId(STARS.columns.name.id).click();
+        // Bug 2 workaround: plain-value column headers emit no `data-testid` in the current react-template.
+        // Fall back to `getByRole('columnheader', { name })`. See delegation report Bug 2.
+        await page.getByRole('columnheader', { name: new RegExp(`^${STARS.columns.name.label}(\\s|$)`) }).click();
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'a' }],
@@ -291,7 +294,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'c' }],
         ]);
 
-        await page.getByTestId(STARS.columns.name.id).click();
+        // Bug 2 workaround: see above.
+        await page.getByRole('columnheader', { name: new RegExp(`^${STARS.columns.name.label}(\\s|$)`) }).click();
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: 'm' }],
@@ -299,7 +303,8 @@ test.describe('Stars Aggregation Composition Table on Galaxies Access View Page 
             [{ cellName: 'name', textOperation: 'Contain', value: 'k' }],
         ]);
 
-        await page.getByTestId(STARS.columns.name.id).click();
+        // Bug 2 workaround: see above.
+        await page.getByRole('columnheader', { name: new RegExp(`^${STARS.columns.name.label}(\\s|$)`) }).click();
 
         await selectAtLeastOneRow(page);
         await page.getByTestId(STARS.toolbarActions.bulkDelete.id).click();

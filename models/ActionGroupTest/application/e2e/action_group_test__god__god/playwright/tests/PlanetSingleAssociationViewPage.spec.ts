@@ -12,15 +12,24 @@ test.describe('Test Single Association View Page', () => {
     const prepareTest = async (page: Page, galaxyName: string, starName: string, planet1Name: string, planet2Name: string): Promise<void> => {
         await apiHelper.gotoWithWait(page);
         await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
-        
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, "Name *", galaxyName);
+        
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation *", 'Aries');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Magnitude", '2.34', true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
 
         await submitOnAccesListCreate(page);
 

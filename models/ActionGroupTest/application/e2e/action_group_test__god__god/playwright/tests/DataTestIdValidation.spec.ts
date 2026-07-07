@@ -47,7 +47,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const form = ViewGalaxyForm.form;
     const actions = ViewGalaxyForm.actions;
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await page.getByTestId(form.name.id).locator('input').click();
     await page.getByTestId(form.name.id).locator('input').fill(galaxyName);
     await page.waitForTimeout(800); // F16
@@ -163,16 +163,19 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     // is the only stable handle. See testreport's Fallback Selectors section.
     const tableContainer = page.getByTestId(ViewGalaxyTable.table.table._id).locator('.MuiDataGrid-virtualScroller');
     await tableContainer.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
-    // Delete button is directly visible in the row actions column
-    await expect(page.getByTestId(rowActions.delete.id)).toBeVisible(); // F19 candidate
+    // Delete button is directly visible in the row actions column.
+    // F11 workaround: react-template now emits per-row `${scalar}-${rowUUID}`, prefix-match required.
+    await expect(page.locator(`[data-testid^="${rowActions.delete.id}-"]`).first()).toBeVisible();
 
     // View and operation buttons are inside the row action dropdown
-    // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown)
-    await page.locator('[data-testid$="/ClassType"]').click();
-    await expect(page.getByTestId(rowActions.view.id)).toBeVisible(); // F19 candidate
-    await expect(page.getByTestId(rowActions.createDarkMatter.id)).toBeVisible(); // F19 candidate
-    await expect(page.getByTestId(rowActions.createIntergalacticDust.id)).toBeVisible(); // F19 candidate
-    await expect(page.getByTestId(rowActions.createInterstellarMedium.id)).toBeVisible(); // F19 candidate
+    // (transferOperationsDisplayed=0, so all non-CRUD actions go to dropdown).
+    // Kebab `$=` → `*=` with `-` because the discriminator id is now per-row-suffixed.
+    await page.locator('[data-testid*="/ClassType-"]').first().click();
+    // F11 prefix-match (menu items also carry -<rowUUID> now).
+    await expect(page.locator(`[data-testid^="${rowActions.view.id}-"]`).first()).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createDarkMatter.id}-"]`).first()).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createIntergalacticDust.id}-"]`).first()).toBeVisible();
+    await expect(page.locator(`[data-testid^="${rowActions.createInterstellarMedium.id}-"]`).first()).toBeVisible();
   });
 
   // --- 3. Galaxy Form Page Tests ---
@@ -183,8 +186,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
   test('form fields and actions have testids', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     // Form container
     await expect(page.getByTestId(ViewGalaxyForm._id)).toBeVisible();
     await expect(page.getByTestId(ViewGalaxyForm.form._id)).toBeVisible();
@@ -210,8 +212,7 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     const form = ViewGalaxyForm.form;
     const actions = ViewGalaxyForm.actions;
 
@@ -421,11 +422,13 @@ test.describe('Data-testid validation for Galaxy entity', () => {
     const row = starsTable.getByRole('row', { name: new RegExp(starName) });
 
     // Delete is directly visible (only CRUD action with a defined action function)
-    await expect(row.getByTestId(stars.rowActions.rowDelete.id)).toBeVisible(); // F19 candidate
+    // F11 workaround: prefix-match per-row-suffixed testid; row scope makes it unique.
+    await expect(row.locator(`[data-testid^="${stars.rowActions.rowDelete.id}-"]`)).toBeVisible();
 
-    // View is inside the row action dropdown (transferOperationsDisplayed=0)
-    await row.locator('[data-testid$="/RelationType"]').click();
-    await expect(page.getByTestId(stars.rowActions.view.id)).toBeVisible(); // F19 candidate
+    // View is inside the row action dropdown (transferOperationsDisplayed=0).
+    // Kebab `$=` → `*=` with `-` + F11 prefix-match for the menu item.
+    await row.locator('[data-testid*="/RelationType-"]').click();
+    await expect(page.locator(`[data-testid^="${stars.rowActions.view.id}-"]`).first()).toBeVisible();
   });
 
   // Opens the Star create form and verifies that the page container, form visual element,
@@ -512,7 +515,7 @@ test.describe('Primitive field type testids are present', () => {
     const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await page.getByTestId(ViewGalaxyForm.form.name.id).locator('input').fill(galaxyName);
     await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
@@ -541,8 +544,7 @@ test.describe('Primitive field type testids are present', () => {
   test('SpaceShip form has TimeTypeTypeTimeInput testid', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, '󰑣 Spaceships');
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await expect(page.locator(`[id="${ReadOnlyTestSpaceShipTransferSpaceShipTransfer_Form.spaceShipTransfer_Form.attributes.launches.id}"]`)).toBeVisible(); // F17
   });
 
@@ -551,8 +553,7 @@ test.describe('Primitive field type testids are present', () => {
   test('Matter form has EnumerationTypeCombo testid', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, /Matters/);
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await expect(page.getByTestId(ViewMatterForm.form.type.id)).toBeVisible();
   });
 
@@ -568,8 +569,7 @@ test.describe('BinaryTypeInput testids are present', () => {
   test('GalaxyDocumentTransfer form has BinaryTypeInput container and sub-action testids', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, /Documents/);
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     const form = BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form.galaxyDocumentTransfer_Form;
     const jpgAndWord = form.group.jpgAndWord;
 
@@ -637,8 +637,10 @@ await openAddAndApplyFilters(page, apiHelper, [
     // OUTSIDE the <tr>; the menu-item click MUST stay page-scoped. Only one dropdown is open
     // at a time, so strict-mode is safe.
     const creatureRow = page.getByRole('row', { name: new RegExp(`Select row ${creatureName}`) });
-    await creatureRow.locator('[data-testid$="/ClassType"]').click();
-    await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
+    // Kebab `$=` → `*=` with `-` for the per-row-suffixed dropdown chevron.
+    await creatureRow.locator('[data-testid*="/ClassType-"]').click();
+    // F11 prefix-match for the menu item (portal-scoped, .first()).
+    await page.locator(`[data-testid^="${ViewCreatureTable.table.table.rowActions.talkToGod.id}-"]`).first().click();
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
   });
@@ -654,8 +656,7 @@ test.describe('Association table action testids are present', () => {
   test('GalaxyDocumentTransfer storages table has TabularReferenceTableAddSelectorOpenButton testid', async ({ page }) => {
     await apiHelper.gotoWithWait(page);
     await navigateToAccess(page, /Documents/);
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     const storages = BinaryTypeTestGalaxyDocumentTransferGalaxyDocumentTransfer_Form.galaxyDocumentTransfer_Form.storages;
     // Add button is visible even on an empty embedded association table
     await expect(page.getByTestId(storages.toolbarActions.add.id)).toBeVisible();
@@ -695,8 +696,9 @@ await openAddAndApplyFilters(page, apiHelper, [
 
     // Dropdown opener is per-row; menu items live in a portal (Popper). See sibling test above.
     const creatureRow = page.getByRole('row', { name: new RegExp(`Select row ${creatureName}`) });
-    await creatureRow.locator('[data-testid$="/ClassType"]').click();
-    await page.getByTestId(ViewCreatureTable.table.table.rowActions.talkToGod.id).click();
+    // Kebab `$=` → `*=` with `-` + F11 prefix-match for menu item.
+    await creatureRow.locator('[data-testid*="/ClassType-"]').click();
+    await page.locator(`[data-testid^="${ViewCreatureTable.table.table.rowActions.talkToGod.id}-"]`).first().click();
     // Back button is always visible on the Message selector page
     await expect(page.getByTestId(ViewMessageTable.actions.back.id)).toBeVisible();
   });
@@ -716,7 +718,7 @@ test.describe('Data-testid validation for Star Systems entity', () => {
     const name = TEST_DATA_PREFIX + faker.string.alpha(10);
     const form = CreatePageTestStarSystemTransferStarSystemTransfer_Form;
     await navigateToStarSystemsTable(page);
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await page.getByTestId(form.starSystemTransfer_Form.attributes.name.id).locator('input').fill(name);
     await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
@@ -733,8 +735,9 @@ await openAddAndApplyFilters(page, apiHelper, [
     const innerTable = CreatePageTestStarSystemTransferStarSystemTransfer_Table.starSystemTransfer_Table.starSystemTransfer_Table;
     // Dropdown opener is per-row; the view menu item lives in a portal (Popper).
     const row = page.getByRole('row', { name: new RegExp(`Select row ${name}`) });
-    await row.locator('[data-testid$="/ClassType"]').click();
-    await page.getByTestId(innerTable.rowActions.view.id).click();
+    // Kebab `$=` → `*=` with `-` + F11 prefix-match for menu item.
+    await row.locator('[data-testid*="/ClassType-"]').click();
+    await page.locator(`[data-testid^="${innerTable.rowActions.view.id}-"]`).first().click();
     return name;
   };
 
@@ -755,8 +758,7 @@ await openAddAndApplyFilters(page, apiHelper, [
 
   test('Star Systems create form fields and actions are present', async ({ page }) => {
     await navigateToStarSystemsTable(page);
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     const form = CreatePageTestStarSystemTransferStarSystemTransfer_Form;
     await expect(page.getByTestId(form._id)).toBeVisible();
     await expect(page.getByTestId(form.starSystemTransfer_Form._id)).toBeVisible();
@@ -793,7 +795,7 @@ test.describe('Data-testid validation for Space Probes entity', () => {
     const name = TEST_DATA_PREFIX + faker.string.alpha(10);
     const form = EntitiesOnFrontendSpaceProbeSpaceProbe_Form;
     await navigateToSpaceProbesTable(page);
-    await createOnAccesList(page);
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     await page.getByTestId(form.spaceProbe_Form.attributes.name.id).locator('input').fill(name);
     await page.waitForTimeout(800); // F16
     await page.waitForTimeout(300);
@@ -809,8 +811,9 @@ await openAddAndApplyFilters(page, apiHelper, [
     const innerTable = EntitiesOnFrontendSpaceProbeSpaceProbe_Table.spaceProbe_Table.spaceProbe_Table;
     // Dropdown opener is per-row; the view menu item lives in a portal (Popper).
     const row = page.getByRole('row', { name: new RegExp(`Select row ${name}`) });
-    await row.locator('[data-testid$="/ClassType"]').click();
-    await page.getByTestId(innerTable.rowActions.view.id).click();
+    // Kebab `$=` → `*=` with `-` + F11 prefix-match for menu item.
+    await row.locator('[data-testid*="/ClassType-"]').click();
+    await page.locator(`[data-testid^="${innerTable.rowActions.view.id}-"]`).first().click();
     return name;
   };
 
@@ -833,8 +836,7 @@ await openAddAndApplyFilters(page, apiHelper, [
 
   test('Space Probes create form fields and actions are present', async ({ page }) => {
     await navigateToSpaceProbesTable(page);
-    await createOnAccesList(page);
-
+    await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
     const form = EntitiesOnFrontendSpaceProbeSpaceProbe_Form;
     await expect(page.getByTestId(form._id)).toBeVisible();
     await expect(page.getByTestId(form.spaceProbe_Form._id)).toBeVisible();

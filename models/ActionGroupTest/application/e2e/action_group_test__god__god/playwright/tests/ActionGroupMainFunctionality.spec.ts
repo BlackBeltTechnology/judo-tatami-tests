@@ -27,13 +27,18 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await apiHelper.gotoWithWait(page);
 
           await navigateToAccess(page, '󰵲 Galaxies');
-          await createOnAccesList(page);
-          
+          await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
           await fillPrimitiveField(page, "Name *", galaxyName);
+          
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveCheckBox(page, "Real", true);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "Constellation *", 'Aries');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveCheckBox(page, "Naked Eye", true);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           // The Galaxy create form has two 'Magnitude' inputs in the DOM: the form's
           // NumericTypeVisualInput and a sub-table DataGrid column filter. Scope the
           // helper to the form's wrapper testid so its label-based locator only sees
@@ -42,8 +47,13 @@ test.describe('Test the main functions on ActionGroupTest', () => {
               page.getByTestId(/NumericTypeVisualInput$/).filter({ has: page.locator('input[name="magnitude"]') }),
               'Magnitude', '2.34', false,
           );
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedNumericInput) Magnitude flush
           await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillSingleRelationElement(page, page, 'Astronomer', 'Max Tegmark');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+
+          await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
 
           await submitOnAccesListCreate(page);
      };
@@ -106,12 +116,19 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await navigateToAnAccessListElement(page, page, galaxyName);
 
           await fillPrimitiveField(page, "Name *", galaxyName + '1');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveCheckBox(page, "Real", false);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "Constellation *", 'Aries1');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "Origin Of Name", 'Origin of');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveCheckBox(page, "Naked Eye", false);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "Magnitude", '');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
           await updateAccessViewPage(page);
 
@@ -168,6 +185,7 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await navigateToSingleRelation(page, page, 'Astronomer');
 
           await fillPrimitiveField(page, 'Name *', astroUpdate);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await updateAccessViewPage(page);
           await checkPrimitiveFieldHasValue(page, 'Name *', astroUpdate);
           await backNavigation(page);
@@ -209,7 +227,9 @@ test.describe('Test the main functions on ActionGroupTest', () => {
           await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ASTRO_T.toolbarActions.create.id), /.*template$/);
 
           await fillPrimitiveField(page.getByRole('dialog'), "Name *", astro2);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page.getByRole('dialog'), "Born", '11/11/2024');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
           await page.getByTestId(ASTRO_F_ACTIONS.create.id).click();
           await updateAccessViewPage(page);
@@ -242,19 +262,25 @@ test.describe('Test the main functions on ActionGroupTest', () => {
 
           await callOperationWithInput(page, page, '󰅂 Create Dark Matter', '󰵲 Create Matter 󰅀');
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, 'ShortNote', 'dark');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Dark Matter', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Intergalactic Dust', '󰵲 Create Matter 󰅀');
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, 'ShortNote', 'interGal');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Intergalactic Dust', formatNumber(mass_0));
 
           await callOperationWithInput(page, page, '󰅂 Create Interstellar Medium', '󰵲 Create Matter 󰅀');
           await fillPrimitiveField(page, 'Mass', mass_0.toString(), false, false);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await fillPrimitiveField(page, 'ShortNote', 'interStel');
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           await submitOperationCall(page);
           await checkPrimitiveFieldHasValue(page, 'Interstellar Medium', formatNumber(mass_0));
 

@@ -54,6 +54,7 @@ test.describe('Test the requiredBy, enabledBy features', () => {
           const pad = (n: number) => n.toString().padStart(2, '0');
           const firstTripValue = `${pad(firstTrip.getMonth() + 1)}/${pad(firstTrip.getDate())}/${firstTrip.getFullYear()} ${pad(firstTrip.getHours())}:${pad(firstTrip.getMinutes())}:${pad(firstTrip.getSeconds())}`;
           await fillPrimitiveField(page, 'FirstTrip', firstTripValue);
+          await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
           const _name = page.getByTestId(SS_F.attributes.name.id).locator('input');
           await _name.click(); await _name.fill(spaceShipName);
           await page.waitForTimeout(800); // F16

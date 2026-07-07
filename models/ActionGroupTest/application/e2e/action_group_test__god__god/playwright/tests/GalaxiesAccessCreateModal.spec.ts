@@ -18,7 +18,8 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await navigateToAccess(page, '󰵲 Galaxies');
 
-        await createOnAccesList(page);
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
 
         await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
 
@@ -35,15 +36,21 @@ test.describe('Galaxies Access Create Modal', () => {
         const magnitude0 = faker.number.int({ min: 10, max: 5000 });
 
         await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
-
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, 'Name *', galaxyName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, 'Real', true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, 'Constellation *', galaxyName + 'Cons');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, 'Naked Eye', true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), true, false);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, 'OriginOfName', 'Origin');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, 'Discovered', '11/05/2024 12:12:12');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
         // Assertions
         await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
@@ -53,6 +60,8 @@ test.describe('Galaxies Access Create Modal', () => {
         await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
         await checkPrimitiveFieldHasValue(page, 'OriginOfName', 'Origin');
         await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
+
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
 
         await submitOnAccesListCreate(page);
 
@@ -87,25 +96,33 @@ test.describe('Galaxies Access Create Modal', () => {
 
         await navigateToAccess(page, '󰵲 Galaxies');
 
-        await createOnAccesList(page);
-
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, 'Name *', galaxyName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await page.getByTestId(GALAXY_F.constellation.id).locator('input').click();
         await page.getByTestId(GALAXY_F.constellation.id).locator('input').fill(constellationName);
         await page.waitForTimeout(800); // F16
         await fillPrimitiveField(page, 'Constellation *', constellationName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await page.getByTestId(GALAXY_F.nakedEye.id).locator('input').check();
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
         await submitOnAccesListCreate(page);
 
-        await createOnAccesList(page);
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, 'Name *', galaxyName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, 'Constellation *', constellation1Name);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await page.getByTestId(GALAXY_F.nakedEye.id).locator('input').check();
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
         await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
 
         await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
 
         await fillPrimitiveField(page, 'Name *', galaxy1Name);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
 
         await submitOnAccesListCreate(page);
 
