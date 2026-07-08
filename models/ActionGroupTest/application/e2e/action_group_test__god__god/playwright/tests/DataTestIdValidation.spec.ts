@@ -621,7 +621,7 @@ test.describe('Action button testids are present', () => {
     await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(
       page,
-      page.getByTestId(ViewCreatureTemplateForm.actions.operationFormCallButton.id),
+      page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id /* W9 post-revert: nonexistent leaf `operationFormCallButton` -> context-decorated catalog path; see reports/actiongroup-spec-workarounds-2026-07-07.md */),
       /.*~get$/,
     );
 
@@ -684,7 +684,7 @@ test.describe('Association table action testids are present', () => {
     await page.waitForTimeout(200);
     await apiHelper.triggerAndWaitWithRegex(
       page,
-      page.getByTestId(ViewCreatureTemplateForm.actions.operationFormCallButton.id),
+      page.getByTestId(ViewCreatureTemplateForm.actions.viewPlanetViewGroup_2RightCreaturesCreateCreatureOperationFormCallButton.id /* W9 post-revert: nonexistent leaf `operationFormCallButton` -> context-decorated catalog path; see reports/actiongroup-spec-workarounds-2026-07-07.md */),
       /.*~get$/,
     );
 
