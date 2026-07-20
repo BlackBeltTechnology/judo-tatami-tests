@@ -66,3 +66,45 @@ templates:
   templateName: models/model/judo-karaf.env.hbs
   actorTypeBased: false
   factoryExpression: "#model.models"
+
+- name: runtime-e2e/.generator-ignore
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/.generator-ignore'"
+  templateName: models/model/application/e2e/actor/generator-ignore.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/package.json
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/package.json'"
+  templateName: models/model/application/e2e/actor/playwright/package.json.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/playwright.config.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/playwright.config.ts'"
+  templateName: models/model/application/e2e/actor/playwright/playwright.config.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/E2ETarget.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/helpers/E2ETarget.ts'"
+  templateName: models/model/application/e2e/actor/playwright/helpers/E2ETarget.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/TestIdHelper.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/helpers/TestIdHelper.ts'"
+  templateName: models/model/application/e2e/actor/playwright/helpers/TestIdHelper.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/TableHelper.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/helpers/TableHelper.ts'"
+  templateName: models/model/application/e2e/actor/playwright/helpers/TableHelper.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/ApiHelper.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/helpers/ApiHelper.ts'"
+  templateName: models/model/application/e2e/actor/playwright/helpers/ApiHelper.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"

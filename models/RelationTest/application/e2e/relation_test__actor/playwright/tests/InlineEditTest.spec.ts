@@ -1,9 +1,15 @@
-import { test, expect, type Page, Locator } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { byTestId, testIds } from '../helpers/TestIdHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { InlineEditTransferInlineEditTransfer_Form, InlineEditTransferInlineEditTransfer_View_Edit } from '../helpers/visualElementIds/VisualElementIds';
+import {
+    NavigationItems,
+    InlineEditTransferInlineEditTransfer_Form,
+    InlineEditTransferInlineEditTransfer_Table,
+    InlineEditTransferInlineEditTransfer_View_Edit
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Test the inline edit feature in aggregation table component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -25,6 +31,40 @@ test.describe('Test the inline edit feature in aggregation table component', () 
     const getGridCellInput = (locator: Locator, row: number, cellName: string) => {
         return tableHelper.getCellInput(tableHelper.getRow(locator, row), cellName);
     }
+
+    test('Runtime inline create exposes default values through canonical draft row IDs', async ({ page }) => {
+        const inlineTransferName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const form = InlineEditTransferInlineEditTransfer_Form;
+        const tablePage = InlineEditTransferInlineEditTransfer_Table;
+        const table = form.inlineEditTransfer_Form.manyAggregationAssociation;
+        const draft = { __tempId: 'inline-0' };
+        const cell = (column: string) => byTestId(page, testIds.cell(table._id, draft, column));
+
+        await page.setViewportSize({ width: 1920, height: 1080 });
+        await apiHelper.gotoWithWait(page);
+        await byTestId(page, testIds.navigation(NavigationItems.inlineEditTransfer.id)).click();
+
+        await byTestId(
+            page,
+            testIds.button(tablePage.inlineEditTransfer_Table.inlineEditTransfer_Table.toolbarActions.create)
+        ).click();
+        await byTestId(page, testIds.input(form.inlineEditTransfer_Form.field.id)).fill(inlineTransferName);
+        await expect(byTestId(page, testIds.table(table._id))).toBeVisible();
+
+        await byTestId(
+            page,
+            testIds.button(table.toolbarActions.inlineCreate)
+        ).click();
+
+        await expect(byTestId(page, testIds.row(table._id, draft))).toHaveCount(1);
+        await expect(cell('booleanAttr').locator('input')).toBeChecked();
+        await expect(cell('dateAttr').locator('input')).toHaveValue('2024-11-04');
+        await expect(cell('doubleAttr').locator('input')).toHaveValue('1.1');
+        await expect(cell('emailAttr').locator('input')).toHaveValue('judo@esm.com');
+        await expect(cell('intAttr').locator('input')).toHaveValue('1');
+        await expect(cell('stringAttr').locator('input')).toHaveValue('Hello');
+        await expect(cell('timestampAttr').locator('input')).toHaveValue('2024-11-03T14:31');
+    });
 
     // TESTS ON FORM
     test('Default values are presented in inline create on Form Page (Aggregation Association)', async ({ page }) => {

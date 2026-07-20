@@ -3,7 +3,39 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
-import { TransferObjectATransferObject_View } from '../helpers/visualElementIds/VisualElementIds';
+import { byTestId, testIds } from '../helpers/TestIdHelper';
+import {
+    NavigationItems,
+    TransferObjectATransferObject_Form,
+    TransferObjectATransferObject_Table,
+    TransferObjectATransferObject_View,
+    TransferObjectBTransferObject_Table,
+    TransferObjectCTransferObject_Form,
+    TransferObjectCTransferObject_Table,
+    TransferObjectDTransferObject_Table,
+    TransferObjectETransferObject_Form,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+const TA_F = TransferObjectATransferObject_Form.transferObject_Form;
+const TA_T = TransferObjectATransferObject_Table.transferObject_Table.transferObject_Table;
+const TA_V = TransferObjectATransferObject_View.transferObject_View;
+const TB_T = TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table;
+const TC_F = TransferObjectCTransferObject_Form.transferObject_Form;
+const TC_T = TransferObjectCTransferObject_Table.transferObject_Table.transferObject_Table;
+const TD_T = TransferObjectDTransferObject_Table.transferObject_Table.transferObject_Table;
+const TE_F = TransferObjectETransferObject_Form.transferObject_Form;
+
+const button = (page: Page, element: { id: string; actionType?: string }) => byTestId(page, testIds.button(element));
+const fieldInput = (page: Page, element: { id: string }) => byTestId(page, testIds.fieldRole(element.id, 'input'));
+
+// DebouncedTextField commits its value on blur; Playwright fill() does not blur,
+// so flush explicitly (Tab) and wait past the debounce window before the value
+// is read by a create/add action (JNG-6391/6393 onBlur-flush pattern).
+const fillField = async (page: Page, element: { id: string }, value: string) => {
+    await fieldInput(page, element).fill(value);
+    await fieldInput(page, element).press('Tab');
+    await page.waitForTimeout(300);
+};
 
 
 test.describe('Test CRUD actions on single and many relations', () => {
@@ -34,51 +66,71 @@ test.describe('Test CRUD actions on single and many relations', () => {
     const prepareOwner = async (page: Page, transferName: string, transferC: string) => {
         await apiHelper.gotoWithWait(page);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectC' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
+        await apiHelper.triggerAndWaitWithRegex(page, byTestId(page, testIds.navigation(NavigationItems.transferObjectC.id)), /.*~list$/);
+        await button(page, TC_T.toolbarActions.create).click();
+        await fillField(page, TC_F.field, transferC);
+        await apiHelper.triggerAndWaitWithRegex(page, button(page, TransferObjectCTransferObject_Form.actions.create), /.*list$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectA' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferName);
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
-        ]);
-        await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Add' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).nth(1).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferE);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝', exact: true }).nth(1), /.*template$/);
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferESingle);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*range$/);
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferC, type: 'text' },
-        ], true);
-        await page.getByRole('row', { name: `Select row ${transferC}` }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/);
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Field', startOption: 'Like', option: 'Like', value: transferName, type: 'text' },
-        ], true);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferName }), /.*get$/);
-        await expect(page.getByRole('textbox', { name: 'Field' })).toHaveValue(transferName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰠷 ManyAssociationAssociation' }), /.*list$/);
-        await page.waitForTimeout(200);
-        await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-        await expect(page.getByRole('tabpanel')).toContainText(transferC);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰠷 ManyAssociationComposition' }), /.*list$/);
-        await page.waitForTimeout(200);
-        await expect(page.getByRole('grid').getByRole('row')).toHaveCount(1);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-        await expect(page.getByRole('tabpanel')).toContainText(transferE);
+        await apiHelper.triggerAndWaitWithRegex(page, byTestId(page, testIds.navigation(NavigationItems.transferObjectA.id)), /.*~list$/);
+        await button(page, TA_T.toolbarActions.create).click();
+        await fillField(page, TA_F.field, transferName);
+        await button(page, TA_F.manyAggregationAssociation.toolbarActions.add).click();
+        const transferCResponse = await tableHelper.applyFilter(
+            page, apiHelper, TransferObjectCTransferObject_Table._id, button(page, TC_T.toolbarActions.filter), transferC
+        );
+        if (!transferCResponse) throw new Error('expected a TransferObject C selector response');
+        const transferCData = await apiHelper.getTransfer(transferCResponse, 'field', transferC);
+        await tableHelper.selectRow(page, TC_T._id, transferCData);
+        await button(page, TransferObjectCTransferObject_Table.actions.add).click();
+
+        await button(page, TA_F.manyAggregationComposition.toolbarActions.create).click();
+        await byTestId(page, testIds.fieldRole(TE_F.field.id, 'input')).waitFor({ state: 'visible' });
+        await fillField(page, TE_F.field, transferE);
+        await button(page, TransferObjectETransferObject_Form.actions.create).click();
+        await expect(button(page, TransferObjectETransferObject_Form.actions.create)).toBeHidden();
+
+        await byTestId(page, testIds.fieldRole(TA_F.singleAggregationComposition.id, 'button', 'create')).click();
+        await fieldInput(page, TE_F.field).waitFor({ state: 'visible' });
+        await fillField(page, TE_F.field, transferESingle);
+        await button(page, TransferObjectETransferObject_Form.actions.create).click();
+        await expect(button(page, TransferObjectETransferObject_Form.actions.create)).toBeHidden();
+
+        await apiHelper.triggerAndWaitWithRegex(
+            page,
+            byTestId(page, testIds.fieldRole(TA_F.singleAggregationAssociation.id, 'button', 'set')),
+            /.*range$/
+        );
+        const selectorFilter = byTestId(
+            page,
+            testIds.fieldRole(TA_F.singleAggregationAssociation.id, 'selector', 'filter')
+        ).locator('input');
+        const [transferCSetResponse] = await apiHelper.triggerAndWaitWithAction(
+            page,
+            selectorFilter.fill(transferC),
+            /.*range$/
+        );
+        const transferCSetData = await apiHelper.getTransfer(transferCSetResponse, 'field', transferC);
+        await tableHelper.revealRow(page, TA_F.singleAggregationAssociation.id, transferCSetData);
+        await tableHelper.getRow(page, TA_F.singleAggregationAssociation.id, transferCSetData).click();
+        await byTestId(page, testIds.fieldRole(TA_F.singleAggregationAssociation.id, 'selector', 'confirm')).click();
+        await expect(byTestId(page, testIds.fieldRole(TA_F.singleAggregationAssociation.id, 'selector'))).toBeHidden();
+        await apiHelper.triggerAndWaitWithRegex(page, button(page, TransferObjectATransferObject_Form.actions.create), /.*list$/);
+
+        const transferAResponse = await tableHelper.applyFilter(
+            page, apiHelper, TransferObjectATransferObject_Table._id, button(page, TA_T.toolbarActions.filter), transferName
+        );
+        if (!transferAResponse) throw new Error('expected a TransferObject A list response');
+        const transferAData = await apiHelper.getTransfer(transferAResponse, 'field', transferName);
+        await apiHelper.triggerAndWaitWithRegex(page, byTestId(page, testIds.rowAction(TA_T._id, transferAData, 'view')), /.*get$/);
+        await expect(fieldInput(page, TA_V.field)).toHaveValue(transferName);
+        await apiHelper.triggerAndWaitWithRegex(page, button(page, TA_V.manyAssociationAssociation), /.*list$/);
+        await expect(tableHelper.getRows(page, TB_T._id)).toHaveCount(1);
+        await button(page, TransferObjectBTransferObject_Table.actions.back).click();
+        await expect(tableHelper.getRows(page, TA_F.manyAggregationAssociation._id)).toContainText(transferC);
+        await apiHelper.triggerAndWaitWithRegex(page, button(page, TA_V.manyAssociationComposition), /.*list$/);
+        await expect(tableHelper.getRows(page, TD_T._id)).toHaveCount(1);
+        await button(page, TransferObjectDTransferObject_Table.actions.back).click();
+        await expect(tableHelper.getRows(page, TA_F.manyAggregationComposition._id)).toContainText(transferE);
         await expect(page.getByRole('tabpanel')).toContainText('No results found.');
     };
 
