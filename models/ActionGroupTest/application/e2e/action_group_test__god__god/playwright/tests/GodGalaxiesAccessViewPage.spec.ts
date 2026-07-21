@@ -3,6 +3,13 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from '../helpers/utils';
+import { ViewGalaxyView, ViewMatterCreatorForm } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_V = ViewGalaxyView.view.group;
+const GALAXY_V_STARS = GALAXY_V.group.stars;
+const MATTER_FORM = ViewMatterCreatorForm.form;
+const MATTER_F_ACTIONS = ViewMatterCreatorForm.actions;
 
 test.describe('Galaxies Access View Page', () => {
     const tableHelper : TableHelper = new TableHelper();
@@ -11,15 +18,24 @@ test.describe('Galaxies Access View Page', () => {
     const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
         await apiHelper.gotoWithWait(page);
         await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, "Name *", galaxyName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation *", 'Aries');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Magnitude", '2.34', true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillSingleRelationElement(page, page, 'Astronomer', 'Jocelyn Bell Burnell');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
         await submitOnAccesListCreate(page);
     };
 
@@ -66,16 +82,18 @@ test.describe('Galaxies Access View Page', () => {
 
         await navigateToAnAccessListElement(page, page, galaxyName);
 
-        await expect(page.getByRole('combobox', { name: 'Astronomer' })).toHaveValue('Jocelyn Bell Burnell');
+        await expect(page.getByTestId(GALAXY_V.discoverer.astronomer.id).locator('input')).toHaveValue('Jocelyn Bell Burnell');
 
         await page.getByRole('button', { name: '󰵲 Create Matter 󰅀' }).click();
         await page.getByText('Create Dark Matter').click();
-        await page.getByLabel('Mass').fill(mass0.toString());
-        await page.getByLabel('ShortNote').click();
-        await page.getByLabel('ShortNote').fill('dark');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+        await page.getByTestId(MATTER_FORM.mass.id).locator('input').fill(mass0.toString());
+        await page.waitForTimeout(800); // F16
+        await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').click();
+        await page.getByTestId(MATTER_FORM.shortNote.id).locator('input').fill('dark');
+        await page.waitForTimeout(800); // F16
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(MATTER_F_ACTIONS.viewGalaxyViewGroupGroup_3ActionGroupCreateDarkMatterOperationFormCallButton.id), /.*get$/);
 
-        await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
+        await page.getByTestId(GALAXY_V.group_3.matter.id).click();
 
         await expect(tableHelper.getRows(page)).toHaveCount(1);
         await assertRows(tableHelper, page, [
@@ -121,14 +139,23 @@ test.describe('Galaxies Access View Page', () => {
         await navigateToAnAccessListElement(page, page, galaxyName);
 
         await fillPrimitiveField(page, "Name *", galaxyName1);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", false);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation *", 'Aries1');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Origin Of Nam", 'Origin of');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", false);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Magnitude", '');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await updateAccessViewPage(page);
 
         await checkPrimitiveFieldHasValue(page, "Name *", galaxyName1);
@@ -169,7 +196,10 @@ test.describe('Galaxies Access View Page', () => {
         await navigateToAnAccessListElement(page, page, galaxyName);
     
         await fillPrimitiveField(page, "Name *", '');
+    
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation *", '');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
         await updateAccessViewPage(page, '󰆓 Update', /.*update/);
 
@@ -192,13 +222,24 @@ test.describe('Galaxies Access View Page', () => {
         await page.getByRole('gridcell', { name: galaxyName }).click();
 
         await fillPrimitiveField(page, "Name *", '');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation  *", '');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
 
-        await openCollectionRelationElementCreate(page, starsTable);
+        // After fillPrimitiveField('') the Constellation input still has a pending 200ms
+        // debounce that only flushes on blur (DebouncedTextField/Numeric onBlur-flush
+        // pattern from JNG-6391/6393). Playwright's fill() does NOT trigger blur, so the
+        // form stays dirty-pending and the inner Stars Create button's onClick is gated.
+        // Tab + wait > debounce window before clicking. Click target uses stable testid
+        // from VisualElementIds catalog. See diagnosis 2026-04-30.
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(250);
+        await page.getByTestId(ViewGalaxyView.view.group.group.stars.toolbarActions.create.id).click();
         await submitCollectioRelationElementCreate(page, starsTable);
 
         await expect(page.getByText('Missing required attribute.')).toBeVisible();
         await fillPrimitiveField(page.getByRole('dialog'), "Name", 'A');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await page.waitForTimeout(200);
         await submitCollectioRelationElementCreate(page, starsTable);
         await page.waitForTimeout(200);
@@ -221,25 +262,29 @@ test.describe('Galaxies Access View Page', () => {
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: galaxyName }), /.*get$/);
         
-        await createOnAccesList(page);
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page.getByRole('dialog'), "Name", starName);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
         await submitOnAccesListCreate(page);
 
         await fillPrimitiveField(page, "Name", galaxyName + '_Diff');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation", 'Aries_Diff');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await page.waitForTimeout(200);
 
         await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeDisabled();
-        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.create.id)).toBeDisabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.export.id)).toBeDisabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.filter.id)).toBeEnabled();
 
         await updateAccessViewPage(page);
 
         await expect(page.getByRole('row', { name: 'Select row ' + starName }).getByRole('button')).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󱪝 Create' })).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󱀮 Export' })).toBeEnabled();
-        await expect(page.getByRole('button', { name: '󰈲 Filter' })).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.create.id)).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.export.id)).toBeEnabled();
+        await expect(page.getByTestId(GALAXY_V_STARS.toolbarActions.filter.id)).toBeEnabled();
         
     });
 
