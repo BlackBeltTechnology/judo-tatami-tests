@@ -3,6 +3,10 @@ import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 import { faker } from '@faker-js/faker';
+import { ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const GALAXY_T = ViewGalaxyTable.table.table;
 
 test.describe('The Galaxies Access Table Page loads, filters, and sorts data', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -10,19 +14,29 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
 
     const prepareTest = async (page: Page, galaxyName: string, magnitude?: number): Promise<void> => {
         await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
-        
+        await apiHelper.triggerAndWaitWithRegexTolerant(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/, 3000); // W8 post-revert: template prefetch tolerance (replaces createOnAccesList)
         await fillPrimitiveField(page, "Name *", galaxyName);
+        
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Real", false);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "Constellation *", 'Aries');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         await fillPrimitiveCheckBox(page, "Naked Eye", false);
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         if (magnitude){
             await fillPrimitiveField(page, "Magnitude", magnitude.toString(), true, false);
+            await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
         }
         await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+        await page.waitForTimeout(250); // W7 post-revert: Bug 3 (DebouncedTextField) per-fill debounce flush
+        await page.waitForTimeout(400); // W6 post-revert: Bug 3 (DebouncedTextField) debounce flush before submit
         await submitOnAccesListCreate(page);
         await page.waitForTimeout(200);
 };
@@ -351,7 +365,11 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameC }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Name' }));
+        // MUI v8: sort triggers via the columnheader role-element, not the inner
+        // .MuiDataGrid-columnHeaderTitle span. Same pattern as the matters spec.
+        // Bug 2 workaround: plain-value column headers emit no `data-testid` in the current react-template.
+        // Fall back to `getByRole('columnheader', { name })`. See delegation report Bug 2.
+        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: new RegExp(`^${GALAXY_T.columns.name.label}(\\s|$)`) }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameF }],
@@ -359,7 +377,8 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameD }],
         ]);
 
-        await apiHelper.triggerAndWait(page, page.locator('.MuiDataGrid-columnHeaderTitle', { hasText: 'Magnitude' }));
+        // Bug 2 workaround: see above.
+        await apiHelper.triggerAndWait(page, page.getByRole('columnheader', { name: new RegExp(`^${GALAXY_T.columns.magnitude.label}(\\s|$)`) }));
 
         await assertRows(tableHelper, page, [
             [{ cellName: 'name', textOperation: 'Contain', value: galaxyNameE }],
