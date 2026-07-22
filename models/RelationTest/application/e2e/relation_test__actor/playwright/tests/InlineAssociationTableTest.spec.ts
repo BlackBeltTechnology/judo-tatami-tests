@@ -3,6 +3,34 @@ import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TEST_DATA_PREFIX, openAddAndApplyFilters, openClearAndApplyFilters, applyFilters, addFilter } from '../helpers/utils';
+import {
+    InlineSingleAssociationsInlineSingleAssociations_Form,
+    InlineSingleAssociationsInlineSingleAssociations_Table,
+    InlineSingleAssociationsInlineSingleAssociations_View_Edit,
+    TransferObjectBTransferObject_Form,
+    TransferObjectBTransferObject_Table,
+    TransferObjectBTransferObject_View,
+    TransferObjectDTransferObject_Form,
+    TransferObjectDTransferObject_View,
+    Sidebar,
+    PlatformTestIds,
+} from '../helpers/visualElementIds/VisualElementIds';
+
+// Catalogue path aliases (lexical disambiguation per design D2).
+const ISA_F = InlineSingleAssociationsInlineSingleAssociations_Form.inlineSingleAssociations_Form;
+const ISA_F_ACTIONS = InlineSingleAssociationsInlineSingleAssociations_Form.actions;
+const ISA_T = InlineSingleAssociationsInlineSingleAssociations_Table.inlineSingleAssociations_Table.inlineSingleAssociations_Table;
+const ISA_V = InlineSingleAssociationsInlineSingleAssociations_View_Edit.inlineSingleAssociations_View_Edit;
+const TB_F = TransferObjectBTransferObject_Form.transferObject_Form;
+const TB_F_ACTIONS = TransferObjectBTransferObject_Form.actions;
+const TB_T = TransferObjectBTransferObject_Table.transferObject_Table.transferObject_Table;
+const TB_T_ACTIONS = TransferObjectBTransferObject_Table.actions;
+const TB_V = TransferObjectBTransferObject_View.transferObject_View;
+const TB_V_ACTIONS = TransferObjectBTransferObject_View.actions;
+const TD_F = TransferObjectDTransferObject_Form.transferObject_Form;
+const TD_F_ACTIONS = TransferObjectDTransferObject_Form.actions;
+const TD_V = TransferObjectDTransferObject_View.transferObject_View;
+const TD_V_ACTIONS = TransferObjectDTransferObject_View.actions;
 
 test.describe('Test the single association table component', () => {
     const tableHelper: TableHelper = new TableHelper();
@@ -11,19 +39,21 @@ test.describe('Test the single association table component', () => {
     const prepareOwner = async (page: Page, transferAName: string, transferB1Name: string, transferB2Name: string) => {
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await page.waitForTimeout(800);
+        await page.getByTestId(TB_F_ACTIONS.create.id).click();
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB2Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
+        await page.getByTestId(ISA_T.toolbarActions.create.id).click();
 
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
@@ -32,7 +62,7 @@ test.describe('Test the single association table component', () => {
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
@@ -41,11 +71,12 @@ test.describe('Test the single association table component', () => {
         ], true);
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(transferAName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(ISA_F.name.id).locator('input').click();
+        await page.getByTestId(ISA_F.name.id).locator('input').fill(transferAName);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(ISA_F_ACTIONS.create.id), /.*list$/); 
 
         await openAddAndApplyFilters(page, apiHelper, [
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: transferAName, type: 'text' },
@@ -64,32 +95,34 @@ test.describe('Test the single association table component', () => {
 
         await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
 
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toHaveValue(transferB1Name);
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toHaveValue(transferB1Name);
 
         await page.getByRole('button', { name: '󰈈' }).first().click();
-        await expect(page.getByLabel('Field')).toHaveValue(transferB1Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TB_V.field.id).locator('input')).toHaveValue(transferB1Name);
+        await page.getByTestId(TB_V_ACTIONS.back.id).click();
 
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
 
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toBeEmpty();
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
 
         await page.getByRole('button', { name: '󱪝' }).first().click();
-        await page.getByLabel('Field').fill(transferB3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*get$/); 
 
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toHaveValue(transferB3Name);
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toHaveValue(transferB3Name);
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB3Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toHaveValue(transferB3Name);
 
         await page.getByRole('button', { name: '󰅀' }).first().click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toBeEmpty();
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toBeEmpty();
 
 
         await page.getByRole('button', { name: '󰌷' }).click();
@@ -100,10 +133,10 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
         await page.getByText('BackSet').click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toHaveValue(transferB1Name);
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toHaveValue(transferB1Name);
 
     });
 
@@ -115,19 +148,20 @@ test.describe('Test the single association table component', () => {
 
         await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
 
-        await expect(page.getByRole('combobox', { name: 'SingleReqAssAssB' })).toHaveValue(transferB2Name);
+        await expect(page.getByTestId(ISA_V.singleReqAssAssB.id).locator('input')).toHaveValue(transferB2Name);
 
         await page.getByRole('button', { name: '󰈈' }).first().click();
-        await expect(page.getByLabel('Field')).toHaveValue(transferB1Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TB_V.field.id).locator('input')).toHaveValue(transferB1Name);
+        await page.getByTestId(TB_V_ACTIONS.back.id).click();
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: transferAName }), /.*get$/);
 
@@ -140,9 +174,9 @@ test.describe('Test the single association table component', () => {
 
         await page.getByRole('gridcell', { name: transferB3Name }).click();
         await page.getByText('BackSet').click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'SingleReqAssAssB' })).toHaveValue(transferB3Name);
+        await expect(page.getByTestId(ISA_V.singleReqAssAssB.id).locator('input')).toHaveValue(transferB3Name);
 
     });
 
@@ -150,14 +184,15 @@ test.describe('Test the single association table component', () => {
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
 
         await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'TransferObjectB' }), /.*~list$/); 
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage5.id), /.*~list$/); 
 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*list$/); 
+        await page.getByTestId(TB_T.toolbarActions.create.id).click();
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB1Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*list$/); 
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'InlineSingleAssociations' }), /.*~list$/); 
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(Sidebar.navItems.accessTablePage7.id), /.*~list$/); 
+        await page.getByTestId(ISA_T.toolbarActions.create.id).click();
         await page.getByRole('button', { name: '󰌷' }).first().click();
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -165,15 +200,15 @@ test.describe('Test the single association table component', () => {
         ], true);
 
         await page.getByRole('gridcell', { name: transferB1Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
+        await page.getByTestId(TB_T_ACTIONS.set.id).click();
         await page.waitForTimeout(200);
-        await page.getByRole('button', { name: '󰆓 Create' }).click(); 
+        await page.getByTestId(ISA_F_ACTIONS.create.id).click(); 
 
         await Promise.all([
             page.waitForResponse(resp => resp.url().includes('api/RelationTest/Actor/Actor/inlineSingleAssociations/~create') && resp.status() === 400),
-            page.getByRole('button', { name: '󰆓 Create' }).click()
+            page.getByTestId(ISA_F_ACTIONS.create.id).click()
         ]);
-        await expect(page.getByRole('button', { name: '󰆓 Create' })).toBeVisible();
+        await expect(page.getByTestId(ISA_F_ACTIONS.create.id)).toBeVisible();
 
     });
 
@@ -185,21 +220,22 @@ test.describe('Test the single association table component', () => {
 
         await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
 
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toHaveValue(transferB1Name);
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toHaveValue(transferB1Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toHaveValue(transferB1Name);
 
 
         await page.getByRole('button', { name: '󰈈' }).nth(2).click();
-        await expect(page.getByLabel('Field')).toHaveValue(transferB1Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TB_V.field.id).locator('input')).toHaveValue(transferB1Name);
+        await page.getByTestId(TB_V_ACTIONS.back.id).click();
 
         await page.getByRole('button', { name: '󰅀' }).nth(2).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
 
-        await expect(page.getByLabel('SingleDerivedAssAssB')).toBeEmpty();
-        await expect(page.getByRole('combobox', { name: 'SingleOpAssAssB' })).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleDerivedAssAssB.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleOpAssAssB.id).locator('input')).toBeEmpty();
 
     });
 
@@ -212,24 +248,26 @@ test.describe('Test the single association table component', () => {
         await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
 
         await page.getByRole('button', { name: '󱪝' }).click();
-        await page.getByLabel('Field').fill(transferD1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+        await page.getByTestId(TD_F.field.id).locator('input').fill(transferD1Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TD_F_ACTIONS.create.id), /.*get$/); 
 
-        await expect(page.getByLabel('SingleOpCompAssD')).toHaveValue(transferD1Name);
-        await expect(page.getByLabel('SingleOpCompAssD')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
 
         await page.getByRole('button', { name: '󰈈' }).nth(3).click();
-        await expect(page.getByLabel('Field')).toHaveValue(transferD1Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TD_V.field.id).locator('input')).toHaveValue(transferD1Name);
+        await page.getByTestId(TD_V_ACTIONS.back.id).click();
 
-        await expect(page.getByLabel('singleDerivedCompAssB')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toHaveValue(transferD1Name);
 
         await page.getByRole('button', { name: '󰅀' }).nth(3).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
-        await expect(page.getByLabel('SingleOpCompAssD')).toBeEmpty();
-        await expect(page.getByLabel('singleDerivedCompAssB')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
     });
     
     //https://blackbelt.atlassian.net/browse/JNG-5740
@@ -242,27 +280,31 @@ test.describe('Test the single association table component', () => {
         await prepareOwner(page, transferAName, transferB1Name, transferB2Name);
 
         await page.getByRole('button', { name: '󱪝' }).click();
-        await page.getByLabel('Field').fill(transferD1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*get$/); 
+        await page.getByTestId(TD_F.field.id).locator('input').fill(transferD1Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TD_F_ACTIONS.create.id), /.*get$/); 
 
-        await expect(page.getByLabel('SingleOpCompAssD')).toHaveValue(transferD1Name);
-        await expect(page.getByLabel('SingleOpCompAssD')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toHaveValue(transferD1Name);
 
         await page.getByRole('button', { name: '󰈈' }).nth(4).click();
-        await expect(page.getByLabel('Field')).toHaveValue(transferD1Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TD_V.field.id).locator('input')).toHaveValue(transferD1Name);
+        await page.getByTestId(TD_V_ACTIONS.back.id).click();
 
-        await expect(page.getByLabel('singleDerivedCompAssB')).toHaveValue(transferD1Name);
+        await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toHaveValue(transferD1Name);
 
         await page.getByRole('button', { name: '󰅀' }).nth(4).click();
         await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
+        // Row-menu 'Delete element' confirm: fires RowDeleteAction fragment → rowDeleteAction testid.
+        await page.getByTestId(PlatformTestIds.confirmDialog.rowDeleteAction.confirm.id).click();
 
-        await expect(page.getByLabel('SingleOpCompAssD')).toBeEmpty();
-        await expect(page.getByLabel('singleDerivedCompAssB')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleOpCompAssD.id).locator('input')).toBeEmpty();
+        await expect(page.getByTestId(ISA_V.singleDerivedCompAssB.id).locator('input')).toBeEmpty();
     });
 
 
+    // F10 UNSKIPPED (2026-07-01): react-template revert 5dea8679 restored the Create button in
+    // AddSelector/SetSelector dialog DOM. Re-enabling to validate the revert.
     test('Test Single Required Association/Association create overwrite in Table Component (TransferB)', async ({ page }) => {
         const transferAName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const transferB1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
@@ -274,15 +316,17 @@ test.describe('Test the single association table component', () => {
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Field' }).fill(transferB3Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*~get$/);
+        // Selector-dialog Create (uncatalogued at dialog scope; page-level TB_T.create.id resolves to overlaid table).
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝' }).last() /* dialog-overlay Create; testid uncatalogued at selector-dialog scope */, /.*template$/);
+        await page.getByTestId(TB_F.field.id).locator('input').fill(transferB3Name);
+        await page.waitForTimeout(800);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_F_ACTIONS.create.id), /.*~get$/);
 
         await page.waitForTimeout(200);
 
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }).nth(1), /.*~get$/);
-        await expect(page.getByLabel('Field')).toHaveValue(transferB3Name);
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
+        await expect(page.getByTestId(TB_V.field.id).locator('input')).toHaveValue(transferB3Name);
+        await page.getByTestId(TB_V_ACTIONS.back.id).click();
 
         await page.getByRole('button', { name: '󰅀' }).nth(1).click();
         await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
@@ -292,8 +336,8 @@ test.describe('Test the single association table component', () => {
         ], true);
 
         await page.getByRole('gridcell', { name: transferB2Name }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Set' }), /.*~get$/);
-        await expect(page.getByRole('combobox', { name: 'SingleReqAssAssB' })).toHaveValue(transferB2Name);
+        await apiHelper.triggerAndWaitWithRegex(page, page.getByTestId(TB_T_ACTIONS.set.id), /.*~get$/);
+        await expect(page.getByTestId(ISA_V.singleReqAssAssB.id).locator('input')).toHaveValue(transferB2Name);
 
     });
 

@@ -1,3 +1,18 @@
 {
-    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx4G -Xms100m -Xlog:disable"
-}
+      "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx1G -Xms100m -Xlog:disable",
+      "java.autobuild.enabled": false,
+      "java.import.maven.enabled": true,
+      "java.configuration.updateBuildConfiguration": "disabled",
+      "java.import.exclusions": [
+        "**/models/**",
+        "**/karaf-*/**",
+        "**/docker/**"
+      ],
+      "playwright.env": {
+        "PATH": "/home/balazs/.nvm/versions/node/v22.22.0/bin:${env:PATH}"
+      },
+      "playwright.configs": [
+        "models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright.config.ts",
+        "models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright.config.ts"
+      ]
+  }
