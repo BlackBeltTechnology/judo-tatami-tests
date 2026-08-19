@@ -157,3 +157,23 @@
 * Pick Some Flowers row operation (operation with mapped to as input and entity as output)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
+## Architecture
+
+The checked-in Playwright specs are engine-neutral. `PLAYWRIGHT_BASE_URL`
+selects either the React actor or the frontend-runtime actor; both executions
+use the same `tests/**/*.spec.ts` files, helpers, canonical `data-testid`
+grammar, backend API, and model baseline. No React-only or runtime-only spec
+tree is generated.
+
+CI generates one serialized matrix execution per test actor and engine. Each
+engine receives a separate `PLAYWRIGHT_STORAGE_STATE`, runs with retries
+disabled, and publishes its own HTML report and retained failure traces. The
+shared dataset is reset and re-seeded before each mutating engine run so the
+second engine cannot inherit records created by the first.
+
+Cross-engine differences remain visible. A one-sided selector failure is a
+selector-contract gap owned by the engine emitting the divergent DOM. A
+selector that resolves on both engines but behaves differently is an engine
+behavior defect. Repair `judo-ui-react-template` or `judo-frontend-runtime`,
+then rerun the unchanged spec; never add engine conditionals, fallback
+locators, dual-shape selectors, or permanent divergence skips.

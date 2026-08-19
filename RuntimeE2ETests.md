@@ -116,22 +116,256 @@ starting; it is not a frontend route error. Inspect `data/log/karaf.log` and
 wait for the database/Liquibase initialization to finish.
 
 Stop Karaf before rebuilding `target/assembly`, otherwise its mutable
-`data/cache` files can make the Karaf archive step fail. If a local HSQLDB
-Liquibase lock remains after an interrupted start, stop Karaf, delete the local
-assembly data, and start again. This discards local test data only:
+`data/cache` files can make the Karaf archive step fail. To reset a disposable
+local dataset and reinstall the boot features, use the guarded reset command:
 
 ```bash
-./bin/stop
-rm -rf data
-./bin/karaf
+./reset-karaf-test-data.sh RelationTest --yes
 ```
 
-Run the generated E2E suite only after the API readiness probe succeeds:
+The command prints a destructive warning before it runs. It deletes all local
+RelationTest test data, including manually created records, by replacing the
+assembly's `data` and `hsqldb` directories. It does not delete source code,
+models, or project configuration. Wait for the backend API readiness probe
+after every reset; Karaf startup recreates the database, installs the boot
+features, and seeds the model baseline.
+
+Build both engines with one command:
+
+```bash
+./build-frontend-runtime.sh RelationTest react,runtime
+```
+
+Run the same generated spec tree against each actor only after the API readiness
+probe succeeds. Keep mutating runs sequential and reset the disposable dataset
+before each engine:
 
 ```bash
 cd models/RelationTest/application/e2e/relation_test__actor/playwright
-PLAYWRIGHT_BASE_URL=http://localhost:8181/RelationTest_runtime/Actor/ pnpm test
+mkdir -p .auth
+printf '{"cookies":[],"origins":[]}' > .auth/react.json
+PLAYWRIGHT_BASE_URL=http://localhost:8181/RelationTest/Actor/ \
+PLAYWRIGHT_STORAGE_STATE=.auth/react.json \
+  pnpm exec playwright test --retries=0
+
+cd ../../../../../..
+./reset-karaf-test-data.sh RelationTest --yes
+cd models/RelationTest/application/e2e/relation_test__actor/playwright
+printf '{"cookies":[],"origins":[]}' > .auth/runtime.json
+PLAYWRIGHT_BASE_URL=http://localhost:8181/RelationTest_runtime/Actor/ \
+PLAYWRIGHT_STORAGE_STATE=.auth/runtime.json \
+  pnpm exec playwright test --retries=0
 ```
+
+Do not add engine-specific specs, engine conditionals, dual-shape locators, or
+fallback selectors. A selector that resolves on only one engine is a contract
+gap owned by the engine that emits the missing or different identifier. A
+selector that resolves on both while behavior differs is an engine behavior
+defect. Fix the owning implementation, rebuild that engine, reset the dataset,
+and rerun the unchanged spec.
+
+Two known divergences are repair work, not accepted exceptions: React emits
+inline-edit `edit`/`save`/`cancel` row controls while runtime does not, and
+unsaved-row IDs differ between `temp::<ms>::<hex>` and `inline-<n>`. Align the
+owning implementation before counting dependent specs as cross-engine passes.
+
+### Cross-engine lifecycle suite
+
+`tests/TransferObjectALifecycle.spec.ts` is the engine-neutral RelationTest
+lifecycle: create, read, open, delete and toolbar addressability through
+canonical selectors only. It passes unchanged on both engines and leaves the
+dataset as it found it.
+
+### Canonical relation selector
+
+`tests/InlineSingleAssociationRelation.spec.ts` drives relation setting through
+the selector overlay, which both engines address through the owning field:
+
+| Selector | Meaning |
+| --- | --- |
+| `field::<fieldId>::button::set` | opens the overlay |
+| `field::<fieldId>::selector` | the overlay root, scoping its rows |
+| `field::<fieldId>::selector::title` | the overlay title |
+| `field::<fieldId>::selector::cancel` | dismisses without choosing |
+| `field::<fieldId>::selector::confirm` | commits the chosen row |
+| `table::<fieldId>::row::<signed>` | a selectable row inside the overlay |
+| `table::<fieldId>::row::<signed>::cell::<column>` | a column of an offered row |
+
+The overlay grid was missing canonical cell identities in the runtime engine
+even though its own list pages emit them; that inconsistency is fixed, so a row
+is now chosen through its column value rather than by position. React also
+renders a `::cell::__check__` selection column in the overlay, which runtime
+does not: runtime selects by row click. That is an interaction-model difference,
+not a naming gap, so the shared spec stays on the row identity it resolves from
+the data column.
+
+A create that leaves a required relation unset is rejected with HTTP 400, so a
+spec that sets only the optional relation is testing its own mistake, not a
+product defect.
+
+Once a relation holds a value, both engines collapse its actions behind
+`field::<fieldId>::dropdown` and expose `::button::set` and `::button::unset`
+as menu items. Two defects had to be fixed before that was addressable:
+the React overflow trigger claimed `::button::set`, the very role its own menu
+item carries, and the runtime menu opened at `z-index: 1` beneath the page
+dialog's modal layer, leaving it visible but unclickable.
+
+Unset clears the relation immediately when the model does not request
+confirmation. The RelationTest model declares no `confirmationType`, so its
+default is `NONE`; an explicit model value may still require confirmation. Both
+engines now follow that rule, and the shared spec tests the action menu without
+branching.
+
+### Which relations may be picked
+
+`tests/RelationSelectorAvailability.spec.ts` asserts a model property rather than
+a rendering: an association relation offers `field::<id>::button::set`, while a
+derived or composition relation offers none, because it computes or owns its
+target. Both engines already agreed on that. They disagreed on the surrounding
+action bar: React mounted an empty `field::<id>::actions` container for relations
+with no actions at all, which the runtime engine omits. An addressable landmark
+that can never hold a control is a false affordance, so the React template now
+mounts it only when it holds something.
+
+This is the engine-neutral replacement for the legacy `SelectedTargetTest`
+"no selector list for …" cases. Its "already-selected target is disabled" cases
+are not migrated yet: they need a saved record, and the two engines express the
+restriction differently — React disables a checkbox in a `::cell::__check__`
+selection column, runtime marks the row unselectable and renders no checkbox.
+
+### Collection relations
+
+`tests/ManyRelationTable.spec.ts` covers a collection relation rendered as a
+table inside a form. Its selector is owned by a table rather than a field, so it
+is not addressed through a `field::…::selector` root: it opens the target's own
+table page, whose modeled add and back buttons both engines emit identically.
+Scope those buttons to the target table's id — the form underneath has a back
+button of its own.
+
+Count rows through their canonical cells, not their row roots. A row's action
+buttons share the row prefix, so a root-only locator counts controls as rows.
+
+The clear action was offered by the runtime engine even on an empty collection,
+where it can do nothing; it is now gated on the collection having content, as in
+the React template.
+
+### Confirmation rules
+
+Settled, and asserted by the shared suite:
+
+- **Clearing a collection always asks.** One click removes every element, so both
+  engines open the canonical `dialog::confirmation` first.
+- **Unsetting a single relation never asks by default.** It breaks one link and
+  is reversible before saving. Confirmation for it is a modelling decision,
+  expressed by the action's `confirmationType`, whose EMF default is `NONE`.
+- **Removing an item from a collection never asks by default.** It dissociates
+  the target without deleting it. `RemoveActionDefinition` and
+  `BulkRemoveActionDefinition` follow the same model-driven `confirmationType`
+  rule as unset.
+- **Deleting several selected rows always asks.** The React template previously
+  dropped the selection from an eager draft without asking, which contradicted
+  the delete rule above.
+- Clearing an eager collection on an unsaved form empties the draft in the data
+  store; the runtime engine previously took the REST path, which bailed out
+  without a persisted identity and left the user with a control that did nothing.
+  Bulk row actions on an eager collection had the same defect: the selected rows
+  are draft entries, so the runtime engine now removes them from the draft.
+
+### Bulk row actions
+
+Bulk controls act on the canonical `::cell::__check__` selection cells, so they
+need more than one row to mean anything, and they are only offered once rows are
+selected. Click the selection cell rather than its input: the input is a visually
+hidden MUI element. Each selection re-renders the grid and re-signs every row
+identity, so re-resolve the identity per row instead of reusing an earlier one.
+
+Bulk remove on a lazy collection asks first, and that confirmation is the shared
+`dialog::confirmation` identity like every other confirmation, even though both
+engines render it through their own progress dialog. Removing dissociates the
+targets, so the collection empties while the targets survive.
+
+### Tag relations
+
+A tag relation renders chips rather than a grid: its rows carry no cells, and a
+chip's remove control shares the row prefix, so count rows by excluding the
+`::action::` suffixes. A composition tag offers create; an association tag
+offers an add selector plus clear, and that selector opens the target's own
+table page, so its rows and add button carry that table's identity.
+
+On a saved record the same relations behave by kind. Linking an association tag
+puts the view into edit mode, so it is a draft until the view is saved, while
+creating a composition tag persists immediately and never enters edit mode. A
+transient tag offers only linking, through its own autocomplete rather than a
+selector page. A derived tag offers refresh alone, since it owns nothing.
+
+### Inline collection editing
+
+An inline draft row's identity is generated per creation and differs by engine,
+so read it back from the rendered row instead of assuming a fixed temp ID.
+Four inline-editing behaviours still diverge and are therefore out of scope for
+the shared suite: React exposes `::action::save` and `::action::cancel` on the
+draft row while runtime exposes only `::action::remove`; React renders a boolean
+cell through its own `bool-editor` widget while runtime uses a plain grid
+checkbox; runtime allows several open inline rows while React hides the inline
+create control while one is open; and discarding a draft row works differently
+on each engine.
+
+### Tabbed relations
+
+`tests/SingleRelationTabs.spec.ts` covers the single relations that a saved
+record keeps behind a modeled tab, addressed through the canonical
+`tabs::<controller>::<tab>` grammar. Only the selected tab's content is
+rendered, so a relation on another tab is absent rather than hidden.
+
+Two engines disagreed here and both were fixed rather than branched on. The
+React template emitted the tab wrapper's model path instead of the modeled
+element's canonical id, and the runtime engine labelled a tab from its internal
+`name` when the tab itself declared no label, showing `group` and `group_2` to
+the user instead of `Many` and `Single`. A tab now falls back to the label of
+the element it holds.
+
+### Open: the row action set
+
+Row actions still differ in *which* actions exist, not only in how many are
+shown: the runtime engine offers a row-level `view` that the React template does
+not generate. Capping how many stay inline (the model's `crudOperationsDisplayed`
+and `transferOperationsDisplayed`) was tried and reverted, because with differing
+sets a cap only changes which action gets hidden — on the runtime engine it
+pushed `delete` behind the overflow trigger and broke the shared delete flow. The
+sets have to be reconciled first.
+
+The legacy `InlineAssociationTableTest.spec.ts` covers the same ground through
+icon-glyph accessible names (`getByRole('button', { name: '󱪝 Create' })`).
+Those locators are neither canonical nor engine-neutral, and the spec fails
+identically on both engines; it is superseded by the spec above and is being
+replaced rather than repaired.
+
+Three properties of the platform shape how such a spec must be written:
+
+- **Row identities are signed per list response.** An identity taken from one
+  response does not address a rendering produced by a later response. Resolve
+  the row from the current rendering with `TableHelper.resolveRenderedRowId`
+  before acting on it.
+- **Text input commits on a debounce timer.** Neither engine flushes the
+  pending value on blur or on Tab, so a value typed immediately before an
+  action is not in the payload. `FormHelper.setValue` owns that wait.
+- **The reloaded collection is only eventually consistent** with a create or
+  delete that has already been acknowledged. Reload until the expected count is
+  observed rather than asserting on a single reload.
+
+The suite requires the reset baseline. Without it, records accumulate, the
+created row falls off the first page, and row lookups fail intermittently on
+both engines.
+
+Filtering is deliberately excluded. The runtime mounts the canonical
+`table::<id>::filter-panel` with debounce-committed inputs, while the React
+template opens a custom confirm-based filter dialog that never mounts that
+panel. That is an open selector-contract gap, not an accepted exception.
+
+React additionally renders row identities from a stale list response often
+enough to break API-identity addressing that is stable on runtime, and it does
+not render a `view` row action where runtime does; both engines open a record
+by clicking a data cell.
 
 For interactive Playwright UI mode:
 
@@ -149,11 +383,10 @@ client-side `/actor/...` route currently return Karaf's static 404 page.
 After all `@judo/*@0.33.0` packages are published as one version set, no local
 tarball packing or temporary E2E dependency edits are needed. Build both Maven
 frontend modules by omitting both `skipFrontendReact` and
-`skipFrontendRuntime`, start the assembled Karaf, then run the runtime E2E
-suite with the runtime `PLAYWRIGHT_BASE_URL`. React-template E2E acceptance is
-still explicitly out of scope for this change; the existing `judo.sh build -f`
-must remain React-only until its generated template gains an explicit frontend
-target option.
+`skipFrontendRuntime`, start the assembled Karaf, then run the same E2E suite
+once per engine with the corresponding `PLAYWRIGHT_BASE_URL` and isolated
+`PLAYWRIGHT_STORAGE_STATE`. The existing `judo.sh build -f` remains React-only;
+use `build-frontend-runtime.sh <model> react,runtime` for dual-engine acceptance.
 
 The generated E2E package is ESM (`"type": "module"`). All Playwright-only
 types use TypeScript `type` imports so an ESM test run does not try to load a
@@ -403,3 +636,49 @@ publish workflow sets every `packages/*` version from one workflow input and
 publishes them together. Until that release exists, local acceptance must pack
 the whole runtime workspace as `0.33.0`; mixing local and registry packages or
 reusing the published `0.32.0` coordinate is forbidden.
+
+### Filtering
+
+Filtering is a dialog on both engines, carrying the canonical
+`table::<id>::filter-panel` identity with `::title`, `::add`, `::cancel` and
+`::confirm` roles plus `::column`, `::operator` and `::value` on an added row.
+It is add-based: no editable row exists until `::add` is used. The runtime
+previously anchored MUI's own filter panel to the toolbar button; it now uses
+the dialog so one engine-neutral spec drives both engines.
+
+Adding a row is column-driven: `::add` opens a menu of the modeled columns,
+each offered as `::column::<attributeName>`, and picking one creates the
+editable row, appended after the existing ones.
+
+Filter rows are addressable by index, because several rows may filter the
+*same* attribute (`name like <prefix>` AND `name notEqual <x>`), so the
+attribute name cannot disambiguate them:
+
+- `table::<id>::filter-panel::row::<n>` — the row
+- `table::<id>::filter-panel::row::<n>::operator` — its operator select
+- `table::<id>::filter-panel::row::<n>::value` — its focusable value input
+- `table::<id>::filter-panel::row::<n>::remove` — drops that row
+
+Removing a row re-indexes the survivors, so the roles stay dense: after
+removing row 0 of two, the remaining row answers to `row::0`. There is no
+unindexed alias; a one-row panel is addressed as `row::0`.
+
+Both engines offer the same *backend* operator vocabulary (`like`, `equal`,
+`notEqual`, `matches`, `lessThan`, `lessOrEqual`, `greaterThan`,
+`greaterOrEqual`), and every option carries
+`::operator::<operation>`. The visible labels still differ by design —
+React translates them ('Not equal'), the runtime shows the raw operator —
+so a spec must pick an operator by that role and never by label. The runtime
+formerly offered MUI DataGrid tokens (`contains`/`equals`/`startsWith`) and
+then briefly the EMF enum names (`LIKE`/`NOT_EQUAL`); only the backend
+vocabulary is shared by both engines, so it is the canonical one. `like`
+synthesizes the `%value%` wildcard.
+
+One runtime trap is worth recording: MUI DataGrid community supports a
+single filter item, so right after the dialog commits several conditions the
+grid echoes back a model holding only the first one. Accepting that echo
+dropped the extra conditions and refetched with a weaker filter, and the
+second response overwrote the correctly filtered rows — the filter silently
+appeared not to apply. `reconcileFilterModel` in `use-table-data.ts` now
+keeps the committed model when the incoming one is a strict prefix of it,
+while still passing genuine changes (including clearing) through.
