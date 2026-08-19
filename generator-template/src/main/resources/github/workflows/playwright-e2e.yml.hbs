@@ -15,10 +15,21 @@ on:
 jobs:
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
-  {{ model.name }}:
-    name: ⌛ Run {{ model.name }} E2E Test
+{{# each model.actors as | actor | }}
+{{# if actor.testActor }}
+  {{ model.name }}-{{pathName actor.name}}:
+    name: ⌛ Run {{ model.name }} E2E Test ({{ string '${'}}{{ string '{'}} matrix.engine {{ string '}'}}{{ string '}'}})
     timeout-minutes: 30
     runs-on: judong
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - engine: react
+            model-path: {{ model.name }}
+          - engine: runtime
+            model-path: {{ model.name }}_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: {{ string '${'}}{{ string '{'}} secrets.GPG_KEYNAME {{ string '}'}}{{ string '}'}}
@@ -108,8 +119,6 @@ jobs:
           clean install \
           -f models/{{ model.name }}/application/e2e
 
-{{# each model.actors as | actor | }}
-{{# if actor.testActor }}
       - name: 🛠 Install dependencies for {{ model.name }}
         run: pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
@@ -119,15 +128,23 @@ jobs:
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
       - name: ⌛ Run Playwright tests on {{ model.name }}
-        run: pnpm run test
+        env:
+          PLAYWRIGHT_BASE_URL: {{ string '${'}}{{ string '{'}} env.APP_URL {{ string '}'}}{{ string '}'}}/{{ string '${'}}{{ string '{'}} matrix.model-path {{ string '}'}}{{ string '}'}}/{{actorPath actor.name}}/
+          PLAYWRIGHT_STORAGE_STATE: .auth/{{ string '${'}}{{ string '{'}} matrix.engine {{ string '}'}}{{ string '}'}}.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}}
+      - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}} - {{ string '${'}}{{ string '{'}} matrix.engine {{ string '}'}}{{ string '}'}}
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-{{ model.name }}-{{pathName actor.name}}
-          path: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
+          name: playwright-report-{{ model.name }}-{{pathName actor.name}}-{{ string '${'}}{{ string '{'}} matrix.engine {{ string '}'}}{{ string '}'}}
+          path: |
+            ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
+            ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/test-results/**/trace.zip
           retention-days: 10
 
 {{/ if }}
@@ -143,7 +160,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:
@@ -170,7 +191,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:
@@ -204,7 +229,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:
