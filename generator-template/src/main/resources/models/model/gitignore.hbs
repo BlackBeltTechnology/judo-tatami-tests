@@ -11,6 +11,8 @@ application/**/*
 {{# if actor.testActor }}
 !application/e2e/{{actor.name.pathName}}
 !application/e2e/{{actor.name.pathName}}/playwright
+!application/e2e/{{actor.name.pathName}}/playwright/helpers/
+!application/e2e/{{actor.name.pathName}}/playwright/helpers/**
 !application/e2e/{{actor.name.pathName}}/playwright/tests/
 !application/e2e/{{actor.name.pathName}}/playwright/tests/**
 {{/ if }}

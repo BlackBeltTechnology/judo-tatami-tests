@@ -41,6 +41,11 @@ public class ModelHelper extends StaticMethodValueResolver {
         return actorName.split("::", 2)[0];
     }
 
+    public static String actorPath(String actorName) {
+        String[] parts = actorName.split("::", 2);
+        return urlName(parts.length == 2 ? parts[1] : parts[0]);
+    }
+
     public static List<Actor> testActors(List<Model> models) {
         return models.stream()
                 .filter(model -> Boolean.TRUE.equals(model.getPlaywrightTest()))

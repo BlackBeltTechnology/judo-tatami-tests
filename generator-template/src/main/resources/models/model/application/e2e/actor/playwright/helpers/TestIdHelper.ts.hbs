@@ -2,10 +2,15 @@ import type { Locator, Page } from '@playwright/test';
 import {
   getButtonTestId,
   getCellTestId,
+  getColumnHeaderTestId,
   getDialogCancelTestId,
   getDialogConfirmTestId,
   getDialogTestId,
   getFilterPanelTestId,
+  getFilterColumnInputTestId,
+  getFilterOperatorInputTestId,
+  getFilterOperatorOptionTestId,
+  getFilterRowTestId,
   getFilterValueInputTestId,
   getFieldButtonTestId,
   getFieldRoleTestId,
@@ -115,7 +120,36 @@ export const testIds = {
     return getSelectionCellTestId(tableId(modelTableId), transfer, index);
   },
   filterPanel: (modelTableId: string) => getFilterPanelTestId(tableId(modelTableId)),
-  filterValue: (modelTableId: string) => getFilterValueInputTestId(tableId(modelTableId))
+  /** Canonical option for one modeled column in the filter panel's add menu. */
+  filterColumn: (modelTableId: string, attributeName?: string) => {
+    const menu = getFilterColumnInputTestId(tableId(modelTableId));
+    return attributeName ? `${menu}::${attributeName}` : menu;
+  },
+  /**
+   * Canonical identity of one filter row. Several rows may filter the same
+   * attribute, so the row index — not the attribute — disambiguates them.
+   */
+  filterRow: (modelTableId: string, index = 0) => getFilterRowTestId(tableId(modelTableId), index),
+  filterOperator: (modelTableId: string, index = 0) =>
+    getFilterOperatorInputTestId(tableId(modelTableId), index),
+  /**
+   * One operator option of a filter row, named by the backend operator
+   * (`like`, `notEqual`, `matches`, …) rather than its translated label, which
+   * differs per engine and per locale.
+   */
+  filterOperatorOption: (modelTableId: string, index: number, operation: string) =>
+    getFilterOperatorOptionTestId(tableId(modelTableId), index, required(operation, 'filter operation')),
+  filterValue: (modelTableId: string, index = 0) =>
+    getFilterValueInputTestId(tableId(modelTableId), index),
+  filterRemove: (modelTableId: string, index = 0) =>
+    `${getFilterRowTestId(tableId(modelTableId), index)}::remove`,
+  /**
+   * A column header — the sort handle. Clicking it cycles the sort direction on
+   * both engines; without this role a spec would depend on MUI's
+   * `.MuiDataGrid-columnHeaderTitle` class, which is not a shared contract.
+   */
+  columnHeader: (modelTableId: string, attributeName: string) =>
+    getColumnHeaderTestId(tableId(modelTableId), required(attributeName, 'column name'))
 };
 
 export const byTestId = (page: Page, testId: string): Locator =>

@@ -108,3 +108,9 @@ templates:
   templateName: models/model/application/e2e/actor/playwright/helpers/ApiHelper.ts.hbs
   actorTypeBased: false
   factoryExpression: "#testActors(#model.models)"
+
+- name: runtime-e2e/FormHelper.ts
+  pathExpression: "'/models/' + #modelName(#self.name) + '/application/e2e/' + #pathName(#self.name) + '/playwright/helpers/FormHelper.ts'"
+  templateName: models/model/application/e2e/actor/playwright/helpers/FormHelper.ts.hbs
+  actorTypeBased: false
+  factoryExpression: "#testActors(#model.models)"
