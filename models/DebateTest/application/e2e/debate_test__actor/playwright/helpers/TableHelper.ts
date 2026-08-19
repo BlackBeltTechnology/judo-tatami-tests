@@ -60,6 +60,35 @@ export class TableHelper {
     return byTestId(page, testIds.selection(modelTableId, transfer, index)).getByRole('checkbox');
   }
 
+  /**
+   * Resolves the rendered row that carries the given value in a modeled column.
+   *
+   * Row identities are signed per list response, so an identity taken from one
+   * response does not address a rendering produced by a later response. This
+   * reads the identity back from the canonical cell test ID of the current
+   * rendering, staying within the canonical grammar while remaining stable
+   * across re-renders.
+   */
+  async resolveRenderedRowId(
+    page: Page,
+    modelTableId: string,
+    column: string,
+    value: string
+  ): Promise<string> {
+    const prefix = `${testIds.table(modelTableId)}::row::`;
+    const suffix = `::cell::${column}`;
+    const cell = this.getTable(page, modelTableId)
+      .locator(`[data-testid^="${prefix}"][data-testid$="${suffix}"]`)
+      .filter({ hasText: value });
+
+    await cell.first().waitFor({ state: 'attached' });
+    const cellTestId = await cell.first().getAttribute('data-testid');
+    if (!cellTestId) {
+      throw new Error(`no canonical ${column} cell rendered for value ${value}`);
+    }
+    return cellTestId.slice(0, cellTestId.length - suffix.length);
+  }
+
   getFilterValueInput(page: Page, modelTableId: string): Locator {
     return byTestId(page, testIds.filterValue(modelTableId)).locator('input');
   }
@@ -69,10 +98,12 @@ export class TableHelper {
    * filter panel commits on a debounced value change (no Apply button), so the
    * helper opens the panel via the table's own filter button and fills the
    * value, optionally awaiting the domain list/range response. The panel is a
-   * non-blocking popover; the underlying rows filter live beneath it and stay
-   * interactable, so the panel is intentionally left open (pressing Escape
-   * would dismiss a host selector dialog, not just the panel). Column/operator
-   * default to the first modeled string column with a contains operator.
+   * transient MUI popover anchored to the filter button; it stays open and can
+   * float over the grid rows. The committed filter model applies to the rows
+   * beneath, and `selectRow` force-checks the canonical selection cell so the
+   * overlay does not block selection. Escape is avoided because it would
+   * dismiss a host selector dialog, not just the panel. Column/operator default
+   * to the first modeled string column with a contains operator.
    */
   async applyFilter(
     page: Page,

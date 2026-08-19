@@ -38,6 +38,54 @@ export class ApiHelper {
     return page.goto(url, { waitUntil: 'networkidle' });
   }
 
+  /**
+   * Runs an interaction that makes the actor reload a collection and returns
+   * the last matching response. A single interaction can produce several
+   * requests, and the rendered rows come from the last one, so only the last
+   * response reflects what is on screen.
+   */
+  async captureLastResponse(page: Page, action: () => Promise<void>, regex: RegExp): Promise<Response> {
+    const seen: Response[] = [];
+    const collect = (response: Response) => {
+      if (this.isActorApiResponse(page, response) && regex.test(response.url())) {
+        seen.push(response);
+      }
+    };
+
+    page.on('response', collect);
+    try {
+      // The interaction is client-side, so the network is still idle when it
+      // starts. The first matching response is awaited explicitly before
+      // settling, otherwise the settle would resolve before any request began.
+      const first = page.waitForResponse(
+        response => this.isActorApiResponse(page, response) && regex.test(response.url())
+      );
+      await action();
+      await first;
+      await page.waitForLoadState('networkidle');
+    } finally {
+      page.off('response', collect);
+    }
+
+    if (!seen.length) {
+      throw new Error(`no actor response matched ${regex} during the interaction`);
+    }
+    return seen[seen.length - 1];
+  }
+
+  /**
+   * Every list response signs its transfers anew, so a canonical row selector
+   * derived from one response is only valid for the rendering that response
+   * produced. Callers must re-derive after each refresh or re-navigation.
+   */
+  async findTransfers(response: Response, field: string, value: unknown): Promise<TransferData[]> {
+    const body: unknown = await response.json();
+    if (!Array.isArray(body) || body.some(item => !item || typeof item !== 'object')) {
+      throw new Error('expected a transfer array response');
+    }
+    return (body as TransferData[]).filter(transfer => transfer[field] === value);
+  }
+
   async getTransfer(response: Response, field: string, value: unknown): Promise<TransferData> {
     const body: unknown = await response.json();
     if (!Array.isArray(body) || body.some(item => !item || typeof item !== 'object')) {

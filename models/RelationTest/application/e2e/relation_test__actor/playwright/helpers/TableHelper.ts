@@ -60,6 +60,35 @@ export class TableHelper {
     return byTestId(page, testIds.selection(modelTableId, transfer, index)).getByRole('checkbox');
   }
 
+  /**
+   * Resolves the rendered row that carries the given value in a modeled column.
+   *
+   * Row identities are signed per list response, so an identity taken from one
+   * response does not address a rendering produced by a later response. This
+   * reads the identity back from the canonical cell test ID of the current
+   * rendering, staying within the canonical grammar while remaining stable
+   * across re-renders.
+   */
+  async resolveRenderedRowId(
+    page: Page,
+    modelTableId: string,
+    column: string,
+    value: string
+  ): Promise<string> {
+    const prefix = `${testIds.table(modelTableId)}::row::`;
+    const suffix = `::cell::${column}`;
+    const cell = this.getTable(page, modelTableId)
+      .locator(`[data-testid^="${prefix}"][data-testid$="${suffix}"]`)
+      .filter({ hasText: value });
+
+    await cell.first().waitFor({ state: 'attached' });
+    const cellTestId = await cell.first().getAttribute('data-testid');
+    if (!cellTestId) {
+      throw new Error(`no canonical ${column} cell rendered for value ${value}`);
+    }
+    return cellTestId.slice(0, cellTestId.length - suffix.length);
+  }
+
   getFilterValueInput(page: Page, modelTableId: string): Locator {
     return byTestId(page, testIds.filterValue(modelTableId)).locator('input');
   }
