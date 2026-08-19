@@ -1,4 +1,4 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { assertRowContent, assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, openFilter, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';

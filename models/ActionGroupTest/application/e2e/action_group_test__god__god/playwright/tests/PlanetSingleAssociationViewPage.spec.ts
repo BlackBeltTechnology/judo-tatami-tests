@@ -1,4 +1,4 @@
-import { test, Page, expect } from '@playwright/test';
+import { test, type Page, expect } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { faker } from '@faker-js/faker';
