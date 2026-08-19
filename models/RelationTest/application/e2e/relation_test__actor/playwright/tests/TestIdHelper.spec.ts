@@ -107,7 +107,7 @@ test('resolves one canonical transfer from an API response', async () => {
     field: 'Wanted',
     __signedIdentifier: 'signed-wanted'
   });
-  await expect(api.getTransfer({ json: async () => [] } as Response, 'field', 'Missing')).rejects.toThrow(
+  await expect(api.getTransfer({ json: async () => [], url: () => 'http://localhost/empty' } as Response, 'field', 'Missing')).rejects.toThrow(
     'expected one transfer with field=Missing, found 0'
   );
   await expect(
