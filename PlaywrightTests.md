@@ -165,3 +165,5 @@
 * Pick Some Flowers row operation (operation with mapped to as input and entity as output)
 ### Test CRUD on recursive Aggregation
 * Test Create, Update, Delete on recursive derived aggregation relations
+### Drawer resize performance
+* Measure breakpoint-crossing cost while shrinking and growing
