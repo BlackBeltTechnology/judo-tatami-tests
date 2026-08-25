@@ -30,6 +30,7 @@
 * Space Ship (RequiredBy field and relation) on View Page
 * Space Ship (Read-only relations (relations and relation-actions are disabled))
 * The table action are not available when the view is in edit mode (association aggregations) (skipped)
+* Test min and max range of numeric values
 ### Test List Association Relation Table Page
 * Open matters view and loads data
 * Test sort matters
@@ -135,6 +136,13 @@
 * Test Update on Derived Derived/Association (RedLining)
 * Test Update on Derived Composition/Aggregation (Lining)
 * Test Update on Derived Association/Aggregation (Lid)
+### Testing static operations called from menu
+* Operation without input and output
+* Operation with mapped output and without input
+* Operation with unmapped input and mapped output
+* Operation with mapped input and mapped output
+### Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.
+* Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.
 ### Test Florists row operations
 * Create Bouquet Plan row operation (output type is unmapped transfer object 0..1)
 * Create Bouquet row operation (output type is entity type 0..1)
