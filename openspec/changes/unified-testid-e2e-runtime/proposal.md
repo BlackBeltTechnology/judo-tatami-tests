@@ -52,6 +52,7 @@ deferred (PDF §5).
 ## Capabilities
 
 ### New Capabilities
+
 - `unified-testid-selectors`: the shared `data-testid` grammar, `resolveTransferId` precedence,
   hierarchical field/table/button/navigation/dialog selectors, and the thin helper layer that
   delegates construction to `@judo/test-ids`.
@@ -60,6 +61,7 @@ deferred (PDF §5).
   acceptance run.
 
 ### Modified Capabilities
+
 - `generator-template`: the generated CI workflow and the generated target-neutral E2E harness.
 
 ## Impact
@@ -95,9 +97,14 @@ deferred (PDF §5).
 - **Build/generation:** `build-frontend-runtime.sh` (ported), runtime dependency pin, and
   `generator-template/src/main/resources/github/workflows/playwright-e2e.yml.hbs` + its
   regenerated output; runtime actor bundles added to Karaf features with a `_runtime` context
-  postfix so both frontends share one backend, auth, and test data.
+  postfix. Each frontend engine is deployed as its own stack with its own backend, auth realm and
+  test data — the two engines are never co-hosted on one origin (see
+  `react-template-e2e-parity`).
 - **Prior art:** `feature/JNG-6391_Test_Data-TestId` is reference-only (action-to-element
   locator inventory); it canonized to the **old** grammar and is not a base.
-- **Out of scope:** `judo-ui-react-template` alignment (deferred React-template phase, PDF §5),
+- **Out of scope for this change:** `judo-ui-react-template` alignment is owned by the separate
+  `react-template-e2e-parity` change, which is proposed and not yet accepted (superseding the
+  earlier PDF §5 deferral); that change depends only on React-side test-id emission and does not
+  rely on browser-state namespacing, which `judo-ng@unify-frontend-selection` withdraws;
   new domain behaviors beyond the contract/behavior fixes listed above, and resolving
   pre-existing JNG-5777 skips.
