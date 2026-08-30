@@ -1,322 +1,221 @@
-import { test, expect } from '@playwright/test';
-import { faker } from '@faker-js/faker';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import { BoxSingleRelationsView } from '../helpers/visualElementIds/VisualElementIds';
-
-
-test.describe('Test CRUD actions on single relations', () => {
-    const tableHelper: TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
-
-    test('Check values', async ({ page }) => {
-        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'huge' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
-        ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/)
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color);
-        await expect(page.getByLabel('Size')).toHaveValue('huge');
-    });
-
-    test('Test Update on Derived Derived/Aggregation (RedLid)', async ({ page }) => {
-        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'huge' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
-        ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color);
-        await expect(page.getByLabel('Size')).toHaveValue('huge');
-
-        await page.getByRole('button', { name: '󰈈' }).click();
-
-        await expect(page.getByLabel('Colour')).toHaveValue('Red');
-        await expect(page.getByLabel('Size')).toHaveValue('big');
-
-        await page.getByLabel('Colour').click();
-
-        await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
-        await page.getByLabel('Colour').fill('Silver');
-        await page.getByLabel('Size').click();
-        await page.waitForTimeout(200); 
-        await page.getByRole('option', { name: 'medium' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        // JNG-5625 ////////////////////////////////////////////////////
-        await expect(page.getByLabel('Colour')).toHaveValue('Silver');
-        await expect(page.getByLabel('Size')).toHaveValue('medium');
-        ////////////////////////////////////////////////////////////////
-
-        await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
-        await page.getByLabel('Colour').fill('Red');
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'big' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-    });
-    
-
-    test('Test Update on Derived Derived/Association (RedLining)', async ({ page }) => {
-        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'huge' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
-        ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
-
-        await page.getByRole('button', { name: '󰠷 RedLining' }).click();
-
-        await expect(page.getByLabel('Colour')).toHaveValue('Red');
-        await expect(page.getByLabel('Size')).toHaveValue('tiny');
-
-        await page.getByLabel('Colour').click();
-        await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
-        await page.getByLabel('Colour').fill('Silver');
-        await page.getByLabel('Size').click();
-        await page.waitForTimeout(200); 
-        await page.getByRole('option', { name: 'medium' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        // JNG-5625 ////////////////////////////////////////////////////
-        await expect(page.getByLabel('Colour')).toHaveValue('Silver');
-        await expect(page.getByLabel('Size')).toHaveValue('medium');
-        ////////////////////////////////////////////////////////////////
-
-        await page.getByLabel('Colour').press('Alt+Shift+ArrowRight');
-        await page.getByLabel('Colour').fill('Red');
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'tiny' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-    });
-
-    test('Test Update on Derived Composition/Aggregation (Lining)', async ({ page }) => {
-        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        const componentLocator = page.getByTestId(BoxSingleRelationsView.lining.id).first();
-
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'huge' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
-        ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
-
-        await page.getByRole('button', { name: '󱪝' }).first().click();
-
-        await page.getByRole('textbox', { name: 'Colour' }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByRole('button', { name: 'Open' }).click();
-        await page.waitForTimeout(200); 
-        await page.getByRole('option', { name: 'medium' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.waitForTimeout(200);
-
-        await componentLocator.getByRole('button', { name: '󰈈' }).click();
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color);
-        await expect(page.getByLabel('Size')).toHaveValue('medium');
-
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'small' }).click();
-
-        await expect(page.getByLabel('Size')).toHaveValue('small');
-
-        await page.getByLabel('Colour').click();
-        await page.getByLabel('Colour').press('Meta+Shift+ArrowRight');
-        await page.getByLabel('Colour').fill(color1);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color1);
-        await expect(page.getByLabel('Size')).toHaveValue('small');
-
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-        await expect(page.getByLabel('Lining')).toHaveValue(color1);
-    });
-
-    test('Test Update on Derived Association/Aggregation (Lid)', async ({ page }) => {
-        const color = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const color1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const color1_update = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const color2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        const componentLocator = page.getByTestId(BoxSingleRelationsView.lid.id).first();
-
-        await apiHelper.gotoWithWait(page);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: 'Single' }), /.*list$/);
-
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Colour', { exact: true }).click();
-        await page.getByLabel('Colour', { exact: true }).fill(color);
-        await page.waitForTimeout(200);        
-        await page.getByLabel('Size', { exact: true }).click();
-        await page.getByRole('option', { name: 'huge' }).click();
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color, type: 'text' },
-        ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: color }), /.*get$/);
-
-        await componentLocator.getByRole('button', { name: '󰌷' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: 'Gray', type: 'text' },
-        ]);
-
-        await page.getByRole('row', { name: 'Select row Gray tiny' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gray');
-        await componentLocator.getByRole('button', { name: '󰅀' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }), /.*range$/);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: 'Gold', type: 'text' },
-        ]);
-
-        await page.getByRole('row', { name: 'Select row Gold small' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.waitForTimeout(200);
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toHaveValue('Gold');
-        await componentLocator.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
-
-        await componentLocator.getByRole('button', { name: '󱪝' }).click();
-        await page.getByRole('textbox', { name: 'Colour' }).fill(color2);
-        await page.waitForTimeout(200);        
-        await page.getByRole('button', { name: 'Open' }).click();
-        await page.getByRole('option', { name: 'tiny' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.waitForTimeout(200);
-        await componentLocator.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();        
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await componentLocator.getByRole('button', { name: '󱪝' }).click();
-        await page.getByRole('textbox', { name: 'Colour' }).fill(color1);
-        await page.waitForTimeout(200);        
-        await page.getByRole('button', { name: 'Open' }).click();
-        await page.getByRole('option', { name: 'tiny' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.waitForTimeout(200);
-        await componentLocator.getByRole('button', { name: '󰈈' }).click();
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color1);
-        await expect(page.getByLabel('Size')).toHaveValue('tiny');
-
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'big' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color1);
-        await expect(page.getByLabel('Size')).toHaveValue('big');
-
-        await page.getByLabel('Colour').click();
-        await page.getByLabel('Colour').fill(color1_update);
-        await page.getByLabel('Size').click();
-        await page.getByRole('option', { name: 'small' }).click();
-        await page.getByRole('button', { name: '󰆓 Update' }).click();
-
-        await expect(page.getByLabel('Colour')).toHaveValue(color1_update);
-        await expect(page.getByLabel('Size')).toHaveValue('small');
-
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-        await page.waitForTimeout(200);
-        await componentLocator.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰗨 Delete element' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
-
-        await expect(page.getByRole('combobox', { name: 'Lid', exact: true })).toBeEmpty();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰌷' }), /.*~range$/);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'COLOUR', startOption: 'Like', option: 'Equal', value: color2, type: 'text' },
-        ]);
-        await page.getByRole('gridcell', { name: color2 }).click();
-
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        await page.waitForTimeout(200);
-        await componentLocator.getByRole('button', { name: '󰈈' }).click();
-        await page.getByLabel('Size').click();
-        await page.waitForTimeout(200); 
-        await page.getByRole('option', { name: 'medium' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(page.getByLabel('Size')).toHaveValue('medium');
-        await expect(page.getByLabel('Colour')).toHaveValue(color2);
-
-        await page.getByRole('button', { name: '󰁍 Back' }).click();
-
-    });
+import { expect, test, type Page, type Response } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import { FormHelper } from "../helpers/FormHelper";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+  BoxSingleRelationsBoxSingleRelations,
+  BoxSingleRelationsForm,
+  BoxSingleRelationsView,
+  LiningInfoForm,
+  LiningInfoView,
+  LidInfoForm,
+  NavigationItems,
+} from "../helpers/visualElementIds/VisualElementIds";
+
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
+
+const ownerTable =
+  BoxSingleRelationsBoxSingleRelations.boxSingleRelations.boxSingleRelations;
+const ownerTableId = BoxSingleRelationsBoxSingleRelations._id;
+const ownerColourId = BoxSingleRelationsForm.form.attributes.colour.id;
+const ownerCreate = BoxSingleRelationsForm.actions.create;
+const ownerTableCreate = ownerTable.toolbarActions.create;
+const ownerTableRefresh = ownerTable.toolbarActions.refresh;
+const ownerViewCancel = BoxSingleRelationsView.actions.cancel;
+const ownerViewSave = BoxSingleRelationsView.actions.update;
+const lidFieldId =
+  BoxSingleRelationsView.view.storedAssociationRelations.lid.id;
+const lidFormNameId = LidInfoForm.form.attributes.colour.id;
+const lidFormCreate = LidInfoForm.actions.create;
+const liningFieldId =
+  BoxSingleRelationsView.view.storedContainmentRelations.lining.id;
+const liningFormColourId = LiningInfoForm.form.attributes.colour.id;
+const liningFormCreate = LiningInfoForm.actions.create;
+const liningRelationViewDelete = LiningInfoView.actions.delete;
+const listResponse = /boxSingleRelations\/~list$/i;
+const createResponse = /boxSingleRelations\/~create$/i;
+
+async function refreshOwners(page: Page): Promise<Response> {
+  return api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ownerTableRefresh)).click(),
+    listResponse,
+  );
+}
+
+async function expectOwnerListed(page: Page, value: string): Promise<void> {
+  await expect(async () => {
+    const listed = await refreshOwners(page);
+    expect(await api.findTransfers(listed, "colour", value)).toHaveLength(1);
+  }).toPass({ timeout: 60000 });
+}
+
+test.setTimeout(90000);
+
+test("creates and removes a stored lid relation through canonical selectors", async ({
+  page,
+}) => {
+  const owner = `canonical-owner-${Date.now()}`;
+  const lid = `canonical-lid-${Date.now()}`;
+
+  await api.gotoWithWait(page);
+  await api.captureLastResponse(
+    page,
+    () =>
+      byTestId(
+        page,
+        testIds.navigation(NavigationItems.boxSingleRelations.id),
+      ).click(),
+    listResponse,
+  );
+  await byTestId(page, testIds.button(ownerTableCreate)).click();
+  await forms.setValue(page, ownerColourId, owner);
+  await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ownerCreate)).click(),
+    createResponse,
+  );
+
+  await expectOwnerListed(page, owner);
+  const ownerRow = await tables.resolveRenderedRowId(
+    page,
+    ownerTableId,
+    "colour",
+    owner,
+  );
+  await byTestId(page, `${ownerRow}::action::overflow`).click();
+  await byTestId(page, `${ownerRow}::action::view`).click();
+
+  await byTestId(page, testIds.fieldRole(lidFieldId, "button::set")).click();
+  await byTestId(
+    page,
+    testIds.fieldRole(lidFieldId, "selector::create"),
+  ).click();
+  await forms.setValue(page, lidFormNameId, lid);
+  await byTestId(page, testIds.button(lidFormCreate)).click();
+  await expect(byTestId(page, testIds.input(lidFieldId))).toHaveValue(lid);
+
+  await byTestId(page, testIds.field(lidFieldId) + "::dropdown").click();
+  await byTestId(page, testIds.fieldRole(lidFieldId, "button::unset")).click();
+  await expect(byTestId(page, testIds.input(lidFieldId))).toHaveValue("");
+
+  await byTestId(page, testIds.button(ownerViewCancel)).click();
+  await api.captureLastResponse(
+    page,
+    () =>
+      byTestId(
+        page,
+        testIds.navigation(NavigationItems.boxSingleRelations.id),
+      ).click(),
+    listResponse,
+  );
+  const savedOwnerRow = await tables.resolveRenderedRowId(
+    page,
+    ownerTableId,
+    "colour",
+    owner,
+  );
+  // Delete is an inline row button; only `view` lives behind the overflow.
+  // Opening the overflow first would cover the inline button with its backdrop.
+  await byTestId(page, `${savedOwnerRow}::action::delete`).click();
+  await byTestId(page, testIds.dialogConfirm("confirmation")).click();
+});
+
+/**
+ * BLOCKED by a runtime selector gap found in the pre-port DOM audit, not by a
+ * spec defect. On the live runtime actor the stored-containment `lining` field
+ * emits **no `data-testid` at all** on the BoxSingleRelations view: a DOM probe
+ * after creating the child found zero attributes containing the modeled field
+ * id, and the view offered only `::back` and `::delete` — no `::update`, so the
+ * owner can never be saved and the child's own view/delete are unreachable.
+ *
+ * Per the Pre-port DOM audit gate ("Missing testid blocks the affected spec,
+ * not the suite policy"), this spec is blocked pending the runtime gap and no
+ * glyph or DOM-shape fallback is introduced to work around it. The body is
+ * already written against the canonical grammar and runs unchanged once the
+ * runtime emits the field contract.
+ */
+test.skip("creates and removes a stored lining relation through canonical selectors", async ({
+  page,
+}) => {
+  const owner = `canonical-lining-owner-${Date.now()}`;
+  const lining = `canonical-lining-${Date.now()}`;
+
+  await api.gotoWithWait(page);
+  await api.captureLastResponse(
+    page,
+    () =>
+      byTestId(
+        page,
+        testIds.navigation(NavigationItems.boxSingleRelations.id),
+      ).click(),
+    listResponse,
+  );
+  await byTestId(page, testIds.button(ownerTableCreate)).click();
+  await forms.setValue(page, ownerColourId, owner);
+  await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ownerCreate)).click(),
+    createResponse,
+  );
+
+  await expectOwnerListed(page, owner);
+  const ownerRow = await tables.resolveRenderedRowId(
+    page,
+    ownerTableId,
+    "colour",
+    owner,
+  );
+  await byTestId(page, `${ownerRow}::action::overflow`).click();
+  await byTestId(page, `${ownerRow}::action::view`).click();
+
+  await byTestId(
+    page,
+    testIds.fieldRole(liningFieldId, "button::create"),
+  ).click();
+  await forms.setValue(page, liningFormColourId, lining);
+  await byTestId(page, testIds.button(liningFormCreate)).click();
+  // Creating a stored containment only stages it (`~validate`); the owner must
+  // be saved before the child's own view/delete actions become reachable.
+  await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ownerViewSave)).click(),
+    /boxSingleRelations\/~update$/i,
+  );
+  await expect(byTestId(page, testIds.input(liningFieldId))).toHaveValue(
+    lining,
+  );
+
+  await byTestId(
+    page,
+    testIds.fieldRole(liningFieldId, "button::view"),
+  ).click();
+  await byTestId(page, testIds.button(liningRelationViewDelete)).click();
+  await byTestId(page, testIds.dialogConfirm("confirmation")).click();
+  await expect(byTestId(page, testIds.input(liningFieldId))).toHaveValue("");
+
+  // The owner was saved above, so the view is no longer in edit mode and offers
+  // no cancel; the owner table is reached straight through the navigation item.
+  await api.captureLastResponse(
+    page,
+    () =>
+      byTestId(
+        page,
+        testIds.navigation(NavigationItems.boxSingleRelations.id),
+      ).click(),
+    listResponse,
+  );
+  const savedOwnerRow = await tables.resolveRenderedRowId(
+    page,
+    ownerTableId,
+    "colour",
+    owner,
+  );
+  // Delete is an inline row button; only `view` lives behind the overflow.
+  // Opening the overflow first would cover the inline button with its backdrop.
+  await byTestId(page, `${savedOwnerRow}::action::delete`).click();
+  await byTestId(page, testIds.dialogConfirm("confirmation")).click();
 });

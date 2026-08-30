@@ -1,9 +1,9 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { faker, tr } from '@faker-js/faker';
+import { faker } from '@faker-js/faker';
 import { addFilter, applyFilters, openAddAndApplyFilters } from '../helpers/utils';
-import { createGarden, Flower } from './extraUtils';
+import { createGarden, type Flower } from './extraUtils';
 import { GardenInfoView } from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing that an operation is used twice as a row operation on a view, in tables representing two different relations.', () => {

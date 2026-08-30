@@ -8,6 +8,7 @@ import {
   TransferObjectATransferObject_Form,
   TransferObjectATransferObject_Table,
   TransferObjectATransferObject_View,
+  TransferObjectCTransferObject_Form,
   TransferObjectDTransferObject_Form,
   TransferObjectDTransferObject_Table,
   TransferObjectDTransferObject_View,
@@ -39,6 +40,11 @@ const view = TransferObjectATransferObject_View.transferObject_View;
 const viewActions = TransferObjectATransferObject_View.actions;
 const manyComp = view.tabBar.group.manyAggregationComposition;
 const manyCompId = manyComp._id;
+const manyAggAssoc = view.tabBar.group.manyAggregationAssociation;
+const manyAggAssocId = manyAggAssoc._id;
+/** The aggregation-association target is a TransferObjectC, not the composition's E. */
+const aggAssocForm = TransferObjectCTransferObject_Form.transferObject_Form;
+const aggAssocFormActions = TransferObjectCTransferObject_Form.actions;
 const nestedForm = TransferObjectETransferObject_Form.transferObject_Form;
 const nestedActions = TransferObjectETransferObject_Form.actions;
 const associationComp = view.tabBar.group.manyAssociationComposition;
@@ -56,6 +62,12 @@ const createResponse = /transferObjectA\/~create$/i;
 function manyCompCells(page: Page) {
   return page.locator(
     `[data-testid^="${testIds.table(manyCompId)}::row::"][data-testid$="::cell::field"]`
+  );
+}
+
+function manyAggAssocCells(page: Page) {
+  return page.locator(
+    `[data-testid^="${testIds.table(manyAggAssocId)}::row::"][data-testid$="::cell::field"]`
   );
 }
 
@@ -244,6 +256,43 @@ test('creates, updates and deletes a composition through its relation page', asy
   await byTestId(page, `${rowId}::action::delete`).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expect(tables.getRows(page, associationCompTableId)).toHaveCount(0);
+
+  await cleanupOwner(page, owner);
+});
+
+/**
+ * Many Aggregation/Association on a *saved* record: create a target inline from
+ * the relation table, persist, then remove it and persist again.
+ *
+ * This is the canonical replacement for the legacy
+ * `CrudActionsOnSingleAndManyRelationsTest` test 2 ("Test Many
+ * Aggregation/Association (TransferC)"), which was already skipped for
+ * https://blackbelt.atlassian.net/browse/JNG-5777. The skip is preserved
+ * verbatim in intent: the defect is a product defect, not a selector-contract
+ * gap, so migrating the spec must not silently drop the coverage marker. The
+ * body is rewritten onto the unified grammar so it runs as-is once JNG-5777 is
+ * fixed and the skip is lifted.
+ */
+test.skip('creates and removes a many aggregation association on a saved record — JNG-5777', async ({
+  page
+}) => {
+  const owner = `ManyAggAssoc-owner-${Date.now()}`;
+  const target = `ManyAggAssoc-target-${Date.now()}`;
+
+  await openOwnerView(page, owner);
+
+  await byTestId(page, testIds.button(manyAggAssoc.toolbarActions.create)).click();
+  await forms.setValue(page, aggAssocForm.field.id, target);
+  await byTestId(page, testIds.button(aggAssocFormActions.create)).click();
+  await expect(manyAggAssocCells(page)).toContainText(target);
+
+  await byTestId(page, testIds.button(viewActions.update)).click();
+  await expect(manyAggAssocCells(page)).toContainText(target);
+
+  const rowId = await tables.resolveRenderedRowId(page, manyAggAssocId, 'field', target);
+  await byTestId(page, `${rowId}::action::remove`).click();
+  await byTestId(page, testIds.button(viewActions.update)).click();
+  await expect(manyAggAssocCells(page)).toHaveCount(0);
 
   await cleanupOwner(page, owner);
 });

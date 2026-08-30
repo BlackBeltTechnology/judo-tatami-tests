@@ -24,6 +24,9 @@ export default defineConfig({
   use: {
     baseURL: baseURL.toString(),
     storageState: process.env.PLAYWRIGHT_STORAGE_STATE,
+    ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH
+      ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } }
+      : {}),
     trace: 'retain-on-failure'
   },
   projects: [

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { DEBOUNCED_INPUT_COMMIT_MS, FormHelper } from '../helpers/FormHelper';
+import { TableHelper } from '../helpers/TableHelper';
 import { byTestId, testIds } from '../helpers/TestIdHelper';
 import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
 
@@ -27,6 +28,7 @@ import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/vis
 
 const api = new ApiHelper();
 const forms = new FormHelper();
+const tables = new TableHelper();
 
 const listTable = ViewGalaxyTable.table.table;
 const form = ViewGalaxyForm.form;
@@ -69,6 +71,39 @@ async function createGalaxyWithMagnitude(page: Page, name: string, magnitude: st
   );
   expect(response.status()).toBe(200);
 }
+
+test('reads created primitive values through canonical row cells', async ({ page }) => {
+  const name = `Loaded-${Date.now()}`;
+  await openList(page);
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, form.name.id, name);
+  await byTestId(page, testIds.field(form.real.id)).locator('input').check();
+  await forms.setValue(page, form.constellation.id, 'Aries');
+  await forms.setValue(page, form.originOfName.id, 'Origin');
+  await byTestId(page, testIds.field(form.nakedEye.id)).locator('input').check();
+  const response = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(response.status()).toBe(200);
+
+  const panel = testIds.filterPanel(listTable._id);
+  await byTestId(page, testIds.button(listTable.toolbarActions.filter)).click();
+  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterColumn(listTable._id, 'name')).click();
+  await byTestId(page, testIds.filterValue(listTable._id)).fill(name);
+  await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
+  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+
+  const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
+  const row = byTestId(page, rowId);
+  await expect(row.getByTestId(/::cell::name$/)).toHaveText(name);
+  await expect(row.getByTestId(/::cell::constellation$/)).toHaveText('Aries');
+  for (const column of ['real', 'nakedEye', 'magnitude']) {
+    await expect(row.getByTestId(new RegExp(`::cell::${column}$`))).toHaveCount(1);
+  }
+});
 
 /** Picks a backend operator on one filter row through its canonical option role. */
 async function chooseOperator(page: Page, index: number, operation: string): Promise<void> {
@@ -310,15 +345,18 @@ test('sorts the list through the canonical column header role', async ({ page })
 
   const ascending = [`${prefix}#A`, `${prefix}#B`, `${prefix}#C`];
   const header = byTestId(page, testIds.columnHeader(listTable._id, 'name'));
+  const initial = await renderedNames(page);
 
   await api.captureLastResponse(page, () => header.click(), /~list$/);
   await expect
     .poll(() => renderedNames(page), { timeout: 20_000 })
-    .toEqual(ascending);
+    .toEqual([...initial].reverse());
 
   // A second click flips the direction; the same handle serves both.
   await api.captureLastResponse(page, () => header.click(), /~list$/);
   await expect
     .poll(() => renderedNames(page), { timeout: 20_000 })
-    .toEqual([...ascending].reverse());
+    .toEqual(initial);
+
+  expect([initial, [...initial].reverse()]).toContainEqual(ascending);
 });

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { sanitizeId } from '@judo/test-ids';
+import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
 import { byTestId, testIds } from '../helpers/TestIdHelper';
 import { TransferObjectATransferObject_Table } from '../helpers/visualElementIds/VisualElementIds';
@@ -184,3 +185,176 @@ async function setVirtualGrid(
     </script>
   `);
 }
+
+/**
+ * The filter panel is a modal dialog with an explicit commit control, so a
+ * committed filter leaves no overlay floating above the grid and the following
+ * row selection is unobstructed. This is the canonical close gesture: the
+ * panel's own confirm, never Escape or a click-away.
+ */
+test('commits a filter through the panel and leaves the rows selectable', async ({ page }) => {
+  const transfer = { __identifier: 'filtered-owner' };
+  const rowTestId = testIds.row(tableId, transfer);
+  const selectionTestId = testIds.cell(tableId, transfer, '__check__');
+
+  await page.setContent(`
+    <button data-testid="open-filter">Filter</button>
+    <div data-testid="${testIds.filterPanel(tableId)}" hidden>
+      <button data-testid="${testIds.filterAdd(tableId)}">Add new filter</button>
+      <div data-testid="${testIds.filterColumn(tableId)}">
+        <div data-testid="${testIds.filterColumn(tableId, 'customerName')}">Customer name</div>
+      </div>
+      <button data-testid="${testIds.filterConfirm(tableId)}">Apply</button>
+    </div>
+    <div data-testid="${tableTestId}">
+      <div role="grid">
+        <div role="row" data-testid="${rowTestId}">
+          <div role="gridcell" data-testid="${selectionTestId}">
+            <input type="checkbox" aria-label="Select row" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const panel = document.querySelector('[data-testid$="::filter-panel"]');
+      document.querySelector('[data-testid=open-filter]').addEventListener('click', () => {
+        panel.hidden = false;
+      });
+      document.querySelector('[data-testid$="::filter-panel::add"]').addEventListener('click', () => {
+        document.querySelector('[data-testid$="::filter-panel::column::customerName"]')
+          .addEventListener('click', () => {
+            const row = document.createElement('div');
+            row.dataset.testid = '${testIds.filterRow(tableId, 0)}';
+            row.innerHTML = '<span data-testid="${testIds.filterValue(tableId, 0)}"><input /></span>';
+            panel.append(row);
+          }, { once: true });
+      });
+      document.querySelector('[data-testid$="::filter-panel::confirm"]').addEventListener('click', () => {
+        panel.hidden = true;
+      });
+    </script>
+  `);
+
+  await helper.applyFilter(
+    page,
+    new ApiHelper(),
+    tableId,
+    page.getByTestId('open-filter'),
+    'Owner',
+    { doWait: false, column: 'customerName' }
+  );
+
+  await expect(byTestId(page, testIds.filterPanel(tableId))).toBeHidden();
+  await helper.selectRow(page, tableId, transfer);
+  await expect(byTestId(page, selectionTestId).getByRole('checkbox')).toBeChecked();
+});
+
+// The runtime renders the canonical value testid on the input element itself,
+// not on a wrapper around it; both shapes must resolve to the same editor.
+test('fills the filter value when the canonical testid is on the input itself', async ({ page }) => {
+  const helper = new TableHelper();
+  const tableId = 'orders';
+
+  await page.setContent(`
+    <button data-testid="open-filter">Filter</button>
+    <div data-testid="${testIds.filterPanel(tableId)}" hidden>
+      <button data-testid="${testIds.filterAdd(tableId)}">Add new filter</button>
+      <div data-testid="${testIds.filterColumn(tableId)}">
+        <div data-testid="${testIds.filterColumn(tableId, 'customerName')}">Customer name</div>
+      </div>
+      <button data-testid="${testIds.filterConfirm(tableId)}">Apply</button>
+    </div>
+    <script>
+      const panel = document.querySelector('[data-testid$="::filter-panel"]');
+      document.querySelector('[data-testid=open-filter]').addEventListener('click', () => {
+        panel.hidden = false;
+      });
+      document.querySelector('[data-testid$="::filter-panel::add"]').addEventListener('click', () => {
+        document.querySelector('[data-testid$="::filter-panel::column::customerName"]')
+          .addEventListener('click', () => {
+            const row = document.createElement('div');
+            row.dataset.testid = '${testIds.filterRow(tableId, 0)}';
+            row.innerHTML = '<input data-testid="${testIds.filterValue(tableId, 0)}" type="text" />';
+            panel.append(row);
+          }, { once: true });
+      });
+      document.querySelector('[data-testid$="::filter-panel::confirm"]').addEventListener('click', () => {
+        panel.hidden = true;
+      });
+    </script>
+  `);
+
+  await helper.applyFilter(
+    page,
+    new ApiHelper(),
+    tableId,
+    page.getByTestId('open-filter'),
+    'Owner',
+    { doWait: false, column: 'customerName' }
+  );
+
+  await expect(helper.getFilterValueInput(page, tableId)).toHaveValue('Owner');
+});
+
+// Several filter rows commit together; each row is addressed by the index it
+// was added at, and operators are named by their backend identity.
+test('applies several canonical filter rows in one commit', async ({ page }) => {
+  const helper = new TableHelper();
+  const tableId = 'orders';
+
+  await page.setContent(`
+    <button data-testid="open-filter">Filter</button>
+    <div data-testid="${testIds.filterPanel(tableId)}" hidden>
+      <button data-testid="${testIds.filterAdd(tableId)}">Add new filter</button>
+      <div data-testid="${testIds.filterColumn(tableId)}">
+        <div data-testid="${testIds.filterColumn(tableId, 'customerName')}">Customer name</div>
+        <div data-testid="${testIds.filterColumn(tableId, 'status')}">Status</div>
+      </div>
+      <button data-testid="${testIds.filterConfirm(tableId)}">Apply</button>
+    </div>
+    <script>
+      const panel = document.querySelector('[data-testid$="::filter-panel"]');
+      const prefix = '${testIds.filterPanel(tableId)}';
+      let next = 0;
+      document.querySelector('[data-testid=open-filter]').addEventListener('click', () => {
+        panel.hidden = false;
+      });
+      document.querySelector('[data-testid$="::filter-panel::add"]').addEventListener('click', () => {
+        const pick = (event) => {
+          const index = next++;
+          const row = document.createElement('div');
+          row.dataset.testid = prefix + '::row::' + index;
+          row.innerHTML =
+            '<div data-testid="' + prefix + '::row::' + index + '::operator">operator' +
+            '  <div data-testid="' + prefix + '::row::' + index + '::operator::equal">equal</div>' +
+            '</div>' +
+            '<input data-testid="' + prefix + '::row::' + index + '::value" type="text" />';
+          panel.append(row);
+          document.querySelectorAll('[data-testid^="' + prefix + '::column::"]')
+            .forEach(c => c.removeEventListener('click', pick));
+        };
+        document.querySelectorAll('[data-testid^="' + prefix + '::column::"]')
+          .forEach(c => c.addEventListener('click', pick, { once: true }));
+      });
+      document.querySelector('[data-testid$="::filter-panel::confirm"]').addEventListener('click', () => {
+        panel.hidden = true;
+      });
+    </script>
+  `);
+
+  await helper.applyFilters(
+    page,
+    new ApiHelper(),
+    tableId,
+    page.getByTestId('open-filter'),
+    [
+      { column: 'customerName', value: 'Owner' },
+      { column: 'status', value: 'Open', operation: 'equal' },
+    ],
+    { doWait: false }
+  );
+
+  await expect(byTestId(page, testIds.filterValue(tableId, 0))).toHaveValue('Owner');
+  await expect(byTestId(page, testIds.filterValue(tableId, 1))).toHaveValue('Open');
+  await expect(byTestId(page, testIds.filterPanel(tableId))).toBeHidden();
+});

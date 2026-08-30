@@ -2,26 +2,12 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
 import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
 
 test.describe('Galaxies Access Create Modal', () => {
     const tableHelper : TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
-
-    test('Missing mandatory fields trigger validation error on Galaxies Create Form', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
-
-        await navigateToAccess(page, '󰵲 Galaxies');
-
-        await createOnAccesList(page);
-
-        await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
-
-        await expect(page.getByText('Missing required attribute.').nth(0)).toBeDefined();
-        await expect(page.getByText('Missing required attribute.').nth(1)).toBeDefined();
-        await expect(page.getByLabel('Name *')).toBeEmpty();
-        await expect(page.getByLabel('Constellation *')).toBeEmpty();
-    });
 
     test('Primitive types can be filled out on Galaxies Create Form and created view page has the previously filled data', async ({ page }) => {
         await apiHelper.gotoWithWait(page);
@@ -69,7 +55,7 @@ test.describe('Galaxies Access Create Modal', () => {
         await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
         await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
 
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
+        await expect(tableHelper.getRows(page, ViewGalaxyTable.table.table._id)).toHaveCount(0);
     });
 
     test('Test name of Galaxy is unique', async ({ page }) => {

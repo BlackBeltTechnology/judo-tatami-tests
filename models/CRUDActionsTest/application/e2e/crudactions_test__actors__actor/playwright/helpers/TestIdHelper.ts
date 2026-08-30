@@ -143,6 +143,15 @@ export const testIds = {
     getFilterValueInputTestId(tableId(modelTableId), index),
   filterRemove: (modelTableId: string, index = 0) =>
     `${getFilterRowTestId(tableId(modelTableId), index)}::remove`,
+  /** The panel's add-a-row control. */
+  filterAdd: (modelTableId: string) => `${getFilterPanelTestId(tableId(modelTableId))}::add`,
+  /**
+   * The panel's commit and dismiss controls. The panel is a modal dialog that
+   * commits on confirm, so a spec closes it by its own control rather than by
+   * a click-away or Escape gesture that would also dismiss a host dialog.
+   */
+  filterConfirm: (modelTableId: string) => `${getFilterPanelTestId(tableId(modelTableId))}::confirm`,
+  filterCancel: (modelTableId: string) => `${getFilterPanelTestId(tableId(modelTableId))}::cancel`,
   /**
    * A column header — the sort handle. Clicking it cycles the sort direction on
    * both engines; without this role a spec would depend on MUI's

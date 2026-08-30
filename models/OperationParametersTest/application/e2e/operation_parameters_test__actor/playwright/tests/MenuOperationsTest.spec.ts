@@ -1,92 +1,176 @@
-import test, { expect } from "@playwright/test";
-import { ApiHelper } from "../helpers/ApiHelper";
-import { createOnAccesList, fillPrimitiveField, navigateToAccess, openAddAndApplyFilters, submitOnAccesListCreate } from "../helpers/utils";
-import { TableHelper } from "../helpers/TableHelper";
-import { fa, faker } from '@faker-js/faker';
+import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+import { ApiHelper } from '../helpers/ApiHelper';
+import { FormHelper } from '../helpers/FormHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { testIds } from '../helpers/TestIdHelper';
+import {
+  NavigationItems,
+  FlowerInfoView,
+  GardenPlanForm,
+  GardenInfoTable,
+  GardenerInfoForm,
+  GardenerInfoView,
+  GardenerInfoTable,
+} from '../helpers/visualElementIds/VisualElementIds';
 
 test.describe('Testing static operations called from menu', () => {
-   const apiHelper: ApiHelper = new ApiHelper();
-   const tableHelper: TableHelper = new TableHelper();
-   const equals: string = "Equals";
-   const like: string = "Like";
+  const apiHelper = new ApiHelper();
+  const formHelper = new FormHelper();
+  const tableHelper = new TableHelper();
 
-   test('Operation without input and output', async ({ page }) => {
-      await apiHelper.gotoWithWait(page);
+  const menuOperation = (item: { id: string }) => testIds.navigation(item.id);
 
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳒 Create random gardener' }), /.*createRandomGardener$/);
+  test('Operation without input and output', async ({ page }) => {
+    await apiHelper.gotoWithWait(page);
 
-      const [response] = await Promise.all([
-         page.waitForResponse(resp => /.*createRandomGardener$/.test(resp.url())),
-         page.getByRole('button', { name: '󰳒 Create random gardener' }).click(),
-      ]);
+    // The menu click also issues non-operation requests on the same path, so
+    // the operation's own POST is awaited rather than the first URL match.
+    const [response] = await Promise.all([
+      page.waitForResponse(
+        r => r.request().method() === 'POST' && /.*createRandomGardener$/.test(r.url()),
+      ),
+      page.getByTestId(menuOperation(NavigationItems['menuItemOperation/createRandomGardener'])).click(),
+    ]);
 
-      expect(response.status()).toBe(204);
+    expect(response.status()).toBe(204);
+  });
 
-   }); 
+  test('Operation with mapped output and without input', async ({ page }) => {
+    const flowerType = 'Rose';
+    const flowerColour = 'white static op';
 
-   test('Operation with mapped output and without input', async ({ page }) => {
-      const flowerType: string = "Rose";
-      const flowerColour: string = "white static op";
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(menuOperation(NavigationItems['menuItemOperation/createRandomFlower'])),
+      /.*createRandomFlower$/,
+    );
 
-      await apiHelper.gotoWithWait(page);
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰉊 Create random flower' }), /.*get$/);
+    await expect(formHelper.getInput(page, FlowerInfoView.view.type.id)).toHaveValue(flowerType);
+    await expect(formHelper.getInput(page, FlowerInfoView.view.colour.id)).toHaveValue(flowerColour);
+  });
 
-      await expect(page.getByLabel('Type')).toHaveValue(flowerType);
-      await expect(page.getByLabel('Colour')).toHaveValue(flowerColour);
-     
-   });
+  test('Operation with unmapped input and mapped output', async ({ page }) => {
+    const address = faker.string.alpha(10) + ' Street';
 
-   test('Operation with unmapped input and mapped output', async ({ page }) => {
-      const address: string = faker.string.alpha(10) + " Street";
+    await apiHelper.gotoWithWait(page);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(menuOperation(NavigationItems['menuItemOperation/createStaticGarden'])),
+      /.*template$/,
+    );
 
-      await apiHelper.gotoWithWait(page);
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰳑 Create static garden' }), /.*template$/);
-      await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
-      await page.getByLabel('Address').click();
-      await page.getByLabel('Address').fill(address);
-      await page.getByRole('button', { name: 'Submit' }).click();
-      await expect(page.getByLabel('Address')).toHaveValue(address);
+    await page
+      .getByTestId(
+        testIds.tab(
+          GardenPlanForm.form.tabBar._id,
+          GardenPlanForm.form.tabBar.group_2._id,
+          1,
+        ),
+      )
+      .click();
+    await formHelper.setValue(page, GardenPlanForm.form.tabBar.group_2.address.id, address);
+    await expect(
+      formHelper.getInput(page, GardenPlanForm.form.tabBar.group_2.address.id),
+    ).toHaveValue(address);
 
-      await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Gardens' }), /.*list$/);
-      openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'address', startOption: like, option: like, value: address, type: "text" },
-      ]);
-      await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await expect(page.getByRole('rowgroup')).toContainText(address);
-   });
+    // The dialog's own call button commits the operation; the form group's
+    // custom action does not, and would leave the dialog covering the menu.
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(
+        testIds.button(
+          GardenPlanForm.actions.actorCreateStaticGardenCreateStaticGardenOperationFormCallButton,
+        ),
+      ),
+      /.*createStaticGarden$/,
+    );
 
-   test('Operation with mapped input and mapped output', async ({ page }) => {
-      const gardenerName: string = faker.string.alpha(10);
-      const gardenerNameAfterOP: string = gardenerName + " Static Op";
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(testIds.navigation(NavigationItems.gardens.id)),
+      /.*~list$/,
+    );
 
-      await apiHelper.gotoWithWait(page);
+    const gardenTable = GardenInfoTable.table.table._id;
+    await tableHelper.applyFilter(
+      page,
+      apiHelper,
+      gardenTable,
+      page.getByTestId(testIds.button(GardenInfoTable.table.table.toolbarActions.filter)),
+      address,
+      { column: 'address' },
+    );
+    await expect(tableHelper.getRows(page, gardenTable)).toHaveCount(1);
+  });
 
-      await navigateToAccess(page, 'Gardeners');
-      await createOnAccesList(page, page);
+  test('Operation with mapped input and mapped output', async ({ page }) => {
+    const gardenerName = faker.string.alpha(10);
+    const gardenerNameAfterOP = gardenerName + ' Static Op';
 
-      await fillPrimitiveField(page, 'Name', gardenerName);
+    await apiHelper.gotoWithWait(page);
 
-      await submitOnAccesListCreate(page);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(testIds.navigation(NavigationItems.gardeners.id)),
+      /.*~list$/,
+    );
 
-      await page.getByRole('button', { name: '󱨟 Create static gardener' }).click();
+    const gardenerTable = GardenerInfoTable.table.table._id;
+    await page.getByTestId(testIds.button(GardenerInfoTable.table.table.toolbarActions.create)).click();
+    await formHelper.setValue(page, GardenerInfoForm.form.name.id, gardenerName);
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(testIds.button(GardenerInfoForm.actions.create)),
+      /.*~list$/,
+    );
 
-      openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: like, option: like, value: gardenerName, type: "text" },
-      ]);
+    // The selector dialog renders the same modelled table as the Gardeners list,
+    // so the list is left before opening it; the record stays in the backend.
+    await apiHelper.gotoWithWait(page);
+    await page
+      .getByTestId(menuOperation(NavigationItems['menuItemOperation/createStaticGardener']))
+      .click();
 
-      await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
-      await page.getByRole('row', { name: `Select row ${gardenerName}` }).getByLabel('Select row').check();
-      await page.getByRole('button', { name: '󱓞 Submit' }).click();
+    // The operation input is a mapped selector: filter it down, then pick the row.
+    await tableHelper.applyFilter(
+      page,
+      apiHelper,
+      gardenerTable,
+      page.getByTestId(testIds.button(GardenerInfoTable.table.table.toolbarActions.filter)),
+      gardenerName,
+      { column: 'name' },
+    );
+    await expect(tableHelper.getRows(page, gardenerTable)).toHaveCount(1);
+    const selectedRowId = await tableHelper.resolveRenderedRowId(
+      page,
+      gardenerTable,
+      'name',
+      gardenerName,
+    );
+    // Selection re-signs the row identities, so the freshly resolved identity is
+    // addressed directly rather than resolved a second time through selectRow.
+    await page.getByTestId(`${selectedRowId}::cell::__check__`).click();
+    await page.getByTestId(testIds.button(GardenerInfoTable.actions.callOperation)).click();
 
-      await expect(page.getByLabel('Name', { exact: true })).toHaveValue(gardenerNameAfterOP);
-      
-      await navigateToAccess(page, 'Gardeners');
+    await expect(formHelper.getInput(page, GardenerInfoView.view.name.id)).toHaveValue(
+      gardenerNameAfterOP,
+    );
 
-      openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'Name', startOption: like, option: like, value: gardenerNameAfterOP, type: "text" },
-      ])
-
-      await expect(tableHelper.getRows(page)).toHaveCount(1);
-      await expect(page.getByRole('rowgroup')).toContainText(gardenerNameAfterOP);
-   });
+    await apiHelper.triggerAndWaitWithRegex(
+      page,
+      page.getByTestId(testIds.navigation(NavigationItems.gardeners.id)),
+      /.*~list$/,
+    );
+    await tableHelper.applyFilter(
+      page,
+      apiHelper,
+      gardenerTable,
+      page.getByTestId(testIds.button(GardenerInfoTable.table.table.toolbarActions.filter)),
+      gardenerNameAfterOP,
+      { column: 'name' },
+    );
+    await expect(tableHelper.getRows(page, gardenerTable)).toHaveCount(1);
+  });
 });

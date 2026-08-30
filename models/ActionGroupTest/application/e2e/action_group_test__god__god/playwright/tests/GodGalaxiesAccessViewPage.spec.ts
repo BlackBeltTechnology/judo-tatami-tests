@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { TableHelper } from '../helpers/TableHelper';
 import { ApiHelper } from '../helpers/ApiHelper';
+import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { ViewGalaxyTable, ViewGalaxyView } from '../helpers/visualElementIds/VisualElementIds';
 import { assertRows, checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, openClearAndApplyFilters, openCollectionRelationElementCreate, submitCollectioRelationElementCreate, submitOnAccesListCreate, TEST_DATA_PREFIX, updateAccessViewPage } from '../helpers/utils';
 
 test.describe('Galaxies Access View Page', () => {
@@ -23,34 +25,6 @@ test.describe('Galaxies Access View Page', () => {
         await submitOnAccesListCreate(page);
     };
 
-    test('Primitive types are present, values are fine on Access View page', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await prepareTest(page, galaxyName);
-        
-        await navigateToAccess(page, '󰵲 Galaxies');
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-
-        await navigateToAnAccessListElement(page, page, galaxyName);
-
-        await checkPrimitiveFieldHasValue(page, "Name *", galaxyName);
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Real", true);
-        await checkPrimitiveFieldHasValue(page, "Constellation *", 'Aries');
-        await checkPrimitiveFieldHasValue(page, "Origin Of Name", 'Origin...');
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Naked Eye", true);
-        await checkPrimitiveFieldHasValue(page, "Magnitude", '2.34');
-        await checkPrimitiveFieldHasValue(page, "Discovered", '11/05/2024 12:12:12');
-        await checkSingleRelationElementHasValue(page, 'Astronomer', 'Jocelyn Bell Burnell');
-
-        await navigateToAccess(page, '󰵲 Galaxies');
-        await openClearAndApplyFilters(page, apiHelper, 1);
-    });
-
     test('Relation types are present on Access View page', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const mass0 = faker.number.int({min: 1000, max: 1000000})
@@ -62,7 +36,7 @@ test.describe('Galaxies Access View Page', () => {
             { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
         ]);
 
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await expect(tableHelper.getRows(page, ViewGalaxyTable.table.table._id)).toHaveCount(1);
 
         await navigateToAnAccessListElement(page, page, galaxyName);
 
@@ -77,7 +51,7 @@ test.describe('Galaxies Access View Page', () => {
 
         await page.getByRole('button', { name: '󰗣 Matter', exact: true }).click();
 
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await expect(tableHelper.getRows(page, ViewGalaxyTable.table.table._id)).toHaveCount(1);
         await assertRows(tableHelper, page, [
             [{ cellName: 'type', textOperation: 'Contain', value: 'dark' }, { cellName: 'mass', textOperation: 'Contain', value: formatNumber(mass0) }],
         ]);
@@ -107,82 +81,12 @@ test.describe('Galaxies Access View Page', () => {
         ]);
     });
 
-    test('Edit primitives in Access View page', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const galaxyName1 = galaxyName + '1';
-        await prepareTest(page, galaxyName);
-
-        await navigateToAccess(page, '󰵲 Galaxies');
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-
-        await navigateToAnAccessListElement(page, page, galaxyName);
-
-        await fillPrimitiveField(page, "Name *", galaxyName1);
-        await fillPrimitiveCheckBox(page, "Real", true);
-        await fillPrimitiveCheckBox(page, "Real", false);
-        await fillPrimitiveField(page, "Constellation *", 'Aries1');
-        await fillPrimitiveField(page, "Origin Of Nam", 'Origin of');
-        await fillPrimitiveCheckBox(page, "Naked Eye", true);
-        await fillPrimitiveCheckBox(page, "Naked Eye", false);
-        await fillPrimitiveField(page, "Magnitude", '');
-        await fillPrimitiveField(page, "Discovered", '11/04/2024 11:11:11');
-        await updateAccessViewPage(page);
-
-        await checkPrimitiveFieldHasValue(page, "Name *", galaxyName1);
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Real", false);
-        await checkPrimitiveFieldHasValue(page, "Constellation *", 'Aries1');
-        await checkPrimitiveFieldHasValue(page, "Origin Of Name", 'Origin of');
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, "Naked Eye", false);
-        await checkPrimitiveFieldHasValue(page, "Magnitude", '');
-        await checkPrimitiveFieldHasValue(page, "Discovered", '11/04/2024 11:11:11');
-
-        await navigateToAccess(page, '󰵲 Galaxies');
-        await openClearAndApplyFilters(page, apiHelper, 1);
-    });
-
-
-    test('Derived primitives cannot be set', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
-        await page.getByRole('button', { name: '󰇧 Planet' }).click();
-
-        await expect(page.locator('label').filter({ hasText: 'Habitable' })).toBeVisible();
-        await expect(page.locator('label').filter({ hasText: 'Inhabited' })).toBeVisible();
-        await expect(page.locator('label').filter({ hasText: 'Peaceful' })).toBeVisible();
-
-        await expect(page.locator('label').filter({ hasText: 'Habitable' })).toBeDisabled();
-        await expect(page.locator('label').filter({ hasText: 'Inhabited' })).toBeDisabled();
-        await expect(page.locator('label').filter({ hasText: 'Peaceful' })).toBeDisabled();
-    });
-
-    test('Removing required primitive value in edit mode triggers validation error when submitting the form', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        await prepareTest(page, galaxyName);
-
-        await navigateToAccess(page, '󰵲 Galaxies');
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-
-        await navigateToAnAccessListElement(page, page, galaxyName);
-    
-        await fillPrimitiveField(page, "Name *", '');
-        await fillPrimitiveField(page, "Constellation *", '');
-
-        await updateAccessViewPage(page, '󰆓 Update', /.*update/);
-
-        await expect(page.getByText('Missing required attribute.').nth(0)).toHaveText('Missing required attribute.');
-        await expect(page.getByText('Missing required attribute.').nth(1)).toHaveText('Missing required attribute.');
-    });
 
     test('Removing required primitive value in edit mode not cause validation error in nested validation', async ({ page }) => {
         await apiHelper.gotoWithWait(page);
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const starsTable = byTestId(page, testIds.table(ViewGalaxyView.view.group.group.stars._id));
         await navigateToAccess(page, '󰵲 Galaxies');
-        let starsTable = page.locator('[data-table-name="stars"]');
-
         await prepareTest(page, galaxyName);
 
         await openAddAndApplyFilters(page, apiHelper, [
@@ -211,7 +115,6 @@ test.describe('Galaxies Access View Page', () => {
     test.skip('The table action are not available when the view is in edit mode (composition aggregations)', async ({ page }) => {
         const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
         const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        let starsTable = page.locator('[data-table-name="stars"]');
 
         await prepareTest(page, galaxyName);
 

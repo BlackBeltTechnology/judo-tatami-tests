@@ -11,6 +11,23 @@ type ScrollOptions = {
 type FilterOptions = {
   doWait?: boolean;
   responsePattern?: RegExp;
+  /** Modeled attribute to filter; defaults to the panel's first column. */
+  column?: string;
+};
+
+/**
+ * One row of the filter panel.
+ *
+ * `operation` names the backend operator (`like`, `equal`, …) rather than its
+ * translated label, which differs per engine and per locale. `kind` selects
+ * how the value is entered: a free-text editor is filled, an enum editor is
+ * opened and its canonical option picked.
+ */
+type FilterSpec = {
+  column: string;
+  value: string;
+  operation?: string;
+  kind?: 'text' | 'enum';
 };
 
 export class TableHelper {
@@ -90,20 +107,24 @@ export class TableHelper {
   }
 
   getFilterValueInput(page: Page, modelTableId: string): Locator {
-    return byTestId(page, testIds.filterValue(modelTableId)).locator('input');
+    // The canonical value testid may sit on the input itself or on a wrapper
+    // around it, depending on the field editor the column type renders.
+    const id = testIds.filterValue(modelTableId);
+    return page.locator(`input[data-testid="${id}"], [data-testid="${id}"] input`);
   }
 
   /**
-   * Applies a single canonical value filter on the given table. The runtime
-   * filter panel commits on a debounced value change (no Apply button), so the
-   * helper opens the panel via the table's own filter button and fills the
-   * value, optionally awaiting the domain list/range response. The panel is a
-   * transient MUI popover anchored to the filter button; it stays open and can
-   * float over the grid rows. The committed filter model applies to the rows
-   * beneath, and `selectRow` force-checks the canonical selection cell so the
-   * overlay does not block selection. Escape is avoided because it would
-   * dismiss a host selector dialog, not just the panel. Column/operator default
-   * to the first modeled string column with a contains operator.
+   * Applies a single canonical value filter on the given table.
+   *
+   * The filter panel is a modal dialog: it holds explicitly added rows and
+   * commits them on its own confirm control. Committing closes the panel, so
+   * it never floats over the grid and a subsequent `selectRow` addresses
+   * unobstructed rows. The panel is closed by its canonical confirm/cancel
+   * control rather than by Escape or a click-away, which would also dismiss a
+   * host selector dialog.
+   *
+   * `column` names the modeled attribute to filter and defaults to the panel's
+   * first offered column when omitted.
    */
   async applyFilter(
     page: Page,
@@ -111,32 +132,138 @@ export class TableHelper {
     modelTableId: string,
     filterButton: Locator,
     value: string,
-    { doWait = true, responsePattern = /.*(list|range)$/ }: FilterOptions = {}
+    { doWait = true, responsePattern = /.*(list|range)$/, column }: FilterOptions = {}
   ): Promise<Response | undefined> {
     const panel = byTestId(page, testIds.filterPanel(modelTableId));
-    if (!(await panel.count())) {
+    if (!(await panel.isVisible())) {
       await filterButton.click();
       await panel.waitFor({ state: 'visible' });
     }
 
-    const input = this.getFilterValueInput(page, modelTableId);
+    const row = byTestId(page, testIds.filterRow(modelTableId, 0));
+    if (!(await row.count())) {
+      const menuTestId = testIds.filterColumn(modelTableId);
+      await byTestId(page, testIds.filterAdd(modelTableId)).click();
+      // Without an explicit column the panel's first offered column is taken;
+      // the menu is addressed by its canonical identity either way.
+      await (column
+        ? byTestId(page, testIds.filterColumn(modelTableId, column))
+        : byTestId(page, menuTestId).locator(`[data-testid^="${menuTestId}::"]`).first()
+      ).click();
+      await row.waitFor({ state: 'visible' });
+    }
+
+    await this.getFilterValueInput(page, modelTableId).fill(value);
+
+    const commit = byTestId(page, testIds.filterConfirm(modelTableId)).click();
     if (doWait) {
-      const [response] = await apiHelper.triggerAndWaitWithAction(page, input.fill(value), responsePattern);
+      const [response] = await apiHelper.triggerAndWaitWithAction(page, commit, responsePattern);
+      await panel.waitFor({ state: 'hidden' });
       return response;
     }
-    await input.fill(value);
+    await commit;
+    await panel.waitFor({ state: 'hidden' });
     return undefined;
   }
 
-  /** Clears the canonical value filter on the given table. */
+  /**
+   * Applies several canonical filter rows on the given table in one commit.
+   *
+   * Each spec adds its own row and addresses that row by index, so the panel's
+   * rows never depend on rendering order beyond the order they were added in.
+   * Existing rows are removed first, making the resulting filter set exactly
+   * the requested one regardless of what the panel held before.
+   */
+  async applyFilters(
+    page: Page,
+    apiHelper: ApiHelper,
+    modelTableId: string,
+    filterButton: Locator,
+    filters: FilterSpec[],
+    { doWait = true, responsePattern = /.*(list|range)$/ }: FilterOptions = {}
+  ): Promise<Response | undefined> {
+    if (!filters.length) {
+      throw new Error('applyFilters needs at least one filter');
+    }
+
+    const panel = byTestId(page, testIds.filterPanel(modelTableId));
+    if (!(await panel.isVisible())) {
+      await filterButton.click();
+      await panel.waitFor({ state: 'visible' });
+    }
+
+    const stale = byTestId(page, testIds.filterRemove(modelTableId, 0));
+    while (await stale.count()) {
+      await stale.click();
+    }
+
+    for (const [index, filter] of filters.entries()) {
+      await byTestId(page, testIds.filterAdd(modelTableId)).click();
+      await byTestId(page, testIds.filterColumn(modelTableId, filter.column)).click();
+      const row = byTestId(page, testIds.filterRow(modelTableId, index));
+      await row.waitFor({ state: 'visible' });
+
+      if (filter.operation) {
+        await byTestId(page, testIds.filterOperator(modelTableId, index)).click();
+        await byTestId(
+          page,
+          testIds.filterOperatorOption(modelTableId, index, filter.operation)
+        ).click();
+      }
+
+      const valueId = testIds.filterValue(modelTableId, index);
+      if (filter.kind === 'enum') {
+        await byTestId(page, valueId).click();
+        await byTestId(page, `${valueId}::option::${filter.value}`).click();
+      } else {
+        await page
+          .locator(`input[data-testid="${valueId}"], [data-testid="${valueId}"] input`)
+          .fill(filter.value);
+      }
+    }
+
+    const commit = byTestId(page, testIds.filterConfirm(modelTableId)).click();
+    if (doWait) {
+      const [response] = await apiHelper.triggerAndWaitWithAction(page, commit, responsePattern);
+      await panel.waitFor({ state: 'hidden' });
+      return response;
+    }
+    await commit;
+    await panel.waitFor({ state: 'hidden' });
+    return undefined;
+  }
+
+  /**
+   * Clears the canonical value filter on the given table by removing its row
+   * and committing the emptied panel.
+   */
   async clearFilter(
     page: Page,
     apiHelper: ApiHelper,
     modelTableId: string,
     filterButton: Locator,
-    options: FilterOptions = {}
+    { doWait = true, responsePattern = /.*(list|range)$/ }: FilterOptions = {}
   ): Promise<Response | undefined> {
-    return this.applyFilter(page, apiHelper, modelTableId, filterButton, '', options);
+    const panel = byTestId(page, testIds.filterPanel(modelTableId));
+    if (!(await panel.isVisible())) {
+      await filterButton.click();
+      await panel.waitFor({ state: 'visible' });
+    }
+
+    const remove = byTestId(page, testIds.filterRemove(modelTableId, 0));
+    while (await remove.count()) {
+      await remove.click();
+    }
+
+    const commit = byTestId(page, testIds.filterConfirm(modelTableId)).click();
+    if (doWait) {
+      const [response] = await apiHelper.triggerAndWaitWithAction(page, commit, responsePattern);
+      await panel.waitFor({ state: 'hidden' });
+      return response;
+    }
+    await commit;
+    await panel.waitFor({ state: 'hidden' });
+    return undefined;
   }
 
   async selectRow(

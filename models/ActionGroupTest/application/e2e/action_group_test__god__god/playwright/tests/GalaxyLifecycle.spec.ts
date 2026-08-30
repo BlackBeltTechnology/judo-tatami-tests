@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { DEBOUNCED_INPUT_COMMIT_MS, FormHelper } from '../helpers/FormHelper';
+import { TableHelper } from '../helpers/TableHelper';
 import { byTestId, testIds } from '../helpers/TestIdHelper';
 import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/visualElementIds/VisualElementIds';
 
@@ -18,6 +19,7 @@ import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/vis
 
 const api = new ApiHelper();
 const forms = new FormHelper();
+const tables = new TableHelper();
 
 const listTable = ViewGalaxyTable.table.table;
 const form = ViewGalaxyForm.form;
@@ -50,16 +52,41 @@ test('creates a galaxy through the modeled form and returns to the list', async 
   await expect(byTestId(page, testIds.table(listTable._id))).toHaveCount(1);
 });
 
-test('addresses a rendered galaxy row through its canonical identity', async ({ page }) => {
+test('rejects Galaxy creation without its required values', async ({ page }) => {
   await openList(page);
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
 
-  const nameCell = page
-    .locator(`[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`)
-    .first();
-  await nameCell.waitFor({ state: 'attached' });
-  const cellId = await nameCell.getAttribute('data-testid');
-  if (!cellId) throw new Error('no canonical name cell rendered');
-  const rowId = cellId.replace(/::cell::name$/, '');
+  // Rejection is asserted through the surviving form rather than through a
+  // `~create` response: React submits and is refused with HTTP 400, while the
+  // runtime blocks the submit client-side and never issues the request. Both
+  // must refuse to persist and keep the form open with empty required values.
+  await byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click();
+  await expect(forms.getInput(page, ViewGalaxyForm.form.name.id)).toHaveValue('');
+  await expect(forms.getInput(page, ViewGalaxyForm.form.constellation.id)).toHaveValue('');
+  await expect(byTestId(page, testIds.button(ViewGalaxyForm.actions.create))).toHaveCount(1);
+});
+
+test('addresses a rendered galaxy row through its canonical identity', async ({ page }) => {
+  const name = `Addressed-${Date.now()}`;
+  await openList(page);
+  expect(await createGalaxy(page, name)).toBe(200);
+
+  // The seeded dataset pushes a new record past the first page, so the row is
+  // narrowed into view through the canonical filter surface first.
+  const panel = testIds.filterPanel(listTable._id);
+  await byTestId(page, testIds.button(listTable.toolbarActions.filter)).click();
+  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterColumn(listTable._id, 'name')).click();
+  await byTestId(page, testIds.filterValue(listTable._id)).fill(name);
+  await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
+  await byTestId(page, `${panel}::confirm`).click();
+
+  // The identity is read back from the rendered cell rather than from a list
+  // response, because row identities are signed per response.
+  // ponytail: covers one rendered row. Both engines virtualize rows and
+  // columns, so asserting every seeded row would test the virtualizer instead
+  // of the canonical grammar. Widen only if per-row ID generation regresses.
+  const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
 
   // Every modeled column of that row is addressable through the same identity.
   for (const column of ['real', 'constellation', 'magnitude', 'nakedEye']) {
