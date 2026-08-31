@@ -11,10 +11,9 @@ import {
 } from '../helpers/visualElementIds/VisualElementIds';
 
 /**
- * One engine-neutral RelationTest lifecycle. The same file is executed against
- * the generated React template actor and the model-driven runtime actor by
- * pointing PLAYWRIGHT_BASE_URL at the respective context path. It therefore
- * carries no engine branch, no fallback locator and no DOM-shape assumption.
+ * One canonical RelationTest lifecycle, executed against the selected
+ * frontend-runtime actor through PLAYWRIGHT_BASE_URL. It carries no fallback
+ * locator and no DOM-shape assumption.
  */
 
 const api = new ApiHelper();
@@ -141,7 +140,7 @@ test('opens the created TransferObjectA from its modeled view overflow action', 
   await expectListedCount(page, value, 0);
 });
 
-test('exposes the same canonical table toolbar controls on both engines', async ({ page }) => {
+test('exposes the canonical table toolbar controls', async ({ page }) => {
   await openTransferObjectATable(page);
 
   for (const action of [
@@ -154,10 +153,8 @@ test('exposes the same canonical table toolbar controls on both engines', async 
 });
 
 /**
- * Filtering is deliberately absent from this suite. The two engines expose
- * incompatible filter surfaces: the runtime mounts the canonical
- * `table::<id>::filter-panel` with committed-on-debounce inputs, while the
- * React template opens a custom confirm-based filter dialog that never mounts
- * that panel. Driving both would require an engine branch, which this suite
- * forbids, so the divergence is tracked as a selector-contract gap instead.
+ * Filtering is deliberately absent from this lifecycle suite: it is covered
+ * where it is load-bearing, through `TableHelper.applyFilter`/`applyFilters`
+ * against the canonical `table::<id>::filter-panel` family. Repeating it here
+ * would add no new modeled behaviour to the lifecycle flow.
  */

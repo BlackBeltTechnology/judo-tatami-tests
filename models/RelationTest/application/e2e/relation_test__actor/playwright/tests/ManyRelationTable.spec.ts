@@ -16,7 +16,7 @@ import {
  *
  * The add selector is owned by a table rather than by a field, so it is not
  * addressed through a `field::…::selector` root: it opens the target's own table
- * page, whose modeled add and back buttons both engines emit identically.
+ * page, whose modeled add and back buttons the runtime emits canonically.
  */
 
 const api = new ApiHelper();
@@ -99,7 +99,7 @@ test('leaves the collection untouched when the add selector is dismissed', async
  * only offered once the collection has content. Both engines now agree on that;
  * the runtime engine previously offered it on an empty collection.
  *
- * Clearing removes every element in one click, so both engines ask first through
+ * Clearing removes every element in one click, so the runtime asks first through
  * the canonical `dialog::confirmation`. Unsetting a single relation deliberately
  * does not: it breaks one link and is reversible before saving.
  */
@@ -120,7 +120,7 @@ test('offers the clear action only while the collection has content', async ({ p
   await expect(clear).toHaveCount(0);
 });
 
-test('exposes the same canonical collection toolbar controls on both engines', async ({ page }) => {
+test('exposes the canonical collection toolbar controls', async ({ page }) => {
   await openCreateForm(page);
 
   for (const action of [many.toolbarActions.filter, many.toolbarActions.create, many.toolbarActions.add]) {

@@ -13,11 +13,10 @@ import {
 } from '../helpers/visualElementIds/VisualElementIds';
 
 /**
- * Engine-neutral coverage of setting a single relation through the canonical
- * selector overlay. The same file runs against the generated React template
- * actor and the model-driven runtime actor by pointing PLAYWRIGHT_BASE_URL at
- * the respective context path, so it carries no engine branch, no fallback
- * locator and no DOM-shape assumption.
+ * Canonical coverage of setting a single relation through the selector
+ * overlay, run against the selected frontend-runtime actor through
+ * PLAYWRIGHT_BASE_URL, so it carries no fallback locator and no DOM-shape
+ * assumption.
  *
  * This replaces the relation-set part of the legacy InlineAssociationTableTest,
  * which addressed controls through icon-glyph accessible names instead of the
@@ -80,12 +79,12 @@ async function expectListedCount(page: Page, value: string, count: number): Prom
  * Sets the relation through the canonical selector overlay: the field's own set
  * button opens it, a rendered row is chosen, and the overlay's confirm role
  * commits the choice. Rows are addressed through the selector table identity,
- * which both engines derive from the owning field.
+ * which the runtime derives from the owning field.
  */
 /**
  * The target a relation already points at stays visible in the selector but must
  * not be offerable again: its selection cell is rendered disabled. This is the
- * engine-neutral form of the legacy SelectedTargetTest "selected relation element
+ * canonical form of the legacy SelectedTargetTest "selected relation element
  * is disabled in the selector list" cases, which used icon-glyph locators.
  */
 test('shows the linked target in the selector but refuses to offer it again', async ({ page }) => {
@@ -273,7 +272,7 @@ test('mirrors the association into its derived relation on the saved record', as
  * The relation of a saved record can be broken, re-established, and deleted from the view
  * page, and the derived relation follows each move. This is the persisted
  * counterpart of the draft-side selector coverage above, and it uses only the
- * action roles both engines expose on the field.
+ * action roles the runtime exposes on the field.
  */
 test('unsets and re-sets the relation of a saved record', async ({ page }) => {
   const name = `Relink-${Date.now()}`;
@@ -349,10 +348,10 @@ test('creates and deletes an optional composition on a saved record', async ({ p
 });
 
 /**
- * Once a relation holds a value both engines collapse its actions behind the
+ * Once a relation holds a value the runtime collapses its actions behind the
  * canonical overflow trigger, and the revealed menu items carry the same action
  * roles. Addressing the trigger by role rather than by glyph is what makes this
- * flow engine-neutral.
+ * flow canonical.
  *
  * Unsetting breaks one link and is reversible before saving, so it runs without
  * asking. Confirmation for it is a modelling decision, expressed by the action's
@@ -384,7 +383,7 @@ test('collapses relation actions behind the canonical overflow trigger', async (
   await expect(relationInput).toHaveValue('');
 });
 
-test('exposes the same canonical selector roles on both engines', async ({ page }) => {
+test('exposes the canonical selector roles', async ({ page }) => {
   await openList(page);
   await byTestId(page, testIds.button(table.toolbarActions.create)).click();
 

@@ -13,7 +13,7 @@ import {
  * Which relations may be picked from a selector is a property of the model, not
  * of a rendering engine: an association can point at an existing record, while a
  * composition owns its target and a derived relation is computed. This is the
- * engine-neutral form of the legacy `SelectedTargetTest` "no selector list for
+ * canonical form of the legacy `SelectedTargetTest` "no selector list for
  * …" cases, expressed through canonical roles instead of icon glyphs.
  */
 
@@ -56,7 +56,7 @@ async function openCreateForm(page: Page): Promise<void> {
 /**
  * The same model property holds on another transfer: an aggregation association
  * points at an existing record while an aggregation composition owns its target.
- * This is the engine-neutral form of the legacy "no selector list for Single
+ * This is the canonical form of the legacy "no selector list for Single
  * Composition Aggregation" case.
  */
 test('applies the same selector rule to aggregation relations', async ({ page }) => {
@@ -87,7 +87,7 @@ test('applies the same selector rule to aggregation relations', async ({ page })
 /**
  * Collections follow the same rule: an association collection can adopt existing
  * records through its add selector, a composition collection cannot. This is the
- * engine-neutral form of the legacy "no selector list for Many Composition …"
+ * canonical form of the legacy "no selector list for Many Composition …"
  * cases.
  */
 test('applies the same selector rule to collection relations', async ({ page }) => {

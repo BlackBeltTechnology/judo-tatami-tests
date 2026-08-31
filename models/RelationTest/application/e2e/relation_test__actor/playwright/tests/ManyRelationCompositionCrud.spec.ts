@@ -157,7 +157,7 @@ test('creates and deletes a nested composition on a saved record', async ({ page
 
 /**
  * Bulk row actions act on the canonical selection cells, so they need more than
- * one row to mean anything. This is the engine-neutral replacement for the
+ * one row to mean anything. This is the canonical replacement for the
  * legacy "Delete selected" flow, which checked `Select row <value>` accessible
  * names and clicked an icon-glyph toolbar button.
  *

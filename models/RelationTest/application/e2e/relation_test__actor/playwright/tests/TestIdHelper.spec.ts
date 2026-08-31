@@ -22,6 +22,14 @@ test('delegates relation field descendant roles to the pinned contract', () => {
   expect(testIds.fieldRole(relationField, 'button', 'set')).toBe('field::_UqHSgM-fEe27c5LD4UmIwA::button::set');
 });
 
+test('addresses enumeration options by member value, never by position', () => {
+  const enumField = TransferObjectATransferObject_Form.transferObject_Form.field.id;
+  const root = testIds.field(enumField);
+
+  expect(testIds.enumOption(enumField, 'ACTIVE')).toBe(`${root}::option::ACTIVE`);
+  expect(() => testIds.enumOption(enumField, '')).toThrow('enumeration option value must not be empty');
+});
+
 test('runtime relation form exposes unique field descendants', async ({ page }) => {
   const form = TransferObjectATransferObject_Form.transferObject_Form;
   const table = TransferObjectATransferObject_Table.transferObject_Table.transferObject_Table;

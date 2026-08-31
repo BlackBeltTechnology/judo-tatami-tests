@@ -129,7 +129,7 @@ test('removes several inline collection rows through the canonical bulk action',
 
   await expect(bulkRemove).toHaveCount(1);
   await bulkRemove.click();
-  // Removing several rows at once is worth a confirmation on both engines, and
+  // Removing several rows at once is worth a confirmation, and
   // it is the shared canonical one rather than a per-widget dialog.
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
