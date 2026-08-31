@@ -12,6 +12,7 @@ import {
   getFilterOperatorOptionTestId,
   getFilterRowTestId,
   getFilterValueInputTestId,
+  getEnumOptionTestId,
   getFieldButtonTestId,
   getFieldRoleTestId,
   getFieldTestId,
@@ -82,6 +83,10 @@ export const testIds = {
     }
     return getOptionTestId(required(inputId, 'input ID'), option, index);
   },
+  // An enumeration member value is itself a stable identity, so an enum option
+  // is addressed by that value and never by a positional fallback.
+  enumOption: (fieldId: string, value: string) =>
+    getEnumOptionTestId(getFieldTestId(element(fieldId)), value),
   tab: (controllerId: string, tabId: string, index: number) =>
     getTabTestId(required(controllerId, 'tab controller ID'), element(tabId), index),
   table: (modelTableId: string) => getTableTestId(element(modelTableId)),
@@ -154,8 +159,8 @@ export const testIds = {
   filterCancel: (modelTableId: string) => `${getFilterPanelTestId(tableId(modelTableId))}::cancel`,
   /**
    * A column header — the sort handle. Clicking it cycles the sort direction on
-   * both engines; without this role a spec would depend on MUI's
-   * `.MuiDataGrid-columnHeaderTitle` class, which is not a shared contract.
+   * the runtime grid; without this role a spec would depend on MUI's
+   * `.MuiDataGrid-columnHeaderTitle` implementation detail.
    */
   columnHeader: (modelTableId: string, attributeName: string) =>
     getColumnHeaderTestId(tableId(modelTableId), required(attributeName, 'column name'))

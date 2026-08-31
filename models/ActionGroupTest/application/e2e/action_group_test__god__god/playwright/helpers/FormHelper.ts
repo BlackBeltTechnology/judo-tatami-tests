@@ -15,6 +15,22 @@ export class FormHelper {
     return byTestId(page, testIds.input(fieldId));
   }
 
+  /**
+   * Selects an enumeration member on a modeled combo field.
+   *
+   * MUI renders the option list into a portal, so the option is addressed by
+   * its own canonical identity rather than through the field root. The combo
+   * is opened through the field root because the opening control may sit on
+   * the wrapper rather than on the inner input element.
+   */
+  async selectEnum(page: Page, fieldId: string, value: string): Promise<void> {
+    const option = byTestId(page, testIds.enumOption(fieldId, value));
+    if (!(await option.isVisible())) {
+      await byTestId(page, testIds.field(fieldId)).click();
+    }
+    await option.click();
+  }
+
   /** Fills a modeled field and waits until the debounced value is committed. */
   async setValue(page: Page, fieldId: string, value: string): Promise<void> {
     const input = this.getInput(page, fieldId);
