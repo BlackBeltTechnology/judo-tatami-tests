@@ -1,3 +1,12 @@
+# Tasks — unify the data-testId contract and run the E2E suites on the runtime
+
+> **Migration status: 25 of 43 spec files migrated, 18 remaining.** RelationTest 13/13,
+> CRUDActionsTest 2/2, ActionGroupTest 7/20, OperationParametersTest 3/7, DebateTest 0/1.
+> The 18 remaining are exactly the 18 still importing `helpers/utils.ts`. Repo-wide legacy
+> locator inventory: **2130 hits** (1436 in specs, 694 in helpers) — earlier "1216 → 1202"
+> figures in this file are ActionGroupTest-scoped, not repo-wide. Full breakdown, per-repo diff
+> summary and open items: [progress.md](progress.md).
+
 ## 1. Baseline and dependency gate
 
 - [x] 1.1 Create the implementation branch from `develop`; use `feature/wire-in-frontend-runtime` only as reference and record the exact ported files (`build-frontend-runtime.sh`, runtime dependency pin). (design D1)
