@@ -1,8 +1,9 @@
 ## Context
 
-Two engines render the same JUDO frontend: the **React template** (static codegen) and the
-**frontend-runtime** (model-driven runtime). The PDF `dataid-template-runtime (1).pdf` defines
-a unified data-identity + `data-testid` contract so one Playwright suite runs on both.
+A generated project selects one frontend implementation per deployment. This change selects
+the **frontend-runtime** (model-driven runtime) and targets its single deployed actor through one
+`PLAYWRIGHT_BASE_URL`. The PDF `dataid-template-runtime (1).pdf` supplies the canonical identity
+and `data-testid` grammar; multi-frontend execution is not part of this change.
 
 State of the world, verified against source:
 
@@ -35,8 +36,8 @@ State of the world, verified against source:
 ## Goals / Non-Goals
 
 **Goals:**
-- Rewrite the tatami E2E specs to the unified `@judo/test-ids` grammar so the same spec files
-  run on the runtime now and the React template later.
+- Rewrite the tatami E2E specs to the unified `@judo/test-ids` grammar and run them against
+  the selected runtime frontend.
 - Make the suite executable against the deployed frontend-runtime actor per model; prove it
   end-to-end on the RelationTest pilot (it owns the §2.5 collision case).
 - Delegate all selector string construction to the pinned `@judo/test-ids` package; treat model
@@ -44,8 +45,10 @@ State of the world, verified against source:
 - Preserve all existing scenario coverage and visible skips; eliminate the §2.5 collision.
 
 **Non-Goals:**
-- No `judo-frontend-runtime` code changes — it is the finished base.
-- No React-template adaptation (PDF §5, deferred).
+- No `judo-frontend-runtime` changes beyond the contract additions and behavior fixes recorded
+  in D10 (canonical selection-cell/filter-panel IDs, filter dialog, selector-dialog table + range
+  `_mask`, confirm-dialog IDs, eager-owner relation staging). No other runtime feature work.
+- No React-template generation or acceptance.
 - No new domain behaviors; no resolving JNG-5777 product defects.
 - No copied/renamed runtime-only spec tree; no new page-object framework.
 
@@ -59,11 +62,11 @@ current develop instead of cherry-picking the branch wholesale.
 _Rejected:_ branch from wire-in (Draft 0/1) — regression risk from staleness.
 
 ### D2 — Deploy the runtime actor into Karaf with a `_runtime` context postfix (primary path)
-The generated `frontend-runtime/<actor>` app is built and deployed into the existing Karaf
-distribution under a `_runtime` context so it shares one backend, Keycloak auth, and test
-data with the React actor. Playwright targets the full actor root via `PLAYWRIGHT_BASE_URL`.
-This resolves the backend/auth/data question that a standalone Vite preview leaves open, and
-matches how the platform ships actors.
+The generated `frontend-runtime/<actor>` app is built and deployed as the single selected
+frontend in the Karaf distribution under its retained `_runtime` context. Playwright targets
+that full actor root through one `PLAYWRIGHT_BASE_URL`. This resolves the backend/auth/data
+question that a standalone Vite preview leaves open and matches how the platform ships the
+selected actor.
 _Rejected:_ per-model Vite dev server as the acceptance path (Draft 0/1) — leaves backend,
 auth, and test-data isolation unresolved.
 
@@ -132,20 +135,24 @@ flow executable and canonical required source changes in `judo-frontend-runtime`
 `LinkSelectorDialog` canonical selector table + range `_mask`; confirm-dialog IDs; crud/relation/
 selector eager-owner validation + local staging). Each change is landed test-first in the runtime
 and consumed here as one exact homogeneous `@judo/*` version set (local pack until public release;
-never mixed with registry). This is the same contract parity the deferred React-template phase
-will implement against the template renderers, so recording it here scopes that phase.
+never mixed with registry). Recording these additions here scopes the exact runtime contract
+consumed by this acceptance suite.
 _Rejected:_ reintroducing label/glyph/positional/DOM-shape Playwright fallbacks to avoid runtime
 changes — violates the unified-testid contract.
 
-### D11 (OPEN) — Filter-panel overlay vs. row selection
-The MUI filter-panel is a transient popover anchored to the filter button. Verified live: the
-runtime filter button only calls `showFilterPanel()`, ClickAway closes the panel, and re-clicking
-the button races it back open, so a helper that toggles via the button cannot deterministically
-close it; `check({ force: true })` also fails because the overlay still intercepts. The canonical
-close gesture is undecided (candidates: a real runtime filter-button toggle via
-`gridPreferencePanelStateSelector`; a runtime "apply/close" affordance; or a non-overlapping
-docked filter row). Whatever is chosen must not use a positional/label/DOM-shape fallback. This
-is the sole remaining blocker for the `applyFilter`-then-`selectRow` step in task 4.5.
+### D11 (RESOLVED) — Filter-panel overlay vs. row selection
+The MUI filter-panel was a transient popover anchored to the filter button. Verified live: the
+runtime filter button only called `showFilterPanel()`, ClickAway closed the panel, and re-clicking
+the button raced it back open, so a helper toggling via the button could not deterministically
+close it; `check({ force: true })` also failed because the overlay still intercepted.
+_Resolution (task 3b.6):_ replace the anchored popover with a `packages/components` `FilterDialog`
+— a modal panel that keeps the canonical `table::<id>::filter-panel` family and adds explicit
+`::add`, `::confirm` and `::cancel` controls. The canonical close gesture is the panel's own
+confirm/cancel, never Escape or a click-away (either would also dismiss a host selector dialog).
+Committing closes the panel, so no overlay floats over the grid and `applyFilter`-then-`selectRow`
+needs no forced check. `TableHelper.applyFilter`/`clearFilter` drive that protocol.
+_Rejected:_ toggling `gridPreferencePanelStateSelector` from the test, or a positional/label/
+DOM-shape fallback — both leak DOM internals into the suite.
 
 ## Risks / Trade-offs
 
@@ -162,10 +169,8 @@ is the sole remaining blocker for the `applyFilter`-then-`selectRow` step in tas
 - **MUI virtualization hides rows/cells.** Filter-into-window + bounded scroll (D8); never `nth()`.
   A doubly-virtualized cell (row off-screen vertically and column off-screen horizontally) uses a
   single bounded both-axes scroll, still never `nth()`.
-- **Shared-origin actor auth/state collision.** The `_runtime` and React actors share one origin and
-  Keycloak realm (D2); the runtime run uses its own Playwright storage state / context so sessions do
-  not collide, and the shared mutable dataset is reset/re-seeded to a known baseline before mutating
-  runs (serialization alone does not restore state).
+- **Mutable runtime test state.** The selected runtime actor owns one dataset; it is reset and
+  re-seeded to a known baseline before mutating runs. Serialization alone does not restore state.
 - **A field legitimately renders in multiple regions.** The same `field::<id>` can appear in an inline
   table cell and an inline edit form on one page; lookups scope `field::<id>` under its owning
   container rather than asserting a page-global single match.
@@ -200,8 +205,8 @@ is the sole remaining blocker for the `applyFilter`-then-`selectRow` step in tas
 8. Run the full five-model runtime acceptance matrix (retries disabled); record passed/failed/
    pre-existing-skipped per model with linked defects.
 
-**Rollback:** remove the runtime-target workflow/config and runtime bundles; the existing React
-deployment is untouched. Per-model waves are individually revertible.
+**Rollback:** remove the runtime-target workflow/config and runtime bundles. Per-model waves
+are individually revertible.
 
 ## Open Questions
 

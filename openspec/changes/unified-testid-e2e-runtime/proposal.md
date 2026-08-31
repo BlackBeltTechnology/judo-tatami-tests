@@ -1,9 +1,10 @@
 ## Why
 
-The JUDO platform renders the same frontend from two engines: the **React template**
-(static code generation) and the **frontend-runtime** (model-driven runtime). The design
-note `dataid-template-runtime (1).pdf` defines a unified `data-testid` contract so a single
-Playwright suite can run against both engines.
+The generated project selects exactly one frontend implementation per deployment. This
+change selects the **frontend-runtime** (model-driven runtime) and executes Playwright against
+that single deployed actor through one `PLAYWRIGHT_BASE_URL`. The design note
+`dataid-template-runtime (1).pdf` defines the canonical `data-testid` grammar consumed here;
+it does not require two frontends in one generated project or one test run.
 
 The runtime side provides the canonical grammar base for this change:
 `judo-frontend-runtime/packages/test-ids` (`@judo/test-ids`, verified on disk)
@@ -17,8 +18,7 @@ already emit this grammar.
 The RelationTest pilot proved the runtime base was **not** complete: closing the executable
 end-to-end flow required a set of runtime contract additions and behavior fixes in
 `judo-frontend-runtime` (published as an exact `@judo/*` version bump consumed here). These
-are in scope for this change and are the same parity work the deferred React-template phase
-will depend on. See the "Runtime contract additions" impact below.
+are in scope for this change. See the "Runtime contract additions" impact below.
 
 The tatami E2E suite does not. The 30 committed specs across 5 models are React-template-only:
 icon-font glyph locators (`getByRole('button', { name: '<glyph> Create' })`), generated
@@ -26,12 +26,12 @@ icon-font glyph locators (`getByRole('button', { name: '<glyph> Create' })`), ge
 `Actor/(esm/_ZVpS8M7uEe27c5LD4UmIwA)/ClassType` that match three nested nodes at once
 (PDF §2.5). None of these locators exist in the runtime DOM, so **not one current spec can
 run against the runtime**. This change rewrites the tatami E2E suite to the unified grammar
-and makes it executable against the frontend-runtime actor. The React template is explicitly
-deferred (PDF §5).
+and makes it executable against the selected frontend-runtime actor. React-template generation
+and acceptance are outside this runtime-only change.
 
 ## What Changes
 
-- **NEW** `unified-testid-selectors` capability: the cross-engine `data-testid` grammar the
+- **NEW** `unified-testid-selectors` capability: the canonical `data-testid` grammar the
   tatami specs target — `field::<id>` / `::input` / `::autocomplete` / `::dropdown` /
   `::button::<action>`, `table::<id>::row::<resolveTransferId(row)>::cell::<column>`,
   `button::<id>`, `nav::item::<path>`, dialog/options selectors — with the `resolveTransferId`
@@ -45,9 +45,8 @@ deferred (PDF §5).
 - **MODIFIED** `generator-template` capability (CI + harness generation): extend the generated
   `playwright-e2e.yml.hbs` with a runtime-target job and generate the target-neutral Playwright
   config + thin locator helpers per `testActor`, protected by `.generator-ignore`.
-- **BREAKING (test harness only)**: the 30 migrated specs stop matching current React-template
-  DOM (glyph `getByRole`, `VisualElementIds` POs, raw model-path testids). No product behavior
-  changes; only locator strategy changes.
+- **BREAKING (test harness only)**: the 30 migrated specs stop using the legacy glyph,
+  label and raw model-path locator strategy. No domain behavior changes.
 
 ## Capabilities
 
@@ -97,14 +96,10 @@ deferred (PDF §5).
 - **Build/generation:** `build-frontend-runtime.sh` (ported), runtime dependency pin, and
   `generator-template/src/main/resources/github/workflows/playwright-e2e.yml.hbs` + its
   regenerated output; runtime actor bundles added to Karaf features with a `_runtime` context
-  postfix. Each frontend engine is deployed as its own stack with its own backend, auth realm and
-  test data — the two engines are never co-hosted on one origin (see
-  `react-template-e2e-parity`).
+  postfix. The generated project declares only `runtime`; one Karaf assembly serves that one
+  actor implementation, and one `PLAYWRIGHT_BASE_URL` selects it.
 - **Prior art:** `feature/JNG-6391_Test_Data-TestId` is reference-only (action-to-element
   locator inventory); it canonized to the **old** grammar and is not a base.
-- **Out of scope for this change:** `judo-ui-react-template` alignment is owned by the separate
-  `react-template-e2e-parity` change, which is proposed and not yet accepted (superseding the
-  earlier PDF §5 deferral); that change depends only on React-side test-id emission and does not
-  rely on browser-state namespacing, which `judo-ng@unify-frontend-selection` withdraws;
-  new domain behaviors beyond the contract/behavior fixes listed above, and resolving
-  pre-existing JNG-5777 skips.
+- **Out of scope for this change:** React-template generation/acceptance, multi-frontend
+  orchestration, new domain behaviors beyond the contract/behavior fixes listed above, and
+  resolving pre-existing JNG-5777 skips.

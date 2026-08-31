@@ -14,18 +14,9 @@ on:
   workflow_dispatch:
 jobs:
   ActionGroupTest-action_group_test__god__god:
-    name: ⌛ Run ActionGroupTest E2E Test (${{ matrix.engine }})
+    name: ⌛ Run ActionGroupTest frontend-runtime E2E Test
     timeout-minutes: 30
     runs-on: judong
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - engine: react
-            model-path: ActionGroupTest
-          - engine: runtime
-            model-path: ActionGroupTest_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -123,39 +114,30 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: ⌛ Run Playwright tests on ActionGroupTest
+      - name: ⌛ Run Playwright tests on ActionGroupTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/${{ matrix.model-path }}/God/God/
-          PLAYWRIGHT_STORAGE_STATE: .auth/${{ matrix.engine }}.json
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest_runtime/God/God/
+          PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
           printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
           pnpm exec playwright test --retries=0
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god - ${{ matrix.engine }}
+      - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god - runtime
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-ActionGroupTest-action_group_test__god__god-${{ matrix.engine }}
+          name: playwright-report-ActionGroupTest-action_group_test__god__god-runtime
           path: |
             ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
             ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/test-results/**/trace.zip
           retention-days: 10
 
   CRUDActionsTest-crudactions_test__actors__actor:
-    name: ⌛ Run CRUDActionsTest E2E Test (${{ matrix.engine }})
+    name: ⌛ Run CRUDActionsTest frontend-runtime E2E Test
     timeout-minutes: 30
     runs-on: judong
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - engine: react
-            model-path: CRUDActionsTest
-          - engine: runtime
-            model-path: CRUDActionsTest_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -253,39 +235,30 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: ⌛ Run Playwright tests on CRUDActionsTest
+      - name: ⌛ Run Playwright tests on CRUDActionsTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/${{ matrix.model-path }}/actors/Actor/
-          PLAYWRIGHT_STORAGE_STATE: .auth/${{ matrix.engine }}.json
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest_runtime/actors/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
           printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
           pnpm exec playwright test --retries=0
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor - ${{ matrix.engine }}
+      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor - runtime
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor-${{ matrix.engine }}
+          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor-runtime
           path: |
             ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
             ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
   OperationParametersTest-operation_parameters_test__actor:
-    name: ⌛ Run OperationParametersTest E2E Test (${{ matrix.engine }})
+    name: ⌛ Run OperationParametersTest frontend-runtime E2E Test
     timeout-minutes: 30
     runs-on: judong
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - engine: react
-            model-path: OperationParametersTest
-          - engine: runtime
-            model-path: OperationParametersTest_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -383,39 +356,30 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on OperationParametersTest
+      - name: ⌛ Run Playwright tests on OperationParametersTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/${{ matrix.model-path }}/Actor/
-          PLAYWRIGHT_STORAGE_STATE: .auth/${{ matrix.engine }}.json
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/OperationParametersTest_runtime/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
           printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
           pnpm exec playwright test --retries=0
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor - ${{ matrix.engine }}
+      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor - runtime
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-OperationParametersTest-operation_parameters_test__actor-${{ matrix.engine }}
+          name: playwright-report-OperationParametersTest-operation_parameters_test__actor-runtime
           path: |
             ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
             ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
   RelationTest-relation_test__actor:
-    name: ⌛ Run RelationTest E2E Test (${{ matrix.engine }})
+    name: ⌛ Run RelationTest frontend-runtime E2E Test
     timeout-minutes: 30
     runs-on: judong
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - engine: react
-            model-path: RelationTest
-          - engine: runtime
-            model-path: RelationTest_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -513,39 +477,30 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on RelationTest
+      - name: ⌛ Run Playwright tests on RelationTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/${{ matrix.model-path }}/Actor/
-          PLAYWRIGHT_STORAGE_STATE: .auth/${{ matrix.engine }}.json
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/RelationTest_runtime/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
           printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
           pnpm exec playwright test --retries=0
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: ⬆️ Upload reports of RelationTest - relation_test__actor - ${{ matrix.engine }}
+      - name: ⬆️ Upload reports of RelationTest - relation_test__actor - runtime
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-RelationTest-relation_test__actor-${{ matrix.engine }}
+          name: playwright-report-RelationTest-relation_test__actor-runtime
           path: |
             ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
             ./models/RelationTest/application/e2e/relation_test__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
   DebateTest-debate_test__actor:
-    name: ⌛ Run DebateTest E2E Test (${{ matrix.engine }})
+    name: ⌛ Run DebateTest frontend-runtime E2E Test
     timeout-minutes: 30
     runs-on: judong
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - engine: react
-            model-path: DebateTest
-          - engine: runtime
-            model-path: DebateTest_runtime
     env:
       APP_URL: https://tatami-tests.judo.technology
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -643,21 +598,21 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on DebateTest
+      - name: ⌛ Run Playwright tests on DebateTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/${{ matrix.model-path }}/Actor/
-          PLAYWRIGHT_STORAGE_STATE: .auth/${{ matrix.engine }}.json
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/DebateTest_runtime/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
           printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
           pnpm exec playwright test --retries=0
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: ⬆️ Upload reports of DebateTest - debate_test__actor - ${{ matrix.engine }}
+      - name: ⬆️ Upload reports of DebateTest - debate_test__actor - runtime
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-DebateTest-debate_test__actor-${{ matrix.engine }}
+          name: playwright-report-DebateTest-debate_test__actor-runtime
           path: |
             ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
             ./models/DebateTest/application/e2e/debate_test__actor/playwright/test-results/**/trace.zip

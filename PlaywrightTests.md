@@ -159,21 +159,16 @@
 * Test Create, Update, Delete on recursive derived aggregation relations
 ## Architecture
 
-The checked-in Playwright specs are engine-neutral. `PLAYWRIGHT_BASE_URL`
-selects either the React actor or the frontend-runtime actor; both executions
-use the same `tests/**/*.spec.ts` files, helpers, canonical `data-testid`
-grammar, backend API, and model baseline. No React-only or runtime-only spec
-tree is generated.
+The generated project selects one frontend implementation. Runtime acceptance builds one
+Karaf assembly and targets its frontend-runtime actor through one `PLAYWRIGHT_BASE_URL`.
+The checked-in `tests/**/*.spec.ts` files use the canonical `@judo/test-ids` grammar; no
+alternate frontend-specific spec tree or engine conditional is generated.
 
-CI generates one serialized matrix execution per test actor and engine. Each
-engine receives a separate `PLAYWRIGHT_STORAGE_STATE`, runs with retries
-disabled, and publishes its own HTML report and retained failure traces. The
-shared dataset is reset and re-seeded before each mutating engine run so the
-second engine cannot inherit records created by the first.
+CI generates one serialized runtime execution per test actor. It runs with retries disabled,
+resets the selected deployment's dataset before mutating tests, and publishes the HTML report
+and retained failure traces.
 
-Cross-engine differences remain visible. A one-sided selector failure is a
-selector-contract gap owned by the engine emitting the divergent DOM. A
-selector that resolves on both engines but behaves differently is an engine
-behavior defect. Repair `judo-ui-react-template` or `judo-frontend-runtime`,
-then rerun the unchanged spec; never add engine conditionals, fallback
-locators, dual-shape selectors, or permanent divergence skips.
+A selector failure is classified as a runtime contract gap, runtime behavior defect, test
+assumption defect, or environment failure. Repair the owning layer and rerun the unchanged
+scenario; never add label/glyph/positional fallbacks, dual-shape selectors, or permanent
+divergence skips.
