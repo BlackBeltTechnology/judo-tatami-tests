@@ -13,7 +13,7 @@ import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/vis
  *
  * The ActionGroupTest dataset ships with ~89 seeded galaxies, so a newly
  * created one lands beyond the first page and is found through the canonical
- * filter surface, which both engines now expose as a dialog carrying the
+ * filter surface, which the runtime exposes as a dialog carrying the
  * `table::<id>::filter-panel` roles.
  */
 

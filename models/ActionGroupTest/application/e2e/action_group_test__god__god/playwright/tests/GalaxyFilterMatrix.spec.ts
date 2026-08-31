@@ -13,7 +13,7 @@ import { NavigationItems, ViewGalaxyForm, ViewGalaxyTable } from '../helpers/vis
  * `operationNth` / `valueNth` indexes.
  *
  * Three things make this shareable now:
- *  - both engines offer the same backend operator vocabulary (`like`, `equal`,
+ *  - the runtime offers the modeled backend operator vocabulary (`like`, `equal`,
  *    `notEqual`, `matches`, …) instead of engine-specific tokens,
  *  - every operator option carries a canonical `::operator::<operation>` role,
  *    so the spec never matches a translated label (React renders 'Not equal',
@@ -245,7 +245,7 @@ async function applyNumericMatrix(
   if (value !== '') {
     await byTestId(page, testIds.filterValue(listTable._id, 1)).fill(value);
   } else {
-    // A unary operator drops its value editor on both engines.
+    // A unary operator drops its value editor.
     await expect(byTestId(page, testIds.filterValue(listTable._id, 1))).toHaveCount(0);
   }
 

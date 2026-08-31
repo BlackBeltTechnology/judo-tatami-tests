@@ -1,91 +1,177 @@
-import { test, expect, type Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
+import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { checkPrimitiveFieldHasValue, checkSingleRelationElementHasValue, clearPrimitiveField, createOnAccesList, createSingleRelationElement, fillPrimitiveCheckBox, fillPrimitiveField, navigateToAccess, navigateToAnAccessListElement, navigateToSingleRelation, openAddAndApplyFilters, openSingleRelationElementCreate, submitOnAccesListCreate, submitSingleRelationElementCreate, TEST_DATA_PREFIX, updateAccessViewPage } from '../helpers/utils';
-import { faker } from '@faker-js/faker';
+import { FormHelper } from '../helpers/FormHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { byTestId, testIds } from '../helpers/TestIdHelper';
+import {
+  NavigationItems,
+  ViewAstronomerTransferObject_Form,
+  ViewAstronomerTransferObject_View,
+  ViewGalaxyForm,
+  ViewGalaxyTable,
+  ViewGalaxyView
+} from '../helpers/visualElementIds/VisualElementIds';
 
+/**
+ * Canonical coverage of a single aggregation relation: an Astronomer is created
+ * into a Galaxy through the relation's own create action, opened through the
+ * relation's view action, edited on its own page and restored.
+ *
+ * This replaces the legacy spec of the same name, which addressed navigation
+ * through icon-glyph accessible names (`'\u{f0DB2} Galaxies'`), fields through
+ * translated labels (`"Name *"`) and the relation through its label text.
+ */
 
-test.describe('Single Aggregation Relation View Page', () => {
-    const tableHelper: TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-    const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-            await apiHelper.gotoWithWait(page);
-            await navigateToAccess(page, '󰵲 Galaxies');
-            await createOnAccesList(page);
-            await fillPrimitiveField(page, "Name *", galaxyName);
-            await fillPrimitiveCheckBox(page, "Real", true);
-            await fillPrimitiveField(page, "Constellation *", 'Aries');
-            await fillPrimitiveField(page, "OriginOfName", 'Origin...');
-            await fillPrimitiveCheckBox(page, "Naked Eye", true);
-            await fillPrimitiveField(page, "Magnitude", '2.34', true);
-            await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
-            await submitOnAccesListCreate(page);
-    };
+const listTable = ViewGalaxyTable.table.table;
+const galaxyForm = ViewGalaxyForm.form;
+// The Galaxy view lays its fields out in modeled groups; the relation lives in
+// the "Discoverer" group.
+const galaxyView = ViewGalaxyView.view.group;
+const astronomerField = galaxyView.discoverer.astronomer.id;
+const astronomerForm = ViewAstronomerTransferObject_Form.transferObject_Form;
+const astronomerFormActions = ViewAstronomerTransferObject_Form.actions;
+const astronomerView = ViewAstronomerTransferObject_View.transferObject_View;
+const astronomerViewActions = ViewAstronomerTransferObject_View.actions;
 
-    test('Editing primitive values update the values on the screen after saving them', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const astronomerName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const astronomerEditName = TEST_DATA_PREFIX + faker.string.alpha(10) + "_Edited";
+/**
+ * The Astronomer link declares two display parts, `name` and `born`, so its
+ * rendered value is both — the date in the locale format the runtime displays.
+ * The pattern asserts that shape without restating the formatting rules.
+ */
+function linkedLabel(name: string): RegExp {
+  return new RegExp(`^${name} \\d{1,2}/\\d{1,2}/\\d{4}$`);
+}
 
-        await prepareTest(page, galaxyName);
-        
-        await navigateToAccess(page, '󰵲 Galaxies');
+async function openGalaxyList(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await api.gotoWithWait(page);
+  await byTestId(page, testIds.navigation(NavigationItems.galaxies.id)).click();
+  await expect(byTestId(page, testIds.table(listTable._id))).toHaveCount(1);
+}
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-        await navigateToAnAccessListElement(page, page, galaxyName);
+/** Creates a Galaxy through the modeled create form and returns to the list. */
+async function createGalaxy(page: Page, name: string): Promise<void> {
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, galaxyForm.name.id, name);
+  await forms.setValue(page, galaxyForm.constellation.id, 'Aries');
+  const response = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(response.status()).toBe(200);
+}
 
-        // create Astronomer
-        await createSingleRelationElement(page, page, 'Astronomer', 
-               [{
-                type: 'string', name: /^Name\s\*$/, value: astronomerName},
-                {type: 'date', name: /^Born$/, value: '01/22/2025'}
-               ],
-               true
-        );
-        await checkSingleRelationElementHasValue(page, 'Astronomer', astronomerName);
+/**
+ * Opens a Galaxy's view page.
+ *
+ * The seeded dataset holds ~89 galaxies, so a newly created one lands beyond the
+ * first page and is narrowed into view through the canonical filter surface
+ * rather than reached by paging.
+ */
+async function openGalaxy(page: Page, name: string): Promise<void> {
+  await tables.applyFilter(
+    page,
+    api,
+    listTable._id,
+    byTestId(page, testIds.button(listTable.toolbarActions.filter)),
+    name,
+    { column: 'name' }
+  );
 
-        await navigateToSingleRelation(page, page, 'Astronomer');
-        await fillPrimitiveField(page, "Name *", astronomerEditName);
-        await fillPrimitiveField(page, "Born", '01/22/1995');
-        await updateAccessViewPage(page);
+  const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
+  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  if ((await overflow.count()) > 0) {
+    await overflow.click();
+  }
+  await byTestId(page, `${rowId}::action::view`).click();
+  await expect(byTestId(page, testIds.field(astronomerField))).toHaveCount(1);
+}
 
-        await checkPrimitiveFieldHasValue(page, "Name *", astronomerEditName);
-        await checkPrimitiveFieldHasValue(page, "Born", '01/22/1995');
+/**
+ * Creates the aggregated Astronomer through the relation's own create action.
+ *
+ * The relation is aggregated (eager), so the created record is staged into the
+ * owner and persisted by the owner's own save action — which is why the modeled
+ * Save appears only once the staged value made the page dirty.
+ */
+async function createAstronomer(page: Page, name: string, born: string): Promise<void> {
+  await byTestId(page, testIds.fieldRole(astronomerField, 'button', 'create')).click();
+  await forms.setValue(page, astronomerForm.name.id, name);
+  await forms.setValue(page, astronomerForm.born.id, born);
+  await byTestId(page, testIds.button(astronomerFormActions.create)).click();
 
-        await fillPrimitiveField(page, "Name *", astronomerName);
-        await clearPrimitiveField(page, "Born", 'MM/DD/YYYY');
-        await updateAccessViewPage(page);
+  // The link renders every modeled display part of its target, so the expected
+  // label is the name followed by the formatted date rather than the name alone.
+  const label = linkedLabel(name);
+  await expect(forms.getInput(page, astronomerField)).toHaveValue(label);
 
-        await checkPrimitiveFieldHasValue(page, "Name *", astronomerName);
-        await checkPrimitiveFieldHasValue(page, "Born", '');
+  const save = byTestId(page, testIds.button(ViewGalaxyView.actions.update));
+  await expect(save, 'the staged aggregation makes the owner saveable').toHaveCount(1);
+  const response = await api.captureLastResponse(page, () => save.click(), /~update$/);
+  expect(response.status()).toBe(200);
+  await expect(forms.getInput(page, astronomerField)).toHaveValue(label);
+}
 
-    });
+test('creates an aggregated astronomer, edits it on its own page and restores it', async ({ page }) => {
+  const galaxyName = `Galaxy-${Date.now()}`;
+  const astronomerName = `Astronomer-${Date.now()}`;
+  const editedName = `${astronomerName}-Edited`;
 
-    test('Validate Single Association Aggregation (missing attributes)', async ({ page }) => {
-        
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
+  await openGalaxyList(page);
+  await createGalaxy(page, galaxyName);
+  await openGalaxy(page, galaxyName);
+  await createAstronomer(page, astronomerName, '01/22/2025');
 
-        await apiHelper.gotoWithWait(page);
-        await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
+  // The relation's own view action opens the persisted record's page.
+  const overflow = byTestId(page, testIds.fieldRole(astronomerField, 'dropdown'));
+  if ((await overflow.count()) > 0) {
+    await overflow.click();
+  }
+  await byTestId(page, testIds.fieldRole(astronomerField, 'button', 'view')).click();
+  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(astronomerName);
 
-        await createOnAccesList(page);
-        await fillPrimitiveField(page, "Name *", galaxyName);
-        await fillPrimitiveField(page, "Constellation *", galaxyName + '-Cons');
-        await fillPrimitiveField(page, "Magnitude", '3.2', true);
+  await forms.setValue(page, astronomerView.name.id, editedName);
+  await forms.setValue(page, astronomerView.born.id, '01/22/1995');
+  await byTestId(page, testIds.button(astronomerViewActions.update)).click();
 
-        await submitOnAccesListCreate(page);
-        await navigateToAccess(page, '󰵲 Galaxies');
+  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(editedName);
+  await expect(forms.getInput(page, astronomerView.born.id)).toHaveValue('01/22/1995');
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-        await navigateToAnAccessListElement(page, page, galaxyName);
+  // Restoring the original values proves the update path is repeatable and that
+  // an optional value can be cleared again.
+  await forms.setValue(page, astronomerView.name.id, astronomerName);
+  await forms.setValue(page, astronomerView.born.id, '');
+  await byTestId(page, testIds.button(astronomerViewActions.update)).click();
 
-        await openSingleRelationElementCreate(page, page, 'Astronomer');
-        await submitSingleRelationElementCreate(page, page);
-        await expect(page.getByText('Missing required attribute.')).toBeVisible();
-    });
+  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(astronomerName);
+  await expect(forms.getInput(page, astronomerView.born.id)).toHaveValue('');
+});
+
+test('refuses to create an aggregated astronomer without its required values', async ({ page }) => {
+  const galaxyName = `Galaxy-${Date.now()}`;
+
+  await openGalaxyList(page);
+  await createGalaxy(page, galaxyName);
+  await openGalaxy(page, galaxyName);
+
+  await byTestId(page, testIds.fieldRole(astronomerField, 'button', 'create')).click();
+  await expect(forms.getInput(page, astronomerForm.name.id)).toHaveCount(1);
+
+  // Rejection is asserted through the surviving form rather than through a
+  // `~create` response: react submits and is refused with HTTP 400, while the
+  // runtime blocks the submit client-side and never issues the request. Both
+  // must refuse to persist and keep the form open with its required value empty.
+  await byTestId(page, testIds.button(astronomerFormActions.create)).click();
+  await expect(forms.getInput(page, astronomerForm.name.id)).toHaveValue('');
+  await expect(byTestId(page, testIds.button(astronomerFormActions.create))).toHaveCount(1);
+
+  // Nothing was staged into the owner either, so its relation stays empty and
+  // the owner does not become saveable.
+  await expect(forms.getInput(page, astronomerField)).toHaveValue('');
+  await expect(byTestId(page, testIds.button(ViewGalaxyView.actions.update))).toHaveCount(0);
 });
