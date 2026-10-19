@@ -120,7 +120,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on {{ model.name }} frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: {{ string '${'}}{{ string '{'}} env.APP_URL {{ string '}'}}{{ string '}'}}/{{ model.name }}_runtime/{{actorPath actor.name}}/
+          PLAYWRIGHT_BASE_URL: {{ string '${'}}{{ string '{'}} env.APP_URL {{ string '}'}}{{ string '}'}}/{{ model.name }}/{{actorPath actor.name}}/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth

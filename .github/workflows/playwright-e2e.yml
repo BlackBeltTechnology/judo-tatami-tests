@@ -116,7 +116,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on ActionGroupTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest_runtime/God/God/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest/God/God/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
@@ -237,7 +237,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on CRUDActionsTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest_runtime/actors/Actor/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest/actors/Actor/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
@@ -358,7 +358,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on OperationParametersTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/OperationParametersTest_runtime/Actor/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/OperationParametersTest/Actor/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
@@ -479,7 +479,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on RelationTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/RelationTest_runtime/Actor/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/RelationTest/Actor/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
@@ -600,7 +600,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on DebateTest frontend-runtime
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/DebateTest_runtime/Actor/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/DebateTest/Actor/
           PLAYWRIGHT_STORAGE_STATE: .auth/runtime.json
         run: |-
           mkdir -p .auth
