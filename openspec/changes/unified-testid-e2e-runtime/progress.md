@@ -16,7 +16,7 @@ generated helpers. The 18 remaining files are exactly the 18 that still import
 | --- | --- | --- | --- | --- |
 | RelationTest | 13 | 13 | 0 | pilot model, complete — 66 passed live |
 | CRUDActionsTest | 2 | 2 | 0 | 2 passed, 2 skipped (1 JNG-5777, 1 blocked by 5.3a.10 family) |
-| ActionGroupTest | 20 | 7 | 13 | 8 passed live; `ActionGroupMainFunctionality` is partly migrated |
+| ActionGroupTest | 19 | 8 | 11 | `PlanetBulkOperations` replaces deleted `StarBULKOperations`; runtime migrated set 20 passed, 4 skipped |
 | OperationParametersTest | 7 | 3 | 4 | harness generated this round |
 | DebateTest | 1 | 0 | 1 | not started |
 | **Total** | **43** | **25** | **18** | |
@@ -24,17 +24,17 @@ generated helpers. The 18 remaining files are exactly the 18 that still import
 Of the 25 migrated, 18 have **zero** legacy hits and 7 keep a bounded residual: a positional
 fallback where the model itself offers no identity (RelationTest ×6, `FlowersRowOperations` ×1).
 
-**Legacy locator inventory (repo-wide): 2130 hits** — 1436 in specs, 694 in helpers.
-1436 of those sit in the 18 unmigrated specs, and 550 are the five checked-in copies of
-`utils.ts` (110 each). Earlier notes quoting "1216 → 1202" were **ActionGroupTest-scoped**,
-not repo-wide.
+**Legacy locator inventory:** the current ActionGroupTest measurement is **1193 hits** after
+removing `StarBULKOperations.spec.ts`; it included 32 legacy hits. Re-run the repo-wide inventory
+when the remaining model migrations resume. Earlier notes quoting "1216 → 1202" were
+**ActionGroupTest-scoped**, not repo-wide.
 
 ### Remaining 18, in the order they should be taken
 
 1. `ActionGroupMainFunctionality` (15 hits, in progress — 5 of 7 cases already moved into
    `GalaxyAttributesAndSingleRelation`, 2 blocked by 5.3a.10)
 2. ActionGroupTest, by ascending size: `GodGalaxiesAccessViewPage` (27),
-   `StarBULKOperations` (32), `PlanetSingleAssociationViewPage` (39), `PlanetRowOperations`
+   `PlanetSingleAssociationViewPage` (39), `PlanetRowOperations`
    (54), `OperationFaultTest` (60), `SpaceProbesEntityInFrontend` (61),
    `StarSystemAccessViewPage` (69), `PlanetOperationCreateInputModal` (86),
    `StarsAggregationTable` (91), `PlanetOperations` (112),
