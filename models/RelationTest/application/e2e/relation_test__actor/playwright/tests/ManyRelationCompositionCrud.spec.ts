@@ -190,7 +190,7 @@ test('deletes several nested compositions through the canonical bulk action', as
       const rowId = await tables.resolveRenderedRowId(page, manyCompId, 'field', value);
       const cell = byTestId(page, `${rowId}::cell::__check__`);
       await cell.click({ timeout: 2000 });
-      await expect(cell.getByRole('checkbox')).toBeChecked({ timeout: 2000 });
+      await expect(cell.locator('input[type="checkbox"]')).toBeChecked({ timeout: 2000 });
     }).toPass({ timeout: 15000 });
   }
   await expect(bulkDelete).toHaveCount(1);

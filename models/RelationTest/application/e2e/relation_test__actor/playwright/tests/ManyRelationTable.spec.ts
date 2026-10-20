@@ -30,6 +30,9 @@ const manyTableId = many._id;
 
 /** The add selector lists the relation target's own table. */
 const ADD_SELECTOR_TABLE = '_jAptxc7wEe27c5LD4UmIwA';
+
+/** Seeded by the model's `init` operation; the add selector offers it on every fresh dataset. */
+const SEEDED_TARGET = 'Giga C';
 const addConfirm = `[data-testid*="${ADD_SELECTOR_TABLE}"][data-testid$="AddSelectorAddButton::add"]`;
 const addCancel = `[data-testid*="${ADD_SELECTOR_TABLE}"][data-testid$="BackButton::back"]`;
 
@@ -55,15 +58,13 @@ function manyRows(page: Page) {
   );
 }
 
-/** Adds the first offered target through the table-owned add selector. */
+/** Adds the seeded target through the table-owned add selector. */
 async function addFirstOfferedTarget(page: Page): Promise<void> {
   await byTestId(page, testIds.button(many.toolbarActions.add)).click();
 
-  const offered = page.locator(
-    `[data-testid^="table::${ADD_SELECTOR_TABLE}::row::"][data-testid$="::cell::field"]`
-  );
-  await offered.first().waitFor({ state: 'visible' });
-  await offered.first().click();
+  const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
+
+  await byTestId(page, `${offered}::cell::field`).click();
   await page.locator(addConfirm).click();
   await expect(page.locator(addConfirm)).toHaveCount(0);
 }
@@ -83,11 +84,8 @@ test('leaves the collection untouched when the add selector is dismissed', async
   await openCreateForm(page);
 
   await byTestId(page, testIds.button(many.toolbarActions.add)).click();
-  const offered = page.locator(
-    `[data-testid^="table::${ADD_SELECTOR_TABLE}::row::"][data-testid$="::cell::field"]`
-  );
-  await offered.first().waitFor({ state: 'visible' });
-  await offered.first().click();
+  const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
+  await byTestId(page, `${offered}::cell::field`).click();
   await page.locator(addCancel).click();
   await expect(page.locator(addConfirm)).toHaveCount(0);
 
@@ -138,12 +136,6 @@ test('addresses a collection row through its canonical cell', async ({ page }) =
   await openCreateForm(page);
   await addFirstOfferedTarget(page);
 
-  const cell = page
-    .locator(`[data-testid^="${testIds.table(manyTableId)}::row::"][data-testid$="::cell::field"]`)
-    .first();
-  await expect(cell).toHaveCount(1);
-
-  const value = (await cell.innerText()).trim();
-  const rowId = await tables.resolveRenderedRowId(page, manyTableId, 'field', value);
+  const rowId = await tables.resolveRenderedRowId(page, manyTableId, 'field', SEEDED_TARGET);
   await expect(byTestId(page, rowId)).toHaveCount(1);
 });

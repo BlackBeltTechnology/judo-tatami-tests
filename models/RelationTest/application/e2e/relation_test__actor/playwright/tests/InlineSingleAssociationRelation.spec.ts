@@ -141,11 +141,8 @@ async function setRelationFromSelector(page: Page, fieldId: string): Promise<str
 
   // The offered row is addressed through its canonical cell, the same grammar a
   // list page uses, so the chosen target is known rather than positional.
-  const cell = page
-    .locator(`[data-testid^="${testIds.table(fieldId)}::row::"][data-testid$="::cell::field"]`)
-    .first();
-  await cell.waitFor({ state: 'visible' });
-  const value = (await cell.innerText()).trim();
+  // "The B" is seeded by the model's `init` operation.
+  const value = 'The B';
   const rowId = await tables.resolveRenderedRowId(page, fieldId, 'field', value);
   await byTestId(page, rowId).click();
 

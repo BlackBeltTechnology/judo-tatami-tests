@@ -48,7 +48,7 @@ test('checks the selection box within one exact canonical row', async ({ page })
   `);
 
   await helper.selectRow(page, tableId, transfer);
-  await expect(byTestId(page, selectionTestId).getByRole('checkbox')).toBeChecked();
+  await expect(byTestId(page, selectionTestId).locator('input[type="checkbox"]')).toBeChecked();
 });
 
 test('reports duplicate model-field cells as a contract violation', async ({ page }) => {
@@ -246,7 +246,7 @@ test('commits a filter through the panel and leaves the rows selectable', async 
 
   await expect(byTestId(page, testIds.filterPanel(tableId))).toBeHidden();
   await helper.selectRow(page, tableId, transfer);
-  await expect(byTestId(page, selectionTestId).getByRole('checkbox')).toBeChecked();
+  await expect(byTestId(page, selectionTestId).locator('input[type="checkbox"]')).toBeChecked();
 });
 
 // The runtime renders the canonical value testid on the input element itself,

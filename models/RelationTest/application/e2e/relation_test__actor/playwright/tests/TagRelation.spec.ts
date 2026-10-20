@@ -72,6 +72,9 @@ const listResponse = /tagContainerTransfer\/~list$/;
  * so its rows and its add button carry that table's identity, not the tag's.
  */
 const ADD_SELECTOR_TABLE = '_jAptxc7wEe27c5LD4UmIwA';
+
+/** Seeded by the model's `init` operation; the add selector offers it on every fresh dataset. */
+const SEEDED_TARGET = 'Giga C';
 const ADD_CONFIRM = '[data-testid$="AddSelectorAddButton::add"]';
 
 async function openTagContainerForm(page: Page): Promise<void> {
@@ -158,11 +161,9 @@ test('adds and clears association tags through the add selector', async ({ page 
   await expect(tagRows(page, association._id)).toHaveCount(0);
   await byTestId(page, testIds.fieldRole(association._id, 'button', 'set')).click();
 
-  const offered = page.locator(
-    `[data-testid^="table::${ADD_SELECTOR_TABLE}::row::"][data-testid$="::cell::field"]`
-  );
-  await offered.first().waitFor({ state: 'visible' });
-  await offered.first().click();
+  const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
+
+  await byTestId(page, `${offered}::cell::field`).click();
   await page.locator(ADD_CONFIRM).click();
   await expect(page.locator(ADD_CONFIRM)).toHaveCount(0);
 
@@ -211,11 +212,8 @@ test('adds and removes an association tag on a saved record', async ({ page }) =
   await expect(savedRows()).toHaveCount(0);
 
   await byTestId(page, testIds.fieldRole(savedAssociation._id, 'button', 'set')).click();
-  const offered = page.locator(
-    `[data-testid^="table::${ADD_SELECTOR_TABLE}::row::"][data-testid$="::cell::field"]`
-  );
-  await offered.first().waitFor({ state: 'visible' });
-  await offered.first().click();
+  const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
+  await byTestId(page, `${offered}::cell::field`).click();
   await page.locator(ADD_CONFIRM).click();
   await expect(page.locator(ADD_CONFIRM)).toHaveCount(0);
   await expect(savedRows()).toHaveCount(1);

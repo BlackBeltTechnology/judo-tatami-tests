@@ -285,7 +285,9 @@ export class TableHelper {
   }
 
   async expectEmpty(page: Page, modelTableId: string): Promise<void> {
-    const loading = this.getTable(page, modelTableId).getByRole('progressbar');
+    // ponytail: structural selector under the canonical table root (D8) until
+    // both engines emit table::<id>::loading (task 4.9).
+    const loading = this.getTable(page, modelTableId).locator('[role="progressbar"]');
     if (await loading.count()) {
       await loading.waitFor({ state: 'hidden' });
     }
@@ -333,7 +335,9 @@ export class TableHelper {
     axis: 'vertical' | 'both',
     { maxScrolls = 20, step = 250 }: ScrollOptions = {}
   ): Promise<Locator> {
-    const grid = table.getByRole('grid');
+    // ponytail: structural selector under the canonical table root (D8) until
+    // the React template emits table::<id>::grid (task 4.9).
+    const grid = table.locator('[role="grid"]');
     if (await grid.count() !== 1) {
       throw new Error('canonical table must expose exactly one grid');
     }
