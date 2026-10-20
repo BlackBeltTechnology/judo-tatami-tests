@@ -58,12 +58,15 @@ async function openCreateForm(page: Page): Promise<void> {
  * row the grid actually drew.
  */
 async function startInlineRow(page: Page, relation: { _id: string; toolbarActions: { inlineCreate: unknown } }): Promise<string> {
-  const before = await rowsOf(page, relation._id).count();
+  const rows = rowsOf(page, relation._id);
+  const before = new Set(await rows.evaluateAll(cells => cells.map(cell => cell.getAttribute('data-testid'))));
   await byTestId(page, testIds.button(relation.toolbarActions.inlineCreate as never)).click();
 
-  const rows = rowsOf(page, relation._id);
-  await expect(rows).toHaveCount(before + 1);
-  const cellId = await rows.first().getAttribute('data-testid');
+  // The draft is the one row that was not rendered before; its position is
+  // engine-specific, its identity is not.
+  await expect(rows).toHaveCount(before.size + 1);
+  const cellId = (await rows.evaluateAll(cells => cells.map(cell => cell.getAttribute('data-testid'))))
+    .find(id => !before.has(id));
   if (!cellId) throw new Error('no canonical inline draft row rendered');
   return cellId.replace(/::cell::stringAttr$/, '');
 }

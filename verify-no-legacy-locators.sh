@@ -58,7 +58,10 @@ for model in "${MODELS[@]}"; do
       total=$((total + file_hits))
       report+="  ${file} (${file_hits})"$'\n'"${file_report}"
     fi
-  done < <(find "$root"/*/playwright -name node_modules -prune -o -type f -name '*.ts' -print | sort)
+  # Generated, gitignored files (helpers/utils.ts, VisualElementIds.ts) are not
+  # part of the checked-in corpus; scanning them would make the result depend
+  # on whether the e2e module was built locally.
+  done < <(find "$root"/*/playwright -name node_modules -prune -o -type f -name '*.ts' -print | git check-ignore -v -n --stdin | awk -F'\t' '$1 == "::" {print $2}' | sort)
 done
 
 if [ "$total" -eq 0 ]; then

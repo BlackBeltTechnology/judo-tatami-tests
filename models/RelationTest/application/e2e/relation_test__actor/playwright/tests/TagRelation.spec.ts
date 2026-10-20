@@ -227,7 +227,7 @@ test('adds and removes an association tag on a saved record', async ({ page }) =
   await byTestId(page, testIds.button(viewActions.refresh)).click();
   await expect(savedRows()).toHaveCount(1);
 
-  const tagRowId = await savedRows().first().getAttribute('data-testid');
+  const tagRowId = await savedRows().getAttribute('data-testid');
   if (!tagRowId) throw new Error('no canonical tag row rendered on the saved record');
   await byTestId(page, `${tagRowId}::action::remove`).click();
   await expect(savedRows()).toHaveCount(0);

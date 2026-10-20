@@ -11,7 +11,7 @@ type ScrollOptions = {
 type FilterOptions = {
   doWait?: boolean;
   responsePattern?: RegExp;
-  /** Modeled attribute to filter; defaults to the panel's first column. */
+  /** Modeled attribute to filter; required by `applyFilter`. */
   column?: string;
 };
 
@@ -36,7 +36,11 @@ export class TableHelper {
   }
 
   getRows(page: Page, modelTableId: string): Locator {
-    return this.getTable(page, modelTableId).locator('[role="row"][data-testid]');
+    // A row is the canonical `::row::<id>` id itself, not one of its `::cell::`
+    // or `::action::` descendants, which share the prefix.
+    const prefix = `${testIds.table(modelTableId)}::row::`;
+    return this.getTable(page, modelTableId)
+      .locator(`[data-testid^="${prefix}"]:not([data-testid*="::cell::"]):not([data-testid*="::action::"])`);
   }
 
   getRow(
@@ -74,7 +78,7 @@ export class TableHelper {
     transfer: TransferData,
     index?: number
   ): Locator {
-    return byTestId(page, testIds.selection(modelTableId, transfer, index)).getByRole('checkbox');
+    return byTestId(page, testIds.selection(modelTableId, transfer, index)).locator('input[type="checkbox"]');
   }
 
   /**
@@ -98,8 +102,10 @@ export class TableHelper {
       .locator(`[data-testid^="${prefix}"][data-testid$="${suffix}"]`)
       .filter({ hasText: value });
 
-    await cell.first().waitFor({ state: 'attached' });
-    const cellTestId = await cell.first().getAttribute('data-testid');
+    // The value must identify exactly one rendered row; an ambiguous value is a
+    // test-data defect, not something to resolve by position.
+    await cell.waitFor({ state: 'attached' });
+    const cellTestId = await cell.getAttribute('data-testid');
     if (!cellTestId) {
       throw new Error(`no canonical ${column} cell rendered for value ${value}`);
     }
@@ -123,8 +129,7 @@ export class TableHelper {
    * control rather than by Escape or a click-away, which would also dismiss a
    * host selector dialog.
    *
-   * `column` names the modeled attribute to filter and defaults to the panel's
-   * first offered column when omitted.
+   * `column` names the modeled attribute to filter.
    */
   async applyFilter(
     page: Page,
@@ -142,14 +147,11 @@ export class TableHelper {
 
     const row = byTestId(page, testIds.filterRow(modelTableId, 0));
     if (!(await row.count())) {
-      const menuTestId = testIds.filterColumn(modelTableId);
+      if (!column) {
+        throw new Error('applyFilter needs an explicit column; a positional default is not part of the contract');
+      }
       await byTestId(page, testIds.filterAdd(modelTableId)).click();
-      // Without an explicit column the panel's first offered column is taken;
-      // the menu is addressed by its canonical identity either way.
-      await (column
-        ? byTestId(page, testIds.filterColumn(modelTableId, column))
-        : byTestId(page, menuTestId).locator(`[data-testid^="${menuTestId}::"]`).first()
-      ).click();
+      await byTestId(page, testIds.filterColumn(modelTableId, column)).click();
       await row.waitFor({ state: 'visible' });
     }
 
