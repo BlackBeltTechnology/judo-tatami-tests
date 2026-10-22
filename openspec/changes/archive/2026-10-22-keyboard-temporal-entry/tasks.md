@@ -12,8 +12,8 @@
 
 ## 3. Dual-engine verification
 
-- [ ] 3.1 With runtime `sectioned-date-fields` (branch B packs, via `JUDO_RUNTIME_PACK_DIR`) and template `sectioned-date-fields` (`feature/react-followups`) built, run `./run-dual-engine-e2e.sh OperationParametersTest` with `--retries=0`. Verify that `GardenerOperations.spec.ts` passes on both `react` and `runtime`. Port 8181 must be free first.
-- [ ] 3.2 Run the ActionGroupTest specs listed in 2.1 the same way. Verify that each passes on both engines. Record any one-sided failure as contract drift in `react-template-e2e-parity` and fix it in the engine that owns it.
+- [ ] 3.1 With runtime `sectioned-date-fields` (branch B packs, via `JUDO_RUNTIME_PACK_DIR`) and template `sectioned-date-fields` (`feature/react-followups`) built, run `./run-dual-engine-e2e.sh OperationParametersTest` with `--retries=0`. Verify that `GardenerOperations.spec.ts` passes on both `react` and `runtime`. Port 8181 must be free first. — superseded by dual-engine-suite-migration (4.1)
+- [ ] 3.2 Run the ActionGroupTest specs listed in 2.1 the same way. Verify that each passes on both engines. Record any one-sided failure as contract drift in `react-template-e2e-parity` and fix it in the engine that owns it. — superseded by dual-engine-suite-migration (4.2)
 
 ## Workflow follow-up
 

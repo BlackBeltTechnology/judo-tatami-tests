@@ -14,8 +14,8 @@
 
 - [x] 3.1 Rebuild + pack the homogeneous local `@judo/*@0.33.0` set with the fix; verify all 16 packs and the `addToRelation`/selector wiring are present. (runtime-e2e-execution: Collection-relation AddSelector/SetSelector commit)
 - [x] 3.2 Rebuild and redeploy the RelationTest runtime actor; confirm the actor root is reachable. (runtime-e2e-execution: Frontend-runtime actor build and deployment)
-- [ ] 3.3 Run the migrated `prepareOwner` collection-relation `Add` and single-relation `Set` steps against the runtime and confirm they commit and return to the owning form. (runtime-e2e-execution: Collection-relation AddSelector/SetSelector commit)
-- [ ] 3.4 Unblock `unified-testid-e2e-runtime` task 4.5: run the prepareOwner-dependent RelationTest scenarios against the runtime with retries disabled; keep the JNG-5777 skip unchanged. (runtime-e2e-execution: Runtime migration acceptance)
+- [ ] 3.3 Run the migrated `prepareOwner` collection-relation `Add` and single-relation `Set` steps against the runtime and confirm they commit and return to the owning form. (runtime-e2e-execution: Collection-relation AddSelector/SetSelector commit) — superseded by dual-engine-suite-migration (2.7)
+- [ ] 3.4 Unblock `unified-testid-e2e-runtime` task 4.5: run the prepareOwner-dependent RelationTest scenarios against the runtime with retries disabled; keep the JNG-5777 skip unchanged. (runtime-e2e-execution: Runtime migration acceptance) — superseded by dual-engine-suite-migration (2.7)
 
 ## 4. Validate
 
