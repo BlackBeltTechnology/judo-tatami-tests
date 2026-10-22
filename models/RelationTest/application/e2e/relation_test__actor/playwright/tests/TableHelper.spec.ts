@@ -12,10 +12,11 @@ const helper = new TableHelper();
 test('distinguishes an empty canonical table from a loading table', async ({ page }) => {
   await page.setContent(`
     <div data-testid="${tableTestId}">
-      <div role="progressbar"></div>
-      <div role="grid"></div>
+      <div role="grid" data-testid="${tableTestId}::grid">
+        <div data-testid="${tableTestId}::loading"><span role="progressbar"></span></div>
+      </div>
     </div>
-    <script>setTimeout(() => document.querySelector('[role=progressbar]').remove(), 50)</script>
+    <script>setTimeout(() => document.querySelector('[data-testid$="::loading"]').remove(), 50)</script>
   `);
 
   await helper.expectEmpty(page, tableId);
@@ -37,7 +38,7 @@ test('checks the selection box within one exact canonical row', async ({ page })
 
   await page.setContent(`
     <div data-testid="${tableTestId}">
-      <div role="grid">
+      <div role="grid" data-testid="${tableTestId}::grid">
         <div role="row" data-testid="${rowTestId}">
           <div role="gridcell" data-testid="${selectionTestId}">
             <input type="checkbox" aria-label="Select row" />
@@ -58,7 +59,7 @@ test('reports duplicate model-field cells as a contract violation', async ({ pag
 
   await page.setContent(`
     <div data-testid="${tableTestId}">
-      <div role="grid">
+      <div role="grid" data-testid="${tableTestId}::grid">
         <div role="row" data-testid="${rowTestId}">
           <div role="gridcell" data-testid="${cellTestId}"></div>
           <div role="gridcell" data-testid="${cellTestId}"></div>
@@ -168,7 +169,7 @@ async function setVirtualGrid(
 ) {
   await page.setContent(`
     <div data-testid="${tableTestId}">
-      <div role="grid" id="grid" style="width: 100px; height: 100px; overflow: auto">
+      <div role="grid" data-testid="${tableTestId}::grid" id="grid" style="width: 100px; height: 100px; overflow: auto">
         <div id="content" style="width: 500px; height: 500px">${initialContent}</div>
       </div>
     </div>
@@ -207,7 +208,7 @@ test('commits a filter through the panel and leaves the rows selectable', async 
       <button data-testid="${testIds.filterConfirm(tableId)}">Apply</button>
     </div>
     <div data-testid="${tableTestId}">
-      <div role="grid">
+      <div role="grid" data-testid="${tableTestId}::grid">
         <div role="row" data-testid="${rowTestId}">
           <div role="gridcell" data-testid="${selectionTestId}">
             <input type="checkbox" aria-label="Select row" />

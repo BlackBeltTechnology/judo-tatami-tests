@@ -102,6 +102,9 @@ export async function invokeRowOperation(
  action: string,
  responsePattern: RegExp,
 ): Promise<void> {
+ // A refresh still in flight re-mounts the rows under the pointer, so the
+ // row is resolved only once the table has finished loading.
+ await expect(byTestId(page, `${testIds.table(tableId)}::loading`)).toHaveCount(0);
  const rowId = await resolveRow(page, tableId, column, value);
  await revealRowActions(page, tableId, rowId);
  await openRowActions(page, rowId);

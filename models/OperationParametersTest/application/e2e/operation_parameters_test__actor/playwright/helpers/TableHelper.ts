@@ -285,9 +285,7 @@ export class TableHelper {
   }
 
   async expectEmpty(page: Page, modelTableId: string): Promise<void> {
-    // ponytail: structural selector under the canonical table root (D8) until
-    // both engines emit table::<id>::loading (task 4.9).
-    const loading = this.getTable(page, modelTableId).locator('[role="progressbar"]');
+    const loading = byTestId(page, `${testIds.table(modelTableId)}::loading`);
     if (await loading.count()) {
       await loading.waitFor({ state: 'hidden' });
     }
@@ -306,7 +304,8 @@ export class TableHelper {
     index?: number
   ): Promise<Locator> {
     return this.reveal(
-      this.getTable(page, modelTableId),
+      page,
+      modelTableId,
       this.getRow(page, modelTableId, transfer, index),
       'vertical',
       options
@@ -322,7 +321,8 @@ export class TableHelper {
     index?: number
   ): Promise<Locator> {
     return this.reveal(
-      this.getTable(page, modelTableId),
+      page,
+      modelTableId,
       this.getCell(page, modelTableId, transfer, column, index),
       'both',
       options
@@ -330,14 +330,13 @@ export class TableHelper {
   }
 
   private async reveal(
-    table: Locator,
+    page: Page,
+    modelTableId: string,
     target: Locator,
     axis: 'vertical' | 'both',
     { maxScrolls = 20, step = 250 }: ScrollOptions = {}
   ): Promise<Locator> {
-    // ponytail: structural selector under the canonical table root (D8) until
-    // the React template emits table::<id>::grid (task 4.9).
-    const grid = table.locator('[role="grid"]');
+    const grid = byTestId(page, `${testIds.table(modelTableId)}::grid`);
     if (await grid.count() !== 1) {
       throw new Error('canonical table must expose exactly one grid');
     }
