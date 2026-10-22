@@ -1,0 +1,95 @@
+# Tasks
+
+Conventions. `RUN <Model> <actor>` = `JUDO_RUNTIME_PACK_DIR=target/frontend-runtime-packs scripts/run-dual-engine-e2e.sh <Model> <actor>`
+(gitignored, never committed), retries 0, fresh dataset; `ENGINES=react|runtime` limits it to one engine.
+Evidence = the command plus its summary line and the engine heads (runtime sha, React sha) pasted under the task.
+`[from X n]` marks a carried-over open task of a superseded change. Spec references point to
+`specs/cross-engine-parity/spec.md` (CEP), `specs/runtime-e2e-execution/spec.md` (RXE),
+`specs/generator-template/spec.md` (GT), `specs/validation/spec.md` (VAL), `specs/single-relations/spec.md` (SR).
+
+## 1. Retire predecessors and prepare the workspace
+
+- [ ] 1.1 In the `tasks.md` of `unified-testid-e2e-runtime`, `react-template-e2e-parity`, `keyboard-temporal-entry`, `fix-runtime-addselector-commit` and `runtime-eager-relation-view-refresh`, append "superseded by dual-engine-suite-migration (<task id here>)" to every open task, leaving done tasks untouched. Check: `grep -c '\- \[ \]'` equals the count of lines carrying the marker in each file (17, 30, 2, 2, 1).
+- [ ] 1.2 Archive the five changes with `openspec archive <name> --skip-specs -y` (their deltas are restated here, design D1). Check: `openspec list --json` no longer lists them and `openspec/changes/archive/` contains five new dated folders.
+- [ ] 1.3 Restore `stash@{0}` ("JNG-6411 parked: TableHelper ::grid/::loading until #604") with `git stash pop stash@{0}`; resolve conflicts; confirm the template and the five `helpers/TableHelper.ts` copies are byte-identical. Check: `md5` of the six files equal; `verify-no-legacy-locators.sh RelationTest CRUDActionsTest` = 0. [from react-template-e2e-parity 4.9, Tatami side]
+- [ ] 1.4 Rebuild the runtime packs from jfr-B (#80 head, currently `6c92bf8`) into `target/frontend-runtime-packs`. Check: the directory holds the full `@judo/*` set including `judo-test-ids-*.tgz` and `judo-model-api-*.tgz`; record the sha. (RXE: Engine builds consume the engine changes under test)
+- [ ] 1.5 Install the React template from `/tmp/jng6411-wt/followups` (#605 head, currently `c3ad4459`) as `1.0.0-SNAPSHOT`. Check: the installed jar contains `::grid` in `EagerTable.tsx.hbs` and `allParts`-style link labels from `78f76b81`; record the sha.
+
+## 2. Dual-engine baseline
+
+- [ ] 2.1 `RUN RelationTest relation_test__actor` on both engines. Check: per-engine passed/failed/skipped recorded; runtime expected 66/0/1. Every one-sided failure is classified (contract gap or behaviour defect, owner) in design D2 or as a new E-row after asking the user. (CEP: Complete model-matrix acceptance)
+- [ ] 2.2 `RUN CRUDActionsTest crudactions_test__actors__actor` on both engines. Check: per-engine counts recorded; runtime expected 2/0/2.
+- [ ] 2.3 Verify `TableHelper` waits on `table::<id>::loading` and finds the grid via `table::<id>::grid` on both engines (stash restored). Check: `TableHelper.spec.ts` passes on both engines. [from react-template-e2e-parity 4.2, 4.3, 4.9]
+- [ ] 2.4 React DOM audit of RelationTest per element class (field root/input, button, row action, table, row, cell, selection cell, filter panel, nav item, dialog), compared with the runtime. Check: audit table appended to this task; any mismatch becomes an E-row. [from react-template-e2e-parity 4.1, 4.5]
+- [ ] 2.5 Run RelationTest React→runtime and runtime→React from empty storage state and record which persisted browser keys the engines share. Check: identical per-engine results in both orders. [from react-template-e2e-parity 5.2] (CEP: Engine order does not matter)
+- [ ] 2.6 Implement the per-stack reset check: a record created before reset is absent afterwards and the seeded baseline is present. Check: the runnable check exits 0. [from react-template-e2e-parity 5.3]
+- [ ] 2.7 Confirm the `prepareOwner` collection `Add` and single `Set` steps commit and return to the owner form on both engines (`ManyAssociationAssociationCrud`, `ManyRelationCompositionCrud`, `ManyRelationTable`, `SingleRelationTabs`), JNG-5777 skip unchanged. Check: those four specs pass on both engines. [from fix-runtime-addselector-commit 3.3, 3.4]
+- [ ] 2.8 Run `PlanetBulkOperations.spec.ts` on React. Check: passes with retries 0. [from runtime-eager-relation-view-refresh 3.5]
+- [ ] 2.9 Unblock `CrudActionsOnSingleRelationsTest` "stored lining relation" (create via `::button::create`, owner Save, child view/delete) and remove its skip. Check: CRUDActionsTest 3 passed / 1 skipped (JNG-5777) on both engines. [from unified-testid-e2e-runtime 5.3b.2 next action]
+
+## 3. Paired engine changes (E1–E9)
+
+Each task: create the OpenSpec change in the owning repo, write the failing unit/template test first, implement, rebuild (1.4 or 1.5), rerun the named Tatami specs on both engines.
+
+- [ ] 3.1 E1 (= runtime 5.3c.1) Field-level display of `validation-failed` faults in `judo-frontend-runtime`, matching React `form-utils` messages. Check: runtime change validated; un-skip the validation case in `GalaxyMatterReferencePage.spec.ts`; it passes on both engines. [from unified-testid-e2e-runtime 5.3c, 5.3c.1] (VAL: Backend validation faults are shown per field)
+- [ ] 3.2 E2 (= runtime 5.3c.2) Enforce `minValueBy`/`maxValueBy` in runtime numeric/date inputs. Check: un-skip the range case in `SpaceShipConditionalBehaviour.spec.ts`; it passes on both engines. [from unified-testid-e2e-runtime 5.3c.2] (VAL: Attribute-referenced bounds)
+- [ ] 3.3 E3 Verify #605 `78f76b81` renders every link display part. Check: `AstronomerSingleAggregationViewPage.spec.ts` passes on both engines; if not, open the React change. [from react-template-e2e-parity 4.10] (SR: A link shows its full modeled representation)
+- [ ] 3.4 E4 Verify #605 `78f76b81` keeps create enabled after unset. Check: `GalaxyAttributesAndSingleRelation.spec.ts:240` and `:305` pass on both engines. [from react-template-e2e-parity 4.11] (SR: Create stays available after unset)
+- [ ] 3.5 E5 React gaps:
+  - [ ] 3.5.1 E5a verify #604 `b4dae6be`: `FormHelper.selectEnum` resolves combo, radio and toggle enums on React. Check: `GardenerOperations.spec.ts` passes on both engines. [from react-template-e2e-parity 4.6]
+  - [ ] 3.5.2 E5b open a React change for the row-overflow click intercepted by the tablist/DataGrid overlay in a tabbed dialog (no fix found in #604/#605). Check: the four `GardenerOperations` row-surface tests, including "Pick Some Flowers", pass on React. [from react-template-e2e-parity 4.7]
+  - [ ] 3.5.3 E5c confirmed by 2.3. Check: no structural `getByRole('grid'|'progressbar')` left in `TableHelper.ts.hbs`. [from react-template-e2e-parity 4.9]
+- [ ] 3.6 E6 Discoverer customization (design D3):
+  - [ ] 3.6.1 Ask the user whether React gets a matching custom implementation or keeps generated children; identify the runtime app entry that passes `customizations` to `JudoRuntime`. Check: decision recorded in design D3.
+  - [ ] 3.6.2 Record from the live DOM of both engines the ids under `field::_0LmPoBMbEe2_DOUDKkB20Q` that the specs use. Check: list appended to design D3.
+  - [ ] 3.6.3 Add `src/customizations/Discoverer.tsx` and its registration to the ActionGroupTest runtime app with `.generator-ignore` and `.gitignore` exceptions (and the React counterpart if chosen). Check: `git ls-files` lists them; after `./regenerate-project.sh` they are unchanged; the Discoverer specs pass on both engines. (CEP: Custom components honour the shared id contract)
+- [ ] 3.7 E7 (decided) Open the React change: React emits `<group>::dropdown` on the button-group overflow trigger and canonical button ids on its menu items. Check: `MatterOperationsAndCollection.spec.ts` passes on both engines.
+- [ ] 3.8 E8 (decided: runtime aligns to React) Open a `judo-frontend-runtime` change porting React's responsive app-bar behaviour: horizontal menu degrades to a drawer below `lg`, toggle semantics match React. Write unit tests first against the React template behaviour (cite the `.hbs` source). Check: runtime app-shell tests green; a menu-driven RelationTest spec passes on both engines at a narrow (< `lg`) and a wide viewport.
+- [ ] 3.9 E9 Audit inline row controls, boolean cell editor, multiple drafts, discard and temp-id formats on both engines; present the table and ask the user for each direction; implement in the owning repo(s); remove the divergence note from `InlineCollectionEdit.spec.ts` and add the now-shared assertions. Check: `InlineCollectionEdit.spec.ts` passes on both engines. [from react-template-e2e-parity 6.5]
+- [ ] 3.10 Confirm after 3.1–3.9 that no remediation introduced an engine conditional, dual-shape locator, fallback selector or divergence skip. Check: grep of the five playwright trees for engine names / `FRONTEND_TYPE` / `ENGINE` returns 0. [from react-template-e2e-parity 6.3, 6.4]
+
+## 4. Model migrations
+
+Each spec keeps its behaviour assertions; a legacy spec is deleted only when every case is covered. [from react-template-e2e-parity 6.9–6.12, unified-testid-e2e-runtime 5.5]
+
+- [ ] 4.1 OperationParametersTest: migrate `GardenerRowOperations.spec.ts` (64) by merging it with `GardenerOperations` as done for Florist, then fix `FlowersRowOperations.spec.ts` (1), `helpers/RecordFlows.ts` (1) and delete or migrate `tests/extraUtils.ts` (29). Check: `verify-no-legacy-locators.sh OperationParametersTest` = 0; `RUN OperationParametersTest operation_parameters_test__actor` passes on both engines (only the documented `FloristOperations` fixme for gap 5.3c.4 may remain, if the user keeps it). [from unified-testid-e2e-runtime 5.2; keyboard-temporal-entry 3.1]
+- [ ] 4.2 ActionGroupTest residue in migrated files: `GalaxyFlows.ts`, `GalaxyAttributesAndSingleRelation`, `GalaxyMatterReferencePage`, `PlanetBulkOperations` (1 each), `StarPlanetComposition` (2). Check: those files 0 hits; specs pass on both engines. [from keyboard-temporal-entry 3.2]
+- [ ] 4.3 ActionGroupTest: migrate `GodGalaxiesAccessViewPage` (27) after 3.1 and delete it. Check: 0 hits; both engines green.
+- [ ] 4.4 ActionGroupTest: `PlanetSingleAssociationViewPage` (39). Check as 4.3.
+- [ ] 4.5 ActionGroupTest: `PlanetRowOperations` (54). Check as 4.3.
+- [ ] 4.6 ActionGroupTest: `OperationFaultTest` (60). Check as 4.3.
+- [ ] 4.7 ActionGroupTest: `SpaceProbesEntityInFrontend` (61). Check as 4.3.
+- [ ] 4.8 ActionGroupTest: `StarSystemAccessViewPage` (69). Check as 4.3.
+- [ ] 4.9 ActionGroupTest: `PlanetOperationCreateInputModal` (86). Check as 4.3.
+- [ ] 4.10 ActionGroupTest: `StarsAggregationTable` (91). Check as 4.3.
+- [ ] 4.11 ActionGroupTest: `PlanetOperations` (112). Check as 4.3.
+- [ ] 4.12 ActionGroupTest: `MatterAssociationRelationTablePage` (186). Check as 4.3.
+- [ ] 4.13 ActionGroupTest: `SpaceShipReadonly` (254), after 3.1 and 3.2, then delete it (its last case is covered by `SpaceShipConditionalBehaviour`). Check as 4.3.
+- [ ] 4.14 Close out ActionGroupTest: mark `ActionGroupMainFunctionality` (already deleted, 5.3.6) done, delete `helpers/utils.ts` if still present. Check: `verify-no-legacy-locators.sh ActionGroupTest` = 0; `RUN ActionGroupTest action_group_test__god__god` passes on both engines. [from unified-testid-e2e-runtime 5.3, 5.3.3, 5.3.4–5.3.15]
+- [ ] 4.15 DebateTest: DOM-audit and migrate `DebateTest.spec.ts` (126) preserving recursive-structure coverage. Check: 0 hits; `RUN DebateTest debate_test__actor` passes on both engines. [from unified-testid-e2e-runtime 5.4]
+- [ ] 4.16 Add each model to the clean list in `build.yml.hbs` and `.github/workflows/build.yml` in the same commit that brings it to 0. Check: the gate step lists the model; the job passes on the PR.
+
+## 5. Legacy locator gate
+
+- [ ] 5.1 Switch the gate to a bare run over all five models. Check: `./verify-no-legacy-locators.sh` exits 0 with "clean (0 hits)"; injecting `page.getByRole('button')` into a DebateTest spec makes it exit 1 naming the file. [from react-template-e2e-parity 6.13; unified-testid-e2e-runtime 5.5] (CEP: Legacy locators are gated at zero; GT: Build workflow gates every Playwright model)
+
+## 6. CI per-engine jobs
+
+- [ ] 6.1 Add failing generator assertions for per-engine, per-actor jobs: same `PLAYWRIGHT_BASE_URL` `/{model}/{actor}`, retries 0, report/trace upload, no job without a test actor, one job per actor for multi-actor models. Check: the generator test fails before 6.2. [from unified-testid-e2e-runtime 6.1] (GT: One independent job per engine and actor)
+- [ ] 6.2 Extend `playwright-e2e.yml.hbs` so each engine is an independent job building its own single-engine stack. Check: 6.1 assertions pass. [from react-template-e2e-parity 7.2; unified-testid-e2e-runtime 6.2]
+- [ ] 6.3 Pass published template coordinates in `build.yml.hbs` and `playwright-e2e.yml.hbs` (`-Djudo-ui-react-template-version` etc.; feature builds while PRs are open, `develop` after merge); merge `develop` first. Check: "Build project" is green on #287. [from react-template-e2e-parity 7.2b] (RXE: CI resolves published template builds)
+- [ ] 6.4 Regenerate `.github/workflows/*.yml`; validate YAML and job dependencies; confirm per-engine jobs share no output or dataset and no engine-only spec tree is selected. Check: `ruby -ryaml -e 'YAML.load_file(...)'` passes; diff reviewed. [from react-template-e2e-parity 7.3; unified-testid-e2e-runtime 6.3]
+- [ ] 6.5 Verify CI runs RelationTest first, then the other four models, one job per engine, each with a full reset. Check: workflow run link with all jobs green. [from react-template-e2e-parity 8.5]
+- [ ] 6.6 Regenerate the project twice; only intended files change, the second run is a no-op, no `models/Sandbox` output is tracked; build the generator modules with Java 21. Check: `git status` after the second run is clean. [from unified-testid-e2e-runtime 7.1, 7.2]
+
+## 7. Docs and final totals
+
+- [ ] 7.1 Update `PlaywrightTests.md` (and a tracked successor of `RuntimeE2ETests.md`) with the one-engine-at-a-time topology, per-engine build, switch, reset, run command, failure classification and the D2 table; remove `_runtime` instructions. Check: RelationTest runs on both engines following only the doc. [from react-template-e2e-parity 8.2; unified-testid-e2e-runtime 7.4] (RXE: Documented reproducible run flow)
+- [ ] 7.2 Confirm Tatami depends only on the test-id emission of the React template, not on withdrawn storage namespacing. Check: grep for namespacing keys in the React template output returns 0. [from react-template-e2e-parity 8.8]
+- [ ] 7.3 Run all five models on both engines; publish per-model, per-engine passed/failed/skipped, engine shas, and the final inventory (migrated / superseded / product-skipped with reason). Check: no failures; every skip names a product/JIRA reason. [from react-template-e2e-parity 6.7, 6.8, 8.7; unified-testid-e2e-runtime 7.3] (CEP: Complete model-matrix acceptance)
+- [ ] 7.4 Run `openspec validate dual-engine-suite-migration --strict --no-interactive` and the paired engine changes' validation. Check: all valid. [from unified-testid-e2e-runtime 7.5]
+
+## Workflow follow-up
+
+- Open the Tatami PR linking runtime #78/#80/#77 and React #604/#605 plus the paired engine changes; they merge together.
+- Archive this change after the paired engine changes are merged.
