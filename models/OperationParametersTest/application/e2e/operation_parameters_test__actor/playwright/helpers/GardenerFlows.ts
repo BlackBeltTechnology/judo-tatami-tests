@@ -19,6 +19,7 @@ import {
 	GardenInfoTable,
 	GardenInfoView,
 	GardenPlanForm,
+	GardenTable,
 	GardenerInfoForm,
 	GardenerInfoTable,
 	GardenerInfoView,
@@ -235,12 +236,24 @@ export async function prepareGardener(
 	await forms.selectEnum(page, attributes.desiredType.id, "japanese");
 	await forms.getInput(page, attributes.pretty.id).check();
 
-	await byTestId(
-		page,
-		testIds.button(CALL_BUTTONS.createGarden[surface]),
-	).click();
+	await commitOperation(page, CALL_BUTTONS.createGarden[surface]);
+}
+
+/**
+ * Clicks an operation dialog's call button and waits until the dialog has
+ * closed. An engine closes the dialog only once the call succeeded (a failed
+ * call keeps it open with its messages), so the call button leaving the screen
+ * is the completion signal. `networkidle` is not: it resolves at once when the
+ * page already went idle since its last navigation.
+ */
+async function commitOperation(
+	page: Page,
+	callButton: Parameters<typeof testIds.button>[0],
+): Promise<void> {
+	const button = byTestId(page, testIds.button(callButton));
+	await button.click();
 	await confirmIfAsked(page);
-	await page.waitForLoadState("networkidle");
+	await expect(button).toHaveCount(0);
 }
 
 /**
@@ -274,9 +287,7 @@ export async function invokeSelectorOperation(
 	const rowId = await resolveRow(page, selectorTable, "address", value);
 	await byTestId(page, `${rowId}::cell::address`).click();
 
-	await byTestId(page, testIds.button(CALL_BUTTONS[operation][surface])).click();
-	await confirmIfAsked(page);
-	await page.waitForLoadState("networkidle");
+	await commitOperation(page, CALL_BUTTONS[operation][surface]);
 }
 
 /** Opens the Garden the operations act on, returning its loaded payload. */
@@ -381,13 +392,14 @@ export async function expectFlowersPicked(
 		tables.getRows(page, BouquetView.view.rELATIONS.flowers._id),
 	).toHaveCount(8);
 
-	// `origin` is the Garden the flowers were picked from, modeled as its own
-	// page, so following it must land on that Garden and not on any other.
+	// `origin` is the Garden the flowers were picked from. It is modeled as a
+	// tabular reference whose button opens a Garden table page holding only
+	// that Garden, so following it must list exactly that Garden.
 	await byTestId(
 		page,
 		testIds.button(BouquetView.view.rELATIONS.origin),
 	).click();
-	await expect(forms.getInput(page, GardenInfoView.view.address.id)).toHaveValue(
-		names.garden,
-	);
+	const originRows = tables.getRows(page, GardenTable.table.table._id);
+	await expect(originRows).toHaveCount(1);
+	await expect(originRows).toContainText(names.garden);
 }
