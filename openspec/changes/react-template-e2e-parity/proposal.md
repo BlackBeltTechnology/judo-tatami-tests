@@ -33,15 +33,19 @@ The co-hosting problems disappear rather than being mitigated:
 
 | Co-hosted design | Separate stacks |
 | --- | --- |
-| Shared origin ⇒ shared `oidc.user:{authority}:{client_id}` ⇒ application-level storage namespacing required | Separate origins; the browser isolates them; **no namespacing anywhere** |
-| Shared dataset ⇒ engine runs must be serialized with a reset between them | Separate datasets; engine runs are independent and may be concurrent |
+| Shared origin ⇒ shared `oidc.user:{authority}:{client_id}` ⇒ application-level storage namespacing required | Only one engine is served at a time, so two live sessions cannot collide; **no namespacing anywhere**. Tests start each run from an empty storage state |
+| Shared dataset ⇒ engine runs must be serialized with a reset between them | Each engine's run starts from its own reset dataset; the run order does not matter |
 | Both actors expose the same API from one origin ⇒ API waits can cross-satisfy | One actor per origin; cross-satisfaction is not representable |
 | One assembly carrying both engines' bundles | One assembly per engine, single frontend bundle set each |
 
-In CI this becomes **two independent jobs**, each building and testing one engine end to end. Each job
-uses the default Karaf port, so no port arbitration is needed. A developer who wants both stacks up at
-once runs two assemblies with offset port sets, which is a local convenience rather than a
-requirement of the design.
+**The two engines never run at the same time, and they have the same URL.** A project selects one
+frontend; after the migration the goal is that switching between the two modes is a rebuild with the
+other `frontendType`, nothing else. Both engines serve the actor at `/{model}/{actor}` (the runtime's
+`_runtime` context path was removed by `judo-esm-fullstack-project-template` `d713e65`), on the
+default Karaf port. Bookmarks, `PLAYWRIGHT_BASE_URL`, Keycloak redirect URIs and documentation are
+therefore engine-independent. A two-engine run is: build engine 1, reset, test, stop; build engine 2
+on the same port and URL, reset, test, stop. In CI the same sequence is one job per engine; the jobs
+may be scheduled on separate runners, but no setup runs both stacks on one machine.
 
 Two concrete obstacles remain and drive the scope:
 
@@ -76,7 +80,7 @@ Two concrete obstacles remain and drive the scope:
   source tree without either engine's install failing silently.
 - Acceptance runs in two stages: `RelationTest` proves the wiring first, then the same process is
   mandatory for all five Playwright-enabled models (`ActionGroupTest`, `CRUDActionsTest`,
-  `OperationParametersTest`, `RelationTest`, `SimpleOrderManagement`). The change is not complete
+  `OperationParametersTest`, `RelationTest`, `DebateTest`). The change is not complete
   after the pilot alone.
 - **All checked-in Tatami Playwright tests are migration scope, not only the pilot subset.** Every
   existing spec and shared helper in all five Playwright-enabled models must use the canonical,
@@ -128,6 +132,10 @@ Ezek munkapéldányok és fejlesztési helyek, nem hordozható buildkonfiguráci
   React engine and no table-driven spec can pass. Sequencing is mandatory, not preferential. **Only
   the test-id emission half of that change is depended on** — its browser-state namespacing is
   withdrawn by `judo-ng@unify-frontend-selection` and must not be relied on here.
+- **Archive order.** The `runtime-e2e-execution` delta MODIFIES requirements that
+  `unified-testid-e2e-runtime` ADDS ("One target-neutral Playwright suite", "Documented reproducible
+  run flow"). `unified-testid-e2e-runtime` must be archived first; until then `openspec validate`
+  reports that archive would refuse this delta, which is expected.
 - **Depends on single-frontend selection.** `judo-ng@unify-frontend-selection` owns the
   `frontendType` contract this change consumes. Because it rejects `react,runtime`, a co-hosted
   assembly is not producible and the separate-stack topology is the only supported one.
@@ -143,12 +151,23 @@ Ezek munkapéldányok és fejlesztési helyek, nem hordozható buildkonfiguráci
   assemblies, each with its own JVM, Liquibase run and embedded database. In CI the two jobs run
   independently, so wall-clock time is unchanged where runners are available, but total consumed
   runner capacity roughly doubles. Where only one runner is available the jobs serialize.
-- **Local concurrent stacks need three ports, not one.** A developer running both stacks at once must
-  offset the HTTP port (`etc/org.ops4j.pax.web.cfg`), the shell port
-  (`etc/org.apache.karaf.shell.cfg`) and the RMI registry/server ports
-  (`etc/org.apache.karaf.management.cfg`), and give each stack its own `KARAF_DATA`. Offsetting only
-  the HTTP port leaves the second instance unable to start. CI does not hit this because each job has
-  one stack on the default ports.
+- **Engines are switched, not co-run.** Same port, same URL, one stack at a time. Concurrent local
+  stacks with offset Karaf ports are out of scope; the switch must stop the previous stack first so the
+  new one never answers on a half-replaced deployment. Because the URL is shared, a browser profile or
+  Playwright storage state from the previous engine is discarded at the switch.
+- **The generated E2E workflow still targets `/{model}_runtime/{actor}`**
+  (`github/workflows/playwright-e2e.yml.hbs:123`). Once #173 merges that path no longer exists, so
+  every runtime job would hit a 404. It moves to `/{model}/{actor}`, the same path the React job uses.
+- **Template versions: SNAPSHOT locally, published builds in CI.** The `1.0.0-SNAPSHOT` pins (D2) work
+  only with templates installed from local working copies. The branch's `Build project` run fails on
+  `Could not find artifact …:1.0.0-SNAPSHOT`. CI therefore overrides the three template versions with
+  published coordinates (a `develop` build, or the feature build of the matching template PR), while
+  the committed default stays SNAPSHOT for local work.
+- **Legacy-locator gate.** `verify-no-legacy-locators.sh` (task 6.13) exits 2 with no arguments because
+  its built-in list contains `SimpleOrderManagement` (no Playwright tree) and lacks `DebateTest`. It
+  is also untracked. Measured per model it reports 1282 pattern hits in 31 files: ActionGroupTest 1051,
+  DebateTest 132, OperationParametersTest 72, RelationTest 21, CRUDActionsTest 6. The shared
+  `TableHelper.ts` (6 hits, identical in all five models) is a large part of the "done" models' residue.
 - **Known divergences carried in from the runtime side.** Two are already documented in the paired
   change and constrain what can be asserted identically:
   - Inline-edit row controls (`edit`/`save`/`cancel`) exist in the React template but have no runtime
@@ -177,8 +196,14 @@ Ezek munkapéldányok és fejlesztési helyek, nem hordozható buildkonfiguráci
   RelationTest canonical pilot is a migration pattern, not a reduced final scope.
 - Require a zero-result automated legacy-locator inventory before acceptance, including skipped
   tests, while allowing documented product skips to remain after their locator code is migrated.
-- Deploy one engine per stack; do not co-host. Reset and re-seed each stack's own disposable Karaf
-  test data directory before its own run.
+- Deploy one engine per stack; do not co-host. The engines run one after the other on the same port and
+  the same `/{model}/{actor}` URL; switching is a rebuild with the other `frontendType`. Reset and
+  re-seed the disposable Karaf test data directory before each engine's run.
+- The five Playwright-enabled models are those with `playwrightTest: true` in `test-models.yaml`:
+  ActionGroupTest, CRUDActionsTest, OperationParametersTest, RelationTest, DebateTest.
+  SimpleOrderManagement has no Playwright tree and is not part of the matrix.
+- The legacy-locator gate runs on every pull request (`build.yml`), not only in the manually dispatched
+  E2E workflow; a model is gated once it reaches zero hits and may not regress.
 - Fix every discovered contract or behavior defect in the owning runtime or React-template repo;
   do not preserve known divergences as test exceptions.
 - ~~Verify `ApiHelper` origin attribution under co-hosting~~ — moot: one actor per origin, so a

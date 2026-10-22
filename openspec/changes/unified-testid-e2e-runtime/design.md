@@ -62,6 +62,7 @@ current develop instead of cherry-picking the branch wholesale.
 _Rejected:_ branch from wire-in (Draft 0/1) — regression risk from staleness.
 
 ### D2 — Deploy the runtime actor into Karaf with a `_runtime` context postfix (primary path)
+> **Superseded:** the runtime is now served at `/{model}/{actor}` like the React actor (#173 `d713e65`), one engine at a time. See `react-template-e2e-parity` D4 (amended).
 The generated `frontend-runtime/<actor>` app is built and deployed as the single selected
 frontend in the Karaf distribution under its retained `_runtime` context. Playwright targets
 that full actor root through one `PLAYWRIGHT_BASE_URL`. This resolves the backend/auth/data

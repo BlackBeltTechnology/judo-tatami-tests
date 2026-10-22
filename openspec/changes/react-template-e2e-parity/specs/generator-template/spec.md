@@ -27,6 +27,17 @@ job, so a model's specs can be executed against either engine without duplicatin
 - **THEN** it runs with retries disabled
 - **AND** it uploads its report and retained traces for per-engine triage
 
+#### Scenario: Engine jobs target the same URL
+
+- **WHEN** the React and the runtime job of one actor are rendered
+- **THEN** both set `PLAYWRIGHT_BASE_URL` to `/{model}/{actor}`
+- **AND** neither job uses a `_runtime` context path
+
+#### Scenario: Build workflow gates legacy locators
+
+- **WHEN** `github/workflows/build.yml.hbs` is rendered
+- **THEN** it contains a `pull_request`-triggered job that runs `verify-no-legacy-locators.sh` on the declared-clean models before generation
+
 #### Scenario: No job is emitted without a test actor
 - **GIVEN** a model with `playwrightTest: true` and no actor with `testActor: true`
 - **WHEN** the E2E workflow is rendered

@@ -86,17 +86,17 @@ engine-specific rather than being silently made tolerant of both shapes.
 
 ### Requirement: Each engine runs against its own deployment
 
-Each engine SHALL be exercised against its own deployment, with its own origin and its own backend
-dataset, so that no engine's browser state, session, or data residue is reachable by the other. A run
-SHALL begin from a known re-seeded baseline of its own dataset, so that a failure is attributable to
-the engine under test.
+Each engine SHALL be exercised against its own deployment and its own freshly seeded dataset. The two
+engines SHALL NOT be served at the same time; they share the same URL, and the engine is switched by
+redeploying. A run SHALL begin from a known re-seeded baseline and an empty browser storage state, so
+that a failure is attributable to the engine under test and not to state left by the other engine.
 
-#### Scenario: Engines do not share an origin
+#### Scenario: One engine is served at a time
 
 - **GIVEN** an acceptance run covering both engines
-- **WHEN** each engine's stack is deployed
-- **THEN** each engine's actor is the only actor served from its origin
-- **AND** authenticating against one engine cannot satisfy or invalidate the other engine's session
+- **WHEN** one engine's stack is serving the model
+- **THEN** the other engine's actor is not reachable
+- **AND** the run against that engine starts with an empty Playwright storage state, so a session or persisted preference of the previous engine is not reused
 
 #### Scenario: Each run starts from its own re-seeded baseline
 
@@ -105,15 +105,15 @@ the engine under test.
 - **THEN** that stack's disposable test data directory is deleted and the known baseline is re-seeded before the spec starts
 - **AND** a failure caused by leftover data from a previous run of the same engine is not reported as a selector failure
 
-#### Scenario: Engine runs need not be serialized
+#### Scenario: Engine order does not matter
 
-- **GIVEN** two engine stacks with independent datasets
-- **WHEN** both engines are exercised
-- **THEN** neither run's outcome depends on the other's ordering or completion
+- **GIVEN** both engines are run one after the other
+- **WHEN** the order is reversed
+- **THEN** each engine's result is the same, because each run starts from its own reset baseline
 
 #### Scenario: API traffic belongs to the only actor on the origin
 
-- **GIVEN** one actor per origin
+- **GIVEN** one engine served at a time
 - **WHEN** a spec waits for a backend response
 - **THEN** the wait matches traffic of the actor under test
 - **AND** no other engine's actor can produce traffic on that origin
@@ -146,7 +146,8 @@ on one engine alone SHALL NOT constitute acceptance.
 
 Cross-engine acceptance SHALL begin with the RelationTest pilot and SHALL then cover all five
 Playwright-enabled models: `ActionGroupTest`, `CRUDActionsTest`, `OperationParametersTest`,
-`RelationTest` and `SimpleOrderManagement`. Passing the pilot alone SHALL NOT complete the change.
+`RelationTest` and `DebateTest` (the models with `playwrightTest: true`). Passing the pilot alone SHALL
+NOT complete the change.
 
 #### Scenario: RelationTest is the first gate
 
@@ -167,3 +168,34 @@ Playwright-enabled models: `ActionGroupTest`, `CRUDActionsTest`, `OperationParam
 - **WHEN** completion is evaluated
 - **THEN** every non-pre-existing-skipped test passes on both engines for all five models
 - **AND** a missing model, an unrun engine, or an unresolved difference blocks acceptance
+
+### Requirement: Legacy locators are inventoried across every Playwright model
+
+`verify-no-legacy-locators.sh` SHALL check, when run without arguments, every model with a
+`models/*/application/e2e/*/playwright` tree and every checked-in `.ts` under it except `node_modules`.
+It SHALL report hits per file and pattern and exit non-zero while any hit remains.
+
+#### Scenario: Bare run covers the Playwright models
+
+- **WHEN** the gate runs with no arguments
+- **THEN** it checks ActionGroupTest, CRUDActionsTest, DebateTest, OperationParametersTest and RelationTest
+- **AND** it does not fail with `Unknown Playwright model`
+
+### Requirement: Legacy locators are gated on every pull request
+
+A `pull_request`-triggered job in the generated `build.yml` SHALL run the inventory on the checked-in
+files of the models declared clean and fail the pull request on a hit. A model SHALL join the clean
+list once it reaches 0 hits. A structural selector SHALL be accepted only directly relative to an
+element found by canonical id.
+
+#### Scenario: A clean model regresses
+
+- **GIVEN** RelationTest is declared clean
+- **WHEN** a pull request adds `page.getByRole('button', …)` to a RelationTest spec or support module
+- **THEN** the pull request's build check fails and names the file and pattern
+
+#### Scenario: Shared table helper is canonical
+
+- **WHEN** the five `helpers/TableHelper.ts` copies are compared with the template output
+- **THEN** they are identical and have 0 gate hits
+- **AND** a row is selected through `table::<id>::row::<rid>::cell::__check__` and the `input` inside it

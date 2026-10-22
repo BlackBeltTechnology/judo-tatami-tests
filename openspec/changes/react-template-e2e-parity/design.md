@@ -62,6 +62,13 @@ selector misses.
 *Rejected:* a dedicated Maven profile toggling the coordinate. Reason: the generated-POM propagation
 problem is unchanged, so a profile adds a switch without removing the real hazard.
 
+**Amended (JNG-6411 CI).** SNAPSHOT is the local mode only. CI cannot resolve it (`Build project`
+failed on `judo-esm-fullstack-project-template-common:jar:1.0.0-SNAPSHOT`). CI passes the three
+template versions as `-D` overrides with published coordinates (`1.0.0.<ts>_<sha>_<branch>` of the
+matching template PR, or the `develop` build once it merges), and the generated POMs take the same
+value through regeneration. The committed default stays SNAPSHOT. Still no profile: one property per
+template, overridden from the command line.
+
 ### D3. Frontend target becomes an argument of the local build script, not a second script
 
 `build-frontend-runtime.sh` hardcodes `-DfrontendType=runtime`. The smallest change consistent with
@@ -85,18 +92,29 @@ every mitigation is replaced by an isolation that the platform gives for free:
 
 | Concern | Co-hosted mitigation | Separate stacks |
 | --- | --- | --- |
-| Session crossing | per-engine storage state + application-level key namespacing | different origins; browser isolates |
-| Data residue crossing | serialize runs, reset between engines | different datasets; nothing to cross |
-| API wait crossing | verify origin attribution under co-hosting | one actor per origin; not representable |
+| Session crossing | per-engine storage state + application-level key namespacing | one engine served at a time; each run starts from an empty storage state |
+| Data residue crossing | serialize runs, reset between engines | runs are sequential anyway; reset before each engine's run |
+| API wait crossing | verify origin attribution under co-hosting | one actor served at a time; not representable |
 | Bundle shadowing | fail loudly on context-path collision | one engine's bundles per assembly |
 
 Per-engine Playwright storage state is **kept** — not as isolation between engines, but because each
 run should start from a known authentication state. Dataset reset is **kept** per stack, for baseline
 determinism within one engine's own run.
 
-In CI this is two independent jobs, each building one engine and testing it on the default Karaf port.
-Locally, a developer wanting both stacks simultaneously copies each assembly aside and offsets the
-three Karaf port groups plus `KARAF_DATA`.
+**Amended: one engine at a time, one URL.** The two engines are never served at the same time, and
+both serve the actor at `/{model}/{actor}` on the default Karaf port. Switching is: stop the running
+stack, rebuild with the other `frontendType`, reset the test data, start. In CI this is one job per
+engine, each on its own runner and default port. A setup with two stacks on one machine (offset ports,
+separate `KARAF_DATA`) is not supported; it would only exist to save a rebuild and would bring back the
+same-host coordination the separate-stack design removed.
+
+Because the URL is shared across the switch, browser state of the previous engine is on the same
+origin. Each run therefore starts from an empty Playwright storage state (already the case: 5.1), and
+the engines are not expected to read each other's persisted state.
+
+*Rejected:* keeping a separate runtime context path (`/{model}_runtime/{actor}`). Reason: it made the
+runtime's URL differ from every other frontend's for a collision that single-frontend selection makes
+impossible; #173 `d713e65` removed it.
 
 *Rejected:* keeping co-hosting and reintroducing storage namespacing to support it. Reason: that is
 the path that produced the unannounced forced-logout defect in the React template, and it makes an
@@ -138,8 +156,9 @@ The runtime migration piloted on RelationTest before touching the other four mod
 sequence keeps the failure surface interpretable: a broad first run would mix template-grammar gaps,
 model-specific spec debt, and infrastructure problems into one unreadable result. The pilot is only
 a gate: after it passes on both engines, the same process is mandatory for `ActionGroupTest`,
-`CRUDActionsTest`, `OperationParametersTest` and `SimpleOrderManagement`. Acceptance requires all
-five Playwright-enabled models.
+`CRUDActionsTest`, `OperationParametersTest` and `DebateTest`. Acceptance requires all five
+Playwright-enabled models (`playwrightTest: true` in `test-models.yaml`; SimpleOrderManagement has no
+Playwright tree).
 
 ### D7. Full disposable test-data reset before each stack's own run
 
@@ -167,7 +186,17 @@ selectors from nested `VisualElementIds.*._id` chains, icon-font glyph names, ra
 positional indexes, engine branches, or fallback locator lists.
 
 A legacy-locator inventory is an acceptance gate. It scans all migrated specs and helpers and must
-return zero prohibited patterns. A legacy test may be replaced rather than mechanically rewritten
+return zero prohibited patterns.
+
+**Amended: how the gate is enforced.** `verify-no-legacy-locators.sh` discovers the models from
+`models/*/application/e2e/*/playwright` and scans every `.ts` under each actor's `playwright` tree
+except `node_modules` (support modules such as `tests/extraUtils.ts` run too). The manually dispatched
+E2E workflow cannot fail a pull request, so the gate is a job in `build.yml.hbs` (`pull_request`
+trigger), on checked-in files, before generation. It enforces a list of models declared clean; a model
+joins the list once it reaches 0 hits. The shared `TableHelper.ts.hbs` is rewritten once on canonical
+ids; its five copies are `.generator-ignore`d, so they are copied from the template output rather than
+regenerated. A structural selector is allowed only directly relative to a canonical id (the `input` of
+a cell found by id, `aria-busy` of the grid found by id). A legacy test may be replaced rather than mechanically rewritten
 when one canonical spec preserves the same behavioral contract; in that case the duplicate legacy
 test is removed and the replacement is recorded. Product-level skips may remain only with their
 documented reason and canonical locator implementation.
@@ -180,13 +209,16 @@ documented reason and canonical locator implementation.
 | A per-engine assembly install fails or an actor is half-served. | One engine's bundles per assembly, so there is no shadowing case; a failed bundle install is specified to fail loudly. Readiness is confirmed against the backend API, not the actor root. |
 | ~~Cross-engine API leakage looks like a selector failure.~~ | Eliminated by topology: one actor per origin, so no other engine's traffic exists to satisfy a wait (D4). |
 | Dataset residue produces flaky failures within one engine's run. | Reset to a known baseline before each stack's own run (D7). |
-| Two stacks double runner capacity and can collide on ports locally. | CI runs one stack per job on default ports, so no arbitration is needed; the documented local flow offsets the three Karaf port groups and `KARAF_DATA`, and the risk is called out because offsetting only the HTTP port silently fails to start. |
+| Two engine runs double the total build time. | Accepted. Runs are sequential on one machine; in CI the per-engine jobs may run on separate runners. No co-running setup is offered to save time. |
+| A switch leaves the previous engine answering on the shared URL. | The switch stops the previous stack and waits for the port to be free before starting (`stop_other_models` / `wait_for_free_port` in the runner); readiness is confirmed against the backend API of the new stack. |
+| The legacy-locator gate counts lines per pattern, and overlapping patterns can count a line twice. | The figure is reported as "pattern hits", not locators. The gate only has to reach 0, where the overcount does not matter. |
 | The paired React change lands partially, so some table primitives resolve and others do not. | The dependency is stated as mandatory sequencing; the pilot's first task is a React-side DOM audit that enumerates which element classes actually emit, before any spec is run. |
 | Regeneration churns files unrelated to the coordinate change. | Idempotency check (second regeneration is a no-op) and confirmation that no `models/Sandbox` output becomes tracked, per the existing `generator-template` spec. |
 
 ## Migration Plan
 
-1. Land and locally install `judo-ui-react-template@emit-canonical-table-testids` as `1.0.0-SNAPSHOT`.
+1. Land and locally install `judo-ui-react-template@emit-canonical-table-testids` as `1.0.0-SNAPSHOT`
+   (local mode; CI overrides with published builds, D2).
 2. Pin the coordinate in the tatami root POM; regenerate; verify no stale coordinate survives.
 3. Parameterize the frontend target in the local build script; build RelationTest once per engine.
 4. Assemble and start each engine's stack; confirm its actor root and backend readiness.
@@ -200,14 +232,17 @@ documented reason and canonical locator implementation.
    Playwright-enabled models.
 10. Extend the generated CI workflow with a second, independent per-engine job; regenerate and
     validate.
-11. Document the per-stack flow, the concurrent-local-stacks port and data-directory requirements, the
+11. Document the engine switch (stop, rebuild with the other `frontendType`, reset, start, same URL), the
     full-reset warning, the full-suite migration rule and resolved differences.
 
 ## Resolved Decisions
 
 - CI runs `RelationTest` first and then all five Playwright-enabled models (D6).
 - CI uses a full disposable Karaf test-data reset and re-seed before each stack's own run (D7).
-- Each engine is deployed as its own stack; co-hosting is not used and is not producible (D4).
+- Each engine is deployed as its own stack; co-hosting is not used and is not producible (D4). The
+  engines run one at a time, on the same port and the same `/{model}/{actor}` URL (D4, amended).
+- CI resolves the templates from published builds; SNAPSHOT is local only (D2, amended).
+- The legacy-locator gate is a pull-request job in `build.yml` over the declared-clean models (D8, amended).
 - Acceptance requires migration of the complete Tatami Playwright corpus and a zero-result
   legacy-locator inventory, including locator code in skipped tests (D8).
 - Inline-edit and temp-ID differences are implementation defects to align, not permanent

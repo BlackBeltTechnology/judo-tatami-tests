@@ -3,9 +3,10 @@
 ### Requirement: Per-engine actor build and deployment
 
 A model SHALL be buildable and deployable once per rendering engine, each engine as its own stack with
-its own origin and its own backend dataset. The frontend target SHALL be selectable explicitly by the
-caller rather than being hardcoded by the local build tooling, and selecting one engine SHALL NOT
-change the context path the other engine uses in its own stack.
+its own backend dataset. The frontend target SHALL be selectable explicitly by the caller rather than
+being hardcoded by the local build tooling. Both engines SHALL serve the actor at the same URL
+(`/{model}/{actor}` on the default Karaf port), and only one engine SHALL be served at a time, so
+switching engines changes no URL.
 
 #### Scenario: Each engine is built and served as its own stack
 
@@ -14,13 +15,12 @@ change the context path the other engine uses in its own stack.
 - **THEN** each stack serves exactly one engine's actor
 - **AND** each stack exposes its own backend model API and its own dataset
 
-#### Scenario: Context paths are stable per engine
+#### Scenario: Both engines use the same URL
 
-- **GIVEN** the two engine stacks of one model
-- **WHEN** each is deployed
-- **THEN** the React actor is reachable at its established context path in its own stack
-- **AND** the runtime actor is reachable at its established `_runtime` context path in its own stack
-- **AND** neither engine's selection alters the other's path
+- **GIVEN** a model built once for the React target and once for the runtime target
+- **WHEN** each is deployed in turn
+- **THEN** the actor is reachable at `/{model}/{actor}` on the default port in both cases
+- **AND** no engine-specific context path such as `/{model}_runtime/{actor}` exists
 
 #### Scenario: Frontend target is explicit in the local build flow
 
@@ -39,11 +39,13 @@ change the context path the other engine uses in its own stack.
 - **WHEN** an actor bundle fails to install
 - **THEN** the failure is surfaced rather than leaving a silently half-served actor
 
-#### Scenario: Concurrent local stacks do not contend for resources
+#### Scenario: Switching engines
 
-- **WHEN** both engine stacks are started on one machine at the same time
-- **THEN** each stack has its own HTTP, shell and management ports and its own data directory
-- **AND** neither stack fails to start because another holds a port or a data directory
+- **GIVEN** one engine's stack is running for a model
+- **WHEN** the other engine is requested
+- **THEN** the running stack is stopped and its port is free before the other engine's stack starts
+- **AND** the test data is reset and the new stack's backend readiness is confirmed before any spec runs
+- **AND** the actor URL is the same as before the switch
 
 #### Scenario: An actor root serving static content is not treated as readiness
 
@@ -70,6 +72,13 @@ coordinate after the project-level value changes.
 - **THEN** the discrepancy is detectable without building
 - **AND** the build does not silently resolve the stale released artifact
 
+#### Scenario: CI resolves published template builds
+
+- **GIVEN** the committed template versions are `1.0.0-SNAPSHOT` for local work
+- **WHEN** the build runs in CI
+- **THEN** the three template versions are overridden with published coordinates (the matching template PR's feature build, or a `develop` build)
+- **AND** the build does not fail with `Could not find artifact …:1.0.0-SNAPSHOT`
+
 #### Scenario: Regeneration remains idempotent
 
 - **WHEN** project regeneration runs twice in succession after a coordinate change
@@ -88,7 +97,7 @@ or port.
 
 #### Scenario: Either engine can be targeted
 
-- **GIVEN** `PLAYWRIGHT_BASE_URL` points at the React actor context of its stack or the generated `_runtime` actor context of its stack
+- **GIVEN** `PLAYWRIGHT_BASE_URL` points at `/{model}/{actor}` of the stack currently serving either engine
 - **WHEN** the model's Playwright command runs
 - **THEN** all selected specs use that actor's base URL
 - **AND** API wait helpers observe requests of that same deployed actor
@@ -118,8 +127,8 @@ or port.
 The documented run flow SHALL cover both engines end to end: making the pinned contract artifacts
 resolvable, selecting the frontend target, building and deploying each engine as its own stack,
 confirming backend readiness, setting `PLAYWRIGHT_BASE_URL` per stack, and running the unified suite
-against each. It SHALL state how to run the two stacks concurrently on one machine, including the
-ports and data directory that must be distinct. The RelationTest pilot SHALL be runnable end to end on
+against each. It SHALL state how to switch from one engine to the other on the same port and URL. The
+RelationTest pilot SHALL be runnable end to end on
 both engines from the documentation alone.
 
 #### Scenario: Contract artifact publish step is documented
@@ -138,7 +147,8 @@ both engines from the documentation alone.
 
 - **WHEN** a developer follows the documented flow for RelationTest
 - **THEN** the exact base URL and run command are given for each engine
-- **AND** the per-stack build, port, data-directory and dataset-reset steps are stated
+- **AND** the per-engine build, the switch (stop, rebuild, reset, start) and the dataset-reset steps are stated
+- **AND** the base URL is the same for both engines
 - **AND** the documented divergences that make a spec engine-specific are listed
 
 #### Scenario: Failure classification is documented

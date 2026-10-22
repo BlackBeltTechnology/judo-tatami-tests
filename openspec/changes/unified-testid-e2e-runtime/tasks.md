@@ -7,6 +7,12 @@
 > figures in this file are ActionGroupTest-scoped, not repo-wide. Full breakdown, per-repo diff
 > summary and open items: [progress.md](progress.md).
 
+> **Topology superseded (2026-10-19).** The `_runtime` context path (D2, tasks 2.2/2.3) and the
+> shared-backend, shared-origin assumptions are replaced by `react-template-e2e-parity` D4 (amended):
+> one engine served at a time, both at `/{model}/{actor}` on the default port, switched by rebuilding
+> with the other `frontendType`. Tasks 6.1–6.3 (CI) and 5.5 (legacy locators) continue there as
+> 7.2a/7.2b and 6.13a–e. The runtime acceptance criteria of this change are otherwise unchanged.
+
 ## 1. Baseline and dependency gate
 
 - [x] 1.1 Create the implementation branch from `develop`; use `feature/wire-in-frontend-runtime` only as reference and record the exact ported files (`build-frontend-runtime.sh`, runtime dependency pin). (design D1)
