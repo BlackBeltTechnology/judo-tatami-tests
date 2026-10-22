@@ -114,7 +114,7 @@ async function createAstronomer(
   testIds.fieldRole(astronomerField, "button", "create"),
  ).click();
  await forms.setValue(page, astronomerForm.name.id, name);
- await forms.setValue(page, astronomerForm.born.id, born);
+ await forms.setTemporalValue(page, astronomerForm.born.id, born);
  await byTestId(page, testIds.button(astronomerFormActions.create)).click();
 
  // The link renders every modeled display part of its target, so the expected
@@ -162,7 +162,7 @@ test("creates an aggregated astronomer, edits it on its own page and restores it
  );
 
  await forms.setValue(page, astronomerView.name.id, editedName);
- await forms.setValue(page, astronomerView.born.id, "01/22/1995");
+ await forms.setTemporalValue(page, astronomerView.born.id, "01/22/1995");
  await byTestId(page, testIds.button(astronomerViewActions.update)).click();
 
  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(
@@ -175,7 +175,7 @@ test("creates an aggregated astronomer, edits it on its own page and restores it
  // Restoring the original values proves the update path is repeatable and that
  // an optional value can be cleared again.
  await forms.setValue(page, astronomerView.name.id, astronomerName);
- await forms.setValue(page, astronomerView.born.id, "");
+ await forms.setTemporalValue(page, astronomerView.born.id, "");
  await byTestId(page, testIds.button(astronomerViewActions.update)).click();
 
  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(

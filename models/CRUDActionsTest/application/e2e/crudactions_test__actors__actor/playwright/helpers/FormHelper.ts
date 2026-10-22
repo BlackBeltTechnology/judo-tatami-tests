@@ -37,4 +37,26 @@ export class FormHelper {
     await input.fill(value);
     await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
   }
+
+  /**
+   * Enters a date, datetime or time value from the keyboard through the field
+   * root. Sectioned pickers expose `::input` only as a hidden value input, so
+   * `fill()` does not work there. Select-all fixes the start section regardless
+   * of where the click lands. An empty `display` clears the field.
+   *
+   * ponytail: digit order equals section order only under the pinned `en-US`
+   * locale; add a locale-aware digit order when a non-English model gets specs.
+   */
+  async setTemporalValue(page: Page, fieldId: string, display: string): Promise<void> {
+    await byTestId(page, testIds.field(fieldId)).click();
+    await page.keyboard.press('ControlOrMeta+A');
+    const digits = display.replace(/\D/g, '');
+    if (digits) {
+      await page.keyboard.type(digits);
+    } else {
+      await page.keyboard.press('Backspace');
+    }
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
+  }
 }

@@ -52,7 +52,7 @@ async function fillShipBasics(page: Page, name: string): Promise<void> {
   await forms.setValue(page, shipFormAttrs.diameter.id, "123");
   await forms.setValue(page, shipFormAttrs.lenght.id, "123");
   await forms.setValue(page, shipFormAttrs.mass.id, "123");
-  await forms.setValue(page, shipFormAttrs.firstTrip.id, "03/15/2025 10:11:12");
+  await forms.setTemporalValue(page, shipFormAttrs.firstTrip.id, "03/15/2025 10:11:12");
 }
 
 /** Opens the modeled create form of the space ship list. */

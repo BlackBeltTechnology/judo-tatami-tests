@@ -90,7 +90,7 @@ async function createGalaxy(page: Page, name: string): Promise<void> {
   await forms.setValue(page, form.originOfName.id, "Origin...");
   await forms.getInput(page, form.nakedEye.id).check();
   await forms.setValue(page, form.magnitude.id, "2.34");
-  await forms.setValue(page, form.discovered.id, DISCOVERED);
+  await forms.setTemporalValue(page, form.discovered.id, DISCOVERED);
   await setAstronomerFromSelector(page, form.astronomer.id, SEEDED_ASTRONOMER);
 
   const created = await api.captureLastResponse(
@@ -207,7 +207,7 @@ test("updates every modeled attribute of the galaxy and keeps its relation", asy
   await forms.setValue(page, view.group_2.originOfName.id, "Origin of");
   await forms.getInput(page, view.group_2.nakedEye.id).uncheck();
   await forms.setValue(page, view.group_2.magnitude.id, "");
-  await forms.setValue(page, view.discoverer.discovered.id, updatedDiscovered);
+  await forms.setTemporalValue(page, view.discoverer.discovered.id, updatedDiscovered);
 
   const updated = await api.captureLastResponse(
     page,
@@ -341,7 +341,7 @@ test("replaces an astronomer created through the relation selector", async ({
     testIds.fieldRole(astronomerField, "selector", "create"),
   ).click();
   await forms.setValue(page, astronomerForm.name.id, second);
-  await forms.setValue(page, astronomerForm.born.id, "11/11/2024");
+  await forms.setTemporalValue(page, astronomerForm.born.id, "11/11/2024");
   await byTestId(page, testIds.button(astronomerFormActions.create)).click();
   await expect(forms.getInput(page, astronomerField)).toHaveValue(
     astronomerLabel(second),

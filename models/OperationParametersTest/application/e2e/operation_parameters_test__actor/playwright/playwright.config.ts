@@ -28,6 +28,8 @@ export default defineConfig({
     ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH
       ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } }
       : {}),
+    locale: 'en-US',
+    timezoneId: 'UTC',
     trace: 'retain-on-failure'
   },
   projects: [

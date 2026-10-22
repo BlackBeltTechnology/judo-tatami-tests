@@ -46,7 +46,7 @@ export async function createGalaxy(page: Page, name: string): Promise<void> {
  await forms.setValue(page, form.originOfName.id, "Origin...");
  await forms.getInput(page, form.nakedEye.id).check();
  await forms.setValue(page, form.magnitude.id, "2.34");
- await forms.setValue(page, form.discovered.id, "11/05/2024 12:12:12");
+ await forms.setTemporalValue(page, form.discovered.id, "11/05/2024 12:12:12");
  const created = await api.captureLastResponse(
   page,
   () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),

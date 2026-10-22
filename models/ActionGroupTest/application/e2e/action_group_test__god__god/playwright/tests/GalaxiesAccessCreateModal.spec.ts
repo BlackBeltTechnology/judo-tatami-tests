@@ -66,7 +66,7 @@ test('fills every modeled primitive on the create form and keeps them on the rec
   await forms.getInput(page, form.nakedEye.id).check();
   await forms.setValue(page, form.magnitude.id, magnitude);
   await forms.setValue(page, form.originOfName.id, 'Origin');
-  await forms.setValue(page, form.discovered.id, DISCOVERED);
+  await forms.setTemporalValue(page, form.discovered.id, DISCOVERED);
 
   // The form holds what was entered before anything is submitted.
   await expect(forms.getInput(page, form.name.id)).toHaveValue(name);

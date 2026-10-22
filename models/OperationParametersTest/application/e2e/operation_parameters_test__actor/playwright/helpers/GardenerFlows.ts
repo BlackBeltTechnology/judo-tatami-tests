@@ -230,7 +230,7 @@ export async function prepareGardener(
 		testIds.tab(GardenPlanForm.form.tabBar._id, attributes._id, 1),
 	).click();
 	await forms.setValue(page, attributes.address.id, names.garden);
-	await forms.setValue(page, attributes.lastMowingDate.id, "05/12/2024");
+	await forms.setTemporalValue(page, attributes.lastMowingDate.id, "05/12/2024");
 	await forms.selectEnum(page, attributes.type.id, "japanese");
 	await forms.selectEnum(page, attributes.desiredType.id, "japanese");
 	await forms.getInput(page, attributes.pretty.id).check();
