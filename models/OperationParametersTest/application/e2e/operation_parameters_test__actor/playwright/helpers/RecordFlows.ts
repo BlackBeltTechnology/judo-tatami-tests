@@ -29,24 +29,26 @@ async function openRowActions(page: Page, rowId: string): Promise<void> {
  * trailing action column is not merely off-screen but absent from the DOM —
  * asking for a row action there finds nothing and looks exactly like a table
  * that has no actions at all. Scrolling right materializes them.
+ *
+ * The scroller is found from the row upwards: the nearest horizontally
+ * overflowing ancestor of the row is the one that holds its columns, while
+ * searching down from the table root can hit a toolbar first.
  */
 async function revealRowActions(
  page: Page,
- tableId: string,
  rowId: string,
  maxScrolls = 20,
 ): Promise<void> {
  const actions = page.locator(`[data-testid^="${rowId}::action::"]`);
  if (await actions.count()) return;
 
- const grid = tables.getTable(page, tableId).getByRole("grid");
+ const row = byTestId(page, rowId);
  for (let attempt = 0; attempt < maxScrolls; attempt += 1) {
-  const moved = await grid.evaluate((root) => {
-   const scrollable = [root, ...root.querySelectorAll("*")].find(
-    (element): element is HTMLElement =>
-     element instanceof HTMLElement &&
-     element.scrollWidth > element.clientWidth,
-   );
+  const moved = await row.evaluate((element) => {
+   let scrollable = element.parentElement;
+   while (scrollable && scrollable.scrollWidth <= scrollable.clientWidth) {
+    scrollable = scrollable.parentElement;
+   }
    if (!scrollable) return false;
    const before = scrollable.scrollLeft;
    scrollable.scrollLeft += 250;
@@ -80,7 +82,7 @@ export async function openRow(
  value: string,
 ): Promise<void> {
  const rowId = await resolveRow(page, tableId, column, value);
- await revealRowActions(page, tableId, rowId);
+ await revealRowActions(page, rowId);
  await openRowActions(page, rowId);
  await byTestId(page, `${rowId}::action::view`).click();
 }
@@ -106,7 +108,7 @@ export async function invokeRowOperation(
  // row is resolved only once the table has finished loading.
  await expect(byTestId(page, `${testIds.table(tableId)}::loading`)).toHaveCount(0);
  const rowId = await resolveRow(page, tableId, column, value);
- await revealRowActions(page, tableId, rowId);
+ await revealRowActions(page, rowId);
  await openRowActions(page, rowId);
  const button = byTestId(page, `${rowId}::action::${action}`);
  await expect(

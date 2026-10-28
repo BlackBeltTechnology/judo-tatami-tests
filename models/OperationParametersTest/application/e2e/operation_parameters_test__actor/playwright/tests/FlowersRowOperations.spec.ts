@@ -1,9 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { FormHelper } from '../helpers/FormHelper';
 import { TableHelper } from '../helpers/TableHelper';
 import { testIds } from '../helpers/TestIdHelper';
+import { invokeRowOperation } from '../helpers/RecordFlows';
 import {
   FlowerInfoTable,
   FlowerInputFlowerInput_Form,
@@ -20,26 +21,6 @@ const relations = GardenInfoView.view.rELATIONS;
 const FLOWERS = relations.flowers._id;
 const RED_FLOWERS = relations.redFlowers._id;
 const SELECTOR = FlowerInfoTable.table.table._id;
-
-// Row operations are addressed by the action type the model assigns them, which
-// is what the runtime stamps on the opened overflow menu.
-const CHANGE_COLOR = 'openoperationinputform';
-const CHANGE_TYPE = 'openoperationinputselector';
-
-/** Opens a row's overflow menu and triggers one of its modeled operations. */
-async function openRowOperation(
-  page: Page,
-  rowId: string,
-  actionType: string,
-  responsePattern: RegExp
-): Promise<void> {
-  await page.getByTestId(`${rowId}::action::overflow`).click();
-  await api.triggerAndWaitWithRegex(
-    page,
-    page.getByTestId(`${rowId}::action::${actionType}`),
-    responsePattern
-  );
-}
 
 test.describe('An operation used twice as a row operation on a view, in tables representing two different relations.', () => {
   test('runs the same row operation from both the redFlowers and the flowers relation table', async ({
@@ -80,8 +61,9 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     const redRow = await tables.resolveRenderedRowId(page, RED_FLOWERS, 'colour', tulip.colour);
     await expect(page.getByTestId(`${redRow}::cell::type`)).toContainText(tulip.type);
 
-    // First use: Change Color, invoked from the redFlowers relation table.
-    await openRowOperation(page, redRow, CHANGE_COLOR, /.*template$/);
+    // First use: Change Color, invoked from the redFlowers relation table. Row
+    // operations are addressed by their modeled operation name.
+    await invokeRowOperation(page, RED_FLOWERS, 'colour', tulip.colour, 'changeColor', /.*template$/);
     await forms.setValue(page, FlowerInputFlowerInput_Form.flowerInput_Form.colour.id, 'green');
     await api.triggerAndWaitWithRegex(
       page,
@@ -102,13 +84,23 @@ test.describe('An operation used twice as a row operation on a view, in tables r
 
     // Second use: the same operation family invoked from the flowers relation
     // table, this time through its selector variant.
-    await openRowOperation(page, greenRow, CHANGE_TYPE, /.*range$/);
+    await invokeRowOperation(page, FLOWERS, 'colour', 'green', 'changeType', /.*range$/);
+    // The selector lists the whole Flower corpus a page at a time, so it is
+    // narrowed to the candidate before the row is looked up.
+    await tables.applyFilter(
+      page,
+      api,
+      SELECTOR,
+      page.getByTestId(testIds.button(FlowerInfoTable.table.table.toolbarActions.filter)),
+      orchid.colour,
+      { column: 'colour' }
+    );
     const candidate = await tables.resolveRenderedRowId(page, SELECTOR, 'colour', orchid.colour);
     // The selector grid is virtualized, so the candidate row is brought into
     // view before its selection control is actionable.
     const selectionCell = page.getByTestId(`${candidate}::cell::__check__`);
     await selectionCell.scrollIntoViewIfNeeded();
-    await selectionCell.getByRole('checkbox').check();
+    await selectionCell.locator('input[type="checkbox"]').check();
     await api.triggerAndWaitWithRegex(
       page,
       page.getByTestId(
