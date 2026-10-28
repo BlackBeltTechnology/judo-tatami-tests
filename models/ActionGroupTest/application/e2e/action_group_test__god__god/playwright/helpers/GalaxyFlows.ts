@@ -105,9 +105,9 @@ export async function selectRenderedRows(
  const checkboxes = page.locator(
   `[data-testid^="${testIds.table(tableId)}::row::"][data-testid$="::cell::__check__"] input[type="checkbox"]`,
  );
- const count = await checkboxes.count();
- expect(count, "rows are available to select").toBeGreaterThan(0);
- for (let index = 0; index < count; index += 1) {
-  await checkboxes.nth(index).check();
+ const boxes = await checkboxes.all();
+ expect(boxes.length, "rows are available to select").toBeGreaterThan(0);
+ for (const box of boxes) {
+  await box.check();
  }
 }

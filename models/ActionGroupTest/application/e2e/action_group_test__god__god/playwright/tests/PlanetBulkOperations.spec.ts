@@ -20,7 +20,7 @@ import {
  * sets it, both applied to a multi-row selection in one call.
  *
  * Migrated from the legacy `StarBULKOperations` spec, which selected rows via
- * `getByRole('row', { name: 'Select row <name>' })`, invoked the operations
+ * their accessible row name (`Select row <name>`), invoked the operations
  * through glyph labels (`'󰅂 startWar'`) and asserted the booleans by walking
  * `data-field` attributes. Rows, cells and both operation buttons are addressed
  * through their generated ids here.

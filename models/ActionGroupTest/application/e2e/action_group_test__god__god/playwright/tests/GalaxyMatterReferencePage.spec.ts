@@ -10,12 +10,13 @@ import { byTestId, testIds } from "../helpers/TestIdHelper";
 import {
  ViewGalaxyView,
  ViewMatterTable,
+ ViewStarForm,
 } from "../helpers/visualElementIds/VisualElementIds";
 
 /**
  * Migrated from `GodGalaxiesAccessViewPage`, which reached these affordances
  * through icon glyphs (`󰗣 Matter`, `󰁍 Back`) and MUI label lookups
- * (`getByLabel("Name *")`), and asserted the returned record positionally.
+ * (the `Name *` label), and asserted the returned record positionally.
  *
  * The case under test is the tabular-reference *page*: the Matter relation is
  * modeled as a button that navigates to the target's own table page, so leaving
@@ -87,17 +88,12 @@ test("reopens the galaxy from its access list after the reference page", async (
 
 /**
  * The legacy case "Removing required primitive value in edit mode not cause
- * validation error in nested validation" asserts `Missing required attribute.`
- * three times. That prose is the React template's i18n rendering of the
- * backend's validation faults; the runtime drops those faults entirely (gap
- * 5.3c.1 — no field-level validation display, no notification), so the case
- * cannot be expressed on this frontend yet.
- *
- * Kept skipped, written against the intended behaviour, so it runs unchanged
- * once validation display lands. Until then the legacy
- * `GodGalaxiesAccessViewPage` spec keeps this covered on React.
+ * validation error in nested validation": the nested star create form reports
+ * its own missing name, accepts the star once named, and the galaxy's update
+ * then reports both cleared required attributes on their fields (E1, gap
+ * 5.3c.1: field-level display of `validation-failed` faults on both engines).
  */
-test.skip("reports a cleared required attribute without failing nested validation", async ({
+test("reports a cleared required attribute without failing nested validation", async ({
  page,
 }) => {
  const galaxyName = `mval${Date.now().toString(36)}`;
@@ -108,7 +104,20 @@ test.skip("reports a cleared required attribute without failing nested validatio
  await forms.setValue(page, about.constellation.id, "");
 
  const starsTable = view.group.group.stars;
+ const starName = ViewStarForm.form.name.id;
+ const submitStar = byTestId(page, testIds.button(ViewStarForm.actions.create));
+
+ // A nested star submitted without its required name is rejected inside its
+ // own create form; the galaxy's cleared attributes do not block it.
  await byTestId(page, testIds.button(starsTable.toolbarActions.create)).click();
+ await submitStar.click();
+ await expect(byTestId(page, testIds.field(starName))).toContainText(
+  "Missing required attribute.",
+ );
+ await forms.setValue(page, starName, "A");
+ await submitStar.click();
+ await expect(byTestId(page, testIds.field(starName))).toHaveCount(0);
+
  await byTestId(page, testIds.button(ViewGalaxyView.actions.update)).click();
 
  await expect(byTestId(page, testIds.field(about.group.name.id))).toContainText(

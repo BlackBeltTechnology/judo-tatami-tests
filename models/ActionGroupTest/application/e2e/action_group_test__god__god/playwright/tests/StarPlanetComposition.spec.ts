@@ -21,7 +21,7 @@ import {
  *
  * Migrated from the legacy `ActionGroupMainFunctionality` spec, which reached
  * the tables through `[data-table-name="stars"]` and confirmed the result with
- * positional `getByRole('gridcell').nth(1)` lookups. Both tables, both create
+ * positional grid-cell role lookups. Both tables, both create
  * forms and both rows are addressed through their generated ids here.
  */
 

@@ -434,18 +434,21 @@ async function setFirstOfferedAstronomer(page: Page): Promise<string> {
   // The target the owner still links server-side is offered but not selectable,
   // and it can sort anywhere in the range, so the first *selectable* row is
   // taken rather than the first row.
-  const selectable = page
-    .locator(
-      `[data-testid^="${testIds.table(astronomerField)}::row::"][data-testid$="::cell::__check__"] input[type="checkbox"]:not([disabled])`,
-    )
-    .first();
-  await selectable.waitFor({ state: "visible" });
+  const selectableBoxes = page.locator(
+    `[data-testid^="${testIds.table(astronomerField)}::row::"][data-testid$="::cell::__check__"] input[type="checkbox"]:not([disabled])`,
+  );
+  await expect(selectableBoxes).not.toHaveCount(0);
 
-  const rowId = await selectable.evaluate((input) =>
-    input
-      .closest("[data-testid]")!
-      .getAttribute("data-testid")!
-      .replace("::cell::__check__", ""),
+  const [rowId] = await selectableBoxes.evaluateAll((inputs) =>
+    inputs.map((input) =>
+      input
+        .closest("[data-testid]")!
+        .getAttribute("data-testid")!
+        .replace("::cell::__check__", ""),
+    ),
+  );
+  const selectable = byTestId(page, `${rowId}::cell::__check__`).locator(
+    'input[type="checkbox"]',
   );
   const name = (
     await byTestId(page, `${rowId}::cell::name`).innerText()
