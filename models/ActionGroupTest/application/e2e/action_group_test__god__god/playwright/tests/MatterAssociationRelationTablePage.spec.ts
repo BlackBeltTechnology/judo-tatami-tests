@@ -82,19 +82,22 @@ async function prepareMatters(page: Page, matters: Matter[]): Promise<void> {
   await expectMatters(page, matters);
 }
 
-/** The rendered `type mass` pairs of the matter table inside `root`, in row order. */
+/**
+ * The rendered `type mass` pairs of the matter table inside `root`, in row
+ * order. Read in one browser-side pass: a per-row round trip races the table
+ * re-rendering after a refresh.
+ */
 async function renderedMatters(root: Page | Locator): Promise<string[]> {
-  const rows = root.locator(
-    `[data-testid^="${tableTestId}::row::"]:not([data-testid*="::cell::"]):not([data-testid*="::action::"])`,
-  );
-  const result: string[] = [];
-  for (const row of await rows.all()) {
-    const id = await row.getAttribute("data-testid");
-    const type = await root.getByTestId(`${id}::cell::type`).innerText();
-    const mass = await root.getByTestId(`${id}::cell::mass`).innerText();
-    result.push(`${type.trim()} ${mass.trim()}`);
-  }
-  return result;
+  return root
+    .locator(`[data-testid^="${tableTestId}::row::"][data-testid$="::cell::type"]`)
+    .evaluateAll((types) =>
+      types.map((type) => {
+        const mass = type
+          .closest("[role=row], tr")
+          ?.querySelector(`[data-testid$="::cell::mass"]`);
+        return `${type.textContent?.trim()} ${mass?.textContent?.trim()}`;
+      }),
+    );
 }
 
 /** Expects exactly these matters, in any order. */
@@ -342,12 +345,38 @@ test("offers and narrows the matter type on the form and the view", async ({ pag
   await expect(enumOptions(page, matterView.type.id)).toHaveText(MATTER_TYPES);
 });
 
-/**
- * Legacy "Paging and count rows on matters": page sizes 5/10/25/50, next-page
- * navigation, the range label ("1–5 / 26") and a disabled next control on the
- * last page. Neither engine renders a canonical id for the pagination control
- * (`table::<id>::pagination` is declared by `@judo/test-ids` but emitted by
- * neither, and its size/next/range parts have no ids), so the case cannot be
- * written without MUI labels. Kept visible until the contract covers it.
- */
-test.fixme("pages through the matters of a galaxy", async () => {});
+test("pages through the matters of a galaxy", async ({ page }) => {
+  test.setTimeout(600_000);
+  const base = uniqueMass();
+  const total = 26;
+  await prepareGalaxy(page, `MatterPaging-${Date.now().toString(36)}`);
+  await openMatterTable(page);
+  for (let i = 0; i < total; i++) {
+    await createMatter(page, { type: "dark", mass: base + i });
+  }
+
+  const pagination = `${tableTestId}::pagination`;
+  const next = byTestId(page, `${pagination}::next`);
+  const previous = byTestId(page, `${pagination}::previous`);
+  const rows = tables.getRows(page, matterTable._id);
+
+  for (const size of [5, 10, 25, 50]) {
+    await byTestId(page, `${pagination}::page-size`).click();
+    await byTestId(page, `${pagination}::page-size::option::${size}`).click();
+    await expect(rows).toHaveCount(Math.min(size, total));
+    await expect(previous).toBeDisabled();
+
+    // Walk to the last page; it holds the remainder and offers no next page.
+    const pages = Math.ceil(total / size);
+    for (let current = 2; current <= pages; current++) {
+      await next.click();
+      await expect(rows).toHaveCount(Math.min(size, total - (current - 1) * size));
+    }
+    await expect(next).toBeDisabled();
+    if (pages > 1) {
+      await expect(previous).toBeEnabled();
+      await previous.click();
+      await expect(rows).toHaveCount(size);
+    }
+  }
+});
