@@ -1,212 +1,177 @@
-import { test, expect, type Page } from '@playwright/test';
-import { faker } from '@faker-js/faker';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX, assertRows, formatNumber, navigateToAccess, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, submitOnAccesListCreate } from '../helpers/utils';
+import { expect, test, type Page } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import {
+ addSigns,
+ creatureForm,
+ exactRowId,
+ openCreateCreature,
+ planetCreatures,
+ signCells,
+ submitCreatureForm,
+} from "../helpers/CreatureFlows";
+import { FormHelper } from "../helpers/FormHelper";
+import { clickRow, preparePlanets, selectRenderedRows } from "../helpers/GalaxyFlows";
+import { confirmDialog } from "../helpers/RecordFlows";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+ NavigationItems,
+ ViewCreatureTable,
+ ViewCreatureTemplateForm,
+ ViewCreatureView,
+} from "../helpers/visualElementIds/VisualElementIds";
 
-test.describe('Operation Create Input Modal (Transient Input)', async () => {
-  const tableHelper : TableHelper = new TableHelper();
-  const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * Covers the `createCreature` operation's input form (a transient
+ * CreatureTemplate): backend defaults, required-attribute validation, the
+ * transient Signs table (row remove, add selector, bulk remove) and the
+ * created creature showing up afterwards.
+ *
+ * Migrated from the legacy spec, which reached the form through labels and
+ * icon glyphs and the signs through `Select row <text>` row names. Fields,
+ * rows and every control are addressed through their generated ids here.
+ */
 
-  const prepareTest = async (page: Page, galaxyName: string, starName: string, planetName: string): Promise<void> => {
-    await apiHelper.gotoWithWait(page);
-    await navigateToAccess(page, '󰵲 Galaxies');
-    await createOnAccesList(page);
-    await fillPrimitiveField(page, "Name *", galaxyName);
-    await fillPrimitiveCheckBox(page, "Real", true);
-    await fillPrimitiveField(page, "Constellation *", 'Aries');
-    await fillPrimitiveField(page, "OriginOfName", 'Origin...');
-    await fillPrimitiveCheckBox(page, "Naked Eye", true);
-    await fillPrimitiveField(page, "Magnitude", '2.34', true);
-    await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
-    await submitOnAccesListCreate(page);
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-    await navigateToAccess(page, '󰵲 Galaxies');
+const signs = creatureForm.signs;
+const creatureView = ViewCreatureView.view;
+const creatureList = ViewCreatureTable.table.table;
 
-    await openAddAndApplyFilters(page, apiHelper, [
-         { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-    ]);
+/** Opens the seeded Earth planet through its navigation item. */
+async function openEarth(page: Page): Promise<void> {
+ await page.setViewportSize({ width: 1920, height: 1080 });
+ await api.gotoWithWait(page);
+ await byTestId(page, testIds.navigation(NavigationItems.earth.id)).click();
+ await expect(byTestId(page, testIds.table(planetCreatures._id))).toHaveCount(1);
+}
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+/** Opens the `createCreature` form on Earth, whose template the backend fills. */
+async function openEarthCreateCreature(page: Page): Promise<void> {
+ await openEarth(page);
+ await byTestId(
+  page,
+  testIds.button(planetCreatures.toolbarActions.createCreature),
+ ).click();
+ await expect(forms.getInput(page, creatureForm.name.id)).toHaveCount(1);
+}
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+/** Removes one sign through its row's remove action. */
+async function removeSignRow(page: Page, sign: string): Promise<void> {
+ const rowId = await exactRowId(page, signs._id, "sign", sign);
+ const remove = byTestId(page, `${rowId}::action::remove`);
+ if ((await remove.count()) === 0) {
+  await byTestId(page, `${rowId}::action::overflow`).click();
+ }
+ await remove.click();
+}
 
+/** Selects one sign row of the form's Signs table. */
+async function selectSign(page: Page, sign: string): Promise<void> {
+ const rowId = await exactRowId(page, signs._id, "sign", sign);
+ await byTestId(page, `${rowId}::cell::__check__`).locator("input").check();
+}
 
-    await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await assertRows(tableHelper, page, [
-         [{ cellName: 'name', textOperation: 'Contain', value: starName }],
-    ]);
+const bulkRemove = (page: Page) =>
+ byTestId(page, testIds.button(signs.toolbarActions.bulkRemove));
 
-    await page.getByText(starName).click();
+test.describe("Create input modal of the createCreature operation (transient input)", () => {
+ test("fills in the default values coming from the backend", async ({ page }) => {
+  await openEarthCreateCreature(page);
 
-    await page.getByRole('button', { name: '󱪝 Create' }).click();
-    await page.getByRole('textbox').fill(planetName);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-    
-    await page.waitForTimeout(200);
-    await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
-    await assertRows(tableHelper, page, [
-         [{ cellName: 'name', textOperation: 'Contain', value: planetName }],
-    ]);
-    
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+  await expect(forms.getInput(page, creatureForm.id.id)).not.toHaveValue("");
+  await expect(forms.getInput(page, creatureForm.name.id)).toHaveValue("Creature");
+ });
 
-    await page.getByRole('gridcell', { name: starName }).click();
+ test("reports a missing required attribute", async ({ page }) => {
+  await openEarthCreateCreature(page);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: planetName }), /.*get$/);
-    await page.waitForTimeout(200);
+  await forms.setValue(page, creatureForm.id.id, "");
+  await byTestId(
+   page,
+   testIds.button(ViewCreatureTemplateForm.actions.operationFormCallButton),
+  ).click();
+  await expect(byTestId(page, testIds.field(creatureForm.id.id))).toContainText(
+   "Missing required attribute.",
+  );
+ });
 
-  };
+ test("adds and removes signs on the transient input (row, add selector, bulk)", async ({
+  page,
+ }) => {
+  test.slow();
+  const name = `CreateInput-${Date.now()}`;
+  const creature = `${name}-creature`;
+  const id = 1000 + (Date.now() % 900_000);
+  await preparePlanets(page, name, [`${name}-planet`]);
 
-  test('Default values coming from backend are filled in', async ({ page }) => {
-    await apiHelper.gotoWithWait(page);
+  await openCreateCreature(page);
+  await forms.setValue(page, creatureForm.id.id, String(id));
+  await forms.setValue(page, creatureForm.name.id, creature);
 
-    await page.getByRole('button', { name: '󰇧 Planet' }).click();
+  await addSigns(page, ["burning bush"]);
+  await expect(signCells(page)).toHaveText(["burning bush"]);
+  await removeSignRow(page, "burning bush");
+  await expect(signCells(page)).toHaveCount(0);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
+  await addSigns(page, ["burning bush", "burning bush 2"]);
+  // The transient table's row order is not modeled, so only the set is asserted.
+  await expect
+   .poll(async () => (await signCells(page).allInnerTexts()).sort())
+   .toEqual(["burning bush", "burning bush 2"]);
 
-    await expect(page.getByLabel('Id *')).not.toBeEmpty();
-    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Creature');
-  });
+  await selectSign(page, "burning bush 2");
+  await bulkRemove(page).click();
+  await expect(signCells(page)).toHaveText(["burning bush"]);
 
-  test('Missing required attributes trigger validation errors', async ({ page }) => {
-    await apiHelper.gotoWithWait(page);
+  await selectRenderedRows(page, signs._id);
+  await bulkRemove(page).click();
+  await expect(signCells(page)).toHaveCount(0);
 
-    await page.getByRole('button', { name: '󰇧 Planet' }).click();
+  await addSigns(page, ["burning bush"]);
+  await expect(signCells(page)).toHaveText(["burning bush"]);
+  await submitCreatureForm(page);
 
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill('');
-    await page.getByRole('button', { name: '󰅂 Submit' }).click();
+  await clickRow(page, planetCreatures._id, "name", creature);
+  await expect(forms.getInput(page, creatureView.name.id)).toHaveValue(creature);
+  await expect(forms.getInput(page, creatureView.id.id)).toHaveValue(
+   id.toLocaleString("en-US"),
+  );
+  await expect(forms.getInput(page, creatureView.rewarded.id)).toHaveValue("0");
+  await expect(forms.getInput(page, creatureView.punished.id)).toHaveValue("0");
+ });
 
-    await expect(page.getByLabel('Create a Creature')).toContainText('Missing required attribute.');
-  });
+ test("lists the created creature and deletes it", async ({ page }) => {
+  test.slow();
+  const name = `CreateListed-${Date.now()}`;
+  const creature = `${name}-creature`;
+  await preparePlanets(page, name, [`${name}-planet`]);
 
-  test('Sings table add, remove, bulk operations (add, remove) (Transient add, remove)', async ({ page }) => {
+  await openCreateCreature(page);
+  await forms.setValue(page, creatureForm.name.id, creature);
+  await submitCreatureForm(page);
+  await expect(tables.getRows(page, planetCreatures._id)).toHaveCount(1);
+  await tables.resolveRenderedRowId(page, planetCreatures._id, "name", creature);
 
-    const galaxyName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int({min: 1000, max: 1000000})
-
-    await prepareTest(page, galaxyName, starName, planetName)
-
-    await page.getByRole('button', { name: '󰖕 Create Life' }).click();
-
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill(id.toString());
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
-
-    await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Sign', startOption: 'Like', option: 'Like', value: 'burning bush', type: 'text' },
-    ]);
-    
-    await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('button', { name: '󱫄 Add' }).click();
-    await page.waitForTimeout(200);
-
-    await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
-
-    await page.getByRole('button', { name: '󰌸 Remove' }).click();
-
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
-
-    await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('button', { name: '󱫄 Add' }).click();
-    await page.waitForTimeout(200);
-
-    await expect(tableHelper.getRows(page)).toHaveCount(2);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).toContainText('burning bush 2');
-
-    await page.getByRole('row', { name: 'Select row burning bush 2 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
-
-    await page.waitForTimeout(200);
-    await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
-
-    await page.getByRole('checkbox', { name: 'Select all rows' }).check();
-    await page.getByRole('button', { name: '󰌸 Remove selected' }).click();
-
-    await expect(tableHelper.getRows(page)).toHaveCount(0);
-    await expect(page.getByRole('grid')).not.toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
-
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱫄 Add' }), /.*range$/);
-    await page.getByRole('row', { name: 'Select row burning bush 󰅙' }).getByLabel('Select row').check();
-    await page.getByRole('button', { name: '󱫄 Add' }).click();
-    await page.waitForTimeout(200);
-
-    await expect(tableHelper.getRows(page)).toHaveCount(1);
-    await expect(page.getByRole('grid')).toContainText('burning bush');
-    await expect(page.getByRole('grid')).not.toContainText('burning bush 2');
-
-    apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-
-    await page.getByRole('gridcell', { name: creatureName }).click();
-
-    await expect(page.getByLabel('Name').first()).toHaveValue(creatureName);
-    await expect(page.getByLabel('ID *')).toHaveValue(formatNumber(id));
-    await expect(page.getByLabel('Rewarded')).toHaveValue('0');
-    await expect(page.getByLabel('Punished')).toHaveValue('0');
-
-  });
-
-  test('After the create operation, the created item appeared', async ({ page }) => {
-    const galaxyName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const creatureName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const starName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const planetName= TEST_DATA_PREFIX + faker.string.alpha(10);
-    const id = faker.number.int({min: 1000, max: 1000000})
-
-    await prepareTest(page, galaxyName, starName, planetName);
-
-    await page.getByRole('button', { name: '󰖕 Create Life' }).click();
-
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-    await page.getByLabel('Id *').click();
-    await page.getByLabel('Id *').fill(id.toString());
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-    await page.getByRole('textbox', { name: 'Name' }).click();
-    await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*~get$/);
-
-    //Clear elements
-    await navigateToAccess(page, '󰵲 Galaxies');
-
-    await openClearAndApplyFilters(page, apiHelper, 1);
-    await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: galaxyName, type: 'text' },
-    ]);
-
-    await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
-    await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-    await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-
-    await page.getByRole('button', { name: '󱗃 Creatures' }).click();
-
-    await openAddAndApplyFilters(page, apiHelper, [
-      { attributeName: 'Name', startOption: 'Like', option: 'Matches', value: creatureName, type: 'text' },
-    ])
-
-    await page.getByRole("row", { name : creatureName}).getByRole('gridcell').first().click();
-    await page.getByRole('button', { name: '󰗨 Delete selected' }).first().click();
-    await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
-  });
+  // The creature is also listed on the Creatures access, where it is deleted.
+  await byTestId(page, testIds.navigation(NavigationItems.creatures.id)).click();
+  await tables.applyFilter(
+   page,
+   api,
+   creatureList._id,
+   byTestId(page, testIds.button(creatureList.toolbarActions.filter)),
+   creature,
+   { column: "name" },
+  );
+  await expect(tables.getRows(page, creatureList._id)).toHaveCount(1);
+  await selectRenderedRows(page, creatureList._id);
+  await byTestId(page, testIds.button(creatureList.toolbarActions.bulkDelete)).click();
+  await confirmDialog(page);
+  await expect(async () => {
+   await byTestId(page, testIds.button(creatureList.toolbarActions.refresh)).click();
+   await tables.expectEmpty(page, creatureList._id);
+  }).toPass({ timeout: 20_000 });
+ });
 });
