@@ -1,137 +1,204 @@
-import { test, expect, type Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { faker, pl } from '@faker-js/faker';
-import { assertRows, formatNumber, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import { FormHelper } from "../helpers/FormHelper";
+import { clickRow, openRow } from "../helpers/GalaxyFlows";
+import { closeDialog, expectNamedRow, saveOwner } from "../helpers/RecordFlows";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+  EntitiesOnFrontendSpaceProbeSpaceProbe_Form,
+  EntitiesOnFrontendSpaceProbeSpaceProbe_Table,
+  EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit,
+  NavigationItems,
+  StarForm,
+  StarTable,
+  StarView,
+} from "../helpers/visualElementIds/VisualElementIds";
 
-test.describe('Test the space probe entity on Frontend', () => {
-    const tableHelper : TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * Covers the SpaceProbe entity, which is only edited in the frontend: its
+ * attributes, its `observedStarsComposition` composition (staged on create,
+ * edited through the star's own page, deleted from the row) and its
+ * `observedStars` association page (create, remove, add through the selector,
+ * clear, delete).
+ *
+ * Migrated from the legacy spec, which drove every control through icon glyphs
+ * ('󱪝 Create', '󰍝'), labels and grid cells by text. Every affordance here is
+ * addressed through its generated id.
+ */
 
-    const prepareTest = async (page: Page, probeName: string, starName: string): Promise<void> => {
-          await apiHelper.gotoWithWait(page);
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-          await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
+const listTable = EntitiesOnFrontendSpaceProbeSpaceProbe_Table.spaceProbe_Table.spaceProbe_Table;
+const createForm = EntitiesOnFrontendSpaceProbeSpaceProbe_Form.spaceProbe_Form;
+const probeView = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit.spaceProbe_View_Edit;
+const probeActions = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit.actions;
+const composition = probeView.relations.observedStarsComposition;
+const starTable = StarTable.table.table;
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(probeName);
-          await page.getByRole('textbox', { name: 'Mass' }).click();
-          await page.getByRole('textbox', { name: 'Mass' }).fill('123');
-          await page.getByPlaceholder('MM/DD/YYYY').click();
-          await page.getByPlaceholder('MM/DD/YYYY').fill('11/11/1998');
+const CONFIRM = testIds.dialogConfirm("confirmation");
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starName);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-          await page.waitForTimeout(300); 
+/**
+ * While the add selector is open the Star table is rendered twice: the
+ * observed-stars page and the selector both carry `table::<Star table>` and the
+ * same toolbar ids, on both engines. The modal marks the page behind it
+ * `aria-hidden`, so the selector's control is the one outside that subtree.
+ */
+function inOpenDialog(page: Page, testId: string): Locator {
+  return page.locator(`[data-testid="${testId}"]:not([aria-hidden="true"] *)`);
+}
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+/** Runs a row action, resolving the row id inside the retry (see `openRow`). */
+async function rowAction(
+  page: Page,
+  tableId: string,
+  value: string,
+  action: string,
+): Promise<void> {
+  await expect(async () => {
+    const rowId = await tables.resolveRenderedRowId(page, tableId, "name", value);
+    const direct = byTestId(page, `${rowId}::action::${action}`);
+    if ((await direct.count()) === 0) {
+      await byTestId(page, `${rowId}::action::overflow`).click({ timeout: 2_000 });
+    }
+    await direct.click({ timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
+}
 
-          await page.getByRole('button', { name: '󰴰 Space Probes' }).click();
+async function confirm(page: Page): Promise<void> {
+  await byTestId(page, CONFIRM).click();
+  await expect(byTestId(page, CONFIRM)).toHaveCount(0);
+}
 
-          await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: probeName, type: 'text' },
-          ]);
+/** Adds the named star to the observed stars through the filtered add selector. */
+async function addObservedStar(page: Page, name: string): Promise<void> {
+  await byTestId(page, testIds.button(starTable.toolbarActions.add)).click();
+  const add = byTestId(page, testIds.button(StarTable.actions.add));
+  await expect(add).toBeVisible();
+  await tables.applyFilter(
+    page,
+    api,
+    starTable._id,
+    inOpenDialog(page, testIds.button(starTable.toolbarActions.filter)),
+    name,
+    { column: "name" },
+  );
+  const rowId = await tables.resolveRenderedRowId(page, starTable._id, "name", name);
+  await byTestId(page, `${rowId}::cell::__check__`)
+    .locator('input[type="checkbox"]')
+    .check();
+  await add.click();
+  await expect(add).toHaveCount(0);
+}
 
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await expect(page.getByRole('grid')).toContainText(probeName);
+/** Creates a probe holding one staged star and opens its view page. */
+async function prepareProbe(page: Page, probe: string, star: string): Promise<void> {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await api.gotoWithWait(page);
+  await byTestId(page, testIds.navigation(NavigationItems.spaceProbes.id)).click();
 
-          await page.getByText(probeName).click();
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, createForm.attributes.name.id, probe);
+  await forms.setValue(page, createForm.attributes.mass.id, "123");
+  await forms.setTemporalValue(page, createForm.attributes.lastMissionDate.id, "11/11/1998");
 
-   };
+  await byTestId(
+    page,
+    testIds.button(createForm.relations.observedStarsComposition.toolbarActions.create),
+  ).click();
+  await forms.setValue(page, StarForm.form.name.id, star);
+  await byTestId(page, testIds.button(StarForm.actions.create)).click();
+  await expectNamedRow(page, createForm.relations.observedStarsComposition._id, star);
 
-   test('Space Probe Access Table {C, U, D}', async ({ page }) => {
-          const probeName = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
-          const probeNameUpdated = probeName + '_updated';
-          const starNameUpdated = starName + '_updated';
-          const starName01 = TEST_DATA_PREFIX + faker.string.alpha(10);
+  const created = await api.captureLastResponse(
+    page,
+    () =>
+      byTestId(
+        page,
+        testIds.button(EntitiesOnFrontendSpaceProbeSpaceProbe_Form.actions.create),
+      ).click(),
+    /~create$/,
+  );
+  expect(created.status()).toBe(200);
 
-          await prepareTest(page, probeName, starName);
+  await tables.applyFilter(
+    page,
+    api,
+    listTable._id,
+    byTestId(page, testIds.button(listTable.toolbarActions.filter)),
+    probe,
+    { column: "name" },
+  );
+  await expect(tables.getRows(page, listTable._id)).toHaveCount(1);
+  await openRow(page, listTable._id, "name", probe);
+}
 
-          await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeName);
-          await expect(page.getByLabel('Mass')).toHaveValue('123');
-          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/1998');
+test("edits a space probe, its star composition and its observed stars", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const probe = `Probe-${Date.now()}`;
+  const star = `${probe}-star`;
+  const observed = `${probe}-observed`;
 
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await expect(page.getByRole('grid')).toContainText(starName);
+  await prepareProbe(page, probe, star);
 
-          await page.getByRole('textbox', { name: 'Name' }).click();
-          await page.getByRole('textbox', { name: 'Name' }).fill(probeNameUpdated);
-          await page.getByLabel('Mass').click();
-          await page.getByLabel('Mass').fill('1235');
-          await page.getByPlaceholder('MM/DD/YYYY').fill('11/11/1999');
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
+  const attrs = probeView.attributes;
+  await expect(forms.getInput(page, attrs.name.id)).toHaveValue(probe);
+  await expect(forms.getInput(page, attrs.mass.id)).toHaveValue("123");
+  await expect(forms.getInput(page, attrs.lastMissionDate.id)).toHaveValue("11/11/1998");
+  await expect(tables.getRows(page, composition._id)).toHaveCount(1);
+  await expectNamedRow(page, composition._id, star);
 
-          await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(probeNameUpdated);
-          await expect(page.getByLabel('Mass')).toHaveValue(formatNumber(1235));
-          await expect(page.getByPlaceholder('MM/DD/YYYY')).toHaveValue('11/11/1999');
+  // Attributes.
+  await forms.setValue(page, attrs.name.id, `${probe}_updated`);
+  await forms.setValue(page, attrs.mass.id, "1235");
+  await forms.setTemporalValue(page, attrs.lastMissionDate.id, "11/11/1999");
+  await saveOwner(page, probeActions.update);
+  await expect(forms.getInput(page, attrs.name.id)).toHaveValue(`${probe}_updated`);
+  await expect(forms.getInput(page, attrs.mass.id)).toHaveValue("1,235");
+  await expect(forms.getInput(page, attrs.lastMissionDate.id)).toHaveValue("11/11/1999");
 
-          await page.getByRole('gridcell', { name: starName }).click();
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starNameUpdated);
-          await page.getByRole('button', { name: '󰆓 Update' }).click();
-          await page.getByRole('button', { name: '󰁍 Back' }).click();
+  // The composed star is edited on its own page.
+  await clickRow(page, composition._id, "name", star);
+  await forms.setValue(page, StarView.view.name.id, `${star}_updated`);
+  await saveOwner(page, StarView.actions.update);
+  await closeDialog(page, StarView.actions.back);
+  await expect(tables.getRows(page, composition._id)).toHaveCount(1);
+  await expectNamedRow(page, composition._id, `${star}_updated`);
 
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await expect(page.getByRole('grid')).toContainText(starNameUpdated);
+  // Deleting the composed star from its row is staged on the probe, whose
+  // save commits it (as the legacy flow's Update after the delete did).
+  await rowAction(page, composition._id, `${star}_updated`, "delete");
+  await confirm(page);
+  await saveOwner(page, probeActions.update);
+  await tables.expectEmpty(page, composition._id);
 
-          await page.getByRole('row', { name: 'Select row' }).getByRole('button').click();
-          await page.getByRole('button', { name: 'Yes' }).click();
+  // Observed stars: create, remove, add through the selector, clear.
+  await byTestId(page, testIds.button(probeView.relations.observedStars)).click();
+  await byTestId(page, testIds.button(starTable.toolbarActions.create)).click();
+  await forms.setValue(page, StarForm.form.name.id, observed);
+  await byTestId(page, testIds.button(StarForm.actions.create)).click();
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(1);
+  await expectNamedRow(page, starTable._id, observed);
 
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+  await rowAction(page, starTable._id, observed, "remove");
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(0);
 
-          await expect(tableHelper.getRows(page)).toHaveCount(0);
-          await expect(page.getByRole('grid')).not.toContainText(starNameUpdated);
+  await addObservedStar(page, observed);
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(1);
+  await expectNamedRow(page, starTable._id, observed);
 
-          await page.getByRole('button', { name: '󰁔 ObservedStars' }).click();
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-          await page.getByLabel('Name *').click();
-          await page.getByLabel('Name *').fill(starName01);
-          await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create' }), /.*create$/);
+  await byTestId(page, testIds.button(starTable.toolbarActions.clear)).click();
+  await confirm(page);
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(0);
 
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await expect(page.getByRole('grid')).toContainText(starName01);
-
-          await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByRole('button', { name: '󰌸 Remove' }).click();
-
-          await expect(tableHelper.getRows(page)).toHaveCount(0);
-          await expect(page.getByRole('grid')).not.toContainText(starName01);
-
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
-          ]);
-          await page.getByRole('gridcell', { name: starName01 }).click();
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await page.waitForTimeout(200);
-
-          await expect(tableHelper.getRows(page)).toHaveCount(1);
-          await expect(page.getByRole('grid')).toContainText(starName01);
-
-          await page.getByRole('button', { name: '󰌸 Clear' }).click();
-
-          await expect(tableHelper.getRows(page)).toHaveCount(0);
-          await expect(page.getByRole('grid')).not.toContainText(starName01);
-
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
-          await openAddAndApplyFilters(page, apiHelper, [
-               { attributeName: 'Name', startOption: 'Like', option: 'Like', value: starName01, type: 'text' },
-          ]);
-          await page.getByRole('gridcell', { name: starName01 }).click();
-          await page.getByRole('button', { name: '󱫄 Add' }).click();
-
-          await page.getByRole('button', { name: '󰍝' }).click();
-          await page.getByText('Delete').click();
-          await page.getByRole('button', { name: 'Yes' }).click();
-
-          await expect(tableHelper.getRows(page)).toHaveCount(0);
-          await expect(page.getByRole('grid')).not.toContainText(starName01);
-
-    });
-
+  // Deleting an observed star deletes the star itself.
+  await addObservedStar(page, observed);
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(1);
+  await rowAction(page, starTable._id, observed, "delete");
+  await confirm(page);
+  await expect(tables.getRows(page, starTable._id)).toHaveCount(0);
 });
