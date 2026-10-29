@@ -31,6 +31,16 @@ export async function saveOwner(
  await expect(update).toHaveCount(0);
 }
 
+/** Closes an open view dialog through its Back control. */
+export async function closeDialog(
+ page: Page,
+ backButton: ButtonInput,
+): Promise<void> {
+ const back = byTestId(page, testIds.button(backButton));
+ await back.click();
+ await expect(back).toHaveCount(0);
+}
+
 /** Saves the owner only when it is dirty; a clean owner offers no update. */
 export async function saveOwnerIfDirty(
  page: Page,

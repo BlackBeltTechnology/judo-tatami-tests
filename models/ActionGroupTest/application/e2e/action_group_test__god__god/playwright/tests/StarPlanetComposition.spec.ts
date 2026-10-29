@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openRow, prepareGalaxy } from "../helpers/GalaxyFlows";
 import {
+ closeDialog,
  createInTable,
  expectNamedRow,
  saveOwner,
@@ -66,9 +67,11 @@ test("creates a star on the galaxy and a planet on that star", async ({
   ViewPlanetForm.actions.create,
   planetName,
  );
- // Saving the star closes its dialog and returns to the galaxy, so the planet
- // is verified by descending into the now-persisted star again.
+ // The View-opened Star dialog saves through REST and stays open in view
+ // mode, so it is closed through its Back control; the planets are then
+ // verified by descending into the now-persisted star again.
  await saveOwner(page, ViewStarView.actions.update);
+ await closeDialog(page, ViewStarView.actions.back);
  await saveOwnerIfDirty(page, ViewGalaxyView.actions.update);
 
  await openRow(page, starsTable._id, "name", starName);

@@ -72,6 +72,10 @@ export async function openGalaxy(page: Page, name: string): Promise<void> {
 /**
  * Opens a row's view page by its rendered id. Row actions collapse into an
  * overflow menu when the table is narrow, so that is opened first when present.
+ *
+ * A row id embeds the signed identifier the backend re-issues on every read,
+ * so the id is resolved inside the retry: a table that re-reads itself (e.g.
+ * after a dialog closes) invalidates an id captured just before.
  */
 export async function openRow(
  page: Page,
@@ -79,12 +83,14 @@ export async function openRow(
  column: string,
  value: string,
 ): Promise<void> {
- const rowId = await tables.resolveRenderedRowId(page, tableId, column, value);
- const overflow = byTestId(page, `${rowId}::action::overflow`);
- if ((await overflow.count()) > 0) {
-  await overflow.click();
- }
- await byTestId(page, `${rowId}::action::view`).click();
+ await expect(async () => {
+  const rowId = await tables.resolveRenderedRowId(page, tableId, column, value);
+  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  if ((await overflow.count()) > 0) {
+   await overflow.click({ timeout: 2_000 });
+  }
+  await byTestId(page, `${rowId}::action::view`).click({ timeout: 2_000 });
+ }).toPass({ timeout: 15_000 });
 }
 
 export async function prepareGalaxy(page: Page, name: string): Promise<void> {

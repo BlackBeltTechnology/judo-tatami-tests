@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { openRow, prepareGalaxy } from "../helpers/GalaxyFlows";
 import {
+ closeDialog,
  createInTable,
  saveOwner,
  saveOwnerIfDirty,
@@ -35,16 +36,20 @@ const bulkOps = planetsTable.toolbarActions;
 /**
  * Runs a modeled bulk operation over the current selection.
  *
- * The legacy spec confirmed each call through an "Execute Operation(s)" dialog;
- * on the runtime the call is dispatched directly — only bulk *delete* asks for
- * confirmation. A successful operation refreshes the page it was invoked from,
- * so the collection re-reads itself and the new values appear in place.
+ * The call is confirmed through the "Execute Operation(s)" dialog
+ * (`dialog::confirmation`), which closes once the operation has run (React
+ * reference behaviour). A successful operation refreshes the page it was
+ * invoked from, so the collection re-reads itself and the new values appear
+ * in place.
  */
 async function runBulkOperation(
  page: Page,
  button: Parameters<typeof testIds.button>[0],
 ): Promise<void> {
  await byTestId(page, testIds.button(button)).click();
+ const confirm = byTestId(page, testIds.dialogConfirm("confirmation"));
+ await confirm.click();
+ await expect(confirm).toHaveCount(0, { timeout: 15_000 });
  await expect(tables.getRows(page, planetsTable._id)).toHaveCount(2, {
   timeout: 15_000,
  });
@@ -131,11 +136,13 @@ test("applies startWar and endWar to a selection of planets", async ({
    planet,
   );
  }
+ // The View-opened Star dialog saves through REST and stays open in view
+ // mode, so it is closed through its Back control; the planets are then
+ // verified by descending into the now-persisted star again.
  await saveOwner(page, ViewStarView.actions.update);
+ await closeDialog(page, ViewStarView.actions.back);
  await saveOwnerIfDirty(page, ViewGalaxyView.actions.update);
 
- // Saving the star closes its dialog, so the persisted planets are asserted
- // by descending into the star again.
  await openRow(page, starsTable._id, "name", starName);
  await expect(tables.getRows(page, planetsTable._id)).toHaveCount(2);
  await expectPeaceful(page, planetA, null);
