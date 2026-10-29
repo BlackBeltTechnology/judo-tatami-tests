@@ -344,19 +344,23 @@ test('sorts the list through the canonical column header role', async ({ page })
   await expect(byTestId(page, panel)).toHaveCount(0);
 
   const ascending = [`${prefix}#A`, `${prefix}#B`, `${prefix}#C`];
+  const descending = [...ascending].reverse();
   const header = byTestId(page, testIds.columnHeader(listTable._id, 'name'));
-  const initial = await renderedNames(page);
 
+  // The header cycles asc -> desc -> unsorted, and the unsorted order is
+  // engine-specific, so the spec does not assume where the cycle starts: it
+  // clicks (at most one full cycle) until the ascending order is shown.
+  let reachedAscending = false;
+  for (let click = 0; click < 3 && !reachedAscending; click++) {
+    await api.captureLastResponse(page, () => header.click(), /~list$/);
+    reachedAscending = await expect
+      .poll(() => renderedNames(page), { timeout: 5_000 })
+      .toEqual(ascending)
+      .then(() => true, () => false);
+  }
+  expect(reachedAscending, 'ascending order within one sort cycle').toBe(true);
+
+  // The next click flips the direction; the same handle serves both.
   await api.captureLastResponse(page, () => header.click(), /~list$/);
-  await expect
-    .poll(() => renderedNames(page), { timeout: 20_000 })
-    .toEqual([...initial].reverse());
-
-  // A second click flips the direction; the same handle serves both.
-  await api.captureLastResponse(page, () => header.click(), /~list$/);
-  await expect
-    .poll(() => renderedNames(page), { timeout: 20_000 })
-    .toEqual(initial);
-
-  expect([initial, [...initial].reverse()]).toContainEqual(ascending);
+  await expect.poll(() => renderedNames(page), { timeout: 20_000 }).toEqual(descending);
 });
