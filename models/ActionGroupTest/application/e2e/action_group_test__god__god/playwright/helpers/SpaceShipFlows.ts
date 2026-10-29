@@ -91,6 +91,20 @@ export async function createEngine(page: Page, name: string): Promise<void> {
 }
 
 /**
+ * Opens a single relation's action menu when the field collapses its actions
+ * into one (the view page does; the create form renders them inline).
+ */
+export async function openRelationMenu(
+  page: Page,
+  fieldId: string,
+): Promise<void> {
+  const dropdown = byTestId(page, testIds.fieldRole(fieldId, "dropdown"));
+  if ((await dropdown.count()) > 0) {
+    await dropdown.click();
+  }
+}
+
+/**
  * Sets a single relation from its selector. The selector's offered rows belong
  * to the link itself, so they are addressed through the field's own id — the
  * same protocol the migrated astronomer relation uses.
@@ -101,6 +115,7 @@ export async function setRelationFromSelector(
   column: string,
   value: string,
 ): Promise<void> {
+  await openRelationMenu(page, fieldId);
   await byTestId(page, testIds.fieldRole(fieldId, "button", "set")).click();
   const selector = byTestId(page, testIds.fieldRole(fieldId, "selector"));
   await expect(selector).toHaveCount(1);
