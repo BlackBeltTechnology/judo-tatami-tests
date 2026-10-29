@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
 import { FormHelper } from "../helpers/FormHelper";
 import {
  openGalaxy,
@@ -8,7 +9,9 @@ import {
 import { TableHelper } from "../helpers/TableHelper";
 import { byTestId, testIds } from "../helpers/TestIdHelper";
 import {
+ NavigationItems,
  ViewGalaxyView,
+ ViewMatterCreatorForm,
  ViewMatterTable,
  ViewStarForm,
 } from "../helpers/visualElementIds/VisualElementIds";
@@ -23,6 +26,7 @@ import {
  * the galaxy view and coming back must not lose the loaded record.
  */
 
+const api = new ApiHelper();
 const forms = new FormHelper();
 const tables = new TableHelper();
 
@@ -65,6 +69,55 @@ test("keeps the galaxy loaded across its Matter reference page", async ({
  await expect(forms.getInput(page, about.magnitude.id)).toHaveValue("2.34");
  await expect(forms.getInput(page, about.group.real.id)).toBeChecked();
  await expect(forms.getInput(page, about.nakedEye.id)).toBeChecked();
+});
+
+/**
+ * The legacy "Relation types are present on Access View page" case: dark matter
+ * created through the galaxy's operation shows up on its Matter page with its
+ * type and mass, and in the Matters access list filtered on that mass.
+ */
+test("lists created dark matter on the Matter page and the Matters access", async ({
+ page,
+}) => {
+ const galaxyName = `mdark${Date.now().toString(36)}`;
+ const mass = String(1000 + (Date.now() % 900000));
+ // The number is formatted per locale, so any grouping separator is allowed.
+ const shownMass = new RegExp(mass.split("").join("\\D?"));
+ await prepareGalaxy(page, galaxyName);
+
+ const operations = view.group.group_3.actionGroup;
+ const creator = ViewMatterCreatorForm;
+ await byTestId(page, testIds.buttonGroupDropdown(operations._id)).click();
+ await byTestId(page, testIds.button(operations.createDarkMatter)).click();
+ await forms.setValue(page, creator.form.mass.id, mass);
+ await forms.setValue(page, creator.form.shortNote.id, "dark");
+ await byTestId(
+  page,
+  testIds.button(
+   creator.actions
+    .viewGalaxyViewGroupGroup_3ActionGroupCreateDarkMatterOperationFormCallButton,
+  ),
+ ).click();
+ await expect(forms.getInput(page, view.group.group_3.darkMatter.id)).toHaveValue(
+  shownMass,
+ );
+
+ await byTestId(page, testIds.button(matterButton)).click();
+ const rows = tables.getRows(page, matterTable._id);
+ await expect(rows).toHaveCount(1);
+ await expect(rows.getByTestId(/::cell::type$/)).toContainText("dark");
+ await expect(rows.getByTestId(/::cell::mass$/)).toHaveText(shownMass);
+
+ await byTestId(page, testIds.navigation(NavigationItems.matter.id)).click();
+ await tables.applyFilters(
+  page,
+  api,
+  matterTable._id,
+  byTestId(page, testIds.button(matterTable.toolbarActions.filter)),
+  [{ column: "mass", operation: "equal", value: mass }],
+ );
+ await expect(rows).toHaveCount(1);
+ await expect(rows.getByTestId(/::cell::mass$/)).toHaveText(shownMass);
 });
 
 test("reopens the galaxy from its access list after the reference page", async ({
