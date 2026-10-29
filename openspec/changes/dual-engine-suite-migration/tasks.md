@@ -104,8 +104,10 @@ Each spec keeps its behaviour assertions; a legacy spec is deleted only when eve
 - [ ] 4.13 ActionGroupTest: `SpaceShipReadonly` (254), after 3.1 and 3.2, then delete it (its last case is covered by `SpaceShipConditionalBehaviour`). Check as 4.3.
 - [ ] 4.14 Close out ActionGroupTest: mark `ActionGroupMainFunctionality` (already deleted, 5.3.6) done, delete `helpers/utils.ts` if still present. Check: `verify-no-legacy-locators.sh ActionGroupTest` = 0; `RUN ActionGroupTest action_group_test__god__god` passes on both engines. [from unified-testid-e2e-runtime 5.3, 5.3.3, 5.3.4–5.3.15]
 - [ ] 4.15 DebateTest: DOM-audit and migrate `DebateTest.spec.ts` (126) preserving recursive-structure coverage. Check: 0 hits; `RUN DebateTest debate_test__actor` passes on both engines. [from unified-testid-e2e-runtime 5.4]
+  29 Oct (lane C): 126 → 0. React 1/0/0 twice (`/tmp/jng6411-laneC-415-react.log`, `-react-r2.log`). Runtime 0/1/0 three times on pack `981282b` (`/tmp/jng6411-laneC-415-runtime.log`, `-runtime-r2.log`, `-runtime-r3.log`): E-NEW stale vote counter. After a parameterless instance operation (`voteUp`/`voteDown` on Pro/Con) the `~get` refresh returns the new count, but the field sometimes keeps the old value. Which vote fails varies between runs. Not ticked.
 - [ ] 4.16 Add each model to the clean list in `build.yml.hbs` and `.github/workflows/build.yml` in the same commit that brings it to 0. Check: the gate step lists the model; the job passes on the PR.
   OperationParametersTest: added to the gate in `build.yml.hbs` and `.github/workflows/build.yml` in `20004aaa`; `verify-no-legacy-locators.sh RelationTest CRUDActionsTest OperationParametersTest` = clean. PR job not run yet (not pushed).
+  DebateTest: added to the gate together with its migration (lane C); `verify-no-legacy-locators.sh RelationTest CRUDActionsTest OperationParametersTest DebateTest` = clean. ActionGroupTest is still at 729, so not ticked.
 
 ## 5. Legacy locator gate
 
