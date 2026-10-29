@@ -2,7 +2,13 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { ApiHelper } from "../helpers/ApiHelper";
 import { FormHelper } from "../helpers/FormHelper";
 import { clickRow, openRow } from "../helpers/GalaxyFlows";
-import { closeDialog, expectNamedRow, saveOwner } from "../helpers/RecordFlows";
+import {
+  closeDialog,
+  confirmDialog,
+  expectNamedRow,
+  rowAction,
+  saveOwner,
+} from "../helpers/RecordFlows";
 import { TableHelper } from "../helpers/TableHelper";
 import { byTestId, testIds } from "../helpers/TestIdHelper";
 import {
@@ -38,8 +44,6 @@ const probeActions = EntitiesOnFrontendSpaceProbeSpaceProbe_View_Edit.actions;
 const composition = probeView.relations.observedStarsComposition;
 const starTable = StarTable.table.table;
 
-const CONFIRM = testIds.dialogConfirm("confirmation");
-
 /**
  * While the add selector is open the Star table is rendered twice: the
  * observed-stars page and the selector both carry `table::<Star table>` and the
@@ -48,28 +52,6 @@ const CONFIRM = testIds.dialogConfirm("confirmation");
  */
 function inOpenDialog(page: Page, testId: string): Locator {
   return page.locator(`[data-testid="${testId}"]:not([aria-hidden="true"] *)`);
-}
-
-/** Runs a row action, resolving the row id inside the retry (see `openRow`). */
-async function rowAction(
-  page: Page,
-  tableId: string,
-  value: string,
-  action: string,
-): Promise<void> {
-  await expect(async () => {
-    const rowId = await tables.resolveRenderedRowId(page, tableId, "name", value);
-    const direct = byTestId(page, `${rowId}::action::${action}`);
-    if ((await direct.count()) === 0) {
-      await byTestId(page, `${rowId}::action::overflow`).click({ timeout: 2_000 });
-    }
-    await direct.click({ timeout: 2_000 });
-  }).toPass({ timeout: 15_000 });
-}
-
-async function confirm(page: Page): Promise<void> {
-  await byTestId(page, CONFIRM).click();
-  await expect(byTestId(page, CONFIRM)).toHaveCount(0);
 }
 
 /** Adds the named star to the observed stars through the filtered add selector. */
@@ -172,7 +154,7 @@ test("edits a space probe, its star composition and its observed stars", async (
   // Deleting the composed star from its row is staged on the probe, whose
   // save commits it (as the legacy flow's Update after the delete did).
   await rowAction(page, composition._id, `${star}_updated`, "delete");
-  await confirm(page);
+  await confirmDialog(page);
   await saveOwner(page, probeActions.update);
   await tables.expectEmpty(page, composition._id);
 
@@ -192,13 +174,13 @@ test("edits a space probe, its star composition and its observed stars", async (
   await expectNamedRow(page, starTable._id, observed);
 
   await byTestId(page, testIds.button(starTable.toolbarActions.clear)).click();
-  await confirm(page);
+  await confirmDialog(page);
   await expect(tables.getRows(page, starTable._id)).toHaveCount(0);
 
   // Deleting an observed star deletes the star itself.
   await addObservedStar(page, observed);
   await expect(tables.getRows(page, starTable._id)).toHaveCount(1);
   await rowAction(page, starTable._id, observed, "delete");
-  await confirm(page);
+  await confirmDialog(page);
   await expect(tables.getRows(page, starTable._id)).toHaveCount(0);
 });

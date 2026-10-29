@@ -82,3 +82,32 @@ export async function createInTable(
  await expect(byTestId(page, testIds.field(fieldId))).toHaveCount(0);
  await expect(byTestId(page, testIds.table(tableId))).toHaveCount(1);
 }
+
+/**
+ * Runs a row action. Actions beyond the inline ones sit in the row's overflow
+ * menu, which is opened only when the action is not rendered directly. The row
+ * id is resolved inside the retry because a table that re-reads itself
+ * invalidates an id captured just before.
+ */
+export async function rowAction(
+ page: Page,
+ tableId: string,
+ value: string,
+ action: string,
+): Promise<void> {
+ await expect(async () => {
+  const rowId = await tables.resolveRenderedRowId(page, tableId, "name", value);
+  const direct = byTestId(page, `${rowId}::action::${action}`);
+  if ((await direct.count()) === 0) {
+   await byTestId(page, `${rowId}::action::overflow`).click({ timeout: 2_000 });
+  }
+  await direct.click({ timeout: 2_000 });
+ }).toPass({ timeout: 15_000 });
+}
+
+/** Accepts the shared confirmation dialog and waits until it closes. */
+export async function confirmDialog(page: Page): Promise<void> {
+ const confirm = byTestId(page, testIds.dialogConfirm("confirmation"));
+ await confirm.click();
+ await expect(confirm).toHaveCount(0);
+}
