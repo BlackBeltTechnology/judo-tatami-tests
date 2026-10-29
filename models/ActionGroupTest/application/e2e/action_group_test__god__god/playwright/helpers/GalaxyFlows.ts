@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 import { ApiHelper } from "./ApiHelper";
 import { FormHelper } from "./FormHelper";
+import { createInTable, saveOwner } from "./RecordFlows";
 import { TableHelper } from "./TableHelper";
 import { byTestId, testIds } from "./TestIdHelper";
 import {
@@ -8,6 +9,9 @@ import {
  ViewGalaxyForm,
  ViewGalaxyTable,
  ViewGalaxyView,
+ ViewPlanetForm,
+ ViewStarForm,
+ ViewStarView,
 } from "./visualElementIds/VisualElementIds";
 
 /**
@@ -25,6 +29,9 @@ const listTable = ViewGalaxyTable.table.table;
 const form = ViewGalaxyForm.form;
 
 /** A field that is always present on the Galaxy view, used to confirm arrival. */
+const starsTable = ViewGalaxyView.view.group.group.stars;
+const planetsTable = ViewStarView.view.planets;
+
 const viewAnchor = ViewGalaxyView.view.group.group_3.darkMatter.id;
 
 export async function openGalaxyList(page: Page): Promise<void> {
@@ -93,6 +100,23 @@ export async function openRow(
  }).toPass({ timeout: 15_000 });
 }
 
+/**
+ * Opens a row by clicking its cell, which opens a composition row as a draft
+ * (unlike the View action). The id is resolved inside the retry for the same
+ * reason as in `openRow`.
+ */
+export async function clickRow(
+ page: Page,
+ tableId: string,
+ column: string,
+ value: string,
+): Promise<void> {
+ await expect(async () => {
+  const rowId = await tables.resolveRenderedRowId(page, tableId, column, value);
+  await byTestId(page, `${rowId}::cell::${column}`).click({ timeout: 2_000 });
+ }).toPass({ timeout: 15_000 });
+}
+
 export async function prepareGalaxy(page: Page, name: string): Promise<void> {
  await openGalaxyList(page);
  await createGalaxy(page, name);
@@ -116,4 +140,45 @@ export async function selectRenderedRows(
  for (const box of boxes) {
   await box.check();
  }
+}
+
+/**
+ * Builds a galaxy with one star holding the given planets and opens the
+ * first planet's view page. The star is opened by a row click, so its dialog stages
+ * the planets as a draft that the star's update commits into the galaxy, and
+ * the galaxy's own save persists them.
+ */
+export async function preparePlanets(
+ page: Page,
+ name: string,
+ planets: string[],
+): Promise<void> {
+ const star = `${name}-star`;
+ await prepareGalaxy(page, name);
+ await createInTable(
+  page,
+  starsTable._id,
+  starsTable.toolbarActions.create,
+  ViewStarForm.form.name.id,
+  ViewStarForm.actions.create,
+  star,
+ );
+ await saveOwner(page, ViewGalaxyView.actions.update);
+
+ await clickRow(page, starsTable._id, "name", star);
+ for (const planet of planets) {
+  await createInTable(
+   page,
+   planetsTable._id,
+   planetsTable.toolbarActions.create,
+   ViewPlanetForm.form.name.id,
+   ViewPlanetForm.actions.create,
+   planet,
+  );
+ }
+ await saveOwner(page, ViewStarView.actions.update);
+ await saveOwner(page, ViewGalaxyView.actions.update);
+
+ await openRow(page, starsTable._id, "name", star);
+ await openRow(page, planetsTable._id, "name", planets[0]);
 }

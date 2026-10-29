@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ApiHelper } from "../helpers/ApiHelper";
 import { FormHelper } from "../helpers/FormHelper";
-import { openRow, prepareGalaxy } from "../helpers/GalaxyFlows";
-import { createInTable, saveOwner } from "../helpers/RecordFlows";
+import { openRow, preparePlanets } from "../helpers/GalaxyFlows";
 import { TableHelper } from "../helpers/TableHelper";
 import { byTestId, testIds } from "../helpers/TestIdHelper";
 import {
@@ -10,12 +9,8 @@ import {
  ViewCreatureTable,
  ViewCreatureTemplateForm,
  ViewCreatureView,
- ViewGalaxyView,
- ViewPlanetForm,
  ViewPlanetTable,
  ViewPlanetView,
- ViewStarForm,
- ViewStarView,
 } from "../helpers/visualElementIds/VisualElementIds";
 
 /**
@@ -33,8 +28,6 @@ const api = new ApiHelper();
 const forms = new FormHelper();
 const tables = new TableHelper();
 
-const starsTable = ViewGalaxyView.view.group.group.stars;
-const planetsTable = ViewStarView.view.planets;
 const planetView = ViewPlanetView.view.group_2;
 const creaturesTable = planetView.right.creatures;
 const creatureForm = ViewCreatureTemplateForm.form;
@@ -65,56 +58,6 @@ async function expectPlanet(page: Page, value: string): Promise<void> {
  await expect(forms.getInput(page, planetField)).toHaveValue(value, {
   timeout: 15_000,
  });
-}
-
-/**
- * Builds a galaxy with one star holding two planets and opens the first
- * planet's view page. The star is opened by a row click, so its dialog stages
- * the planets as a draft that the star's update commits into the galaxy, and
- * the galaxy's own save persists them.
- */
-async function preparePlanets(
- page: Page,
- name: string,
- planets: [string, string],
-): Promise<void> {
- const star = `${name}-star`;
- await prepareGalaxy(page, name);
- await createInTable(
-  page,
-  starsTable._id,
-  starsTable.toolbarActions.create,
-  ViewStarForm.form.name.id,
-  ViewStarForm.actions.create,
-  star,
- );
- await saveOwner(page, ViewGalaxyView.actions.update);
-
- const starRow = await tables.resolveRenderedRowId(
-  page,
-  starsTable._id,
-  "name",
-  star,
- );
- await byTestId(page, `${starRow}::cell::name`).click();
- for (const planet of planets) {
-  await createInTable(
-   page,
-   planetsTable._id,
-   planetsTable.toolbarActions.create,
-   ViewPlanetForm.form.name.id,
-   ViewPlanetForm.actions.create,
-   planet,
-  );
- }
- await saveOwner(page, ViewStarView.actions.update);
- await saveOwner(page, ViewGalaxyView.actions.update);
-
- await openRow(page, starsTable._id, "name", star);
- await openRow(page, planetsTable._id, "name", planets[0]);
- await expect(forms.getInput(page, planetView.left.name.id)).toHaveValue(
-  planets[0],
- );
 }
 
 test("navigates from a creature to its planet", async ({ page }) => {
@@ -165,6 +108,9 @@ test("sets and unsets a creature's planet through its selector", async ({
  const creature = `${name}-creature`;
 
  await preparePlanets(page, name, [planet1, planet2]);
+ await expect(forms.getInput(page, planetView.left.name.id)).toHaveValue(
+  planet1,
+ );
 
  await byTestId(page, testIds.button(ViewPlanetView.actions.createLife)).click();
  await byTestId(
