@@ -1,242 +1,239 @@
-import { test, expect } from '@playwright/test';
-import { faker } from '@faker-js/faker';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { TEST_DATA_PREFIX, openAddAndApplyFilters } from '../helpers/utils';
+import { expect, test, type Page } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import { FormHelper } from "../helpers/FormHelper";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+  ConTOTransferObject_View,
+  CreateArgumentInputCreateArgumentInput_Form,
+  DebateTOTransferObject_Form,
+  DebateTOTransferObject_Table,
+  DebateTOTransferObject_View,
+  NavigationItems,
+  ProTOTransferObject_View,
+} from "../helpers/visualElementIds/VisualElementIds";
 
-test.describe('Test CRUD on recursive Aggregation', () => {
-    const tableHelper: TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * Covers the recursive argument tree: a debate holds arguments, and every
+ * argument (Pro or Con) holds arguments of its own through the same
+ * `createArgument` operation. `pros`/`cons` are derived from `arguments`, so a
+ * created argument must show up in the derived table matching its type, at
+ * every level of the tree. Votes are instance operations on each argument.
+ *
+ * Migrated from the legacy spec, which drove every control through icon glyphs
+ * ('󰅂 createArgument', '󰁍 Back'), labels and grid cells by text, and checked
+ * the tree through the page's whole text. Every affordance here is addressed
+ * through its generated id, and each child is asserted in its own derived table.
+ */
 
-    test('Test Create, Update, Delete on recursive derived aggregation relations', async ({ page }) => {
-        const title0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description3 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description4 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description5 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description6 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description7 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description8 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const description9 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle3 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle4 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle5 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle6 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle7 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle8 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const argumentTitle9 = TEST_DATA_PREFIX + faker.string.alpha(10);
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-        await page.goto('');
-        await page.getByRole('button', { name: 'DebateTO' }).click();
-        await page.getByRole('button', { name: '󱪝 Create' }).click();
-        await page.getByLabel('Title *').fill(title0);
-        await page.getByLabel('Description *').click();
-        await page.getByLabel('Description *').fill(description0);
-        await page.getByRole('button', { name: '󰆓 Create' }).click();
+const listTable = DebateTOTransferObject_Table.transferObject_Table.transferObject_Table;
+const debateForm = DebateTOTransferObject_Form.transferObject_Form.group;
+const input = CreateArgumentInputCreateArgumentInput_Form.createArgumentInput_Form.group;
+const inputActions = CreateArgumentInputCreateArgumentInput_Form.actions;
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Title', startOption: 'Like', option: 'Equal', value: title0, type: 'text' },
-        ]);
+type Kind = "PRO" | "CON";
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: title0 }), /.*get$/)
+/** A page that holds arguments: the debate, a Pro or a Con. */
+const DEBATE = {
+  group: DebateTOTransferObject_View.transferObject_View.group,
+  actions: DebateTOTransferObject_View.actions,
+  submit: inputActions.debateTOTransferObject_ViewGroupCreateArgumentOperationFormCallButton,
+};
+const ARGUMENT = {
+  PRO: {
+    group: ProTOTransferObject_View.transferObject_View.group,
+    actions: ProTOTransferObject_View.actions,
+    submit: inputActions.proTOTransferObject_ViewGroupCreateArgumentOperationFormCallButton,
+  },
+  CON: {
+    group: ConTOTransferObject_View.transferObject_View.group,
+    actions: ConTOTransferObject_View.actions,
+    submit: inputActions.conTOTransferObject_ViewGroupCreateArgumentOperationFormCallButton,
+  },
+} as const;
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle0);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'PRO' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(argumentTitle0);
-        await page.getByRole('textbox', { name: 'Description' }).fill(description0);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+type Holder = typeof DEBATE | (typeof ARGUMENT)[Kind];
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'CON' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).click();
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle1);
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description1);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
+function derivedTable(holder: Holder, kind: Kind): string {
+  return kind === "PRO" ? holder.group.pros._id : holder.group.cons._id;
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle0, exact: true }), /.*get$/);
-        await page.waitForTimeout(200);
+async function expectArgumentRow(page: Page, tableId: string, title: string): Promise<void> {
+  const rowId = await tables.resolveRenderedRowId(page, tableId, "title", title);
+  await expect(byTestId(page, `${rowId}::cell::title`)).toContainText(title);
+}
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
+/** Runs `createArgument` on the open holder and checks the derived table it lands in. */
+async function createArgument(
+  page: Page,
+  holder: Holder,
+  kind: Kind,
+  title: string,
+  description: string,
+): Promise<void> {
+  await byTestId(page, testIds.button(holder.group.createArgument)).click();
+  await expect(byTestId(page, testIds.field(input.title.id))).toHaveCount(1);
+  await forms.setValue(page, input.title.id, title);
+  await forms.selectEnum(page, input.type.id, kind);
+  await forms.setValue(page, input.description.id, description);
+  await byTestId(page, testIds.button(holder.submit)).click();
+  await expect(byTestId(page, testIds.field(input.title.id))).toHaveCount(0);
+  await expectArgumentRow(page, derivedTable(holder, kind), title);
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await page.waitForTimeout(200);
+/**
+ * Opens a child argument from the holder's derived table by clicking its title
+ * cell, as the legacy spec did. The row id embeds a signed identifier that is
+ * re-issued on every read, so it is resolved inside the retry.
+ */
+async function openArgument(
+  page: Page,
+  holder: Holder,
+  kind: Kind,
+  title: string,
+  description?: string,
+): Promise<void> {
+  const tableId = derivedTable(holder, kind);
+  await expect(async () => {
+    const rowId = await tables.resolveRenderedRowId(page, tableId, "title", title);
+    await byTestId(page, `${rowId}::cell::title`).click({ timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
+  const opened = ARGUMENT[kind].group;
+  await expect(forms.getInput(page, opened.title.id)).toHaveValue(title);
+  if (description !== undefined) {
+    await expect(forms.getInput(page, opened.description.id)).toHaveValue(description);
+  }
+}
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('3');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
+/** Leaves the open argument and waits until the holder page shows `title` again. */
+async function back(page: Page, from: Kind, to: Holder, title: string): Promise<void> {
+  await byTestId(page, testIds.button(ARGUMENT[from].actions.back)).click();
+  await expect(forms.getInput(page, to.group.title.id)).toHaveValue(title);
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle2);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'PRO' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description2);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
+async function expectVotes(page: Page, kind: Kind, up: number, down: number): Promise<void> {
+  const votes = ARGUMENT[kind].group.group;
+  await expect(forms.getInput(page, votes.voteUpCount.id)).toHaveValue(String(up));
+  await expect(forms.getInput(page, votes.voteDownCount.id)).toHaveValue(String(down));
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle3);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'PRO' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description3);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
+/**
+ * Casts the votes one by one on the open argument. Each vote is awaited through
+ * its refreshed counter, so a vote is never sent before the previous one landed.
+ */
+async function vote(page: Page, kind: Kind, votes: ("up" | "down")[]): Promise<void> {
+  const group = ARGUMENT[kind].group.group;
+  const up = forms.getInput(page, group.voteUpCount.id);
+  const down = forms.getInput(page, group.voteDownCount.id);
+  let ups = Number(await up.inputValue());
+  let downs = Number(await down.inputValue());
+  for (const direction of votes) {
+    if (direction === "up") {
+      await byTestId(page, testIds.button(group.voteUp)).click();
+      await expect(up).toHaveValue(String(++ups));
+    } else {
+      await byTestId(page, testIds.button(group.voteDown)).click();
+      await expect(down).toHaveValue(String(++downs));
+    }
+  }
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle4);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'CON' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description4);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
+async function createAndOpenDebate(page: Page, title: string, description: string): Promise<void> {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await api.gotoWithWait(page);
+  await byTestId(page, testIds.navigation(NavigationItems.debates.id)).click();
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, debateForm.title.id, title);
+  await forms.setValue(page, debateForm.description.id, description);
+  const created = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(DebateTOTransferObject_Form.actions.create)).click(),
+    /~create$/,
+  );
+  expect(created.status()).toBe(200);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle5);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'CON' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description5);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
-        
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle2, exact: true }), /.*get$/)
+  await expect(byTestId(page, testIds.table(listTable._id))).toHaveCount(1);
+  await tables.applyFilter(
+    page,
+    api,
+    listTable._id,
+    byTestId(page, testIds.button(listTable.toolbarActions.filter)),
+    title,
+    { column: "title" },
+  );
+  await expect(async () => {
+    const rowId = await tables.resolveRenderedRowId(page, listTable._id, "title", title);
+    await byTestId(page, `${rowId}::cell::title`).click({ timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
+  await expect(forms.getInput(page, DEBATE.group.title.id)).toHaveValue(title);
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-        await page.waitForTimeout(200);
+test("creates, votes on and deletes a recursive argument tree", async ({ page }) => {
+  const run = Date.now();
+  const debate = `Debate-${run}`;
+  const arg = (n: number) => `Arg${n}-${run}`;
+  const desc = (n: number) => `Desc${n}-${run}`;
 
-        await expect(page.getByRole('main')).toContainText(argumentTitle2);
-        await expect(page.getByRole('main')).toContainText(argumentTitle3);
-        await expect(page.getByRole('main')).toContainText(argumentTitle4);
-        await expect(page.getByRole('main')).toContainText(argumentTitle5);
+  await createAndOpenDebate(page, debate, desc(0));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle2, exact: true }), /.*get$/);
+  // Level 1: arguments of the debate.
+  await createArgument(page, DEBATE, "PRO", arg(0), desc(0));
+  await createArgument(page, DEBATE, "CON", arg(1), desc(1));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await page.waitForTimeout(200);
+  await openArgument(page, DEBATE, "PRO", arg(0));
+  await expectVotes(page, "PRO", 0, 0);
+  await vote(page, "PRO", ["up", "up", "down", "up"]);
+  await expectVotes(page, "PRO", 3, 1);
 
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('2');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('3');
-        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle2);
-        await expect(page.getByLabel('Description *')).toHaveValue(description2);
+  // Level 2: arguments of a Pro.
+  const pro = ARGUMENT.PRO;
+  await createArgument(page, pro, "PRO", arg(2), desc(2));
+  await createArgument(page, pro, "PRO", arg(3), desc(3));
+  await createArgument(page, pro, "CON", arg(4), desc(4));
+  await createArgument(page, pro, "CON", arg(5), desc(5));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+  await openArgument(page, pro, "PRO", arg(2), desc(2));
+  await back(page, "PRO", pro, arg(0));
+  for (const n of [2, 3]) await expectArgumentRow(page, pro.group.pros._id, arg(n));
+  for (const n of [4, 5]) await expectArgumentRow(page, pro.group.cons._id, arg(n));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle3, exact: true }), /.*get$/);
+  await openArgument(page, pro, "PRO", arg(2), desc(2));
+  await vote(page, "PRO", ["up", "down", "down", "down", "up"]);
+  await expectVotes(page, "PRO", 2, 3);
+  await expect(forms.getInput(page, pro.group.title.id)).toHaveValue(arg(2));
+  await expect(forms.getInput(page, pro.group.description.id)).toHaveValue(desc(2));
+  await back(page, "PRO", pro, arg(0));
 
-        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle3);
-        await expect(page.getByLabel('Description *')).toHaveValue(description3);
+  await openArgument(page, pro, "PRO", arg(3), desc(3));
+  await back(page, "PRO", pro, arg(0));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
+  // Level 3: arguments of a Con.
+  const con = ARGUMENT.CON;
+  await openArgument(page, pro, "CON", arg(4), desc(4));
+  await vote(page, "CON", ["up", "up", "up", "up", "up", "down"]);
+  await expectVotes(page, "CON", 5, 1);
+  await createArgument(page, con, "PRO", arg(6), desc(6));
+  await createArgument(page, con, "CON", arg(7), desc(7));
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle4, exact: true }), /.*get$/);
-        await page.waitForTimeout(200);
+  await openArgument(page, con, "PRO", arg(6), desc(6));
+  await expectVotes(page, "PRO", 0, 0);
+  await back(page, "PRO", con, arg(4));
+  await back(page, "CON", pro, arg(0));
 
-        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle4);
-        await expect(page.getByLabel('Description *')).toHaveValue(description4);
+  // Level 3: arguments of a nested Pro.
+  await openArgument(page, pro, "PRO", arg(2), desc(2));
+  await createArgument(page, pro, "PRO", arg(8), desc(8));
+  await createArgument(page, pro, "CON", arg(9), desc(9));
+  await back(page, "PRO", pro, arg(0));
+  await back(page, "PRO", DEBATE, debate);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteUp' }), /.*~get$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 voteDown' }), /.*~get$/);
-        await page.waitForTimeout(200);
-
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('5');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('1');
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle6);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'PRO' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description6);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle7);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'CON' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description7);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-        await page.waitForTimeout(200);
-
-        await expect(page.getByRole('main')).toContainText(argumentTitle6);
-        await expect(page.getByRole('main')).toContainText(argumentTitle7);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle6, exact: true }), /.*get$/);
-
-        await expect(page.getByLabel('Title *')).toHaveValue(argumentTitle6);
-        await expect(page.getByLabel('Description *')).toHaveValue(description6);
-        await expect(page.locator('input[name="voteUpCount"]')).toHaveValue('0');
-        await expect(page.locator('input[name="voteDownCount"]')).toHaveValue('0');
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: argumentTitle2, exact: true }), /.*get$/)
-        
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle8);
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description8);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'PRO' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-
-        await page.waitForTimeout(200);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createArgument' }), /.*~template$/);
-        await page.getByRole('textbox', { name: 'Title' }).fill(argumentTitle9);
-        await page.waitForTimeout(200);
-        await page.getByLabel('Type').click();
-        await page.getByRole('option', { name: 'CON' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).click();
-        await page.getByRole('textbox', { name: 'Description' }).fill(description9);
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-
-        await page.waitForTimeout(200);
-
-        await expect(page.getByRole('main')).toContainText(argumentTitle8);
-        await expect(page.getByRole('main')).toContainText(argumentTitle9);
-
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-
-        await apiHelper.triggerAndWaitWithRegex(page, await page.getByRole('button', { name: '󰁍 Back' }), /.*get$/);
-
-        await page.getByRole('button', { name: '󰗨 Delete' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
-    });
-
+  await byTestId(page, testIds.button(DEBATE.actions.delete)).click();
+  const confirm = byTestId(page, testIds.dialogConfirm("confirmation"));
+  await confirm.click();
+  await expect(confirm).toHaveCount(0);
+  await expect(forms.getInput(page, DEBATE.group.title.id)).toHaveCount(0);
 });
