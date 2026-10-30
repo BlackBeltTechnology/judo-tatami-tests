@@ -1,271 +1,220 @@
-import { test, expect, type Page } from '@playwright/test';
-import { faker } from '@faker-js/faker';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { assertRows, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
-import { ViewStarView } from '../helpers/visualElementIds/VisualElementIds';
-
-test.describe('Stars Aggregation Composition Table on Galaxies Access View Page (Create, Update, Delete)', () => {
-    const tableHelper: TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
-
-    const prepareTest = async (page: Page, galaxyName: string): Promise<void> => {
-        await apiHelper.gotoWithWait(page);
-        await page.getByRole('button', {name: '󰵲 Galaxies'}).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByLabel('Name *').click();
-        await page.getByLabel('Name *').fill(galaxyName);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(galaxyName + '-Cons');
-        await page.getByRole('textbox', { name: 'Magnitude' }).click();
-        await page.getByRole('textbox', { name: 'Magnitude' }).fill('3.2');
-        await apiHelper.triggerAndWait(page, page.getByRole('button', { name: '󰆓 Create' }));
-    };
-
-    test('Aggregation Table {C,U,D}', async ({ page }) => {
-        const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        // Create test galaxy
-        await prepareTest(page, GALAXY_NAME_0);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
-        ], false);
-        await page.waitForTimeout(200);
-
-        await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).fill('A');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).fill('B');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('C');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-
-
-        await expect(tableHelper.getRows(page)).toHaveCount(3);
-
-        await tableHelper.getCell(tableHelper.getRow(page, 0), "name").click();
-    
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'A' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'B' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'C' }],
-        ]);
-
-        await page.getByRole('gridcell', { name: 'A' }).click();
-
-        await page.getByRole('textbox', { name: 'name' }).click();
-        await page.getByRole('textbox', { name: 'name' }).fill('A1');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-
-
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
-        ]);
-
-        // do not wait for backend call, table is eager
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Equal', value: 'A1', type: 'text' },
-        ], false);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'A1' }],
-        ]);
-
-        // do not wait for backend call, table is eager
-        await openClearAndApplyFilters(page, apiHelper, 1, false);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(3);
-
-        await page.getByRole('row', { name: 'Select row A1' }).getByRole('button', { name: '󰗨 Delete' }).click();
-        await page.getByRole('button', { name: 'Yes' }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(2);
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'B' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'C' }],
-        ]);
-
-        await page.getByRole('row', { name: 'Select row C' }).getByLabel('Select row').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'B' }],
-        ]);
-
-        await page.getByRole('gridcell', { name: 'B' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox').click();
-        await page.getByRole('textbox').fill('CC');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-
-        await page.waitForTimeout(200);
-
-        await expect(tableHelper.getRows(page.getByRole('dialog'))).toHaveCount(1);
-
-
-        const planets = page.getByTestId(ViewStarView.planets._id).first();
-
-        await expect(planets).toContainText('CC');
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-    });
-
-    test('Aggregation Compositon Table missing required elements', async ({ page }) => {
-        const GALAXY_NAME_0 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await prepareTest(page, GALAXY_NAME_0);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_0, type: 'text' },
-        ], false);
-        await page.waitForTimeout(200);
-
-        await page.getByRole('gridcell', { name: GALAXY_NAME_0, exact: true }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-
-        await expect(page.getByText('Missing required attribute.')).toBeVisible();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('A');
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-
-        // Create more at once
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).fill('B');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await expect(page.getByText('Missing required attribute.')).toBeVisible();
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill('C');
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(3);
-
-    });
-
-    test('Paging Aggregation Table', async ({ page }) => {
-        // Create test galaxy
-        const GALAXY_NAME_1 = TEST_DATA_PREFIX + faker.string.alpha(10);
-
-        await prepareTest(page, GALAXY_NAME_1);
-        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_1, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: GALAXY_NAME_1, exact: true }).click();
-
-        for (let name of nameList) {
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-            await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        }
-
-        await page.getByLabel('Go to next page').click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(3);
-
-        await page.getByLabel('Go to previous page').click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(10);
-
-        await page.getByLabel('Go to next page').click();
-
-        await page.getByLabel('10').first().click();
-        await page.getByRole('option', { name: '25' }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(13);
-
-        await page.getByLabel('25').first().click();
-        await page.getByRole('option', { name: '50' }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(13);
-
-        await page.getByLabel('50').first().click();
-        await page.getByRole('option', { name: '5', exact: true }).click();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(5);
-
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-
-    });
-
-    test('Sorting on Aggregation Table', async ({ page }) => {
-        // Create test galaxy
-        const GALAXY_NAME_2 = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const nameList = ["a", 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'];
-
-        await prepareTest(page, GALAXY_NAME_2);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: GALAXY_NAME_2, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: GALAXY_NAME_2, exact: true }).click();
-
-        for (const name of nameList) {
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-            await page.getByRole('textbox', { name: 'Name' }).fill(name);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-            await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-        }
-
-        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
-
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'a' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'b' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'c' }],
-        ]);
-
-        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
-
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'm' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'l' }],
-            [{ cellName: 'name', textOperation: 'Contain', value: 'k' }],
-        ]);
-
-        await page.locator('div').filter({ hasText: /^Name$/ }).nth(2).click();
-
-        await page.getByLabel('Select all rows').check();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
-    });
-
-
+import { expect, test, type Page } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import { FormHelper } from "../helpers/FormHelper";
+import { clickRow, prepareGalaxy, selectRenderedRows } from "../helpers/GalaxyFlows";
+import {
+ confirmDialog,
+ createInTable,
+ rowAction,
+ saveOwner,
+ saveOwnerIfDirty,
+} from "../helpers/RecordFlows";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+ ViewGalaxyView,
+ ViewPlanetForm,
+ ViewStarForm,
+ ViewStarView,
+} from "../helpers/visualElementIds/VisualElementIds";
+
+/**
+ * Covers the Galaxy's `stars` composition table: staged create, update and
+ * delete (row and bulk) committed by the galaxy's save, the create form's
+ * required-attribute validation, the eager table's in-browser filter, paging
+ * and sorting.
+ *
+ * Migrated from the legacy spec, which reached controls through icon glyph
+ * labels, rows through grid-cell text and the pager through MUI aria labels.
+ * Rows, cells, the column header, the filter panel and the pager are
+ * addressed through their generated ids here.
+ */
+
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
+
+const stars = ViewGalaxyView.view.group.group.stars;
+const starForm = ViewStarForm.form;
+const planets = ViewStarView.view.planets;
+const MANY = "abcdefghijklm".split("");
+
+/** A control of the stars table's pager (`table::<id>::pagination::…`). */
+const pager = (page: Page, ...roles: string[]) =>
+ byTestId(page, [`${testIds.table(stars._id)}::pagination`, ...roles].join("::"));
+
+/** The rendered star names, in display order. */
+const starNames = (page: Page) =>
+ byTestId(page, testIds.table(stars._id)).locator(
+  '[data-testid*="::row::"][data-testid$="::cell::name"]',
+ );
+
+/** Stages one star through the stars table's create form. */
+async function createStar(page: Page, name: string): Promise<void> {
+ await createInTable(
+  page,
+  stars._id,
+  stars.toolbarActions.create,
+  starForm.name.id,
+  ViewStarForm.actions.create,
+  name,
+ );
+}
+
+/**
+ * Submits the star create form empty: the required name is reported and the
+ * form stays open.
+ */
+async function expectNameRequired(page: Page): Promise<void> {
+ await byTestId(page, testIds.button(stars.toolbarActions.create)).click();
+ await byTestId(page, testIds.button(ViewStarForm.actions.create)).click();
+ await expect(byTestId(page, testIds.field(starForm.name.id))).toContainText(
+  "Missing required attribute.",
+ );
+}
+
+/**
+ * Bulk-deletes the selected stars. The delete is confirmed first; a galaxy
+ * left dirty by it is then saved.
+ */
+async function bulkDeleteStars(page: Page): Promise<void> {
+ await byTestId(page, testIds.button(stars.toolbarActions.bulkDelete)).click();
+ await confirmDialog(page);
+ await saveOwnerIfDirty(page, ViewGalaxyView.actions.update);
+}
+
+/** Selects every rendered star and bulk-deletes them. */
+async function deleteRenderedStars(page: Page): Promise<void> {
+ await selectRenderedRows(page, stars._id);
+ await bulkDeleteStars(page);
+}
+
+/** Builds a galaxy whose stars table holds `names`, saved. */
+async function prepareStars(page: Page, prefix: string, names: string[]): Promise<void> {
+ await prepareGalaxy(page, `${prefix}-${Date.now()}`);
+ for (const name of names) {
+  await createStar(page, name);
+ }
+ await saveOwner(page, ViewGalaxyView.actions.update);
+}
+
+test.describe("Stars aggregation table on the Galaxy view", () => {
+ // Each case builds a galaxy and stages several stars first.
+ test.slow();
+
+ test("creates, updates and deletes stars", async ({ page }) => {
+  await prepareGalaxy(page, `StarsCUD-${Date.now()}`);
+  for (const name of ["A", "B", "C"]) {
+   await createStar(page, name);
+  }
+  await expect(starNames(page)).toHaveText(["A", "B", "C"]);
+
+  // A row click opens the staged star, whose update re-stages it.
+  await clickRow(page, stars._id, "name", "A");
+  await forms.setValue(page, ViewStarView.view.name.id, "A1");
+  await saveOwner(page, ViewStarView.actions.update);
+  await expect(starNames(page)).toHaveText(["A1", "B", "C"]);
+
+  // The eager table filters in the browser.
+  const filterButton = byTestId(page, testIds.button(stars.toolbarActions.filter));
+  await tables.applyFilters(
+   page,
+   api,
+   stars._id,
+   filterButton,
+   [{ column: "name", operation: "equal", value: "A1" }],
+   { doWait: false },
+  );
+  await expect(starNames(page)).toHaveText(["A1"]);
+  await tables.clearFilter(page, api, stars._id, filterButton, { doWait: false });
+  await expect(starNames(page)).toHaveText(["A1", "B", "C"]);
+
+  await rowAction(page, stars._id, "A1", "delete");
+  await confirmDialog(page);
+  await expect(starNames(page)).toHaveText(["B", "C"]);
+  await saveOwnerIfDirty(page, ViewGalaxyView.actions.update);
+
+  const rowC = await tables.resolveRenderedRowId(page, stars._id, "name", "C");
+  await byTestId(page, `${rowC}::cell::__check__`).locator("input").check();
+  await bulkDeleteStars(page);
+  await expect(starNames(page)).toHaveText(["B"]);
+
+  // A planet composed into the remaining star is committed by both saves.
+  await clickRow(page, stars._id, "name", "B");
+  await createInTable(
+   page,
+   planets._id,
+   planets.toolbarActions.create,
+   ViewPlanetForm.form.name.id,
+   ViewPlanetForm.actions.create,
+   "CC",
+  );
+  await expect(
+   byTestId(page, testIds.table(planets._id)).locator('[data-testid$="::cell::name"]'),
+  ).toHaveText(["CC"]);
+  await saveOwner(page, ViewStarView.actions.update);
+  await saveOwner(page, ViewGalaxyView.actions.update);
+
+  await deleteRenderedStars(page);
+  await expect(tables.getRows(page, stars._id)).toHaveCount(0);
+ });
+
+ test("reports the missing required name on create", async ({ page }) => {
+  await prepareGalaxy(page, `StarsRequired-${Date.now()}`);
+
+  await expectNameRequired(page);
+  await forms.setValue(page, starForm.name.id, "A");
+  await byTestId(page, testIds.button(ViewStarForm.actions.create)).click();
+  await expect(byTestId(page, testIds.field(starForm.name.id))).toHaveCount(0);
+  await saveOwner(page, ViewGalaxyView.actions.update);
+  await expect(tables.getRows(page, stars._id)).toHaveCount(1);
+
+  // Several stars are staged before one save.
+  await createStar(page, "B");
+  await expectNameRequired(page);
+  await forms.setValue(page, starForm.name.id, "C");
+  await byTestId(page, testIds.button(ViewStarForm.actions.create)).click();
+  await expect(byTestId(page, testIds.field(starForm.name.id))).toHaveCount(0);
+  await saveOwner(page, ViewGalaxyView.actions.update);
+  await expect(tables.getRows(page, stars._id)).toHaveCount(3);
+ });
+
+ test("pages the stars", async ({ page }) => {
+  await prepareStars(page, "StarsPaging", MANY);
+  const rows = tables.getRows(page, stars._id);
+
+  await expect(rows).toHaveCount(10);
+  await pager(page, "next").click();
+  await expect(rows).toHaveCount(3);
+  await pager(page, "previous").click();
+  await expect(rows).toHaveCount(10);
+  await pager(page, "next").click();
+
+  for (const [size, count] of [
+   [25, 13],
+   [50, 13],
+   [5, 5],
+  ]) {
+   await pager(page, "page-size").click();
+   await pager(page, "page-size", "option", String(size)).click();
+   await expect(rows).toHaveCount(count);
+  }
+
+  await deleteRenderedStars(page);
+  await expect(rows).toHaveCount(5);
+ });
+
+ test("sorts the stars by name", async ({ page }) => {
+  await prepareStars(page, "StarsSorting", MANY);
+  const header = byTestId(page, testIds.columnHeader(stars._id, "name"));
+
+  await header.click();
+  await expect(starNames(page)).toHaveText(MANY.slice(0, 10));
+  await header.click();
+  await expect(starNames(page)).toHaveText([...MANY].reverse().slice(0, 10));
+  await header.click();
+
+  await deleteRenderedStars(page);
+  await expect(tables.getRows(page, stars._id)).toHaveCount(3);
+ });
 });
