@@ -1,105 +1,79 @@
-# JUDO Tatami Tests - Project Documentation
+# judo-tatami-tests — module agent doctrine
 
-## Project Overview
+## Module purpose
 
+`judo-tatami-tests` is the estate's **end-to-end proof that the ESM-authored
+Tatami chain still produces a working application**. It is not a unit-test
+module: it is a reactor that, for each of ~28 small domain models authored in
+the graphical ESM editor (`models/<Name>/model/<Name>.model` plus its Sirius
+`representations.aird`), runs the entire platform pipeline — ESM → PSM → ASM /
+RDBMS / expression / OpenAPI / SDK on the server side, and ESM → UI model →
+generated React frontend on the client side — then assembles the result into a
+Karaf feature, boots it against Keycloak and a database, and drives the running
+UI with Playwright.
 
-**Repository:** BlackBeltTechnology/judo-tatami-tests
-**License:** Eclipse Public License 2.0 (EPL-2.0)
-**Java Version:** 21 (Zulu 21.0.4)
-**Build System:** Maven 3.9.2 with mvnd 1.0-m6-m40 for parallel builds
+What is under test is therefore *every* Tatami transformation at once, plus the
+generators that consume their output. The fixture models are deliberately
+narrow and adversarial rather than realistic: `RelationTest` enumerates every
+relation-type combination, `CRUDActionsTest` every CRUD operation shape,
+`ActionGroupTest` button/action grouping, `DebateTest` recursive tree
+structures, `OperationParametersTest` input/output operation signatures,
+`ApplicationSelectionTest` multi-app selection across Keycloak realms,
+`CardsAndLabelsTest` card layout rendering. A failure here rarely means "a test
+is wrong" — it means a transformation or generator changed the artifact it
+emits, and the breakage would have reached a customer project next.
 
-1. **Integration test showreel** for the JUDO low-code platform — executes small domain models that demonstrate and test platform capabilities
-2. **Code generation system** — a three-layer generator (engine + Handlebars templates + Maven plugin) produces POMs, CI workflows, Karaf features, and shell scripts from `test-models.yaml`
-3. **8 test domain models** covering CRUD operations, relations, action groups, operation parameters, recursive structures, application selection, and card layouts
-4. **Full-stack deployment** — each model generates backend (Java/OSGi on Karaf) and frontend (React) applications with Keycloak authentication
-5. **E2E testing infrastructure** — Playwright-based end-to-end tests with per-model and per-actor test jobs in GitHub Actions
+The second thing this repo is: a **generator of itself**. `test-models.yaml` is
+the source of truth listing every model, its actors, and its feature flags
+(`playwrightTest`, `testActor`); a three-layer generator (engine + Handlebars
+template bundle + Maven plugin) expands it into the model POMs, GitHub
+workflows, Karaf feature descriptors and shell scripts checked into this tree.
+Editing those generated files by hand is a defect — edit `test-models.yaml` or
+the templates and run `./regenerate-project.sh`.
 
-## Code Instructions
+**Difference from `judo-tatami-jsl-tests`:** same intent, different front end
+of the pipeline. This repo's fixtures are ESM models built in the Eclipse/Sirius
+modelling tooling; `judo-tatami-jsl-tests` drives the *same* downstream chain
+from JSL textual DSL sources. Both must stay green: a break in only one localises
+the fault to that model front end rather than to the shared transformation core.
 
-1. First think through the problem, read the codebase for relevant files.
-2. Before you make any major changes, check in with me and I will verify the plan.
-3. Please every step of the way just give me a high level explanation of what changes you made.
-4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
-5. Maintain a documentation file that describes how the architecture of the app works inside and out.
-6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
-7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
-8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+**Repository:** BlackBeltTechnology/judo-tatami-tests ·
+**License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4) ·
+**Build:** Maven 3.9.2 (+ `mvnd` 1.0-m6-m40 for parallel builds), `${revision}` = `1.0.0-SNAPSHOT`.
 
-## Directory Structure
+## Reactor map
 
-```
-judo-tatami-tests/
-├── generator-engine/          # Java + Epsilon code generation orchestrator
-├── generator-template/        # Handlebars templates + YAML template registry
-├── generator-maven-plugin/    # Maven plugin wrapper (generate/checksum goals)
-├── generator-overrides/       # Custom template overrides
-├── models/                    # 8 test domain models + Sandbox
-│   ├── ActionGroupTest/       # Button action grouping
-│   ├── ApplicationSelectionTest/ # Multi-app selector with realms
-│   ├── CardsAndLabelsTest/    # Card layouts and labels
-│   ├── CRUDActionsTest/       # All CRUD operation types
-│   ├── DebateTest/            # Recursive tree structures
-│   ├── OperationParametersTest/ # Input/output operations
-│   ├── RelationTest/          # All relation type combinations
-│   ├── SimpleOrderManagement/ # Registration + order flow
-│   └── Sandbox/               # Local-only experiment playground
-├── karaf-features/            # Aggregated Karaf OSGi feature definitions
-├── karaf-offline/             # Offline Karaf distribution
-├── docker/                    # Docker image assembly
-├── test-models.yaml           # Source of truth for model definitions
-├── full-build-parallel.sh     # Full parallel build script
-├── regenerate-project.sh      # Regenerate configs from generator
-├── run-keycloak.sh            # Start Keycloak auth server
-└── run-postgres.sh            # Start PostgreSQL database
-```
+The root `pom.xml` declares **no unconditional `<modules>`** — every reactor
+entry lives in a profile, so a bare `mvn clean install` builds the parent alone.
+Activate the layer you need with the property in the profile table below.
 
-## Core Modules
+<modules>
+  <!-- profile: generator-modules  (-DgeneratorCompile=true) -->
+  <module>generator-engine</module>
+  <module>generator-maven-plugin</module>
+  <module>generator-template</module>
+  <!-- profile: models  (-Dmodels=true) -->
+  <module>models</module>
+  <!-- profile: e2e  (-De2e=true) -->
+  <module>e2e</module>
+  <!-- profile: dist  (-Ddist=true) -->
+  <module>karaf-features</module>
+  <module>karaf-offline</module>
+  <module>docker</module>
+</modules>
 
-### Generator Layer
+| Module | Profile | What it contributes |
+|---|---|---|
+| `generator-engine` | `generator-modules` | Turns `test-models.yaml` into a project tree. `TatamiTestModelGenerator` loads the YAML into `TestModels`/`Model`/`Actor` descriptors and drives Handlebars + SpEL template expansion in parallel, parameterised by `TatamiTestsModelGeneratorParameter`. This is the component that decides what files this repository *contains*. |
+| `generator-maven-plugin` | `generator-modules` | Makes the engine runnable from a build. Exposes goals `generate` and `checksum` (`TatamiTestsProjectGenerateMojo`, `TatamiTestsProjectCalculateChecksumMojo` over `AbstractTatamiTestsProjectMojo`), resolves `mvn:` template URIs, and scans configured packages for `@TemplateHelper`/`@ContextAccessor` contributions before delegating. The checksum goal is what detects that a generated file drifted from its template. |
+| `generator-template` | `generator-modules` | The template bundle the generator expands: `.hbs` sources for model POMs, `judo.sh`/`judo.properties`/`judo-karaf.env`, Karaf `feature.xml`, and the `build.yml`/`playwright-e2e.yml` CI workflows, indexed by the `tatami-tests.yaml` registry. `ModelHelper` supplies the name transformations templates call; `StoredVariableHelper` carries per-thread context across a parallel generation run. |
+| `models` | `models` | Aggregator over the fixture model projects (`ActionGroupTest`, `ApplicationSelectionTest`, `CardsAndLabelsTest`, `CRUDActionsTest`, `OperationParametersTest`, `SimpleOrderManagement`, `RelationTest`, `DebateTest` and further models in the tree). Its own `model-modules` profile builds the `.model` artifacts; `application-modules` builds each `<Name>/application` — backend `app`, `rest`, `sdk`, `schema`, `interceptors`, `frontend-react`, `launcher`, `karaf-features` and `integration-test`. `models/Sandbox` is a local-only playground and must never be committed with changes. |
+| `e2e` | `e2e` | Playwright end-to-end suite entry point, built only under `-De2e=true`. The directory is materialised by the generator/CI flow rather than tracked at rest, which is why a bare checkout has no `e2e/`. Scope is per model and per actor, gated by `playwrightTest: true` on the model and `testActor: true` on the actor in `test-models.yaml`. |
+| `karaf-features` | `dist` | The aggregated OSGi feature repository: one feature per fixture model, one per actor React frontend bundle, plus the `tatami-tests-all` roll-up that a container installs in a single command. |
+| `karaf-offline` | `dist` | An offline Apache Karaf assembly with the features pre-provisioned and runtime config (`org.ops4j.pax.logging.cfg`, `users.properties`) baked in, so a test run is reproducible without resolving bundles from a repository. |
+| `docker` | `dist` | Packages that Karaf assembly as a container image — the artifact CI and manual test environments actually boot. |
 
-| Module | Type | Purpose |
-|--------|------|---------|
-| `generator-engine/` | Java library | Orchestrates code generation: loads YAML descriptors, manages Handlebars/SpEL template execution with parallel processing via `TatamiTestModelGenerator` |
-| `generator-template/` | Resource bundle | Contains Handlebars `.hbs` templates and `tatami-tests.yaml` registry mapping templates to SpEL expressions; includes `ModelHelper` (name transformations) and `StoredVariableHelper` (ThreadLocal context) |
-| `generator-maven-plugin/` | Maven plugin | Exposes `generate` and `checksum` goals; resolves Maven artifact URIs, scans classpath for `@TemplateHelper`/`@ContextAccessor` classes, delegates to engine |
-| `generator-overrides/` | Resource bundle | Custom template overrides layered on top of base templates |
-
-### Model Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `models/<Name>/` | JUDO model project | Each contains a `.model` file (JUDO DSL), `application/` (generated backend + frontend), and optionally `application/e2e/` (Playwright tests) |
-
-### Distribution Layer
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `karaf-features/` | Karaf feature | Aggregated OSGi feature definitions — per-model features, per-actor React frontend bundles, and `tatami-tests-all` aggregate |
-| `karaf-offline/` | Karaf assembly | Offline Karaf distribution for reproducible deployments |
-| `docker/` | Docker image | Container image assembly for the Karaf runtime |
-
-## Technology Stack
-
-### Core Technologies
-- **Apache Karaf 4.4.7** — OSGi runtime container
-- **Keycloak 23.0** — Authentication and authorization
-- **React** — Generated frontend framework
-- **Eclipse EMF** — Model representation framework
-- **Epsilon Runtime** — Model transformation engine
-- **Handlebars 4.4.0** — Template engine for code generation
-- **Spring Expression Language 5.0** — Dynamic expressions in templates
-- **Jackson 2.17.2** — YAML/JSON serialization for model descriptors
-- **Lombok 1.18.34** — Java boilerplate reduction
-
-### Build & Quality
-- **Maven 3.9.2** with Maven Wrapper and Flatten Plugin for CI-friendly `${revision}` versioning
-- **mvnd 1.0-m6-m40** — Maven Daemon for parallel builds
-- **Playwright** — End-to-end testing framework
-- **AssertJ 3.4.1** — Test assertions
-- **HSQLDB** — Default embedded database (PostgreSQL optional)
-- **Maven Bundle Plugin 5.1.9** — OSGi bundle generation
-
-## Build Commands
+## Build commands
 
 ```bash
 # Full parallel build (recommended, uses mvnd)
@@ -129,6 +103,14 @@ mvn install -DskipDist -DrunServer
 ```
 
 > **Note:** Maven Wrapper (`mvnw`) is available but the project primarily uses SDKMAN-managed `mvnd` for parallel builds.
+
+Further repo-root helpers: `full-build-frontend-models.sh` (frontend model
+build only), `compare-from-esm.sh` (ESM-derived output comparison),
+`prepare-test-model-module.sh` (scaffold a model module),
+`refresh-playwright-test.sh` (refresh generated E2E specs), `run-keycloak.sh` /
+`run-postgres.sh` (start the auth server / optional database),
+`ssh-tatami-tests-vm.sh` (connect to the test VM) and `tatami-health-check.py`
+(environment sanity check).
 
 ### Maven Profiles
 
@@ -164,21 +146,49 @@ mvn install -DskipDist -DrunServer
 | `skipKaraf` | Skip Karaf assembly |
 | `skipDocker` | Skip Docker image creation |
 
-## Key Configuration Files
+## Technology stack
 
-| File | Purpose |
-|------|---------|
-| `test-models.yaml` | Source of truth: defines all test models, actors, and feature flags (playwrightTest, testActor) |
-| `pom.xml` | Root POM with `${revision}` CI-friendly versioning, all JUDO dependency versions, and profile definitions |
-| `.mvn/jvm.config` | JVM settings: 3GB heap, UTF-8 encoding, module access flags |
-| `.sdkmanrc` | SDKMAN tool versions: Java 21.0.4-zulu, Maven 3.9.2, mvnd 1.0-m6-m40 |
-| `generator-template/src/main/resources/tatami-tests.yaml` | Template registry: maps template names to Handlebars files and SpEL expressions |
-| `full-build-parallel.sh` | Full build orchestration script (6 sequential phases with mvnd parallelism) |
-| `regenerate-project.sh` | Builds generator, runs it, copies output to repo root |
-| `.github/workflows/build.yml` | Main CI/CD pipeline (generated from template) |
-| `.github/workflows/playwright-e2e.yml` | E2E test pipeline (generated from template) |
+- **Apache Karaf 4.4.7** — OSGi runtime container the generated applications boot in
+- **Keycloak 23.0** — authentication and authorization for the test actors
+- **React** — generated frontend framework
+- **Eclipse EMF** — model representation framework
+- **Epsilon Runtime** — model transformation engine
+- **Handlebars 4.4.0** — template engine for code generation
+- **Spring Expression Language 5.0** — dynamic expressions in templates
+- **Jackson 2.17.2** — YAML/JSON serialisation of the model descriptors
+- **Lombok 1.18.34** — Java boilerplate reduction
+- **Maven 3.9.2** with Maven Wrapper and Flatten Plugin for CI-friendly `${revision}` versioning
+- **mvnd 1.0-m6-m40** — Maven Daemon for parallel builds
+- **Playwright** — end-to-end browser testing
+- **AssertJ 3.4.1** — test assertions
+- **HSQLDB** — default embedded database (PostgreSQL optional)
+- **Maven Bundle Plugin 5.1.9** — OSGi bundle generation
 
-## Development Environment
+## Architecture pointers
+
+- `test-models.yaml` is the single source of truth for the fixture set: every
+  model, its actors, and the `playwrightTest` / `testActor` flags that decide
+  which E2E jobs CI generates.
+- The root `pom.xml` carries `${revision}` versioning, every pinned JUDO
+  framework dependency version (full build timestamps, e.g.
+  `1.1.0.20260203_104819_8c879552_develop`), and all profiles above.
+- `generator-template/src/main/resources/tatami-tests.yaml` is the template
+  registry mapping template names to their `.hbs` files and SpEL expressions.
+- Toolchain pinning lives in `.sdkmanrc` (Java 21.0.4-zulu, Maven 3.9.2, mvnd
+  1.0-m6-m40) and `.mvn/jvm.config` (3 GB heap, UTF-8, module access flags).
+- CI is itself generated: `.github/workflows/build.yml` (main pipeline) and
+  `.github/workflows/playwright-e2e.yml` (E2E pipeline) come from the templates
+  under `generator-template/src/main/resources/github/workflows/`.
+- `full-build-parallel.sh` orchestrates the full build in six sequential phases
+  with `mvnd` parallelism inside each; `regenerate-project.sh` builds the
+  generator, runs it, and copies its output back over the repo root.
+- [README.md](README.md) — overview, build instructions, per-model descriptions.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution guidelines and environment setup.
+- [.github/CIFLOW.md](.github/CIFLOW.md) — CI/CD orchestration and branching strategy.
+- [generator-maven-plugin/README.md](generator-maven-plugin/README.md) — plugin configuration and template override mechanism.
+- [PlaywrightTests.md](PlaywrightTests.md) — E2E test catalog.
+
+## Development environment
 
 **Required:**
 - Java 21 JDK (Zulu 21.0.4 recommended)
@@ -192,29 +202,111 @@ mvn install -DskipDist -DrunServer
 - Keycloak (for authentication testing — use `run-keycloak.sh`)
 - PostgreSQL (optional DB — use `run-postgres.sh`, HSQLDB is default)
 
-## Git Workflow
+## Git workflow
 
-- **Main Branch:** `develop`
-- **Release Branch:** `master`
+- **Main branch:** `develop` · **Release branch:** `master`
 - **Versioning:** CI-friendly `${revision}` (currently `1.0.0-SNAPSHOT`)
 - **Branch naming:** `feature/JNG-<number>_<summary>`, `bugfix/JNG-<number>_<summary>`, `release/<version>`
-- **Rule:** Every commit must reference a JIRA ticket (`JNG-xxx`)
-- **Generated files:** Do not hand-edit. Modify `test-models.yaml` or generator templates, then run `./regenerate-project.sh`
+- **Rule:** every commit must reference a JIRA ticket (`JNG-xxx`)
+- **Generated files:** do not hand-edit. Modify `test-models.yaml` or generator templates, then run `./regenerate-project.sh`
 
-## Important Notes
+## Scope guard — invariants an edit must not break
 
-1. **This project is highly generative.** Most Maven POMs, GitHub workflows, Karaf features, and shell scripts are generated from Handlebars templates. Always edit `test-models.yaml` and templates instead of generated files.
-2. **The Sandbox model is local-only.** Changes to `models/Sandbox/` must never be committed. Use `untrack-changes.sh` in the Sandbox folder to ignore local changes.
-3. **Build memory requirements** are significant: ~1 GB per parallel thread. With 8 cores, 8 GB RAM is needed.
-4. **Template overrides** use a layered system: last URI wins, `.override.hbs` decorates, `exclude: true` removes, `.generator-ignore` prevents overwrites.
-5. **E2E tests** require `playwrightTest: true` on the model and `testActor: true` on actors in `test-models.yaml`.
-6. **Frontend dev server** is available via `mvn install -DskipDist -DrunServer` at `http://localhost:5555` for rapid UI iteration.
-7. **Version pinning**: All JUDO framework dependency versions are pinned with full build timestamps in the root `pom.xml` (e.g., `1.1.0.20260203_104819_8c879552_develop`).
+1. **This project is highly generative.** Most Maven POMs, GitHub workflows,
+   Karaf features and shell scripts are generated from Handlebars templates.
+   Always edit `test-models.yaml` and the templates instead of generated files.
+2. **The Sandbox model is local-only.** Changes to `models/Sandbox/` must never
+   be committed. Use `untrack-changes.sh` in the Sandbox folder to ignore local
+   changes.
+3. **Build memory requirements are significant** — ~1 GB per parallel thread.
+   With 8 cores, 8 GB RAM is needed.
+4. **Template overrides are layered**: last URI wins, `.override.hbs` decorates,
+   `exclude: true` removes, `.generator-ignore` prevents overwrites.
+5. **E2E tests require both flags** — `playwrightTest: true` on the model and
+   `testActor: true` on the actor in `test-models.yaml`.
+6. **Frontend dev server** is available via `mvn install -DskipDist -DrunServer`
+   at `http://localhost:5555` for rapid UI iteration.
+7. **Version pinning is exact** — all JUDO framework dependency versions are
+   pinned with full build timestamps in the root `pom.xml`. Loosening one turns
+   a deterministic regression signal into an unreproducible one.
+8. **A bare `mvn clean install` builds nothing but the parent** — every reactor
+   entry is profile-gated. A "build passed" claim without the relevant `-D`
+   switch is meaningless here.
 
-## Related Documentation
+## Code instructions
 
-- [README.md](README.md) — Project overview, build instructions, test model descriptions
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines and environment setup
-- [.github/CIFLOW.md](.github/CIFLOW.md) — CI/CD workflow orchestration and branching strategy
-- [generator-maven-plugin/README.md](generator-maven-plugin/README.md) — Generator plugin configuration and template override mechanism
-- [PlaywrightTests.md](PlaywrightTests.md) — E2E test catalog
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+
+<!-- dox-doctrine -->
+## Documentation Update Protocol (WRITE discipline)
+
+Per-directory `AGENTS.md` files form a tree. Each directory `AGENTS.md` is the
+per-file record for the files in that directory. This module-root `AGENTS.md`
+holds doctrine + architecture pointers only — never a per-file index.
+
+**Keep the root lean.** This file loads into every agent turn — every byte costs
+tokens on every turn. A verbose root file buries the rules the model must follow
+(signal dilution) and measurably degrades adherence; a lean file keeps doctrine
+salient. Default assumption: your update does NOT belong in the root — route it
+by the table below.
+
+**Route every doc update by kind:**
+
+| Kind of update | Goes in |
+|---|---|
+| New file in a directory, or its per-file detail / change history | Nearest directory `AGENTS.md`. Add a `` | `<basename>` | <purpose> | `` row, path-alphabetical. |
+| Data flow, protocol, architecture rationale | `docs/architecture.md` or a `docs/<topic>.md` |
+| End-user / developer setup | `README.md` |
+| Cross-cutting rule every agent needs every turn (rare) | this module-root `AGENTS.md` |
+
+**Read before editing (chain walk).** Before editing a file, read the nearest
+`AGENTS.md` chain root→leaf so you know the file's recorded purpose, contracts,
+and change history. Do not edit blind.
+
+**Update after editing (closeout pass).** After changing a file, update its row
+in the nearest directory `AGENTS.md`: find the file's row, update its purpose in
+place; if absent, add it in path-alphabetical order. New directory → scaffold
+its `AGENTS.md`. One row per file. The purpose carries a one-line summary, key
+exported symbols, contracts/invariants, and `See change: <id>` history.
+
+**Row style (caveman).** Short declarative fragments. Drop articles. Subject →
+verb → object, present tense. One fact per row. Prefer concrete tokens (paths,
+symbols, env vars) over prose. Keep identifiers verbatim.
+
+**Size rule — split an over-large directory `AGENTS.md` file-based.** pi
+auto-injects a directory `AGENTS.md` on every turn when cwd sits at/below it, so
+an over-large directory `AGENTS.md` is not supported. Split it file-based: a row
+exceeding the length threshold promotes to a per-file `<File>.AGENTS.md`
+sidecar carrying that file's full detail (including every `See change:`). The
+sidecar is pull-only — its name is not `AGENTS.md`, so pi never auto-injects it
+— yet it stays search-indexed (`agents` doc_type). The directory `AGENTS.md`
+keeps a one-line summary plus a `→ see `<File>.AGENTS.md`` pointer. Rows within
+the threshold stay verbatim (lossless).
+
+## Finding docs (READ discipline)
+
+`kb_*` tools are faster and cheaper than raw search — they return a one-line
+purpose + key exports per file, not raw bytes. **This fires on the ACTION, not
+the intent** — before you `grep`/`rg` for a symbol, `cat`/read a file to learn
+what it does, or chase an import, the kb call goes first. It fires **even
+mid-task when you already know the file**; knowing the file does not exempt you.
+When your reflex is the left column, run the right column instead:
+
+| You're about to… | Do this FIRST instead |
+|---|---|
+| `grep -rn "SymbolName" src/` — find where a fn / type / const lives | `kb_search --doc-type agents "SymbolName"` — tree indexes key exports per file |
+| `grep -rn "feature\|topic" src/` — how does X work / where's X handled | `kb_search "feature topic"` |
+| `cat` / read a file just to learn its purpose before editing | `kb agents <path>` — one-line purpose + exports + change history |
+| chase imports / callers across files | `kb_neighbors <path\|heading>` |
+| read one doc section in full | `kb_get <path> <section>` |
+
+**Fall-through (explicit):** if the kb call returns nothing relevant, `rg` /
+source read is allowed — then add the missing directory `AGENTS.md` row per the
+WRITE discipline. kb does NOT replace grep; it goes first.
