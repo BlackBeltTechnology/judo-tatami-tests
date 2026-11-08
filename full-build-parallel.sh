@@ -2,7 +2,7 @@
 set -e
 
 source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk env
+sdk env install
 
 MVND_OPTS=$(cat << EOF
 -Dmvnd.threads=4
