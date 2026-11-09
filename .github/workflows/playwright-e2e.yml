@@ -24,10 +24,10 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
+      - name: 🛠️ setup Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24.13.1
 
       - name: 🛠 Project context
         id: context
@@ -79,7 +79,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: 🛠 Install pnpm
         with:
-          version: 8
+          version: 10.15.0
           run_install: false
 
       - name: 🔢 Get pnpm store directory
@@ -137,10 +137,10 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
+      - name: 🛠️ setup Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24.13.1
 
       - name: 🛠 Project context
         id: context
@@ -192,7 +192,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: 🛠 Install pnpm
         with:
-          version: 8
+          version: 10.15.0
           run_install: false
 
       - name: 🔢 Get pnpm store directory
@@ -250,10 +250,10 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
+      - name: 🛠️ setup Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24.13.1
 
       - name: 🛠 Project context
         id: context
@@ -305,7 +305,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: 🛠 Install pnpm
         with:
-          version: 8
+          version: 10.15.0
           run_install: false
 
       - name: 🔢 Get pnpm store directory
@@ -363,10 +363,10 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
+      - name: 🛠️ setup Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24.13.1
 
       - name: 🛠 Project context
         id: context
@@ -418,7 +418,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: 🛠 Install pnpm
         with:
-          version: 8
+          version: 10.15.0
           run_install: false
 
       - name: 🔢 Get pnpm store directory
@@ -476,10 +476,10 @@ jobs:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
 
-      - name: 🛠️ setup Node 18
+      - name: 🛠️ setup Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24.13.1
 
       - name: 🛠 Project context
         id: context
@@ -531,7 +531,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: 🛠 Install pnpm
         with:
-          version: 8
+          version: 10.15.0
           run_install: false
 
       - name: 🔢 Get pnpm store directory
