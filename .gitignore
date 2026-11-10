@@ -76,3 +76,8 @@ wercker.env
 /.pi/
 /.dual-engine-stacks/
 /.generated-files
+
+# --- pi generated state (JNG-6349): never commit ---
+.pi/dashboard/
+.pi/memory/
+.pi/**/*.log
