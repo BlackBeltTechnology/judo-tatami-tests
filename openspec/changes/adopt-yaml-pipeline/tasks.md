@@ -18,6 +18,8 @@ Role: downstream product of judo-esm-fullstack-project-template (rank 11). Verif
 - [x] 1.3 Check each test project's `.generator-ignore` for protected poms in the master Migration Plan list (8 + 2 per actor); any hit is a partial-protection hazard. Migrate it per the master design (fragments), never by keeping the workflow-mode pom.
 - [x] 1.4 If a test project needs the workflow layout (a test that exercises the workflow plugins themselves), set `usePipeline=false` in that project's `generator-parameter.properties` and record why.
 
+- [ ] 1.5 Scope expansion 2 (JNG-6461): set `judo-esm-fullstack-project-template-version`, `judo-tatami-pipeline-version` and `judo-tatami-version` in the root `pom.xml` to the new feature CI versions (built on the fixed judo-meta-esm / judo-meta-expression-asm) and re-run TP-29.
+
 ## F. Folded test tasks (test-plan.md, automated rows)
 
 - [x] Add product-itest test: REG downstream product — the existing CI build of this module is the test; copy harness glue from
