@@ -18,7 +18,7 @@ Role: downstream product of judo-esm-fullstack-project-template (rank 11). Verif
 - [x] 1.3 Check each test project's `.generator-ignore` for protected poms in the master Migration Plan list (8 + 2 per actor); any hit is a partial-protection hazard. Migrate it per the master design (fragments), never by keeping the workflow-mode pom.
 - [x] 1.4 If a test project needs the workflow layout (a test that exercises the workflow plugins themselves), set `usePipeline=false` in that project's `generator-parameter.properties` and record why.
 
-- [ ] 1.5 Scope expansion 2 (JNG-6461): set `judo-esm-fullstack-project-template-version`, `judo-tatami-pipeline-version` and `judo-tatami-version` in the root `pom.xml` to the new feature CI versions (built on the fixed judo-meta-esm / judo-meta-expression-asm) and re-run TP-29.
+- [x] 1.5 Scope expansion 2 (JNG-6461): set `judo-esm-fullstack-project-template-version`, `judo-tatami-pipeline-version` and `judo-tatami-version` in the root `pom.xml` to the new feature CI versions (built on the fixed judo-meta-esm / judo-meta-expression-asm) and re-run TP-29.
 
 ## F. Folded test tasks (test-plan.md, automated rows)
 
@@ -34,3 +34,4 @@ Role: downstream product of judo-esm-fullstack-project-template (rank 11). Verif
 - 1.3: tracked `.generator-ignore` files list only `playwright/helpers/ApiHelper.ts`, `playwright/playwright.config.ts` or nothing; no protected pom from the Migration Plan list. Zero hits, nothing to migrate.
 - 1.4: no test exercises the workflow plugins themselves; all projects stay on the default `usePipeline=true`. No workflow-mode project.
 - TP-29: CI-equivalent build (`-DskipApplicationBuild -DgenerateApplication compile`, then `-DskipKaraf -DskipDocker -DskipSchemaCli -DskipSchemaDocker install`, `-f models/<Name>`) green for all 8 projects on feature and on develop. Same reactor module count, 0 JUnit tests on both (the CI build runs none; Playwright is the separate E2E workflow), identical compiled class / frontend dist / schema output counts.
+- 1.5 (JNG-6461): root `pom.xml` now pins template `1.0.0.20261204_192819_ed8cce81_feature_…`, judo-tatami-pipeline `1.1.0.20261204_183331_2a3025e1_feature_…`, judo-tatami `1.1.0.20261204_183012_81b02659_feature_…` (tatami-client unchanged). No regeneration: no generated/tracked file embeds these values. TP-29 re-run in clean worktrees: 8/8 green on feature and develop, identical module/class/frontend/schema counts, 0 JUnit tests on both; 0 `ArrayIndexOutOfBounds` / `ASM Transformations failed` hits in all generate+build logs.
