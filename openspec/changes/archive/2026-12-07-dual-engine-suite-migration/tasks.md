@@ -1,3 +1,5 @@
+> **Archived 2026-12-07 with 30 open tasks.** The open tasks below were not done in this change: they are dropped from PR #287 and move to a follow-up change if still needed. Specs were not synced to `openspec/specs` (`--skip-specs`), because the open tasks leave their requirements unmet.
+
 # Tasks
 
 Conventions. `RUN <Model> <actor>` = `JUDO_RUNTIME_PACK_DIR=target/frontend-runtime-packs scripts/run-dual-engine-e2e.sh <Model> <actor>`
