@@ -38,12 +38,11 @@ const astronomerView = ViewAstronomerTransferObject_View.transferObject_View;
 const astronomerViewActions = ViewAstronomerTransferObject_View.actions;
 
 /**
- * The Astronomer link declares two display parts, `name` and `born`, so its
- * rendered value is both — the date in the locale format the runtime displays.
- * The pattern asserts that shape without restating the formatting rules.
+ * The Astronomer link declares two display parts, `name` and `born`, but a link
+ * shows only its first part, so its rendered value is the name alone.
  */
 function linkedLabel(name: string): RegExp {
- return new RegExp(`^${name} \\d{1,2}/\\d{1,2}/\\d{4}$`);
+ return new RegExp(`^${name}$`);
 }
 
 async function openGalaxyList(page: Page): Promise<void> {
@@ -117,8 +116,7 @@ async function createAstronomer(
  await forms.setTemporalValue(page, astronomerForm.born.id, born);
  await byTestId(page, testIds.button(astronomerFormActions.create)).click();
 
- // The link renders every modeled display part of its target, so the expected
- // label is the name followed by the formatted date rather than the name alone.
+ // The link shows the first display part of its target, the name.
  const label = linkedLabel(name);
  await expect(forms.getInput(page, astronomerField)).toHaveValue(label);
 

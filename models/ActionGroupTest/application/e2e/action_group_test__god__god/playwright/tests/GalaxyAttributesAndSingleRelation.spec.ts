@@ -134,9 +134,9 @@ async function prepareGalaxy(page: Page, name: string): Promise<void> {
   await filterByName(page, name);
 }
 
-/** The link renders every modeled display part of its target. */
+/** The link shows the first display part of its target, the name. */
 function astronomerLabel(name: string): RegExp {
-  return new RegExp(`^${name}( |$)`);
+  return new RegExp(`^${name}$`);
 }
 
 test("filters the created galaxy out of the seeded list and restores it", async ({
@@ -252,8 +252,10 @@ test("drives every modeled action of the single astronomer relation", async ({
 
   // Unset clears the relation without touching the target record.
   await unsetAstronomer(page);
+  // Create is disabled while the owner has unsaved changes, so the unset is saved first.
+  await saveOwner(page);
 
-  // Create stages a new target into the relation; the owner's save persists it.
+  // Create on the saved owner persists the new target through the relation's own endpoint.
   await byTestId(
     page,
     testIds.fieldRole(astronomerField, "button", "create"),
@@ -313,6 +315,8 @@ test("replaces an astronomer created through the relation selector", async ({
   await openGalaxy(page, name);
 
   await unsetAstronomer(page);
+  // Create is disabled while the owner has unsaved changes, so the unset is saved first.
+  await saveOwner(page);
   await byTestId(
     page,
     testIds.fieldRole(astronomerField, "button", "create"),
