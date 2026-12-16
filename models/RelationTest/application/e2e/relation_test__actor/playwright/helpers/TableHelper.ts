@@ -356,7 +356,7 @@ export class TableHelper {
 
       const moved = await grid.evaluate((root, scroll) => {
         const elements = [root, ...root.querySelectorAll<HTMLElement>('*')];
-        const canScroll = (element: HTMLElement, direction: 'horizontal' | 'vertical') => {
+        const canScroll = (element: Element, direction: 'horizontal' | 'vertical') => {
           const style = getComputedStyle(element);
           const overflow = direction === 'horizontal' ? style.overflowX : style.overflowY;
           const permitsScroll = overflow === 'auto' || overflow === 'scroll' || overflow === 'hidden';

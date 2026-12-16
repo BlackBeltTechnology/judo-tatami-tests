@@ -1,5 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import {
+  getButtonGroupDropdownTestId,
+  getButtonGroupTestId,
   getButtonTestId,
   getCellTestId,
   getColumnHeaderTestId,
@@ -51,16 +53,20 @@ function tableId(id: string): string {
   return required(table.sourceId ?? table['xmi:id'] ?? '', 'table ID');
 }
 
-function button(button: ButtonInput, generatedActionType?: string): Button {
-  if ('id' in button && !('sourceId' in button) && !('xmi:id' in button)) {
+function isGeneratedButton(input: ButtonInput): input is GeneratedButton {
+  return 'id' in input && !('sourceId' in input) && !('xmi:id' in input);
+}
+
+function button(input: ButtonInput, generatedActionType?: string): Button {
+  if (isGeneratedButton(input)) {
     return {
-      'xmi:id': required(button.id, 'button ID'),
-      actionDefinition: { '@type': required(generatedActionType ?? button.actionType ?? '', 'button action type') }
-    } as Button;
+      'xmi:id': required(input.id, 'button ID'),
+      actionDefinition: { '@type': required(generatedActionType ?? input.actionType ?? '', 'button action type') }
+    };
   }
 
-  required(button.sourceId ?? button['xmi:id'] ?? '', 'button ID');
-  return button;
+  required(input.sourceId ?? input['xmi:id'] ?? '', 'button ID');
+  return input;
 }
 
 export const testIds = {
@@ -68,6 +74,13 @@ export const testIds = {
   input: (fieldId: string) => getFieldRoleTestId(element(fieldId), 'input'),
   fieldRole: (fieldId: string, ...roles: string[]) =>
     getFieldRoleTestId(element(fieldId), ...roles.map(role => required(role, 'field role'))),
+  /**
+   * A modeled button group: a layout container, so it carries the descriptor's `_id`, not a button id.
+   * The runtime renders its members in a dropdown opened by `<group>::dropdown`.
+   */
+  buttonGroup: (groupId: string) => getButtonGroupTestId({ 'xmi:id': required(groupId, 'button group ID') }),
+  buttonGroupDropdown: (groupId: string) =>
+    getButtonGroupDropdownTestId({ 'xmi:id': required(groupId, 'button group ID') }),
   button: (modelButton: ButtonInput, generatedActionType?: string) =>
     getButtonTestId(button(modelButton, generatedActionType)),
   fieldButton: (fieldId: string, modelButton: ButtonInput, generatedActionType?: string) =>
