@@ -6,7 +6,7 @@ Make sure your environment meets the requirements in the parent project's [CONTR
 
 - **Java 21** JDK (Zulu 21.0.4 recommended, managed via SDKMAN)
 - **Maven** through the project wrapper `./mvnw` (no local Maven install needed)
-- **mvnd** (optional, opt-in with `JUDO_MVN=mvnd`) for parallel builds
+- **mvnd** (the default Maven of the build scripts, via SDKMAN, `JUDO_MVN` unset; without it they fall back to `./mvnw` with a notice, `JUDO_MVN=mvnw` forces `./mvnw`)
 
 ## Code Structure
 

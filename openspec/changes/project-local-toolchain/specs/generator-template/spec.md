@@ -35,14 +35,25 @@ The generated `.gitignore` of a reference project SHALL contain `.nodejs` (the N
 - **WHEN** the reference project root is regenerated
 - **THEN** `pnpmw` pins the default Node, pnpm and frontend-maven-plugin versions, `maven-wrapper.properties` points at the default Maven version in the default repository, and `.sdkmanrc` pins the default JDK and mvnd
 
-### Requirement: Reference `judo.sh` SHALL select Maven through the project wrapper
+### Requirement: Reference `judo.sh` SHALL select Maven through JUDO_MVN with the mvnd default
 
-The `judo.sh` template of the reference project SHALL run Maven through the project's `mvnw` by default. `JUDO_MVN` SHALL be able to select `mvnd` only (any other value SHALL be rejected), and `JUDO_SDKMAN=0` SHALL skip sdkman. `JUDO_MVN` validation and argument parsing SHALL precede the sdkman call. It SHALL NOT contain `install_maven_wrapper` or a bare `mvn`/`mvnd` command.
+The `judo.sh` template of the reference project SHALL select the Maven of the build commands through `JUDO_MVN`: `mvnd` by default, the project's `./mvnw` as fallback or on `JUDO_MVN=mvnw`, any other value rejected. `JUDO_MVN` SHALL be validated before the usage, the profile and sdkman, and resolved lazily after sdkman. `JUDO_SDKMAN=0` SHALL skip sdkman. It SHALL NOT contain `install_maven_wrapper` or a bare `mvn`/`mvnd` command.
 
-#### Scenario: Default and opt-in Maven selection
+#### Scenario: Selection order
 - **WHEN** the generated `judo.sh` is scanned
-- **THEN** `mvnw` of the project root is the default Maven
-- **AND** `mvnd` appears only in the `JUDO_MVN` opt-in branch and its documentation
+- **THEN** `validate_judo_mvn` is called before the usage, the profile and `setup_sdkman`
+- **AND** `resolve_maven` (once-only) is called only inside the build functions and commands, before the first `"$MVN"` invocation and, for `update`, after `sdkman_selfupdate`
+
+#### Scenario: Default, fallback and wrapper Maven
+- **WHEN** `JUDO_MVN` is unset or empty
+- **THEN** `mvnd` is selected when it is on the PATH (`mvnd.cmd` under MSYS/Cygwin), otherwise `./mvnw` with one stderr notice
+- **AND** `JUDO_MVN=mvnw` (or `mvnw.cmd`, or the path of this project's `./mvnw`) selects `./mvnw`
+- **AND** an explicit `JUDO_MVN=mvnd` exits naming `JUDO_MVN=mvnw` when it cannot be executed, and trying `mvnd.cmd` under MSYS/Cygwin before failing
+- **AND** the daemon is stopped and purged whenever the selected Maven is `mvnd`, and the version helper stays on `./mvnw`
+
+#### Scenario: Usage
+- **WHEN** the usage text is read
+- **THEN** it names `mvnd` as the default with its embedded Maven, the `./mvnw` fallback and `JUDO_MVN=mvnw`
 
 #### Scenario: Invoked executions exist
 - **WHEN** the generated `judo.sh` is scanned for `goal@execution-id` invocations
@@ -70,7 +81,7 @@ The repository `.gitattributes` SHALL store the `*.cmd.hbs` templates byte for b
 
 ### Requirement: Committed scripts and module documentation SHALL run Maven through the wrapper
 
-The committed, non-generated shell scripts of the repository root and of the reference projects (everything but the generated `judo.sh`) and the module documentation (`README.md`, `AGENTS.md`, `CONTRIBUTING.md`) SHALL NOT use a bare `mvn` or `mvnd` command; they SHALL use `./mvnw`, and `mvnd` only as an explicit opt-in (`JUDO_MVN=mvnd`). The module `.sdkmanrc` SHALL pin the JDK only.
+The committed, non-generated shell scripts (everything but the generated `judo.sh`) and the module documentation (`README.md`, `AGENTS.md`, `CONTRIBUTING.md`) SHALL NOT use a bare `mvn` or `mvnd` command; they SHALL use `./mvnw` or the selected `$MVN`. The documentation SHALL name `mvnd` as the default and `JUDO_MVN=mvnw` as the wrapper switch. The module `.sdkmanrc` SHALL pin the JDK only.
 
 #### Scenario: No bare Maven command
 - **WHEN** the committed scripts and documentation are scanned for command lines that start with `mvn` or `mvnd`
@@ -78,7 +89,12 @@ The committed, non-generated shell scripts of the repository root and of the ref
 
 ### Requirement: Regenerating the reference projects SHALL be gated by the static checks
 
-`regenerate-project.sh` SHALL run Maven through `./mvnw` (`JUDO_MVN=mvnd` opts into the daemon, any other value is rejected) and, after copying the regenerated files over the repository, SHALL run the generator-template unit tests so that a stale or non-conforming reference root fails the flow.
+`regenerate-project.sh` SHALL run the generator-template unit tests after copying the regenerated files over the repository, so that a stale or non-conforming reference root fails the flow. It and the `full-build-*.sh` scripts SHALL select Maven through `toolchain-env.sh`.
+
+#### Scenario: Maven selection of the scripts
+- **WHEN** a script runs with `JUDO_MVN` unset, `JUDO_MVN=mvnw`, `JUDO_MVN=mvnd` or an invalid value
+- **THEN** it uses `mvnd` (falling back to `./mvnw` with one notice when missing), `./mvnw`, `mvnd` (exit 22 without it) or exits 22 before sdkman
+- **AND** a failing sdkman only warns under `set -e`, and `JUDO_SDKMAN=0` skips it
 
 #### Scenario: Stale reference root fails the regeneration flow
 - **WHEN** `regenerate-project.sh` finishes copying the regenerated files and a reference root violates the toolchain contract

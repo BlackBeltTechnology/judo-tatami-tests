@@ -39,7 +39,7 @@ the fault to that model front end rather than to the shared transformation core.
 
 **Repository:** BlackBeltTechnology/judo-tatami-tests ·
 **License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4) ·
-**Build:** Maven through `./mvnw` (+ opt-in `mvnd` 1.0.2 for parallel builds), `${revision}` = `1.0.0-SNAPSHOT`.
+**Build:** Maven through `./mvnw` (+ `mvnd` 1.0.2, the default Maven of the build scripts and `judo.sh`; `JUDO_MVN=mvnw` selects `./mvnw`), `${revision}` = `1.0.0-SNAPSHOT`.
 
 ## Reactor map
 
@@ -76,7 +76,7 @@ Activate the layer you need with the property in the profile table below.
 ## Build commands
 
 ```bash
-# Full parallel build (JUDO_MVN=mvnd opts into the Maven daemon)
+# Full parallel build (mvnd is the default; JUDO_MVN=mvnw selects ./mvnw, mvnd missing falls back to ./mvnw with a notice)
 ./full-build-parallel.sh
 
 # Standard Maven build
@@ -102,7 +102,7 @@ Activate the layer you need with the property in the profile table below.
 # Then open http://localhost:5555
 ```
 
-> **Note:** Always use the project-local Maven wrapper `./mvnw`; never a bare `mvn`. The Maven daemon is opt-in (`JUDO_MVN=mvnd`).
+> **Note:** Always use the project-local Maven wrapper `./mvnw`; never a bare `mvn`. The build scripts and `judo.sh` use mvnd by default (`JUDO_MVN` unset; no mvnd means `./mvnw` plus one notice); `JUDO_MVN=mvnw` forces `./mvnw`, an explicit `JUDO_MVN=mvnd` requires mvnd. Selection and the guarded `sdk env` (`JUDO_SDKMAN=0` skips sdkman) live in `toolchain-env.sh`.
 
 Further repo-root helpers: `full-build-frontend-models.sh` (frontend model
 build only), `compare-from-esm.sh` (ESM-derived output comparison),
@@ -158,7 +158,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 - **Jackson 2.17.2** — YAML/JSON serialisation of the model descriptors
 - **Lombok 1.18.34** — Java boilerplate reduction
 - **Maven** via the project wrapper `./mvnw`, with Flatten Plugin for CI-friendly `${revision}` versioning
-- **mvnd 1.0.2** — Maven Daemon for parallel builds (opt-in, `JUDO_MVN=mvnd`)
+- **mvnd 1.0.2** — Maven Daemon for parallel builds (default Maven of the scripts; `JUDO_MVN=mvnw` switches to `./mvnw`)
 - **Playwright** — end-to-end browser testing
 - **AssertJ 3.4.1** — test assertions
 - **HSQLDB** — default embedded database (PostgreSQL optional)
@@ -179,7 +179,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
   `.github/workflows/playwright-e2e.yml` (E2E pipeline) come from the templates
   under `generator-template/src/main/resources/github/workflows/`.
 - `full-build-parallel.sh` orchestrates the full build in six sequential phases
-  with opt-in `mvnd` parallelism inside each; `regenerate-project.sh` builds the
+  with `mvnd` parallelism inside each (the default; `JUDO_MVN=mvnw`); `regenerate-project.sh` builds the
   generator, runs it, and copies its output back over the repo root.
 - [README.md](README.md) — overview, build instructions, per-model descriptions.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution guidelines and environment setup.
@@ -192,7 +192,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 **Required:**
 - Java 21 JDK (Zulu 21.0.4 recommended)
 - Nothing for Maven: `./mvnw` provisions it
-- mvnd 1.0.2 (optional, for parallel builds with `JUDO_MVN=mvnd`)
+- mvnd 1.0.2 (default Maven of the scripts, via SDKMAN; without it they fall back to `./mvnw`, `JUDO_MVN=mvnw` forces it)
 - SDKMAN (for toolchain management)
 - ~1 GB RAM per parallel build thread
 

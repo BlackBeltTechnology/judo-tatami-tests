@@ -19,4 +19,9 @@ No test sources exist outside the reference models. The static check (5.1.1) is 
 - [x] 5.2.5 Module OpenSpec change: `generator-template` delta (reference root contract). Update directory `AGENTS.md` rows. Verify `openspec validate --strict` in the module.
 
 
+### 5.3 mvnd default (change `mvnd-default`, section 3)
+- [x] 5.3.1 `ToolchainContractTest` first: mvnd default selection in the generator-template `judo.sh.hbs` and every reference `judo.sh` (validate first, lazy `resolve_maven`, mvnw fallback and `JUDO_MVN=mvnw`, usage), build scripts and module docs; confirmed failing on the previous generator-template.
+- [x] 5.3.2 `judo.sh.hbs` mirrors the ESM selection; `toolchain-env.sh` (mvnd default, `./mvnw` fallback with one notice, `JUDO_MVN=mvnw`, `sdk env` guarded under `set -e`, `JUDO_SDKMAN=0`) shared by `regenerate-project.sh` and the `full-build-*.sh` scripts; module docs and this change's specs aligned.
+- [x] 5.3.3 Regenerate and commit all reference models (only `judo.sh` changes). Verify generator-template tests and one model generation.
+
 Verification notes: 5.1.3 (TP-71) = existing `models/*` CI reactor, run locally as CI does (`./mvnw -f models/<M>`; generation for all 8, full `install` for ActionGroupTest and CRUDActionsTest; Karaf/Docker/schema-docker skipped as in CI). 5.1.1/5.1.2 were red on the pre-change generator-template (12 of 13 failed) and are green now (13/13).

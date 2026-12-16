@@ -5,7 +5,7 @@ The goal of this project is to execute small domain models as a "showreel" for t
 ## Requirements
 
 - **Java 21** (Zulu 21.0.4 via SDKMAN)
-- **Maven** through the project wrapper `./mvnw` (never a bare `mvn`); **mvnd** is opt-in (`JUDO_MVN=mvnd`, via SDKMAN)
+- **Maven** through the project wrapper `./mvnw` (never a bare `mvn`); the build scripts and `judo.sh` use **mvnd** by default (`JUDO_MVN` unset, via SDKMAN; falls back to `./mvnw` with a notice when mvnd is missing), `JUDO_MVN=mvnw` selects `./mvnw`
 - **JVM heap**: 3 GB minimum (configured in `.mvn/jvm.config`)
 - ~1 GB RAM per parallel build thread (8 cores → 8 GB needed)
 
@@ -80,7 +80,7 @@ Each model under `models/` contains:
 
 ### Build Phases
 
-The full build pipeline has six sequential phases (each internally parallelized when mvnd is opted in with `JUDO_MVN=mvnd`):
+The full build pipeline has six sequential phases (each internally parallelized: mvnd is the default Maven of the scripts, `JUDO_MVN=mvnw` uses `./mvnw` instead):
 
 ```mermaid
 flowchart LR

@@ -362,7 +362,7 @@ For **this** upgrade the first `generate-root` still runs the old `judo.sh` with
 - *Alternative:* make the sync read the freshly written pom. Rejected: `judo-generator-commons` change, out of scope.
 
 ### D3: `judo.sh` Maven selection
-`PROJECT_ROOT` is resolved from the script location. `MVN="$PROJECT_ROOT/mvnw"`, unless `JUDO_MVN` is set: its file name must be `mvnd`, `mvnd.cmd` or `mvnd.exe`, otherwise `judo.sh` exits with an error naming `JUDO_MVN`. In `mvnd` mode the selection is printed once, and daemon stop/purge runs only in that mode. The usage notes that mvnd uses its own embedded Maven, not `mavenVersion`. Argument parsing and `JUDO_MVN` validation move before `setup_sdkman`. Informational output (`Java home`, `Schema name`, sdkman's `Using …`, the mvnd notice) goes to stderr. Version evaluation lives in one function used by `start_karaf` and `load_application_image`, exposed as `./judo.sh version` (prints only the version on stdout, no Docker/Karaf). `PROJECT_ROOT` is the script directory. A `model_dir` in `judo.properties` that differs from it is reported as unsupported for the toolchain (warning). It runs `"$PROJECT_ROOT/mvnw" -q -f "${MODEL_DIR}" … -DforceStdout`, with wrapper download output kept off stdout (warm-up `-v` to stderr when Maven is not yet downloaded). This also fixes `start_karaf`'s missing `-f`. An empty `JUDO_MVN` counts as unset.
+`PROJECT_ROOT` is resolved from the script location. `validate_judo_mvn` (syntax only: `mvnd*`, `mvnw`, `mvnw.cmd` or the path of this project's `mvnw`, otherwise an error naming `JUDO_MVN`) runs first. `resolve_maven` runs lazily, once, before the first Maven invocation (after sdkman): unset or empty selects `mvnd` when available, else `MVN="$PROJECT_ROOT/mvnw"` with one stderr notice; `JUDO_MVN=mvnw` selects the wrapper; an explicit `JUDO_MVN=mvnd` that cannot be executed exits naming `JUDO_MVN=mvnw` (bare `mvnd` also tries `mvnd.cmd` under MSYS/Cygwin). A notice is printed for `JUDO_MVN` selections and the fallback, none for the default `mvnd`; daemon stop/purge runs whenever `mvnd` is selected (change `mvnd-default`). The usage notes that mvnd uses its own embedded Maven, not `mavenVersion`. Argument parsing and `JUDO_MVN` validation move before `setup_sdkman`. Informational output (`Java home`, `Schema name`, sdkman's `Using …`, the mvnd notice) goes to stderr. Version evaluation lives in one function used by `start_karaf` and `load_application_image`, exposed as `./judo.sh version` (prints only the version on stdout, no Docker/Karaf). `PROJECT_ROOT` is the script directory. A `model_dir` in `judo.properties` that differs from it is reported as unsupported for the toolchain (warning). It runs `"$PROJECT_ROOT/mvnw" -q -f "${MODEL_DIR}" … -DforceStdout`, with wrapper download output kept off stdout (warm-up `-v` to stderr when Maven is not yet downloaded). This also fixes `start_karaf`'s missing `-f`. An empty `JUDO_MVN` counts as unset.
 
 ### D4: sdkman pins the JDK and mvnd, applied from the project root
 The root `sdkmanrc` becomes a template (`sdkmanJava`, `sdkmanMvnd` parameters, one default per template) with `java=` and `mvnd=` and no `maven=`. Teams change the JDK through the parameter instead of editing a tracked file. The unregistered application `sdkmanrc` is deleted. The product-test generator-templates get the same content with literal defaults. All sdkman calls (`setup_sdkman` and the `update` branch's `sdk selfupdate`/env) go through one function that `cd`s to `PROJECT_ROOT`, runs `sdk env || sdk env install` (no network call when the candidates are installed; installs only missing ones; tolerates candidates retired from the sdkman API), and returns immediately when `JUDO_SDKMAN=0`. README text: sdkman provides the JDK and mvnd, `mvnw` provides Maven, and direct `./mvnw`/`./pnpmw` use needs the pinned JDK in the shell (`sdk env` in the project root, or sdkman's `sdkman_auto_env=true`). `judo.sh` applies it only inside its own process.
@@ -436,7 +436,7 @@ Interactive TTY/Ctrl-C behaviour and Windows runtime stay manual-only.
 - **[Trade-off] `pnpmw.cmd` batch limits; no automated Windows runtime tests.** → Documented; static line-ending checks; Git Bash users use `pnpmw`.
 - **[Trade-off] Product-test defaults duplicated.** → Equality check (D10).
 - **[Risk] Many generated files change** (baselines, reference projects). → Re-captured in the same change, with master deltas to `model-build-pipeline` and `actor-frontend-selection`. Reviewed against an allow-list.
-- **[Risk] Implicit-`mvnd` users see slower builds; mvnd ignores `mavenVersion`.** → `JUDO_MVN=mvnd` documented, mvnd still installed by sdkman, embedded-Maven note in usage.
+- **[Risk] mvnd ignores `mavenVersion`.** → mvnd stays the default (change `mvnd-default`); `JUDO_MVN=mvnw` documented as the pinned-Maven switch, embedded-Maven note in usage, one notice on the `./mvnw` fallback.
 
 ## Migration Plan
 
@@ -445,7 +445,7 @@ Interactive TTY/Ctrl-C behaviour and Windows runtime stay manual-only.
    - commit the new toolchain files (`git add mvnw* pnpmw* .mvn/wrapper .sdkmanrc .gitattributes`);
    - full `judo.sh.hbs` override, or `judo.sh`/`.sdkmanrc` in `.generator-ignore`: merge by hand;
    - full `web-root/pom.xml.hbs` override for a custom SPA (ESM): set `customFrontendDir` (+ `customFrontendDist`), delete the override, regenerate, diff;
-   - keep the daemon: `export JUDO_MVN=mvnd`;
+   - the daemon stays the default; pin the project's Maven with `export JUDO_MVN=mvnw` (or run `JUDO_MVN=mvnw ./judo.sh …`);
    - a hand-made wrapper was replaced: set `mavenVersion` / `MVNW_REPOURL` if needed; optionally delete `maven-wrapper.jar`.
 3. Rollback: pin the previous template versions and regenerate. Tracked toolchain files are deleted, and `judo.sh` returns to sdkman's Maven/mvnd.
 
@@ -475,7 +475,7 @@ Findings that changed the plan (class → action):
 | `packageManager` makes pnpm self-switch (2) | valid, actionable | Field dropped (D9); env + CLI flag in `pnpmw`, env in web-root executions (D5, D7) |
 | web-root shares `.nodejs` under `-T`/mvnd; no node setup today (2) | valid, actionable | `.nodejs/web-root` (D7) |
 | Custom-frontend dist dir, skips, `maven.test.skip`, single-actor/webroot conflicts, validation order (1–3) | valid, actionable | `customFrontendDist`, placeholder on skip, property mapping, gate before module flags (D7) |
-| `JUDO_MVN` other values / path-qualified mvnd / empty (2, 3) | valid, actionable | Only `mvnd*` accepted, empty = unset (D3) |
+| `JUDO_MVN` other values / path-qualified mvnd / empty (2, 3) | valid, actionable | Only `mvnd*` and `mvnw*` accepted, empty = unset (D3, `mvnd-default`) |
 | sdkman in `$PWD`, `update` branch, network on every call, hermetic CI (2, 3) | valid, actionable | One function, project root, `sdk env \|\| sdk env install`, `JUDO_SDKMAN=0` (D4) |
 | Windows: CRLF `.cmd`, template repos without `.gitattributes`, MSYS paths and `\r` (2, 3) | valid, actionable | D14 + D5 MSYS handling; runtime manual-only |
 | User `.gitattributes` overwritten (3) | valid trade-off | Fragment hook + release note (D14) |

@@ -1,26 +1,13 @@
 #!/usr/bin/env bash
 set -e
 
-# Runs from the repository root through the project's Maven wrapper (./mvnw). JUDO_MVN=mvnd opts into the Maven daemon
-# (like judo.sh; any other value is rejected). JUDO_SDKMAN=0 skips sdkman (JDK from the environment).
+# Runs from the repository root. Maven is mvnd by default (JUDO_MVN=mvnw selects ./mvnw, mvnd missing falls back to ./mvnw
+# with a notice); JUDO_SDKMAN=0 skips sdkman (JDK from the environment). See toolchain-env.sh.
 cd "$(dirname "${BASH_SOURCE[0]}")"
-
-MVN=./mvnw
-MVN_IS_MVND=0
-if [ -n "${JUDO_MVN:-}" ]; then
-    case "${JUDO_MVN##*[/\\]}" in
-        mvnd | mvnd.cmd | mvnd.exe) MVN="$JUDO_MVN"; MVN_IS_MVND=1 ;;
-        *)
-            echo "JUDO_MVN must name mvnd (file name mvnd, mvnd.cmd or mvnd.exe, also with a path), got: $JUDO_MVN" >&2
-            exit 22
-            ;;
-    esac
-fi
-
-if [ "${JUDO_SDKMAN:-}" != "0" ]; then
-    source "$HOME/.sdkman/bin/sdkman-init.sh"
-    sdk env
-fi
+source ./toolchain-env.sh
+validate_judo_mvn
+setup_sdkman
+resolve_maven
 
 MVN_OPTS=(
     -V
