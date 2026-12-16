@@ -4,6 +4,12 @@ set -e
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk env
 
+# Maven runs through the project wrapper (./mvnw). The Maven daemon is opt-in: JUDO_MVN=mvnd ./full-build-frontend-models.sh
+MVN=./mvnw
+if [ "${JUDO_MVN:-}" = "mvnd" ]; then
+    MVN=mvnd
+fi
+
 MVND_OPTS=$(cat << EOF
 -Dmvnd.threads=4
 -V
@@ -17,20 +23,22 @@ MVND_OPTS=$(cat << EOF
 EOF
 )
 
-echo "Stop mvnd..."
-mvnd --stop
+if [ "$MVN" = "mvnd" ]; then
+    echo "Stop mvnd..."
+    "$MVN" --stop
+fi
 
 echo "Clean project..."
-mvnd $MVND_OPTS clean -DvalidateChecksum=false -DskipApplicationBuild=true
+$MVN $MVND_OPTS clean -DvalidateChecksum=false -DskipApplicationBuild=true
 
 echo "Generate project source codes..."
-mvnd $MVND_OPTS compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
+$MVN $MVND_OPTS compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
 #echo "Make model project build (ESM2PSM)..."
-#mvnd $MVND_OPTS install -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipApplicationBuild=true
+#$MVN $MVND_OPTS install -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipApplicationBuild=true
 
 echo "Clean application modules..."
-mvnd $MVND_OPTS clean -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipE2E=true
+$MVN $MVND_OPTS clean -Dmodels=true -DmodelModules=true -DvalidateChecksum=false -DskipE2E=true
 
 echo "Execute backend and frontend model transformation and backend custom application compilation (ESM2UI, PSM2...)..."
-mvnd $MVND_OPTS install -Dmodels=true -DapplicationModules=true -DskipSchema -DskipSDK -DskipKaraf -DskipDocker -DskipReact=true -DskipE2E=true -DvalidateChecksum=false
+$MVN $MVND_OPTS install -Dmodels=true -DapplicationModules=true -DskipSchema -DskipSDK -DskipKaraf -DskipDocker -DskipReact=true -DskipE2E=true -DvalidateChecksum=false
