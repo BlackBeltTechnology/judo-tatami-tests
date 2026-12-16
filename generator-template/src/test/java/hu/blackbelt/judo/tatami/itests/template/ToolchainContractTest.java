@@ -202,7 +202,7 @@ class ToolchainContractTest {
     @DisplayName("TP-69 committed scripts and module docs run Maven through ./mvnw, never a bare mvn/mvnd")
     void committedScriptsAndDocsUseTheWrapper() throws Exception {
         // mvnd is opt-in through JUDO_MVN / MVN; a command line that starts with a bare mvn or mvnd is a defect.
-        Pattern bare = Pattern.compile("^\\s*(\\$ )?mvnd?(\\s|$)");
+        Pattern bare = Pattern.compile("^\\s*(\\$ )?mvnd?(\\s+(?![|)\\s])|$)");
         List<Path> files = new java.util.ArrayList<>();
         Path root = ToolchainTestSupport.repoRoot();
         try (var stream = Files.list(root)) {

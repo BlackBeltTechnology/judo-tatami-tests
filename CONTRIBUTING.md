@@ -5,8 +5,8 @@
 Make sure your environment meets the requirements in the parent project's [CONTRIBUTING guide](https://github.com/BlackBeltTechnology/judo-community/blob/develop/CONTRIBUTING.adoc):
 
 - **Java 21** JDK (Zulu 21.0.4 recommended, managed via SDKMAN)
-- **Maven 3.9.2+**
-- **mvnd 1.0-m6-m40** for parallel builds
+- **Maven** through the project wrapper `./mvnw` (no local Maven install needed)
+- **mvnd** (optional, opt-in with `JUDO_MVN=mvnd`) for parallel builds
 
 ## Code Structure
 
@@ -45,7 +45,7 @@ graph TD
 Before submitting, search the [issue tracker](https://github.com/BlackBeltTechnology/judo-tatami-tests/issues) — your problem may already be resolved.
 
 To help us reproduce the issue, include:
-- Output of `java -version` and `mvn -version`
+- Output of `java -version` and `./mvnw -version`
 - `pom.xml` or `.flattened-pom.xml` (when applicable)
 - A minimal use-case that fails
 
@@ -59,10 +59,10 @@ This project follows [GitHub's standard forking model](https://guides.github.com
 
 ```bash
 # Run tests
-mvn clean test
+./mvnw clean test
 
 # Full build
-mvn clean install
+./mvnw clean install
 
 # Full parallel build (recommended)
 ./full-build-parallel.sh
