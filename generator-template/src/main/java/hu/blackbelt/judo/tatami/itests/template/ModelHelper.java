@@ -40,4 +40,43 @@ public class ModelHelper extends StaticMethodValueResolver {
         return models.stream().filter(model -> model.getSkipGitIgnore() == null || !model.getSkipGitIgnore()).toList();
     }
 
+    // ---------- project-local toolchain defaults (change project-local-toolchain, JNG-6469) ----------
+    // The reference projects mirror the root contract of the ESM fullstack template. These defaults are DUPLICATED
+    // from its StoredVariableHelper (DEFAULT_*); ToolchainContractTest fails when they drift apart.
+
+    /** Maven version of the generated {@code mvnw} (script-only wrapper). */
+    public static String toolchainMavenVersion() {
+        return "3.9.10";
+    }
+
+    /** Repository the generated {@code mvnw} downloads Maven from (mirrors work through MVNW_REPOURL). */
+    public static String toolchainMavenRepoUrl() {
+        return "https://repo.maven.apache.org/maven2";
+    }
+
+    /** Node version pinned in the generated {@code pnpmw}. */
+    public static String toolchainNodeVersion() {
+        return "24.13.1";
+    }
+
+    /** pnpm version pinned in the generated {@code pnpmw}. */
+    public static String toolchainPnpmVersion() {
+        return "10.15.0";
+    }
+
+    /** frontend-maven-plugin version the generated {@code pnpmw} provisions {@code .nodejs} with. */
+    public static String toolchainFrontendPluginVersion() {
+        return "1.12.1";
+    }
+
+    /** JDK pinned in {@code .sdkmanrc}. */
+    public static String toolchainSdkmanJava() {
+        return "21.0.7-zulu";
+    }
+
+    /** mvnd pinned in {@code .sdkmanrc}. No Maven is pinned: that is {@code ./mvnw}. */
+    public static String toolchainSdkmanMvnd() {
+        return "1.0.2";
+    }
+
 }
