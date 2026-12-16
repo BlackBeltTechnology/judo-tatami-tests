@@ -1,0 +1,14 @@
+# Line endings (change project-local-toolchain, JNG-6469). The generated Windows batch files (the reference projects'
+# mvnw.cmd and pnpmw.cmd) are CRLF and the generated shell scripts LF whatever core.autocrlf says on the machine that
+# checks this repository out; the generator-template sources are fixed the same way, so the template bytes survive.
+# Generated and committed files:
+*.cmd text eol=crlf
+mvnw text eol=lf
+pnpmw text eol=lf
+*.sh text eol=lf
+# generator-template sources: *.cmd.hbs are stored and checked out byte for byte (CRLF in the index too)
+*.cmd.hbs -text
+mvnw.hbs text eol=lf
+pnpmw.hbs text eol=lf
+judo.sh.hbs text eol=lf
+*.sh.hbs text eol=lf
