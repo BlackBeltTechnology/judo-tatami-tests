@@ -139,6 +139,7 @@ class ToolchainContractTest {
             assertTrue(judo.contains("MVN=\"$PROJECT_ROOT/mvnw\""), "mvnw must be the default Maven");
             assertTrue(judo.contains("mvnd | mvnd.cmd | mvnd.exe)"), "JUDO_MVN may name only mvnd");
             assertFalse(judo.contains("install_maven_wrapper"), "no hand-made wrapper installation");
+            assertFalse(judo.contains("refresh_root_gitignore"), "no root .gitignore refresh in judo.sh");
             assertTrue(judo.contains("JUDO_SDKMAN"), "JUDO_SDKMAN=0 must skip sdkman");
 
             Pattern commandPosition = Pattern.compile("(^|\\$\\(|;|&&|\\|\\|)\\s*mvnd?\\s+(?![|)])");
@@ -201,8 +202,8 @@ class ToolchainContractTest {
     @Test
     @DisplayName("TP-69 committed scripts and module docs run Maven through ./mvnw, never a bare mvn/mvnd")
     void committedScriptsAndDocsUseTheWrapper() throws Exception {
-        // mvnd is opt-in through JUDO_MVN / MVN; a command line that starts with a bare mvn or mvnd is a defect.
-        Pattern bare = Pattern.compile("^\\s*(\\$ )?mvnd?(\\s+(?![|)\\s])|$)");
+        // mvnd is opt-in through JUDO_MVN / MVN; a bare mvn or mvnd in command position (line start or after &&, ||, ; or $() is a defect.
+        Pattern bare = Pattern.compile("(^|&&|\\|\\||;|\\$\\()\\s*(\\$ )?mvnd?(\\s+(?![|)\\s])|$)");
         List<Path> files = new java.util.ArrayList<>();
         Path root = ToolchainTestSupport.repoRoot();
         try (var stream = Files.list(root)) {

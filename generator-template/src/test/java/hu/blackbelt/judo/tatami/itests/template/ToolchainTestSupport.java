@@ -31,11 +31,22 @@ final class ToolchainTestSupport {
         return Path.of(basedir).toAbsolutePath().normalize().getParent();
     }
 
-    /** Reference projects: every directory under {@code models/} that carries a {@code judo.sh}. */
-    static List<Path> referenceProjects() throws IOException {
-        try (Stream<Path> dirs = Files.list(repoRoot().resolve("models"))) {
-            return dirs.filter(dir -> Files.isRegularFile(dir.resolve("judo.sh"))).sorted().toList();
+    /** The local-only playground model: never committed, never a reference project. */
+    static final String SANDBOX = "Sandbox";
+
+    /**
+     * Reference projects: every committed (or new, not ignored) {@code models/<Name>/judo.sh}, except the
+     * local-only {@code Sandbox}.
+     */
+    static List<Path> referenceProjects() throws IOException, InterruptedException {
+        GitResult result = git("ls-files", "--cached", "--others", "--exclude-standard", "--", "models/*/judo.sh");
+        if (result.exitCode() != 0) {
+            throw new IllegalStateException("git ls-files failed: " + result.output());
         }
+        return result.output().lines().map(String::strip).filter(line -> !line.isEmpty())
+                .map(line -> repoRoot().resolve(line).getParent())
+                .filter(dir -> !SANDBOX.equals(dir.getFileName().toString()))
+                .filter(dir -> Files.isRegularFile(dir.resolve("judo.sh"))).distinct().sorted().toList();
     }
 
     static String text(Path file) throws IOException {
