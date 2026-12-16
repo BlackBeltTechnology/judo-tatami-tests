@@ -63,7 +63,7 @@ export async function expectNamedRow(
  value: string,
 ): Promise<void> {
  const rowId = await tables.resolveRenderedRowId(page, tableId, "name", value);
- await expect(byTestId(page, `${rowId}::cell::name`)).toContainText(value);
+ await expect(byTestId(page, testIds.cellOf(rowId, "name"))).toContainText(value);
 }
 
 /** Creates a record in a relation table through that table's own create form. */
@@ -97,9 +97,9 @@ export async function rowAction(
 ): Promise<void> {
  await expect(async () => {
   const rowId = await tables.resolveRenderedRowId(page, tableId, "name", value);
-  const direct = byTestId(page, `${rowId}::action::${action}`);
+  const direct = byTestId(page, testIds.rowActionOf(rowId, action));
   if ((await direct.count()) === 0) {
-   await byTestId(page, `${rowId}::action::overflow`).click({ timeout: 2_000 });
+   await byTestId(page, testIds.rowActionOf(rowId, "overflow")).click({ timeout: 2_000 });
   }
   await direct.click({ timeout: 2_000 });
  }).toPass({ timeout: 15_000 });

@@ -73,13 +73,12 @@ test('addresses a rendered galaxy row through its canonical identity', async ({ 
 
   // The seeded dataset pushes a new record past the first page, so the row is
   // narrowed into view through the canonical filter surface first.
-  const panel = testIds.filterPanel(listTable._id);
   await byTestId(page, testIds.button(listTable.toolbarActions.filter)).click();
-  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterAdd(listTable._id)).click();
   await byTestId(page, testIds.filterColumn(listTable._id, 'name')).click();
   await byTestId(page, testIds.filterValue(listTable._id)).fill(name);
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await byTestId(page, `${panel}::confirm`).click();
+  await byTestId(page, testIds.filterConfirm(listTable._id)).click();
 
   // The identity is read back from the rendered cell rather than from a list
   // response, because row identities are signed per response.
@@ -90,9 +89,9 @@ test('addresses a rendered galaxy row through its canonical identity', async ({ 
 
   // Every modeled column of that row is addressable through the same identity.
   for (const column of ['real', 'constellation', 'magnitude', 'nakedEye']) {
-    await expect(byTestId(page, `${rowId}::cell::${column}`)).toHaveCount(1);
+    await expect(byTestId(page, testIds.cellOf(rowId, column))).toHaveCount(1);
   }
-  await expect(byTestId(page, `${rowId}::action::delete`)).toHaveCount(1);
+  await expect(byTestId(page, testIds.rowActionOf(rowId, 'delete'))).toHaveCount(1);
 });
 
 test('exposes the modeled toolbar controls of the galaxy list', async ({ page }) => {
@@ -116,11 +115,11 @@ test('offers a canonical filter surface with no row until one is added', async (
 
   // Filtering is add-based: no editable row exists until one is requested.
   await expect(byTestId(page, testIds.filterValue(listTable._id))).toHaveCount(0);
-  for (const role of ['title', 'add', 'cancel', 'confirm']) {
-    await expect(byTestId(page, `${panel}::${role}`)).toHaveCount(1);
+  for (const role of ['title', 'add', 'cancel', 'confirm'] as const) {
+    await expect(byTestId(page, testIds.filterPanelRole(listTable._id, role))).toHaveCount(1);
   }
 
-  await byTestId(page, `${panel}::cancel`).click();
+  await byTestId(page, testIds.filterCancel(listTable._id)).click();
   await expect(byTestId(page, panel)).toHaveCount(0);
 });
 
@@ -131,18 +130,16 @@ test('finds a created galaxy beyond the first page through the canonical filter'
 
   // The seeded dataset pushes a new record past the first page, so the record
   // is reached by narrowing the list rather than by paging to it.
-  const panel = testIds.filterPanel(listTable._id);
   await byTestId(page, testIds.button(listTable.toolbarActions.filter)).click();
-  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterAdd(listTable._id)).click();
   await byTestId(page, testIds.filterColumn(listTable._id, 'name')).click();
   // The filter value role is already a complete test ID, so it is filled
   // directly rather than through the modeled-field helper.
   await byTestId(page, testIds.filterValue(listTable._id)).fill(name);
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await byTestId(page, `${panel}::confirm`).click();
+  await byTestId(page, testIds.filterConfirm(listTable._id)).click();
 
-  const cell = page
-    .locator(`[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`)
+  const cell = tables.getColumnCells(page, listTable._id, 'name')
     .filter({ hasText: name });
   await expect(cell).toHaveCount(1);
 });

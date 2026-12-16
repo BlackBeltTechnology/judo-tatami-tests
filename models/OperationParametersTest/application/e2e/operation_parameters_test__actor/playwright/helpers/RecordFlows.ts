@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { ApiHelper } from "./ApiHelper.js";
 import { FormHelper } from "./FormHelper.js";
 import { TableHelper } from "./TableHelper.js";
-import { byTestId, testIds } from "./TestIdHelper.js";
+import { byTestId, testIds, type RowId } from "./TestIdHelper.js";
 
 const api = new ApiHelper();
 const forms = new FormHelper();
@@ -15,8 +15,8 @@ const tables = new TableHelper();
  * than its action set, so the menu is opened first when it is present. That is
  * a rendering decision the specs must not encode either way.
  */
-async function openRowActions(page: Page, rowId: string): Promise<void> {
- const overflow = byTestId(page, `${rowId}::action::overflow`);
+async function openRowActions(page: Page, rowId: RowId): Promise<void> {
+ const overflow = byTestId(page, testIds.rowActionOf(rowId, "overflow"));
  if (await overflow.count()) {
   await overflow.click();
  }
@@ -36,13 +36,13 @@ async function openRowActions(page: Page, rowId: string): Promise<void> {
  */
 async function revealRowActions(
  page: Page,
- rowId: string,
+ rowId: RowId,
  maxScrolls = 20,
 ): Promise<void> {
- const actions = page.locator(`[data-testid^="${rowId}::action::"]`);
+ const actions = tables.getRowActions(page, rowId);
  if (await actions.count()) return;
 
- const row = byTestId(page, rowId);
+ const row = byTestId(page, testIds.rowOf(rowId));
  for (let attempt = 0; attempt < maxScrolls; attempt += 1) {
   const moved = await row.evaluate((element) => {
    let scrollable = element.parentElement;
@@ -70,7 +70,7 @@ export function resolveRow(
  tableId: string,
  column: string,
  value: string,
-): Promise<string> {
+): Promise<RowId> {
  return tables.resolveRenderedRowId(page, tableId, column, value);
 }
 
@@ -84,7 +84,7 @@ export async function openRow(
  const rowId = await resolveRow(page, tableId, column, value);
  await revealRowActions(page, rowId);
  await openRowActions(page, rowId);
- await byTestId(page, `${rowId}::action::view`).click();
+ await byTestId(page, testIds.rowActionOf(rowId, "view")).click();
 }
 
 /**
@@ -106,11 +106,11 @@ export async function invokeRowOperation(
 ): Promise<void> {
  // A refresh still in flight re-mounts the rows under the pointer, so the
  // row is resolved only once the table has finished loading.
- await expect(byTestId(page, `${testIds.table(tableId)}::loading`)).toHaveCount(0);
+ await expect(byTestId(page, testIds.tableLoading(tableId))).toHaveCount(0);
  const rowId = await resolveRow(page, tableId, column, value);
  await revealRowActions(page, rowId);
  await openRowActions(page, rowId);
- const button = byTestId(page, `${rowId}::action::${action}`);
+ const button = byTestId(page, testIds.rowActionOf(rowId, action));
  await expect(
   button,
   `row action ${action} resolves to exactly one element`,

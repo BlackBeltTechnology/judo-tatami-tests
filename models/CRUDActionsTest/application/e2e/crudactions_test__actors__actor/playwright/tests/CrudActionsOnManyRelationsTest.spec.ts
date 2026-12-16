@@ -2,7 +2,7 @@ import { expect, test, type Page, type Response } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { FormHelper } from '../helpers/FormHelper';
 import { TableHelper } from '../helpers/TableHelper';
-import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { byTestId, testIds, type RowId } from '../helpers/TestIdHelper';
 import {
   BoxManyRelationsBoxManyRelations,
   BoxManyRelationsForm,
@@ -60,8 +60,8 @@ async function expectOwnerListed(page: Page, colour: string): Promise<void> {
 async function openOwner(page: Page, colour: string): Promise<void> {
   await expectOwnerListed(page, colour);
   const rowId = await tables.resolveRenderedRowId(page, ownerTableId, 'colour', colour);
-  await byTestId(page, `${rowId}::action::overflow`).click();
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'overflow')).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
 }
 
 // Persisting a staged item and updating a persisted one both re-issue the row's
@@ -70,17 +70,20 @@ async function openOwner(page: Page, colour: string): Promise<void> {
 async function resolveSettledItemRowId(
   page: Page,
   value: string,
-  previous?: string
-): Promise<string> {
-  let settled = '';
+  previous?: RowId
+): Promise<RowId> {
+  let settled: RowId | undefined;
   await expect(async () => {
     const first = await tables.resolveRenderedRowId(page, itemsTableId, 'name', value);
     if (previous !== undefined) {
-      expect(first).not.toBe(previous);
+      expect(first.id).not.toBe(previous.id);
     }
-    expect(await tables.resolveRenderedRowId(page, itemsTableId, 'name', value)).toBe(first);
+    expect((await tables.resolveRenderedRowId(page, itemsTableId, 'name', value)).id).toBe(first.id);
     settled = first;
   }).toPass({ timeout: 30000 });
+  if (!settled) {
+    throw new Error(`no settled ${value} row`);
+  }
   return settled;
 }
 
@@ -118,7 +121,7 @@ test('creates, updates, and deletes an aggregation item through canonical select
   await byTestId(page, testIds.button(itemCreateAction)).click();
 
   const draftRowId = await tables.resolveRenderedRowId(page, itemsTableId, 'name', itemName);
-  await expect(byTestId(page, `${draftRowId}::cell::name`)).toHaveText(itemName);
+  await expect(byTestId(page, testIds.cellOf(draftRowId, 'name'))).toHaveText(itemName);
   // A draft row's view action is disabled until the owner is saved, so the
   // staged item is persisted before its own lifecycle is exercised.
   await api.captureLastResponse(
@@ -128,8 +131,8 @@ test('creates, updates, and deletes an aggregation item through canonical select
   );
 
   const itemRowId = await resolveSettledItemRowId(page, itemName, draftRowId);
-  await byTestId(page, `${itemRowId}::action::overflow`).click();
-  await byTestId(page, `${itemRowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(itemRowId, 'overflow')).click();
+  await byTestId(page, testIds.rowActionOf(itemRowId, 'view')).click();
   await forms.setValue(page, itemViewNameId, updatedItemName);
   await byTestId(page, testIds.button(itemViewUpdate)).click();
   await byTestId(page, testIds.button(itemViewBack)).click();
@@ -137,11 +140,11 @@ test('creates, updates, and deletes an aggregation item through canonical select
   const updatedRowId = await resolveSettledItemRowId(page, updatedItemName);
   // Delete is an inline row button; only `view` lives behind the overflow.
   // Opening the overflow first would cover the inline button with its backdrop.
-  await byTestId(page, `${updatedRowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(updatedRowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
   await expect(async () => {
-    expect(await byTestId(page, `${updatedRowId}::cell::name`).count()).toBe(0);
+    expect(await byTestId(page, testIds.cellOf(updatedRowId, 'name')).count()).toBe(0);
   }).toPass({ timeout: 20000 });
 
   // Deleting the item leaves the owner in edit mode, so leave it first. Back
@@ -156,7 +159,7 @@ test('creates, updates, and deletes an aggregation item through canonical select
   expect(await api.findTransfers(relisted, 'colour', colour)).toHaveLength(1);
 
   const ownerRowId = await tables.resolveRenderedRowId(page, ownerTableId, 'colour', colour);
-  await byTestId(page, `${ownerRowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 });
 
@@ -214,10 +217,10 @@ test.skip('creates, updates and deletes a derived association aggregation item â
     'name',
     itemName
   );
-  await expect(byTestId(page, `${derivedRowId}::cell::name`)).toHaveText(itemName);
+  await expect(byTestId(page, testIds.cellOf(derivedRowId, 'name'))).toHaveText(itemName);
 
-  await byTestId(page, `${derivedRowId}::action::overflow`).click();
-  await byTestId(page, `${derivedRowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(derivedRowId, 'overflow')).click();
+  await byTestId(page, testIds.rowActionOf(derivedRowId, 'view')).click();
   await forms.setValue(page, itemViewNameId, updatedItemName);
   await byTestId(page, testIds.button(itemViewUpdate)).click();
   await byTestId(page, testIds.button(itemViewBack)).click();
@@ -228,10 +231,10 @@ test.skip('creates, updates and deletes a derived association aggregation item â
     'name',
     updatedItemName
   );
-  await byTestId(page, `${updatedRowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(updatedRowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expect(async () => {
-    expect(await byTestId(page, `${updatedRowId}::cell::name`).count()).toBe(0);
+    expect(await byTestId(page, testIds.cellOf(updatedRowId, 'name')).count()).toBe(0);
   }).toPass({ timeout: 20000 });
 
   await byTestId(page, testIds.button(ownerViewCancel)).click();
@@ -241,6 +244,6 @@ test.skip('creates, updates and deletes a derived association aggregation item â
     listResponse
   );
   const ownerRowId = await tables.resolveRenderedRowId(page, ownerTableId, 'colour', colour);
-  await byTestId(page, `${ownerRowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 });

@@ -151,7 +151,7 @@ test.describe('Testing static operations called from menu', () => {
     );
     // Selection re-signs the row identities, so the freshly resolved identity is
     // addressed directly rather than resolved a second time through selectRow.
-    await page.getByTestId(`${selectedRowId}::cell::__check__`).click();
+    await page.getByTestId(testIds.selectionOf(selectedRowId)).click();
     await page.getByTestId(testIds.button(GardenerInfoTable.actions.callOperation)).click();
 
     await expect(formHelper.getInput(page, GardenerInfoView.view.name.id)).toHaveValue(

@@ -3,7 +3,7 @@ import { ApiHelper } from "../helpers/ApiHelper";
 import { FormHelper } from "../helpers/FormHelper";
 import { prepareGalaxy, selectRenderedRows } from "../helpers/GalaxyFlows";
 import { TableHelper } from "../helpers/TableHelper";
-import { byTestId, testIds } from "../helpers/TestIdHelper";
+import { ANY, byTestId, matchingTestIds, testIds } from "../helpers/TestIdHelper";
 import {
   ViewGalaxyView,
   ViewMatterForm,
@@ -58,7 +58,7 @@ async function openMatterTable(page: Page): Promise<void> {
 
 /** The enum options a combo field currently offers, in rendered order. */
 function enumOptions(page: Page, fieldId: string): Locator {
-  return page.locator(`[data-testid^="${testIds.field(fieldId)}::option::"]`);
+  return page.locator(matchingTestIds(testIds.enumOption(fieldId, ANY)));
 }
 
 /** Creates a matter through the relation table's own create form. */
@@ -88,16 +88,14 @@ async function prepareMatters(page: Page, matters: Matter[]): Promise<void> {
  * re-rendering after a refresh.
  */
 async function renderedMatters(root: Page | Locator): Promise<string[]> {
-  return root
-    .locator(`[data-testid^="${tableTestId}::row::"][data-testid$="::cell::type"]`)
-    .evaluateAll((types) =>
+  return tables.getColumnCells(root, matterTable._id, "type").evaluateAll(
+    (types, massCell) =>
       types.map((type) => {
-        const mass = type
-          .closest("[role=row], tr")
-          ?.querySelector(`[data-testid$="::cell::mass"]`);
+        const mass = type.closest("[role=row], tr")?.querySelector(massCell);
         return `${type.textContent?.trim()} ${mass?.textContent?.trim()}`;
       }),
-    );
+    tables.columnCellSelector(matterTable._id, "mass"),
+  );
 }
 
 /** Expects exactly these matters, in any order. */
@@ -126,12 +124,9 @@ async function confirmOperation(page: Page): Promise<void> {
 
 /** Checks the selection box of every rendered matter row inside `root`. */
 async function checkRows(root: Page | Locator, types?: string[]): Promise<void> {
-  const boxes = root.locator(
-    `[data-testid^="${tableTestId}::row::"][data-testid$="::cell::__check__"]`,
-  );
-  for (const box of await boxes.all()) {
-    const rowId = (await box.getAttribute("data-testid"))!.replace(/::cell::__check__$/, "");
-    const type = (await root.getByTestId(`${rowId}::cell::type`).innerText()).trim();
+  for (const box of await tables.getSelectionCells(root, matterTable._id).all()) {
+    const rowId = await tables.rowIdOfSelection(matterTable._id, box);
+    const type = (await root.getByTestId(testIds.cellOf(rowId, "type")).innerText()).trim();
     if (!types || types.includes(type)) {
       await box.locator('input[type="checkbox"]').check();
     }
@@ -327,7 +322,7 @@ test("offers and narrows the matter type on the form and the view", async ({ pag
   await expect(byTestId(page, testIds.field(createForm.type.id))).toHaveCount(0);
 
   const rowId = await tables.resolveRenderedRowId(page, matterTable._id, "type", "dark");
-  await byTestId(page, `${rowId}::cell::type`).click();
+  await byTestId(page, testIds.cellOf(rowId, "type")).click();
   await expect(byTestId(page, testIds.field(matterView.type.id))).toHaveCount(1);
 
   await narrows(matterView.type.id);
@@ -355,14 +350,13 @@ test("pages through the matters of a galaxy", async ({ page }) => {
     await createMatter(page, { type: "dark", mass: base + i });
   }
 
-  const pagination = `${tableTestId}::pagination`;
-  const next = byTestId(page, `${pagination}::next`);
-  const previous = byTestId(page, `${pagination}::previous`);
+  const next = byTestId(page, testIds.paginationNext(matterTable._id));
+  const previous = byTestId(page, testIds.paginationPrevious(matterTable._id));
   const rows = tables.getRows(page, matterTable._id);
 
   for (const size of [5, 10, 25, 50]) {
-    await byTestId(page, `${pagination}::page-size`).click();
-    await byTestId(page, `${pagination}::page-size::option::${size}`).click();
+    await byTestId(page, testIds.paginationPageSize(matterTable._id)).click();
+    await byTestId(page, testIds.paginationPageSizeOption(matterTable._id, size)).click();
     await expect(rows).toHaveCount(Math.min(size, total));
     await expect(previous).toBeDisabled();
 

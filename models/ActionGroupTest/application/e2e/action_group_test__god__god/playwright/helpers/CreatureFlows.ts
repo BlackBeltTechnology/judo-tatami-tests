@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { ApiHelper } from "./ApiHelper";
 import { FormHelper } from "./FormHelper";
 import { TableHelper } from "./TableHelper";
-import { byTestId, testIds } from "./TestIdHelper";
+import { byTestId, testIds, type RowId } from "./TestIdHelper";
 import {
  ViewCreatureTemplateForm,
  ViewPlanetView,
@@ -30,16 +30,11 @@ export async function exactRowId(
  tableId: string,
  column: string,
  value: string,
-): Promise<string> {
- const suffix = `::cell::${column}`;
- const cell = byTestId(page, testIds.table(tableId))
-  .locator(`[data-testid*="::row::"][data-testid$="${suffix}"]`)
+): Promise<RowId> {
+ const cell = tables
+  .getColumnCells(page, tableId, column)
   .filter({ hasText: new RegExp(`^${value}$`) });
- const id = await cell.getAttribute("data-testid");
- if (!id) {
-  throw new Error(`no canonical ${column} cell rendered for value ${value}`);
- }
- return id.slice(0, -suffix.length);
+ return tables.rowIdOfCell(tableId, column, cell);
 }
 
 /**
@@ -55,7 +50,7 @@ export async function checkExactRow(
 ): Promise<void> {
  await expect(async () => {
   const rowId = await exactRowId(page, tableId, column, value);
-  await byTestId(page, `${rowId}::cell::__check__`)
+  await byTestId(page, testIds.selectionOf(rowId))
    .locator('input[type="checkbox"]')
    .check({ timeout: 2_000 });
  }).toPass({ timeout: 15_000 });
@@ -63,9 +58,7 @@ export async function checkExactRow(
 
 /** The rendered `sign` cells of the creature form's Signs table. */
 export function signCells(page: Page) {
- return byTestId(page, testIds.table(creatureForm.signs._id)).locator(
-  '[data-testid*="::row::"][data-testid$="::cell::sign"]',
- );
+ return tables.getColumnCells(page, creatureForm.signs._id, "sign");
 }
 
 /**

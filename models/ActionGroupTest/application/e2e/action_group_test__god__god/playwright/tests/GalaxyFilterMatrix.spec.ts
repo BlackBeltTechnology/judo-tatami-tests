@@ -88,20 +88,18 @@ test('reads created primitive values through canonical row cells', async ({ page
   );
   expect(response.status()).toBe(200);
 
-  const panel = testIds.filterPanel(listTable._id);
   await byTestId(page, testIds.button(listTable.toolbarActions.filter)).click();
-  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterAdd(listTable._id)).click();
   await byTestId(page, testIds.filterColumn(listTable._id, 'name')).click();
   await byTestId(page, testIds.filterValue(listTable._id)).fill(name);
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+  await api.captureLastResponse(page, () => byTestId(page, testIds.filterConfirm(listTable._id)).click(), /~list$/);
 
   const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
-  const row = byTestId(page, rowId);
-  await expect(row.getByTestId(/::cell::name$/)).toHaveText(name);
-  await expect(row.getByTestId(/::cell::constellation$/)).toHaveText('Aries');
+  await expect(byTestId(page, testIds.cellOf(rowId, 'name'))).toHaveText(name);
+  await expect(byTestId(page, testIds.cellOf(rowId, 'constellation'))).toHaveText('Aries');
   for (const column of ['real', 'nakedEye', 'magnitude']) {
-    await expect(row.getByTestId(new RegExp(`::cell::${column}$`))).toHaveCount(1);
+    await expect(byTestId(page, testIds.cellOf(rowId, column))).toHaveCount(1);
   }
 });
 
@@ -112,7 +110,7 @@ async function chooseOperator(page: Page, index: number, operation: string): Pro
 }
 
 async function addRow(page: Page, attributeName: string): Promise<void> {
-  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterAdd(listTable._id)).click();
   await byTestId(page, testIds.filterColumn(listTable._id, attributeName)).click();
 }
 
@@ -144,13 +142,11 @@ async function applyMatrix(
   // filter model, so the match set is polled instead of read once.
   await api.captureLastResponse(
     page,
-    () => byTestId(page, `${panel}::confirm`).click(),
+    () => byTestId(page, testIds.filterConfirm(listTable._id)).click(),
     /~list$/
   );
 
-  const cells = page.locator(
-    `[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`
-  );
+  const cells = tables.getColumnCells(page, listTable._id, 'name');
   await expect(byTestId(page, panel)).toHaveCount(0);
   await expect(cells).toHaveCount(expected, { timeout: 20_000 });
   return (await cells.allInnerTexts()).map(text => text.trim()).sort();
@@ -210,11 +206,9 @@ test('removes one filter row through its canonical remove role', async ({ page }
   await expect(byTestId(page, testIds.filterValue(listTable._id, 0))).toHaveValue(prefix);
 
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+  await api.captureLastResponse(page, () => byTestId(page, testIds.filterConfirm(listTable._id)).click(), /~list$/);
 
-  const cells = page.locator(
-    `[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`
-  );
+  const cells = tables.getColumnCells(page, listTable._id, 'name');
   await expect(cells).toHaveCount(2, { timeout: 20_000 });
   expect((await cells.allInnerTexts()).map(t => t.trim()).sort()).toEqual(
     [`${prefix}#A`, `${prefix}#B`].sort()
@@ -250,11 +244,9 @@ async function applyNumericMatrix(
   }
 
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+  await api.captureLastResponse(page, () => byTestId(page, testIds.filterConfirm(listTable._id)).click(), /~list$/);
 
-  const cells = page.locator(
-    `[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`
-  );
+  const cells = tables.getColumnCells(page, listTable._id, 'name');
   await expect(byTestId(page, panel)).toHaveCount(0);
   await expect(cells).toHaveCount(expected, { timeout: 20_000 });
   return (await cells.allInnerTexts()).map(text => text.trim()).sort();
@@ -317,9 +309,7 @@ test('applies the canonical emptiness operators, which take no operand', async (
 
 /** Reads the rendered name column top-to-bottom, preserving row order. */
 async function renderedNames(page: Page): Promise<string[]> {
-  const cells = page.locator(
-    `[data-testid^="${testIds.table(listTable._id)}::row::"][data-testid$="::cell::name"]`
-  );
+  const cells = tables.getColumnCells(page, listTable._id, 'name');
   return (await cells.allInnerTexts()).map(text => text.trim());
 }
 
@@ -340,7 +330,7 @@ test('sorts the list through the canonical column header role', async ({ page })
   await chooseOperator(page, 0, 'like');
   await byTestId(page, testIds.filterValue(listTable._id, 0)).fill(prefix);
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+  await api.captureLastResponse(page, () => byTestId(page, testIds.filterConfirm(listTable._id)).click(), /~list$/);
   await expect(byTestId(page, panel)).toHaveCount(0);
 
   const ascending = [`${prefix}#A`, `${prefix}#B`, `${prefix}#C`];

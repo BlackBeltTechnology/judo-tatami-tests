@@ -64,7 +64,7 @@ function derivedTable(holder: Holder, kind: Kind): string {
 
 async function expectArgumentRow(page: Page, tableId: string, title: string): Promise<void> {
   const rowId = await tables.resolveRenderedRowId(page, tableId, "title", title);
-  await expect(byTestId(page, `${rowId}::cell::title`)).toContainText(title);
+  await expect(byTestId(page, testIds.cellOf(rowId, "title"))).toContainText(title);
 }
 
 /** Runs `createArgument` on the open holder and checks the derived table it lands in. */
@@ -100,7 +100,7 @@ async function openArgument(
   const tableId = derivedTable(holder, kind);
   await expect(async () => {
     const rowId = await tables.resolveRenderedRowId(page, tableId, "title", title);
-    await byTestId(page, `${rowId}::cell::title`).click({ timeout: 2_000 });
+    await byTestId(page, testIds.cellOf(rowId, "title")).click({ timeout: 2_000 });
   }).toPass({ timeout: 15_000 });
   const opened = ARGUMENT[kind].group;
   await expect(forms.getInput(page, opened.title.id)).toHaveValue(title);
@@ -167,7 +167,7 @@ async function createAndOpenDebate(page: Page, title: string, description: strin
   );
   await expect(async () => {
     const rowId = await tables.resolveRenderedRowId(page, listTable._id, "title", title);
-    await byTestId(page, `${rowId}::cell::title`).click({ timeout: 2_000 });
+    await byTestId(page, testIds.cellOf(rowId, "title")).click({ timeout: 2_000 });
   }).toPass({ timeout: 15_000 });
   await expect(forms.getInput(page, DEBATE.group.title.id)).toHaveValue(title);
 }

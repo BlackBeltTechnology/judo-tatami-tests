@@ -39,15 +39,8 @@ const starForm = ViewStarForm.form;
 const planets = ViewStarView.view.planets;
 const MANY = "abcdefghijklm".split("");
 
-/** A control of the stars table's pager (`table::<id>::pagination::…`). */
-const pager = (page: Page, ...roles: string[]) =>
- byTestId(page, [`${testIds.table(stars._id)}::pagination`, ...roles].join("::"));
-
 /** The rendered star names, in display order. */
-const starNames = (page: Page) =>
- byTestId(page, testIds.table(stars._id)).locator(
-  '[data-testid*="::row::"][data-testid$="::cell::name"]',
- );
+const starNames = (page: Page) => tables.getColumnCells(page, stars._id, "name");
 
 /** Stages one star through the stars table's create form. */
 async function createStar(page: Page, name: string): Promise<void> {
@@ -135,7 +128,7 @@ test.describe("Stars aggregation table on the Galaxy view", () => {
   await saveOwnerIfDirty(page, ViewGalaxyView.actions.update);
 
   const rowC = await tables.resolveRenderedRowId(page, stars._id, "name", "C");
-  await byTestId(page, `${rowC}::cell::__check__`).locator("input").check();
+  await byTestId(page, testIds.selectionOf(rowC)).locator("input").check();
   await bulkDeleteStars(page);
   await expect(starNames(page)).toHaveText(["B"]);
 
@@ -150,7 +143,7 @@ test.describe("Stars aggregation table on the Galaxy view", () => {
    "CC",
   );
   await expect(
-   byTestId(page, testIds.table(planets._id)).locator('[data-testid$="::cell::name"]'),
+   tables.getColumnCells(page, planets._id, "name"),
   ).toHaveText(["CC"]);
   await saveOwner(page, ViewStarView.actions.update);
   await saveOwner(page, ViewGalaxyView.actions.update);
@@ -184,19 +177,19 @@ test.describe("Stars aggregation table on the Galaxy view", () => {
   const rows = tables.getRows(page, stars._id);
 
   await expect(rows).toHaveCount(10);
-  await pager(page, "next").click();
+  await byTestId(page, testIds.paginationNext(stars._id)).click();
   await expect(rows).toHaveCount(3);
-  await pager(page, "previous").click();
+  await byTestId(page, testIds.paginationPrevious(stars._id)).click();
   await expect(rows).toHaveCount(10);
-  await pager(page, "next").click();
+  await byTestId(page, testIds.paginationNext(stars._id)).click();
 
   for (const [size, count] of [
    [25, 13],
    [50, 13],
    [5, 5],
   ]) {
-   await pager(page, "page-size").click();
-   await pager(page, "page-size", "option", String(size)).click();
+   await byTestId(page, testIds.paginationPageSize(stars._id)).click();
+   await byTestId(page, testIds.paginationPageSizeOption(stars._id, size)).click();
    await expect(rows).toHaveCount(count);
   }
 

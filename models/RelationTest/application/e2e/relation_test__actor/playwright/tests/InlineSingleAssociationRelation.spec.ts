@@ -100,7 +100,7 @@ test('shows the linked target in the selector but refuses to offer it again', as
   await expect(byTestId(page, testIds.fieldRole(fieldId, 'selector'))).toHaveCount(1);
 
   const linkedRowId = await tables.resolveRenderedRowId(page, fieldId, 'field', chosen);
-  const linkedSelection = byTestId(page, `${linkedRowId}::cell::__check__`);
+  const linkedSelection = byTestId(page, testIds.selectionOf(linkedRowId));
   await expect(linkedSelection, 'the linked target keeps its selection cell').toHaveCount(1);
   expect(
     await linkedSelection.locator('input[type="checkbox"]').evaluate((input) => (input as HTMLInputElement).disabled),
@@ -144,7 +144,7 @@ async function setRelationFromSelector(page: Page, fieldId: string): Promise<str
   // "The B" is seeded by the model's `init` operation.
   const value = 'The B';
   const rowId = await tables.resolveRenderedRowId(page, fieldId, 'field', value);
-  await byTestId(page, rowId).click();
+  await byTestId(page, testIds.rowOf(rowId)).click();
 
   await byTestId(page, testIds.fieldRole(fieldId, 'selector', 'confirm')).click();
   await expect(selector).toHaveCount(0);
@@ -179,20 +179,20 @@ async function openSavedRecord(page: Page, name: string): Promise<void> {
   let rowId = await tables.resolveRenderedRowId(page, tableId, 'name', name);
   await expect(async () => {
     rowId = await tables.resolveRenderedRowId(page, tableId, 'name', name);
-    const overflow = byTestId(page, `${rowId}::action::overflow`);
+    const overflow = byTestId(page, testIds.rowActionOf(rowId, 'overflow'));
     if ((await overflow.count()) > 0) {
       await overflow.click();
       rowId = await tables.resolveRenderedRowId(page, tableId, 'name', name);
     }
   }).toPass({ timeout: 10_000 });
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
 }
 
 /** Removes a listed record through its canonical row action and confirmation. */
 async function deleteListedRecord(page: Page, name: string): Promise<void> {
   await openList(page);
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'name', name);
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expectListedCount(page, name, 0);
 }
@@ -224,7 +224,7 @@ test('sets a single relation through the canonical selector overlay', async ({ p
   await expectListedCount(page, name, 1);
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'name', name);
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
   await expectListedCount(page, name, 0);
@@ -376,7 +376,7 @@ test('collapses relation actions behind the canonical overflow trigger', async (
 
   await unset.click();
 
-  await expect(byTestId(page, 'dialog::confirmation')).toHaveCount(0);
+  await expect(byTestId(page, testIds.dialog('confirmation'))).toHaveCount(0);
   await expect(relationInput).toHaveValue('');
 });
 

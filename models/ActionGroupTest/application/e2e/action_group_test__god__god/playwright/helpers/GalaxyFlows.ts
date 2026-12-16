@@ -92,11 +92,11 @@ export async function openRow(
 ): Promise<void> {
  await expect(async () => {
   const rowId = await tables.resolveRenderedRowId(page, tableId, column, value);
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, "overflow"));
   if ((await overflow.count()) > 0) {
    await overflow.click({ timeout: 2_000 });
   }
-  await byTestId(page, `${rowId}::action::view`).click({ timeout: 2_000 });
+  await byTestId(page, testIds.rowActionOf(rowId, "view")).click({ timeout: 2_000 });
  }).toPass({ timeout: 15_000 });
 }
 
@@ -113,7 +113,7 @@ export async function clickRow(
 ): Promise<void> {
  await expect(async () => {
   const rowId = await tables.resolveRenderedRowId(page, tableId, column, value);
-  await byTestId(page, `${rowId}::cell::${column}`).click({ timeout: 2_000 });
+  await byTestId(page, testIds.cellOf(rowId, column)).click({ timeout: 2_000 });
  }).toPass({ timeout: 15_000 });
 }
 
@@ -132,9 +132,7 @@ export async function selectRenderedRows(
  page: Page,
  tableId: string,
 ): Promise<void> {
- const checkboxes = page.locator(
-  `[data-testid^="${testIds.table(tableId)}::row::"][data-testid$="::cell::__check__"] input[type="checkbox"]`,
- );
+ const checkboxes = tables.getSelectionCells(page, tableId).locator('input[type="checkbox"]');
  const boxes = await checkboxes.all();
  expect(boxes.length, "rows are available to select").toBeGreaterThan(0);
  for (const box of boxes) {

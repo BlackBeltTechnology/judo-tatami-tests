@@ -96,7 +96,7 @@ test("navigates from a creature to its planet", async ({ page }) => {
   "name",
   "Adam",
  );
- await expect(byTestId(page, `${rowId}::cell::id`)).toContainText("1");
+ await expect(byTestId(page, testIds.cellOf(rowId, "id"))).toContainText("1");
 });
 
 test("sets and unsets a creature's planet through its selector", async ({
@@ -156,7 +156,7 @@ test("sets and unsets a creature's planet through its selector", async ({
   "name",
   planet2,
  );
- await byTestId(page, `${rowId}::cell::__check__`)
+ await byTestId(page, testIds.selectionOf(rowId))
   .locator('input[type="checkbox"]')
   .check();
  await byTestId(page, testIds.fieldRole(planetField, "selector", "confirm")).click();

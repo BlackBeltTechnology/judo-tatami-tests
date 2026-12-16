@@ -1,6 +1,6 @@
 import type { Locator, Page, Response } from '@playwright/test';
 import type { TransferData } from '@judo/test-ids';
-import { byTestId, testIds } from './TestIdHelper.js';
+import { ANY, byTestId, matchingTestIds, testIds, varyingPart, type RowId } from './TestIdHelper.js';
 import { ApiHelper } from './ApiHelper.js';
 
 type ScrollOptions = {
@@ -31,16 +31,62 @@ type FilterSpec = {
 };
 
 export class TableHelper {
-  getTable(page: Page, modelTableId: string): Locator {
+  getTable(page: Page | Locator, modelTableId: string): Locator {
     return byTestId(page, testIds.table(modelTableId));
   }
 
-  getRows(page: Page, modelTableId: string): Locator {
-    // A row is the canonical `::row::<id>` id itself, not one of its `::cell::`
-    // or `::action::` descendants, which share the prefix.
-    const prefix = `${testIds.table(modelTableId)}::row::`;
-    return this.getTable(page, modelTableId)
-      .locator(`[data-testid^="${prefix}"]:not([data-testid*="::cell::"]):not([data-testid*="::action::"])`);
+  getRows(page: Page | Locator, modelTableId: string): Locator {
+    // A row is the row test ID itself, not one of its cell or action
+    // descendants, which share the row's prefix.
+    // The markers are what a cell or action test ID adds after the row's own.
+    const sample = testIds.rowId(modelTableId, 'row');
+    const sampleRow = testIds.rowOf(sample);
+    const cellMarker = testIds.cellOf(sample, ANY).slice(sampleRow.length, -ANY.length);
+    const actionMarker = testIds.rowActionOf(sample, ANY).slice(sampleRow.length, -ANY.length);
+    return this.getTable(page, modelTableId).locator(
+      `${matchingTestIds(testIds.rowOf(testIds.rowId(modelTableId, ANY)))}` +
+        `:not([data-testid*="${cellMarker}"]):not([data-testid*="${actionMarker}"])`
+    );
+  }
+
+  /** Every rendered cell of one modeled column. */
+  getColumnCells(page: Page | Locator, modelTableId: string, column: string): Locator {
+    return this.getTable(page, modelTableId).locator(this.columnCellSelector(modelTableId, column));
+  }
+
+  /** Selector for every cell of one modeled column, for browser-side code. */
+  columnCellSelector(modelTableId: string, column: string): string {
+    return matchingTestIds(testIds.cellOf(testIds.rowId(modelTableId, ANY), column));
+  }
+
+  /** Every rendered row-selection cell of the table. */
+  getSelectionCells(page: Page | Locator, modelTableId: string): Locator {
+    return this.getTable(page, modelTableId).locator(
+      matchingTestIds(testIds.selectionOf(testIds.rowId(modelTableId, ANY)))
+    );
+  }
+
+  /** Every rendered action button of one row. */
+  getRowActions(page: Page | Locator, row: RowId): Locator {
+    return page.locator(matchingTestIds(testIds.rowActionOf(row, ANY)));
+  }
+
+  /** The `RowId` of a rendered row, read from its test ID. */
+  async rowIdOfRow(modelTableId: string, row: Locator): Promise<RowId> {
+    const pattern = testIds.rowOf(testIds.rowId(modelTableId, ANY));
+    return testIds.rowId(modelTableId, varyingPart(pattern, await row.getAttribute('data-testid')));
+  }
+
+  /** The `RowId` of a rendered cell of `column`, read from its test ID. */
+  async rowIdOfCell(modelTableId: string, column: string, cell: Locator): Promise<RowId> {
+    const pattern = testIds.cellOf(testIds.rowId(modelTableId, ANY), column);
+    return testIds.rowId(modelTableId, varyingPart(pattern, await cell.getAttribute('data-testid')));
+  }
+
+  /** The `RowId` of a rendered row-selection cell, read from its test ID. */
+  async rowIdOfSelection(modelTableId: string, cell: Locator): Promise<RowId> {
+    const pattern = testIds.selectionOf(testIds.rowId(modelTableId, ANY));
+    return testIds.rowId(modelTableId, varyingPart(pattern, await cell.getAttribute('data-testid')));
   }
 
   getRow(
@@ -95,21 +141,13 @@ export class TableHelper {
     modelTableId: string,
     column: string,
     value: string
-  ): Promise<string> {
-    const prefix = `${testIds.table(modelTableId)}::row::`;
-    const suffix = `::cell::${column}`;
-    const cell = this.getTable(page, modelTableId)
-      .locator(`[data-testid^="${prefix}"][data-testid$="${suffix}"]`)
-      .filter({ hasText: value });
+  ): Promise<RowId> {
+    const cell = this.getColumnCells(page, modelTableId, column).filter({ hasText: value });
 
     // The value must identify exactly one rendered row; an ambiguous value is a
     // test-data defect, not something to resolve by position.
     await cell.waitFor({ state: 'attached' });
-    const cellTestId = await cell.getAttribute('data-testid');
-    if (!cellTestId) {
-      throw new Error(`no canonical ${column} cell rendered for value ${value}`);
-    }
-    return cellTestId.slice(0, cellTestId.length - suffix.length);
+    return this.rowIdOfCell(modelTableId, column, cell);
   }
 
   getFilterValueInput(page: Page, modelTableId: string): Locator {
@@ -216,7 +254,7 @@ export class TableHelper {
       const valueId = testIds.filterValue(modelTableId, index);
       if (filter.kind === 'enum') {
         await byTestId(page, valueId).click();
-        await byTestId(page, `${valueId}::option::${filter.value}`).click();
+        await byTestId(page, testIds.filterValueOption(modelTableId, index, filter.value)).click();
       } else {
         await page
           .locator(`input[data-testid="${valueId}"], [data-testid="${valueId}"] input`)
@@ -285,7 +323,7 @@ export class TableHelper {
   }
 
   async expectEmpty(page: Page, modelTableId: string): Promise<void> {
-    const loading = byTestId(page, `${testIds.table(modelTableId)}::loading`);
+    const loading = byTestId(page, testIds.tableLoading(modelTableId));
     if (await loading.count()) {
       await loading.waitFor({ state: 'hidden' });
     }
@@ -336,7 +374,7 @@ export class TableHelper {
     axis: 'vertical' | 'both',
     { maxScrolls = 20, step = 250 }: ScrollOptions = {}
   ): Promise<Locator> {
-    const grid = byTestId(page, `${testIds.table(modelTableId)}::grid`);
+    const grid = byTestId(page, testIds.tableGrid(modelTableId));
     if (await grid.count() !== 1) {
       throw new Error('canonical table must expose exactly one grid');
     }

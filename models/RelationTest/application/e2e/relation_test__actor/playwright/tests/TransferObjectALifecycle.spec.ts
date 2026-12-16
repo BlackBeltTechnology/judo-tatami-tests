@@ -66,7 +66,7 @@ async function createTransferObjectA(page: Page, value: string): Promise<void> {
  */
 async function deleteRenderedRow(page: Page, value: string): Promise<void> {
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 }
 
@@ -99,8 +99,8 @@ test('creates, reads and deletes one TransferObjectA through canonical selectors
   await expectListedCount(page, value, 1);
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await expect(byTestId(page, rowId)).toHaveCount(1);
-  await expect(byTestId(page, `${rowId}::cell::field`)).toHaveText(value);
+  await expect(byTestId(page, testIds.rowOf(rowId))).toHaveCount(1);
+  await expect(byTestId(page, testIds.cellOf(rowId, 'field'))).toHaveText(value);
 
   await deleteRenderedRow(page, value);
   await expectListedCount(page, value, 0);
@@ -115,7 +115,7 @@ test('opens the created TransferObjectA from its canonical row cell', async ({ p
   await expectListedCount(page, value, 1);
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(rowId, 'field')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(value);
 
   await openTransferObjectATable(page);
@@ -131,8 +131,8 @@ test('opens the created TransferObjectA from its modeled view overflow action', 
   await expectListedCount(page, value, 1);
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::action::overflow`).click();
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'overflow')).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(value);
 
   await openTransferObjectATable(page);

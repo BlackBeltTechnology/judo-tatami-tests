@@ -63,7 +63,7 @@ async function selectPlanet(page: Page, name: string): Promise<void> {
   "name",
   name,
  );
- const checkbox = byTestId(page, `${rowId}::cell::__check__`).locator("input");
+ const checkbox = byTestId(page, testIds.selectionOf(rowId)).locator("input");
  await checkbox.check();
 }
 
@@ -97,7 +97,7 @@ async function expectPeaceful(
    name,
   );
   await expect(
-   byTestId(page, `${rowId}::cell::peaceful`).getByTestId(marker),
+   byTestId(page, testIds.cellOf(rowId, "peaceful")).getByTestId(marker),
   ).toHaveCount(1);
  }).toPass({ timeout: 15_000 });
 }

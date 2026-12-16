@@ -86,20 +86,20 @@ test("creates and removes a stored lid relation through canonical selectors", as
     "colour",
     owner,
   );
-  await byTestId(page, `${ownerRow}::action::overflow`).click();
-  await byTestId(page, `${ownerRow}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, "overflow")).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, "view")).click();
 
-  await byTestId(page, testIds.fieldRole(lidFieldId, "button::set")).click();
+  await byTestId(page, testIds.fieldRole(lidFieldId, "button", "set")).click();
   await byTestId(
     page,
-    testIds.fieldRole(lidFieldId, "selector::create"),
+    testIds.fieldRole(lidFieldId, "selector", "create"),
   ).click();
   await forms.setValue(page, lidFormNameId, lid);
   await byTestId(page, testIds.button(lidFormCreate)).click();
   await expect(byTestId(page, testIds.input(lidFieldId))).toHaveValue(lid);
 
-  await byTestId(page, testIds.field(lidFieldId) + "::dropdown").click();
-  await byTestId(page, testIds.fieldRole(lidFieldId, "button::unset")).click();
+  await byTestId(page, testIds.fieldRole(lidFieldId, "dropdown")).click();
+  await byTestId(page, testIds.fieldRole(lidFieldId, "button", "unset")).click();
   await expect(byTestId(page, testIds.input(lidFieldId))).toHaveValue("");
 
   await byTestId(page, testIds.button(ownerViewCancel)).click();
@@ -120,7 +120,7 @@ test("creates and removes a stored lid relation through canonical selectors", as
   );
   // Delete is an inline row button; only `view` lives behind the overflow.
   // Opening the overflow first would cover the inline button with its backdrop.
-  await byTestId(page, `${savedOwnerRow}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(savedOwnerRow, "delete")).click();
   await byTestId(page, testIds.dialogConfirm("confirmation")).click();
 });
 
@@ -169,12 +169,12 @@ test.skip("creates and removes a stored lining relation through canonical select
     "colour",
     owner,
   );
-  await byTestId(page, `${ownerRow}::action::overflow`).click();
-  await byTestId(page, `${ownerRow}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, "overflow")).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, "view")).click();
 
   await byTestId(
     page,
-    testIds.fieldRole(liningFieldId, "button::create"),
+    testIds.fieldRole(liningFieldId, "button", "create"),
   ).click();
   await forms.setValue(page, liningFormColourId, lining);
   await byTestId(page, testIds.button(liningFormCreate)).click();
@@ -191,7 +191,7 @@ test.skip("creates and removes a stored lining relation through canonical select
 
   await byTestId(
     page,
-    testIds.fieldRole(liningFieldId, "button::view"),
+    testIds.fieldRole(liningFieldId, "button", "view"),
   ).click();
   await byTestId(page, testIds.button(liningRelationViewDelete)).click();
   await byTestId(page, testIds.dialogConfirm("confirmation")).click();
@@ -216,6 +216,6 @@ test.skip("creates and removes a stored lining relation through canonical select
   );
   // Delete is an inline row button; only `view` lives behind the overflow.
   // Opening the overflow first would cover the inline button with its backdrop.
-  await byTestId(page, `${savedOwnerRow}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(savedOwnerRow, "delete")).click();
   await byTestId(page, testIds.dialogConfirm("confirmation")).click();
 });

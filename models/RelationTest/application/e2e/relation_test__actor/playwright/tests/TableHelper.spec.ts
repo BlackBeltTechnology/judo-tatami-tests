@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { sanitizeId } from '@judo/test-ids';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { TableHelper } from '../helpers/TableHelper';
-import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { ANY, byTestId, matchingTestIds, testIds, varyingPart } from '../helpers/TestIdHelper';
 import { TransferObjectATransferObject_Table } from '../helpers/visualElementIds/VisualElementIds';
 
 const tableId = TransferObjectATransferObject_Table._id;
@@ -358,4 +358,50 @@ test('applies several canonical filter rows in one commit', async ({ page }) => 
   await expect(byTestId(page, testIds.filterValue(tableId, 0))).toHaveValue('Owner');
   await expect(byTestId(page, testIds.filterValue(tableId, 1))).toHaveValue('Open');
   await expect(byTestId(page, testIds.filterPanel(tableId))).toBeHidden();
+});
+
+test('reads a RowId back from a rendered cell and builds the row ids from it', async ({ page }) => {
+  // An opaque identity with the grammar's separator in it must survive the round trip.
+  const row = testIds.rowId(tableId, 'opaque::id+/=');
+  const otherRow = testIds.rowId(tableId, 'other');
+
+  await page.setContent(`
+    <div data-testid="${tableTestId}">
+      <div data-testid="${testIds.rowOf(row)}">
+        <div data-testid="${testIds.selectionOf(row)}"><input type="checkbox" /></div>
+        <div data-testid="${testIds.cellOf(row, 'name')}">Alpha</div>
+        <button data-testid="${testIds.rowActionOf(row, 'view')}"></button>
+        <button data-testid="${testIds.rowActionOf(row, 'delete')}"></button>
+      </div>
+      <div data-testid="${testIds.rowOf(otherRow)}">
+        <div data-testid="${testIds.selectionOf(otherRow)}"><input type="checkbox" /></div>
+        <div data-testid="${testIds.cellOf(otherRow, 'name')}">Beta</div>
+      </div>
+    </div>
+  `);
+
+  const resolved = await helper.resolveRenderedRowId(page, tableId, 'name', 'Alpha');
+  expect(resolved).toEqual(row);
+  await expect(helper.getRows(page, tableId)).toHaveCount(2);
+  await expect(helper.getColumnCells(page, tableId, 'name')).toHaveText(['Alpha', 'Beta']);
+  await expect(helper.getSelectionCells(page, tableId)).toHaveCount(2);
+  await expect(helper.getRowActions(page, resolved)).toHaveCount(2);
+  expect(await helper.rowIdOfSelection(tableId, byTestId(page, testIds.selectionOf(otherRow)))).toEqual(otherRow);
+  expect(await helper.rowIdOfRow(tableId, helper.getRows(page, tableId).filter({ hasText: 'Alpha' }))).toEqual(row);
+  await expect(page.locator(helper.columnCellSelector(tableId, 'name'))).toHaveCount(2);
+});
+
+test('matches a family of test ids around ANY and reads the varying part', async ({ page }) => {
+  const fieldId = 'Actor/(esm/_field)/Field';
+  await page.setContent(`
+    <div data-testid="${testIds.enumOption(fieldId, 'RED')}"></div>
+    <div data-testid="${testIds.enumOption(fieldId, 'GREEN')}"></div>
+    <div data-testid="${testIds.field(fieldId)}"></div>
+  `);
+
+  const options = page.locator(matchingTestIds(testIds.enumOption(fieldId, ANY)));
+  await expect(options).toHaveCount(2);
+  expect(varyingPart(testIds.enumOption(fieldId, ANY), testIds.enumOption(fieldId, 'RED'))).toBe('RED');
+  expect(() => varyingPart(testIds.enumOption(fieldId, ANY), testIds.field(fieldId))).toThrow();
+  expect(() => matchingTestIds(testIds.field(fieldId))).toThrow();
 });

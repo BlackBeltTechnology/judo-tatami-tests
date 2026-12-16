@@ -5,7 +5,8 @@ import { byTestId, testIds } from '../helpers/TestIdHelper';
 import {
   NavigationItems,
   TransferObjectATransferObject_Form,
-  TransferObjectATransferObject_Table
+  TransferObjectATransferObject_Table,
+  TransferObjectCTransferObject_Table
 } from '../helpers/visualElementIds/VisualElementIds';
 
 /**
@@ -29,12 +30,13 @@ const many = form.manyAggregationAssociation;
 const manyTableId = many._id;
 
 /** The add selector lists the relation target's own table. */
-const ADD_SELECTOR_TABLE = '_jAptxc7wEe27c5LD4UmIwA';
+const addSelector = TransferObjectCTransferObject_Table;
+const ADD_SELECTOR_TABLE = addSelector.transferObject_Table.transferObject_Table._id;
 
 /** Seeded by the model's `init` operation; the add selector offers it on every fresh dataset. */
 const SEEDED_TARGET = 'Giga C';
-const addConfirm = `[data-testid*="${ADD_SELECTOR_TABLE}"][data-testid$="AddSelectorAddButton::add"]`;
-const addCancel = `[data-testid*="${ADD_SELECTOR_TABLE}"][data-testid$="BackButton::back"]`;
+const addConfirm = testIds.button(addSelector.actions.add);
+const addCancel = testIds.button(addSelector.actions.back);
 
 async function openCreateForm(page: Page): Promise<void> {
   await page.goto('');
@@ -53,9 +55,7 @@ async function openCreateForm(page: Page): Promise<void> {
  * count controls as rows.
  */
 function manyRows(page: Page) {
-  return page.locator(
-    `[data-testid^="${testIds.table(manyTableId)}::row::"][data-testid$="::cell::field"]`
-  );
+  return tables.getColumnCells(page, manyTableId, 'field');
 }
 
 /** Adds the seeded target through the table-owned add selector. */
@@ -64,9 +64,9 @@ async function addFirstOfferedTarget(page: Page): Promise<void> {
 
   const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
 
-  await byTestId(page, `${offered}::cell::field`).click();
-  await page.locator(addConfirm).click();
-  await expect(page.locator(addConfirm)).toHaveCount(0);
+  await byTestId(page, testIds.cellOf(offered, 'field')).click();
+  await byTestId(page, addConfirm).click();
+  await expect(byTestId(page, addConfirm)).toHaveCount(0);
 }
 
 test('adds an existing target to a collection relation through the add selector', async ({ page }) => {
@@ -85,9 +85,9 @@ test('leaves the collection untouched when the add selector is dismissed', async
 
   await byTestId(page, testIds.button(many.toolbarActions.add)).click();
   const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
-  await byTestId(page, `${offered}::cell::field`).click();
-  await page.locator(addCancel).click();
-  await expect(page.locator(addConfirm)).toHaveCount(0);
+  await byTestId(page, testIds.cellOf(offered, 'field')).click();
+  await byTestId(page, addCancel).click();
+  await expect(byTestId(page, addConfirm)).toHaveCount(0);
 
   await expect(manyRows(page)).toHaveCount(0);
 });
@@ -112,7 +112,7 @@ test('offers the clear action only while the collection has content', async ({ p
   await expect(clear).toHaveCount(1);
 
   await clear.click();
-  await byTestId(page, 'dialog::confirmation::confirm').click();
+  await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
   await expect(manyRows(page)).toHaveCount(0);
   await expect(clear).toHaveCount(0);
@@ -137,5 +137,5 @@ test('addresses a collection row through its canonical cell', async ({ page }) =
   await addFirstOfferedTarget(page);
 
   const rowId = await tables.resolveRenderedRowId(page, manyTableId, 'field', SEEDED_TARGET);
-  await expect(byTestId(page, rowId)).toHaveCount(1);
+  await expect(byTestId(page, testIds.rowOf(rowId))).toHaveCount(1);
 });

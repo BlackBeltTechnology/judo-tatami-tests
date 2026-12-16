@@ -1,14 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { FormHelper } from '../helpers/FormHelper';
-import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { byTestId, testIds, type RowId } from '../helpers/TestIdHelper';
 import {
   NavigationItems,
   TagContainerTransferTagContainerTransfer_Table,
   TagContainerTransferTagContainerTransfer_Form,
   TagContainerTransferTagContainerTransfer_View_Edit,
   TransferObjectDTransferObject_Form,
-  TransferObjectETransferObject_Form
+  TransferObjectETransferObject_Form,
+  TransferObjectCTransferObject_Table
 } from '../helpers/visualElementIds/VisualElementIds';
 import { TableHelper } from '../helpers/TableHelper';
 
@@ -50,7 +51,7 @@ async function openSavedOwner(page: Page, owner: string): Promise<void> {
   }).toPass({ timeout: 20000 });
 
   const ownerRowId = await tables.resolveRenderedRowId(page, listTableId, 'field', owner);
-  await byTestId(page, `${ownerRowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(ownerRowId, 'field')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(owner);
 }
 
@@ -71,11 +72,12 @@ const listResponse = /tagContainerTransfer\/~list$/;
  * The association tag's add selector opens the relation target's own table page,
  * so its rows and its add button carry that table's identity, not the tag's.
  */
-const ADD_SELECTOR_TABLE = '_jAptxc7wEe27c5LD4UmIwA';
+const addSelector = TransferObjectCTransferObject_Table;
+const ADD_SELECTOR_TABLE = addSelector.transferObject_Table.transferObject_Table._id;
 
 /** Seeded by the model's `init` operation; the add selector offers it on every fresh dataset. */
 const SEEDED_TARGET = 'Giga C';
-const ADD_CONFIRM = '[data-testid$="AddSelectorAddButton::add"]';
+const ADD_CONFIRM = testIds.button(addSelector.actions.add);
 
 async function openTagContainerForm(page: Page): Promise<void> {
   await page.goto('');
@@ -88,45 +90,31 @@ async function openTagContainerForm(page: Page): Promise<void> {
   await expect(byTestId(page, testIds.fieldRole(composition._id, 'button', 'create'))).toHaveCount(1);
 }
 
-async function createCompositionTag(page: Page, value: string): Promise<string> {
+async function createCompositionTag(page: Page, value: string): Promise<RowId> {
   await byTestId(page, testIds.fieldRole(composition._id, 'button', 'create')).click();
   await expect(byTestId(page, testIds.input(transferEForm.transferObject_Form.field.id))).toHaveCount(1);
   await forms.setValue(page, transferEForm.transferObject_Form.field.id, value);
   await byTestId(page, testIds.button(transferEForm.actions.create)).click();
 
-  const tableId = testIds.table(composition._id);
-  const row = byTestId(page, tableId)
-    .locator(`[data-testid^="${tableId}::row::"]`)
-    .filter({ hasText: value });
+  const row = tagRow(page, value);
   await expect(row).toHaveCount(1);
-  const rowId = await row.getAttribute('data-testid');
-  if (!rowId) {
-    throw new Error(`no canonical tag row rendered for ${value}`);
-  }
-  return rowId;
+  return tables.rowIdOfRow(composition._id, row);
 }
 
 function tagRow(page: Page, value: string) {
-  const tableId = testIds.table(composition._id);
-  return byTestId(page, tableId).locator(`[data-testid^="${tableId}::row::"]`).filter({ hasText: value });
+  return tags(page, composition._id).filter({ hasText: value });
 }
 
-/**
- * A tag row renders no cells, and its remove control shares the row prefix, so
- * rows are counted by excluding the role suffixes rather than by prefix alone.
- */
-function tagRows(page: Page, relationId: string) {
-  const tableId = testIds.table(relationId);
-  return byTestId(page, tableId).locator(
-    `[data-testid^="${tableId}::row::"]:not([data-testid*="::action::"])`
-  );
+/** A tag row renders no cells; `getRows` leaves out its remove control, which shares the row prefix. */
+function tags(page: Page, relationId: string) {
+  return tables.getRows(page, relationId);
 }
 
 test('creates and removes a composition tag through canonical controls', async ({ page }) => {
   await openTagContainerForm(page);
   const rowId = await createCompositionTag(page, `Tag-${Date.now()}`);
-  await byTestId(page, `${rowId}::action::remove`).click();
-  await expect(byTestId(page, rowId)).toHaveCount(0);
+  await byTestId(page, testIds.rowActionOf(rowId, 'remove')).click();
+  await expect(byTestId(page, testIds.rowOf(rowId))).toHaveCount(0);
 });
 
 test('removes only the selected composition tag', async ({ page }) => {
@@ -139,9 +127,8 @@ test('removes only the selected composition tag', async ({ page }) => {
   }
   const middleRow = tagRow(page, values[1]);
   await expect(middleRow).toHaveCount(1);
-  const middleRowId = await middleRow.getAttribute('data-testid');
-  if (!middleRowId) throw new Error(`no canonical tag row rendered for ${values[1]}`);
-  await byTestId(page, `${middleRowId}::action::remove`).click();
+  const middleRowId = await tables.rowIdOfRow(composition._id, middleRow);
+  await byTestId(page, testIds.rowActionOf(middleRowId, 'remove')).click();
 
   await expect(tagRow(page, values[0])).toHaveCount(1);
   await expect(tagRow(page, values[1])).toHaveCount(0);
@@ -158,23 +145,23 @@ test('adds and clears association tags through the add selector', async ({ page 
   await openTagContainerForm(page);
 
   await expect(byTestId(page, testIds.fieldRole(association._id, 'button', 'create'))).toHaveCount(0);
-  await expect(tagRows(page, association._id)).toHaveCount(0);
+  await expect(tags(page, association._id)).toHaveCount(0);
   await byTestId(page, testIds.fieldRole(association._id, 'button', 'set')).click();
 
   const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
 
-  await byTestId(page, `${offered}::cell::field`).click();
-  await page.locator(ADD_CONFIRM).click();
-  await expect(page.locator(ADD_CONFIRM)).toHaveCount(0);
+  await byTestId(page, testIds.cellOf(offered, 'field')).click();
+  await byTestId(page, ADD_CONFIRM).click();
+  await expect(byTestId(page, ADD_CONFIRM)).toHaveCount(0);
 
-  await expect(tagRows(page, association._id)).toHaveCount(1);
+  await expect(tags(page, association._id)).toHaveCount(1);
 
   const clear = byTestId(page, testIds.fieldRole(association._id, 'button', 'clear'));
   await expect(clear).toHaveCount(1);
   await clear.click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
-  await expect(tagRows(page, association._id)).toHaveCount(0);
+  await expect(tags(page, association._id)).toHaveCount(0);
 });
 
 /**
@@ -189,7 +176,7 @@ test('offers only linking on a transient tag relation', async ({ page }) => {
   await expect(byTestId(page, testIds.fieldRole(transient._id, 'button', 'create'))).toHaveCount(0);
   await expect(byTestId(page, testIds.fieldRole(transient._id, 'button', 'clear'))).toHaveCount(0);
   await expect(byTestId(page, testIds.fieldRole(transient._id, 'button', 'set'))).toHaveCount(1);
-  await expect(tagRows(page, transient._id)).toHaveCount(0);
+  await expect(tags(page, transient._id)).toHaveCount(0);
 });
 
 /**
@@ -208,14 +195,14 @@ test('adds and removes an association tag on a saved record', async ({ page }) =
 
   await openSavedOwner(page, owner);
 
-  const savedRows = () => tagRows(page, savedAssociation._id);
+  const savedRows = () => tags(page, savedAssociation._id);
   await expect(savedRows()).toHaveCount(0);
 
   await byTestId(page, testIds.fieldRole(savedAssociation._id, 'button', 'set')).click();
   const offered = await tables.resolveRenderedRowId(page, ADD_SELECTOR_TABLE, 'field', SEEDED_TARGET);
-  await byTestId(page, `${offered}::cell::field`).click();
-  await page.locator(ADD_CONFIRM).click();
-  await expect(page.locator(ADD_CONFIRM)).toHaveCount(0);
+  await byTestId(page, testIds.cellOf(offered, 'field')).click();
+  await byTestId(page, ADD_CONFIRM).click();
+  await expect(byTestId(page, ADD_CONFIRM)).toHaveCount(0);
   await expect(savedRows()).toHaveCount(1);
 
   // Linking the tag put the view into edit mode: it is a draft until saved.
@@ -225,9 +212,8 @@ test('adds and removes an association tag on a saved record', async ({ page }) =
   await byTestId(page, testIds.button(viewActions.refresh)).click();
   await expect(savedRows()).toHaveCount(1);
 
-  const tagRowId = await savedRows().getAttribute('data-testid');
-  if (!tagRowId) throw new Error('no canonical tag row rendered on the saved record');
-  await byTestId(page, `${tagRowId}::action::remove`).click();
+  const tagRowId = await tables.rowIdOfRow(savedAssociation._id, savedRows());
+  await byTestId(page, testIds.rowActionOf(tagRowId, 'remove')).click();
   await expect(savedRows()).toHaveCount(0);
   await saveView(page);
   await expect(savedRows()).toHaveCount(0);
@@ -248,7 +234,7 @@ test('creates a composition tag on a saved record', async ({ page }) => {
 
   await openSavedOwner(page, owner);
 
-  const savedRows = () => tagRows(page, savedAssociationComposition._id);
+  const savedRows = () => tags(page, savedAssociationComposition._id);
   await expect(savedRows()).toHaveCount(0);
   await expect(byTestId(page, testIds.fieldRole(savedAssociationComposition._id, 'button', 'set'))).toHaveCount(0);
 

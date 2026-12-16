@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ApiHelper } from "../helpers/ApiHelper";
 import { FormHelper } from "../helpers/FormHelper";
+import { exactRowId } from "../helpers/CreatureFlows";
 import { preparePlanets } from "../helpers/GalaxyFlows";
 import { TableHelper } from "../helpers/TableHelper";
 import { byTestId, testIds } from "../helpers/TestIdHelper";
@@ -37,24 +38,6 @@ const signs = creatureForm.signs;
 const messageTable = ViewMessageTable.table.table;
 const messageField = ViewMessageView.view.message.id;
 
-/** The id of the rendered row whose `column` cell is exactly `value`. */
-async function exactRowId(
- page: Page,
- tableId: string,
- column: string,
- value: string,
-): Promise<string> {
- const suffix = `::cell::${column}`;
- const cell = byTestId(page, testIds.table(tableId))
-  .locator(`[data-testid*="::row::"][data-testid$="${suffix}"]`)
-  .filter({ hasText: new RegExp(`^${value}$`) });
- const id = await cell.getAttribute("data-testid");
- if (!id) {
-  throw new Error(`no canonical ${column} cell rendered for value ${value}`);
- }
- return id.slice(0, -suffix.length);
-}
-
 /**
  * Creates a creature on the open planet through the `createCreature` table
  * operation, giving it the seeded "burning bush" sign through the add selector.
@@ -76,12 +59,12 @@ async function createCreature(page: Page, name: string): Promise<void> {
   "sign",
   "burning bush",
  );
- await byTestId(page, `${signRow}::cell::__check__`)
+ await byTestId(page, testIds.selectionOf(signRow))
   .locator('input[type="checkbox"]')
   .check();
  await byTestId(page, testIds.button(ViewSignTable.actions.add)).click();
  await expect(
-  byTestId(page, testIds.table(signs._id)).locator('[data-testid$="::cell::sign"]'),
+  tables.getColumnCells(page, signs._id, "sign"),
  ).toHaveText(["burning bush"]);
 
  await byTestId(
@@ -100,11 +83,11 @@ async function runRowOperation(
 ): Promise<void> {
  await expect(async () => {
   const rowId = await tables.resolveRenderedRowId(page, tableId, "name", creature);
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, "overflow"));
   if ((await overflow.count()) > 0) {
    await overflow.click({ timeout: 2_000 });
   }
-  await byTestId(page, `${rowId}::action::${operation}`).click({
+  await byTestId(page, testIds.rowActionOf(rowId, operation)).click({
    timeout: 2_000,
   });
  }).toPass({ timeout: 15_000 });
@@ -140,7 +123,7 @@ async function talkToGod(
 ): Promise<void> {
  await runRowOperation(page, tableId, creature, "talkToGod");
  const rowId = await exactRowId(page, messageTable._id, "message", "Message1");
- await byTestId(page, `${rowId}::cell::__check__`)
+ await byTestId(page, testIds.selectionOf(rowId))
   .locator('input[type="checkbox"]')
   .check();
  const response = await api.captureLastResponse(
