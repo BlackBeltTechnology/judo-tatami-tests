@@ -173,6 +173,9 @@ async function createAndOpenDebate(page: Page, title: string, description: strin
 }
 
 test("creates, votes on and deletes a recursive argument tree", async ({ page }) => {
+  // 26 debounced inputs (1.2 s each) alone take 31 s: the default 30 s budget
+  // cannot hold this tree on either engine (measured 37-40 s on the runtime).
+  test.setTimeout(120_000);
   const run = Date.now();
   const debate = `Debate-${run}`;
   const arg = (n: number) => `Arg${n}-${run}`;

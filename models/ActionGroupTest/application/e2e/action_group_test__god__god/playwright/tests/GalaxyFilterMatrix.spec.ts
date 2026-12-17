@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Response } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { DEBOUNCED_INPUT_COMMIT_MS, FormHelper } from '../helpers/FormHelper';
 import { TableHelper } from '../helpers/TableHelper';
@@ -313,6 +313,23 @@ async function renderedNames(page: Page): Promise<string[]> {
   return (await cells.allInnerTexts()).map(text => text.trim());
 }
 
+/** Whether the list request behind `response` sorts by name, ascending. */
+function requestsNameAscending(response: Response): boolean {
+  const body: unknown = response.request().postDataJSON();
+  if (typeof body !== 'object' || body === null || !('_orderBy' in body) || !Array.isArray(body._orderBy)) {
+    return false;
+  }
+  const [first]: unknown[] = body._orderBy;
+  return (
+    typeof first === 'object' &&
+    first !== null &&
+    'attribute' in first &&
+    first.attribute === 'name' &&
+    'descending' in first &&
+    first.descending === false
+  );
+}
+
 test('sorts the list through the canonical column header role', async ({ page }) => {
   // Replaces the legacy sort case, which clicked the MUI
   // `.MuiDataGrid-columnHeaderTitle` class — an implementation detail neither
@@ -337,18 +354,17 @@ test('sorts the list through the canonical column header role', async ({ page })
   const descending = [...ascending].reverse();
   const header = byTestId(page, testIds.columnHeader(listTable._id, 'name'));
 
-  // The header cycles asc -> desc -> unsorted, and the unsorted order is
-  // engine-specific, so the spec does not assume where the cycle starts: it
-  // clicks (at most one full cycle) until the ascending order is shown.
+  // The header cycles asc -> desc -> unsorted, and where the cycle starts is
+  // engine-specific (a model default sort starts it at asc). The unsorted state
+  // can render A,B,C by chance, so the stop condition is the sort the click
+  // requested, not the rendered order.
   let reachedAscending = false;
   for (let click = 0; click < 3 && !reachedAscending; click++) {
-    await api.captureLastResponse(page, () => header.click(), /~list$/);
-    reachedAscending = await expect
-      .poll(() => renderedNames(page), { timeout: 5_000 })
-      .toEqual(ascending)
-      .then(() => true, () => false);
+    const response = await api.captureLastResponse(page, () => header.click(), /~list$/);
+    reachedAscending = requestsNameAscending(response);
   }
   expect(reachedAscending, 'ascending order within one sort cycle').toBe(true);
+  await expect.poll(() => renderedNames(page), { timeout: 20_000 }).toEqual(ascending);
 
   // The next click flips the direction; the same handle serves both.
   await api.captureLastResponse(page, () => header.click(), /~list$/);
