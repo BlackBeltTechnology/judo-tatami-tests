@@ -39,12 +39,12 @@ the fault to that model front end rather than to the shared transformation core.
 
 **Repository:** BlackBeltTechnology/judo-tatami-tests ·
 **License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4) ·
-**Build:** Maven 3.9.2 (+ `mvnd` 1.0-m6-m40 for parallel builds), `${revision}` = `1.0.0-SNAPSHOT`.
+**Build:** Maven through `./mvnw` (+ `mvnd` 1.0.2, the default Maven of the build scripts and `judo.sh`; `JUDO_MVN=mvnw` selects `./mvnw`), `${revision}` = `1.0.0-SNAPSHOT`.
 
 ## Reactor map
 
 The root `pom.xml` declares **no unconditional `<modules>`** — every reactor
-entry lives in a profile, so a bare `mvn clean install` builds the parent alone.
+entry lives in a profile, so a bare `./mvnw clean install` builds the parent alone.
 Activate the layer you need with the property in the profile table below.
 
 <modules>
@@ -76,33 +76,33 @@ Activate the layer you need with the property in the profile table below.
 ## Build commands
 
 ```bash
-# Full parallel build (recommended, uses mvnd)
+# Full parallel build (mvnd is the default; JUDO_MVN=mvnw selects ./mvnw, mvnd missing falls back to ./mvnw with a notice)
 ./full-build-parallel.sh
 
 # Standard Maven build
-mvn clean install
+./mvnw clean install
 
 # Run tests only
-mvn clean test
+./mvnw clean test
 
 # Build generator components
-mvn clean install -DgeneratorCompile=true
+./mvnw clean install -DgeneratorCompile=true
 
 # Build model modules
-mvn clean install -Dmodels=true -DmodelModules=true
+./mvnw clean install -Dmodels=true -DmodelModules=true
 
 # Build distribution (Karaf + Docker)
-mvn clean install -Ddist=true
+./mvnw clean install -Ddist=true
 
 # Regenerate all project configs from generator templates
 ./regenerate-project.sh
 
 # Frontend dev server (in application frontend directory)
-mvn install -DskipDist -DrunServer
+./mvnw install -DskipDist -DrunServer
 # Then open http://localhost:5555
 ```
 
-> **Note:** Maven Wrapper (`mvnw`) is available but the project primarily uses SDKMAN-managed `mvnd` for parallel builds.
+> **Note:** Always use the project-local Maven wrapper `./mvnw`; never a bare `mvn`. The build scripts and `judo.sh` use mvnd by default (`JUDO_MVN` unset; no mvnd means `./mvnw` plus one notice); `JUDO_MVN=mvnw` forces `./mvnw`, an explicit `JUDO_MVN=mvnd` requires mvnd. Selection and the guarded `sdk env` (`JUDO_SDKMAN=0` skips sdkman) live in `toolchain-env.sh`.
 
 Further repo-root helpers: `full-build-frontend-models.sh` (frontend model
 build only), `compare-from-esm.sh` (ESM-derived output comparison),
@@ -157,8 +157,8 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 - **Spring Expression Language 5.0** — dynamic expressions in templates
 - **Jackson 2.17.2** — YAML/JSON serialisation of the model descriptors
 - **Lombok 1.18.34** — Java boilerplate reduction
-- **Maven 3.9.2** with Maven Wrapper and Flatten Plugin for CI-friendly `${revision}` versioning
-- **mvnd 1.0-m6-m40** — Maven Daemon for parallel builds
+- **Maven** via the project wrapper `./mvnw`, with Flatten Plugin for CI-friendly `${revision}` versioning
+- **mvnd 1.0.2** — Maven Daemon for parallel builds (default Maven of the scripts; `JUDO_MVN=mvnw` switches to `./mvnw`)
 - **Playwright** — end-to-end browser testing
 - **AssertJ 3.4.1** — test assertions
 - **HSQLDB** — default embedded database (PostgreSQL optional)
@@ -174,13 +174,12 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
   `1.1.0.20260203_104819_8c879552_develop`), and all profiles above.
 - `generator-template/src/main/resources/tatami-tests.yaml` is the template
   registry mapping template names to their `.hbs` files and SpEL expressions.
-- Toolchain pinning lives in `.sdkmanrc` (Java 21.0.4-zulu, Maven 3.9.2, mvnd
-  1.0-m6-m40) and `.mvn/jvm.config` (3 GB heap, UTF-8, module access flags).
+- Toolchain pinning lives in `.sdkmanrc` (JDK only, Java 21.0.4-zulu; Maven comes from `./mvnw`) and `.mvn/jvm.config` (3 GB heap, UTF-8, module access flags).
 - CI is itself generated: `.github/workflows/build.yml` (main pipeline) and
   `.github/workflows/playwright-e2e.yml` (E2E pipeline) come from the templates
   under `generator-template/src/main/resources/github/workflows/`.
 - `full-build-parallel.sh` orchestrates the full build in six sequential phases
-  with `mvnd` parallelism inside each; `regenerate-project.sh` builds the
+  with `mvnd` parallelism inside each (the default; `JUDO_MVN=mvnw`); `regenerate-project.sh` builds the
   generator, runs it, and copies its output back over the repo root.
 - [README.md](README.md) — overview, build instructions, per-model descriptions.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution guidelines and environment setup.
@@ -192,8 +191,8 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 
 **Required:**
 - Java 21 JDK (Zulu 21.0.4 recommended)
-- Maven 3.9.2+
-- mvnd 1.0-m6-m40 (for parallel builds)
+- Nothing for Maven: `./mvnw` provisions it
+- mvnd 1.0.2 (default Maven of the scripts, via SDKMAN; without it they fall back to `./mvnw`, `JUDO_MVN=mvnw` forces it)
 - SDKMAN (for toolchain management)
 - ~1 GB RAM per parallel build thread
 
@@ -224,12 +223,12 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
    `exclude: true` removes, `.generator-ignore` prevents overwrites.
 5. **E2E tests require both flags** — `playwrightTest: true` on the model and
    `testActor: true` on the actor in `test-models.yaml`.
-6. **Frontend dev server** is available via `mvn install -DskipDist -DrunServer`
+6. **Frontend dev server** is available via `./mvnw install -DskipDist -DrunServer`
    at `http://localhost:5555` for rapid UI iteration.
 7. **Version pinning is exact** — all JUDO framework dependency versions are
    pinned with full build timestamps in the root `pom.xml`. Loosening one turns
    a deterministic regression signal into an unreproducible one.
-8. **A bare `mvn clean install` builds nothing but the parent** — every reactor
+8. **A bare `./mvnw clean install` builds nothing but the parent** — every reactor
    entry is profile-gated. A "build passed" claim without the relevant `-D`
    switch is meaningless here.
 
