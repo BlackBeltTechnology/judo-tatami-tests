@@ -100,11 +100,13 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for ActionGroupTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/ActionGroupTest/application/e2e
+          -f models/ActionGroupTest/application \
+          -pl e2e/action_group_test__god__god -am
 
       - name: 🛠 Install dependencies for ActionGroupTest
         run: pnpm install
@@ -213,11 +215,13 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for CRUDActionsTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/CRUDActionsTest/application/e2e
+          -f models/CRUDActionsTest/application \
+          -pl e2e/crudactions_test__actors__actor -am
 
       - name: 🛠 Install dependencies for CRUDActionsTest
         run: pnpm install
@@ -326,11 +330,13 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for OperationParametersTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/OperationParametersTest/application/e2e
+          -f models/OperationParametersTest/application \
+          -pl e2e/operation_parameters_test__actor -am
 
       - name: 🛠 Install dependencies for OperationParametersTest
         run: pnpm install
@@ -439,11 +445,13 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for RelationTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/RelationTest/application/e2e
+          -f models/RelationTest/application \
+          -pl e2e/relation_test__actor -am
 
       - name: 🛠 Install dependencies for RelationTest
         run: pnpm install
@@ -552,11 +560,13 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for DebateTest
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/DebateTest/application/e2e
+          -f models/DebateTest/application \
+          -pl e2e/debate_test__actor -am
 
       - name: 🛠 Install dependencies for DebateTest
         run: pnpm install
