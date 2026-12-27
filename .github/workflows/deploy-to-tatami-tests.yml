@@ -105,6 +105,7 @@ jobs:
         job.status == 'success' }}
       run: python3 ./tatami-health-check.py
 
+<<<<<<< HEAD
     - name: Install the gh cli
       if: |-
         ${{ always() &&
@@ -121,12 +122,20 @@ jobs:
         tar -xzf "$GH_NAME.tar.gz"
         echo "$RUNNER_TEMP/$GH_NAME/bin" >> "$GITHUB_PATH"
 
+=======
+>>>>>>> origin/develop
     - name: Call Playwright 2E2 test workflow
       if: |-
         ${{ always() &&
         github.event.inputs.runTest == 'yes'  &&
         job.status == 'success' }}
-      run: |
-        gh workflow run 'Playwright E2E Tests'
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      uses: actions/github-script@v6
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        script: |
+          await github.rest.actions.createWorkflowDispatch({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            workflow_id: 'playwright-e2e.yml',
+            ref: 'develop',
+          });
