@@ -102,14 +102,16 @@ jobs:
           ./mvnw -Dstyle.color=always \
           compile -Dmodels=true -DmodelModules=true -DgenerateProject=true -DskipModels -DvalidateChecksum=false -DskipApplicationBuild=true -DgenerateApplication=true
 
+{{# each model.actors as | actor | }}
+{{# if actor.testActor }}
+      # -am also builds application/model: the e2e module copies its UI model from there
       - name: ⌛️ Run setup for {{ model.name }}
         run: |-
           ./mvnw -Dstyle.color=always \
           clean install \
-          -f models/{{ model.name }}/application/e2e
+          -f models/{{ model.name }}/application \
+          -pl e2e/{{pathName actor.name}} -am
 
-{{# each model.actors as | actor | }}
-{{# if actor.testActor }}
       - name: 🛠 Install dependencies for {{ model.name }}
         run: pnpm install
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
