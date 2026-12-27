@@ -1335,9 +1335,16 @@ jobs:
           ${{ always() &&
           (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') &&
           job.status == 'success' }}
-        uses: ksivamuthu/actions-setup-gh-cli@v2
-        with:
-          version: 2.24.3
+        run: |
+          GH_VERSION=2.24.3
+          case "$(uname -m)" in aarch64|arm64) GH_ARCH=arm64 ;; *) GH_ARCH=amd64 ;; esac
+          GH_NAME="gh_${GH_VERSION}_linux_${GH_ARCH}"
+          GH_URL="https://github.com/cli/cli/releases/download/v${GH_VERSION}"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$GH_URL/$GH_NAME.tar.gz"
+          curl -fsSL "$GH_URL/gh_${GH_VERSION}_checksums.txt" | grep "$GH_NAME.tar.gz" | sha256sum -c -
+          tar -xzf "$GH_NAME.tar.gz"
+          echo "$RUNNER_TEMP/$GH_NAME/bin" >> "$GITHUB_PATH"
 
       - name: 📞 Call deploy-to-tatami-tests and run Playwright 2E2 test workflow
         if: |-
