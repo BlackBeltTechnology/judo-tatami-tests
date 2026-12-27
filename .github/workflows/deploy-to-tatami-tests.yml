@@ -72,7 +72,7 @@ jobs:
         username: ${{ secrets.TATAMI_TESTS_SSH_USER }}
         key: ${{ secrets.TATAMI_TESTS_SSH_PRIVATE_KEY }}
         port: 22
-        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.SHOWCASE_NEXUS_USER }} ${{ secrets.SHOWCASE_NEXUS_PASSWORD }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }} ${{ secrets.JUDO_TEST_APM_SECRET_TOKEN }}
+        script: sudo /opt/judo/update-image.sh tatami-tests ${{ github.event.inputs.version }} ${{ secrets.JUDO_TEST_SIGNER_SECRET }} ${{ secrets.JUDO_TEST_APM_SECRET_TOKEN }}
 
     ## Wait for a healthy state
     - name: Set up Python
