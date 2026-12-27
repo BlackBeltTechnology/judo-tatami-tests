@@ -8,14 +8,14 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
     const tableHelper: TableHelper = new TableHelper();
     const apiHelper : ApiHelper = new ApiHelper();
 
-    const prepareTest = async (page: Page, galaxyName: string, magnitude?: number): Promise<void> => {
+    const prepareTest = async (page: Page, galaxyName: string, magnitude?: number, constellation = 'Aries'): Promise<void> => {
         await navigateToAccess(page, '󰵲 Galaxies');
         await createOnAccesList(page);
         
         await fillPrimitiveField(page, "Name *", galaxyName);
         await fillPrimitiveCheckBox(page, "Real", true);
         await fillPrimitiveCheckBox(page, "Real", false);
-        await fillPrimitiveField(page, "Constellation *", 'Aries');
+        await fillPrimitiveField(page, "Constellation *", constellation);
         await fillPrimitiveField(page, "OriginOfName", 'Origin...');
         await fillPrimitiveCheckBox(page, "Naked Eye", true);
         await fillPrimitiveCheckBox(page, "Naked Eye", false);
@@ -50,6 +50,33 @@ test.describe('The Galaxies Access Table Page loads, filters, and sorts data', (
         // await expect(tableHelper.getCell(tableHelper.getRow(page, 1), "discovered")).toBeEmpty(); // if a table has many columns the last ones not rendered.
     });
     
+    test('A collapsed always-shown filter stays applied on Galaxies Access Table Page', async ({ page }) => {
+        const prefix = TEST_DATA_PREFIX + faker.string.alpha(10);
+        const constellationFilter = page.getByRole('textbox', { name: 'Constellation' });
+
+        await apiHelper.gotoWithWait(page);
+        await prepareTest(page, prefix + '#A', undefined, prefix + '-Lyra');
+        await prepareTest(page, prefix + '#B', undefined, prefix + '-Orion');
+
+        // Name, Naked Eye and Magnitude fill the first row, so Constellation starts collapsed
+        await expect(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+        await expect(constellationFilter).toBeHidden();
+
+        await page.getByRole('button', { name: 'Expand filters' }).click();
+        await apiHelper.triggerAndWaitWithAction(page, constellationFilter.fill(prefix + '-Lyra'), /.*list$/);
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'name')).toHaveText(prefix + '#A');
+
+        await page.getByRole('button', { name: 'Collapse filters' }).click();
+        await expect(constellationFilter).toBeHidden();
+        await expect(tableHelper.getRows(page)).toHaveCount(1);
+
+        await page.getByRole('button', { name: 'Expand filters' }).click();
+        await expect(constellationFilter).toHaveValue(prefix + '-Lyra');
+        await apiHelper.triggerAndWaitWithAction(page, constellationFilter.fill(prefix), /.*list$/);
+        await expect(tableHelper.getRows(page)).toHaveCount(2);
+    });
+
     test('String filters (eq, neq, like, matches) on Galaxies Access Table Page', async ({ page }) => {
         // create galaxies for test
         const prefix = TEST_DATA_PREFIX + faker.string.alpha(10);
