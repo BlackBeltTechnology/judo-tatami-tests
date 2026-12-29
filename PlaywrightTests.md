@@ -159,12 +159,18 @@
 * Test Create, Update, Delete on recursive derived aggregation relations
 ## Architecture
 
-The generated project selects one frontend implementation. Runtime acceptance builds one
-Karaf assembly and targets its frontend-runtime actor through one `PLAYWRIGHT_BASE_URL`.
+One Karaf assembly contains one frontend per actor, selected by the Maven property
+`frontendType` (`react` by default). The tests target it through one `PLAYWRIGHT_BASE_URL`.
 The checked-in `tests/**/*.spec.ts` files use the canonical `@judo/test-ids` grammar; no
 alternate frontend-specific spec tree or engine conditional is generated.
 
-CI generates one serialized runtime execution per test actor. It runs with retries disabled,
+CI tests the React build. The `Playwright E2E Tests` workflow is meant for a deployment of the
+CI-built React image: its job and report names say React as fixed text, and it does not check
+which frontend is deployed. CI does not test the runtime. Testing the runtime needs a separate
+runtime build: build the models and the distribution with `-DfrontendType=runtime`, start that
+Karaf, and run the same tests against it.
+
+The workflow has one serialized execution per test actor. It runs with retries disabled,
 resets the selected deployment's dataset before mutating tests, and publishes the HTML report
 and retained failure traces.
 
