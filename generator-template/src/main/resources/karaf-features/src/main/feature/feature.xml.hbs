@@ -28,8 +28,7 @@
         <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-app/${{ string '{'}}{{ model.name }}-version}</bundle>
 
         {{# each model.actors as |actor| }}
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-frontend-react-{{ pathName actor.name }}/${{string '{'}}{{ model.name }}-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-frontend-runtime-{{ pathName actor.name }}/${{string '{'}}{{ model.name }}-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami.itests/{{ lower model.name }}-application-frontend-${{string '{'}}frontendType}-{{ pathName actor.name }}/${{string '{'}}{{ model.name }}-version}</bundle>
         {{/ each }}
     </feature>
     {{/ each }}

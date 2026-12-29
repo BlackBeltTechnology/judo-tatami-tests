@@ -4,7 +4,7 @@
 The distribution capability assembles all test model applications into an Apache Karaf offline distribution and Docker image for deployment and testing.
 
 ## Architecture
-- **karaf-features/** — generates Karaf feature XML from model/actor metadata; produces `tatami-tests-prototype` base feature, per-model features, per-actor React bundles, and `tatami-tests-all` aggregate
+- **karaf-features/** — generates Karaf feature XML from model/actor metadata; produces `tatami-tests-prototype` base feature, per-model features with one frontend bundle per actor (selected by `frontendType`), and `tatami-tests-all` aggregate
 - **karaf-offline/** — assembles a complete offline Karaf distribution using `karaf-maven-plugin:assembly`
 - **docker/** — produces a Docker image (`hu.blackbelt.judo.tatami.itests`) containing the offline Karaf distribution
 
@@ -22,10 +22,38 @@ The distribution SHALL produce a Karaf feature XML containing features for every
 - **WHEN** `karaf-features` is built
 - **THEN** a `tatami-tests-all` feature is produced that includes all individual model features
 
-#### Scenario: Per-actor React bundles
+#### Scenario: Per-actor frontend bundle
 - **GIVEN** a model with multiple actors
 - **WHEN** the feature XML is generated
-- **THEN** each actor's React frontend is listed as a bundle in the model's feature
+- **THEN** the model's feature lists exactly one frontend bundle for each actor
+- **AND** the bundle name contains the Maven property `${frontendType}`
+
+### Requirement: One frontend per combined distribution
+The combined Karaf distribution SHALL contain exactly one frontend bundle for each actor: the one selected by `frontendType`. When `frontendType` is not set, the selection SHALL be `react`.
+
+#### Scenario: Default build
+- **WHEN** the combined Karaf feature is built without `frontendType`
+- **THEN** every actor is listed with its React bundle
+- **AND** no runtime frontend bundle is listed
+
+#### Scenario: Runtime build
+- **WHEN** the combined Karaf feature is built with `frontendType=runtime`
+- **THEN** every actor is listed with its runtime bundle
+- **AND** no React frontend bundle is listed
+
+#### Scenario: Selected frontend was not built
+- **GIVEN** the frontend bundles of the selected `frontendType` are not available
+- **WHEN** the offline Karaf distribution is built
+- **THEN** the build fails and names the missing artifact
+
+### Requirement: CI names the frontend it tests
+The Playwright workflow SHALL name the frontend that CI builds and deploys in its job names, test step names and report names.
+
+#### Scenario: Reading a CI result
+- **GIVEN** CI builds and deploys the React frontend
+- **WHEN** a developer opens a Playwright run
+- **THEN** the jobs and reports are labelled React
+- **AND** none of them is labelled runtime
 
 ### Requirement: Offline Karaf assembly
 The offline distribution SHALL contain all required bundles, configurations, and features for air-gapped deployment.
@@ -54,4 +82,4 @@ All deployed test applications SHALL be accessible via HTTP on port 8181.
 #### Scenario: Access test application
 - **GIVEN** the Karaf runtime is started with all features
 - **WHEN** a browser navigates to `http://localhost:8181/<ModelName>/<actor-path>`
-- **THEN** the React frontend for that actor is served
+- **THEN** the frontend selected by `frontendType` for that actor is served

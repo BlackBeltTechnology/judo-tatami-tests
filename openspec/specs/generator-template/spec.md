@@ -51,7 +51,7 @@ The module SHALL generate Karaf feature XML with per-model features and a `tatam
 #### Scenario: Feature XML structure
 - **GIVEN** multiple models in `test-models.yaml`
 - **WHEN** `karaf-features/src/main/feature/feature.xml.hbs` is rendered
-- **THEN** the XML contains `tatami-tests-prototype` base feature, per-model features, per-actor React bundles, and `tatami-tests-all` aggregate
+- **THEN** the XML contains `tatami-tests-prototype` base feature, per-model features with one frontend bundle per actor (named with the Maven property `${frontendType}`), and `tatami-tests-all` aggregate
 
 ### Requirement: Name transformation helpers
 `ModelHelper` SHALL provide correct name transformations for file paths, URLs, and environment variables.

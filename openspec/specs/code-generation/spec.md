@@ -162,7 +162,7 @@ cp -rf ./target/tatami-tests-project/.github/* ./.github/
 
 #### Karaf Feature XML (`karaf-features/feature.xml.hbs`)
 - Generates a `tatami-tests-{model}` feature per model.
-- Each feature includes bundles: model, rest, sdk, internal, app, and one frontend-react bundle per actor.
+- Each feature includes bundles: model, rest, sdk, internal, app, and one frontend bundle per actor, selected by the Maven property `${frontendType}` (`react` by default).
 - A `tatami-tests-all` umbrella feature includes all model features.
 
 #### GitHub Workflows
