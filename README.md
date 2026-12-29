@@ -268,7 +268,7 @@ Access the test applications at `http://localhost:8181/<ModelName>/<actor-path>`
 | Expression Language | Spring EL 5.0 |
 | Model Framework | Eclipse EMF + Epsilon |
 | Serialization | Jackson 2.17.2 |
-| Code Reduction | Lombok 1.18.34 |
+| Code Reduction | Lombok 1.18.48 |
 
 ## Related Documentation
 
