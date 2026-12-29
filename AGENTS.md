@@ -156,7 +156,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 - **Handlebars 4.4.0** — template engine for code generation
 - **Spring Expression Language 5.0** — dynamic expressions in templates
 - **Jackson 2.17.2** — YAML/JSON serialisation of the model descriptors
-- **Lombok 1.18.34** — Java boilerplate reduction
+- **Lombok 1.18.48** — Java boilerplate reduction
 - **Maven** via the project wrapper `./mvnw`, with Flatten Plugin for CI-friendly `${revision}` versioning
 - **mvnd 1.0.2** — Maven Daemon for parallel builds (default Maven of the scripts; `JUDO_MVN=mvnw` switches to `./mvnw`)
 - **Playwright** — end-to-end browser testing
