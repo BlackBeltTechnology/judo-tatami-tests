@@ -88,11 +88,11 @@ async function openGalaxy(page: Page, name: string): Promise<void> {
   "name",
   name,
  );
- const overflow = byTestId(page, `${rowId}::action::overflow`);
+ const overflow = byTestId(page, testIds.rowActionOf(rowId, "overflow"));
  if ((await overflow.count()) > 0) {
   await overflow.click();
  }
- await byTestId(page, `${rowId}::action::view`).click();
+ await byTestId(page, testIds.rowActionOf(rowId, "view")).click();
  await expect(byTestId(page, testIds.field(astronomerField))).toHaveCount(1);
 }
 

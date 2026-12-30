@@ -37,22 +37,21 @@ async function createGalaxy(page: Page, name: string): Promise<void> {
 }
 
 async function filterByName(page: Page, name: string): Promise<void> {
-  const panel = testIds.filterPanel(table._id);
   await byTestId(page, testIds.button(table.toolbarActions.filter)).click();
-  await byTestId(page, `${panel}::add`).click();
+  await byTestId(page, testIds.filterAdd(table._id)).click();
   await byTestId(page, testIds.filterColumn(table._id, 'name')).click();
   await byTestId(page, testIds.filterValue(table._id)).fill(name);
   await page.waitForTimeout(DEBOUNCED_INPUT_COMMIT_MS);
-  await api.captureLastResponse(page, () => byTestId(page, `${panel}::confirm`).click(), /~list$/);
+  await api.captureLastResponse(page, () => byTestId(page, testIds.filterConfirm(table._id)).click(), /~list$/);
 }
 
 async function openGalaxy(page: Page, name: string): Promise<void> {
   const rowId = await tables.resolveRenderedRowId(page, table._id, 'name', name);
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, 'overflow'));
   if (await overflow.count()) {
     await overflow.click();
   }
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
   await expect(forms.getInput(page, view.group.name.id)).toHaveValue(name);
 }
 

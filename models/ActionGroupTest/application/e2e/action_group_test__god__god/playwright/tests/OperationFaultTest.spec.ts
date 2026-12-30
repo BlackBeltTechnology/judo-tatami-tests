@@ -49,7 +49,7 @@ async function expectFaults(
  page: Page,
  faults: Record<string, string | RegExp>,
 ): Promise<void> {
- await expect(byTestId(page, `dialog::${FAULT_DIALOG}::content`)).toContainText(
+ await expect(byTestId(page, testIds.dialogContent(FAULT_DIALOG))).toContainText(
   "An error occurred while processing your request.",
  );
  await expect(page.locator('[data-testid^="faults."]')).toHaveCount(
@@ -58,7 +58,7 @@ async function expectFaults(
  for (const [id, text] of Object.entries(faults)) {
   await expect(byTestId(page, `faults.${id}`)).toHaveText(text);
  }
- const close = byTestId(page, `dialog::${FAULT_DIALOG}::close`);
+ const close = byTestId(page, testIds.dialogClose(FAULT_DIALOG));
  await close.click();
  await expect(close).toHaveCount(0);
 }

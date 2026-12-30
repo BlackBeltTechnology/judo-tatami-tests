@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { ANY, byTestId, matchingTestIds, testIds } from '../helpers/TestIdHelper';
 import {
   NavigationItems,
   InlineSingleAssociationsInlineSingleAssociations_Form,
@@ -18,6 +19,7 @@ import {
  */
 
 const api = new ApiHelper();
+const tables = new TableHelper();
 
 const tablePage = InlineSingleAssociationsInlineSingleAssociations_Table;
 const table = tablePage.inlineSingleAssociations_Table.inlineSingleAssociations_Table;
@@ -101,7 +103,12 @@ test('applies the same selector rule to collection relations', async ({ page }) 
 
   const association = transferAForm.manyAggregationAssociation;
   const composition = transferAForm.manyAggregationComposition;
-  const compositionOwnerId = composition._id;
+  // Any add-selector button inside one relation's table. The association finds
+  // its own, which shows the locator can match, so the composition's 0 is real.
+  const addSelectors = (relationId: string) =>
+    tables
+      .getTable(page, relationId)
+      .locator(matchingTestIds(testIds.button({ id: ANY, actionType: 'OpenAddSelectorActionDefinition' })));
 
   await expect(
     byTestId(page, testIds.button(association.toolbarActions.add)),
@@ -113,12 +120,8 @@ test('applies the same selector rule to collection relations', async ({ page }) 
     byTestId(page, testIds.button(composition.toolbarActions.create)),
     'ManyAggregationComposition creates its own targets'
   ).toHaveCount(1);
-  await expect(
-    page.locator(
-      `[data-testid^="button::"][data-testid*="${compositionOwnerId}"][data-testid$="::add"]`
-    ),
-    'ManyAggregationComposition must not offer an add selector'
-  ).toHaveCount(0);
+  await expect(addSelectors(association._id), 'the locator finds the association add selector').toHaveCount(1);
+  await expect(addSelectors(composition._id), 'ManyAggregationComposition must not offer an add selector').toHaveCount(0);
 });
 
 test('offers a selector for every association relation', async ({ page }) => {

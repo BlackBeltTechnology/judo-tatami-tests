@@ -68,7 +68,7 @@ async function addObservedStar(page: Page, name: string): Promise<void> {
     { column: "name" },
   );
   const rowId = await tables.resolveRenderedRowId(page, starTable._id, "name", name);
-  await byTestId(page, `${rowId}::cell::__check__`)
+  await byTestId(page, testIds.selectionOf(rowId))
     .locator('input[type="checkbox"]')
     .check();
   await add.click();

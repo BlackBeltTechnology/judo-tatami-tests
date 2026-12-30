@@ -65,7 +65,7 @@ async function openOwnerView(page: Page, value: string): Promise<void> {
   }).toPass({ timeout: 20000 });
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(rowId, 'field')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(value);
 }
 
@@ -77,7 +77,7 @@ async function deleteOwner(page: Page, value: string): Promise<void> {
     listResponse
   );
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 }
 

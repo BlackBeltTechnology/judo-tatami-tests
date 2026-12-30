@@ -105,8 +105,8 @@ test("lists created dark matter on the Matter page and the Matters access", asyn
  await byTestId(page, testIds.button(matterButton)).click();
  const rows = tables.getRows(page, matterTable._id);
  await expect(rows).toHaveCount(1);
- await expect(rows.getByTestId(/::cell::type$/)).toContainText("dark");
- await expect(rows.getByTestId(/::cell::mass$/)).toHaveText(shownMass);
+ await expect(tables.getColumnCells(page, matterTable._id, "type")).toContainText("dark");
+ await expect(tables.getColumnCells(page, matterTable._id, "mass")).toHaveText(shownMass);
 
  await byTestId(page, testIds.navigation(NavigationItems.matter.id)).click();
  await tables.applyFilters(
@@ -117,7 +117,7 @@ test("lists created dark matter on the Matter page and the Matters access", asyn
   [{ column: "mass", operation: "equal", value: mass }],
  );
  await expect(rows).toHaveCount(1);
- await expect(rows.getByTestId(/::cell::mass$/)).toHaveText(shownMass);
+ await expect(tables.getColumnCells(page, matterTable._id, "mass")).toHaveText(shownMass);
 });
 
 test("reopens the galaxy from its access list after the reference page", async ({

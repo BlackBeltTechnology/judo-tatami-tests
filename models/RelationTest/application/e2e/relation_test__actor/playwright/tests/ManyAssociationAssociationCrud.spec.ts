@@ -46,9 +46,7 @@ const listResponse = /transferObjectA\/~list$/i;
 const createResponse = /transferObjectA\/~create$/i;
 
 function relationRows(page: Page) {
-  return page.locator(
-    `[data-testid^="${testIds.table(relationTableId)}::row::"][data-testid$="::cell::field"]`
-  );
+  return tables.getColumnCells(page, relationTableId, 'field');
 }
 
 async function openTransferObjectATable(page: Page): Promise<void> {
@@ -86,8 +84,7 @@ async function openOwnerView(page: Page, value: string): Promise<void> {
     expect(await api.findTransfers(listed, 'field', value)).toHaveLength(1);
   }).toPass({ timeout: 20000 });
 
-  const ownerCell = page
-    .locator(`[data-testid^="${testIds.table(listTableId)}::row::"][data-testid$="::cell::field"]`)
+  const ownerCell = tables.getColumnCells(page, listTableId, 'field')
     .filter({ hasText: value });
   await expect(ownerCell).toHaveCount(1);
   await ownerCell.click();
@@ -109,7 +106,7 @@ async function createNestedTarget(page: Page, value: string): Promise<void> {
 async function cleanupOwner(page: Page, owner: string): Promise<void> {
   await openTransferObjectATable(page);
   const ownerRow = await tables.resolveRenderedRowId(page, listTableId, 'field', owner);
-  await byTestId(page, `${ownerRow}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 }
 
@@ -130,7 +127,7 @@ test('creates, removes and deletes targets on a many association relation page',
 
   // Open the linked target and rename it through its own view page.
   let rowId = await tables.resolveRenderedRowId(page, relationTableId, 'field', linked);
-  await byTestId(page, `${rowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(rowId, 'field')).click();
   await expect(forms.getInput(page, relationView.field.id)).toHaveValue(linked);
   await forms.setValue(page, relationView.field.id, replacement);
   await byTestId(page, testIds.button(relationViewActions.update)).click();
@@ -138,18 +135,18 @@ test('creates, removes and deletes targets on a many association relation page',
   await byTestId(page, testIds.button(relationViewActions.back)).click();
 
   rowId = await tables.resolveRenderedRowId(page, relationTableId, 'field', replacement);
-  await expect(byTestId(page, `${rowId}::cell::field`)).toHaveText(replacement);
+  await expect(byTestId(page, testIds.cellOf(rowId, 'field'))).toHaveText(replacement);
 
   // Remove (dissociate) the link; the target survives.
-  await byTestId(page, `${rowId}::action::remove`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'remove')).click();
   await expect(relationRows(page)).toHaveCount(0);
 
   // Re-link by creating a fresh target, then delete the target itself.
   await createNestedTarget(page, `${replacement}-second`);
   await expect(relationRows(page)).toHaveCount(1);
   rowId = await tables.resolveRenderedRowId(page, relationTableId, 'field', `${replacement}-second`);
-  await byTestId(page, `${rowId}::action::overflow`).click();
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'overflow')).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expect(relationRows(page)).toHaveCount(0);
 

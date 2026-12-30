@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
 import { FormHelper } from '../helpers/FormHelper';
-import { byTestId, testIds } from '../helpers/TestIdHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { byTestId, testIds, type RowId } from '../helpers/TestIdHelper';
 import {
   NavigationItems,
   InlineEditTransferInlineEditTransfer_Form,
@@ -32,6 +33,7 @@ import {
 
 const api = new ApiHelper();
 const forms = new FormHelper();
+const tables = new TableHelper();
 
 const form = InlineEditTransferInlineEditTransfer_Form;
 const tablePage = InlineEditTransferInlineEditTransfer_Table;
@@ -40,9 +42,7 @@ const association = form.inlineEditTransfer_Form.manyAggregationAssociation;
 const composition = form.inlineEditTransfer_Form.manyAggregationComposition;
 
 function rowsOf(page: Page, tableId: string) {
-  return page.locator(
-    `[data-testid^="${testIds.table(tableId)}::row::"][data-testid$="::cell::stringAttr"]`
-  );
+  return tables.getColumnCells(page, tableId, 'stringAttr');
 }
 
 async function openCreateForm(page: Page): Promise<void> {
@@ -57,7 +57,7 @@ async function openCreateForm(page: Page): Promise<void> {
  * Starts an inline row and returns its rendered identity, read back from the
  * row the grid actually drew.
  */
-async function startInlineRow(page: Page, relation: { _id: string; toolbarActions: { inlineCreate: unknown } }): Promise<string> {
+async function startInlineRow(page: Page, relation: { _id: string; toolbarActions: { inlineCreate: unknown } }): Promise<RowId> {
   const rows = rowsOf(page, relation._id);
   const before = new Set(await rows.evaluateAll(cells => cells.map(cell => cell.getAttribute('data-testid'))));
   await byTestId(page, testIds.button(relation.toolbarActions.inlineCreate as never)).click();
@@ -65,14 +65,16 @@ async function startInlineRow(page: Page, relation: { _id: string; toolbarAction
   // The draft is the one row that was not rendered before; its position is
   // engine-specific, its identity is not.
   await expect(rows).toHaveCount(before.size + 1);
-  const cellId = (await rows.evaluateAll(cells => cells.map(cell => cell.getAttribute('data-testid'))))
-    .find(id => !before.has(id));
-  if (!cellId) throw new Error('no canonical inline draft row rendered');
-  return cellId.replace(/::cell::stringAttr$/, '');
+  for (const candidate of await rows.all()) {
+    if (!before.has(await candidate.getAttribute('data-testid'))) {
+      return tables.rowIdOfCell(relation._id, 'stringAttr', candidate);
+    }
+  }
+  throw new Error('no canonical inline draft row rendered');
 }
 
-function cell(page: Page, rowId: string, column: string) {
-  return byTestId(page, `${rowId}::cell::${column}`);
+function cell(page: Page, rowId: RowId, column: string) {
+  return byTestId(page, testIds.cellOf(rowId, column));
 }
 
 test('starts an inline row carrying the modeled default values', async ({ page }) => {
@@ -101,5 +103,5 @@ test('edits an inline row of a composition collection', async ({ page }) => {
   await expect(cell(page, rowId, 'stringAttr').locator('input')).toHaveValue(value);
 
   // Editing one cell leaves the row's identity and its other cells intact.
-  await expect(byTestId(page, `${rowId}::cell::intAttr`)).toHaveCount(1);
+  await expect(byTestId(page, testIds.cellOf(rowId, 'intAttr'))).toHaveCount(1);
 });

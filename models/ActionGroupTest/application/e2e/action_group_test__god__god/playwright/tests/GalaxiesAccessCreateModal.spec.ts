@@ -86,11 +86,11 @@ test('fills every modeled primitive on the create form and keeps them on the rec
   // The persisted record carries the same values on its own view page.
   await filterByName(page, name);
   const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, 'overflow'));
   if ((await overflow.count()) > 0) {
     await overflow.click();
   }
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
 
   await expect(forms.getInput(page, view.group_2.group.name.id)).toHaveValue(name);
   await expect(forms.getInput(page, view.group_2.constellation.id)).toHaveValue(constellation);
@@ -110,7 +110,7 @@ test('fills every modeled primitive on the create form and keeps them on the rec
   // Row identities are signed per list response, so the row is addressed through
   // the identity of the current rendering rather than the one resolved earlier.
   const listedRowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
-  await byTestId(page, `${listedRowId}::cell::__check__`).locator('input[type="checkbox"]').check();
+  await byTestId(page, testIds.selectionOf(listedRowId)).locator('input[type="checkbox"]').check();
   await byTestId(page, testIds.button(listTable.toolbarActions.bulkDelete)).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
@@ -135,11 +135,11 @@ test('shows the modeled default values on a seeded creature', async ({ page }) =
   await expect(byTestId(page, testIds.table(creatureTable._id))).toHaveCount(1);
 
   const rowId = await tables.resolveRenderedRowId(page, creatureTable._id, 'name', 'Adam');
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, 'overflow'));
   if ((await overflow.count()) > 0) {
     await overflow.click();
   }
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'view')).click();
 
   await expect(forms.getInput(page, creatureView.name.id)).toHaveValue('Adam');
   await expect(forms.getInput(page, creatureView.id.id)).toHaveValue('1');
@@ -188,13 +188,12 @@ test('refuses a duplicate galaxy identifier and accepts the record once renamed'
 
   // Both records are listed under the shared name prefix.
   await filterByName(page, name);
-  const prefix = `${testIds.table(listTable._id)}::row::`;
   for (const listed of [name, renamed]) {
     // Exact text: the base name is a prefix of the renamed one, so a substring
     // match would report the same cell twice.
     await expect(
-      page
-        .locator(`[data-testid^="${prefix}"][data-testid$="::cell::name"]`)
+      tables
+        .getColumnCells(page, listTable._id, 'name')
         .filter({ hasText: new RegExp(`^${listed}$`) })
     ).toHaveCount(1);
   }

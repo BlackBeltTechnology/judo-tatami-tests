@@ -69,7 +69,7 @@ async function setAstronomerFromSelector(
   ).toHaveCount(1);
 
   const rowId = await tables.resolveRenderedRowId(page, fieldId, "name", value);
-  await byTestId(page, `${rowId}::cell::__check__`)
+  await byTestId(page, testIds.selectionOf(rowId))
     .locator('input[type="checkbox"]')
     .check();
   await byTestId(
@@ -120,11 +120,11 @@ async function openGalaxy(page: Page, name: string): Promise<void> {
     "name",
     name,
   );
-  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  const overflow = byTestId(page, testIds.rowActionOf(rowId, "overflow"));
   if ((await overflow.count()) > 0) {
     await overflow.click();
   }
-  await byTestId(page, `${rowId}::action::view`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, "view")).click();
   await expect(byTestId(page, testIds.field(astronomerField))).toHaveCount(1);
 }
 
@@ -146,10 +146,7 @@ test("filters the created galaxy out of the seeded list and restores it", async 
 
   await prepareGalaxy(page, name);
 
-  const prefix = `${testIds.table(listTable._id)}::row::`;
-  const nameCells = page.locator(
-    `[data-testid^="${prefix}"][data-testid$="::cell::name"]`,
-  );
+  const nameCells = tables.getColumnCells(page, listTable._id, "name");
   await expect(nameCells).toHaveCount(1);
   await expect(
     nameCells.filter({ hasText: new RegExp(`^${name}$`) }),
@@ -292,6 +289,9 @@ test("drives every modeled action of the single astronomer relation", async ({
     page,
     testIds.fieldRole(astronomerField, "button", "view"),
   ).click();
+  // The page loads its record after it renders; typing before that would merge
+  // the loaded name into the new one.
+  await expect(forms.getInput(page, astronomerView.name.id)).toHaveValue(offered);
   await forms.setValue(page, astronomerView.name.id, renamed);
   const renamedResponse = await api.captureLastResponse(
     page,
@@ -437,33 +437,28 @@ async function setFirstOfferedAstronomer(page: Page): Promise<string> {
 
   // The target the owner still links server-side is offered but not selectable,
   // and it can sort anywhere in the range, so the first *selectable* row is
-  // taken rather than the first row.
-  const selectableBoxes = page.locator(
-    `[data-testid^="${testIds.table(astronomerField)}::row::"][data-testid$="::cell::__check__"] input[type="checkbox"]:not([disabled])`,
-  );
-  await expect(selectableBoxes).not.toHaveCount(0);
+  // taken rather than the first row. The seeded astronomer is skipped: the
+  // caller renames the chosen target, and every other case relies on the seed.
+  const selectableCells = tables
+    .getSelectionCells(page, astronomerField)
+    .filter({ has: page.locator('input[type="checkbox"]:not([disabled])') });
+  await expect(selectableCells).not.toHaveCount(0);
 
-  const [rowId] = await selectableBoxes.evaluateAll((inputs) =>
-    inputs.map((input) =>
-      input
-        .closest("[data-testid]")!
-        .getAttribute("data-testid")!
-        .replace("::cell::__check__", ""),
-    ),
-  );
-  const selectable = byTestId(page, `${rowId}::cell::__check__`).locator(
-    'input[type="checkbox"]',
-  );
-  const name = (
-    await byTestId(page, `${rowId}::cell::name`).innerText()
-  ).trim();
-  await selectable.check();
-  await byTestId(
-    page,
-    testIds.fieldRole(astronomerField, "selector", "confirm"),
-  ).click();
-  await expect(
-    byTestId(page, testIds.fieldRole(astronomerField, "selector")),
-  ).toHaveCount(0);
-  return name;
+  for (const cell of await selectableCells.all()) {
+    const rowId = await tables.rowIdOfSelection(astronomerField, cell);
+    const name = (await byTestId(page, testIds.cellOf(rowId, "name")).innerText()).trim();
+    if (name === SEEDED_ASTRONOMER) {
+      continue;
+    }
+    await cell.locator('input[type="checkbox"]').check();
+    await byTestId(
+      page,
+      testIds.fieldRole(astronomerField, "selector", "confirm"),
+    ).click();
+    await expect(
+      byTestId(page, testIds.fieldRole(astronomerField, "selector")),
+    ).toHaveCount(0);
+    return name;
+  }
+  throw new Error(`the selector offers no astronomer besides ${SEEDED_ASTRONOMER}`);
 }

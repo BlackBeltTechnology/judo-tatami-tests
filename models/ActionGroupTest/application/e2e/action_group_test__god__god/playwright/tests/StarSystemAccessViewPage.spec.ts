@@ -61,7 +61,7 @@ async function addObservation(page: Page, observation: string): Promise<void> {
   // carry new ids, so the id is resolved inside the retry.
   await expect(async () => {
     const rowId = await tables.resolveRenderedRowId(page, selectorTable, "name", observation);
-    await byTestId(page, `${rowId}::cell::__check__`)
+    await byTestId(page, testIds.selectionOf(rowId))
       .locator('input[type="checkbox"]')
       .check({ timeout: 2_000 });
   }).toPass({ timeout: 15_000 });
@@ -159,7 +159,7 @@ test("creates a star system with aggregated stars and manages its stars", async 
   // Deleted through the bulk delete of the selected row.
   await createStar(page, `${system}-5`, "Observation1", "Observation1");
   const rowId = await tables.resolveRenderedRowId(page, starsTable._id, "name", `${system}-5`);
-  await byTestId(page, `${rowId}::cell::__check__`).locator('input[type="checkbox"]').check();
+  await byTestId(page, testIds.selectionOf(rowId)).locator('input[type="checkbox"]').check();
   await byTestId(page, testIds.button(starsTable.toolbarActions.bulkDelete)).click();
   await confirmDialog(page);
   await expect(tables.getRows(page, starsTable._id)).toHaveCount(0);

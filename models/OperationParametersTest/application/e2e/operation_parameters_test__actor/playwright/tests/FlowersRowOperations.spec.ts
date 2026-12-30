@@ -51,7 +51,7 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     const gardenRow = await tables.resolveRenderedRowId(page, gardens, 'address', address);
     await api.triggerAndWaitWithRegex(
       page,
-      page.getByTestId(`${gardenRow}::cell::address`),
+      page.getByTestId(testIds.cellOf(gardenRow, 'address')),
       /.*~get$/
     );
 
@@ -59,7 +59,7 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     await expect(tables.getRows(page, FLOWERS)).toHaveCount(3);
     await expect(tables.getRows(page, RED_FLOWERS)).toHaveCount(1);
     const redRow = await tables.resolveRenderedRowId(page, RED_FLOWERS, 'colour', tulip.colour);
-    await expect(page.getByTestId(`${redRow}::cell::type`)).toContainText(tulip.type);
+    await expect(page.getByTestId(testIds.cellOf(redRow, 'type'))).toContainText(tulip.type);
 
     // First use: Change Color, invoked from the redFlowers relation table. Row
     // operations are addressed by their modeled operation name.
@@ -80,7 +80,7 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     await expect(tables.getRows(page, RED_FLOWERS)).toHaveCount(0);
     await expect(tables.getRows(page, FLOWERS)).toHaveCount(3);
     const greenRow = await tables.resolveRenderedRowId(page, FLOWERS, 'colour', 'green');
-    await expect(page.getByTestId(`${greenRow}::cell::type`)).toContainText(tulip.type);
+    await expect(page.getByTestId(testIds.cellOf(greenRow, 'type'))).toContainText(tulip.type);
 
     // Second use: the same operation family invoked from the flowers relation
     // table, this time through its selector variant.
@@ -98,7 +98,7 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     const candidate = await tables.resolveRenderedRowId(page, SELECTOR, 'colour', orchid.colour);
     // The selector grid is virtualized, so the candidate row is brought into
     // view before its selection control is actionable.
-    const selectionCell = page.getByTestId(`${candidate}::cell::__check__`);
+    const selectionCell = page.getByTestId(testIds.selectionOf(candidate));
     await selectionCell.scrollIntoViewIfNeeded();
     await selectionCell.locator('input[type="checkbox"]').check();
     await api.triggerAndWaitWithRegex(
@@ -114,9 +114,9 @@ test.describe('An operation used twice as a row operation on a view, in tables r
     await expect(tables.getRows(page, FLOWERS)).toHaveCount(3);
     await expect(tables.getRows(page, RED_FLOWERS)).toHaveCount(0);
     const retyped = await tables.resolveRenderedRowId(page, FLOWERS, 'colour', 'green');
-    await expect(page.getByTestId(`${retyped}::cell::type`)).toContainText(orchid.type);
+    await expect(page.getByTestId(testIds.cellOf(retyped, 'type'))).toContainText(orchid.type);
 
     const roseRow = await tables.resolveRenderedRowId(page, FLOWERS, 'colour', rose.colour);
-    await expect(page.getByTestId(`${roseRow}::cell::type`)).toContainText(rose.type);
+    await expect(page.getByTestId(testIds.cellOf(roseRow, 'type'))).toContainText(rose.type);
   });
 });

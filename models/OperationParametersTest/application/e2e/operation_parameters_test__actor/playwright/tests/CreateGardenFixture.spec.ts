@@ -38,7 +38,7 @@ test('createGarden persists a garden with its eager flowers through the modeled 
   const gardenRow = await tables.resolveRenderedRowId(page, gardens, 'address', address);
   await api.triggerAndWaitWithRegex(
     page,
-    page.getByTestId(`${gardenRow}::cell::address`),
+    page.getByTestId(testIds.cellOf(gardenRow, 'address')),
     /.*~get$/
   );
 
@@ -51,6 +51,6 @@ test('createGarden persists a garden with its eager flowers through the modeled 
 
   for (const flower of flowers) {
     const row = await tables.resolveRenderedRowId(page, flowersTable, 'colour', flower.colour);
-    await expect(page.getByTestId(`${row}::cell::type`)).toContainText(flower.type);
+    await expect(page.getByTestId(testIds.cellOf(row, 'type'))).toContainText(flower.type);
   }
 });

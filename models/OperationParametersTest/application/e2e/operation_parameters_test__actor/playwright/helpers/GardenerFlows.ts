@@ -105,11 +105,10 @@ export function gardenerNames(startsWithJ = false): GardenerNames {
  * failure.
  */
 async function confirmIfAsked(page: Page): Promise<void> {
-	// The confirmation is raised by the runtime rather than declared in the
-	// model, so it has no page-object entry to address it by. Its canonical
-	// `::confirm` suffix is matched instead, and exactly one must be on screen
-	// so this can never silently pick the wrong dialog.
-	const confirm = page.locator('[data-testid$="::confirm"]:visible');
+	// The confirmation is raised by the frontend rather than declared in the
+	// model, so it has no page-object entry; both engines render it as the
+	// `confirmation` dialog. Exactly one must be on screen.
+	const confirm = page.locator(`[data-testid="${testIds.dialogConfirm("confirmation")}"]:visible`);
 	const count = await confirm.count();
 	if (count === 0) return;
 	if (count > 1) {
@@ -285,7 +284,7 @@ export async function invokeSelectorOperation(
 	);
 
 	const rowId = await resolveRow(page, selectorTable, "address", value);
-	await byTestId(page, `${rowId}::cell::address`).click();
+	await byTestId(page, testIds.cellOf(rowId, "address")).click();
 
 	await commitOperation(page, CALL_BUTTONS[operation][surface]);
 }
@@ -327,7 +326,7 @@ export async function expectGardenCreated(
 		names.garden,
 	);
 	const rowId = await resolveRow(page, gardenTable, "address", names.garden);
-	await expect(byTestId(page, `${rowId}::cell::address`)).toHaveText(
+	await expect(byTestId(page, testIds.cellOf(rowId, "address"))).toHaveText(
 		names.garden,
 	);
 }

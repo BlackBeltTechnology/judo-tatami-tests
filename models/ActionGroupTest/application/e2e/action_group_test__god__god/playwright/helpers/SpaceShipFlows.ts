@@ -121,7 +121,7 @@ export async function setRelationFromSelector(
   await expect(selector).toHaveCount(1);
 
   const rowId = await tables.resolveRenderedRowId(page, fieldId, column, value);
-  await byTestId(page, `${rowId}::cell::__check__`)
+  await byTestId(page, testIds.selectionOf(rowId))
     .locator('input[type="checkbox"]')
     .check();
   await byTestId(

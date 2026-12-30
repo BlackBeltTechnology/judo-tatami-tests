@@ -61,9 +61,9 @@ async function openEarthCreateCreature(page: Page): Promise<void> {
 /** Removes one sign through its row's remove action. */
 async function removeSignRow(page: Page, sign: string): Promise<void> {
  const rowId = await exactRowId(page, signs._id, "sign", sign);
- const remove = byTestId(page, `${rowId}::action::remove`);
+ const remove = byTestId(page, testIds.rowActionOf(rowId, "remove"));
  if ((await remove.count()) === 0) {
-  await byTestId(page, `${rowId}::action::overflow`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, "overflow")).click();
  }
  await remove.click();
 }
@@ -71,7 +71,7 @@ async function removeSignRow(page: Page, sign: string): Promise<void> {
 /** Selects one sign row of the form's Signs table. */
 async function selectSign(page: Page, sign: string): Promise<void> {
  const rowId = await exactRowId(page, signs._id, "sign", sign);
- await byTestId(page, `${rowId}::cell::__check__`).locator("input").check();
+ await byTestId(page, testIds.selectionOf(rowId)).locator("input").check();
 }
 
 const bulkRemove = (page: Page) =>

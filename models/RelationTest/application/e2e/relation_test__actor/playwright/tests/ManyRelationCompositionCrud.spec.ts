@@ -60,15 +60,11 @@ const listResponse = /transferObjectA\/~list$/i;
 const createResponse = /transferObjectA\/~create$/i;
 
 function manyCompCells(page: Page) {
-  return page.locator(
-    `[data-testid^="${testIds.table(manyCompId)}::row::"][data-testid$="::cell::field"]`
-  );
+  return tables.getColumnCells(page, manyCompId, 'field');
 }
 
 function manyAggAssocCells(page: Page) {
-  return page.locator(
-    `[data-testid^="${testIds.table(manyAggAssocId)}::row::"][data-testid$="::cell::field"]`
-  );
+  return tables.getColumnCells(page, manyAggAssocId, 'field');
 }
 
 async function openTransferObjectATable(page: Page): Promise<void> {
@@ -107,7 +103,7 @@ async function openOwnerView(page: Page, value: string): Promise<void> {
   }).toPass({ timeout: 20000 });
 
   const rowId = await tables.resolveRenderedRowId(page, tableId, 'field', value);
-  await byTestId(page, `${rowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(rowId, 'field')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(value);
 }
 
@@ -121,7 +117,7 @@ async function createNestedComposition(page: Page, value: string): Promise<void>
 async function cleanupOwner(page: Page, owner: string): Promise<void> {
   await openTransferObjectATable(page);
   const ownerRow = await tables.resolveRenderedRowId(page, tableId, 'field', owner);
-  await byTestId(page, `${ownerRow}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 }
 
@@ -143,7 +139,7 @@ test('creates and deletes a nested composition on a saved record', async ({ page
   // Re-resolve the now-persisted row and click its inline delete action.
   await expect(async () => {
     const rowId = await tables.resolveRenderedRowId(page, manyCompId, 'field', nested);
-    await byTestId(page, `${rowId}::action::delete`).click({ timeout: 2000 });
+    await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click({ timeout: 2000 });
   }).toPass({ timeout: 30000 });
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expect(manyCompCells(page)).toHaveCount(0);
@@ -188,7 +184,7 @@ test('deletes several nested compositions through the canonical bulk action', as
     // selection cell is the control that is clicked.
     await expect(async () => {
       const rowId = await tables.resolveRenderedRowId(page, manyCompId, 'field', value);
-      const cell = byTestId(page, `${rowId}::cell::__check__`);
+      const cell = byTestId(page, testIds.selectionOf(rowId));
       await cell.click({ timeout: 2000 });
       await expect(cell.locator('input[type="checkbox"]')).toBeChecked({ timeout: 2000 });
     }).toPass({ timeout: 15000 });
@@ -221,7 +217,7 @@ test('persists a nested composition across reopen', async ({ page }) => {
   // Reopen the owner: the persisted composition must still be listed.
   await openTransferObjectATable(page);
   const ownerRow = await tables.resolveRenderedRowId(page, tableId, 'field', owner);
-  await byTestId(page, `${ownerRow}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(ownerRow, 'field')).click();
   await expect(forms.getInput(page, view.field.id)).toHaveValue(owner);
   await expect(manyCompCells(page)).toContainText(nested);
 
@@ -243,7 +239,7 @@ test('creates, updates and deletes a composition through its relation page', asy
   await expect(byTestId(page, testIds.button(associationCompFormActions.create))).toHaveCount(0);
 
   let rowId = await tables.resolveRenderedRowId(page, associationCompTableId, 'field', nested);
-  await byTestId(page, `${rowId}::cell::field`).click();
+  await byTestId(page, testIds.cellOf(rowId, 'field')).click();
   await expect(forms.getInput(page, associationCompView.field.id)).toHaveValue(nested);
 
   await forms.setValue(page, associationCompView.field.id, updated);
@@ -252,8 +248,8 @@ test('creates, updates and deletes a composition through its relation page', asy
   await byTestId(page, testIds.button(associationCompViewActions.back)).click();
 
   rowId = await tables.resolveRenderedRowId(page, associationCompTableId, 'field', updated);
-  await expect(byTestId(page, `${rowId}::cell::field`)).toHaveText(updated);
-  await byTestId(page, `${rowId}::action::delete`).click();
+  await expect(byTestId(page, testIds.cellOf(rowId, 'field'))).toHaveText(updated);
+  await byTestId(page, testIds.rowActionOf(rowId, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
   await expect(tables.getRows(page, associationCompTableId)).toHaveCount(0);
 
@@ -290,7 +286,7 @@ test.skip('creates and removes a many aggregation association on a saved record 
   await expect(manyAggAssocCells(page)).toContainText(target);
 
   const rowId = await tables.resolveRenderedRowId(page, manyAggAssocId, 'field', target);
-  await byTestId(page, `${rowId}::action::remove`).click();
+  await byTestId(page, testIds.rowActionOf(rowId, 'remove')).click();
   await byTestId(page, testIds.button(viewActions.update)).click();
   await expect(manyAggAssocCells(page)).toHaveCount(0);
 

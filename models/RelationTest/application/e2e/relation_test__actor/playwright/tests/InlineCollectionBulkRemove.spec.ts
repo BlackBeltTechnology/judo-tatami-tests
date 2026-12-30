@@ -39,9 +39,7 @@ const listResponse = /transferObjectA\/~list$/i;
 const createResponse = /transferObjectA\/~create$/i;
 
 function inlineRows(page: Page) {
-  return page.locator(
-    `[data-testid^="${testIds.table(inlineId)}::row::"][data-testid$="::cell::field"]`
-  );
+  return tables.getColumnCells(page, inlineId, 'field');
 }
 
 async function openTransferObjectATable(page: Page): Promise<void> {
@@ -76,8 +74,7 @@ async function openOwnerView(page: Page, value: string): Promise<void> {
     expect(await api.findTransfers(listed, 'field', value)).toHaveLength(1);
   }).toPass({ timeout: 20000 });
 
-  const ownerCell = page
-    .locator(`[data-testid^="${testIds.table(listTableId)}::row::"][data-testid$="::cell::field"]`)
+  const ownerCell = tables.getColumnCells(page, listTableId, 'field')
     .filter({ hasText: value });
   await expect(ownerCell).toHaveCount(1);
   await ownerCell.click();
@@ -96,13 +93,13 @@ async function selectInlineRow(page: Page, value: string): Promise<void> {
   // Every selection re-signs the remaining row identities, so the row is
   // resolved again immediately before it is clicked.
   const rowId = await tables.resolveRenderedRowId(page, inlineId, 'field', value);
-  await byTestId(page, `${rowId}::cell::__check__`).click();
+  await byTestId(page, testIds.selectionOf(rowId)).click();
 }
 
 async function cleanupOwner(page: Page, owner: string): Promise<void> {
   await openTransferObjectATable(page);
   const ownerRow = await tables.resolveRenderedRowId(page, listTableId, 'field', owner);
-  await byTestId(page, `${ownerRow}::action::delete`).click();
+  await byTestId(page, testIds.rowActionOf(ownerRow, 'delete')).click();
   await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 }
 
