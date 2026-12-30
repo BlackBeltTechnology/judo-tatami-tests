@@ -1,146 +1,170 @@
-import { test, Page, expect } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { faker } from '@faker-js/faker';
-import { assertRows, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, fillSingleRelationElement, formatNumber, navigateToAccess, openAddAndApplyFilters, openClearAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { expect, test, type Page } from "@playwright/test";
+import { ApiHelper } from "../helpers/ApiHelper";
+import { FormHelper } from "../helpers/FormHelper";
+import { openRow, preparePlanets } from "../helpers/GalaxyFlows";
+import { TableHelper } from "../helpers/TableHelper";
+import { byTestId, testIds } from "../helpers/TestIdHelper";
+import {
+ NavigationItems,
+ ViewCreatureTable,
+ ViewCreatureTemplateForm,
+ ViewCreatureView,
+ ViewPlanetTable,
+ ViewPlanetView,
+} from "../helpers/visualElementIds/VisualElementIds";
 
-test.describe('Test Single Association View Page', () => {
-    const tableHelper: TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * Covers the Creature's single `planet` association: navigating from a
+ * creature to its planet, and setting the association through its selector
+ * (filtered by name through the selector's modeled filter panel) and unsetting
+ * it again.
+ *
+ * Migrated from the legacy spec, which addressed the relation through icon
+ * glyphs ('󰅀', '󰈈'), menu-item labels and grid cells by text. Every
+ * affordance here is addressed through its generated id.
+ */
 
-    const prepareTest = async (page: Page, galaxyName: string, starName: string, planet1Name: string, planet2Name: string): Promise<void> => {
-        await apiHelper.gotoWithWait(page);
-        await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
-        
-        await fillPrimitiveField(page, "Name *", galaxyName);
-        await fillPrimitiveCheckBox(page, "Real", true);
-        await fillPrimitiveField(page, "Constellation *", 'Aries');
-        await fillPrimitiveField(page, "OriginOfName", 'Origin...');
-        await fillPrimitiveCheckBox(page, "Naked Eye", true);
-        await fillPrimitiveField(page, "Magnitude", '2.34', true);
-        await fillPrimitiveField(page, "Discovered", '11/05/2024 12:12:12');
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-        await submitOnAccesListCreate(page);
+const planetView = ViewPlanetView.view.group_2;
+const creaturesTable = planetView.right.creatures;
+const creatureForm = ViewCreatureTemplateForm.form;
+const creatureList = ViewCreatureTable.table.table;
+const planetField = ViewCreatureView.view.planet.id;
+/** The selector lists planets through the Planet table, so its filter is that table's. */
+const selectorFilter = ViewPlanetTable.table.table.toolbarActions.filter;
 
-        await navigateToAccess(page, '󰵲 Galaxies');
+/**
+ * Runs one of the single relation's actions, opening its action menu first
+ * when the field collapses it. The field re-renders while its link loads, so
+ * the menu is reopened until the action is clicked.
+ */
+async function runPlanetAction(page: Page, action: string): Promise<void> {
+ await expect(async () => {
+  const dropdown = byTestId(page, testIds.fieldRole(planetField, "dropdown"));
+  if ((await dropdown.count()) > 0) {
+   await dropdown.click({ timeout: 2_000 });
+  }
+  await byTestId(page, testIds.fieldRole(planetField, "button", action)).click({
+   timeout: 2_000,
+  });
+ }).toPass({ timeout: 15_000 });
+}
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
+/** The relation's link is loaded by its own request after the page. */
+async function expectPlanet(page: Page, value: string): Promise<void> {
+ await expect(forms.getInput(page, planetField)).toHaveValue(value, {
+  timeout: 15_000,
+ });
+}
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByText(galaxyName), /.*~get$/);
+test("navigates from a creature to its planet", async ({ page }) => {
+ await page.setViewportSize({ width: 1920, height: 1080 });
+ await api.gotoWithWait(page);
+ await byTestId(page, testIds.navigation(NavigationItems.creatures.id)).click();
+ await tables.applyFilter(
+  page,
+  api,
+  creatureList._id,
+  byTestId(page, testIds.button(creatureList.toolbarActions.filter)),
+  "Adam",
+  { column: "name" },
+ );
+ await expect(tables.getRows(page, creatureList._id)).toHaveCount(1);
+ await openRow(page, creatureList._id, "name", "Adam");
+ await expect(forms.getInput(page, ViewCreatureView.view.id.id)).toHaveValue(
+  "1",
+ );
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(starName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*validate$/);
-          await page.waitForTimeout(200);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*~get$/);
+ await byTestId(page, testIds.fieldRole(planetField, "button", "view")).click();
+ await expect(byTestId(page, testIds.table(creaturesTable._id))).toHaveCount(1);
+ await tables.applyFilter(
+  page,
+  api,
+  creaturesTable._id,
+  byTestId(page, testIds.button(creaturesTable.toolbarActions.filter)),
+  "Adam",
+  // An eager relation table filters in the browser, without a request.
+  { column: "name", doWait: false },
+ );
+ await expect(tables.getRows(page, creaturesTable._id)).toHaveCount(1);
+ const rowId = await tables.resolveRenderedRowId(
+  page,
+  creaturesTable._id,
+  "name",
+  "Adam",
+ );
+ await expect(byTestId(page, `${rowId}::cell::id`)).toContainText("1");
+});
 
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: starName }],
-        ]);
+test("sets and unsets a creature's planet through its selector", async ({
+ page,
+}) => {
+ const name = `SingleAssoc-${Date.now()}`;
+ const planet1 = `${name}-p1`;
+ const planet2 = `${name}-p2`;
+ const creature = `${name}-creature`;
 
-        await page.getByText(starName).click();
+ await preparePlanets(page, name, [planet1, planet2]);
+ await expect(forms.getInput(page, planetView.left.name.id)).toHaveValue(
+  planet1,
+ );
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox').fill(planet1Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
-        
-        await page.waitForTimeout(300);
+ await byTestId(page, testIds.button(ViewPlanetView.actions.createLife)).click();
+ await byTestId(
+  page,
+  testIds.button(creaturesTable.toolbarActions.createCreature),
+ ).click();
+ await forms.setValue(page, creatureForm.id.id, String(Date.now() % 1_000_000));
+ await forms.setValue(page, creatureForm.name.id, creature);
+ await byTestId(
+  page,
+  testIds.button(ViewCreatureTemplateForm.actions.operationFormCallButton),
+ ).click();
+ await expect(forms.getInput(page, creatureForm.name.id)).toHaveCount(0);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create' }), /.*template$/);
-        await page.getByRole('textbox').fill(planet2Name);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰄬 Ok' }), /.*~validate$/);
+ // The created creature lives on the planet it was created from.
+ await openRow(page, creaturesTable._id, "name", creature);
+ await expectPlanet(page, planet1);
 
-        await page.waitForTimeout(300);
-        // await expect(tableHelper.getRows(page)).toHaveCount(2);
-        // await assertRows(tableHelper, page, [
-        //     [{ cellName: 'name', textOperation: 'Contain', value: planet1Name }],
-        // ]);
+ await byTestId(page, testIds.fieldRole(planetField, "button", "view")).click();
+ await expect(forms.getInput(page, planetView.left.name.id)).toHaveValue(
+  planet1,
+ );
+ await expect(tables.getRows(page, creaturesTable._id)).toHaveCount(1);
+ await openRow(page, creaturesTable._id, "name", creature);
+ await expectPlanet(page, planet1);
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Ok' }), /.*~validate$/);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Update' }), /.*get$/);
+ // The selector's first page need not hold the new planet, so it is filtered.
+ await runPlanetAction(page, "set");
+ await expect(
+  byTestId(page, testIds.fieldRole(planetField, "selector")),
+ ).toHaveCount(1);
+ await tables.applyFilter(
+  page,
+  api,
+  planetField,
+  byTestId(page, testIds.button(selectorFilter)),
+  planet2,
+  { column: "name" },
+ );
+ const rowId = await tables.resolveRenderedRowId(
+  page,
+  planetField,
+  "name",
+  planet2,
+ );
+ await byTestId(page, `${rowId}::cell::__check__`)
+  .locator('input[type="checkbox"]')
+  .check();
+ await byTestId(page, testIds.fieldRole(planetField, "selector", "confirm")).click();
+ await expect(
+  byTestId(page, testIds.fieldRole(planetField, "selector")),
+ ).toHaveCount(0);
+ await expectPlanet(page, planet2);
 
-        await page.getByRole('gridcell', { name: starName }).click();
-        await page.getByRole('gridcell', { name: planet1Name }).click();
-
-    };
-
-    test('Can navigate from creature view page to planet view page', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
-        await page.getByRole('button', { name: '󱗃 Creatures' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
-        ]);
-
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'Adam' }, { cellName: 'id', textOperation: 'Contain', value: '1' }],
-        ]);
-
-        await page.getByRole('gridcell', { name: 'Adam' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰈈' }), /.*get$/);  
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: 'Adam', type: 'text' },
-        ], false);
-
-        await assertRows(tableHelper, page, [
-            [{ cellName: 'name', textOperation: 'Contain', value: 'Adam' }, { cellName: 'id', textOperation: 'Contain', value: '1' }],
-        ]);
-    });
-
-    test('Single Association Association Table Actions', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const starName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const planet1Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const planet2Name = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const creatureName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const id = faker.number.int({min: 1000, max: 1000000})
-
-        await prepareTest(page, galaxyName, starName, planet1Name, planet2Name);
-
-        await page.getByRole('button', { name: '󰖕 Create Life' }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 createCreature' }), /.*template$/);
-        await page.getByLabel('Id *').click();
-        await page.getByLabel('Id *').fill(id.toString());
-        await page.getByRole('textbox', { name: 'Name' }).click();
-        await page.getByRole('textbox', { name: 'Name' }).fill(creatureName);
-
-        apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 Submit' }), /.*get$/);
-
-        await page.getByRole('gridcell', { name: creatureName }).click();
-
-        await expect(page.getByRole('combobox', { name: 'Planet' })).toHaveValue(planet1Name);
-    
-        await page.getByRole('button', { name: '󰈈' }).click();
-
-        await expect(page.getByTestId("application-page-header-title")).toContainText(planet1Name);
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await page.getByRole('gridcell', { name: creatureName }).click();
-
-        await page.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰌷 Open selector dialog' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: planet2Name, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: planet2Name }).click();
-        await page.getByRole('button', { name: '󱫄 Set' }).click();
-
-        await expect(page.getByRole('combobox', { name: 'Planet' })).toHaveValue(planet2Name);
-
-        await page.getByRole('button', { name: '󰅀' }).click();
-        await page.getByRole('menuitem', { name: '󰌸 Unset element' }).click();
-
-        await expect(page.getByRole('combobox', { name: 'Planet' })).toBeEmpty();
-
-    });
-
+ await runPlanetAction(page, "unset");
+ await expectPlanet(page, "");
 });

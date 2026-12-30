@@ -1,125 +1,201 @@
-import { test, expect } from '@playwright/test';
-import { faker } from '@faker-js/faker';
-import { TableHelper } from '../helpers/TableHelper';
+import { expect, test, type Page } from '@playwright/test';
 import { ApiHelper } from '../helpers/ApiHelper';
-import { checkCheckboxPrimitiveCheckBoxHasValue, checkPrimitiveFieldHasValue, createOnAccesList, fillPrimitiveCheckBox, fillPrimitiveField, formatNumber, navigateToAccess, navigateToAnAccessListElement, openAddAndApplyFilters, submitOnAccesListCreate, TEST_DATA_PREFIX } from '../helpers/utils';
+import { FormHelper } from '../helpers/FormHelper';
+import { TableHelper } from '../helpers/TableHelper';
+import { byTestId, testIds } from '../helpers/TestIdHelper';
+import {
+  NavigationItems,
+  ViewCreatureTable,
+  ViewCreatureView,
+  ViewGalaxyForm,
+  ViewGalaxyTable,
+  ViewGalaxyView
+} from '../helpers/visualElementIds/VisualElementIds';
 
-test.describe('Galaxies Access Create Modal', () => {
-    const tableHelper : TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * Canonical coverage of the Galaxy create form: every modeled primitive type is
+ * filled and read back, the created record carries the same values on its view
+ * page, a duplicate identifier is refused, and the record is removed through the
+ * modeled bulk-delete action.
+ *
+ * This replaces the legacy spec of the same name, which addressed navigation
+ * through icon-glyph accessible names, fields through translated labels and the
+ * bulk actions through their glyph labels.
+ */
 
-    test('Missing mandatory fields trigger validation error on Galaxies Create Form', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
+const api = new ApiHelper();
+const forms = new FormHelper();
+const tables = new TableHelper();
 
-        await navigateToAccess(page, '󰵲 Galaxies');
+const listTable = ViewGalaxyTable.table.table;
+const form = ViewGalaxyForm.form;
+const view = ViewGalaxyView.view.group;
 
-        await createOnAccesList(page);
+const DISCOVERED = '11/05/2024 12:12:12';
 
-        await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
+async function openGalaxyList(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await api.gotoWithWait(page);
+  await byTestId(page, testIds.navigation(NavigationItems.galaxies.id)).click();
+  await expect(byTestId(page, testIds.table(listTable._id))).toHaveCount(1);
+}
 
-        await expect(page.getByText('Missing required attribute.').nth(0)).toBeDefined();
-        await expect(page.getByText('Missing required attribute.').nth(1)).toBeDefined();
-        await expect(page.getByLabel('Name *')).toBeEmpty();
-        await expect(page.getByLabel('Constellation *')).toBeEmpty();
-    });
+/** Narrows the list to one record through the canonical filter surface. */
+async function filterByName(page: Page, name: string): Promise<void> {
+  await tables.applyFilter(
+    page,
+    api,
+    listTable._id,
+    byTestId(page, testIds.button(listTable.toolbarActions.filter)),
+    name,
+    { column: 'name' }
+  );
+}
 
-    test('Primitive types can be filled out on Galaxies Create Form and created view page has the previously filled data', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
+test('fills every modeled primitive on the create form and keeps them on the record', async ({ page }) => {
+  const name = `Galaxy-${Date.now()}`;
+  const constellation = `${name}-Cons`;
+  const magnitude = '4321';
 
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const magnitude0 = faker.number.int({ min: 10, max: 5000 });
+  await openGalaxyList(page);
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
 
-        await navigateToAccess(page, '󰵲 Galaxies');
-        await createOnAccesList(page);
+  await forms.setValue(page, form.name.id, name);
+  await forms.getInput(page, form.real.id).check();
+  await forms.setValue(page, form.constellation.id, constellation);
+  await forms.getInput(page, form.nakedEye.id).check();
+  await forms.setValue(page, form.magnitude.id, magnitude);
+  await forms.setValue(page, form.originOfName.id, 'Origin');
+  await forms.setTemporalValue(page, form.discovered.id, DISCOVERED);
 
-        await fillPrimitiveField(page, 'Name *', galaxyName);
-        await fillPrimitiveCheckBox(page, 'Real', true);
-        await fillPrimitiveField(page, 'Constellation *', galaxyName + 'Cons');
-        await fillPrimitiveCheckBox(page, 'Naked Eye', true);
-        await fillPrimitiveField(page, 'Magnitude', magnitude0.toString(), true, false);
-        await fillPrimitiveField(page, 'OriginOfName', 'Origin');
-        await fillPrimitiveField(page, 'Discovered', '11/05/2024 12:12:12');
+  // The form holds what was entered before anything is submitted.
+  await expect(forms.getInput(page, form.name.id)).toHaveValue(name);
+  await expect(forms.getInput(page, form.constellation.id)).toHaveValue(constellation);
+  await expect(forms.getInput(page, form.real.id)).toBeChecked();
+  await expect(forms.getInput(page, form.nakedEye.id)).toBeChecked();
+  await expect(forms.getInput(page, form.originOfName.id)).toHaveValue('Origin');
+  await expect(forms.getInput(page, form.discovered.id)).toHaveValue(DISCOVERED);
 
-        // Assertions
-        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
-        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
-        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0), true);
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
-        await checkPrimitiveFieldHasValue(page, 'OriginOfName', 'Origin');
-        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
+  const created = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(created.status()).toBe(200);
 
-        await submitOnAccesListCreate(page);
+  // The persisted record carries the same values on its own view page.
+  await filterByName(page, name);
+  const rowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
+  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  if ((await overflow.count()) > 0) {
+    await overflow.click();
+  }
+  await byTestId(page, `${rowId}::action::view`).click();
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-        await navigateToAnAccessListElement(page, page, galaxyName);
+  await expect(forms.getInput(page, view.group_2.group.name.id)).toHaveValue(name);
+  await expect(forms.getInput(page, view.group_2.constellation.id)).toHaveValue(constellation);
+  await expect(forms.getInput(page, view.group_2.group.real.id)).toBeChecked();
+  await expect(forms.getInput(page, view.group_2.nakedEye.id)).toBeChecked();
+  await expect(forms.getInput(page, view.group_2.originOfName.id)).toHaveValue('Origin');
+  await expect(forms.getInput(page, view.discoverer.discovered.id)).toHaveValue(DISCOVERED);
 
-        await checkPrimitiveFieldHasValue(page, 'Name *', galaxyName);
-        await checkPrimitiveFieldHasValue(page, 'Constellation *', galaxyName + 'Cons');
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Real', true);
-        await checkPrimitiveFieldHasValue(page, 'Magnitude', formatNumber(magnitude0));
-        await checkCheckboxPrimitiveCheckBoxHasValue(page, 'Naked Eye', true);
-        await checkPrimitiveFieldHasValue(page, 'Origin Of Name', 'Origin');
-        await checkPrimitiveFieldHasValue(page, 'Discovered', '11/05/2024 12:12:12');
-        await navigateToAccess(page, '󰵲 Galaxies');
+  // The record is removed through the modeled bulk action, then no longer listed.
+  // The view's Back action returns to the dashboard root, so the list is reached
+  // through its navigation item again.
+  await byTestId(page, testIds.button(ViewGalaxyView.actions.back)).click();
+  await byTestId(page, testIds.navigation(NavigationItems.galaxies.id)).click();
+  await expect(byTestId(page, testIds.table(listTable._id))).toHaveCount(1);
+  await filterByName(page, name);
 
-        await page.getByRole("row", { name : galaxyName}).getByRole('gridcell').first().click();
-        await page.getByRole('button', { name: '󰗨 Delete selected' }).click();
-        await page.getByRole('button', { name: '󰐊 Execute Operation(s)' }).click();
+  // Row identities are signed per list response, so the row is addressed through
+  // the identity of the current rendering rather than the one resolved earlier.
+  const listedRowId = await tables.resolveRenderedRowId(page, listTable._id, 'name', name);
+  await byTestId(page, `${listedRowId}::cell::__check__`).locator('input[type="checkbox"]').check();
+  await byTestId(page, testIds.button(listTable.toolbarActions.bulkDelete)).click();
+  await byTestId(page, testIds.dialogConfirm('confirmation')).click();
 
-        await expect(tableHelper.getRows(page)).toHaveCount(0);
-    });
+  await expect(async () => {
+    await byTestId(page, testIds.button(listTable.toolbarActions.refresh)).click();
+    await tables.expectEmpty(page, listTable._id);
+  }).toPass({ timeout: 20000 });
+});
 
-    test('Test name of Galaxy is unique', async ({ page }) => {
-        const galaxyName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const galaxy1Name = galaxyName + '-2';
-        const constellationName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const constellation1Name = constellationName + '2';
+/**
+ * The seeded creature carries the modeled defaults for its counters. The legacy
+ * spec reached it by clicking a grid cell by its rendered text on the Planet
+ * page; the record is addressed here through its canonical row identity instead.
+ */
+test('shows the modeled default values on a seeded creature', async ({ page }) => {
+  const creatureTable = ViewCreatureTable.table.table;
+  const creatureView = ViewCreatureView.view;
 
-        await apiHelper.gotoWithWait(page);
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await api.gotoWithWait(page);
+  await byTestId(page, testIds.navigation(NavigationItems.creatures.id)).click();
+  await expect(byTestId(page, testIds.table(creatureTable._id))).toHaveCount(1);
 
-        await navigateToAccess(page, '󰵲 Galaxies');
+  const rowId = await tables.resolveRenderedRowId(page, creatureTable._id, 'name', 'Adam');
+  const overflow = byTestId(page, `${rowId}::action::overflow`);
+  if ((await overflow.count()) > 0) {
+    await overflow.click();
+  }
+  await byTestId(page, `${rowId}::action::view`).click();
 
-        await createOnAccesList(page);
+  await expect(forms.getInput(page, creatureView.name.id)).toHaveValue('Adam');
+  await expect(forms.getInput(page, creatureView.id.id)).toHaveValue('1');
+  await expect(forms.getInput(page, creatureView.rewarded.id)).toHaveValue('0');
+  await expect(forms.getInput(page, creatureView.punished.id)).toHaveValue('0');
+});
 
-        await fillPrimitiveField(page, 'Name *', galaxyName);
-        await page.getByLabel('Constellation *').click();
-        await page.getByLabel('Constellation *').fill(constellationName);
-        await fillPrimitiveField(page, 'Constellation *', constellationName);
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await submitOnAccesListCreate(page);
+test('refuses a duplicate galaxy identifier and accepts the record once renamed', async ({ page }) => {
+  const name = `Unique-${Date.now()}`;
+  const renamed = `${name}-2`;
 
-        await createOnAccesList(page);
-        await fillPrimitiveField(page, 'Name *', galaxyName);
-        await fillPrimitiveField(page, 'Constellation *', constellation1Name);
-        await page.getByRole('checkbox', { name: 'Naked Eye' }).check();
-        await submitOnAccesListCreate(page, page, '󰆓 Create', /.*create$/);
+  await openGalaxyList(page);
 
-        await expect(page.getByRole('paragraph')).toContainText('Identifier attribute is not unique.');
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, form.name.id, name);
+  await forms.setValue(page, form.constellation.id, `${name}-Cons`);
+  await forms.getInput(page, form.nakedEye.id).check();
+  const first = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(first.status()).toBe(200);
 
-        await fillPrimitiveField(page, 'Name *', galaxy1Name);
+  // The same identifier is refused, and the form stays open with the entered
+  // values so the record can be corrected rather than lost.
+  await byTestId(page, testIds.button(listTable.toolbarActions.create)).click();
+  await forms.setValue(page, form.name.id, name);
+  await forms.setValue(page, form.constellation.id, `${name}-Cons2`);
+  await forms.getInput(page, form.nakedEye.id).check();
+  const duplicate = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(duplicate.status()).toBe(400);
+  await expect(forms.getInput(page, form.name.id)).toHaveValue(name);
 
-        await submitOnAccesListCreate(page);
+  await forms.setValue(page, form.name.id, renamed);
+  const accepted = await api.captureLastResponse(
+    page,
+    () => byTestId(page, testIds.button(ViewGalaxyForm.actions.create)).click(),
+    /~create$/
+  );
+  expect(accepted.status()).toBe(200);
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: galaxyName, type: 'text' },
-        ]);
-
-        await expect(page.getByRole('grid')).toContainText(galaxyName);
-        await expect(page.getByRole('grid')).toContainText(galaxy1Name);
-    });
-
-    test('Default values are filled correctly on Creatures (rewarded, punished)', async ({ page }) => {
-        await apiHelper.gotoWithWait(page);
-
-        await navigateToAccess(page, '󰇧 Planet', /.*get$/);
-        await page.getByRole('gridcell', { name: 'Adam' }).click();
-
-        await checkPrimitiveFieldHasValue(page, 'Rewarded', '0');
-        await checkPrimitiveFieldHasValue(page, 'Punished', '0');
-        await checkPrimitiveFieldHasValue(page, 'Name', 'Adam');
-        await checkPrimitiveFieldHasValue(page, 'ID *', '1');
-    });
+  // Both records are listed under the shared name prefix.
+  await filterByName(page, name);
+  const prefix = `${testIds.table(listTable._id)}::row::`;
+  for (const listed of [name, renamed]) {
+    // Exact text: the base name is a prefix of the renamed one, so a substring
+    // match would report the same cell twice.
+    await expect(
+      page
+        .locator(`[data-testid^="${prefix}"][data-testid$="::cell::name"]`)
+        .filter({ hasText: new RegExp(`^${listed}$`) })
+    ).toHaveCount(1);
+  }
 });

@@ -19,6 +19,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  locator-gate:
+    name: 🔍 Legacy-locator gate on clean Playwright models
+    runs-on: judong
+    timeout-minutes: 5
+    if: {{ string '${'}}{{ string '{'}} github.event_name == 'pull_request' {{ string '}'}}{{ string '}'}}
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      # Runs over checked-in files, before any generation. A model joins this
+      # list once verify-no-legacy-locators.sh reports 0 hits for it.
+      - name: 🔍 Verify no legacy locators
+        run: ./verify-no-legacy-locators.sh RelationTest CRUDActionsTest OperationParametersTest DebateTest ActionGroupTest
+
   prepare:
     name: ⏳ Prepare - create version number and tag build
     runs-on: judong

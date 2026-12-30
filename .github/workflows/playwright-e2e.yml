@@ -13,8 +13,8 @@ name: Playwright E2E Tests
 on:
   workflow_dispatch:
 jobs:
-  ActionGroupTest:
-    name: ⌛ Run ActionGroupTest E2E Test
+  ActionGroupTest-action_group_test__god__god:
+    name: ⌛ Run ActionGroupTest React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -116,20 +116,28 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: ⌛ Run Playwright tests on ActionGroupTest
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on ActionGroupTest React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest/God/God/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright
 
-      - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god
+      - name: ⬆️ Upload reports of ActionGroupTest - action_group_test__god__god - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-ActionGroupTest-action_group_test__god__god
-          path: ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
+          name: playwright-report-ActionGroupTest-action_group_test__god__god-react
+          path: |
+            ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/playwright-report/
+            ./models/ActionGroupTest/application/e2e/action_group_test__god__god/playwright/test-results/**/trace.zip
           retention-days: 10
 
-  CRUDActionsTest:
-    name: ⌛ Run CRUDActionsTest E2E Test
+  CRUDActionsTest-crudactions_test__actors__actor:
+    name: ⌛ Run CRUDActionsTest React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -231,20 +239,28 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: ⌛ Run Playwright tests on CRUDActionsTest
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on CRUDActionsTest React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest/actors/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright
 
-      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor
+      - name: ⬆️ Upload reports of CRUDActionsTest - crudactions_test__actors__actor - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor
-          path: ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
+          name: playwright-report-CRUDActionsTest-crudactions_test__actors__actor-react
+          path: |
+            ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/playwright-report/
+            ./models/CRUDActionsTest/application/e2e/crudactions_test__actors__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
-  OperationParametersTest:
-    name: ⌛ Run OperationParametersTest E2E Test
+  OperationParametersTest-operation_parameters_test__actor:
+    name: ⌛ Run OperationParametersTest React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -346,20 +362,28 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on OperationParametersTest
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on OperationParametersTest React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/OperationParametersTest/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright
 
-      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor
+      - name: ⬆️ Upload reports of OperationParametersTest - operation_parameters_test__actor - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-OperationParametersTest-operation_parameters_test__actor
-          path: ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
+          name: playwright-report-OperationParametersTest-operation_parameters_test__actor-react
+          path: |
+            ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/playwright-report/
+            ./models/OperationParametersTest/application/e2e/operation_parameters_test__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
-  RelationTest:
-    name: ⌛ Run RelationTest E2E Test
+  RelationTest-relation_test__actor:
+    name: ⌛ Run RelationTest React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -461,20 +485,28 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on RelationTest
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on RelationTest React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/RelationTest/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/RelationTest/application/e2e/relation_test__actor/playwright
 
-      - name: ⬆️ Upload reports of RelationTest - relation_test__actor
+      - name: ⬆️ Upload reports of RelationTest - relation_test__actor - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-RelationTest-relation_test__actor
-          path: ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
+          name: playwright-report-RelationTest-relation_test__actor-react
+          path: |
+            ./models/RelationTest/application/e2e/relation_test__actor/playwright/playwright-report/
+            ./models/RelationTest/application/e2e/relation_test__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
-  DebateTest:
-    name: ⌛ Run DebateTest E2E Test
+  DebateTest-debate_test__actor:
+    name: ⌛ Run DebateTest React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -576,16 +608,24 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: ⌛ Run Playwright tests on DebateTest
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on DebateTest React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/DebateTest/Actor/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/DebateTest/application/e2e/debate_test__actor/playwright
 
-      - name: ⬆️ Upload reports of DebateTest - debate_test__actor
+      - name: ⬆️ Upload reports of DebateTest - debate_test__actor - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-DebateTest-debate_test__actor
-          path: ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
+          name: playwright-report-DebateTest-debate_test__actor-react
+          path: |
+            ./models/DebateTest/application/e2e/debate_test__actor/playwright/playwright-report/
+            ./models/DebateTest/application/e2e/debate_test__actor/playwright/test-results/**/trace.zip
           retention-days: 10
 
 
@@ -595,11 +635,11 @@ jobs:
     if: success()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+      - ActionGroupTest-action_group_test__god__god
+      - CRUDActionsTest-crudactions_test__actors__actor
+      - OperationParametersTest-operation_parameters_test__actor
+      - RelationTest-relation_test__actor
+      - DebateTest-debate_test__actor
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
@@ -622,11 +662,11 @@ jobs:
     if: failure()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+      - ActionGroupTest-action_group_test__god__god
+      - CRUDActionsTest-crudactions_test__actors__actor
+      - OperationParametersTest-operation_parameters_test__actor
+      - RelationTest-relation_test__actor
+      - DebateTest-debate_test__actor
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3
@@ -656,11 +696,11 @@ jobs:
     if: failure()
     runs-on: judong
     needs:
-      - ActionGroupTest
-      - CRUDActionsTest
-      - OperationParametersTest
-      - RelationTest
-      - DebateTest
+      - ActionGroupTest-action_group_test__god__god
+      - CRUDActionsTest-crudactions_test__actors__actor
+      - OperationParametersTest-operation_parameters_test__actor
+      - RelationTest-relation_test__actor
+      - DebateTest-debate_test__actor
     steps:
       - name: ⬇️ Checkout repository
         uses: actions/checkout@v3

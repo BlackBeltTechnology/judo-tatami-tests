@@ -15,8 +15,10 @@ on:
 jobs:
 {{# each  model.models as | model | }}
 {{# if model.playwrightTest }}
-  {{ model.name }}:
-    name: ⌛ Run {{ model.name }} E2E Test
+{{# each model.actors as | actor | }}
+{{# if actor.testActor }}
+  {{ model.name }}-{{pathName actor.name}}:
+    name: ⌛ Run {{ model.name }} React frontend E2E Test
     timeout-minutes: 30
     runs-on: judong
     env:
@@ -120,16 +122,24 @@ jobs:
         run: pnpm exec playwright install --with-deps
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: ⌛ Run Playwright tests on {{ model.name }}
-        run: pnpm run test
+      - name: ⌛ Run Playwright tests on {{ model.name }} React frontend
+        env:
+          PLAYWRIGHT_BASE_URL: {{ string '${'}}{{ string '{'}} env.APP_URL {{ string '}'}}{{ string '}'}}/{{ model.name }}/{{actorPath actor.name}}/
+          PLAYWRIGHT_STORAGE_STATE: .auth/react.json
+        run: |-
+          mkdir -p .auth
+          printf '{"cookies":[],"origins":[]}' > "$PLAYWRIGHT_STORAGE_STATE"
+          pnpm exec playwright test --retries=0
         working-directory: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright
 
-      - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}}
+      - name: ⬆️ Upload reports of {{ model.name }} - {{pathName actor.name}} - React
         uses: actions/upload-artifact@v4.4.0
         if: failure()
         with:
-          name: playwright-report-{{ model.name }}-{{pathName actor.name}}
-          path: ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
+          name: playwright-report-{{ model.name }}-{{pathName actor.name}}-react
+          path: |
+            ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/playwright-report/
+            ./models/{{ model.name }}/application/e2e/{{pathName actor.name}}/playwright/test-results/**/trace.zip
           retention-days: 10
 
 {{/ if }}
@@ -145,7 +155,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:
@@ -172,7 +186,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:
@@ -206,7 +224,11 @@ jobs:
     needs:
     {{# each  model.models as | model | }}
     {{# if model.playwrightTest }}
-      - {{ model.name }}
+    {{# each model.actors as | actor | }}
+    {{# if actor.testActor }}
+      - {{ model.name }}-{{pathName actor.name}}
+    {{/ if }}
+    {{/ each }}
     {{/ if }}
     {{/ each }}
     steps:

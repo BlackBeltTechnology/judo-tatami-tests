@@ -68,6 +68,15 @@ wercker.env
 .opencode
 .agent
 
+# Local-only test scripts (JNG-6411), not part of the repo
+/scripts/
+
+# Local-only agent and stack state, not part of the repo
+/.agents/
+/.pi/
+/.dual-engine-stacks/
+/.generated-files
+
 # --- pi generated state (JNG-6349): never commit ---
 .pi/dashboard/
 .pi/memory/

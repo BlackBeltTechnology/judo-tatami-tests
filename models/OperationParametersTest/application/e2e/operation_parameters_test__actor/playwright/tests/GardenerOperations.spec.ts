@@ -1,182 +1,93 @@
-import { test, expect, Page } from '@playwright/test';
-import { TableHelper } from '../helpers/TableHelper';
-import { ApiHelper } from '../helpers/ApiHelper';
-import { faker } from '@faker-js/faker';
-import { openAddAndApplyFilters, TEST_DATA_PREFIX } from '../helpers/utils';
+import { test } from "@playwright/test";
+import { SURFACES } from "../helpers/FloristFlows.js";
+import {
+	expectFlowersGrown,
+	expectFlowersPicked,
+	expectGardenCreated,
+	expectLawnMowed,
+	gardenerNames,
+	invokeSelectorOperation,
+	prepareGardener,
+} from "../helpers/GardenerFlows.js";
 
-test.describe('Test Gardeners operations', () => {
-    const tableHelper : TableHelper = new TableHelper();
-    const apiHelper : ApiHelper = new ApiHelper();
+/**
+ * The Gardener operations, each proven from both surfaces the model offers:
+ * the record's view page and its row in the list.
+ *
+ * Migrated from the legacy `GardenerOperations` and `GardenerRowOperations`
+ * specs, which stated the same five operations twice — once per surface — with
+ * the assertions copied between them, and addressed everything through icon
+ * glyphs (`'󰎏 CreateGarden'`, `'󰍝'`, `'󱓞 Submit'`) and rendered labels.
+ * Here each operation's expected result is written once and the surface is a
+ * parameter.
+ *
+ * The surface is not cosmetic: the model discriminates the button that commits
+ * each operation by the page it was launched from, so running both proves the
+ * two dialogs really are equivalent.
+ *
+ * What the cases cover is the operation input type: an unmapped transfer
+ * through an operation form, an entity and a mapped transfer through a
+ * selector, and a conditional confirmation gated on the gardener's name.
+ */
+test.describe("Gardener operations", () => {
+	// Every case builds a Gardener and, through an operation form, a Garden
+	// before it can invoke the operation under test, and each debounced text
+	// field costs a commit wait. That is well past the default per-test budget
+	// without anything being wrong.
+	test.slow();
 
-    const prepareTest = async (page: Page, gardnerName: string, gardenName: string): Promise<void> => {
+	// Results are asserted on screen, except the grown-flower count. That one
+	// is read from the Garden's response because the grid pages at ten rows and
+	// the canonical test-id contract exposes no pagination control, so a
+	// sixteen-row relation cannot be counted in the DOM; re-opening the Garden
+	// to read it also proves the flowers were persisted rather than only echoed
+	// back by the operation.
 
-        await apiHelper.gotoWithWait(page);
-        await page.getByRole('button', { name: 'Gardeners' }).click();
+	for (const surface of SURFACES) {
+		test.describe(`invoked from the ${surface}`, () => {
+			test("Create Garden — input is an unmapped transfer object 0..1", async ({
+				page,
+			}) => {
+				const names = gardenerNames();
+				await prepareGardener(page, names, surface);
+				await expectGardenCreated(page, names);
+			});
 
-        // Gardner
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱪝 Create', exact: true }), /.*template$/);
-        await page.getByLabel('Name', { exact: true }).nth(0).click();
-        await page.getByLabel('Name', { exact: true }).nth(0).fill(gardnerName);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰆓 Create', exact: true }), /.*list$/);
+			test("Mown the Lawn — input is an entity type 0..1", async ({ page }) => {
+				const names = gardenerNames();
+				await prepareGardener(page, names, surface);
+				await invokeSelectorOperation(page, names, "mownTheLawn", surface);
+				await expectLawnMowed(page, names);
+			});
 
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'Name', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
-        ]);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardnerName }), /.*get$/);
+			test("Grow Flowers — input is a mapped transfer object 0..1, no confirmation", async ({
+				page,
+			}) => {
+				const names = gardenerNames();
+				await prepareGardener(page, names, surface);
+				await invokeSelectorOperation(page, names, "growFlowers", surface);
+				await expectFlowersGrown(page, names);
+			});
 
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰎏 CreateGarden' }), /.*template$/);
+			test("Grow Flowers — the same operation once its confirmation is required", async ({
+				page,
+			}) => {
+				// `nameStartsWithJ` gates the confirmation dialog, so the only
+				// difference from the case above is the gardener's name.
+				const names = gardenerNames(true);
+				await prepareGardener(page, names, surface);
+				await invokeSelectorOperation(page, names, "growFlowers", surface);
+				await expectFlowersGrown(page, names);
+			});
 
-        await page.getByRole('tab', { name: 'ATTRIBUTES' }).click();
-        await page.getByLabel('Address').click();
-        await page.getByLabel('Address').fill(gardenName);
-        await page.getByPlaceholder('MM/DD/YYYY').click();
-        await page.getByPlaceholder('MM/DD/YYYY').fill('05/12/2024');
-        await page.getByLabel('Type', { exact: true }).click();
-        await page.getByRole('option', { name: 'japanese' }).click();
-        await page.getByLabel('Desired Type').click();
-        await page.getByRole('option', { name: 'japanese' }).click();
-        await page.getByLabel('Pretty').check();
-        await page.getByRole('button', { name: '󰎏 Submit' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*get$/);
-
-    }
-
-
-   test('Create Garden operation (unmapped to input 0..1)', async ({ page }) => {
-        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const gardenName = gardnerName + '_Garden';
-
-        await prepareTest(page, gardnerName, gardenName);
-
-        await page.getByRole('button', { name: 'Gardens' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-        { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
-        ]);
-
-        await expect(tableHelper.getRows(page)).toHaveCount(1);
-        await expect(tableHelper.getCell(tableHelper.getRow(page, 1), 'address')).toHaveText(gardenName);
-
-    });
-
-    test('Mown the Lawn operation (entity type input 0..1)', async ({ page }) => {
-        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const gardenName = gardnerName + '_Garden';
-        const lawnName = gardenName + '_Lawn';
-
-        await prepareTest(page, gardnerName, gardenName);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󰅂 mownTheLawn'}), /.*range$/);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'string', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: gardenName }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit'}), /.*get$/);
-
-        await page.getByRole('button', { name: 'Gardens' }).click();
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
-            ]);
-
-        await apiHelper.triggerAndWaitWithRegex(page,  page.getByRole('gridcell', { name: gardenName }), /.*get$/);
-        await page.getByRole('button', { name: '󰈈' }).first().click();
-        await expect(page.getByText('Freshly Mowed')).toBeVisible();
-        await expect(page.getByText('Freshly Mowed')).toBeChecked();
-        await expect(page.getByLabel('Address')).toHaveValue(lawnName);
-
-    });
-
-    test('Grow Flowers operation (mapped to input 0..1) Conditional dialog (Condition false)', async ({ page }) => {
-        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const gardenName = gardnerName + '_Garden';
-
-        await prepareTest(page, gardnerName, gardenName);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'GrowFlowers' }), /.*range$/);
-        
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: gardnerName }).click();
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit' }), /.*get$/);
-
-        await page.getByRole('button', { name: 'Gardens' }).click();
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
-        ]);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
-        await page.getByLabel('10').nth(4).click();
-        await page.getByRole('option', { name: '50' }).click();
-
-        await page.waitForTimeout(300);
-
-        await expect(page.getByRole('grid').nth(4).getByRole('row')).toHaveCount(17);
-
-    });
-
-    test('Grow Flowers operation (mapped to input 0..1) Conditional dialog (Condition true)', async ({ page }) => {
-        const gardnerName = 'J_' + TEST_DATA_PREFIX + faker.string.alpha(10);
-        const gardenName = gardnerName + '_Garden';
-
-        await prepareTest(page, gardnerName, gardenName);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'GrowFlowers' }), /.*range$/);
-
-        
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardnerName, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: gardnerName }).click();
-
-
-        await page.getByRole('button', { name: '󱓞 Submit' }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Yes'}), /.*get$/);
-
-        await page.getByRole('button', { name: 'Gardens' }).click();
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
-        ]);
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('gridcell', { name: gardenName }), /.*get$/);
-        await page.getByLabel('10').nth(4).click();
-        await page.getByRole('option', { name: '50' }).click();
-
-        await page.waitForTimeout(300);
-
-        await expect(page.getByRole('grid').nth(4).getByRole('row')).toHaveCount(17);
-
-    });
-
-    test('Pick Some Flowers operation (operation with mapped to as input and entity as output)', async ({ page }) => {
-        const gardnerName = TEST_DATA_PREFIX + faker.string.alpha(10);
-        const gardenName = gardnerName + '_Garden';
-        const lawnName = gardenName + '_Lawn';
-
-        await prepareTest(page, gardnerName, gardenName);
-
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: 'Pick Some Flowers' }), /.*range$/);
-
-        await openAddAndApplyFilters(page, apiHelper, [
-            { attributeName: 'address', startOption: 'Like', option: 'Like', value: gardenName, type: 'text' },
-        ]);
-
-        await page.getByRole('gridcell', { name: gardenName }).click();
-        await apiHelper.triggerAndWaitWithRegex(page, page.getByRole('button', { name: '󱓞 Submit'}), /.*get$/);
-
-        await expect(page.getByLabel('Decoration')).toBeEmpty();
-        await expect(page.getByLabel('Pretty')).toBeChecked();
-
-        await expect(tableHelper.getRows(page)).toHaveCount(8);
-
-        await page.getByRole('button', { name: '󰎏 Origin' }).click();
-
-        await expect(page.getByRole('grid')).toContainText(gardenName);
-
-    });
-
+			test("Pick Some Flowers — mapped transfer in, entity out", async ({
+				page,
+			}) => {
+				const names = gardenerNames();
+				await prepareGardener(page, names, surface);
+				await invokeSelectorOperation(page, names, "pickFlowers", surface);
+				await expectFlowersPicked(page, names);
+			});
+		});
+	}
 });
