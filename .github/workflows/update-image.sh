@@ -4,18 +4,19 @@ set -e
 
 export INSTANCE_NAME=$1
 export VERSION=$2
-export USER_NAME=$3
-export USER_PASSWORD=$4
-export JUDO_TEST_SIGNER_SECRET=$5
-export JUDO_TEST_APM_SECRET_TOKEN=$6
+export JUDO_TEST_SIGNER_SECRET=$3
+export JUDO_TEST_APM_SECRET_TOKEN=$4
 export AUTH_SERVER="https://auth.$INSTANCE_NAME.judo.technology/auth"
 
 if ! tar tf /tmp/judo-$VERSION.tar &> /dev/null; then
   rm -rf /tmp/judo-$VERSION.tar
 fi
 
+# Download before the running instance is touched: a failed download stops the script (-f, set -e), the old one keeps running.
+# The repository is readable without a login.
 if [[ ! -f "/tmp/judo-$VERSION.tar" ]]; then
-    curl -u $USER_NAME:$USER_PASSWORD https://nexus.judo.technology/repository/maven-judong-snapshots/hu/blackbelt/judo/tatami/itests/tatami-tests-docker/$VERSION/tatami-tests-docker-$VERSION-amd64.tar -o /tmp/judo-$VERSION.tar
+    curl -f --retry 3 https://nexus.judo.technology/repository/maven-judong-snapshots/hu/blackbelt/judo/tatami/itests/tatami-tests-docker/$VERSION/tatami-tests-docker-$VERSION-amd64.tar -o /tmp/judo-$VERSION.tar.part
+    mv /tmp/judo-$VERSION.tar.part /tmp/judo-$VERSION.tar
 fi
 # Test running instance is presented or doesn't
 INSTANCE_RUNNING=$(docker ps | grep $INSTANCE_NAME | sed -e 's/^[[:space:]]*//')

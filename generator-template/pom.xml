@@ -34,5 +34,37 @@
             <version>${revision}</version>
             <scope>compile</scope>
         </dependency>
+        <!-- Static toolchain checks (change project-local-toolchain): the ESM fullstack template owns the defaults and the
+             wrapper templates this generator-template mirrors. Test scope only; nothing of it reaches the bundle. -->
+        <dependency>
+            <groupId>hu.blackbelt.judo.template</groupId>
+            <artifactId>judo-esm-fullstack-project-template-common</artifactId>
+            <version>${judo-esm-fullstack-project-template-version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.template</groupId>
+            <artifactId>judo-esm-fullstack-project-template-root</artifactId>
+            <version>${judo-esm-fullstack-project-template-version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 </project>

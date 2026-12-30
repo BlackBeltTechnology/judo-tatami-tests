@@ -5,7 +5,7 @@ The goal of this project is to execute small domain models as a "showreel" for t
 ## Requirements
 
 - **Java 21** (Zulu 21.0.4 via SDKMAN)
-- **Maven 3.9.2** / **mvnd 1.0-m6-m40** (via SDKMAN)
+- **Maven** through the project wrapper `./mvnw` (never a bare `mvn`); the build scripts and `judo.sh` use **mvnd** by default (`JUDO_MVN` unset, via SDKMAN; falls back to `./mvnw` with a notice when mvnd is missing), `JUDO_MVN=mvnw` selects `./mvnw`
 - **JVM heap**: 3 GB minimum (configured in `.mvn/jvm.config`)
 - ~1 GB RAM per parallel build thread (8 cores → 8 GB needed)
 
@@ -72,15 +72,15 @@ Each model under `models/` contains:
 ./full-build-parallel.sh
 
 # Standard Maven build
-mvn clean install
+./mvnw clean install
 
 # Run tests only
-mvn clean test
+./mvnw clean test
 ```
 
 ### Build Phases
 
-The full build pipeline has six sequential phases (each internally parallelized by mvnd):
+The full build pipeline has six sequential phases (each internally parallelized: mvnd is the default Maven of the scripts, `JUDO_MVN=mvnw` uses `./mvnw` instead):
 
 ```mermaid
 flowchart LR
@@ -92,30 +92,30 @@ flowchart LR
     F --> G[Aggregated\nKaraf Assembly]
 ```
 
-1. **Clean** — `mvnd clean`
+1. **Clean** — `./mvnw clean`
 2. **Generate project source codes** — compile with `-DgenerateProject=true`
-3. **Model build (ESM→PSM)** — `mvnd install -Dmodels=true -DmodelModules=true`
+3. **Model build (ESM→PSM)** — `./mvnw install -Dmodels=true -DmodelModules=true`
 4. **Backend/frontend model transformation** — ESM→UI, PSM→backend
 5. **Frontend compilation** — React app build per actor
-6. **Karaf assembly** — `mvnd install -Ddist=true`
+6. **Karaf assembly** — `./mvnw install -Ddist=true`
 
 ### Selective Builds
 
 ```bash
 # Build generator components only
-mvn clean install -DgeneratorCompile=true
+./mvnw clean install -DgeneratorCompile=true
 
 # Build model modules only
-mvn clean install -Dmodels=true -DmodelModules=true
+./mvnw clean install -Dmodels=true -DmodelModules=true
 
 # Build distribution (Karaf + Docker)
-mvn clean install -Ddist=true
+./mvnw clean install -Ddist=true
 
 # Regenerate all project configs from templates
 ./regenerate-project.sh
 
 # Frontend dev server (inside an application's frontend directory)
-mvn install -DskipDist -DrunServer
+./mvnw install -DskipDist -DrunServer
 # Then open http://localhost:5555
 ```
 
@@ -268,7 +268,7 @@ Access the test applications at `http://localhost:8181/<ModelName>/<actor-path>`
 | Expression Language | Spring EL 5.0 |
 | Model Framework | Eclipse EMF + Epsilon |
 | Serialization | Jackson 2.17.2 |
-| Code Reduction | Lombok 1.18.34 |
+| Code Reduction | Lombok 1.18.48 |
 
 ## Related Documentation
 
