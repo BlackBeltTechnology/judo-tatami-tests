@@ -39,7 +39,7 @@ the fault to that model front end rather than to the shared transformation core.
 
 **Repository:** BlackBeltTechnology/judo-tatami-tests ·
 **License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4) ·
-**Build:** Maven through `./mvnw` (+ `mvnd` 1.0.2, the default Maven of the build scripts and `judo.sh`; `JUDO_MVN=mvnw` selects `./mvnw`), `${revision}` = `1.0.0-SNAPSHOT`.
+**Build:** Maven through `./mvnw` (+ `mvnd` 1.0.2, the default Maven of the build scripts and `judo.sh`; `JUDO_MVN=mvnw` selects `./mvnw`), `${revision}` = `2.0.0-SNAPSHOT`.
 
 ## Reactor map
 
@@ -148,7 +148,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 
 ## Technology stack
 
-- **Apache Karaf 4.4.7** — OSGi runtime container the generated applications boot in
+- **Apache Karaf 4.5.1** — OSGi runtime container the generated applications boot in
 - **Keycloak 23.0** — authentication and authorization for the test actors
 - **React** — generated frontend framework
 - **Eclipse EMF** — model representation framework
@@ -204,7 +204,7 @@ build only), `compare-from-esm.sh` (ESM-derived output comparison),
 ## Git workflow
 
 - **Main branch:** `develop` · **Release branch:** `master`
-- **Versioning:** CI-friendly `${revision}` (currently `1.0.0-SNAPSHOT`)
+- **Versioning:** CI-friendly `${revision}` (currently `2.0.0-SNAPSHOT`)
 - **Branch naming:** `feature/JNG-<number>_<summary>`, `bugfix/JNG-<number>_<summary>`, `release/<version>`
 - **Rule:** every commit must reference a JIRA ticket (`JNG-xxx`)
 - **Generated files:** do not hand-edit. Modify `test-models.yaml` or generator templates, then run `./regenerate-project.sh`

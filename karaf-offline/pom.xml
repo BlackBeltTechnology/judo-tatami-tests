@@ -20,24 +20,46 @@
                 <version>1.5.3</version>
                 <executions>
                     <execution>
+                        <id>startup-feature</id>
                         <phase>prepare-package</phase>
                         <goals>
                             <goal>replace</goal>
                         </goals>
+                        <configuration>
+                            <ignoreMissingFile>false</ignoreMissingFile>
+                            <includes>
+                                <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>
+                            </includes>
+                            <replacements>
+                                <replacement>
+                                    <token>tatami-tests-prototype</token>
+                                    <value>\$\{env:JUDO_STARTUP_FEATURE:-tatami-tests-all\}</value>
+                                </replacement>
+                            </replacements>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <!-- Karaf 4.5 lists the old JAXB packages as packages of Java, but no longer contains them. Without
+                             these lines a library that needs them is connected to an installed bundle. -->
+                        <id>remove-old-jaxb-from-jre-properties</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>replace</goal>
+                        </goals>
+                        <configuration>
+                            <ignoreMissingFile>false</ignoreMissingFile>
+                            <includes>
+                                <include>${project.build.directory}/assembly/etc/jre.properties</include>
+                            </includes>
+                            <replacements>
+                                <replacement>
+                                    <token>[ \t]*javax\.xml\.bind[^\r\n]*\r?\n</token>
+                                    <value/>
+                                </replacement>
+                            </replacements>
+                        </configuration>
                     </execution>
                 </executions>
-                <configuration>
-                    <ignoreMissingFile>false</ignoreMissingFile>
-                    <includes>
-                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>
-                    </includes>
-                    <replacements>
-                        <replacement>
-                            <token>tatami-tests-prototype</token>
-                            <value>\$\{env:JUDO_STARTUP_FEATURE:-tatami-tests-all\}</value>
-                        </replacement>
-                    </replacements>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
@@ -46,6 +68,10 @@
                 <extensions>true</extensions>
 
                 <configuration>
+                    <!-- Spring 5.3, not part of Karaf 4.5 -->
+                    <bootRepositories>
+                        <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features-spring-legacy</repository>
+                    </bootRepositories>
                     <startupFeatures>
                         <feature>eventadmin</feature>
                     </startupFeatures>
@@ -97,14 +123,6 @@
         <dependency>
             <groupId>org.apache.karaf.features</groupId>
             <artifactId>enterprise</artifactId>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>runtime</scope>
-            <version>${karaf-version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.karaf.features</groupId>
-            <artifactId>spring-legacy</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
