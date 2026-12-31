@@ -259,7 +259,7 @@ Access the test applications at `http://localhost:8181/<ModelName>/<actor-path>`
 
 | Component | Technology |
 |-----------|-----------|
-| Runtime | Apache Karaf 4.4.7 (OSGi) |
+| Runtime | Apache Karaf 4.5.1 (OSGi) |
 | Authentication | Keycloak 23.0 |
 | Frontend | React (generated) |
 | E2E Testing | Playwright |
