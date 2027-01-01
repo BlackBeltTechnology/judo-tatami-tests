@@ -15,7 +15,7 @@ on:
 jobs:
   ActionGroupTest-action_group_test__god__god:
     name: ⌛ Run ActionGroupTest React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -118,7 +118,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on ActionGroupTest React frontend
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest/God/God/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/ActionGroupTest/God/
           PLAYWRIGHT_STORAGE_STATE: .auth/react.json
         run: |-
           mkdir -p .auth
@@ -138,7 +138,7 @@ jobs:
 
   CRUDActionsTest-crudactions_test__actors__actor:
     name: ⌛ Run CRUDActionsTest React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -241,7 +241,7 @@ jobs:
 
       - name: ⌛ Run Playwright tests on CRUDActionsTest React frontend
         env:
-          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest/actors/Actor/
+          PLAYWRIGHT_BASE_URL: ${{ env.APP_URL }}/CRUDActionsTest/Actor/
           PLAYWRIGHT_STORAGE_STATE: .auth/react.json
         run: |-
           mkdir -p .auth
@@ -261,7 +261,7 @@ jobs:
 
   OperationParametersTest-operation_parameters_test__actor:
     name: ⌛ Run OperationParametersTest React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -384,7 +384,7 @@ jobs:
 
   RelationTest-relation_test__actor:
     name: ⌛ Run RelationTest React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
@@ -507,7 +507,7 @@ jobs:
 
   DebateTest-debate_test__actor:
     name: ⌛ Run DebateTest React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology

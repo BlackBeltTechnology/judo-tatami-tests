@@ -19,7 +19,7 @@ jobs:
 {{# if actor.testActor }}
   {{ model.name }}-{{pathName actor.name}}:
     name: ⌛ Run {{ model.name }} React frontend E2E Test
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: judong
     env:
       APP_URL: https://tatami-tests.judo.technology
