@@ -5,7 +5,7 @@
  Factory expression: #model
  Path expression: 'karaf-features/src/main/feature/feature.xml'
  Template name: karaf-features/src/main/feature/feature.xml
- Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:1.0.0-SNAPSHOT
+ Base URL: mvn:hu.blackbelt.judo.tatami.itests:hu.blackbelt.judo.tatami.itests.generator.template:2.0.0-SNAPSHOT
  Template file: karaf-features/src/main/feature/feature.xml.hbs
  Debug: true
 -->
@@ -18,7 +18,6 @@
     <repository>mvn:hu.blackbelt.judo.platform/judo-platform-sdk-karaf-features/${judo-platform-version}/xml/features</repository>
 
     <feature name="tatami-tests-prototype" version="${project.version}" description="JUDO tatami-tests" install="false">
-        <feature>pax-cdi-weld</feature>
         <feature>judo-platform-default-sdk</feature>
         <bundle>mvn:io.swagger.core.v3/swagger-annotations/2.2.8</bundle>
     </feature>
