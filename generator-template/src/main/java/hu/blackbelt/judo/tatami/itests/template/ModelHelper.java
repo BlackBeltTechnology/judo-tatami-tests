@@ -41,9 +41,9 @@ public class ModelHelper extends StaticMethodValueResolver {
         return actorName.split("::", 2)[0];
     }
 
+    /** Path segment of the actor's frontend: its simple name, as in the {@code Web-ContextPath} of the frontend modules. */
     public static String actorPath(String actorName) {
-        String[] parts = actorName.split("::", 2);
-        return urlName(parts.length == 2 ? parts[1] : parts[0]);
+        return actorName.replaceFirst("^.*::", "");
     }
 
     public static List<Actor> testActors(List<Model> models) {

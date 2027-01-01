@@ -3,7 +3,7 @@
 > Integration test showreel for the JUDO low-code platform — executes small domain models that demonstrate and test platform capabilities through a generative build system.
 
 Key facts:
-- Java 21 on Apache Karaf 4.4.7 (OSGi runtime)
+- Java 21 on Apache Karaf 4.5.1 (OSGi runtime)
 - Maven 3.9.2 multi-module project with mvnd for parallel builds
 - Highly generative: POMs, CI workflows, Karaf features, and scripts are produced from Handlebars templates and `test-models.yaml`
 - 8 test domain models covering CRUD, relations, actions, recursive structures, and more
