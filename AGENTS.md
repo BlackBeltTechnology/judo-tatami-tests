@@ -38,7 +38,7 @@ from JSL textual DSL sources. Both must stay green: a break in only one localise
 the fault to that model front end rather than to the shared transformation core.
 
 **Repository:** BlackBeltTechnology/judo-tatami-tests ·
-**License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4) ·
+**License:** EPL-2.0 · **Java:** 21 (Zulu 21.0.4; compiled with `<release>21`, CI builds on JDK 25, `compatibility-java21.yml` verifies on 21) ·
 **Build:** Maven through `./mvnw` (+ `mvnd` 1.0.2, the default Maven of the build scripts and `judo.sh`; `JUDO_MVN=mvnw` selects `./mvnw`), `${revision}` = `2.0.0-SNAPSHOT`.
 
 ## Reactor map

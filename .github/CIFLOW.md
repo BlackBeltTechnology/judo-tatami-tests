@@ -91,6 +91,8 @@ flowchart TD
 
 **Triggers:** push to `develop`, PRs to `develop`/`master`/`increment/*`/`release/*`, manual dispatch
 
+Runs on JDK 25, like every workflow except `compatibility-java21.yml`. The code is compiled with `--release 21`.
+
 **Version calculation:**
 - For `master` or `release/*`: version from `pom.xml` without `-SNAPSHOT`
 - For `develop` or `increment/*`: `major.minor.qualifier.date_commitId_branchName`
@@ -137,6 +139,7 @@ Deploys a specific version to the tatami-tests server via SSH, runs health check
 
 | Workflow | Purpose |
 |----------|---------|
+| `compatibility-java21.yml` | On push to `develop`, PRs and manually: runs `verify` for every model on JDK 21, never deploys |
 | `bump-version.yml` | Manual version increment, creates PR to `develop` on `increment/v*` branch |
 | `create-release-tagged.yml` | Creates release notes from `create-release/*` tags |
 | `delete-old-draft-releases.yml` | Cleans up draft releases older than 30 days |

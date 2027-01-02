@@ -1,0 +1,84 @@
+# Not generated. Java 21 stays a supported runtime, build.yml builds and deploys on JDK 25 only.
+# Runs verify on JDK 21 for every model of models/, never deploy.
+name: Compatibility Java 21
+
+on:
+  push:
+    branches: [ develop ]
+  pull_request:
+    branches: [ develop, master, increment/*, release/* ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ☕ Verify the reference projects on JDK 21
+    runs-on: judong
+    timeout-minutes: 120
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+
+    steps:
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v3
+
+      - name: 🧹 Remove toolchains.xml
+        run: rm $HOME/.m2/toolchains.xml || true
+
+      - name: 🛠️ Set up JDK 21
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: 🧹 Remove settings.xml
+        run: rm $HOME/.m2/settings.xml || true
+
+      - name: 🛠️ Setup maven settings.xml
+        uses: whelk-io/maven-settings-xml-action@v21
+        with:
+          servers: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
+                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                }
+            ]
+
+          mirrors: >
+            [
+                {
+                    "id": "judong-nexus-mirror",
+                    "mirrorOf": "*",
+                    "url": "https://nexus.judo.technology/repository/maven-judong/"
+                 }
+            ]
+
+      # One model per directory, so a new model is covered without a change here. judo.sh marks a
+      # reference project: the local-only Sandbox has none
+      - name: ⌛️ Generate project source codes
+        run: |-
+          for MODEL in models/*/judo.sh; do
+            ./mvnw -Dstyle.color=always \
+            -B \
+            -DskipApplicationBuild \
+            -DgenerateApplication \
+            -DvalidateChecksum=false \
+            compile \
+            -f "$(dirname "$MODEL")"
+          done
+
+      - name: ⌛️ Verify application projects with karaf assembly
+        run: |-
+          for MODEL in models/*/judo.sh; do
+            ./mvnw -Dstyle.color=always \
+            -B \
+            -DvalidateChecksum=false \
+            -DskipDocker \
+            -DskipSchemaCli \
+            -DskipSchemaDocker \
+            verify \
+            -f "$(dirname "$MODEL")"
+          done

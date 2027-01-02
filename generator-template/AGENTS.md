@@ -14,7 +14,7 @@ Paths below are relative to `src/main/resources/`. Java helpers and tests have t
 | `models/model/mvn/wrapper/maven-wrapper.properties.hbs` | Script-only wrapper properties. Byte copy of ESM template; renders `toolchainMavenRepoUrl`, `toolchainMavenVersion`. |
 | `models/model/mvnw.cmd.hbs` | Windows Maven wrapper. Byte copy of ESM template. CRLF; stored byte for byte (`*.cmd.hbs -text`). |
 | `models/model/mvnw.hbs` | POSIX Maven wrapper. Byte copy of ESM template. LF. |
-| `models/model/pom.xml.hbs` | Per-model root POM. `maven-compiler-plugin` management sets `<proc>full</proc>`: annotation processors (Lombok) run explicitly. Committed `models/<Model>/pom.xml` must match. |
+| `models/model/pom.xml.hbs` | Per-model root POM. `maven-compiler-plugin` management sets `<release>21</release>` (also on JDK 25) and `<proc>full</proc>`: annotation processors (Lombok) run explicitly. Committed `models/<Model>/pom.xml` must match. |
 | `models/model/pnpmw.cmd.hbs` | Windows pnpm wrapper. Byte copy of ESM template. CRLF. |
 | `models/model/pnpmw.hbs` | POSIX pnpm wrapper. Byte copy of ESM template; node/pnpm/frontend-plugin pins from `toolchain*` helpers. LF. |
 | `models/model/sdkmanrc.hbs` | `.sdkmanrc`: `java=` and `mvnd=` only, never `maven=`. Replaces the former static `sdkmanrc` copy. |
